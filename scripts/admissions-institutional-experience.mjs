@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {pages,campusContacts,heldLocations,sources,admissionsEmail,guide} from './admissions-public-content.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
+import {refineEditorialPage} from './admissions-editorial-experience.mjs';
 const base='/sri-rama/',origin='https://admissions.tinystepslearning.com';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const a=(url,label,cls='')=>'<a href="'+esc(url)+'"'+(cls?' class="'+cls+'"':'')+'>'+esc(label)+'</a>';
@@ -100,8 +101,7 @@ export function refineInnerPage(html,page){
  }
  if(page.campus)return campusExperience(html,page);
  if(page.programme)return programmeExperience(html,page);
- // The original sourced content and links remain available on the remaining inner routes.
- return html;
+ return refineEditorialPage(html,page,{campusDirectory,programmes});
 }
 
 /* W07.8B/C: page-specific campus and programme editorial compositions. */

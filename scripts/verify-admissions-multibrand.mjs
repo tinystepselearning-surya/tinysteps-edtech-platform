@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {pages,heldLocations} from './admissions-public-content.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
+import {resultPanels} from './admissions-result-panels.mjs';
+import {ipeResults} from './admissions-brochure-content.mjs';
 import {startPreview} from './serve-admissions-multibrand.mjs';
 import {chromium} from 'playwright';
 const out=new URL('../release-evidence/admissions-multibrand/site/',import.meta.url);
@@ -33,6 +35,9 @@ try{
   assert.equal((h.match(/class="sr-subject-card"/g)||[]).length,3);
   assert.match(h,/class="sr-study-roadmap"/);
  }
+ const editorialPages=pages.filter(p=>['achievements','methodology','digital-learning','campus-life','brochures','special-programmes','guidance'].includes(p.kind));
+ assert.equal(editorialPages.length,7);
+ for(const p of editorialPages){const h=await (await fetch(origin+p.path)).text();assert.ok(h.includes('data-editorial="'+p.kind+'"'));assert.match(h,/sr-editorial-page/);}
  const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/verified current fee schedule is not available/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
 assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  browser=await chromium.launch({headless:true});
@@ -63,6 +68,21 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
     assert.equal(await tab.locator('.sr-study-roadmap li').count(),3);
     const q=tab.locator('.sr-question-list details').first();await q.locator('summary').click();assert.ok(await q.locator('p').isVisible());
    }
+  }
+  for(const p of editorialPages){
+   await tab.goto(origin+p.path);assert.equal(await tab.locator('.sr-editorial-panel').count(),1);assert.ok(await tab.locator('.sr-editorial-art').isVisible());
+   for(const href of await tab.locator('.sr-editorial-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await tab.locator(href).count(),1,p.path+' missing '+href);
+   if(p.kind==='achievements'){
+    assert.deepEqual(await tab.locator('.sr-chart-row strong').allTextContents(),resultPanels.flatMap(r=>[r.engineering,r.medicalRelated,r.ipe]).map(String));
+    assert.equal(await tab.locator('.sr-mark-list>div').count(),ipeResults.reduce((sum,r)=>sum+r.rows.length,0));
+    assert.ok(await tab.locator('table').count()>=5);
+   }
+   if(p.kind==='methodology')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
+   if(p.kind==='digital-learning')assert.equal(await tab.locator('.sr-digital-library article').count(),7);
+   if(p.kind==='campus-life')assert.equal(await tab.locator('.sr-campus-tile').count(),9);
+   if(p.kind==='brochures')assert.equal(await tab.locator('.sr-brochure-edition').count(),2);
+   if(p.kind==='special-programmes')assert.equal(await tab.locator('.sr-integrated-grid article').count(),4);
+   if(p.kind==='guidance')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
   }
   for(const path of ['/sri-rama/programmes/','/sri-rama/campuses/','/sri-rama/about-us/','/sri-rama/fees/']){
    await tab.goto(origin+path);
