@@ -12,6 +12,7 @@ on:
       - 'scripts/admissions-configuration-reconciliation.mjs'
       - 'scripts/admissions-publication-review*.mjs'
       - 'scripts/admissions-enquiry-handoff.mjs'
+      - 'scripts/admissions-public-intake-review*.mjs'
       - 'scripts/*admissions-permanent-review*'
       - 'apps/admissions-homepage/**'
       - 'infrastructure/admissions/w079c-integration-pin.json'
@@ -43,7 +44,7 @@ jobs:
         working-directory: public
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
-          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs
+          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs
           node scripts/build-admissions-multibrand.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
           node_modules/.bin/playwright install --with-deps chromium

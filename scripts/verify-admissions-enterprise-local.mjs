@@ -11,6 +11,7 @@ import {createReviewSessionGateway} from './admissions-enterprise-local-session.
 import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
 import {createReviewProposal,publish} from './admissions-publication-review.mjs';
 import {crmOperations,verifyCrmLifecycle} from './admissions-enterprise-crm-local.mjs';
+import {verifyPublicIntakeReview} from './admissions-public-intake-review-integration.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -151,6 +152,7 @@ try{
   writeFileSync(new URL('publication-review-proposal.json',evidence),JSON.stringify(publicationProposal,null,2)+'\n');
   console.log('W07.9C.4 configuration '+JSON.stringify({campusSourceMatches:crosswalk.campuses.length,programmeSourceMatches:crosswalk.programmes.filter(x=>x.reviewMapping==='SOURCE_KEY_MATCH_ONLY').length,unmapped:crosswalk.programmes.filter(x=>x.reviewMapping==='UNMAPPED').map(x=>x.sourceKey),blockedCombinations:crosswalk.combinations.length,scopedInspection,productionAuthorized:false}));
   const crmLifecycle=[await verifyCrmLifecycle({post,handle,scope:physical,other:online,config:physicalDraft,campusId:campusPage.campuses[0].campusId}),await verifyCrmLifecycle({post,handle,scope:online,other:physical,config:onlineDraft,campusId:null})];
+  const intakeReview=await verifyPublicIntakeReview({post,handle,physical});
   for(const collection of ['leads','admissionCases','academicRecommendations','applications','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','notificationIntents','outboxEvents'])assert.equal((await env.db.collection(collection).limit(1).get()).size,0);
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/api/enquiry','/api/crm-intake','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
   for(const path of ['/api/enquiry','/api/crm-intake','/sri-rama/apply/'])check('public intake absent '+path,(await raw(path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,405);
@@ -214,13 +216,13 @@ try{
   check('session valid after scoped revocations',(await post('review-session-status',{},active)).status,200);
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
+  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
   writeFileSync(new URL('crm-integration.json',evidence),JSON.stringify(crmEvidence,null,2)+'\n');
   console.log('W07.9D CRM '+JSON.stringify(crmEvidence));
   const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
   writeFileSync(new URL('enterprise-security-acceptance.json',evidence),JSON.stringify(securityEvidence,null,2)+'\n');
   console.log('W07.9C.5 security '+JSON.stringify({publicFilesVerified:securityEvidence.publicFilesVerified,probes:securityChecks.length,scopedRevocationVerified:true,productionAuthorized:false}));
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,protectedCrmIntegrated:true,publicCrmIntakeAbsent:true,productionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,protectedCrmIntegrated:true,syntheticIntakeReviewVerified:true,publicCrmIntakeAbsent:true,productionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }
