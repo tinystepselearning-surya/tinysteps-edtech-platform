@@ -216,8 +216,7 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 .sr-hero-orbits svg{opacity:1}
 .sr-hero-orbits .sr-orbit-track{color:#fff;stroke:currentColor;stroke-width:1.35}
 .sr-hero-orbits .sr-orbit-line{stroke-opacity:.58}
-.sr-hero-orbits .sr-orbit-axis{stroke-opacity:.28}
-.sr-hero-orbits .sr-orbit-core{stroke-opacity:.8;fill:#ffffff09;filter:drop-shadow(0 0 5px #ffffff80)}
+.sr-hero-orbits .sr-orbit-core{fill:#fff;stroke:none;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ffffff90)}
 .sr-hero-orbits .sr-orbit-particle{fill:#fff;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffffffb0)}
 .sr-hero-orbits .sr-orbit-traveller,.sr-hero-orbits .sr-orbit-round{transform-box:view-box;transform-origin:0 0}
 .sr-hero-orbits .sr-orbit-traveller-jee{transform:rotate(-63.838312deg)}
