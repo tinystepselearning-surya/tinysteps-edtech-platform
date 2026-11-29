@@ -9,7 +9,11 @@ const domain=()=>['intake','leads'].includes(tab)?'acquisition':tab==='cases'?'c
 const base=()=>({organisationId:scope().organisationId,channel:scope().channel});
 const label=s=>String(s??'—').replaceAll('-',' ');
 const money=n=>Number.isSafeInteger(n)?(n/100).toLocaleString('en-IN',{style:'currency',currency:'INR'}):'—';
-async function api(path,input){const r=await fetch('/surya/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input),cache:'no-store'});const v=await r.json();if(!r.ok)throw Error(v.error??'Operation unavailable');return v;}
+async function api(path,input){const r=await fetch('/surya/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input),cache:'no-store'});const v=await r.json();if(!r.ok){
+ if(r.status===403&&['crm-context','crm-board','crm-list','crm-profile','crm-pipeline','crm-guidance','crm-campus-preferences','planning-list','commercial-list'].includes(path)){
+  clear();context=null;$('scope').replaceChildren();$('scopeNote').textContent='Review permissions unavailable until refreshed.';for(const k of ['acquisition','case','pipeline','guidance'])$(k+'Cap').textContent='Held';paintRecovery();
+ }
+ throw Error(v.error??'Operation unavailable');}return v;}
 async function task(fn){if(busy)return;busy=true;document.querySelector('main').setAttribute('aria-busy','true');$('workspace').inert=true;$('login').inert=true;try{await fn();}catch(e){status(e.message??'Operation unavailable');}finally{busy=false;$('workspace').inert=false;$('login').inert=false;document.querySelector('main').setAttribute('aria-busy','false');}}
 const on=(id,fn)=>$(id).addEventListener('click',()=>task(fn));
 function el(tag,text,parent,cls){const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;}
