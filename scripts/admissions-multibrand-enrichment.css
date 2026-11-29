@@ -206,35 +206,53 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @media(max-width:760px){.sr-inner-campus .hero{padding-block:22px 26px}.sr-inner-campus .hero-grid{gap:14px}.sr-inner-campus .hero h1{margin-bottom:10px}.sr-inner-campus .hero-copy>p:not(.eyebrow){line-height:1.5;margin-bottom:8px}.sr-inner-campus .hero-actions{margin-top:12px;gap:7px}.sr-campus-panel{padding:14px}.sr-campus-panel .sr-profile-art{height:64px}.sr-campus-panel .sr-schematic-label{margin-bottom:4px}.sr-campus-panel .sr-profile-facts{gap:6px;margin:7px 0 10px}.sr-campus-panel .sr-profile-fact{padding:7px 10px}.sr-campus-panel .sr-profile-actions a{min-height:44px}.sr-inner-directory .sr-inner-art{height:65px}}
 
 
-/* Sri Raama overview: decorative vector motion only; no runtime JavaScript. */
-.sr-hero-orbits .sr-orbit-track{color:#a5d9ff;stroke:currentColor;stroke-width:1.25}
-.sr-hero-orbits .sr-orbit-traveller{transform-box:view-box;transform-origin:0 0}
-.sr-hero-orbits .sr-orbit-traveller-jee{transform:rotate(216deg)}
-.sr-hero-orbits .sr-orbit-traveller-neet{transform:rotate(42deg)}
+
+/* Sri Raama overview: white luminous orbits, no runtime JavaScript.
+   The two tilted ellipses intersect at x=180 +/- 97.180772, y=150.
+   Their opposing phases meet at 4s and 10s of a shared 12s cycle.
+   The circular orbit moves independently. Sparks mark the two actual
+   synchronized ellipse meetings, not simulated physical collisions. */
+.sr-hero-orbits{color:#fff}
+.sr-hero-orbits svg{opacity:1}
+.sr-hero-orbits .sr-orbit-track{color:#fff;stroke:currentColor;stroke-width:1.35}
+.sr-hero-orbits .sr-orbit-line{stroke-opacity:.58}
+.sr-hero-orbits .sr-orbit-axis{stroke-opacity:.28}
+.sr-hero-orbits .sr-orbit-core{stroke-opacity:.8;fill:#ffffff09;filter:drop-shadow(0 0 5px #ffffff80)}
+.sr-hero-orbits .sr-orbit-particle{fill:#fff;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffffffb0)}
+.sr-hero-orbits .sr-orbit-traveller,.sr-hero-orbits .sr-orbit-round{transform-box:view-box;transform-origin:0 0}
+.sr-hero-orbits .sr-orbit-traveller-jee{transform:rotate(-63.838312deg)}
+.sr-hero-orbits .sr-orbit-traveller-neet{transform:rotate(63.838312deg)}
+.sr-hero-orbits .sr-orbit-round-jee{transform:rotate(63.838312deg)}
+.sr-hero-orbits .sr-orbit-round-neet{transform:rotate(-63.838312deg)}
 .sr-hero-orbits .sr-orbit-traveller-eapcet{transform:rotate(180deg)}
-.sr-orbit-motion{display:none}
+.sr-hero-orbits .sr-orbit-spark{color:#fff;stroke:currentColor;opacity:0;filter:drop-shadow(0 0 3px #fff)}
 .sr-hero-paths a:focus-visible{outline:2px solid #f7d79a;outline-offset:3px}
 @supports selector(:has(*)){
  .sr-hero-graphic:has(.sr-hero-paths a:nth-child(1):is(:hover,:focus-visible)) .sr-orbit-jee,
  .sr-hero-graphic:has(.sr-hero-paths a:nth-child(2):is(:hover,:focus-visible)) .sr-orbit-neet,
- .sr-hero-graphic:has(.sr-hero-paths a:nth-child(3):is(:hover,:focus-visible)) .sr-orbit-eapcet{color:#f7d79a;stroke-width:2}
- @media(prefers-reduced-motion:no-preference){
-  .sr-hero-orbits .sr-orbit-track{transition:color .25s ease,stroke-width .25s ease}
-  .sr-hero-orbits .sr-orbit-traveller-jee{animation:sr-jee-orbit 11s linear infinite}
-  .sr-hero-orbits .sr-orbit-traveller-neet{animation:sr-neet-orbit 14s linear infinite}
-  .sr-hero-orbits .sr-orbit-traveller-eapcet{animation:sr-eapcet-orbit 17s linear infinite}
-  .sr-hero-graphic:has(.sr-orbit-motion[open]) .sr-orbit-traveller{animation-play-state:paused}
-  .sr-orbit-motion{display:block;color:#dce8f7;font-size:.75rem;margin:0 0 10px}
-  .sr-orbit-motion summary{cursor:pointer;display:list-item;width:fit-content;padding:3px 0;color:inherit;font:inherit}
-  .sr-orbit-motion summary:focus-visible{outline:2px solid #f7d79a;outline-offset:3px}
-  .sr-orbit-motion p{font-size:inherit;color:inherit;margin:3px 0 0}
- }
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(3):is(:hover,:focus-visible)) .sr-orbit-eapcet{stroke-width:2.2}
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(1):is(:hover,:focus-visible)) .sr-orbit-jee .sr-orbit-line,
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(2):is(:hover,:focus-visible)) .sr-orbit-neet .sr-orbit-line,
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(3):is(:hover,:focus-visible)) .sr-orbit-eapcet .sr-orbit-line{stroke-opacity:1}
 }
-@keyframes sr-jee-orbit{from{transform:rotate(216deg)}to{transform:rotate(576deg)}}
-@keyframes sr-neet-orbit{from{transform:rotate(42deg)}to{transform:rotate(-318deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .sr-hero-orbits .sr-orbit-line{transition:stroke-opacity .25s ease}
+ .sr-hero-orbits .sr-orbit-track{transition:stroke-width .25s ease}
+ .sr-hero-orbits .sr-orbit-traveller-jee{animation:sr-jee-orbit 12s linear infinite}
+ .sr-hero-orbits .sr-orbit-traveller-neet{animation:sr-neet-orbit 12s linear infinite}
+ .sr-hero-orbits .sr-orbit-round-jee{animation:sr-neet-orbit 12s linear infinite}
+ .sr-hero-orbits .sr-orbit-round-neet{animation:sr-jee-orbit 12s linear infinite}
+ .sr-hero-orbits .sr-orbit-traveller-eapcet{animation:sr-eapcet-orbit 17s linear infinite}
+ .sr-hero-orbits .sr-orbit-spark-right{animation:sr-spark-right 12s linear infinite}
+ .sr-hero-orbits .sr-orbit-spark-left{animation:sr-spark-left 12s linear infinite}
+}
+@keyframes sr-jee-orbit{from{transform:rotate(-63.838312deg)}to{transform:rotate(296.161688deg)}}
+@keyframes sr-neet-orbit{from{transform:rotate(63.838312deg)}to{transform:rotate(-296.161688deg)}}
 @keyframes sr-eapcet-orbit{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.sr-hero-orbits .sr-orbit-traveller{animation:none!important}.sr-orbit-motion{display:none!important}}
-@media print{.sr-orbit-motion{display:none!important}.sr-hero-orbits .sr-orbit-traveller{animation:none!important}}
+@keyframes sr-spark-right{0%,31.8%,37%,100%{opacity:0}33.333333%{opacity:.92}35%{opacity:.35}}
+@keyframes sr-spark-left{0%,81.8%,87%,100%{opacity:0}83.333333%{opacity:.92}85%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.sr-hero-orbits .sr-orbit-traveller,.sr-hero-orbits .sr-orbit-round,.sr-hero-orbits .sr-orbit-spark{animation:none!important}.sr-hero-orbits .sr-orbit-spark{opacity:0}}
+@media print{.sr-hero-orbits .sr-orbit-traveller,.sr-hero-orbits .sr-orbit-round,.sr-hero-orbits .sr-orbit-spark{animation:none!important}.sr-hero-orbits .sr-orbit-spark{opacity:0}}
 
 /* Sri Raama overview only: top-aligned, compact first fold. No fixed viewport clipping. */
 .page-institution .sr-hero{padding-block:clamp(22px,2.2vw,36px) clamp(24px,3vw,42px)!important}
@@ -251,7 +269,6 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 .sr-hero .partnership{margin:12px 0 0}
 .sr-hero-graphic{padding:clamp(16px,2vw,26px);border-radius:20px}
 .sr-hero-orbits{height:clamp(120px,11vw,160px);margin:-5px 0 0}
-.sr-orbit-motion{margin-bottom:8px}
 .sr-hero-paths{gap:6px}
 .sr-hero-paths a{display:flex;align-items:center;min-height:44px;padding:9px 12px}
 .sr-hero-stats{gap:12px;margin-top:12px;padding-top:12px}

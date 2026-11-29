@@ -185,23 +185,34 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  const firstOrbit=travellers.first();
  const before=await firstOrbit.evaluate(n=>getComputedStyle(n).transform);
  await motionTab.waitForFunction(before=>getComputedStyle(document.querySelector('.sr-orbit-traveller')).transform!==before,before);
- const controls=motionTab.locator('.sr-orbit-motion summary');await controls.click();
- assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationPlayState)),['paused','paused','paused']);
- // CSS pause may settle on the next animation frame. Wait for the actual
- // Web Animations pause transition, then compare the stable timeline.
- await travellers.evaluateAll(async nodes=>{await Promise.all(nodes.flatMap(n=>n.getAnimations()).map(a=>a.ready));});
- await firstOrbit.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
- const paused=await firstOrbit.evaluate(n=>({matrix:getComputedStyle(n).transform,time:n.getAnimations()[0].currentTime,state:n.getAnimations()[0].playState}));assert.equal(paused.state,'paused');
- await motionTab.waitForTimeout(120);
- assert.deepEqual(await firstOrbit.evaluate(n=>({matrix:getComputedStyle(n).transform,time:n.getAnimations()[0].currentTime,state:n.getAnimations()[0].playState})),paused);
- await controls.click();assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationPlayState)),['running','running','running']);
- const links=motionTab.locator('.sr-hero-paths a');const tracks=motionTab.locator('.sr-orbit-track');
- for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-track')[i]).color==='rgb(247, 215, 154)',i);assert.match(await links.nth(i).getAttribute('href'),/\/sri-rama\/programmes\//);}
- await motionTab.mouse.move(0,0);await controls.focus();await motionTab.keyboard.press('Tab');
- assert.equal(await links.first().evaluate(el=>el.matches(':focus-visible')),true);
- await motionTab.waitForFunction(()=>getComputedStyle(document.querySelector('.sr-orbit-jee')).color==='rgb(247, 215, 154)');
+ assert.equal(await motionTab.locator('.sr-orbit-motion').count(),0);
+ const links=motionTab.locator('.sr-hero-paths a'),tracks=motionTab.locator('.sr-orbit-track'),particles=motionTab.locator('.sr-orbit-particle'),sparks=motionTab.locator('.sr-orbit-spark');
+ assert.equal(await particles.count(),3);assert.equal(await sparks.count(),2);
+ assert.deepEqual(await particles.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fill)),Array(3).fill('rgb(255, 255, 255)'));
+ assert.ok(await particles.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).filter.includes('drop-shadow'))));
+ assert.deepEqual(await tracks.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color)),Array(3).fill('rgb(255, 255, 255)'));
+ for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.match(await links.nth(i).getAttribute('href'),/\/sri-rama\/programmes\//);}
+ await motionTab.mouse.move(0,0);await links.first().focus();await motionTab.keyboard.press('Tab');
+ assert.equal(await links.nth(1).evaluate(el=>el.matches(':focus-visible')),true);
+ await motionTab.waitForFunction(()=>getComputedStyle(document.querySelector('.sr-orbit-neet .sr-orbit-line')).strokeOpacity==='1');
+ // Deterministically seek all local CSS animations at the two scheduled
+ // meeting times and check actual rendered particle/spark geometry.
+ const meetings=await motionTab.locator('.sr-hero-orbits svg').evaluate(async svg=>{
+  const nodes=[...svg.querySelectorAll('.sr-orbit-traveller,.sr-orbit-round,.sr-orbit-spark')];
+  const animations=nodes.flatMap(n=>n.getAnimations());for(const a of animations)a.pause();await Promise.all(animations.map(a=>a.ready));
+  const seek=async time=>{for(const a of animations)a.currentTime=time;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));};
+  const point=(node,x=0,y=0)=>new DOMPoint(x,y).matrixTransform(node.getScreenCTM());
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const p1=svg.querySelector('.sr-orbit-jee .sr-orbit-particle'),p2=svg.querySelector('.sr-orbit-neet .sr-orbit-particle'),right=svg.querySelector('.sr-orbit-spark-right'),left=svg.querySelector('.sr-orbit-spark-left');
+  const result=[];for(const [time,spark,other] of [[4000,right,left],[10000,left,right]]){await seek(time);result.push({time,particleDistance:distance(point(p1),point(p2)),sparkDistance:distance(point(p1),point(spark)),opacity:Number(getComputedStyle(spark).opacity),otherOpacity:Number(getComputedStyle(other).opacity)});}
+  await seek(6000);const quiet=[right,left].every(n=>Number(getComputedStyle(n).opacity)===0);for(const a of animations)a.play();
+  return {result,quiet};
+ });
+ for(const x of meetings.result){assert.ok(x.particleDistance<1&&x.sparkDistance<1,'Orbit meeting geometry '+JSON.stringify(x));assert.ok(x.opacity>.85&&x.otherOpacity===0,'Spark timing '+JSON.stringify(x));}
+ assert.equal(meetings.quiet,true);
  await motionTab.emulateMedia({reducedMotion:'reduce'});
- assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);assert.equal(await controls.isVisible(),false);
+ assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);
+ assert.ok(await sparks.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).animationName==='none'&&Number(getComputedStyle(n).opacity)===0)));
  assert.equal(await motionTab.locator('.sr-hero-paths a').count(),3);
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
