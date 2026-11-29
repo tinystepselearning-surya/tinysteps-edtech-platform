@@ -143,7 +143,7 @@ test('Phase 18.7B.2: clarify assumptions and preserve selected-answer rationale 
  assert.match(shm.choices.find(c=>c.id===shm.correctId).rationale,/positive turning point/);
 });
 test('Phase 18.7B.2: exact quality screens improve without changing scored inventory',()=>{
- const a=auditAcademic();assert.equal(a.summary.questions,556);assert.equal(a.summary.lessons,180);
+ const a=auditAcademic();assert.equal(a.summary.questions,624);assert.equal(a.summary.lessons,180);
  assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.filter(q=>q.shortRationaleCount>0).length,0);
  assert.equal(a.questions.reduce((n,q)=>n+q.shortRationaleCount,0),0);
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);
