@@ -12,6 +12,7 @@ const all=validateNewDepth([{schemaVersion:1,referenceCycle:2026,questions:old},
 const units=new Map(registry.units.map(u=>[u.id,u])),chapters=new Map(registry.chapters.map(c=>[c.id,c]));
 const require=(ok,msg)=>{if(!ok)throw Error(msg)};
 export function capacityInventory(){return structuredClone(added)}
+export function capacityBatches(){return structuredClone(batches)}
 export function cumulativeDepthCount(){return all.length}
 export function capacityQuestions(subject,unitId,chapterId){
  require(['physics','chemistry','biology'].includes(subject),'Unknown subject');
