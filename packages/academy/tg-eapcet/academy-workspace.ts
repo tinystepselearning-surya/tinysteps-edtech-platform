@@ -21,11 +21,11 @@ export function academyCatalogue(stream:Stream){
  const rows=eligible.map(subject=>({subject,chapters:chapters.filter(c=>c.subject===subject).length,topics:groups.filter(g=>g.subject===subject).length,questions:groups.filter(g=>g.subject===subject).reduce((n,g)=>n+g.cards.length,0),lessons:lessons.filter(l=>l.subject===subject).length,activities:activities.filter(a=>a.subject===subject).length,quota:p.quotas[subject]}));
  return {stream,subjects:eligible,chapters,groups,lessons,activities,legacyRecall:r.legacy.recall.filter(l=>allows(l.subject)),quickFacts:r.legacy.facts.filter(f=>allows(f.subject)),rows,counts:{chapters:chapters.length,topics:groups.length,questions:groups.reduce((n,g)=>n+g.cards.length,0),lessons:lessons.length,activities:activities.length,mocks:3},referenceCycle:2026,targetCycle:2027,currentCycleVerified:false as const,publicationReady:false as const,fee:0 as const};
 }
-export function findChapters(stream:Stream,subject:Subject|'all',query:string){
- const c=academyCatalogue(stream);if(subject!=='all'&&!c.subjects.includes(subject))throw Error('Subject outside stream');
+export function filterChapters(c:ReturnType<typeof academyCatalogue>,subject:Subject|'all',query:string){if(subject!=='all'&&!c.subjects.includes(subject))throw Error('Subject outside stream');
  const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
  return c.chapters.filter(ch=>(subject==='all'||ch.subject===subject)&&terms.every(t=>[ch.title,ch.subject,...ch.concepts.map(x=>x.title),...ch.topics.map(x=>x.title)].join(' ').toLowerCase().includes(t)));
 }
+export function findChapters(stream:Stream,subject:Subject|'all',query:string){return filterChapters(academyCatalogue(stream),subject,query);}
 export function launchPractice(stream:Stream,scope:{chapterId:string}|{clauseId:string},count=10):TestConfig{
  if(!Number.isSafeInteger(count)||count<1||count>40)throw Error('Invalid practice count');
  const c=academyCatalogue(stream);

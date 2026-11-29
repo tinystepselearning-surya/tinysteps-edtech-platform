@@ -69,7 +69,7 @@ export function LearningProgress({progress,onPractice,onBookmark,onClear,streamS
  <p className="muted">History retains the latest 20 completed attempts across both streams. Trends compare practice results with different question sets, not standardised exams. Timing includes idle time.</p>
  {confirm?<div className="actions"><span>Delete local attempt history and bookmarks?</span><button className="secondary" onClick={()=>setConfirm(false)}>Cancel</button><button className="secondary" onClick={()=>{onClear();setConfirm(false)}}>Confirm clear history</button></div>:<button className="secondary" onClick={()=>setConfirm(true)}>Clear local history</button>}</section>;
 }
-export function TestCentreWorkspace({embedded=false,initialConfig,streamScope,onProgressChange}:{embedded?:boolean;initialConfig?:TestConfig;streamScope?:Stream;onProgressChange?:()=>void}={}){
+export function TestCentreWorkspace({embedded=false,initialConfig,streamScope,onProgressChange,onActiveStreamChange}:{embedded?:boolean;initialConfig?:TestConfig;streamScope?:Stream;onProgressChange?:()=>void;onActiveStreamChange?:(s:Stream|null)=>void}={}){
  const Root=embedded?'section':'main';
  const defaultForScope:TestConfig=initialConfig??{...defaultConfig,stream:streamScope??defaultConfig.stream};
  const [session,setSession]=useState<Session|null>(readTestSession),[initial,setInitial]=useState<TestConfig>(defaultForScope),[builderKey,setBuilderKey]=useState(0),[storageError,setStorageError]=useState(false);
@@ -78,7 +78,8 @@ export function TestCentreWorkspace({embedded=false,initialConfig,streamScope,on
  function persist(next:Progress){progressRef.current=next;setProgress(next);try{localStorage.setItem(progressKey,JSON.stringify(next));setProgressError('');onProgressChange?.();}catch{setProgressError('Local history storage unavailable or full. Current history is in memory only.');}}
  useEffect(()=>{if(session?.attempt.submittedAt!==null&&session){try{const next=archiveAttempt(progressRef.current,session.saved,session.plan,session.attempt);if(next!==progressRef.current)persist(next);}catch{setProgressError('Completed attempt could not be archived.');}}},[session]);
  const ref=useRef(session);
- function save(next:Session|null){ref.current=next;setSession(next);try{if(next)sessionStorage.setItem(storageKey,JSON.stringify(next.saved));else sessionStorage.removeItem(storageKey);setStorageError(false);}catch{setStorageError(true);}}
+ useEffect(()=>{onActiveStreamChange?.(session&&session.attempt.submittedAt===null?session.plan.config.stream:null);},[session,onActiveStreamChange]);
+ function save(next:Session|null){ref.current=next;setSession(next);onActiveStreamChange?.(next&&next.attempt.submittedAt===null?next.plan.config.stream:null);try{if(next)sessionStorage.setItem(storageKey,JSON.stringify(next.saved));else sessionStorage.removeItem(storageKey);setStorageError(false);}catch{setStorageError(true);}}
  const dispatch=React.useCallback((action:Action)=>{const s=ref.current;if(!s||s.attempt.submittedAt!==null)return;const at=Math.max(Date.now(),s.attempt.lastAt);const attempt=advanceAttempt(s.plan,s.attempt,action,at);if(action.type==='tick'&&attempt.submittedAt===null)return;save({...s,attempt,saved:{...s.saved,events:[...s.saved.events,{at,action}]}});},[]);
  const start=(plan:TestPlan)=>{const at=Date.now();save({plan,attempt:startAttempt(plan,at),saved:{revision:TEST_REVISION,config:plan.config,startedAt:at,events:[]}});};
  function fresh(config:TestConfig=defaultForScope){setInitial(config);setBuilderKey(k=>k+1);save(null);}
