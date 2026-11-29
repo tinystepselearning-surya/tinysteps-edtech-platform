@@ -953,8 +953,8 @@
           "rationale": "CO2 may become limiting."
         },
         {
-          "text": "Light is no longer the only limiting factor",
-          "rationale": "Another constraint can set the plateau, including carbon availability or enzyme capacity."
+          "text": "Increasing light alone no longer raises the rate under these conditions",
+          "rationale": "The plateau establishes saturation of the observed light response; additional experiments are needed to identify the specific limiting process."
         }
       ],
       "correct": 3,
