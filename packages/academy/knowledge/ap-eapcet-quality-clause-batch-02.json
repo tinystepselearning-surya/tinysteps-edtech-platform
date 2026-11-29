@@ -24,8 +24,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-021"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -38,8 +40,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-022"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -68,8 +72,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-023"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -82,8 +88,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-024"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -118,8 +126,10 @@
         9
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-025"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -135,8 +145,10 @@
         9
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-026"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -171,8 +183,10 @@
         9
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-027"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -188,8 +202,10 @@
         9
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-028"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -224,8 +240,10 @@
         13
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-029"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -241,8 +259,10 @@
         13
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-030"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -277,8 +297,10 @@
         13
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-031"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -294,8 +316,10 @@
         13
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-032"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -324,8 +348,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-033"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -338,8 +364,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-034"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -368,8 +396,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-035"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -382,8 +412,10 @@
         1
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-036"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -412,8 +444,10 @@
         5
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-037"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -426,8 +460,10 @@
         5
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-038"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -456,8 +492,10 @@
         5
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-039"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   },
@@ -470,8 +508,10 @@
         5
       ]
     },
-    "questionIds": [],
-    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "questionIds": [
+      "ap26-quality-q-040"
+    ],
+    "status": "linked-to-new-draft",
     "faculty": "pending",
     "publicationEligible": false
   }
