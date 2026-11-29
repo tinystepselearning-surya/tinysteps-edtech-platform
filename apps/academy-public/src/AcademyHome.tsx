@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import type {ReviewView} from '../../../packages/academy/site/review-routes';
 import {SiteLink} from './PublicLinks';
 import {InteractiveLab} from './InteractiveLab';
@@ -6,12 +6,13 @@ import {counts} from './public-catalogue';
 type Go=(id:ReviewView)=>void;
 const subjects=[{id:'subject-mathematics',number:'01',name:'Mathematics',description:'Patterns, functions, calculus and mathematical reasoning.',symbol:'∫',theme:'math'},{id:'subject-physics',number:'02',name:'Physics',description:'Motion, energy, fields and the laws behind them.',symbol:'ψ',theme:'physics'},{id:'subject-chemistry',number:'03',name:'Chemistry',description:'Structure, reactions, equilibrium and molecular reasoning.',symbol:'σ',theme:'chemistry'}] as const;
 export function StemPreview(){
- const [amplitude,setAmplitude]=useState(1);
+ const [amplitude,setAmplitude]=useState(1),[ready,setReady]=useState(false);
+ useEffect(()=>{setReady(true);},[]);
  const wave=Array.from({length:129},(_,i)=>{const x=i/128*4*Math.PI;return (i?'L':'M')+(18+i/128*284).toFixed(2)+' '+(80-28*amplitude*Math.sin(x)).toFixed(2);}).join(' ');
  return <div className="stem-preview"><div className="stem-preview-top"><span className="stem-status"><span aria-hidden="true"/>Interactive model</span><span>01 / WAVEFORM</span></div><h2>Explore a sine wave</h2><p>Change amplitude. Watch the vertical scale respond.</p><svg className="stem-wave" viewBox="0 0 320 160" role="img" aria-label={'Sine wave with amplitude '+amplitude}>
  <g stroke="#344a69" strokeWidth="1" fill="none">{[24,52,80,108,136].map(y=><path key={y} d={'M18 '+y+'H302'}/>)}{[18,89,160,231,302].map(x=><path key={x} d={'M'+x+' 16V144'}/>)}</g><path d="M18 80H302" stroke="#9fb5cf" strokeDasharray="4 4"/><path d={wave} fill="none" stroke="#54e6f6" strokeWidth="3" strokeLinecap="round"/><circle cx="89" cy={80-28*amplitude*Math.sin(Math.PI)} r="4" fill="#fff"/>
  <g fontSize="10" fill="#d4e3f4" fontFamily="system-ui"><text x="18" y="155">0</text><text x="152" y="155">2π</text><text x="284" y="155">4π</text></g></svg>
- <label className="stem-range">Amplitude <output>{amplitude.toFixed(1)}</output><input aria-label="Amplitude" type="range" min="0.5" max="2" step="0.5" value={amplitude} onChange={e=>setAmplitude(Number(e.target.value))}/></label><div className="stem-equation"><span>y = A sin(x)</span><span>Peak |y| = {amplitude.toFixed(1)}</span></div></div>;
+ <label className="stem-range">Amplitude <output>{amplitude.toFixed(1)}</output><input aria-label="Amplitude" disabled={!ready} type="range" min="0.5" max="2" step="0.5" value={amplitude} onChange={e=>setAmplitude(Number(e.target.value))}/></label><div className="stem-equation"><span>y = A sin(x)</span><span>Peak |y| = {amplitude.toFixed(1)}</span></div></div>;
 }
 export function SubjectDeck({go}:{go:Go}){
  return <div className="subject-deck">{subjects.map(s=><article key={s.id} className={'subject-tile subject-'+s.theme}><div className="subject-tile-top"><span className="subject-symbol" aria-hidden="true">{s.symbol}</span><span className="subject-index">FIELD / {s.number}</span></div><h3><SiteLink to={s.id} go={go}>{s.name}</SiteLink></h3><p>{s.description}</p><SiteLink to={s.id} go={go} className="subject-action">Explore {s.name} <span aria-hidden="true">↗</span></SiteLink></article>)}</div>;
