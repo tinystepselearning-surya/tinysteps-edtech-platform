@@ -24,7 +24,7 @@ test('equal-part teaching model handles extremes and rejects invalid inputs',()=
 test('unapproved STEM foundation route stays outside public release allowlist',()=>assert.equal(isPublicRoute('foundation'),false));
 test('selected chapter mappings resolve to the correct grade and official reference, not full approval',()=>{
  assert.equal(chapterMappings.length,12);assert.equal(new Set(chapterMappings.map(m=>m.lessonId)).size,12);
- for(const m of chapterMappings){assert.ok(lessonsFor(m.grade).some(l=>l.id===m.lessonId));assert.equal(m.scope,'chapter-reference-checked');assert.equal(m.source,m.grade===6?chapterSources.grade6:chapterSources.grade7);assert.ok(Number.isInteger(m.chapter)&&m.chapter>0);}
+ for(const m of chapterMappings){assert.ok(lessonsFor(m.grade).some(l=>l.id===m.lessonId));assert.equal(m.scope,m.lessonId==='stem-decimals'?'extension-reference':'chapter-reference-checked');assert.equal(m.source,m.grade===6?chapterSources.grade6:chapterSources.grade7);assert.ok(Number.isInteger(m.chapter)&&m.chapter>0);}
  assert.ok(chapterSources.grade7Part2.includes('ciet.ncert.gov.in'));
 });
 test('circuit requires both a closed switch and connected wire',()=>{
@@ -32,9 +32,9 @@ test('circuit requires both a closed switch and connected wire',()=>{
  assert.throws(()=>simpleCircuit(null,true));assert.throws(()=>simpleCircuit(true,1));
 });
 test('concept checkpoints have original non-overlapping practice items and mapped lessons',()=>{
- assert.equal(chapterChecks.length,2);const lessonIds=new Set(lessons.flatMap(l=>l.questions.map(q=>q.id)));
- const ids=chapterChecks.flatMap(c=>c.questions.map(q=>q.id));assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);
- for(const c of chapterChecks){assert.ok(lessonsFor(c.grade).some(l=>l.id===c.lessonId));assert.ok(chapterMappings.some(m=>m.lessonId===c.lessonId));for(const q of c.questions){assert.ok(!lessonIds.has(q.id));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(q.correct>=0&&q.correct<4&&q.explanation);}}
+ assert.equal(chapterChecks.length,4);const lessonIds=new Set(lessons.flatMap(l=>l.questions.map(q=>q.id)));
+ const ids=chapterChecks.flatMap(c=>c.questions.map(q=>q.id));assert.equal(ids.length,16);assert.equal(new Set(ids).size,16);
+ for(const c of chapterChecks){assert.ok(lessonsFor(c.grade).some(l=>l.id===c.lessonId));assert.ok(links.some(m=>m.lessonId===c.lessonId&&m.kind==='selected-concept'));for(const q of c.questions){assert.ok(!lessonIds.has(q.id));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(q.correct>=0&&q.correct<4&&q.explanation);}}
 });
 test('all 49 chapter slots have unique book identities and explicit source confidence',()=>{
  assert.deepEqual(books.map(b=>b.topics.length),[10,12,8,7,12]);assert.equal(chapters.length,49);assert.equal(new Set(chapters.map(c=>c.id)).size,49);
