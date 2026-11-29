@@ -1,5 +1,6 @@
 import {biologyEngine,biologyCoverage} from '../../packages/academy/neet/biology-inventory.mjs';
 import {lungVolumes,chromosomeCounts,nephronStages} from '../../packages/academy/neet/physiology-models.mjs';
+import {monohybridCross,hardyWeinberg,populationBalance} from '../../packages/academy/neet/genetics-ecology-models.mjs';
 const root=document.querySelector('#biology-library');
 const create=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
 const el=(id)=>document.getElementById(id);
@@ -51,6 +52,20 @@ function model(parent,id){
  }else if(id==='neet-bio-excretion'){
   area.append(create('h3','Follow filtrate through the nephron'),create('p','Simplified sequence; not an anatomical drawing. Select a stage to explore its function.'));
   const controls=create('div',undefined,{class:'controls'});nephronStages.forEach((stage,i)=>{const b=create('button',(i+1)+'. '+stage.label,{type:'button','aria-pressed':i===0?'true':'false'});b.addEventListener('click',()=>{for(const button of controls.children)button.setAttribute('aria-pressed',String(button===b));out.textContent=stage.detail});controls.append(b)});area.append(controls,out);out.textContent=nephronStages[0].detail;
+ }else if(id==='neet-bio-inheritance'){
+  area.append(create('h3','Monohybrid cross explorer'),create('p','Single autosomal locus, complete dominance, equal gamete viability; theoretical probabilities.'));
+  const fields=['Parent 1','Parent 2'].map((name,i)=>{const label=create('label',name,{class:'field',for:'parent-'+i}),sel=create('select',undefined,{id:'parent-'+i});for(const g of ['AA','Aa','aa'])sel.append(create('option',g,{value:g}));sel.value='Aa';label.append(sel);area.append(label);return sel});
+  const table=create('table',undefined,{'aria-label':'Punnett square',class:'punnett'});area.append(table,out);
+  function update(){const [a,b]=fields.map(x=>x.value),v=monohybridCross(a,b);table.replaceChildren();const head=create('tr');head.append(create('th','Gametes',{scope:'col'}),...[...b].map(x=>create('th',x,{scope:'col'})));const thead=create('thead');thead.append(head);table.append(thead);const tbody=create('tbody');v.cells.forEach((row,i)=>{const tr=create('tr');tr.append(create('th',a[i],{scope:'row'}),...row.map(x=>create('td',x)));tbody.append(tr)});table.append(tbody);out.textContent='AA '+v.counts.AA*25+'% · Aa '+v.counts.Aa*25+'% · aa '+v.counts.aa*25+'% · dominant phenotype '+v.dominantPhenotype*25+'%';}
+  fields.forEach(f=>f.addEventListener('change',update));update();
+ }else if(id==='neet-bio-evolution'){
+  area.append(create('h3','Hardy-Weinberg equilibrium'),create('p','Ideal two-allele locus under random mating and equilibrium assumptions; not a medical prediction.'));
+  const label=create('label','Frequency of allele a (q)',{class:'field',for:'allele-q'}),input=create('input',undefined,{id:'allele-q',type:'range',min:'0',max:'1',step:'0.01',value:'0.3'});label.append(input);area.append(label,out);
+  function update(){const v=hardyWeinberg(Number(input.value));out.textContent='p = '+v.p.toFixed(2)+' · q = '+v.q.toFixed(2)+' · AA '+(v.AA*100).toFixed(1)+'% · Aa '+(v.Aa*100).toFixed(1)+'% · aa '+(v.aa*100).toFixed(1)+'%'}input.addEventListener('input',update);update();
+ }else if(id==='neet-bio-populations'){
+  area.append(create('h3','Population balance'),create('p','An illustrative interval with births, deaths, immigration and emigration.'));
+  const fields=[['Initial population',200],['Births',30],['Deaths',20],['Immigration',8],['Emigration',3]].map(([name,v],i)=>{const label=create('label',name,{class:'field',for:'pop-'+i}),input=create('input',undefined,{id:'pop-'+i,type:'number',min:'0',max:'1000000',step:'1',value:String(v)});label.append(input);area.append(label);return input});area.append(out);
+  function update(){try{const v=populationBalance(...fields.map(f=>f.valueAsNumber));out.textContent='Final population '+v.final+' · net change '+v.netChange}catch{out.textContent='Enter valid counts with a non-negative final population.'}}fields.forEach(f=>f.addEventListener('input',update));update();
  }else return;
  parent.append(area);
 }
