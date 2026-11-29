@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {mockReadinessAudit,allocateOfflineBlueprints} from '../packages/academy/neet/mock-readiness.mjs';
+const source=readFileSync(new URL('../packages/academy/content/draft-inventory.ts',import.meta.url),'utf8');
+const files=[...source.matchAll(/import\s+\w+\s+from\s+'\.\/(.+?\.json)'/g)].map(m=>m[1]);
+if(!files.length||new Set(files).size!==files.length)throw Error('Cannot resolve shared inventory');
+const records=files.flatMap(f=>JSON.parse(readFileSync(new URL('../packages/academy/content/'+f,import.meta.url),'utf8')));
+const audit=mockReadinessAudit(records);
+const {rows,...summary}=audit;
+const requested=process.argv[2];
+const result=requested===undefined?{summary}:{summary,offlineBlueprints:allocateOfflineBlueprints(records,Number(requested))};
+console.log(JSON.stringify(result,null,2));
