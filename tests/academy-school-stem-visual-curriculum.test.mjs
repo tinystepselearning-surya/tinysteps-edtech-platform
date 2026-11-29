@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {lessonProseReviews} from '../packages/academy/content/school-stem-prose-audit.ts';
 import {lessons} from '../packages/academy/content/school-stem.ts';
 import {chapters} from '../packages/academy/content/school-stem-curriculum.ts';
 import {supplementaryChapterEvidence,reconciliationStatus,placementCautions} from '../packages/academy/content/school-stem-curriculum-evidence.ts';
@@ -40,7 +41,9 @@ test('every visual resource has distinct model assumptions and a source-level ch
 });
 test('all lesson instructional fields, chapter links and prerequisite relationships undergo structural inspection',()=>{
  const a=inspectLessonLibrary();assert.equal(a.total,150);assert.deepEqual(a.issues,[]);assert.equal(a.visuals,21);
- assert.equal(a.targetedNotes,14);assert.equal(a.manualAcceptance,'pending');
+ assert.equal(a.targetedNotes,14);assert.equal(a.proseReviewed,150);
+ assert.equal(lessonProseReviews.length,150);assert.deepEqual(new Set(lessonProseReviews.map(x=>x.lessonId)),new Set(lessons.map(x=>x.id)));
+ for(const x of lessonProseReviews)assert.ok(x.note.trim()&&x.faculty==='pending');assert.equal(a.manualAcceptance,'pending');
  for(const n of targetedLessonNotes)assert.ok(lessons.some(l=>l.id===n.lessonId),n.lessonId);
  const release=stemReleaseReadiness();assert.equal(release.eligible,false);assert.equal(release.publicRoute,false);
  assert.equal(release.gates.find(g=>g.id==='curriculum').status,'blocked');
