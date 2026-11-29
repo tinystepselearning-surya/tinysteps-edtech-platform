@@ -68,7 +68,7 @@
       "ci": [
         {
           "run": 46253588741,
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     }
