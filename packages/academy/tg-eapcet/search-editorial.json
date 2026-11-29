@@ -454,7 +454,7 @@
         "text": "After compatible pollination, a pollen tube grows toward the embryo sac. One male gamete fuses with the egg; the other participates in triple fusion."
       },
       {
-        "heading": "Worked ploidy example",
+        "heading": "Worked example",
         "text": "A haploid egg and haploid male gamete form a diploid zygote. A second haploid male gamete and two haploid polar nuclei typically form a triploid primary endosperm nucleus."
       },
       {
@@ -774,7 +774,7 @@
       },
       {
         "heading": "Worked example",
-        "text": "sin 75°=sin(45°+30°)=(√6+√2)/4 by the addition identity."
+        "text": "To evaluate sin 75°, write 75°=45°+30°. Using sin(A+B)=sin A cos B+cos A sin B gives (√6+√2)/4. The value is positive in the first quadrant."
       },
       {
         "heading": "Common mistake",
@@ -1296,7 +1296,7 @@
       },
       {
         "heading": "Worked example",
-        "text": "For x²/9−y²/16=1, c=5, foci=(±5,0), and asymptotes y=±4x/3."
+        "text": "For x²/9−y²/16=1, a=3 and b=4, so c=√(9+16)=5. The foci are (±5,0), the vertices are (±3,0), and the asymptotes are y=±4x/3."
       },
       {
         "heading": "Common mistake",
@@ -1894,7 +1894,7 @@
   },
   {
     "id": "tg-physics-13",
-    "heading": "Thermodynamics for TG EAPCET",
+    "heading": "Thermodynamics of gases for TG EAPCET Physics",
     "title": "TG EAPCET Thermodynamics | Physics Concepts and Example",
     "description": "Revise thermodynamics for TG EAPCET Physics: Can a cyclic heat engine convert all absorbed heat into work? Study a worked example and key principles.",
     "answer": "Thermodynamics tracks energy exchange through heat and work and constrains the direction and efficiency of thermal processes.",
@@ -2224,7 +2224,7 @@
       },
       {
         "heading": "Worked example",
-        "text": "A series RLC circuit has R=6 Ω, XL=8 Ω and XC=0 Ω as an ideal limiting calculation. Impedance=10 Ω; at 20 V rms current=2 A."
+        "text": "A series RLC circuit has R=6 Ω, XL=11 Ω and XC=3 Ω. The net reactance is 8 Ω, so impedance is √(36+64)=10 Ω; at 20 V rms, current is 2 A."
       },
       {
         "heading": "Common mistake",
@@ -2532,7 +2532,7 @@
   },
   {
     "id": "tg-chemistry-06",
-    "heading": "Thermodynamics for TG EAPCET",
+    "heading": "Chemical thermodynamics for TG EAPCET Chemistry",
     "title": "TG EAPCET Thermodynamics | Chemistry Concepts and Example",
     "description": "Revise thermodynamics for TG EAPCET Chemistry: Why can Hess’s law combine reaction enthalpies? Study a worked example and key principles.",
     "answer": "Chemical thermodynamics relates heat, work, enthalpy, entropy and Gibbs energy to the feasibility of chemical changes.",
@@ -3373,7 +3373,7 @@
   },
   {
     "id": "tg-botany-10",
-    "heading": "Genetics for TG EAPCET",
+    "heading": "Plant genetics and inheritance for TG EAPCET",
     "title": "TG EAPCET Genetics | Botany Concepts and Example",
     "description": "Revise genetics for TG EAPCET botany: What is incomplete dominance? Study a worked example and key relationships.",
     "answer": "Genetics explains inheritance through segregation of alleles, chromosome behaviour and recombination.",
@@ -3837,7 +3837,7 @@
   },
   {
     "id": "tg-zoology-14",
-    "heading": "Genetics for TG EAPCET",
+    "heading": "Animal genetics and inheritance for TG EAPCET",
     "title": "TG EAPCET Genetics | Zoology Concepts and Example",
     "description": "Revise genetics for TG EAPCET zoology: Why are X-linked recessive traits often observed more frequently in XY individuals? Study a worked example and key relationships.",
     "answer": "Animal genetics uses inheritance patterns, linkage, multiple alleles and chromosome behaviour to explain variation and genetic conditions.",

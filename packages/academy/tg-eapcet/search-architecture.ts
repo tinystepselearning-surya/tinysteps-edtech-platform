@@ -33,6 +33,15 @@ export function searchMetadata(id:string){
  if(e.editorialStatus!=='draft'||e.publicationReady!==false||!e.title.trim()||!e.description.trim()||!e.answer.trim()||e.sections.length<3||e.sections.some(s=>!s.heading.trim()||!s.text.trim())||!e.faqs.length||e.faqs.some(f=>!f.question.trim()||!f.answer.trim()))throw Error('Incomplete editorial page '+id);
  return {title:e.title,description:e.description,canonical:academyOrigin+r.path,robots:'noindex,nofollow',indexable:false as const,publicationReady:false as const};
 }
+// Historical references are review targets, not verified exact clause or page coverage.
+export function chapterSearchReference(id:string){
+ const chapter=registry.chapters.find(c=>c.id===id);
+ const group=clauses.chapters.find(c=>c.chapterId===id);
+ if(!chapter||!group)throw Error('Missing chapter reference '+id);
+ const references=group.anchors.map(a=>({stream:a.stream,pages:a.pages,url:clauses.sourceURLs[a.stream as keyof typeof clauses.sourceURLs]}));
+ if(!references.length||references.some(r=>!r.url||!r.pages.length))throw Error('Missing historical source target '+id);
+ return {referenceCycle:clauses.referenceCycle,exactMappingVerified:false as const,academicReview:'pending' as const,author:'Tiny Steps Academy editorial draft',references,studyTopics:group.clauses.map(c=>c.title)};
+}
 export function authoredSearchPages(){
  const routes=searchRoutes(),available=routes.filter(r=>r.status==='editorial-draft'),byId=new Map(available.map(r=>[r.id,r]));
  return available.map(r=>{
@@ -41,7 +50,7 @@ export function authoredSearchPages(){
   const related=available.filter(p=>p.id!==r.id&&(r.id==='overview'||p.parentId===r.id||p.id===r.parentId||(r.kind==='stream'&&p.kind==='subject'&&(r.id==='engineering'?['mathematics','physics','chemistry'].includes(p.id):['physics','chemistry','botany','zoology'].includes(p.id)))||(p.kind==='exam-guide'&&r.id!=='overview')));
   const breadcrumb={'@type':'BreadcrumbList',itemListElement:trail.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.heading,item:academyOrigin+p.path}))};
   const schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':m.canonical+'#webpage',url:m.canonical,name:e.heading,description:e.description,inLanguage:'en-IN',publisher:{'@type':'Organization',name:'Tiny Steps Academy',url:academyOrigin},about:{'@type':'Thing',name:'TG EAPCET'},breadcrumb:{'@id':m.canonical+'#breadcrumb'}},{...breadcrumb,'@id':m.canonical+'#breadcrumb'}]};
-  return {route:r,metadata:m,editorial:structuredClone(e),trail,related,schema,source:sourceRecord};
+  return {route:r,metadata:m,editorial:structuredClone(e),trail,related,schema,source:sourceRecord,chapterReference:r.kind==='chapter'?chapterSearchReference(r.id):null};
  });
 }
 // Evidence is planning input only, never publication authority. There is intentionally no deploy or index switch.
@@ -54,3 +63,9 @@ export function searchReleasePlan(evidence:readonly SearchEvidence[]=recordedSea
  return {mode:'OFFLINE_SEARCH_PLAN_ONLY',origin:academyOrigin,rows,authored:rows.filter(r=>r.status==='editorial-draft').length,planned:rows.length,publiclyIndexable:0,sitemapUrls:[] as string[],deployAuthorized:false,currentCycleVerified:false,publicationReady:false};
 }
 export const previewRobots='User-agent: *\nDisallow: /\n';
+
+// Integration inventory is not a public route registration or permission to index.
+export function searchIntegrationInventory(){
+ const plan=searchReleasePlan(),pages=authoredSearchPages();
+ return {mode:'PREPARATION_ONLY' as const,canonicalOrigin:academyOrigin,programmePath:prefix,authoredRoutes:pages.map(p=>({id:p.route.id,canonical:p.metadata.canonical,kind:p.route.kind,subject:p.route.subject??null,indexable:false as const,reviewStatus:'pending' as const})),unwrittenTopicRoutes:plan.rows.filter(r=>r.kind==='topic'&&r.status==='awaiting-editorial-content').length,publicSitemapUrls:plan.sitemapUrls,productionPromotionAuthorized:false as const};
+}
