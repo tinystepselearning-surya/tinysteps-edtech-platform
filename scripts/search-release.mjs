@@ -12,6 +12,8 @@ export function sitemapUrls(xml,origin){
  assert.match(xml,/<\/urlset>\s*$/);
  const urls=[...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)].map(m=>m[1].trim());
  assert.equal(urls.length,(xml.match(/<loc>/g)||[]).length,'Unexpected sitemap structure');
+ assert.equal(urls.length,(xml.match(/<url>/g)||[]).length,'Unclosed or nested URL elements');
+ assert.equal(urls.length,(xml.match(/<\/url>/g)||[]).length,'Unclosed URL elements');
  assert.ok(urls.length>0&&urls.length<=50000,'Sitemap count');
  assert.equal(new Set(urls).size,urls.length,'Duplicate URLs');
  for(const url of urls){
@@ -79,6 +81,13 @@ export function validateArtifact(site,dir,manifest,config){
  assert.ok(!(config.hosting.headers??[]).some(r=>['**','/**','/','*.html'].includes(r.source)&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\b(?:noindex|none)\b/i.test(h.value))),'Global production noindex');
  if(site==='admissions')assert.ok((config.hosting.headers??[]).some(r=>r.source==='/surya/**'&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\bnoindex\b/i.test(h.value))),'Owner portal noindex missing');
  for(const p of ['robots.txt','sitemap.xml'])assert.equal(digest(read(p)),hashes.get(p),'Manifest hash mismatch: '+p);
+ if(manifest.indexNowKeyFile){
+  const {path,sha256}=manifest.indexNowKeyFile;
+  assert.match(path,/^[a-f0-9]{64}\.txt$/,'Invalid IndexNow key filename');
+  const bytes=read(path);assert.equal(bytes.toString(),path.slice(0,-4),'Invalid key file content');
+  assert.equal(digest(bytes),sha256,'IndexNow key metadata hash mismatch');
+  assert.equal(sha256,hashes.get(path),'IndexNow key missing from manifest hashes');
+ }
  const pages=Object.fromEntries(urls.map(url=>{
   const p=pageFile(url),bytes=read(p),hash=digest(bytes);
   assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
@@ -116,7 +125,8 @@ async function cli(){
  assert.ok(['validate','live','indexnow'].includes(mode),'Usage: search-release.mjs validate|live|indexnow SITE SITE_DIR MANIFEST CONFIG REPORT [PREVIOUS_REPORT|--bootstrap] [--submit]');
  assert.ok(origins[site]&&dir&&manifestPath&&configPath&&reportPath,'Missing arguments');
  const json=p=>JSON.parse(readFileSync(p,'utf8'));
- const report=validateArtifact(site,dir,json(manifestPath),json(configPath));
+ const manifest=json(manifestPath);
+ const report=validateArtifact(site,dir,manifest,json(configPath));
  if(mode==='validate'){writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log(site+': '+Object.keys(report.urls).length+' sitemap URLs');return;}
  if(mode==='live'){await verifyLive(report,dir);writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log('Verified live '+site);return;}
  assert.ok(baseline,'Provide previous accepted report or --bootstrap explicitly');
@@ -127,9 +137,11 @@ async function cli(){
  for(const u of changes.removed){const r=await request(u);if([404,410].includes(r.status))removed.push(u);else console.warn('Removal withheld: '+u+' status '+r.status);}
  const list=[...changes.changed,...removed];
  if(!list.length){console.log('No eligible IndexNow changes');return;}
- const key=process.env.INDEXNOW_KEY;assert.match(key??'',/^[A-Za-z0-9-]{8,128}$/,'Set host-specific INDEXNOW_KEY');
+ assert.ok(manifest.indexNowKeyFile,'Build approved artifact with a provisioned IndexNow key first');
+ const key=safeRead(dir,manifest.indexNowKeyFile.path).toString();
  const keyLocation=report.origin+'/'+key+'.txt';
  const keyResponse=await request(keyLocation);assert.equal(keyResponse.status,200,'Publish host root key file first');
+ assert.match(keyResponse.headers.get('content-type')??'',/text\/plain/i,'Key file content type');
  assert.equal((await keyResponse.text()).trim(),key,'Key file mismatch');
  for(let i=0;i<list.length;i+=10000){
   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({host:new URL(report.origin).host,key,keyLocation,urlList:list.slice(i,i+10000)})});
