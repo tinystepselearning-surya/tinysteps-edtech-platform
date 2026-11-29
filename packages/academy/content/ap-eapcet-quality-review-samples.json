@@ -1,0 +1,420 @@
+[
+  {
+    "id": "ap26-original-001",
+    "expectedStem": "Find the determinant of the matrix with rows (3, 2) and (5, 4).",
+    "expectedOptions": [
+      "2",
+      "−2",
+      "22",
+      "7"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "3 × 4 − 2 × 5 = 12 − 10 = 2.",
+    "reason": "3×4−2×5=2.",
+    "optionRationales": [
+      "12−10=2.",
+      "Reversing the determinant terms gives −2.",
+      "22 adds rather than subtracts the cross products.",
+      "7 is not the cross-product difference."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-002",
+    "expectedStem": "For which value of k is the matrix with rows (k, 2) and (6, 3) singular?",
+    "expectedOptions": [
+      "2",
+      "4",
+      "6",
+      "12"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "A singular matrix has determinant zero. Thus 3k − 12 = 0, giving k = 4.",
+    "reason": "3k−12=0 gives k=4.",
+    "optionRationales": [
+      "k=2 gives −6.",
+      "k=4 gives zero.",
+      "k=6 gives 6.",
+      "k=12 gives 24."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-003",
+    "expectedStem": "A body starts with velocity 3 m/s and accelerates uniformly at 2 m/s² for 4 s. What is its final velocity?",
+    "expectedOptions": [
+      "8 m/s",
+      "9 m/s",
+      "11 m/s",
+      "14 m/s"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Use v = u + at = 3 + 2 × 4 = 11 m/s.",
+    "reason": "3+2×4=11 m/s.",
+    "optionRationales": [
+      "8 omits initial velocity.",
+      "9 is not the velocity increment plus 3.",
+      "11 includes initial velocity.",
+      "14 doubles the initial velocity contribution."
+    ],
+    "proposedConceptId": "ap26-physics-kinematics-topic-2",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-004",
+    "expectedStem": "A particle starts from rest with constant acceleration 4 m/s². How far does it travel in 3 s?",
+    "expectedOptions": [
+      "6 m",
+      "9 m",
+      "12 m",
+      "18 m"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "s = ut + ½at² = 0 + ½ × 4 × 9 = 18 m.",
+    "reason": "Integrate v=4t from 0 to 3: 2×9=18 m.",
+    "optionRationales": [
+      "6 omits the acceleration factor.",
+      "9 omits the factor 2.",
+      "12 is the final speed, not displacement.",
+      "18 is the integral of velocity."
+    ],
+    "proposedConceptId": "ap26-physics-kinematics-topic-2",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-005",
+    "expectedStem": "What is the molecular shape of NH₃?",
+    "expectedOptions": [
+      "Trigonal pyramidal",
+      "Trigonal planar",
+      "Linear",
+      "Tetrahedral"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Nitrogen has three bonding pairs and one lone pair. Four electron domains give tetrahedral electron geometry, but the three atoms form a trigonal pyramidal molecule.",
+    "reason": "Three N–H bonding pairs and one lone pair give a trigonal-pyramidal molecular shape.",
+    "optionRationales": [
+      "Correct molecular geometry.",
+      "Would require three bonds and no lone pair.",
+      "Not a two-direction geometry.",
+      "Tetrahedral is the electron-domain geometry, not molecular shape."
+    ],
+    "proposedConceptId": "ap26-chemistry-bonding-topic-2",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-006",
+    "expectedStem": "Which species has a linear molecular shape?",
+    "expectedOptions": [
+      "H₂O",
+      "CO₂",
+      "NH₃",
+      "CH₄"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "In CO₂ the carbon has two bonding domains and no lone pair; the domains arrange at 180°.",
+    "reason": "CO₂ has two electron domains about carbon, oriented 180° apart.",
+    "optionRationales": [
+      "H₂O is bent.",
+      "CO₂ is linear.",
+      "NH₃ is trigonal pyramidal.",
+      "CH₄ is tetrahedral."
+    ],
+    "proposedConceptId": "ap26-chemistry-bonding-topic-2",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-007",
+    "expectedStem": "In a typical angiosperm embryo sac, the primary endosperm nucleus is formed by the fusion of one sperm with what?",
+    "expectedOptions": [
+      "One synergid",
+      "One antipodal cell",
+      "Two polar nuclei",
+      "The egg alone"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Triple fusion combines one haploid sperm nucleus with two haploid polar nuclei, typically producing a triploid primary endosperm nucleus.",
+    "reason": "Triple fusion combines the sperm nucleus and two maternal polar nuclei (or their fused secondary nucleus).",
+    "optionRationales": [
+      "Synergids assist pollen tube entry.",
+      "Antipodal cells are not the normal fusion partner.",
+      "Two polar nuclei produce the triploid primary endosperm nucleus.",
+      "Egg fusion produces a zygote."
+    ],
+    "proposedConceptId": "ap26-botany-plant-reproduction-topic-3",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-008",
+    "expectedStem": "Which structure normally develops into a seed after fertilisation?",
+    "expectedOptions": [
+      "Anther",
+      "Stigma",
+      "Ovary wall",
+      "Ovule"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The fertilised ovule develops into a seed; the ovary typically develops into a fruit.",
+    "reason": "The ovule matures into the seed, with integuments forming seed coats.",
+    "optionRationales": [
+      "Anther produces pollen.",
+      "Stigma receives pollen.",
+      "Ovary wall generally becomes pericarp.",
+      "Ovule becomes seed."
+    ],
+    "proposedConceptId": "ap26-botany-plant-reproduction-topic-3",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-009",
+    "expectedStem": "A heart beats 75 times per minute and pumps 60 mL per beat. What is its cardiac output?",
+    "expectedOptions": [
+      "4.5 L/min",
+      "1.25 L/min",
+      "45 L/min",
+      "0.8 L/min"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Cardiac output = 75 × 60 = 4500 mL/min = 4.5 L/min.",
+    "reason": "75×60 mL/min=4500 mL/min=4.5 L/min.",
+    "optionRationales": [
+      "Correct conversion from 4500 mL/min.",
+      "Division rather than multiplication gives this number.",
+      "Tenfold conversion error.",
+      "Not heart rate multiplied by stroke volume."
+    ],
+    "proposedConceptId": "ap26-zoology-physiology-2-topic-2",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-010",
+    "expectedStem": "Which vessel carries blood from the right ventricle toward the lungs?",
+    "expectedOptions": [
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Aorta",
+      "Superior vena cava"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The pulmonary artery carries blood out of the right ventricle to the lungs for gas exchange.",
+    "reason": "Blood leaves the right ventricle through the pulmonary trunk and pulmonary arteries toward the lungs.",
+    "optionRationales": [
+      "Returns blood from lungs to left atrium.",
+      "Carries blood toward lungs.",
+      "Leaves left ventricle for systemic circulation.",
+      "Returns systemic venous blood to right atrium."
+    ],
+    "proposedConceptId": "ap26-zoology-physiology-2-topic-1",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-011",
+    "expectedStem": "What is cosh²x − sinh²x for real x?",
+    "expectedOptions": [
+      "0",
+      "−1",
+      "1",
+      "2"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Substitute the exponential definitions. The difference of squares is [(eˣ+e⁻ˣ)²−(eˣ−e⁻ˣ)²]/4 = 1.",
+    "reason": "[(eˣ+e⁻ˣ)²−(eˣ−e⁻ˣ)²]/4=1.",
+    "optionRationales": [
+      "The difference is not zero.",
+      "Reversing the subtraction gives −1.",
+      "The cross terms yield exactly 1.",
+      "An extra factor of two is incorrect."
+    ],
+    "proposedConceptId": "ap26-mathematics-hyperbolic-functions-topic-3",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-012",
+    "expectedStem": "How many atoms belong to a fully occupied conventional face-centred cubic unit cell?",
+    "expectedOptions": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Eight corner atoms contribute 8 × ⅛ = 1 and six face-centred atoms contribute 6 × ½ = 3, totalling 4.",
+    "reason": "8 corners×1/8 + 6 faces×1/2 = 4.",
+    "optionRationales": [
+      "Counts only corners.",
+      "Not the FCC count; typical BCC has two.",
+      "Counts only face contributions.",
+      "Includes corners and faces."
+    ],
+    "proposedConceptId": "ap26-chemistry-solid-state-topic-1",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-original-013",
+    "expectedStem": "Which pairing correctly identifies the normal locomotor structure of Paramecium?",
+    "expectedOptions": [
+      "Paramecium — cilia",
+      "Paramecium — tube feet",
+      "Paramecium — parapodia",
+      "Paramecium — setae"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Paramecium uses coordinated ciliary beating for movement. The other structures occur in different animal groups.",
+    "reason": "Paramecium uses rows of beating cilia for locomotion.",
+    "optionRationales": [
+      "Correct locomotor organelles.",
+      "Tube feet occur in echinoderms.",
+      "Parapodia occur in some annelids.",
+      "Setae are bristles of organisms such as annelids."
+    ],
+    "proposedConceptId": "ap26-zoology-protozoa-topic-1",
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-019",
+    "expectedStem": "Write (2x+1)/(x−1)² = A/(x−1)+B/(x−1)². Find B.",
+    "expectedOptions": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Multiply by (x−1)²: 2x+1=A(x−1)+B. Substituting x=1 gives B=3; comparison of x coefficients gives A=2.",
+    "reason": "At x=1 the identity 2x+1=A(x−1)+B reduces to B=3.",
+    "optionRationales": [
+      "Drops the repeated term.",
+      "This is A, not B.",
+      "Correct coefficient at repeated root.",
+      "Original constant is not B."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-math-014",
+    "expectedStem": "Decompose (x+3)/[(x−1)(x²+1)] over the reals.",
+    "expectedOptions": [
+      "1/(x−1)+(x+1)/(x²+1)",
+      "2/(x−1)+(−2x−1)/(x²+1)",
+      "2/(x−1)+(2x+1)/(x²+1)",
+      "1/(x−1)+(−x+2)/(x²+1)"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Set numerator x+3=A(x²+1)+(Bx+C)(x−1). At x=1, A=2. Comparing coefficients gives B=−2 and C=−1. Recombining yields x+3.",
+    "reason": "Multiply each option by (x−1)(x²+1); only option B gives x+3.",
+    "optionRationales": [
+      "Recombines to 2x².",
+      "Recombines to x+3.",
+      "Recombines to 4x²−x+1.",
+      "Recombines to 3x−1."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-021",
+    "expectedStem": "A wetland plant community fixes carbon dioxide into organic compounds. Which ecological service does this directly illustrate?",
+    "expectedOptions": [
+      "Carbon fixation",
+      "Pollination",
+      "Seed dispersal",
+      "Decomposition of litter"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Photosynthesis incorporates inorganic carbon into organic molecules. This is carbon fixation, not pollen transfer, seed movement or breakdown of litter.",
+    "reason": "Photosynthetic conversion of inorganic carbon to organic molecules is carbon fixation.",
+    "optionRationales": [
+      "Matches conversion described.",
+      "Transfer of pollen.",
+      "Movement of seeds.",
+      "Breakdown of organic litter."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-065",
+    "expectedStem": "Which alkaline-earth metal ion is a major mineral constituent of hydroxyapatite in bones and teeth?",
+    "expectedOptions": [
+      "Ca²⁺",
+      "Mg²⁺",
+      "Sr²⁺",
+      "Ba²⁺"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Hydroxyapatite has ideal formula Ca₁₀(PO₄)₆(OH)₂; calcium is its principal metal ion.",
+    "reason": "The calcium-phosphate mineral hydroxyapatite is Ca₁₀(PO₄)₆(OH)₂.",
+    "optionRationales": [
+      "Principal metal in the formula.",
+      "May substitute in small amounts; not principal.",
+      "May substitute in small amounts; not principal.",
+      "Not principal metal."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-003",
+    "expectedStem": "A particle moves along a straight track from x=2 m to x=18 m, then returns to x=6 m. The total time is 7 s. Find its average velocity.",
+    "expectedOptions": [
+      "4 m/s",
+      "−4/7 m/s",
+      "4/7 m/s",
+      "2 m/s"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Net displacement is 6−2=4 m. Average velocity is displacement divided by elapsed time, 4/7 m/s in the positive x-direction.",
+    "reason": "Net x displacement=6−2=4 m; total distance=16+12=28 m; 4/7 m/s is average velocity.",
+    "optionRationales": [
+      "Average speed, 28/7.",
+      "Incorrect sign for positive displacement.",
+      "Correct displacement divided by time.",
+      "Not net displacement divided by time."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-081",
+    "expectedStem": "A sample contains equal numbers of polymer molecules of molar masses 1000 and 3000 g/mol. Find number-average molar mass.",
+    "expectedOptions": [
+      "2000 g/mol",
+      "2500 g/mol",
+      "4000 g/mol",
+      "1500 g/mol"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Equal molecule counts give the arithmetic mean (1000+3000)/2.",
+    "reason": "Equal numbers of chains give (1000+3000)/2=2000 g/mol.",
+    "optionRationales": [
+      "Number-average.",
+      "Weight-average instead.",
+      "Sum without averaging.",
+      "Neither average."
+    ],
+    "proposedConceptId": null,
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]
