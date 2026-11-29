@@ -49,7 +49,11 @@ export function analyse(h:History,bank:Item[]){
 export function targeted(h:History,bank:Item[],limit=12){
  if(!int(limit,1,30))throw Error('Invalid targeted limit');
  const a=analyse(h,bank),seen=new Set(h.attempts.flatMap(e=>e.rows.map(q=>q.id))),missed=new Set(a.mistakes.map(q=>q.id)),weights=new Map(a.concepts.filter(c=>c.weight>0).map(c=>[c.id,c.weight])),chapters=new Set(bank.filter(q=>missed.has(q.id)).map(q=>q.chapterId).filter(Boolean));
- return bank.map(q=>{const weight=q.conceptIds.reduce((n,id)=>n+(weights.get(id)??0),0),same=!!q.chapterId&&chapters.has(q.chapterId),fresh=!seen.has(q.id);
+ const ranked=bank.map(q=>{const weight=q.conceptIds.reduce((n,id)=>n+(weights.get(id)??0),0),same=!!q.chapterId&&chapters.has(q.chapterId),fresh=!seen.has(q.id);
  const reason=fresh&&weight>0?'Unseen in retained window · matching concept':fresh&&same?'Unseen in retained window · same chapter':missed.has(q.id)?'Repeat missed question':null;
- const tier=fresh&&weight>0?3:fresh&&same?2:missed.has(q.id)?1:0;return {id:q.id,reason,tier,weight};}).filter(q=>q.tier>0).sort((a,b)=>b.tier-a.tier||b.weight-a.weight||a.id.localeCompare(b.id)).slice(0,limit);
+ const tier=fresh&&weight>0?3:fresh&&same?2:missed.has(q.id)?1:0;return {id:q.id,reason,tier,weight};}).filter(q=>q.tier>0).sort((a,b)=>b.tier-a.tier||b.weight-a.weight||a.id.localeCompare(b.id));
+ // Preserve fresh practice first, but reserve one slot for a missed-item retry when possible.
+ const selected=ranked.slice(0,limit), retry=ranked.find(q=>q.tier===1);
+ if(limit>=2&&retry&&!selected.some(q=>q.tier===1)){selected[selected.length-1]=retry;}
+ return selected;
 }

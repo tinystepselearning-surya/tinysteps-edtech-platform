@@ -30,3 +30,5 @@ test('spaced intervals, reset, due selection and validated local history',()=>{
  h=recordAttempt(h,'safe',base,[run([q],true)],draftBank);assert.deepEqual(readHistory(JSON.stringify(h),draftBank,ids),h);assert.deepEqual(readHistory('{broken',draftBank,ids),emptyHistory());assert.deepEqual(readHistory(JSON.stringify({...h,cards:[{id:'unknown',stage:1,due:base}]}),draftBank,ids),emptyHistory());
  const raw=JSON.stringify({...h,attempts:h.attempts.map(a=>({...a,secret:'not retained'}))});assert.ok(!JSON.stringify(readHistory(raw,draftBank,ids)).includes('secret'));
 });
+
+test('large fresh pool reserves a missed retry while retaining fresh priority',()=>{const h=recordAttempt(emptyHistory(),'retry-reservation',base,[run([q],false)],draftBank);const t=targeted(h,draftBank,2);assert.equal(t.length,2);assert.ok(t[0].tier>=2);assert.equal(t[1].id,q.id);assert.equal(t[1].tier,1);assert.equal(targeted(h,draftBank,1).length,1);assert.ok(targeted(h,draftBank,1)[0].tier>=2);});

@@ -668,8 +668,9 @@
       "format": "numeric",
       "stem": "Triangle vertices are A=(0,0), B=(8,0), C=(3,6). Let H be its orthocentre and G its centroid. Find 36 times |HG|².",
       "correct": "25",
-      "solution": "Find the altitude intersection by perpendicularity dot products; then calculate the centroid by averages.",
-      "calibrationStatus": "pending-independent-review"
+      "solution": "Altitude from C has equation x=3. AC has slope 2, so the altitude from B is y=−(x−8)/2. Thus H=(3,5/2). G=(11/3,2). Squared separation is (−2/3)²+(1/2)²=25/36; scaled result 25.",
+      "calibrationStatus": "pending-independent-review",
+      "alternativeSolution": "The circumcentre O=(4,7/4) follows from equal squared distances to A,B,C. Euler's vector relation H=A+B+C−2O gives H=(3,5/2). Subtract G=(11/3,2) and square to obtain 25/36."
     },
     {
       "id": "ja-complex-m-circles-21",
