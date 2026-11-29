@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/search-release.mjs'
       - 'scripts/indexnow-key.mjs'
+      - 'scripts/search-postdeploy.mjs'
       - 'tests/search-release.test.mjs'
       - 'apps/academy-public/**'
       - 'scripts/build-academy-unified-public.mjs'

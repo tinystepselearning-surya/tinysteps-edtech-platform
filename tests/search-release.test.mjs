@@ -4,6 +4,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
+import {planPostDeploy} from '../scripts/search-postdeploy.mjs';
 import {provision,writeIndexNowKey} from '../scripts/indexnow-key.mjs';
 import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta} from '../scripts/search-release.mjs';
 const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
@@ -68,4 +69,15 @@ test('owner-local keys are distinct, persistent, host scoped and never silently 
   assert.throws(()=>writeIndexNowKey('admissions',dir,env));
   assert.throws(()=>writeIndexNowKey('academy',dir,env));
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('post-deployment planning is explicit, host scoped and preserves an existing baseline',()=>{
+ const p=planPostDeploy('academy','site','manifest.json','config.json','state',['--bootstrap'],false);
+ assert.equal(p.submit,false);assert.equal(p.baseline,'--bootstrap');
+ assert.throws(()=>planPostDeploy('academy','site','manifest.json','config.json','state',[],false));
+ assert.throws(()=>planPostDeploy('academy','site','manifest.json','config.json','state',['--bootstrap'],true));
+ assert.throws(()=>planPostDeploy('english','site','manifest.json','config.json','state',[],true));
+ assert.throws(()=>planPostDeploy('academy','site','manifest.json','config.json','state',['--deploy'],true));
+ const next=planPostDeploy('admissions','site','manifest.json','config.json','state',['--submit'],true);
+ assert.equal(next.submit,true);assert.equal(next.baseline,join('state','accepted.json'));
 });
