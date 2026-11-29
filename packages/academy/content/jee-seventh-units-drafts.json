@@ -381,7 +381,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the limit of (x²−25)/(x−5) as x approaches 5.",
-      "solution": "Cancel x−5 for nearby x; limit of x+5 is 10.",
+      "solution": "For x different from 5, factor x²−25=(x−5)(x+5), so the quotient equals x+5. The limit depends on values arbitrarily close to 5, not the undefined original value at 5. Hence the limit is 5+5=10.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -402,7 +402,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find limit of sin(4x)/(2x) as x approaches zero in radians.",
-      "solution": "2 times the standard sin(4x)/(4x) limit gives 2.",
+      "solution": "Rewrite sin(4x)/(2x)=2 sin(4x)/(4x) for nonzero x. In radian measure, sin u/u tends to 1 as u tends to 0. Therefore the desired limit is 2×1=2.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -424,7 +424,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which statement holds for f(x)=|x| at zero?",
-      "solution": "The nearby values tend to zero but left and right slopes are −1 and +1.",
+      "solution": "As x approaches zero, |x| tends to zero, equal to f(0), so f is continuous there. For x below zero its slope is −1, and for x above zero its slope is +1. Since the one-sided derivatives disagree, the derivative at zero does not exist.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -432,22 +432,22 @@
           {
             "id": "choice-a",
             "text": "Neither continuous nor differentiable",
-            "rationale": "The limit equals f(0)."
+            "rationale": "The function is continuous because both one-sided limits equal its value at zero."
           },
           {
             "id": "choice-b",
             "text": "Continuous and differentiable",
-            "rationale": "Slopes differ."
+            "rationale": "The two one-sided derivatives are different, so differentiability fails."
           },
           {
             "id": "choice-c",
             "text": "Continuous but not differentiable",
-            "rationale": "Correct."
+            "rationale": "Continuity follows from the common limit, while unequal slopes prevent differentiation."
           },
           {
             "id": "choice-d",
             "text": "Differentiable but not continuous",
-            "rationale": "Differentiability implies continuity."
+            "rationale": "Differentiability at a point implies continuity there; this combination is impossible."
           }
         ]
       }
@@ -467,7 +467,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A function equals 3x+2 below x=2 and k at x=2. Find k required for left continuity.",
-      "solution": "Left limit 3×2+2=8.",
+      "solution": "Left continuity requires the limit from values smaller than 2 to equal the function value at 2. The left-hand expression 3x+2 tends to 8. Since f(2)=k, the required value is k=8; no right-hand information is needed.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -488,7 +488,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For f(x)=(3x+1)² find f′(1).",
-      "solution": "f′=6(3x+1); at 1 this is 24.",
+      "solution": "Differentiate the outer square and then multiply by the inner derivative: f′(x)=2(3x+1)×3=6(3x+1). At x=1 this becomes 6×4=24. Omitting the factor 3 would miss the chain rule.",
       "answer": {
         "type": "numeric",
         "value": "24"
@@ -509,7 +509,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find minimum value of x²−8x+19 for real x.",
-      "solution": "Complete square: (x−4)²+3; minimum 3.",
+      "solution": "Complete the square: x²−8x+19=(x−4)²+3. A real square is nonnegative, so the expression is at least 3 and reaches that value at x=4. Thus the minimum value, rather than the minimising x-coordinate, is 3.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -529,8 +529,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "A 200 N tensile force acts on area 0.0001 m². Find stress in pascals.",
-      "solution": "200/0.0001=2000000 Pa.",
+      "stem": "A 200 N axial tensile force acts uniformly on a cross-section of area 0.0001 m². Find tensile stress in pascals.",
+      "solution": "Normal tensile stress is the perpendicular tensile force divided by cross-sectional area. Use the supplied SI area 10⁻⁴ m²: stress=200/10⁻⁴=2×10⁶ Pa. The result is force per unit area, not strain.",
       "answer": {
         "type": "numeric",
         "value": "2000000"
@@ -550,8 +550,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "Find gauge pressure in Pa at depth 2 m in water of density 1000 kg/m³, g=10 m/s².",
-      "solution": "ρgh=1000×10×2=20000.",
+      "stem": "Find gauge pressure in Pa at depth 2 m below the free surface of stationary water open to the atmosphere, with density 1000 kg/m³ and g=10 m/s².",
+      "solution": "For a stationary fluid of constant density, the gauge pressure at depth h is ρgh. Substitute 1000 kg/m³, 10 m/s² and 2 m: p=20,000 Pa. Atmospheric pressure is not added because gauge pressure is requested.",
       "answer": {
         "type": "numeric",
         "value": "20000"
@@ -572,7 +572,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In steady incompressible flow, pipe area drops to one third of its initial area. Initial speed is 2 m/s. Find final speed.",
-      "solution": "Av constant gives 6 m/s.",
+      "solution": "Continuity conserves volume flow rate Av in steady incompressible flow. If A₂=A₁/3, then v₂=A₁v₁/A₂=3×2=6 m/s. The smaller cross-section requires greater mean speed to carry the same flow.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -593,7 +593,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A spherical liquid drop has γ=0.05 N/m and radius 0.001 m. Find excess internal pressure in Pa.",
-      "solution": "2γ/r=0.1/0.001=100.",
+      "solution": "For a spherical liquid drop with one liquid–gas interface, Laplace excess pressure is Δp=2γ/r. Substitution gives 2×0.05/0.001=100 Pa. The factor 4 would instead apply to the ideal thin soap bubble with two interfaces.",
       "answer": {
         "type": "numeric",
         "value": "100"
@@ -613,8 +613,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "Heat 2 kg of a material by 5 K, c=400 J/(kg K). Find heat in J, neglect losses.",
-      "solution": "mcΔT=2×400×5=4000.",
+      "stem": "Heat 2 kg of a material by 5 K with constant specific heat c=400 J/(kg K), no phase change and negligible losses. Find heat supplied in J.",
+      "solution": "With no phase change and constant specific heat, heat supplied is Q=mcΔT. The given mass is 2 kg, c=400 J/(kg K) and temperature rise is 5 K. Thus Q=2×400×5=4000 J, assuming negligible heat loss.",
       "answer": {
         "type": "numeric",
         "value": "4000"
@@ -635,7 +635,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For steady horizontal inviscid incompressible flow along a streamline, what happens to static pressure when speed increases?",
-      "solution": "Bernoulli at equal elevation gives p+½ρv² constant.",
+      "solution": "Bernoulli's equation along the stated horizontal streamline is p+ρv²/2=constant. If speed increases, the kinetic-energy density increases, so static pressure decreases. This conclusion uses the stated ideal-flow assumptions.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -643,22 +643,22 @@
           {
             "id": "choice-a",
             "text": "Increases",
-            "rationale": "Kinetic energy term increases."
+            "rationale": "An increase in both pressure and kinetic term would violate their constant sum."
           },
           {
             "id": "choice-b",
             "text": "Decreases",
-            "rationale": "Correct under stated conditions."
+            "rationale": "At equal elevation the pressure term must decrease to balance greater kinetic energy density."
           },
           {
             "id": "choice-c",
             "text": "Always unchanged",
-            "rationale": "Would require equal speeds."
+            "rationale": "With unchanged pressure the two kinetic terms would need to be equal for the stated flow."
           },
           {
             "id": "choice-d",
             "text": "Must become zero",
-            "rationale": "No such requirement."
+            "rationale": "Bernoulli requires a decrease, not any particular final absolute or gauge pressure."
           }
         ]
       }
@@ -678,7 +678,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find sulfur oxidation number in SO₄²⁻, taking oxygen as −2.",
-      "solution": "x−8=−2 gives +6.",
+      "solution": "The sum of oxidation numbers in sulfate must equal its overall charge of −2. With four oxygen atoms at −2 each, x+4(−2)=−2. Therefore sulfur has oxidation number x=+6; this is not its actual ionic charge.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -699,7 +699,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In Zn+Cu²⁺→Zn²⁺+Cu, which species is the reducing agent?",
-      "solution": "Zn loses electrons and reduces copper ions.",
+      "solution": "Zinc loses two electrons: Zn→Zn²⁺+2e⁻. Copper(II) gains those electrons: Cu²⁺+2e⁻→Cu. The electron donor is oxidised and is the reducing agent, so Zn is the answer.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -707,22 +707,22 @@
           {
             "id": "choice-a",
             "text": "Cu²⁺",
-            "rationale": "This species is reduced."
+            "rationale": "Cu²⁺ accepts electrons and acts as the oxidising agent."
           },
           {
             "id": "choice-b",
             "text": "Zn",
-            "rationale": "Correct."
+            "rationale": "Zn supplies electrons to Cu²⁺ and is itself oxidised, so it is the reducing agent."
           },
           {
             "id": "choice-c",
             "text": "Zn²⁺",
-            "rationale": "This is the oxidized product."
+            "rationale": "Zn²⁺ is the oxidation product rather than the electron-donating reactant."
           },
           {
             "id": "choice-d",
             "text": "Cu",
-            "rationale": "This is the reduced product."
+            "rationale": "Cu is the reduction product rather than the electron-donating reactant."
           }
         ]
       }
@@ -742,7 +742,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Standard reduction potentials are +0.50 V at cathode and −0.20 V at anode. Find standard cell potential.",
-      "solution": "0.50−(−0.20)=0.70 V.",
+      "solution": "Using standard reduction potentials for both electrodes, E°cell=E°cathode−E°anode=0.50−(−0.20)=+0.70 V. Subtract the anode reduction potential rather than adding it with its original sign.",
       "answer": {
         "type": "numeric",
         "value": "0.7"
@@ -762,8 +762,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "At fixed temperature and n, what happens to E when Q increases?",
-      "solution": "E=E°−RT ln Q/(nF), so E decreases.",
+      "stem": "For a fixed cell reaction at fixed positive absolute temperature and electron transfer number n, what happens to E when the positive reaction quotient Q increases?",
+      "solution": "For the same cell reaction at fixed positive absolute temperature, E=E°−(RT/nF) ln Q. As positive Q increases, ln Q increases and the subtracted term grows. The cell potential therefore decreases.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -771,22 +771,22 @@
           {
             "id": "choice-a",
             "text": "Increases",
-            "rationale": "Sign of logarithmic term is negative."
+            "rationale": "The negative coefficient of ln Q means the potential cannot increase as Q increases."
           },
           {
             "id": "choice-b",
             "text": "Decreases",
-            "rationale": "Correct."
+            "rationale": "At fixed temperature and reaction, increasing Q increases the term subtracted from E°."
           },
           {
             "id": "choice-c",
             "text": "Unchanged",
-            "rationale": "Depends on Q."
+            "rationale": "The Nernst equation explicitly makes potential composition-dependent through Q."
           },
           {
             "id": "choice-d",
             "text": "Always becomes zero",
-            "rationale": "Only at equilibrium."
+            "rationale": "E equals zero at thermodynamic equilibrium, not for every increase of Q."
           }
         ]
       }
@@ -806,7 +806,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Conductivity is 0.4 S/m at concentration 20 mol/m³. Find molar conductivity in S m²/mol.",
-      "solution": "0.4/20=0.02.",
+      "solution": "Molar conductivity is conductivity divided by amount concentration, Λm=κ/c. With κ=0.4 S/m and c=20 mol/m³, Λm=0.4/20=0.02 S m²/mol. Concentration is already in SI, so no litre conversion is needed.",
       "answer": {
         "type": "numeric",
         "value": "0.02"
@@ -827,7 +827,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Exactly 0.6 mol electrons are used to reduce Al³⁺ to Al with 100% current efficiency. Find moles of aluminium.",
-      "solution": "Three electrons per atom; 0.6/3=0.2.",
+      "solution": "Reduction of aluminium ions follows Al³⁺+3e⁻→Al. Three moles of electrons deposit one mole of aluminium. With 0.6 mol electrons and 100% current efficiency, the deposited amount is 0.6/3=0.2 mol.",
       "answer": {
         "type": "numeric",
         "value": "0.2"
