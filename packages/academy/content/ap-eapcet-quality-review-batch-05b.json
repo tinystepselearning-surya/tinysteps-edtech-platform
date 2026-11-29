@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "ap26-revision-q-054",
+    "expectedStem": "Which hydrogen transition emits the higher-energy photon: n=3 to 1 or n=3 to 2?",
+    "expectedOptions": [
+      "Neither emits",
+      "3 to 1",
+      "3 to 2",
+      "Both equal"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Bohr energy levels become more negative at lower n; the drop to n=1 is larger.",
+    "expectedChapterId": "ap26-chemistry-atomic",
+    "expectedConceptId": "ap26-chemistry-atomic-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Both transitions descend; Eγ=13.6(1/nf²−1/9), largest for nf=1.",
+    "optionRationales": [
+      "Both emit.",
+      "Correct larger energy gap.",
+      "Smaller gap.",
+      "Final energies differ."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrogen emission energy",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-055",
+    "expectedStem": "Modern periodic classification orders elements primarily by what quantity?",
+    "expectedOptions": [
+      "Neutron number",
+      "Density",
+      "Atomic number",
+      "Atomic mass"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Atomic number determines nuclear charge and electronic structure.",
+    "expectedChapterId": "ap26-chemistry-periodic",
+    "expectedConceptId": "ap26-chemistry-periodic-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Modern order uses proton count Z.",
+    "optionRationales": [
+      "Isotopes differ in neutrons.",
+      "Density not ordering variable.",
+      "Correct atomic number.",
+      "Historical mass ordering, not modern law."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Modern periodic law",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-056",
+    "expectedStem": "Which pair illustrates the classical diagonal relationship in the periodic table?",
+    "expectedOptions": [
+      "Li and Na",
+      "Be and Mg",
+      "B and C",
+      "Li and Mg"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Lithium and magnesium share selected properties despite belonging to different groups.",
+    "expectedChapterId": "ap26-chemistry-periodic",
+    "expectedConceptId": "ap26-chemistry-periodic-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Li and Mg occupy adjacent periods and groups diagonally and show selected similar properties.",
+    "optionRationales": [
+      "Same group.",
+      "Same group.",
+      "Same period.",
+      "Correct diagonal pair."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Diagonal relationship",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-057",
+    "expectedStem": "What distinguishes an ideal ionic bond from a covalent bond?",
+    "expectedOptions": [
+      "Electrostatic attraction between oppositely charged ions",
+      "Sharing a bonding electron pair only",
+      "Nuclear fusion",
+      "Metallic electron delocalization only"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Ionic bonding arises from attraction of cations and anions; covalent bonding involves electron sharing.",
+    "expectedChapterId": "ap26-chemistry-bonding",
+    "expectedConceptId": "ap26-chemistry-bonding-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Electrostatic interaction of oppositely charged ions distinguishes ideal ionic model.",
+    "optionRationales": [
+      "Correct ionic attraction.",
+      "Covalent model.",
+      "Nuclear, not chemical bonding.",
+      "Metallic model."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ideal ionic bonding",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-058",
+    "expectedStem": "A gas has PV=0.8nRT. What is its compressibility factor?",
+    "expectedOptions": [
+      "0.2",
+      "0.8",
+      "1.25",
+      "1"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Z=PV/(nRT)=0.8.",
+    "expectedChapterId": "ap26-chemistry-gases-liquids",
+    "expectedConceptId": "ap26-chemistry-gases-liquids-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Z=PV/nRT=.8.",
+    "optionRationales": [
+      "Not ratio given.",
+      "Correct ratio.",
+      "Reciprocal.",
+      "Ideal-gas value."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Compressibility factor",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-059",
+    "expectedStem": "What happens to equilibrium vapour pressure of a pure liquid as temperature increases?",
+    "expectedOptions": [
+      "It stays zero",
+      "It becomes independent of temperature",
+      "It increases",
+      "It always decreases"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "At higher temperature more molecules can escape into the vapour phase, increasing equilibrium vapour pressure.",
+    "expectedChapterId": "ap26-chemistry-gases-liquids",
+    "expectedConceptId": "ap26-chemistry-gases-liquids-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Equilibrium vapour pressure of pure liquid rises with temperature within its liquid-vapour coexistence region.",
+    "optionRationales": [
+      "Nonzero for volatile liquids.",
+      "Depends on temperature.",
+      "Correct trend.",
+      "Reverses trend."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Temperature and vapour pressure",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-060",
+    "expectedStem": "In 2H₂+O₂→2H₂O, how much water forms from 3 mol H₂ and 2 mol O₂ with complete reaction?",
+    "expectedOptions": [
+      "2 mol",
+      "4 mol",
+      "5 mol",
+      "3 mol"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Three moles H₂ require 1.5 mol O₂, so H₂ limits the reaction and gives 3 mol H₂O.",
+    "expectedChapterId": "ap26-chemistry-stoichiometry",
+    "expectedConceptId": "ap26-chemistry-stoichiometry-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "3 mol H₂ needs 1.5 mol O₂; H₂ limits and gives 3 mol water.",
+    "optionRationales": [
+      "Would require only 2 mol H₂.",
+      "Assumes O₂ limits.",
+      "Cannot add reactant mole counts directly.",
+      "Correct 1:1 hydrogen to water ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Limiting reagent",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-061",
+    "expectedStem": "A system absorbs 200 J heat and does 60 J work on surroundings. Find ΔU.",
+    "expectedOptions": [
+      "+140 J",
+      "+260 J",
+      "−140 J",
+      "−260 J"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "With work on the system negative, ΔU=q+w=200−60=140 J.",
+    "expectedChapterId": "ap26-chemistry-thermodynamics",
+    "expectedConceptId": "ap26-chemistry-thermodynamics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "ΔU=Q−W=200−60=140 J.",
+    "optionRationales": [
+      "Correct energy balance.",
+      "Adds work leaving system.",
+      "Wrong sign.",
+      "Wrong sign and sum."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "First law sign convention",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-062",
+    "expectedStem": "For N₂+3H₂⇌2NH₃ at equilibrium, which direction is favoured by compression at constant temperature?",
+    "expectedOptions": [
+      "Toward more gas molecules",
+      "Toward NH₃",
+      "Toward N₂ and H₂",
+      "Neither direction"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The product side has fewer gas molecules, so increased pressure favours it.",
+    "expectedChapterId": "ap26-chemistry-equilibrium",
+    "expectedConceptId": "ap26-chemistry-equilibrium-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "At fixed temperature, compression favours the side with fewer gas molecules, 2 versus 4.",
+    "optionRationales": [
+      "Opposite shift.",
+      "Correct ammonia side.",
+      "Reactants have four gas molecules.",
+      "Gas mole counts differ."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Compression and gas equilibrium",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-063",
+    "expectedStem": "How many neutrons does a deuterium nucleus contain?",
+    "expectedOptions": [
+      "Two",
+      "Three",
+      "One",
+      "Zero"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Deuterium is hydrogen-2, with one proton and one neutron.",
+    "expectedChapterId": "ap26-chemistry-hydrogen",
+    "expectedConceptId": "ap26-chemistry-hydrogen-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Deuterium mass number 2 minus atomic number 1 gives one neutron.",
+    "optionRationales": [
+      "Mass number, not neutron count.",
+      "Tritium has two neutrons, not three.",
+      "Correct neutron count.",
+      "Protium count."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrogen isotopes",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-064",
+    "expectedStem": "Which Group 1 metal has the smallest atomic radius?",
+    "expectedOptions": [
+      "Sodium",
+      "Potassium",
+      "Rubidium",
+      "Lithium"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Atomic radius increases down Group 1 because additional shells are occupied.",
+    "expectedChapterId": "ap26-chemistry-s-block",
+    "expectedConceptId": "ap26-chemistry-s-block-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Extra electron shells increase radius down the group; lithium is smallest among listed metals.",
+    "optionRationales": [
+      "One shell more than Li.",
+      "Larger than Na.",
+      "Larger than K.",
+      "Correct smallest listed metal."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Atomic radii of alkali metals",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-066",
+    "expectedStem": "Why is boron trichloride a Lewis acid?",
+    "expectedOptions": [
+      "It contains a free chloride ion only",
+      "Its boron centre can accept an electron pair",
+      "It donates a proton in all reactions",
+      "It has a complete octet on boron"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Boron in BCl₃ is electron deficient and can accept a lone pair.",
+    "expectedChapterId": "ap26-chemistry-boron",
+    "expectedConceptId": "ap26-chemistry-boron-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Boron has six valence-shell electrons in simple Lewis structure and can accept a pair.",
+    "optionRationales": [
+      "No free chloride in molecular BCl₃.",
+      "Correct Lewis acid criterion.",
+      "No proton in BCl₃.",
+      "Boron does not have a complete octet in simple structure."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electron deficiency of boron trichloride",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-067",
+    "expectedStem": "Which carbon oxide binds strongly to haemoglobin and impairs oxygen transport?",
+    "expectedOptions": [
+      "C₂O₃",
+      "Solid carbon",
+      "CO",
+      "CO₂"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Carbon monoxide forms carboxyhaemoglobin and reduces effective oxygen delivery.",
+    "expectedChapterId": "ap26-chemistry-carbon",
+    "expectedConceptId": "ap26-chemistry-carbon-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "CO forms carboxyhaemoglobin, reducing available oxygen transport sites.",
+    "optionRationales": [
+      "Not the relevant common oxide.",
+      "Not gaseous carbon oxide.",
+      "Correct strong haemoglobin ligand.",
+      "CO₂ is transported largely as bicarbonate and does not form carboxyhaemoglobin."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Carbon monoxide and haemoglobin",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-068",
+    "expectedStem": "What is the characteristic backbone of silicones?",
+    "expectedOptions": [
+      "Only carbon atoms",
+      "Alternating Na and Cl atoms",
+      "Only nitrogen atoms",
+      "Alternating Si and O atoms"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Silicones contain repeating siloxane Si–O–Si linkages.",
+    "expectedChapterId": "ap26-chemistry-carbon",
+    "expectedConceptId": "ap26-chemistry-carbon-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Siloxane chains contain repeating Si−O bonds with organic side groups.",
+    "optionRationales": [
+      "Carbon may occur in substituents, not backbone alone.",
+      "Not salt lattice.",
+      "Not nitrogen-only chain.",
+      "Correct Si−O backbone."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Silicone polymer backbone",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-069",
+    "expectedStem": "Which radiation is strongly absorbed by stratospheric ozone?",
+    "expectedOptions": [
+      "Ultraviolet",
+      "Radio waves",
+      "Microwaves",
+      "Visible red light only"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Ozone filters much of the harmful ultraviolet radiation from sunlight.",
+    "expectedChapterId": "ap26-chemistry-environment",
+    "expectedConceptId": "ap26-chemistry-environment-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Stratospheric ozone absorbs much UV-B and UV-C radiation.",
+    "optionRationales": [
+      "Correct spectral region.",
+      "Radio is not principal absorbed radiation here.",
+      "Microwaves are not principal absorption band here.",
+      "Not visible red only."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ozone and ultraviolet radiation",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-070",
+    "expectedStem": "What is a core aim of green chemistry?",
+    "expectedOptions": [
+      "Use hazardous reagents irrespective of alternatives",
+      "Prevent waste at its source",
+      "Treat all waste only after formation",
+      "Maximize solvent consumption"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Green chemistry designs processes to reduce waste and hazards before they arise.",
+    "expectedChapterId": "ap26-chemistry-environment",
+    "expectedConceptId": "ap26-chemistry-environment-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Green chemistry seeks to prevent pollution by designing less hazardous and less wasteful processes.",
+    "optionRationales": [
+      "Contrary to hazard reduction.",
+      "Correct prevention principle.",
+      "End-of-pipe treatment is less preferred than prevention.",
+      "Solvent reduction is often desirable."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Waste prevention in green chemistry",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-071",
+    "expectedStem": "Which method separates two miscible liquids with sufficiently different boiling points?",
+    "expectedOptions": [
+      "Magnetic separation",
+      "Decanting an insoluble solid",
+      "Simple distillation",
+      "Filtration"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Distillation exploits differences in volatility and condenses the vapour.",
+    "expectedChapterId": "ap26-chemistry-organic",
+    "expectedConceptId": "ap26-chemistry-organic-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Simple distillation can separate miscible liquids with sufficiently different volatilities.",
+    "optionRationales": [
+      "Requires differing magnetic properties.",
+      "Not applicable to miscible liquids.",
+      "Correct vaporisation/condensation method.",
+      "Does not separate dissolved miscible liquid components."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Distillation by boiling-point difference",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-072",
+    "expectedStem": "What is the product of complete catalytic hydrogenation of ethene?",
+    "expectedOptions": [
+      "Ethyne",
+      "Ethanol",
+      "Ethanal",
+      "Ethane"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Hydrogen adds across the C=C double bond, producing C₂H₆.",
+    "expectedChapterId": "ap26-chemistry-organic",
+    "expectedConceptId": "ap26-chemistry-organic-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Hydrogen adds across C=C to produce CH₃CH₃.",
+    "optionRationales": [
+      "Unsaturation would increase.",
+      "Hydration product.",
+      "Oxidised aldehyde, not addition of H₂.",
+      "Correct saturated hydrocarbon."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrogenation of ethene",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-073",
+    "expectedStem": "An ideal solution contains solvent mole fraction 0.8; pure solvent vapour pressure is 50 kPa. Solute is nonvolatile. Find solution vapour pressure.",
+    "expectedOptions": [
+      "40 kPa",
+      "50 kPa",
+      "62.5 kPa",
+      "10 kPa"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Raoult's law gives p=0.8×50=40 kPa.",
+    "expectedChapterId": "ap26-chemistry-solutions",
+    "expectedConceptId": "ap26-chemistry-solutions-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "p=xsolvent p°=.8×50=40 kPa.",
+    "optionRationales": [
+      "Correct partial vapour pressure.",
+      "Pure solvent pressure.",
+      "Divides instead of multiplying.",
+      "Pressure lowering, not final pressure."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Raoult law",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-074",
+    "expectedStem": "A charge of 1 Faraday passes through molten NaCl. How many moles of sodium can form ideally?",
+    "expectedOptions": [
+      "0.25 mol",
+      "1 mol",
+      "0.5 mol",
+      "2 mol"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Na⁺ requires one electron per atom; one mole of electrons deposits one mole of Na.",
+    "expectedChapterId": "ap26-chemistry-electro-kinetics",
+    "expectedConceptId": "ap26-chemistry-electro-kinetics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Na⁺+e⁻→Na, so 1 mol electrons yields 1 mol Na at unit efficiency.",
+    "optionRationales": [
+      "Would require four electrons per ion.",
+      "Correct 1:1 stoichiometry.",
+      "Would require two electrons per ion.",
+      "Exceeds one-electron charge balance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Faraday law for sodium",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-075",
+    "expectedStem": "What thermodynamic quantity is plotted against temperature in a standard Ellingham diagram?",
+    "expectedOptions": [
+      "Atomic mass",
+      "Ore particle radius",
+      "Standard Gibbs energy of oxidation",
+      "Electrical conductivity"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The diagram compares oxidation Gibbs energies to assess possible reduction reactions.",
+    "expectedChapterId": "ap26-chemistry-metallurgy",
+    "expectedConceptId": "ap26-chemistry-metallurgy-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Standard Gibbs energy change of oxide formation is plotted against temperature, often normalized per mole O₂.",
+    "optionRationales": [
+      "Not thermodynamic ordinate.",
+      "Not relevant ordinate.",
+      "Correct Gibbs energy.",
+      "Not conductivity."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ellingham diagram",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-076",
+    "expectedStem": "In electrolytic refining of copper, where is pure copper deposited?",
+    "expectedOptions": [
+      "Anode",
+      "Electrolyte surface only",
+      "Salt bridge",
+      "Cathode"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Cu²⁺ gains electrons at the cathode to form copper metal.",
+    "expectedChapterId": "ap26-chemistry-metallurgy",
+    "expectedConceptId": "ap26-chemistry-metallurgy-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Cu²⁺ is reduced to copper at cathode while impure anode dissolves.",
+    "optionRationales": [
+      "Copper is oxidised here.",
+      "Not electrode deposition site.",
+      "Not metal deposition electrode.",
+      "Correct reduction electrode."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electrolytic copper refining",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-077",
+    "expectedStem": "What is the oxidation state of sulfur in SO₂?",
+    "expectedOptions": [
+      "+4",
+      "+6",
+      "−2",
+      "0"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "With oxygen at −2, sulfur must be +4 for a neutral molecule.",
+    "expectedChapterId": "ap26-chemistry-p-block",
+    "expectedConceptId": "ap26-chemistry-p-block-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "x+2(−2)=0 so x=+4.",
+    "optionRationales": [
+      "Correct.",
+      "Typical SO₃ sulfur value.",
+      "Oxygen oxidation state.",
+      "Elemental sulfur value."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sulfur oxidation state in SO₂",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-078",
+    "expectedStem": "Which noble gas is well known to form stable fluorides such as XeF₂?",
+    "expectedOptions": [
+      "Argon under ordinary conditions",
+      "Xenon",
+      "Helium",
+      "Neon"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Xenon's relatively accessible valence electrons allow compounds with highly electronegative fluorine.",
+    "expectedChapterId": "ap26-chemistry-p-block",
+    "expectedConceptId": "ap26-chemistry-p-block-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Xenon forms stable fluorides including XeF₂ under suitable conditions.",
+    "optionRationales": [
+      "Argon does not ordinarily form analogous stable fluorides.",
+      "Correct xenon fluoride chemistry.",
+      "Helium is very chemically inert.",
+      "Neon is very chemically inert."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Xenon fluorides",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-079",
+    "expectedStem": "Why do many transition metals show variable oxidation states?",
+    "expectedOptions": [
+      "They cannot lose electrons",
+      "They have no d orbitals",
+      "Their ns and (n−1)d electrons can have comparable energies",
+      "All their valence electrons are in filled p shells"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Both ns and d electrons may participate in bonding, depending on the chemical environment.",
+    "expectedChapterId": "ap26-chemistry-transition",
+    "expectedConceptId": "ap26-chemistry-transition-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Comparable ns and (n−1)d orbital energies permit participation of varying electron numbers in bonding.",
+    "optionRationales": [
+      "They can lose electrons.",
+      "Transition metals possess d orbitals.",
+      "Correct comparable orbital energies.",
+      "Valence electrons not all in filled p shells."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Transition-metal oxidation states",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-080",
+    "expectedStem": "In an octahedral crystal field, which orbitals form the lower-energy set?",
+    "expectedOptions": [
+      "dz² and dx²−y²",
+      "All five are always degenerate",
+      "Only dz²",
+      "dxy, dxz, dyz"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The t₂g orbitals point between ligand axes and experience less repulsion than e_g.",
+    "expectedChapterId": "ap26-chemistry-transition",
+    "expectedConceptId": "ap26-chemistry-transition-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Ligands approach along axes, raising eg orbitals; t2g orbitals point between axes and lie lower.",
+    "optionRationales": [
+      "Higher eg set.",
+      "Degeneracy lifted.",
+      "dz² is eg.",
+      "Correct t2g set."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Octahedral crystal-field splitting",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-082",
+    "expectedStem": "Which vitamin deficiency is classically associated with scurvy?",
+    "expectedOptions": [
+      "Vitamin B₁₂",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin K"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Vitamin C supports collagen synthesis; severe deficiency causes scurvy.",
+    "expectedChapterId": "ap26-chemistry-biomolecules",
+    "expectedConceptId": "ap26-chemistry-biomolecules-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Vitamin C is required for collagen hydroxylation; deficiency causes scurvy.",
+    "optionRationales": [
+      "B12 deficiency can cause megaloblastic anaemia.",
+      "Correct vitamin.",
+      "D deficiency causes rickets/osteomalacia.",
+      "K deficiency can impair clotting."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Vitamin deficiency and scurvy",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-083",
+    "expectedStem": "Which base occurs in RNA in place of thymine?",
+    "expectedOptions": [
+      "Guanine",
+      "Cytosine",
+      "Uracil",
+      "Adenine"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "RNA usually uses uracil where DNA uses thymine.",
+    "expectedChapterId": "ap26-chemistry-biomolecules",
+    "expectedConceptId": "ap26-chemistry-biomolecules-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Typical RNA contains uracil rather than thymine.",
+    "optionRationales": [
+      "Present in both DNA and RNA.",
+      "Present in both.",
+      "Correct RNA pyrimidine.",
+      "Present in both."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "RNA nucleobases",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-084",
+    "expectedStem": "What is the general function of an antacid?",
+    "expectedOptions": [
+      "Increase blood glucose directly",
+      "Destroy all bacteria",
+      "Replace digestive enzymes",
+      "Neutralize excess gastric acid"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Antacids are bases that neutralize gastric acid; this is a chemical classification, not treatment advice.",
+    "expectedChapterId": "ap26-chemistry-everyday",
+    "expectedConceptId": "ap26-chemistry-everyday-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Antacids neutralise gastric acid by acid-base reactions.",
+    "optionRationales": [
+      "Not their direct action.",
+      "Not antibiotics.",
+      "Do not replace enzymes.",
+      "Correct neutralisation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Antacid action",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-085",
+    "expectedStem": "Why is a permitted preservative added to some foods?",
+    "expectedOptions": [
+      "To slow spoilage under specified conditions",
+      "To make all food sterile permanently",
+      "To replace every nutrient",
+      "To increase radioactive decay"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Preservatives inhibit selected spoilage processes; effectiveness depends on conditions.",
+    "expectedChapterId": "ap26-chemistry-everyday",
+    "expectedConceptId": "ap26-chemistry-everyday-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Permitted preservatives inhibit selected spoilage processes within defined conditions.",
+    "optionRationales": [
+      "Correct purpose.",
+      "Sterility not guaranteed.",
+      "Not nutrient substitutes.",
+      "No radioactive mechanism."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Food preservation",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-086",
+    "expectedStem": "What organic product forms when ethanol reacts with HBr under suitable substitution conditions?",
+    "expectedOptions": [
+      "Ethanoic acid",
+      "Bromoethane",
+      "Ethene only",
+      "Ethanal"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The protonated hydroxyl group can be replaced by bromide to yield C₂H₅Br.",
+    "expectedChapterId": "ap26-chemistry-halo",
+    "expectedConceptId": "ap26-chemistry-halo-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "HBr substitutes bromine for OH of ethanol, producing bromoethane and water.",
+    "optionRationales": [
+      "Would require oxidation.",
+      "Correct substitution product.",
+      "Dehydration product under other conditions.",
+      "Oxidation product."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Haloalkane from alcohol",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-087",
+    "expectedStem": "Why can certain chlorofluorocarbons damage stratospheric ozone?",
+    "expectedOptions": [
+      "They absorb all visible sunlight",
+      "They permanently remove nitrogen",
+      "UV releases chlorine radicals that catalyse ozone destruction",
+      "They directly produce all atmospheric oxygen"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Chlorine radicals participate in catalytic cycles converting ozone to oxygen.",
+    "expectedChapterId": "ap26-chemistry-halo",
+    "expectedConceptId": "ap26-chemistry-halo-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "UV photolysis releases chlorine radicals; catalytic cycles convert ozone to oxygen.",
+    "optionRationales": [
+      "Not the mechanism.",
+      "Does not remove atmospheric nitrogen.",
+      "Correct catalytic radical pathway.",
+      "Not direct production of all oxygen."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "CFC ozone depletion",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-088",
+    "expectedStem": "Which compound reacts with aqueous NaOH much more readily as an acid?",
+    "expectedOptions": [
+      "Ethanol",
+      "Diethyl ether",
+      "Ethane",
+      "Phenol"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Phenoxide is resonance stabilized; phenol is substantially more acidic than ethanol.",
+    "expectedChapterId": "ap26-chemistry-oxygen",
+    "expectedConceptId": "ap26-chemistry-oxygen-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Phenoxide is resonance-stabilised, making phenol acidic enough for aqueous NaOH deprotonation.",
+    "optionRationales": [
+      "Ethanol much less acidic.",
+      "No acidic O−H bond.",
+      "C−H bond very weakly acidic.",
+      "Correct phenol reaction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Phenol acidity",
+      "sourcePages": {
+        "engineering": [
+          14
+        ],
+        "agriculture-pharmacy": [
+          19
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-089",
+    "expectedStem": "Which connectivity represents an organic isocyanide?",
+    "expectedOptions": [
+      "R–N≡C",
+      "R–C≡N",
+      "R–NH₂",
+      "R–NO₂"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Isocyanides attach the organic group through nitrogen; nitriles attach through carbon.",
+    "expectedChapterId": "ap26-chemistry-nitrogen",
+    "expectedConceptId": "ap26-chemistry-nitrogen-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Organic group attaches to N in R−N≡C, conventionally represented by charge-separated resonance.",
+    "optionRationales": [
+      "Correct connectivity.",
+      "Nitrile connectivity.",
+      "Primary amine.",
+      "Nitro compound."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Isocyanide connectivity",
+      "sourcePages": {
+        "engineering": [
+          14
+        ],
+        "agriculture-pharmacy": [
+          19
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-090",
+    "expectedStem": "Which institution provides ex situ conservation for selected threatened animal species?",
+    "expectedOptions": [
+      "A natural habitat alone",
+      "A managed zoological breeding centre",
+      "An unprotected urban road",
+      "A commercial landfill"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Ex situ conservation maintains organisms outside their natural habitat under controlled management.",
+    "expectedChapterId": "ap26-zoology-diversity",
+    "expectedConceptId": "ap26-zoology-diversity-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Managed breeding outside natural habitat can support threatened species.",
+    "optionRationales": [
+      "In situ conservation.",
+      "Correct ex situ facility.",
+      "Not managed conservation.",
+      "Not conservation facility."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ex situ animal conservation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-091",
+    "expectedStem": "Which nutritional disorder is associated with severe protein deficiency and often oedema?",
+    "expectedOptions": [
+      "Night blindness",
+      "Goitre",
+      "Kwashiorkor",
+      "Scurvy"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Kwashiorkor is severe acute malnutrition characterized by nutritional oedema, among other features.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Kwashiorkor is a severe malnutrition syndrome characteristically involving oedema; pathogenesis is multifactorial.",
+    "optionRationales": [
+      "Often vitamin A deficiency.",
+      "Often iodine deficiency.",
+      "Correct oedematous malnutrition syndrome.",
+      "Vitamin C deficiency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Protein-energy malnutrition",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-092",
+    "expectedStem": "A ventricle has end-diastolic volume 120 mL and end-systolic volume 45 mL. At 80 beats/min, what is cardiac output?",
+    "expectedOptions": [
+      "0.6 L/min",
+      "60 L/min",
+      "9.6 L/min",
+      "6 L/min"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Stroke volume=120−45=75 mL. Cardiac output=80×75=6000 mL/min=6 L/min.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "SV=120−45=75 mL; CO=80×75=6000 mL/min=6 L/min.",
+    "optionRationales": [
+      "Tenfold too small.",
+      "Tenfold too large.",
+      "Uses end-diastolic volume alone.",
+      "Correct stroke volume times rate."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cardiac output from ventricular volumes",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-093",
+    "expectedStem": "Which statement best describes reproductive health education?",
+    "expectedOptions": [
+      "It includes informed decisions, prevention and access to appropriate care",
+      "It concerns only fertility treatment",
+      "It guarantees absence of every disease",
+      "It excludes consent and safety"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Reproductive health includes physical, mental and social well-being in reproductive matters.",
+    "expectedChapterId": "ap26-zoology-reproduction",
+    "expectedConceptId": "ap26-zoology-reproduction-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Education covers informed decisions, prevention and appropriate care.",
+    "optionRationales": [
+      "Correct broad scope.",
+      "Too narrow.",
+      "Cannot guarantee no disease.",
+      "Consent and safety are relevant."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Reproductive health education",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-094",
+    "expectedStem": "In normal human XX/XY inheritance, which sex chromosome is carried by a chromosomally normal mature egg?",
+    "expectedOptions": [
+      "Neither normally",
+      "X",
+      "Y",
+      "Both X and Y"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "A normal haploid egg carries one X chromosome; normal sperm carry X or Y.",
+    "expectedChapterId": "ap26-zoology-genetics",
+    "expectedConceptId": "ap26-zoology-genetics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "A chromosomally normal mature egg contains 22 autosomes and one X.",
+    "optionRationales": [
+      "Normal egg has sex chromosome.",
+      "Correct X.",
+      "Y occurs in some sperm, not normal eggs.",
+      "Normal egg haploid, not XY."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Human gamete sex chromosome",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-095",
+    "expectedStem": "How can geographic isolation contribute to speciation?",
+    "expectedOptions": [
+      "By preventing natural selection",
+      "By eliminating inherited variation",
+      "By reducing gene flow between populations",
+      "By ensuring all mutations are identical"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Reduced gene flow allows populations to diverge and potentially develop reproductive isolation.",
+    "expectedChapterId": "ap26-zoology-evolution",
+    "expectedConceptId": "ap26-zoology-evolution-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Geographic isolation can restrict gene flow, enabling divergence and potentially reproductive isolation.",
+    "optionRationales": [
+      "Selection may still act.",
+      "Inherited variation persists.",
+      "Correct reduced gene flow.",
+      "Mutations are not made identical."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Allopatric speciation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-096",
+    "expectedStem": "What property characterizes a pluripotent stem cell?",
+    "expectedOptions": [
+      "It can form only erythrocytes",
+      "It cannot divide",
+      "It necessarily forms a complete organism including placenta",
+      "It can differentiate into derivatives of all three embryonic germ layers"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Pluripotent cells can form many body cell types but are not totipotent.",
+    "expectedChapterId": "ap26-zoology-applied",
+    "expectedConceptId": "ap26-zoology-applied-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Pluripotent cells can form derivatives of all three embryonic germ layers, but not necessarily entire organism and extraembryonic tissues.",
+    "optionRationales": [
+      "Too restricted.",
+      "They can proliferate.",
+      "Describes totipotency more closely.",
+      "Correct differentiation range."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pluripotency",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-097",
+    "expectedStem": "A factory has machines A and B producing 60% and 40% of items, with defect rates 2% and 5%. Given a defective item, what is P(B)?",
+    "expectedOptions": [
+      "2/5",
+      "1/2",
+      "5/8",
+      "3/8"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The joint defective probabilities are .6×.02=.012 and .4×.05=.020. Bayes gives .020/.032=5/8.",
+    "expectedChapterId": "ap26-mathematics-probability",
+    "expectedConceptId": "ap26-mathematics-probability-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "P(B and defect)=.4×.05=.02; total=.6×.02+.02=.032; quotient=.625=5/8.",
+    "optionRationales": [
+      "Prior probability.",
+      "Not normalized result.",
+      "Correct posterior.",
+      "Posterior for A."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bayes conditional defect probability",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-098",
+    "expectedStem": "A rectangle has perimeter 40 cm. What is its maximum area?",
+    "expectedOptions": [
+      "80 cm²",
+      "120 cm²",
+      "200 cm²",
+      "100 cm²"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Let sides x and 20−x. Area=20x−x²=100−(x−10)², maximized at x=10.",
+    "expectedChapterId": "ap26-mathematics-derivative-applications",
+    "expectedConceptId": "ap26-mathematics-derivative-applications-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "With x+y=20, xy=x(20−x)=100−(x−10)²; maximum 100.",
+    "optionRationales": [
+      "Below achievable maximum.",
+      "Above bound.",
+      "Above bound.",
+      "Correct square area."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Maximum rectangle area",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-099",
+    "expectedStem": "A 2 kg block at rest slides down a frictionless track from height 5 m, then crosses a rough horizontal surface with μk=.25. Use g=10 m/s². Find stopping distance.",
+    "expectedOptions": [
+      "20 m",
+      "5 m",
+      "10 m",
+      "40 m"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The descent supplies mgh=100 J. Friction is μmg=5 N. Equate friction work to 100 J, giving 20 m.",
+    "expectedChapterId": "ap26-physics-work-energy",
+    "expectedConceptId": "ap26-physics-work-energy-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "physics",
+    "reason": "mgh=μmgd gives d=h/μ=5/.25=20 m.",
+    "optionRationales": [
+      "Correct energy dissipation balance.",
+      "Ignores friction coefficient.",
+      "Incorrect ratio.",
+      "Double required distance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Work-energy with friction",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-100",
+    "expectedStem": "A 6 μF capacitor is in series with a parallel pair of 3 μF and 9 μF. Find total capacitance.",
+    "expectedOptions": [
+      "8 μF",
+      "4 μF",
+      "18 μF",
+      "2 μF"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The parallel pair gives 12 μF. Series combination gives 6×12/(6+12)=4 μF.",
+    "expectedChapterId": "ap26-physics-capacitors",
+    "expectedConceptId": "ap26-physics-capacitors-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "physics",
+    "reason": "Parallel pair=12 μF; series with 6 gives 72/18=4 μF.",
+    "optionRationales": [
+      "Series equivalent must be less than 6.",
+      "Correct combination.",
+      "All-parallel total.",
+      "Not reciprocal sum of 6 and 12."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Mixed capacitor network",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-101",
+    "expectedStem": "Equal masses of glucose and urea dissolve separately in equal masses of water. Their molar masses are 180 and 60 g/mol. Find ratio ΔTf(urea)/ΔTf(glucose) for ideal dilute solutions.",
+    "expectedOptions": [
+      "1",
+      "9",
+      "3",
+      "1/3"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Both are nonelectrolytes. With equal solute masses, urea provides three times as many moles. Molality and freezing depression triple.",
+    "expectedChapterId": "ap26-chemistry-solutions",
+    "expectedConceptId": "ap26-chemistry-solutions-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "chemistry",
+    "reason": "Equal solute masses yield urea moles three times glucose moles; equal solvent mass implies molality ratio 3.",
+    "optionRationales": [
+      "Would require equal moles.",
+      "Squares the molar-mass ratio.",
+      "Correct inverse molar mass relation.",
+      "Inverts ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Colligative freezing depression ratio",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-102",
+    "expectedStem": "10 g of an impure CaCO₃ sample of 80% purity decomposes completely. Find CO₂ mass assuming inert impurities and molar masses 100 and 44 g/mol.",
+    "expectedOptions": [
+      "4.40 g",
+      "8.00 g",
+      "2.20 g",
+      "3.52 g"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Pure carbonate mass is 8 g, or .08 mol. CaCO₃ gives one mole CO₂ per mole; .08×44=3.52 g.",
+    "expectedChapterId": "ap26-chemistry-stoichiometry",
+    "expectedConceptId": "ap26-chemistry-stoichiometry-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "chemistry",
+    "reason": "Pure CaCO₃ mass=8 g, moles=.08; CO₂=.08×44=3.52 g.",
+    "optionRationales": [
+      "Assumes pure 10 g.",
+      "Mass of pure reactant.",
+      "Uses only 5 g CaCO₃.",
+      "Correct purity-adjusted mass."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Purity and reaction stoichiometry",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-103",
+    "expectedStem": "In AaBb×aabb, with independent assortment and complete dominance, what fraction expresses both dominant traits?",
+    "expectedOptions": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1/16"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The heterozygote produces AB, Ab, aB and ab equally; only AB gives AaBb with the tester.",
+    "expectedChapterId": "ap26-botany-inheritance",
+    "expectedConceptId": "ap26-botany-inheritance-topic-1",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "botany",
+    "reason": "Independent Aa×aa and Bb×bb yield each dominant phenotype with probability .5; product=.25.",
+    "optionRationales": [
+      "Correct joint probability.",
+      "One trait only.",
+      "Not the test-cross joint probability.",
+      "Not .5×.5."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Dihybrid test cross",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-104",
+    "expectedStem": "Why does concentrating CO₂ near Rubisco benefit a C₄ plant under hot conditions?",
+    "expectedOptions": [
+      "It converts Rubisco to nitrogenase",
+      "It reduces Rubisco oxygenation and photorespiration",
+      "It eliminates the need for ATP",
+      "It stops all stomatal gas exchange"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Higher local CO₂ favours Rubisco carboxylation relative to oxygenation, limiting photorespiration.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Elevated CO₂ near Rubisco favours carboxylation over oxygenation, suppressing photorespiration.",
+    "optionRationales": [
+      "Rubisco remains Rubisco.",
+      "Correct benefit.",
+      "C4 concentration costs extra ATP.",
+      "Gas exchange still necessary."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "C4 suppression of photorespiration",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-105",
+    "expectedStem": "Under Hardy–Weinberg assumptions, an autosomal recessive phenotype occurs in 4% of a population. What fraction are heterozygous carriers?",
+    "expectedOptions": [
+      "4%",
+      "64%",
+      "32%",
+      "16%"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "q²=.04, so q=.2 and p=.8. Carrier frequency=2pq=2×.8×.2=.32.",
+    "expectedChapterId": "ap26-zoology-evolution",
+    "expectedConceptId": "ap26-zoology-evolution-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "zoology",
+    "reason": "q²=.04, q=.2, p=.8; 2pq=.32.",
+    "optionRationales": [
+      "Recessive homozygotes.",
+      "Dominant homozygotes.",
+      "Correct heterozygotes.",
+      "Not 2pq."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hardy-Weinberg heterozygote frequency",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-106",
+    "expectedStem": "A patient has central diabetes insipidus due to inadequate ADH secretion. Which pattern is expected before treatment, assuming normal renal responsiveness?",
+    "expectedOptions": [
+      "Low urine volume with high concentration",
+      "Normal urine concentration regardless of water balance",
+      "Glucose filtration stops",
+      "Large volume of dilute urine"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Inadequate ADH reduces collecting-duct water permeability, causing increased excretion of dilute urine.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Low ADH reduces aquaporin-2 insertion, so less water is reclaimed and more dilute urine is passed.",
+    "optionRationales": [
+      "Opposite expected effect.",
+      "Not normal water handling.",
+      "Glomerular glucose filtration does not cease.",
+      "Correct polyuria with dilute urine."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "ADH deficiency in diabetes insipidus",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]
