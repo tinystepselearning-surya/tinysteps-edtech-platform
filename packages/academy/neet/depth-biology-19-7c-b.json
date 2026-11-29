@@ -8,23 +8,23 @@
       "unitId": "neet26-biology-06",
       "chapterId": "neet-bio-plant-reproduction",
       "conceptId": "neet-bio-plant-reproduction-03",
-      "stem": "Pollen from an incompatible plant lands on a receptive stigma but its tube fails to grow normally. Which mechanism can explain this?",
+      "stem": "Pollen from a genetically incompatible individual of the same flowering plant species lands on a receptive stigma, but pollen-tube growth is inhibited by the pistil. Which mechanism best explains this?",
       "choices": [
         {
-          "text": "Immediate meiosis of the ovary wall",
-          "rationale": "The recognition mechanism operates on pollen or pollen tube interaction."
+          "text": "Double fertilisation",
+          "rationale": "Double fertilisation occurs after successful pollen-tube delivery of male gametes, not during rejection on the stigma or style."
         },
         {
           "text": "Pollen–pistil recognition and self-incompatibility",
           "rationale": "Biochemical recognition can prevent incompatible fertilisation."
         },
         {
-          "text": "Conversion of pollen into a fruit",
-          "rationale": "Pollen normally delivers male gametes."
+          "text": "Apomixis",
+          "rationale": "Apomixis forms seeds without fertilisation and does not explain selective rejection of pollen."
         },
         {
-          "text": "Absence of all living cells in stigma",
-          "rationale": "A receptive stigma is living tissue."
+          "text": "Geitonogamy",
+          "rationale": "Geitonogamy describes pollen transfer between flowers of the same plant, not the biochemical recognition mechanism."
         }
       ],
       "correct": 1,
@@ -188,7 +188,7 @@
       "unitId": "neet26-biology-07",
       "chapterId": "neet-bio-inheritance",
       "conceptId": "neet-bio-inheritance-01",
-      "stem": "A tall pea plant with unknown genotype is crossed to a homozygous recessive dwarf. Half the offspring are dwarf under complete dominance. What is the tall parent's genotype?",
+      "stem": "Under a single-gene complete-dominance model (T = tall, t = dwarf), a tall pea plant is crossed with a dwarf (tt). The expected offspring ratio is 1 tall : 1 dwarf. What is the tall parent's genotype?",
       "choices": [
         {
           "text": "Homozygous dominant (TT)",
@@ -199,8 +199,8 @@
           "rationale": "The parent is described as tall."
         },
         {
-          "text": "Tt or TT equally consistent with the expected ratio",
-          "rationale": "TT would not produce dwarf offspring under the assumptions."
+          "text": "Either TT or Tt",
+          "rationale": "TT × tt produces only tall Tt offspring; it cannot give the expected 1:1 ratio."
         },
         {
           "text": "Heterozygous (Tt)",
@@ -641,20 +641,20 @@
       "stem": "Why is management of resistance important when using crops expressing insecticidal Bt proteins?",
       "choices": [
         {
-          "text": "Resistance cannot evolve in insects",
-          "rationale": "Insect populations can evolve."
+          "text": "Bt exposure causes every exposed insect to acquire resistance during its lifetime",
+          "rationale": "Population-level evolution depends on heritable differences in survival and reproduction, not universal individual acquisition."
         },
         {
-          "text": "All insects are identically susceptible to every Bt protein",
-          "rationale": "Susceptibility depends on toxin and species."
+          "text": "Bt exposure changes resistance allele frequencies only through random genetic drift",
+          "rationale": "Differential survival of susceptible and resistant insects can drive natural selection, not just random drift."
         },
         {
-          "text": "Selection can favour heritable resistance in exposed susceptible-pest populations",
+          "text": "Selection can increase the frequency of heritable resistance in exposed pest populations",
           "rationale": "Repeated differential survival can change resistance allele frequencies."
         },
         {
-          "text": "Bt crops eliminate every ecological interaction",
-          "rationale": "Crop ecosystems retain many interactions."
+          "text": "Bt exposure preferentially increases reproduction of susceptible insects",
+          "rationale": "When the toxin is effective, susceptible insects generally have lower survival than resistant insects under exposure."
         }
       ],
       "correct": 2,
