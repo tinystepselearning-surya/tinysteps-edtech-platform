@@ -212,6 +212,8 @@ const mcq={
 const priorB1=new Set(['q-refraction-critical-angle','q-matter-wave-momentum','q-bridge-resistance-observation']);
 const remaining=[fourteenthDrafts,fifteenthDrafts,sixteenthDrafts,seventeenthDrafts,eighteenthDrafts,nineteenthDrafts,twentiethDrafts,targetedGapDrafts,assessmentDepthDrafts].flat().filter(d=>d.body.kind==='question'&&!priorB1.has(d.id));
 const newItems=phase187b3Drafts;
+const phaseB3End=allDrafts.findIndex(d=>d.id===newItems[0].id)+newItems.length;
+const phaseB3Catalogue=allDrafts.slice(0,phaseB3End);
 test('Phase 18.7B.3 checks remaining 183 legacy keys plus 12 new concept items',()=>{
  assert.equal(remaining.length,183);assert.equal(newItems.length,12);
  const items=[...remaining,...newItems];
@@ -222,7 +224,7 @@ test('Phase 18.7B.3 checks remaining 183 legacy keys plus 12 new concept items',
  else assert.equal(a.choices.find(c=>c.id===a.correctId).text,mcq[d.id],d.id);}
 });
 test('targeted depth expansion resolves exactly 12 prior single-question concepts',()=>{
- const prefix=allDrafts.slice(0,-newItems.length),before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,allDrafts);
+ const prefix=phaseB3Catalogue.slice(0,-newItems.length),before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,phaseB3Catalogue);
  assert.equal(before.total.total,459);assert.equal(after.total.total,471);
  assert.equal(before.concepts.filter(c=>c.total===1).length,46);
  assert.equal(after.concepts.filter(c=>c.total===1).length,34);
@@ -234,17 +236,17 @@ test('targeted depth expansion resolves exactly 12 prior single-question concept
  for(const d of newItems)assert.ok(pathways.some(p=>p.practice.some(g=>g.questionIds.includes(d.id))),d.id);
 });
 test('catalogue-wide length screens clear without academic certification or new lesson counts',()=>{
- const a=auditAcademic();assert.equal(a.summary.questions,471);assert.equal(a.summary.lessons,180);
+ const a=auditAcademic();assert.equal(a.summary.questions,556);assert.equal(a.summary.lessons,180);
  assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.reduce((s,q)=>s+q.shortRationaleCount,0),0);
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);
- assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.priority.singleQuestionConcepts.length,34);
+ assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.priority.singleQuestionConcepts.length,0);
  assert.equal(a.facultyApproved,false);assert.equal(a.currentCycleVerified,false);assert.equal(a.publicationReady,false);
 });
 
-test('all 471 active question IDs are partitioned by the documented expected-answer suites',()=>{
+test('all 471 Phase 18.7B.3 question IDs are partitioned by the documented expected-answer suites',()=>{
  const prior=[initialDrafts,openingDrafts,secondDrafts,thirdDrafts,fourthDrafts,fifthDrafts,sixthDrafts,seventhDrafts,eighthDrafts,ninthDrafts,tenthDrafts,eleventhDrafts,twelfthDrafts,thirteenthDrafts,phase183Drafts].flat().filter(d=>d.body.kind==='question').map(d=>d.id).concat([...priorB1]);
  assert.equal(prior.length,276);
  const covered=[...prior,...remaining.map(d=>d.id),...newItems.map(d=>d.id)];
  assert.equal(covered.length,471);assert.equal(new Set(covered).size,471);
- assert.deepEqual(covered.sort(),allDrafts.filter(d=>d.body.kind==='question').map(d=>d.id).sort());
+ assert.deepEqual(covered.sort(),phaseB3Catalogue.filter(d=>d.body.kind==='question').map(d=>d.id).sort());
 });
