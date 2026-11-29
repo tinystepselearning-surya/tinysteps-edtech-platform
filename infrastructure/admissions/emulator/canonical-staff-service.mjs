@@ -1671,7 +1671,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
     }
    }
    const result=applicationResult(next);
-   tx.create(ref(applicationHistory,evidenceId),{...guidanceScope(a,input,scopeKey),evidenceId,applicationDraftId:v.applicationDraftId,admissionCaseId:w.admissionCaseId,action:act,previous:{state:v.state,revision:v.revision,recommendationId:v.recommendationId,readinessId:v.readinessId,snapshot:v.snapshot,information:v.information??null,eligibilityDecision:v.eligibilityDecision??null},resultRevision:next.revision,actorPersonId:a.personId,recordedAt:new Date(),actualEligibility:false});
+   tx.create(ref(applicationHistory,evidenceId),{...guidanceScope(a,input,scopeKey),evidenceId,applicationDraftId:v.applicationDraftId,admissionCaseId:w.admissionCaseId,action:act,previous:{state:v.state,revision:v.revision,recommendationId:v.recommendationId,readinessId:v.readinessId,snapshot:v.snapshot,information:v.information??null,eligibilityDecision:v.eligibilityDecision??null},actionData:d,resultState:next.state,resultRevision:next.revision,actorPersonId:a.personId,recordedAt:new Date(),actualEligibility:false});
    tx.set(ref(applicationDrafts,v.applicationDraftId),next);tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,v.applicationDraftId,'admissions-review-application-'+act,auditId);return result;
   });
  }
@@ -1682,7 +1682,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    await applicationRecord(tx,a,input,w,input.applicationDraftId);
    let q=db.collection(applicationHistory).where('scopeKey','==',scopeKey).where('applicationDraftId','==',input.applicationDraftId).orderBy('__name__');
    if(input.after){const e=await get(tx,applicationHistory,input.after);need(e?.evidenceId===input.after&&crmScope(e,a,input)&&e.applicationDraftId===input.applicationDraftId&&e.admissionCaseId===w.admissionCaseId);q=q.startAfter(ref(applicationHistory,input.after));}
-   const page=await tx.get(q.limit(input.limit+1)),records=page.docs.slice(0,input.limit).map(row=>{const e=row.data();need(e.evidenceId===row.id&&crmScope(e,a,input)&&e.applicationDraftId===input.applicationDraftId&&e.admissionCaseId===w.admissionCaseId&&e.actualEligibility===false);return {evidenceId:e.evidenceId,action:e.action,previousState:e.previous.state,previousRevision:e.previous.revision,resultRevision:e.resultRevision,recordedAt:e.recordedAt.toDate().toISOString(),actualEligibility:false};});
+   const page=await tx.get(q.limit(input.limit+1)),records=page.docs.slice(0,input.limit).map(row=>{const e=row.data();need(e.evidenceId===row.id&&crmScope(e,a,input)&&e.applicationDraftId===input.applicationDraftId&&e.admissionCaseId===w.admissionCaseId&&e.actualEligibility===false);return {evidenceId:e.evidenceId,action:e.action,previousState:e.previous.state,previousRevision:e.previous.revision,resultState:e.resultState,resultRevision:e.resultRevision,decision:e.action==='review-eligibility'?e.actionData.decision:null,withdrawalReason:e.action==='withdraw'?e.actionData.reason:null,recordedAt:e.recordedAt.toDate().toISOString(),actualEligibility:false};});
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
