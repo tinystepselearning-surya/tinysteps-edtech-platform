@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sizeMetrics} from './academy-seo-metrics.mjs';
 import {publicRoutes,publicMetadata,publicSitemap,publicRobots} from '../packages/academy/site/public-routes.ts';
-import {reviewRouteFile} from '../packages/academy/site/review-routes.ts';
+import {reviewRouteFile,routeFor} from '../packages/academy/site/review-routes.ts';
 const origin='http://127.0.0.1:5094';
 const {chromium}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
 const rows=[];let homepageAssets=[];
@@ -47,6 +47,17 @@ try{
  await bank.getByLabel('Bank subject').selectOption('physics');assert.match(await bank.getByRole('status').innerText(),/234 matching questions/);await bank.getByRole('button',{name:'Reset filters'}).click();assert.match(await bank.getByRole('status').innerText(),/628 matching questions/);await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();
  const practice=page.getByRole('region',{name:'Practice assessment lab'});await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByText(/Saved 0 responses/).waitFor();
+ const single=practice.getByRole('button',{name:'One question at a time',exact:true});await single.click();assert.equal(await single.getAttribute('aria-pressed'),'true');
+ assert.equal(await practice.locator('.practice-problem:visible').count(),1);
+ await practice.getByLabel('Jump to question').selectOption('1');await practice.getByText('Question 2 of 5',{exact:true}).waitFor();
+ const visibleProblem=practice.locator('.practice-problem:visible');const radio=visibleProblem.locator('input[type=radio]').first();
+ if(await radio.count()){await radio.check();}else{await visibleProblem.getByLabel('Numerical response').fill('2');await visibleProblem.getByRole('button',{name:'Save numerical response'}).click();}
+ await practice.getByText(/Saved 1 responses/).waitFor();
+ await practice.getByRole('button',{name:'Previous question',exact:true}).click();await practice.getByRole('button',{name:'Next question',exact:true}).click();await practice.getByText(/Saved 1 responses/).waitFor();
+ await visibleProblem.getByRole('button',{name:'Clear response',exact:true}).click();await practice.getByText(/Saved 0 responses/).waitFor();
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Focused practice mobile overflow');await visibleProblem.scrollIntoViewIfNeeded();await page.screenshot({path:'release-evidence/academy-public-visuals/focused-practice-mobile.png',fullPage:false,animations:'disabled'});
+ await page.setViewportSize({width:1440,height:900});await single.click();assert.equal(await practice.locator('.practice-problem:visible').count(),5);
+
  const focus=page.getByRole('button',{name:'Focus mode',exact:true});await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'true');await practice.getByText(/Saved 0 responses/).waitFor();await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'false');
  // Navigate away during a live attempt; the practice component must not be remounted.
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'JEE Main',exact:true}).click();
@@ -62,7 +73,7 @@ try{
  await page.goBack();await practice.getByRole('button',{name:'Submit sample practice'}).waitFor();
  await practice.getByRole('button',{name:'Submit sample practice'}).click();assert.match(await practice.getByRole('region',{name:'Practice result'}).innerText(),/Score: 0 \/ 20/);
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'My learning'}).click();await page.getByRole('heading',{name:'My learning and revision',level:1}).waitFor();
- assert.match(await page.getByRole('region',{name:'Student performance workspace'}).innerText(),/1\s*Completed sessions/);
+ assert.match(await page.getByRole('region',{name:'Student performance workspace'}).innerText(),/1\s*Completed sessions/);await page.getByRole('region',{name:'Suggested study action'}).getByRole('button',{name:'Start targeted revision'}).waitFor();assert.ok(await page.locator('.student-outcome-bar').count()>0);await page.screenshot({path:'release-evidence/academy-public-visuals/learning-dashboard-desktop.png',fullPage:false,animations:'disabled'});
  await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('heading',{name:'Electrostatics',level:1,exact:true}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());
  await page.screenshot({path:'release-evidence/academy-public-visuals/chapter-desktop.png',fullPage:true,animations:'disabled'});
  const jump=page.getByRole('navigation',{name:'Chapter sections'});await jump.getByRole('button',{name:'Formulas'}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-formulas');
@@ -89,22 +100,23 @@ try{
  await page.goto(origin+'/jee-main/test-centre/');const testCentre=page.getByRole('region',{name:'Timed test centre',exact:true});await testCentre.getByRole('heading',{name:'Timed test centre',level:1}).waitFor();await testCentre.getByLabel('Test chapter').selectOption('jm26-mathematics-01');await testCentre.getByLabel('Maximum questions').selectOption('5');await testCentre.getByLabel('Difficulty distribution').selectOption('balanced');const chapterBlueprint=testCentre.getByRole('region',{name:'Assessment blueprint'});await chapterBlueprint.getByText(/mapped concepts represented/).waitFor();assert.match(await chapterBlueprint.innerText(),/foundation: 2.*application: 2.*challenge: 1/s);assert.ok(await testCentre.getByRole('button',{name:'Start timed test'}).isEnabled());await testCentre.getByLabel('Test format').selectOption('paper-1');const paper=testCentre.getByRole('region',{name:'Paper pattern blueprint'});await paper.getByRole('heading',{name:'Mapped chapter coverage'}).waitFor();assert.match(await paper.innerText(),/mathematics: \d+\/14 mapped chapters/);assert.match(await paper.innerText(),/physics: \d+\/20 mapped chapters/);assert.match(await paper.innerText(),/chemistry: \d+\/20 mapped chapters/);assert.match(await testCentre.innerText(),/75 questions · 180 minutes · maximum 300 marks/);assert.ok(await testCentre.getByRole('button',{name:'Start timed test'}).isEnabled());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Paper blueprint mobile overflow');await page.screenshot({path:'release-evidence/academy-public-visuals/paper-blueprint-mobile.png',fullPage:true,animations:'disabled'});
 
  // Check keyboard and reflow on the programme, directory and timed workspace.
- await page.goto(origin+'/jee-main/');await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();
+ await page.goto(origin+routeFor('jee').path);await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();
  await page.keyboard.press('Tab');await page.getByRole('link',{name:'Skip to content'}).focus();await page.keyboard.press('Enter');
  assert.equal(await page.evaluate(()=>document.activeElement?.id),'academy-main');
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Programme overflow at '+width);}
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:'release-evidence/academy-public-visuals/jee-programme-mobile.png',fullPage:true,animations:'disabled'});
  const nav=page.getByRole('navigation',{name:'Academy website navigation'});await nav.getByRole('link',{name:'Study materials',exact:true}).click();
  const directory=page.getByRole('region',{name:'Study material directory'});await directory.getByRole('status').waitFor();assert.match(await directory.getByRole('status').innerText(),/54 matching chapters/);
- await directory.getByLabel('Study subject').selectOption('physics');await directory.getByLabel('Search chapters or concepts').fill('electrostatics');assert.match(await directory.getByRole('status').innerText(),/1 matching chapters/);
- const card=directory.locator('.directory-card');await card.getByText(/Explore \d+ lessons/).click();assert.ok(await card.locator('details[open] button').first().isVisible());
+ await directory.getByLabel('Study subject').selectOption('physics');await directory.getByLabel('Search chapters or concepts').fill('electrostatics');
+ const card=directory.locator('.directory-card').filter({has:directory.getByRole('heading',{name:'Electrostatics',exact:true})});await card.waitFor();await card.getByText(/Explore \d+ lessons/).click();assert.ok(await card.locator('details[open] button').first().isVisible());
  await page.screenshot({path:'release-evidence/academy-public-visuals/directory-mobile.png',fullPage:false,animations:'disabled'});
  await directory.getByRole('button',{name:'Reset filters'}).click();assert.match(await directory.getByRole('status').innerText(),/54 matching chapters/);
+ await page.goto(origin+routeFor('subject-physics').path);await page.locator('[aria-label="Subject resource inventory"]').waitFor();assert.match(await page.locator('[aria-label="Subject resource inventory"]').innerText(),/234\s*Unique questions/);for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Subject overflow '+width);}await page.screenshot({path:'release-evidence/academy-public-visuals/physics-subject-desktop.png',fullPage:false,animations:'disabled'});await page.setViewportSize({width:390,height:844});await page.goto(origin+'/jee-main/physics/electrostatics/');await page.locator('[aria-label="Chapter resource inventory"]').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Chapter mobile overflow');await page.screenshot({path:'release-evidence/academy-public-visuals/chapter-inventory-mobile.png',fullPage:false,animations:'disabled'});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Directory mobile overflow');
  await nav.getByRole('link',{name:'Timed tests',exact:true}).click();const exam=page.getByRole('region',{name:'Timed test centre',exact:true});await exam.getByLabel('Test format').selectOption('paper-1');await exam.getByRole('button',{name:'Start timed test'}).click();
  await exam.getByRole('button',{name:/^Question 21,/}).click();await exam.getByLabel('Numerical answer').fill('2');await exam.getByRole('button',{name:'Save numerical answer'}).click();
  await exam.getByText('Saved answer: 2',{exact:true}).waitFor();await exam.getByRole('button',{name:'Mark for review',exact:true}).click();
- assert.equal(await exam.getByRole('button',{name:'Question 21, answered, marked for review'}).getAttribute('data-answered'),'true');
+ assert.equal(await exam.getByRole('button',{name:'Question 21, answered, marked for review'}).getAttribute('data-answered'),'true');await exam.getByLabel('Question navigation filter').selectOption('marked');assert.equal(await exam.locator('.test-numbers button:visible').count(),1);await exam.getByLabel('Question navigation filter').selectOption('unanswered');assert.equal(await exam.locator('.test-numbers button:visible').count(),74);await exam.getByLabel('Question navigation filter').selectOption('all');assert.equal(await exam.locator('.test-numbers button:visible').count(),75);
  await page.screenshot({path:'release-evidence/academy-public-visuals/exam-active-mobile.png',fullPage:false,animations:'disabled'});
  await nav.getByRole('link',{name:'JEE Main',exact:true}).click();const resume=page.getByRole('complementary',{name:'Active assessment'}).getByRole('link',{name:'Resume timed test',exact:true});await resume.click();
  await exam.getByText('Saved answer: 2',{exact:true}).waitFor();assert.match(await exam.innerText(),/Answered 1 \/ 75/);
