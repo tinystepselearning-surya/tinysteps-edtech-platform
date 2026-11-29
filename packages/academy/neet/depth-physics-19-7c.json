@@ -996,7 +996,7 @@
       "stem": "In the Bohr model of hydrogen, how does orbital radius at n=3 compare with n=1?",
       "choices": [
         {
-          "text": "Three times larger",
+          "text": "Three times as large",
           "rationale": "Radius depends on n², not n."
         },
         {
@@ -1004,7 +1004,7 @@
           "rationale": "Radius increases with n."
         },
         {
-          "text": "Nine times larger",
+          "text": "Nine times as large",
           "rationale": "rₙ=n²a₀."
         },
         {
