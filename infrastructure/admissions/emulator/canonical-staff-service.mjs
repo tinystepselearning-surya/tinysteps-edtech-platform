@@ -1,6 +1,7 @@
 // P05.7: production-shaped canonical experiment, isolated emulator only.
 import {createHash,randomUUID,randomBytes,timingSafeEqual} from 'node:crypto';
 import {assertEmulatorEnvironment,projectId} from './staff-service.mjs';
+import {roleDefinitions,isBranchRole,validRoleFunnel,candidateCommands} from '../../../scripts/admissions-review/staff-role-policy.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
 const need=x=>{if(!x)throw Error('Staff operation unavailable');};
@@ -347,7 +348,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   const t=await tokenClaims(token);need(exact(input,['personId'])&&uuid(input.personId));
   return db.runTransaction(async tx=>{
    const {a,v}=await activationContext(tx,t,input.personId);
-   need(['enable-pending','active-no-role','revoke-pending','revoked'].includes(v.state));
+   need(['enable-pending','active-no-role','revoke-pending','revoked','restored-disabled','archived'].includes(v.state));
    const l=await get(tx,reviewCollections.link,input.personId);
    need(l?.personId===input.personId&&sameScope(l,a)&&l.revision===v.revision);
    return {personId:input.personId,state:v.state,revision:v.revision,operationId:v.operationId,businessAccess:false,productionAuthorized:false};
@@ -413,5 +414,103 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {personId:input.personId,state:'revoked',revision:next,loginEnabled:false,businessAccess:false,productionAuthorized:false};
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation});
+ // P05.11: terminal/disabled profile changes; no second provider enable.
+ async function retainedTarget(tx,a,personId){
+  need(uuid(personId)&&personId!==a.personId);
+  const l=await get(tx,reviewCollections.link,personId);
+  need(l?.personId===personId&&l.kind==='ordinary-review-staff'&&sameScope(l,a)&&revision(l.revision)&&['authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(l[k]))&&new Set([personId,l.authIdentityId,l.organisationMembershipId,l.tenantMembershipId]).size===4);
+  const [p,i,m,t]=await Promise.all([get(tx,'people',personId),get(tx,'authIdentities',l.authIdentityId),get(tx,'organisationMemberships',l.organisationMembershipId),get(tx,'tenantMemberships',l.tenantMembershipId)]);
+  need(p?.personId===personId&&p.kind==='adult'&&i?.authIdentityId===l.authIdentityId&&i.personId===personId&&i.provider==='firebase'&&typeof i.providerSubject==='string'&&i.providerSubject.startsWith('staff-'));
+  need(m?.organisationMembershipId===l.organisationMembershipId&&m.personId===personId&&m.organisationId===a.organisationId&&m.role==='member'&&t?.tenantMembershipId===l.tenantMembershipId&&t.personId===personId&&t.tenantId===a.tenantId);
+  const rows=await Promise.all(['organisationMemberships','tenantMemberships','authIdentities'].map(k=>tx.get(db.collection(k).where('personId','==',personId).limit(2))));
+  need(rows.every((s,n)=>s.size===1&&s.docs[0].id===[l.organisationMembershipId,l.tenantMembershipId,l.authIdentityId][n]));
+  const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',i.providerSubject).limit(2));
+  need(aliases.size===1&&aliases.docs[0].id===l.authIdentityId&&!await get(tx,reviewCollections.grant,reviewGrantKey(i.providerSubject)));
+  for(const collection of ['admissionsAdministrationGrants','roleAssignments'])need((await tx.get(db.collection(collection).where('personId','==',personId).limit(1))).empty);
+  const intents=await tx.get(db.collection(reviewCollections.provisioning).where('personId','==',personId).limit(2));
+  need(intents.size===1);
+  const provision=intents.docs[0].data();
+  need(provision.state==='completed'&&sameScope(provision,a)&&provision.providerSubject===i.providerSubject&&provision.authIdentityId===l.authIdentityId&&provision.organisationMembershipId===l.organisationMembershipId&&provision.tenantMembershipId===l.tenantMembershipId);
+  const email=await get(tx,reviewCollections.emailReservation,provision.emailKey);
+  need(email?.personId===personId&&email.reservationKey===intents.docs[0].id);
+  return {l,p,i,m,t,provision};
+ }
+ async function reconcileStaff(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId'])&&uuid(input.personId));
+  const inspect=async tx=>{
+   const a=await actor(tx,t),x=await retainedTarget(tx,a,input.personId),v=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(!v||sameScope(v,a)&&v.personId===input.personId&&v.revision===x.l.revision);
+   return {x,state:v?.state??'provisioned-disabled'};
+  };
+  const {x,state}=await db.runTransaction(inspect,{readOnly:true});
+  let provider='unavailable';
+  try{const u=await auth.getUser(x.i.providerSubject);provider=u.uid===x.i.providerSubject&&typeof u.email==='string'&&hash(u.email)===x.provision.emailKey?(u.disabled?'disabled':u.emailVerified?'enabled-verified':'enabled-unverified'):'identity-mismatch';}catch(e){if(e.code==='auth/user-not-found')provider='missing';}
+  need((await tokenClaims(token)).uid===t.uid);
+  const again=await db.runTransaction(inspect,{readOnly:true});
+  need(again.x.l.revision===x.l.revision&&again.state===state&&again.x.i.providerSubject===x.i.providerSubject&&again.x.provision.emailKey===x.provision.emailKey);
+  const active=state==='active-no-role',archived=state==='archived',suspended=['revoked','revoke-pending'].includes(state);
+  const pending=['enable-pending','revoke-pending'].includes(state);
+  const canonicalMatch=x.p.status===(archived?'archived':suspended?'suspended':'active')&&x.i.status===(active?'active':archived?'archived':'disabled')&&x.m.status===(active?'active':'inactive')&&x.t.status===(active?'active':'inactive');
+  return {personId:input.personId,state,revision:x.l.revision,provider,canonicalMatch,disposition:pending?'operation-pending':canonicalMatch&&provider===(active?'enabled-verified':'disabled')?'consistent-observation':'review-required',businessAccess:false,productionAuthorized:false};
+ }
+ async function retainStaff(token,input){
+  const t=await tokenClaims(token);need(enableActivationReview===true&&exact(input,['personId','expectedRevision','action'])&&uuid(input.personId)&&revision(input.expectedRevision)&&['restore-profile','archive'].includes(input.action));
+  const check=async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId),x=await retainedTarget(tx,a,input.personId);
+   need(v.revision===input.expectedRevision&&v.revision===x.l.revision&&x.i.status==='disabled'&&x.m.status==='inactive'&&x.t.status==='inactive'&&x.m.effectiveEndAt&&x.t.effectiveEndAt);
+   need(input.action==='restore-profile'?v.state==='revoked'&&x.p.status==='suspended':(v.state==='revoked'&&x.p.status==='suspended'||v.state==='restored-disabled'&&x.p.status==='active'));
+   return {a,v,x};
+  };
+  const {x}=await db.runTransaction(check,{readOnly:true});
+  const u=await auth.getUser(x.i.providerSubject);
+  need(u.uid===x.i.providerSubject&&u.disabled===true&&typeof u.email==='string'&&hash(u.email)===x.provision.emailKey);
+  need((await tokenClaims(token)).uid===t.uid);
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,v,x}=await check(tx);need(x.i.providerSubject===u.uid&&x.provision.emailKey===hash(u.email));
+   const archive=input.action==='archive',state=archive?'archived':'restored-disabled',next=v.revision+1,meta={updatedAt:new Date(),updatedBy:a.personId};
+   tx.update(ref('people',input.personId),{status:archive?'archived':'active',...meta});
+   if(archive)tx.update(ref('authIdentities',x.l.authIdentityId),{status:'archived',...meta});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{state,revision:next});
+   audit(tx,a,input.personId,'staff-review-'+state,auditId);
+   return {personId:input.personId,state,revision:next,loginEnabled:false,businessAccess:false,productionAuthorized:false};
+  });
+ }
+ async function cancelUnclaimedProvisioning(token,input){
+  const t=await tokenClaims(token);need(exact(input,['requestId'])&&uuid(input.requestId));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),key=reservationId(a,input.requestId),v=await get(tx,reviewCollections.provisioning,key);
+   need(v&&sameScope(v,a)&&v.actorPersonId===a.personId&&v.grantRevision===a.revision&&v.fence===0&&v.leaseUntil===0);
+   const e=await get(tx,reviewCollections.emailReservation,v.emailKey),o=await get(tx,'outboxEvents',v.outboxEventId);
+   need(e?.personId===v.personId&&e.reservationKey===key&&o?.outboxEventId===v.outboxEventId&&o.tenantId===a.tenantId&&o.sourceRecordKey===v.personId&&o.idempotencyKey===key);
+   if(v.state==='cancelled'){need(o.status==='cancelled');return safeIntent(v);}
+   need(v.state==='reserved'&&o.status==='pending');
+   const {email,displayName,...rest}=v;
+   tx.set(ref(reviewCollections.provisioning,key),{...rest,state:'cancelled'});
+   tx.update(ref('outboxEvents',v.outboxEventId),{status:'cancelled'});
+   audit(tx,a,v.personId,'staff-review-unclaimed-provision-cancelled',auditId);
+   return safeIntent({...rest,state:'cancelled'});
+  });
+ }
+ // Permission integration is an eligibility preview, never a role grant or CRM permission.
+ async function responsibilityPreview(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['personId','expectedRevision','role','funnel','campusId'])&&uuid(input.personId)&&revision(input.expectedRevision)&&validRoleFunnel(input.role,input.funnel));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await target(tx,a,input.personId);
+   need(x.link.revision===input.expectedRevision);
+   const v=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(v?.state==='active-no-role'&&v.revision===x.link.revision&&sameScope(v,a));
+   const definition=roleDefinitions.find(r=>r.id===input.role);
+   if(isBranchRole(input.role)){
+    need(uuid(input.campusId));
+    const campus=await get(tx,'campuses',input.campusId);
+    need(campus?.campusId===input.campusId&&sameScope(campus,a)&&campus.status==='active');
+   }else need(input.campusId===null);
+   return {personId:input.personId,revision:x.link.revision,role:definition.id,scope:definition.scope,funnel:input.funnel,campusId:input.campusId,candidateCommands:candidateCommands(input.role),assignmentStatus:'held',businessAccess:false,administrativeGrant:false,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview});
 }
