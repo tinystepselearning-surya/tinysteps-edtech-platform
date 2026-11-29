@@ -1,0 +1,64 @@
+{
+  "hosting": {
+    "site": "tiny-steps-academy-7a886",
+    "public": "apps/academy-advanced-review/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/jee-advanced/",
+        "type": 302
+      },
+      {
+        "source": "/jee/",
+        "destination": "https://academy.tinystepslearning.com/jee/",
+        "type": 302
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/jee-advanced",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/jee-advanced/**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      }
+    ]
+  }
+}
