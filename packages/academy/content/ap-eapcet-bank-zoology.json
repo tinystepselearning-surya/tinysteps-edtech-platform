@@ -265,15 +265,15 @@
     "conceptId": "ap26-zoology-health-topic-2",
     "subject": "zoology",
     "difficulty": "foundation",
-    "stem": "Which simple measure interrupts the fecal–oral transmission of many enteric infections?",
+    "stem": "A household's drinking-water source is contaminated by sewage. Which measure most directly interrupts this route of enteric infection?",
     "options": [
-      "Avoiding all sunlight",
-      "Handwashing with soap after toilet use",
-      "Sharing unwashed utensils",
-      "Drinking untreated sewage water"
+      "Refrigerating the untreated water",
+      "Boiling the water and storing it safely in a clean covered container",
+      "Passing the water only through a coarse cloth",
+      "Adding ice made from the same untreated water"
     ],
     "answer": 1,
-    "solution": "Handwashing reduces transfer of infectious material from hands to food or the mouth.",
+    "solution": "Adequate boiling inactivates common waterborne pathogens. Safe covered storage limits recontamination; refrigeration, coarse filtration alone and contaminated ice do not reliably disinfect water.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
