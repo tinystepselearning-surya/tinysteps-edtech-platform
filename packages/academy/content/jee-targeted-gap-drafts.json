@@ -1,0 +1,810 @@
+[
+  {
+    "id": "lesson-si-base-derived-dedicated",
+    "title": "Base and derived SI units",
+    "conceptIds": [
+      "physics-si-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "SI has seven base units: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd). Derived units are obtained by multiplying or dividing base units according to a defining physical equation. Force is mass × acceleration, so N = kg m s⁻²; energy is force × distance, so J = kg m² s⁻²."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Pressure = force / area. Substituting N = kg m s⁻² and area in m² gives Pa = kg m⁻¹ s⁻². Power = energy / time, so W = kg m² s⁻³."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Express momentum, electric charge and density in base units. Check: kg m s⁻¹, A s and kg m⁻³ respectively."
+        },
+        {
+          "kind": "misconception",
+          "text": "A named derived unit is not an additional base unit. A newton is a combination of base units; kilogram, not gram, is the SI base unit of mass."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the SI base-unit expression for energy from force × distance, then for power from energy / time."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-matter-classification-dedicated",
+    "title": "Elements, compounds and mixtures",
+    "conceptIds": [
+      "chem-matter-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A pure substance has a defined chemical identity. An element consists of atoms of a single atomic number; a compound contains two or more elements chemically combined in a definite proportion. A mixture contains two or more substances in variable proportions and may be homogeneous or heterogeneous. Physical separation can separate components of a mixture without changing their chemical identities."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Oxygen gas O₂ is an element even though each molecule contains two atoms. Pure water H₂O is a compound. A clear salt solution is a homogeneous mixture; sand and water form a heterogeneous mixture."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify pure copper, pure carbon dioxide, air and muddy water. Then choose whether filtration could separate sand from water. Check: element, compound, homogeneous mixture, heterogeneous mixture; filtration can separate suspended sand."
+        },
+        {
+          "kind": "misconception",
+          "text": "A homogeneous material is not necessarily pure. A uniform salt solution contains water and dissolved salt and its composition may vary."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Give one example of each class and explain how fixed versus variable composition distinguishes compounds from mixtures."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-particle-model-dedicated",
+    "title": "Atoms, molecules and chemical formulae",
+    "conceptIds": [
+      "chem-particle-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An atom is a basic particle of an element. A molecule contains two or more atoms bonded together; a molecule can contain atoms of the same element or different elements. Dalton's atomic model explains chemical combination through atom rearrangement and whole-number ratios, while modern chemistry recognizes isotopes and subatomic particles. A formula coefficient counts formula entities; a subscript gives the number of atoms of that element in each entity. Ionic solids are described by formula units rather than discrete molecules."
+        },
+        {
+          "kind": "worked-example",
+          "text": "In 3CO₂ there are three carbon dioxide molecules, three carbon atoms and six oxygen atoms, for nine atoms in total. In 2O₂ there are four oxygen atoms but only one element represented."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Count nitrogen and hydrogen atoms in 4NH₃. Decide whether N₂ represents an element or compound. Check: four N atoms and twelve H atoms; N₂ represents an element."
+        },
+        {
+          "kind": "misconception",
+          "text": "Changing a coefficient changes the amount; changing a subscript changes the represented chemical species. NaCl in solid sodium chloride gives an ionic formula ratio, not a discrete NaCl molecule."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the difference between 2H₂O and H₂O₂ using the number and identity of their atoms."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-relative-masses-dedicated",
+    "title": "Relative atomic and molecular masses",
+    "conceptIds": [
+      "chem-relative-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Relative atomic mass compares an atom's average mass with one twelfth of the mass of a carbon-12 atom. Relative molecular mass is the sum of the relative atomic masses for all atoms in a molecule. Formula mass uses the same arithmetic for a formula unit such as NaCl. Relative masses are dimensionless; molar mass has units such as g mol⁻¹ and is numerically approximately equal when expressed in those units."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Using H = 1, S = 32 and O = 16, the relative molecular mass of H₂SO₄ is 2(1) + 32 + 4(16) = 98. For Ca(OH)₂ with Ca = 40, the relative formula mass is 40 + 2(16 + 1) = 74."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the relative molecular mass of NH₃ and the relative formula mass of Al₂O₃ using N = 14, H = 1, Al = 27 and O = 16. Check: 17 and 102."
+        },
+        {
+          "kind": "misconception",
+          "text": "A subscript after parentheses multiplies every atom inside them. Relative molecular mass is dimensionless, not a mass in grams for a single molecule."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the relative molecular mass of O₂ is 32 when the relative atomic mass of oxygen is 16."
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-gap-si-base-unit",
+    "title": "Identify an SI base unit",
+    "conceptIds": [
+      "physics-si-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which of the following is an SI base unit?",
+      "solution": "The kilogram is one of the seven SI base units. The newton, pascal and watt are derived from combinations of base units.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "newton",
+            "rationale": "The newton is derived from mass and acceleration."
+          },
+          {
+            "id": "choice-b",
+            "text": "kilogram",
+            "rationale": "Correct: the kilogram is the SI base unit of mass."
+          },
+          {
+            "id": "choice-c",
+            "text": "pascal",
+            "rationale": "The pascal is a derived unit of pressure."
+          },
+          {
+            "id": "choice-d",
+            "text": "watt",
+            "rationale": "The watt is a derived unit of power."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-si-pressure",
+    "title": "Base units of pressure",
+    "conceptIds": [
+      "physics-si-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which expression gives the SI base units of pressure?",
+      "solution": "Pressure is force divided by area. Force has units kg m s⁻², and area has units m². Dividing gives kg m⁻¹ s⁻².",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "kg m s⁻²",
+            "rationale": "These are the base units of force."
+          },
+          {
+            "id": "choice-b",
+            "text": "kg m² s⁻²",
+            "rationale": "These are the base units of energy."
+          },
+          {
+            "id": "choice-c",
+            "text": "kg m⁻¹ s⁻²",
+            "rationale": "Correct: divide force by square metres."
+          },
+          {
+            "id": "choice-d",
+            "text": "kg m⁻² s⁻¹",
+            "rationale": "This does not follow from force divided by area."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-si-resistance-exponent",
+    "title": "Time exponent in electrical resistance",
+    "conceptIds": [
+      "physics-si-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Electrical resistance R = P/I², where power P has SI units kg m² s⁻³ and current I is measured in amperes. If R has base units kg m² sⁿ A⁻², find n.",
+      "solution": "Dividing kg m² s⁻³ by A² changes only the current exponent. The time exponent remains −3, so R has units kg m² s⁻³ A⁻².",
+      "answer": {
+        "type": "numeric",
+        "value": "-3"
+      }
+    }
+  },
+  {
+    "id": "q-gap-matter-element",
+    "title": "Recognize a pure element",
+    "conceptIds": [
+      "chem-matter-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which sample consists only of a single element?",
+      "solution": "Pure nitrogen gas contains N₂ molecules, each made only of nitrogen atoms. The other choices contain more than one element.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Pure water",
+            "rationale": "Water is a compound of hydrogen and oxygen."
+          },
+          {
+            "id": "choice-b",
+            "text": "Pure sodium chloride",
+            "rationale": "Sodium chloride is a compound of sodium and chlorine."
+          },
+          {
+            "id": "choice-c",
+            "text": "Dry air",
+            "rationale": "Air contains a mixture of gases."
+          },
+          {
+            "id": "choice-d",
+            "text": "Pure nitrogen gas",
+            "rationale": "Correct: nitrogen molecules contain only nitrogen atoms."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-matter-solution",
+    "title": "Classify a clear solution",
+    "conceptIds": [
+      "chem-matter-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A student dissolves sodium chloride completely in water. Which classification best describes the resulting clear solution?",
+      "solution": "The dissolved salt and water form a single uniform phase, but their proportions can vary. The solution is therefore a homogeneous mixture.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Homogeneous mixture",
+            "rationale": "Correct: the components are uniformly distributed and composition can vary."
+          },
+          {
+            "id": "choice-b",
+            "text": "Pure compound",
+            "rationale": "A solution does not have a fixed chemical composition."
+          },
+          {
+            "id": "choice-c",
+            "text": "Pure element",
+            "rationale": "The sample contains several elements and substances."
+          },
+          {
+            "id": "choice-d",
+            "text": "Heterogeneous mixture",
+            "rationale": "No separate phases are present in the stated fully dissolved solution."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-matter-separation",
+    "title": "Separate a heterogeneous mixture",
+    "conceptIds": [
+      "chem-matter-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A sample contains insoluble sand, dissolved salt and water. Which sequence can recover the sand and then the salt?",
+      "solution": "Filtration first retains insoluble sand while the salt solution passes through. Evaporating the water from the filtrate then leaves the dissolved salt as a solid.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Evaporate first, then filter the dry residue",
+            "rationale": "Dry salt and sand are not separated by ordinary filtration."
+          },
+          {
+            "id": "choice-b",
+            "text": "Filter first, then evaporate the filtrate",
+            "rationale": "Correct: filtration removes sand and evaporation recovers salt."
+          },
+          {
+            "id": "choice-c",
+            "text": "Filter twice at room temperature",
+            "rationale": "Dissolved salt passes through ordinary filter paper both times."
+          },
+          {
+            "id": "choice-d",
+            "text": "Allow settling only",
+            "rationale": "Settling may separate sand but not dissolved salt from water."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-particles-ammonia",
+    "title": "Count atoms in ammonia molecules",
+    "conceptIds": [
+      "chem-particle-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many hydrogen atoms are represented by 5NH₃?",
+      "solution": "Each ammonia molecule contains three hydrogen atoms. The coefficient five represents five molecules, giving 5 × 3 = 15 hydrogen atoms.",
+      "answer": {
+        "type": "numeric",
+        "value": "15"
+      }
+    }
+  },
+  {
+    "id": "q-gap-particles-coefficient",
+    "title": "Interpret coefficient and subscript",
+    "conceptIds": [
+      "chem-particle-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which statement correctly describes 3CO₂?",
+      "solution": "The coefficient 3 multiplies the complete CO₂ formula. There are three molecules, each containing one carbon atom and two oxygen atoms, giving three carbon and six oxygen atoms.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "One molecule containing three carbon atoms and two oxygen atoms",
+            "rationale": "The coefficient applies to the entire molecule, not carbon alone."
+          },
+          {
+            "id": "choice-b",
+            "text": "Three molecules containing two oxygen atoms in total",
+            "rationale": "Each molecule contains two oxygen atoms, giving six in total."
+          },
+          {
+            "id": "choice-c",
+            "text": "Three molecules containing three carbon and six oxygen atoms in total",
+            "rationale": "Correct: multiply each atom count by the coefficient three."
+          },
+          {
+            "id": "choice-d",
+            "text": "Six molecules containing three carbon atoms in total",
+            "rationale": "The coefficient is three, not six."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-particles-hydrate",
+    "title": "Count oxygen atoms in formula units",
+    "conceptIds": [
+      "chem-particle-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many oxygen atoms are represented by 3 formula units of CuSO₄·5H₂O?",
+      "solution": "Each formula unit contains four oxygen atoms in sulfate and five oxygen atoms in the five water molecules, making nine. Three formula units contain 3 × 9 = 27.",
+      "answer": {
+        "type": "numeric",
+        "value": "27"
+      }
+    }
+  },
+  {
+    "id": "q-gap-relative-mass-water",
+    "title": "Relative molecular mass of water",
+    "conceptIds": [
+      "chem-relative-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Using H = 1 and O = 16, calculate the relative molecular mass of H₂O.",
+      "solution": "Water contains two hydrogen atoms and one oxygen atom. Add 2 × 1 + 16 = 18. Relative molecular mass is dimensionless.",
+      "answer": {
+        "type": "numeric",
+        "value": "18"
+      }
+    }
+  },
+  {
+    "id": "q-gap-relative-mass-calcium-nitrate",
+    "title": "Relative formula mass with parentheses",
+    "conceptIds": [
+      "chem-relative-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Using Ca = 40, N = 14 and O = 16, calculate the relative formula mass of Ca(NO₃)₂.",
+      "solution": "There are one calcium atom, two nitrogen atoms and six oxygen atoms per formula unit. The sum is 40 + 2 × 14 + 6 × 16 = 164.",
+      "answer": {
+        "type": "numeric",
+        "value": "164"
+      }
+    }
+  },
+  {
+    "id": "q-gap-relative-mass-isotopes",
+    "title": "Weighted relative atomic mass",
+    "conceptIds": [
+      "chem-relative-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An element has two isotopes with relative masses 10 and 11 and abundances 20% and 80%, respectively. What is its relative atomic mass?",
+      "solution": "Use the abundance-weighted mean: 0.20 × 10 + 0.80 × 11 = 2.0 + 8.8 = 10.8. The relative atomic mass is dimensionless.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "10.2",
+            "rationale": "This would result from reversing the two abundances."
+          },
+          {
+            "id": "choice-b",
+            "text": "10.5",
+            "rationale": "This is an unweighted mean, valid only for equal abundances."
+          },
+          {
+            "id": "choice-c",
+            "text": "11.0",
+            "rationale": "This ignores the less abundant isotope."
+          },
+          {
+            "id": "choice-d",
+            "text": "10.8",
+            "rationale": "Correct: weight each isotope mass by its stated fractional abundance."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-newton-third-law",
+    "title": "Identify a third-law pair",
+    "conceptIds": [
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A book rests on a horizontal table. Which force forms a Newton's third-law pair with the upward normal force of the table on the book?",
+      "solution": "Newton's third-law forces act on different bodies and arise from the same interaction. The partner is the downward contact force of the book on the table, not the weight of the book.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "The book's downward contact force on the table",
+            "rationale": "Correct: the two forces are opposite forces of the same contact interaction."
+          },
+          {
+            "id": "choice-b",
+            "text": "The gravitational force of Earth on the book",
+            "rationale": "This acts on the book, not on the table, and comes from gravity."
+          },
+          {
+            "id": "choice-c",
+            "text": "The gravitational force of the book on Earth",
+            "rationale": "This pairs with Earth's gravitational force on the book."
+          },
+          {
+            "id": "choice-d",
+            "text": "The table's weight",
+            "rationale": "This is a different gravitational interaction."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-friction-static",
+    "title": "Static friction adjusts to the applied force",
+    "conceptIds": [
+      "physics-friction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 4 kg block rests on a horizontal rough floor. A horizontal force of 8 N is applied. The coefficient of static friction is 0.5 and g = 10 m s⁻². What is the magnitude of static friction?",
+      "solution": "The normal force is 40 N, so maximum static friction is 20 N. The applied 8 N is below this threshold; the block remains at rest and static friction balances it with magnitude 8 N.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "20 N",
+            "rationale": "This is the maximum static friction, not its actual value here."
+          },
+          {
+            "id": "choice-b",
+            "text": "8 N",
+            "rationale": "Correct: static friction adjusts to balance the applied force."
+          },
+          {
+            "id": "choice-c",
+            "text": "0 N",
+            "rationale": "A nonzero opposing friction force is needed for equilibrium."
+          },
+          {
+            "id": "choice-d",
+            "text": "40 N",
+            "rationale": "This is the normal force, not the horizontal friction force."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-work-perpendicular",
+    "title": "Work by a perpendicular force",
+    "conceptIds": [
+      "physics-work-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A force of constant magnitude 10 N acts perpendicular to a displacement of magnitude 3 m. How much work does this force do?",
+      "solution": "Work for a constant force is F s cos θ. Here θ = 90°, so cos θ = 0 and the work is zero regardless of the nonzero force and displacement magnitudes.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "30 J",
+            "rationale": "This assumes the force is parallel to displacement."
+          },
+          {
+            "id": "choice-b",
+            "text": "−30 J",
+            "rationale": "This assumes the force is antiparallel to displacement."
+          },
+          {
+            "id": "choice-c",
+            "text": "0 J",
+            "rationale": "Correct: the force has no component along the displacement."
+          },
+          {
+            "id": "choice-d",
+            "text": "10 J",
+            "rationale": "The force magnitude alone is not the work."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-collision-inelastic",
+    "title": "Energy in a perfectly inelastic collision",
+    "conceptIds": [
+      "physics-collisions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 2 kg trolley moving at 6 m s⁻¹ collides with a stationary 4 kg trolley on a frictionless track and they stick together. What is the loss of kinetic energy?",
+      "solution": "Momentum is conserved: common speed = 12/6 = 2 m s⁻¹. Initial kinetic energy = ½ × 2 × 36 = 36 J. Final kinetic energy = ½ × 6 × 4 = 12 J. The loss is 24 J.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "12 J",
+            "rationale": "This is the final kinetic energy, not the loss."
+          },
+          {
+            "id": "choice-b",
+            "text": "36 J",
+            "rationale": "This is the initial kinetic energy."
+          },
+          {
+            "id": "choice-c",
+            "text": "0 J",
+            "rationale": "Kinetic energy is not conserved in a perfectly inelastic collision."
+          },
+          {
+            "id": "choice-d",
+            "text": "24 J",
+            "rationale": "Correct: subtract the final 12 J from the initial 36 J."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-chem-thermo-first-law",
+    "title": "First-law sign convention",
+    "conceptIds": [
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A system absorbs 150 J of heat and does 40 J of work on its surroundings. With ΔU = q + w, where w is work done on the system, what is ΔU?",
+      "solution": "Heat absorbed means q = +150 J. Work done by the system means w = −40 J. Therefore ΔU = 150 − 40 = +110 J.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "+110 J",
+            "rationale": "Correct: add positive heat and negative work on the system."
+          },
+          {
+            "id": "choice-b",
+            "text": "+190 J",
+            "rationale": "This incorrectly treats work done by the system as positive."
+          },
+          {
+            "id": "choice-c",
+            "text": "−110 J",
+            "rationale": "This reverses the signs of both energy transfers."
+          },
+          {
+            "id": "choice-d",
+            "text": "−190 J",
+            "rationale": "This incorrectly makes absorbed heat negative."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-gap-chem-gibbs-temperature",
+    "title": "Temperature threshold for spontaneity",
+    "conceptIds": [
+      "chem-gibbs-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For a reaction, ΔH = +30 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹, both treated as temperature-independent. At which listed temperature is ΔG negative?",
+      "solution": "Convert entropy to 0.100 kJ mol⁻¹ K⁻¹. ΔG = 30 − 0.100T in kJ mol⁻¹. It becomes negative for T above 300 K; among the options only 400 K qualifies.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "200 K",
+            "rationale": "At 200 K, ΔG = +10 kJ mol⁻¹."
+          },
+          {
+            "id": "choice-b",
+            "text": "400 K",
+            "rationale": "Correct: ΔG = −10 kJ mol⁻¹."
+          },
+          {
+            "id": "choice-c",
+            "text": "300 K",
+            "rationale": "At 300 K, ΔG is zero rather than negative."
+          },
+          {
+            "id": "choice-d",
+            "text": "100 K",
+            "rationale": "At 100 K, ΔG = +20 kJ mol⁻¹."
+          }
+        ]
+      }
+    }
+  }
+]
