@@ -27,8 +27,8 @@ test('full runtime inventory has 986 items and valid structural fields without e
  assert.equal(new Set(items.map(x=>x.id)).size,986);assert.deepEqual(report.issues,[]);
  assert.equal(report.keys.reduce((n,k)=>n+k,0),858);
  const six=academicQualityStatus(6),seven=academicQualityStatus(7);
- assert.equal(six.total,450);assert.equal(seven.total,536);assert.equal(six.independentlyChecked,100);assert.equal(seven.independentlyChecked,126);
- assert.equal(six.remainingObjective+seven.remainingObjective,662);assert.equal(six.writtenPending+seven.writtenPending,49);
+ assert.equal(six.total,450);assert.equal(seven.total,536);assert.equal(six.independentlyChecked,188);assert.equal(seven.independentlyChecked,234);
+ assert.equal(six.remainingObjective+seven.remainingObjective,466);assert.equal(six.writtenPending+seven.writtenPending,0);
 });
 test('quality checker exposes deliberate duplicate prompts, repeated options and malformed keys',()=>{
  const a=academicItems().find(x=>x.question.kind==='mcq');
