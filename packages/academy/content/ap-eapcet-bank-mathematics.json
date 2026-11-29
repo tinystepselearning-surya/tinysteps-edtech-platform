@@ -913,7 +913,7 @@
       "10"
     ],
     "answer": 1,
-    "solution": "Distance=",
+    "solution": "Distance = absolute value of (3+8−1) divided by √(9+16) = 10/5 = 2.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
@@ -953,7 +953,7 @@
       "5"
     ],
     "answer": 3,
-    "solution": "Both lines are horizontal; their perpendicular separation is ",
+    "solution": "Both lines are horizontal, so perpendicular separation equals the absolute difference 7−2=5.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
