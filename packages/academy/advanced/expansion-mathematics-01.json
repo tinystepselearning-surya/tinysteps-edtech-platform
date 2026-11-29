@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "subject": "mathematics",
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exp-m-sets-functions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A set of 8 elements is partitioned into exactly two nonempty, unlabeled equivalence classes. Exactly 2 elements belong to one class and 6 to the other. How many equivalence relations have this property?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "28"
+        },
+        {
+          "id": "c",
+          "text": "70"
+        },
+        {
+          "id": "d",
+          "text": "56"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Each relation is determined by its unique class of size 2. Choose 2 from 8, giving 28.",
+      "alternativeSolution": "Equivalence classes uniquely determine the relation; the unequal class sizes avoid division by 2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-complex-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Let z satisfy |z−2|=2|z+1| in the complex plane. Find the maximum value of |z|².",
+      "correct": "16",
+      "solution": "With z=x+iy, squaring gives x²+y²−4x+4=4(x²+y²+2x+1), or (x+2)²+y²=4. The farthest point from origin is −4, so square=16.",
+      "alternativeSolution": "The locus is a circle of centre −2 and radius 2; triangle inequality gives |z|≤4, with equality attained at −4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-quadratics-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "The roots α,β of x²−tx+4=0 are real and satisfy α,β>0 and α³+β³=65. Find t.",
+      "correct": "5",
+      "solution": "α³+β³=t³−12t=65. Positive real roots require t≥4. The expression is strictly increasing there and equals 65 at t=5; discriminant 25−16>0 verifies existence.",
+      "alternativeSolution": "Factor t³−12t−65=(t−5)(t²+5t+13); the quadratic has negative discriminant.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-progressions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Positive numbers a,b,c form a geometric progression with a+c=26 and abc=1000. Find (c−a)².",
+      "options": [
+        {
+          "id": "a",
+          "text": "276"
+        },
+        {
+          "id": "b",
+          "text": "176"
+        },
+        {
+          "id": "c",
+          "text": "676"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Since b²=ac and abc=b³=1000, b=10, ac=100. Then (c−a)²=26²−4×100=276.",
+      "alternativeSolution": "a,c are roots of x²−26x+100=0; squared difference equals its discriminant.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-logarithms-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01",
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "How many real x satisfy log₂(x−1)+log₂(5−x)=1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Domain 1<x<5. Product (x−1)(5−x)=2 gives x²−6x+7=0, roots 3±√2, both in domain.",
+      "alternativeSolution": "The product is 4−(x−3)²; the level 2 intersects it twice within its positive domain.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-counting-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A committee of four is selected from 5 distinct teachers and 6 distinct students. It must contain at least one of each group, and a specified teacher and specified student cannot both be selected. Find the number of committees.",
+      "correct": "274",
+      "solution": "Total mixed committees C(11,4)−C(5,4)−C(6,4)=330−5−15=310. Those containing both specified people count C(9,2)=36; subtract to get 274.",
+      "alternativeSolution": "Count mixed committees by teacher count 1,2,3, then subtract cases containing both specified members.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-binomial-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Find the coefficient of x⁶ in (1+x)⁴(1−x²)³.",
+      "correct": "14",
+      "solution": "Contributions: x⁶ from second factor gives −1; x⁴ from second times x² from first gives 3×6=18; x² from second times x⁴ from first gives −3. Total 14.",
+      "alternativeSolution": "Use convolution over valid even exponents 2,4,6; add −3+18−1=14.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-matrices-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "The equations x+y+z=2, 2x+3y+z=5, and 3x+4y+kz=b have infinitely many solutions. Find k+b.",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "11"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "The sum of first two equations has left side 3x+4y+2z and right side 7. Infinite solutions require k=2,b=7, giving 9.",
+      "alternativeSolution": "Subtract first and second equations from third: (k−2)z=b−7. For dependency both sides must vanish; first two equations are independent.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-probability-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A box contains two fair coins and one double-headed coin. A coin is selected uniformly, tossed twice, and both outcomes are heads. The same coin is tossed once more. Find 6 times the conditional probability of a head on the third toss.",
+      "correct": "5",
+      "solution": "Posterior probability of double-headed coin=(1/3)/(1/3+2/3×1/4)=2/3. Third head probability=2/3+1/3×1/2=5/6; scaled value 5.",
+      "alternativeSolution": "Compute P(HHH)/P(HH)=(1/3+2/3×1/8)/(1/3+2/3×1/4)=5/6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-statistics-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01",
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two equally sized groups have means 3 and 9, and population variances 4 and 16. Find the population variance of their union.",
+      "correct": "19",
+      "solution": "Combined mean=6. Mean within-group variance=(4+16)/2=10; between-group contribution=((3−6)²+(9−6)²)/2=9. Total 19.",
+      "alternativeSolution": "Use second moments: group moments 13 and 97; pooled E[X²]=55, variance=55−36=19.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-trigonometry-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "How many distinct x in [0,2π) satisfy cos(2x)+cos x=0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Set c=cos x: 2c²+c−1=(2c−1)(c+1)=0. c=1/2 gives two solutions; c=−1 gives one. Total 3.",
+      "alternativeSolution": "Use sum-to-product 2cos(3x/2)cos(x/2)=0. Candidate sets intersect at π, so count distinct values.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-lines-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A triangle has vertices A=(0,0), B=(6,0), C=(2,4). Find the squared distance between its circumcentre and centroid. Round to six decimals.",
+      "correct": "0.222222",
+      "solution": "Circumcentre O=(3,1) because |O−A|²=|O−C|² gives 4O_x+8O_y=20. Centroid G=(8/3,4/3). Distance squared=1/9+1/9=2/9.",
+      "alternativeSolution": "Perpendicular bisector of AB is x=3; of AC passes through (1,2) with slope −1/2, giving y=1. Then use coordinate difference.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-circles-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two circles x²+y²=25 and (x−6)²+y²=9 intersect. Find the squared length of their common chord, rounded to six decimals.",
+      "correct": "24.888889",
+      "solution": "Subtract: 12x−36=16, so x=13/3. Then y²=25−169/9=56/9. Chord squared=4×56/9=224/9.",
+      "alternativeSolution": "Distance from first centre to radical axis is 13/3. Half-chord follows by Pythagoras.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-conics-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Two distinct tangents to the parabola y²=4x meet at (−3,2). Find the sum of the squares of their parameters t₁,t₂, where tangent equation ty=x+t².",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Substituting gives t²−2t−3=0. Sum=2 and product=−3. Thus t₁²+t₂²=4+6=10.",
+      "alternativeSolution": "Solve t=3,−1 explicitly; squares sum to 10.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-spatial-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A line through P=(1,2,3) has direction d=(1,1,0). It meets plane x+2y+2z=17 at Q. Find the squared distance PQ².",
+      "options": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "n·P=11; n·d=3. Parameter t=(17−11)/3=2. Displacement=(2,2,0), squared length=8.",
+      "alternativeSolution": "Normal separation from P is 6/3=2. Sine of line-plane angle is 3/(3√2)=1/√2, so PQ=2√2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-limits-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-01",
+        "ja26-mathematics-limits-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Define f(x)=a+x² for x≤1, and f(x)=bx+2 for x>1. It is continuous at 1 and f(0)=−2. Find the unique zero greater than 1, or enter 0 if no such zero exists.",
+      "correct": "0",
+      "solution": "a=−2, so f(1)=−1. Continuity requires b+2=−1, hence b=−3. The linear branch has root 2/3 outside x>1; no root greater than 1.",
+      "alternativeSolution": "For x>1, −3x+2<−1, so there is no zero there.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-differential-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "For a real parameter k, the cubic x³−3x=k has three distinct real roots. If k is an integer, how many such k exist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Stationary points x=±1 give values 2 and −2. Three distinct roots require −2<k<2. Integers −1,0,1, count 3.",
+      "alternativeSolution": "The discriminant of x³−3x−k is 108−27k², positive iff |k|<2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-integral-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Find 30 times the geometric area enclosed between y=x² and y=x⁴ on [0,1].",
+      "correct": "4",
+      "solution": "x²≥x⁴ on [0,1]. Area=1/3−1/5=2/15; 30 times area=4.",
+      "alternativeSolution": "Antiderivative x³/3−x⁵/5 evaluated at 0,1 gives 2/15.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-ode-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For x>0, y′+2y/x=3x, y(1)=2. Find y(2).",
+      "correct": "3.3125",
+      "solution": "Integrating factor x² gives (x²y)′=3x³. Thus x²y=3x⁴/4+C, C=5/4. At x=2, y=3+5/16=3.3125.",
+      "alternativeSolution": "Integrate the product derivative from 1 to 2: 4y(2)−2=3(16−1)/4=45/4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-vectors-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01",
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Let a=(1,2,0), b=(0,1,2). Find the squared magnitude of a×(a×b).",
+      "correct": "105",
+      "solution": "a·b=2, |a|²=5. Vector triple product a×(a×b)=a(a·b)−b|a|²=(2,−1,−10). Square=4+1+100=105.",
+      "alternativeSolution": "a×b=(4,−2,1), perpendicular to a. Thus |a×(a×b)|²=|a|²|a×b|²=5×21=105.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
