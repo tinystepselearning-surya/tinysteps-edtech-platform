@@ -1,6 +1,6 @@
 import {usePublicAudience} from './PublicAudience';
 import {AssessmentDiagnostics} from './AssessmentDiagnostics';
-import {useEffect,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {createEngine,reviewQuestionCatalogue} from './PracticeWorkspace';
 import {draftResources} from './resource-data';
 import {navigationState,testAccuracy,testSubjects,type TestMode} from '../../../packages/academy/assessment/test-centre';
@@ -15,8 +15,9 @@ const integerIds=integerAnswerIds(allDrafts as import('../../../packages/academy
 type Attempt=ReturnType<PracticeEngine['start']>;
 type Result=ReturnType<PracticeEngine['submit']>;
 const learner='test-learner';
+const noCompletedQuestions:readonly string[]=[];
 type AssessmentMode=TestMode|'concept'|'subject'|'paper-1';
-export function TestCentreWorkspace({onComplete,completedQuestionIds=[],onPractice,onLesson,onActiveChange,otherAssessmentActive=false}:{onComplete?:(result:Result,title:string)=>void;completedQuestionIds?:readonly string[];onPractice?:(ids:string[])=>void;onLesson?:(id:string)=>void;onActiveChange?:(active:boolean)=>void;otherAssessmentActive?:boolean}={}){
+export function TestCentreWorkspace({onComplete,completedQuestionIds=noCompletedQuestions,onPractice,onLesson,onActiveChange,otherAssessmentActive=false}:{onComplete?:(result:Result,title:string)=>void;completedQuestionIds?:readonly string[];onPractice?:(ids:string[])=>void;onLesson?:(id:string)=>void;onActiveChange?:(active:boolean)=>void;otherAssessmentActive?:boolean}={}){
  const [engine]=useState(createEngine),[mode,setMode]=useState<AssessmentMode>('chapter'),[chapter,setChapter]=useState(()=>draftResources.find(c=>c.questions.length)!.unitId),[limit,setLimit]=useState(15),[minutes,setMinutes]=useState(30);
  const [unitIds,setUnitIds]=useState<string[]>(()=>draftResources.filter(c=>c.ordinal<=5&&c.questions.length).map(c=>c.unitId)),[mix,setMix]=useState<Mix>('available'),[avoidPrevious,setAvoidPrevious]=useState(false),[concept,setConcept]=useState('');
  const [subject,setSubject]=useState<typeof testSubjects[number]>('mathematics'),[extended,setExtended]=useState(false);
@@ -25,14 +26,14 @@ export function TestCentreWorkspace({onComplete,completedQuestionIds=[],onPracti
  const chapterResource=draftResources.find(c=>c.unitId===chapter)!;
  const conceptOptions=chapterResource.conceptIds.map((id,i)=>({id,title:chapterResource.conceptTitles[i]})).filter(c=>chapterResource.questions.some(q=>q.conceptIds.includes(c.id)));
  const activeConcept=conceptOptions.some(c=>c.id===concept)?concept:conceptOptions[0]?.id;
- const allowed=mode==='part-syllabus'?draftResources.filter(c=>unitIds.includes(c.unitId)).flatMap(c=>c.questions.map(q=>q.id)):chapterResource.questions.map(q=>q.id);
- const pool=reviewQuestionCatalogue,excluded=avoidPrevious?[...new Set([...completedQuestionIds,...(result?.items.map(q=>q.id)||[])])]:[];
+ const allowed=useMemo(()=>mode==='part-syllabus'?draftResources.filter(c=>unitIds.includes(c.unitId)).flatMap(c=>c.questions.map(q=>q.id)):chapterResource.questions.map(q=>q.id),[mode,unitIds,chapterResource]);
+ const pool=reviewQuestionCatalogue,excluded=useMemo(()=>avoidPrevious?[...new Set([...completedQuestionIds,...(result?.items.map(q=>q.id)||[])])]:[],[avoidPrevious,completedQuestionIds,result]);
  const patternMode=mode==='subject'||mode==='paper-1';
- const paperPlan=mode==='subject'||mode==='paper-1'?planPaperPattern(pool,integerIds,mode,subject,excluded,sequence,coverageContext):undefined;
+ const paperPlan=useMemo(()=>mode==='subject'||mode==='paper-1'?planPaperPattern(pool,integerIds,mode,subject,excluded,sequence,coverageContext):undefined,[pool,mode,subject,excluded,sequence]);
  const duration=mode==='paper-1'?(extended?paper1Pattern.extendedMinutes:paper1Pattern.standardMinutes):mode==='subject'?60:minutes;
- const chapterAvailable=pool.filter(q=>allowed.includes(q.id)&&!excluded.includes(q.id)).length;
- const chapterPlan=mode==='chapter'?planChapterAssessment(pool,chapterResource,mix==='available'?Math.max(1,Math.min(limit,chapterAvailable)):limit,mix,excluded):undefined;
- const plan=chapterPlan|| (mode==='part-syllabus'?planPartSyllabus(pool,allowed,limit,mix,excluded):mode==='concept'&&activeConcept?planConceptAssessment(pool,allowed,chapterResource.subject,activeConcept,limit,mix,excluded):undefined);
+ const chapterAvailable=useMemo(()=>pool.filter(q=>allowed.includes(q.id)&&!excluded.includes(q.id)).length,[pool,allowed,excluded]);
+ const chapterPlan=useMemo(()=>mode==='chapter'?planChapterAssessment(pool,chapterResource,mix==='available'?Math.max(1,Math.min(limit,chapterAvailable)):limit,mix,excluded):undefined,[pool,mode,chapterResource,mix,limit,chapterAvailable,excluded]);
+ const plan=useMemo(()=>chapterPlan||(mode==='part-syllabus'?planPartSyllabus(pool,allowed,limit,mix,excluded):mode==='concept'&&activeConcept?planConceptAssessment(pool,allowed,chapterResource.subject,activeConcept,limit,mix,excluded):undefined),[chapterPlan,mode,pool,allowed,limit,mix,excluded,chapterResource.subject,activeConcept]);
  const selected=paperPlan?paperPlan.items:plan?plan.items:[];
  const questions=attempt?.sections.flatMap(s=>s.items)||[],q=questions[current],nav=navigationState(questions.map(x=>x.id),attempt?.answers||{},visited,marked);
  const remaining=attempt?Math.max(0,Math.ceil((attempt.deadline-now)/1000)):0;
