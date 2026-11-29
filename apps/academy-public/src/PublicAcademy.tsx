@@ -1,3 +1,4 @@
+import type {RecallRatings} from '../../../packages/academy/resources/recall';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import '../../../packages/design-system/academy-tokens.css';
 import '../../master-data-lab/src/lab.css';
@@ -37,6 +38,7 @@ export function PublicAcademy({initialView,initialModules}:{initialView:ReviewVi
  const {learn,resources,knowledge,academic,revision,bank,timed,performance,practice}=modules;
  const LearningWorkspace=learn?.LearningWorkspace,ResourceWorkspace=resources?.ResourceWorkspace,KnowledgeWorkspace=knowledge?.KnowledgeWorkspace,AcademicResourcePage=academic?.AcademicResourcePage,StudentRevisionWorkspace=revision?.StudentRevisionWorkspace,QuestionBankWorkspace=bank?.QuestionBankWorkspace,TestCentreWorkspace=timed?.TestCentreWorkspace,PerformanceWorkspace=performance?.PerformanceWorkspace,PracticeWorkspace=practice?.PracticeWorkspace;
  const [history,setHistory]=useState<SessionRecord[]>([]),[lessonViews,setLessonViews]=useState<LessonView[]>([]);
+ const [recallRatings,setRecallRatings]=useState<RecallRatings>({});
  const trackLesson=useCallback((entry:LessonView)=>setLessonViews(old=>old.some(x=>x.lessonId===entry.lessonId&&x.step===entry.step&&x.total===entry.total)?old:recordLessonView(old,entry)),[]);
  function trackResult(source:SessionRecord['source'],scope:number,result:AssessmentResult,title:string){setHistory(old=>recordSession(old,{key:source+':'+scope+':'+result.attemptId,source,title,result}));}
  const [practiceRequest,setPracticeRequest]=useState<{id?:string;questionIds?:string[];sequence:number}>();
@@ -57,7 +59,7 @@ export function PublicAcademy({initialView,initialModules}:{initialView:ReviewVi
  {ResourceWorkspace&&<div hidden={view!=='resources'}><div className="workspace-heading"><h1>JEE Main study materials</h1><p>Explore Mathematics, Physics and Chemistry by chapter and concept.</p></div><KnowledgeLinks go={navigate}/><ResourceWorkspace onLesson={openLesson} go={navigate}/></div>}
  {KnowledgeWorkspace&&(view==='exam-guide'||view.startsWith('subject-')||view.startsWith('chapter-'))&&<KnowledgeWorkspace view={view} go={navigate} onLesson={openLesson} onPractice={openChapterPractice} onConceptPractice={openSelectedPractice}/>}
  {AcademicResourcePage&&(view.startsWith('concept-')||view.startsWith('solved-'))&&<AcademicResourcePage view={view} go={navigate} onPractice={openSelectedPractice}/>}
- {StudentRevisionWorkspace&&(view==='revision'||view==='concepts')&&<StudentRevisionWorkspace history={history} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
+ {StudentRevisionWorkspace&&(view==='revision'||view==='concepts')&&<StudentRevisionWorkspace history={history} ratings={recallRatings} onRate={(id,rating)=>setRecallRatings(old=>({...old,[id]:rating}))} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
  {QuestionBankWorkspace&&(view==='question-bank'||view==='daily-practice')&&<QuestionBankWorkspace key={view} daily={view==='daily-practice'} go={navigate} onPractice={openSelectedPractice}/>}
  {TestCentreWorkspace&&<div hidden={view!=='test-centre'}><TestCentreWorkspace onActiveChange={setTimedActive} otherAssessmentActive={practiceActive} onPractice={openSelectedPractice} onLesson={openLesson} completedQuestionIds={completedTimedQuestionIds(history)} onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>}
  {PerformanceWorkspace&&view==='performance'&&<PerformanceWorkspace history={history} views={lessonViews} go={navigate} onPractice={openSelectedPractice} onLesson={openLesson}/>}
