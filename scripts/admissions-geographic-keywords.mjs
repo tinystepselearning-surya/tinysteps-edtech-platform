@@ -38,7 +38,7 @@ const supporting=[
  ["indirect","semi residential versus day scholar intermediate college","campus-life"],
  ["indirect","how to compare intermediate college examination results","achievements"],
  ["semantic","intermediate IPE marks selected student outcomes and cohort size","achievements"],
- ["indirect","how to evaluate academic leadership and teaching quality","leadership"],
+ ["indirect","how to evaluate academic leadership and teaching quality","about-us"],
  ["semantic","independent study concept application feedback and revision","learning-methodology"],
  ["indirect","how to evaluate tablet based learning resources for intermediate","digital-learning"],
  ["indirect","integrated intermediate entrance coaching versus separate tuition","special-programmes"],
