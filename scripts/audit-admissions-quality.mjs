@@ -95,7 +95,8 @@ try{
   result.keyboard.push({width,rootSkip,rootFocus,menuKeyboard,institutionSkip:skip,institutionFocus:focus,tableFocus,tableJourneys});
   await context.close();write();
  }
- assert.equal(result.rows.length,116);
+ assert.equal(result.rows.length,inventory.length*4);
+ assert.equal(new Set(result.rows.map(r=>r.path+'|'+r.width)).size,inventory.length*4);
 }catch(error){await new Promise(ok=>server.close(ok));throw error;}finally{if(browser)await browser.close();write();}
 // Lighthouse uses a fresh headless Chrome profile for each selected navigation;
 // no live website, no cookies, no credentials, no report upload outside CI.

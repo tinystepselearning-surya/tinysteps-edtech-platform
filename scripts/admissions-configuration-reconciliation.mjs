@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {pages,pathways,heldLocations} from './admissions-public-content.mjs';
+import {pages,pathways,heldLocations,retiredCampusSlugs} from './admissions-public-content.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 export function configurationCrosswalk(admin){
  const names=['institution-binding','academic-commercial-binding','academic-planning-review','commercial-configuration-review'];
@@ -20,7 +20,11 @@ export function configurationCrosswalk(admin){
   const c=p.campus,match=inst.campusCandidates.filter(x=>x.sourceKey===c.id);assert.equal(match.length,1);const m=match[0];assert.equal(m.canonicalCampusId,null);assert.equal(m.verified,false);assert.equal(m.name,c.name);assert.equal(m.mode,c.mode);assert.equal(m.area,c.area);
   return {sourceKey:c.id,slug:c.slug,canonicalCampusId:null,publicLocationHold:heldLocations.includes(c.slug),identityVerified:false};
  });
- assert.equal(campuses.length,9);assert.equal(inst.campusCandidates.length,9);
+ assert.equal(campuses.length,6);assert.equal(inst.campusCandidates.length,9);
+ const activeKeys=new Set(campuses.map(c=>c.sourceKey));
+ const retainedHistorical=inst.campusCandidates.filter(c=>!activeKeys.has(c.sourceKey));
+ assert.deepEqual(retainedHistorical.map(c=>c.sourceKey).sort(),retiredCampusSlugs.map(slug=>'campus-'+slug).sort());
+ assert.ok(retainedHistorical.every(c=>c.canonicalCampusId===null&&c.verified===false));
  const programmes=pathways.map(p=>{
   const m=academic.pathways.find(x=>x.sourceKey===p.slug);
   if(m){assert.equal(m.programmeId,null);assert.equal(m.courseId,null);assert.equal(m.availabilityVerified,false);}
@@ -28,7 +32,7 @@ export function configurationCrosswalk(admin){
  });
  assert.deepEqual(programmes.filter(p=>p.reviewMapping==='UNMAPPED').map(p=>p.sourceKey).sort(),['cec','mec']);
  const snapshot={version:1,mode:'EDITORIAL_SOURCE_ONLY',productionAuthorized:false,publicationEnabled:false,sourceContracts:contracts.map(({name,digest})=>({name,digest})),institution:{sourceKey:partner.id,canonicalOrganisationId:null,legalIdentityVerified:false},campuses,programmes,combinations:campuses.flatMap(c=>programmes.map(p=>({campusSourceKey:c.sourceKey,programmeSourceKey:p.sourceKey,offeringId:null,availability:'UNKNOWN',publication:'BLOCKED'}))),fees:{approved:false,amountMinor:null,currency:'INR',physicalBillingBasis:'annual-obligation',collectionReporting:'monthwise-payment-receipts',monthlyRecurringBilling:false},intake:{confirmedCapacity:null,availableSeats:null,admissionsOpen:false},online:{separateOperatingScope:true,canonicalOrganisationId:null,physicalCampusAllowed:false,pricesApproved:false},requiredApprovals:['canonical registry and legal identity','campus and programme mapping','approved academic year and delivery offering','capacity and commercial terms','delegated publication authority and effective dates','explicit production release']};
- assert.equal(snapshot.combinations.length,63);
+ assert.equal(snapshot.combinations.length,42);
  return {...snapshot,contentHash:sha(JSON.stringify(snapshot))};
 }
 // No public consumer or approval grant exists in this phase. Fail closed even
