@@ -26,3 +26,16 @@
 .academy-static-fallback .academy-static-resources a:hover{background:#eaf5fc;text-decoration:underline}
 .academy-static-fallback a:focus-visible{outline:3px solid #076cba;outline-offset:3px}
 .academy-static-fallback .academy-static-return a{color:#07528d;font-weight:650}
+
+/* Programme and contextual navigation share the Academy palette. */
+.academy-programme-local{background:#132b43;border-color:#29415d;color:#d8e9f9}
+.academy-programme-local a{color:#d8e9f9;text-decoration:none;border-bottom:2px solid transparent}
+.academy-programme-local a:hover,.academy-programme-local a[aria-current]{color:#8ee9f6;border-bottom-color:#8ee9f6}
+.ja-premium-header .academy-release-nav{padding:0;display:block}
+.ja-premium-header .academy-release-nav .academy-release-inner{gap:0 8px}
+.ja-premium-header .academy-release-nav .academy-release-inner a{font:inherit}
+.academy-ap-guide main{box-sizing:border-box;max-width:1320px;padding:clamp(16px,3.1vw,40px) clamp(16px,3.6vw,48px) 56px}
+.academy-ap-guide .panel.hero{background:linear-gradient(120deg,#0d213b,#173b56);border:1px solid #29415d;border-radius:18px;color:#d0e1f3;padding:clamp(20px,4vw,44px)}
+.academy-ap-guide .panel.hero h1{color:#f6fbff;margin-top:0;font-size:clamp(1.9rem,4vw,3.2rem)}
+.academy-ap-guide .panel.hero .action{background:#7ce5f5;color:#0a2940;border-radius:11px}
+.academy-ap-guide .panel:not(.hero){border-radius:16px;border-color:#cdd9e8}

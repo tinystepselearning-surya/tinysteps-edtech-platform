@@ -139,7 +139,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
-   if(p.id!=='jee-advanced')await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
+   await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){
     await page.getByRole('heading',{name:'JEE Advanced learning and practice',exact:true}).waitFor();
@@ -148,16 +148,13 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     await verifyAdvancedPublicCopy();
     const header=page.locator('.ja-premium-header'),mainNav=header.getByRole('navigation',{name:'Programme navigation'});
     assert.equal(await header.count(),1);assert.equal(await page.locator('body > .academy-release-nav').count(),0);
-    assert.equal(await mainNav.getByRole('link',{name:'JEE Advanced',exact:true}).getAttribute('aria-current'),'page');
+    assert.equal(await globalNav().getByRole('link',{name:'JEE Advanced',exact:true}).getAttribute('aria-current'),'page');
+    assert.equal(await mainNav.getByRole('link',{name:'JEE Advanced',exact:true}).count(),0);
     assert.equal(await header.getByRole('link',{name:'Tiny Steps Academy home'}).getAttribute('href'),'/');
     assert.equal(await header.getByRole('link',{name:'Start learning'}).getAttribute('href'),'/jee-advanced/#subjects');
-    const menu=header.locator('.ja-programme-switch');await menu.locator('summary').click();
-    assert.equal(await menu.getByRole('link',{name:'NEET UG'}).getAttribute('href'),'/neet/');
-    assert.equal(await menu.getByRole('link',{name:'AP EAPCET'}).getAttribute('href'),'/ap-eapcet/');
-    assert.ok(await menu.getByRole('link',{name:'School STEM'}).isVisible());
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded mobile programme menu overflow');
-    await menu.locator('summary').click();
-    assert.equal(await menu.getByRole('navigation',{name:'All Academy programmes'}).isVisible(),false);
+    assert.equal(await header.locator('.ja-programme-switch').count(),0);
+    assert.ok(await globalNav().getByRole('link',{name:'School STEM'}).isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile programme navigation overflow');
 
     assert.equal(await page.locator('.ja-subject-deck article').count(),3);
     assert.equal(await page.locator('.ja-workspace-grid article').count(),4);
