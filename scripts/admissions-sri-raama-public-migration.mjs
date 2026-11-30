@@ -98,7 +98,7 @@ const eapcet=[
  ['Explore EAMCET (TG EAPCET)','Explore EAPCET (TG & AP)']
 ];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-function apply(s,pairs){const map=new Map();for(const [a,b] of pairs){if(!map.has(a))map.set(a,b);if(esc(a)!==a&&!map.has(esc(a)))map.set(esc(a),esc(b));}const literal=v=>v.replace(/[.*+?^$(){}|[\]\\]/g,'\\function apply(s,pairs){for(const [a,b] of [...pairs].sort((a,b)=>b[0].length-a[0].length)){s=s.replaceAll(a,b);if(esc(a)!==a)s=s.replaceAll(esc(a),esc(b));}return s;}');const re=new RegExp([...map.keys()].sort((a,b)=>b.length-a.length).map(literal).join('|'),'g');return s.replace(re,x=>map.get(x));}
+function apply(s,pairs){const map=new Map();for(const [a,b] of pairs){if(!map.has(a))map.set(a,b);if(esc(a)!==a&&!map.has(esc(a)))map.set(esc(a),esc(b));}const literal=v=>v.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');const re=new RegExp([...map.keys()].sort((a,b)=>b.length-a.length).map(literal).join('|'),'g');return s.replace(re,x=>map.get(x));}
 const pdf=/https?:\/\/(?:www\.)?sriraama\.in\/[^"'\s<>]*\.pdf(?:\?[^"'\s<>]*)?/i;
 export function publicCopy(path,html){
  if(!path.startsWith('/sri-rama/'))return html;
