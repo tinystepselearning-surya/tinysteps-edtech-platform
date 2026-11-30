@@ -42,3 +42,20 @@ test('statewide content uses one existing campus-life hub and programme links wi
  for(const page of pages.filter(p=>p.programme||p.kind==='institution'))assert.ok(intentFor(page).links.some(([path])=>path===hub.path));
  for(const page of pages.filter(p=>heldLocations.includes(p.campus?.slug)))assert.match(intentFor(page).answer,/Confirm the correct campus and entrance with central admissions/);
 });
+
+test('LS32 target coverage reports the full existing route inventory and maps new semantic intentions',()=>{
+ assert.equal(registry.targetCoverage.length,26);
+ assert.equal(new Set(registry.targetCoverage.map(r=>r.target)).size,26);
+ for(const r of registry.targetCoverage){
+  const rows=registry.rows.filter(x=>x.target===r.target);
+  assert.equal(r.candidateCount,rows.length);
+  assert.deepEqual(r.families,[...new Set(rows.map(x=>x.family))].sort());
+  assert.equal(r.status,rows.length?'MAPPED':'NO_CANDIDATES');
+ }
+ for(const slug of ['jee','neet','tg-eapcet','mpc','bipc','mec','cec']){
+  const coverage=registry.targetCoverage.find(r=>r.target==='/sri-rama/programmes/'+slug+'/');
+  assert.ok(coverage.candidateCount>0);
+ }
+ assert.equal(registry.rows.find(r=>r.query==='how to compare intermediate college examination results').target,'/sri-rama/achievements/');
+ assert.equal(registry.rows.find(r=>r.query==='MEC vs CEC after SSC').publication,'RESEARCH_ONLY');
+});
