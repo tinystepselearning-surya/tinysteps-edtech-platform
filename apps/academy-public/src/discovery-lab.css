@@ -1,0 +1,47 @@
+/* Academy homepage only. No global component or programme overrides. */
+.academy-public .discovery-lab{--discovery-accent:#67e6f4;min-width:0;box-sizing:border-box;padding:clamp(16px,1.8vw,24px);background:linear-gradient(145deg,#102238,#0e1c30);border:1px solid #456483;border-radius:20px;box-shadow:0 16px 46px #04112240;color:#edf7ff}
+.academy-public .discovery-lab[data-subject="math"]{--discovery-accent:#b5b1ff}
+.academy-public .discovery-lab[data-subject="chemistry"]{--discovery-accent:#f4c681}
+.academy-public .discovery-lab[data-subject="biology"]{--discovery-accent:#8ae7c6}
+.discovery-top,.discovery-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.discovery-top{font-size:.66rem;letter-spacing:.08em;color:#b6cde1;font-weight:700}
+.discovery-top>span:first-child{color:#a5f2ed;display:inline-flex;align-items:center;gap:7px}
+.discovery-top i{display:inline-block;width:7px;height:7px;background:#70e4ce;border-radius:50%;box-shadow:0 0 12px #70e4ce80}
+.academy-public .discovery-lab h2{font-size:clamp(1.3rem,1.8vw,1.85rem);line-height:1.15;letter-spacing:-.035em;margin:14px 0 4px;color:#f5faff}
+.academy-public .discovery-intro{margin:0 0 15px;color:#b8cee2;font-size:.9rem}
+.discovery-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.academy-public .discovery-subjects button{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:flex-start;gap:7px;padding:7px 9px;border:1px solid #415973;border-radius:9px;background:#14263e;color:#d8e9f7;font:inherit;font-size:.82rem;font-weight:650;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.discovery-subjects button>span{color:#9bc2e4;font-size:1rem;line-height:1;flex-shrink:0;min-width:20px;text-align:center}
+.academy-public .discovery-subjects button[aria-pressed="true"]{color:var(--discovery-accent);border-color:var(--discovery-accent);background:#20384b}
+.discovery-subjects button[aria-pressed="true"]>span{color:inherit}
+.discovery-experiment{min-width:0;padding:13px;border:1px solid #30465f;border-radius:13px;background:#0a1729}
+.discovery-question h3{color:#f1f8ff;font-size:1.02rem;line-height:1.3;margin:0 0 5px;letter-spacing:-.015em}
+.discovery-question p{font-size:.8rem;color:#c1d2e4;line-height:1.45;margin:0 0 5px}
+.discovery-experiment svg{display:block;width:100%;height:auto;max-height:158px;margin:4px auto 7px}
+.discovery-control{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;font-size:.82rem;color:#d8e8f6;font-weight:600}
+.discovery-control output{color:var(--discovery-accent);font-variant-numeric:tabular-nums}
+.academy-public .discovery-control input{grid-column:1/-1;width:100%;height:28px;min-width:0;margin:0;accent-color:var(--discovery-accent);cursor:pointer}
+.discovery-select{display:flex;flex-direction:column;gap:5px;color:#d8e8f6;font-size:.82rem;font-weight:600}
+.academy-public .discovery-select select{width:100%;min-width:0;min-height:40px;border:1px solid #506980;border-radius:8px;background:#172b42;color:#f1faff;padding:7px;font:inherit;color-scheme:dark}
+.discovery-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.discovery-metrics>div{min-width:0;padding:8px;border-radius:8px;background:#16263b;border:1px solid #2a4058}
+.discovery-metrics span{display:block;color:#b7cce0;font-size:.68rem;line-height:1.35}
+.discovery-metrics strong{display:block;color:var(--discovery-accent);font-size:clamp(.95rem,1.5vw,1.2rem);line-height:1.4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.academy-public .discovery-insight{margin:10px 0 0;color:#bfd3e6;font-size:.74rem;line-height:1.45}
+.discovery-insight strong{color:var(--discovery-accent)}
+.discovery-footer{margin-top:9px;color:#a8bfd4;font-size:.69rem}
+.academy-public .discovery-footer button{background:transparent;color:#d0e9f5;border:0;border-radius:5px;min-height:36px;padding:4px 6px;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.academy-public .discovery-lab :is(button,input,select):focus-visible{outline:3px solid #a4efff;outline-offset:3px}
+.academy-public .learning-ecosystem .ecosystem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.academy-public .ecosystem-grid article{display:flex;align-items:flex-start;gap:18px;padding:clamp(18px,2.5vw,30px);border:1px solid #c5d6e7;border-radius:18px;background:#fff;min-width:0}
+.ecosystem-grid article>div:last-child{min-width:0}
+.ecosystem-icon{flex:0 0 52px;width:52px;height:52px;display:grid;place-items:center;border:1px solid #a8cbd9;border-radius:14px;background:#e9f7fa;color:#17546b;font-weight:750;font-size:1.45rem}
+.ecosystem-grid article:first-child .ecosystem-icon{color:#503e87;border-color:#d3c6f1;background:#f2edfd}
+.academy-public .ecosystem-tag{margin:0 0 6px;color:#526985;font-size:.67rem;letter-spacing:.07em;font-weight:750}
+.academy-public .ecosystem-grid h3{margin:0 0 8px;font-size:1.35rem;color:#122b45;letter-spacing:-.025em}
+.academy-public .ecosystem-grid p:not(.ecosystem-tag){margin:0 0 12px;color:#425b73;font-size:.91rem;line-height:1.6}
+.academy-public .ecosystem-grid a{display:inline-flex;gap:8px;align-items:center;color:#125b73;font-size:.9rem;font-weight:700;text-underline-offset:3px;min-height:44px}
+.academy-public .ecosystem-grid a:focus-visible{outline:3px solid #176a85;outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.discovery-subjects button{transition:background .15s,border-color .15s,color .15s}.discovery-subjects button:hover{border-color:var(--discovery-accent)}}
+@media(max-width:920px){.academy-public .discovery-lab{width:100%;max-width:620px;justify-self:center}}
+@media(max-width:680px){.academy-public .learning-ecosystem .ecosystem-grid{grid-template-columns:1fr}.academy-public .ecosystem-grid article{gap:12px}.ecosystem-icon{flex-basis:42px;width:42px;height:42px}.discovery-experiment{padding:10px}.academy-public .discovery-lab{padding:14px}.discovery-subjects button{font-size:.77rem}}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyDiscoveryLab} from './academy-discovery-smoke.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -12,6 +13,10 @@ for(const r of publicRoutes){const response=await fetch(origin+r.path,{redirect:
 for(const path of ['/review/academic/','/review/content/','/review/site-plan/','/review/academic-coverage/','/results/','/neet/','/jee-advanced/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/','/unknown-edx-page/']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,404,path);}
 assert.equal(await (await fetch(origin+'/sitemap.xml')).text(),publicSitemap());assert.equal(await (await fetch(origin+'/robots.txt')).text(),publicRobots);
 // Verify static HTML does not advertise working controls before hydration.
+const homeHtml=await (await fetch(origin+'/')).text();
+assert.match(homeHtml,/<input\b(?=[^>]*aria-label="Launch angle")(?=[^>]*\bdisabled(?:="")?)[^>]*>/,'Prerendered discovery slider must be disabled until hydration');
+assert.match(homeHtml,/<button\b(?=[^>]*aria-pressed="true")(?=[^>]*\bdisabled(?:="")?)[^>]*>/,'Prerendered subject selector must be disabled until hydration');
+assert.ok(homeHtml.includes('href="https://tinystepslearning.com/"'),'English programmes link must be present in prerendered HTML');
 const capacitorHtml=await (await fetch(origin+'/jee-main/physics/electrostatics/')).text();
 assert.match(capacitorHtml,/<select\b(?=[^>]*aria-label="Capacitor connection")(?=[^>]*\bdisabled(?:="")?)[^>]*>/,'Prerendered capacitor selector must be disabled until hydration');
 const browser=await chromium.launch({headless:true});
@@ -34,13 +39,15 @@ try{
  await programmeDirectory.locator('[data-programme="jee-main"] a').click();
  await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();
  await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();
- await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Academy home',exact:true}).click();
- await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
- assert.equal(new URL(page.url()).pathname,'/');
- const slider=page.getByRole('slider',{name:/Amplitude/});const wave=page.getByRole('img',{name:'Sine wave with amplitude 1',exact:true});
+ // Preserve the original JEE Main wave interaction checks on its own page.
+ const slider=page.locator('.stem-preview').getByRole('slider',{name:'Amplitude',exact:true});const wave=page.locator('.stem-preview').getByRole('img',{name:'Sine wave with amplitude 1',exact:true});
  await wave.waitFor();await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();await slider.focus();await slider.press('End');await page.getByRole('img',{name:'Sine wave with amplitude 2',exact:true}).waitFor();assert.match(await page.locator('.stem-equation').innerText(),/Peak \|y\| = 2\.0/);
  await slider.press('Home');await page.getByRole('img',{name:'Sine wave with amplitude 0.5',exact:true}).waitFor();
  await slider.press('ArrowRight');await wave.waitFor();
+ await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Academy home',exact:true}).click();
+ await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
+ assert.equal(new URL(page.url()).pathname,'/');
+ await verifyDiscoveryLab(page);
  mkdirSync('release-evidence/academy-public-visuals',{recursive:true});
  const lab=page.getByRole('region',{name:'What happens if you change one thing?'});
  await lab.getByRole('heading',{name:'Shape a parabola'}).waitFor();

@@ -1,5 +1,6 @@
 // R03: real browser layout evidence for public Academy Hosting; no deployment.
 import assert from 'node:assert/strict';
+import {verifyDiscoveryLab} from './academy-discovery-smoke.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -21,12 +22,12 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){external.push(r.request().url());return r.abort();}return r.continue();});
   const settled=()=>page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
   assert.equal((await page.goto(origin+'/')).status(),200);
-  await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();
+  await page.locator('.discovery-lab input[aria-label="Launch angle"]:enabled').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   for(const [width,height] of viewports){
    await page.setViewportSize({width,height});await settled();
    const layout=await page.evaluate(()=>{
-    const hero=document.querySelector('.academy-public-home>.premium-hero'),copy=hero.querySelector('.premium-hero-copy'),h1=copy.querySelector('h1'),model=hero.querySelector('.stem-preview');
+    const hero=document.querySelector('.academy-public-home>.premium-hero'),copy=hero.querySelector('.premium-hero-copy'),h1=copy.querySelector('h1'),model=hero.querySelector('.discovery-lab');
     const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
     const textRects=[];
     const walker=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT);
@@ -37,7 +38,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     }
     const lines=new Set(textRects.map(r=>Math.round(r.top))).size;
     const cards=[...document.querySelectorAll('.academy-programme-card')].map(box);
-    return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,hero:box(hero),copy:box(copy),model:box(model),heading:box(h1),lines,textRects,cards,fontSize:parseFloat(getComputedStyle(h1).fontSize),actions:[...hero.querySelectorAll('.premium-actions a')].map(box)};
+    const ecosystem=[...document.querySelectorAll('.ecosystem-grid article')].map(box);
+    return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,hero:box(hero),copy:box(copy),model:box(model),heading:box(h1),lines,textRects,cards,ecosystem,fontSize:parseFloat(getComputedStyle(h1).fontSize),actions:[...hero.querySelectorAll('.premium-actions a')].map(box)};
    });
    const label=engine+' '+width+'x'+height;
    assert.ok(layout.scrollWidth<=width+1,label+' homepage horizontal overflow '+JSON.stringify(layout));
@@ -46,6 +48,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.ok(layout.hero.left>=0&&layout.hero.right<=width+1&&layout.hero.width>=Math.min(width,1800)*.90,label+' hero width');
    assert.ok(layout.model.left>=layout.hero.left&&layout.model.right<=layout.hero.right+1,label+' model clipped');
    assert.equal(layout.cards.length,6,label+' programme directory');
+   assert.equal(layout.ecosystem.length,2,label+' ecosystem cards');
+   assert.ok(layout.ecosystem.every(r=>r.left>=0&&r.right<=width+1),label+' ecosystem card clipped');
    assert.ok(layout.cards.every(r=>r.left>=0&&r.right<=width+1),label+' programme card clipped');
    assert.ok(layout.actions.every(r=>r.left>=layout.hero.left&&r.right<=layout.hero.right+1&&r.height>=40),label+' action clipped');
    if(width>920)assert.ok(layout.model.left>=layout.copy.right-1,label+' desktop columns overlap');
@@ -53,11 +57,11 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    results.push({engine,route:'/',width,height,layout});
    if([320,390,820,1024,1512,1920].includes(width))await page.screenshot({path:out+'/'+engine+'-home-'+width+'x'+height+'.png',animations:'disabled'});
   }
-  // Check the same interactive model at a compact touch-sized viewport.
-  await page.setViewportSize({width:390,height:844});
-  await page.getByRole('slider',{name:'Amplitude'}).focus();
-  await page.getByRole('slider',{name:'Amplitude'}).press('End');
-  await page.getByRole('img',{name:'Sine wave with amplitude 2',exact:true}).waitFor();
+  // Verify every subject at narrow, compact and desktop sizes on both browser engines.
+  for(const width of [320,390,1440]){
+   await page.setViewportSize({width,height:844});await settled();
+   await verifyDiscoveryLab(page);
+  }
   for(const id of representative){
    const path=routeFor(id).path;
    assert.equal((await page.goto(origin+path)).status(),200,path);
