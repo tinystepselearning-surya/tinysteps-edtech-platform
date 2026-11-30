@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "33cb282156bcc30d87d6cd61b31080b20b8b4a51",
-  "baselineTree": "a052acba36a304ac33b591f196fd41d52bb2fc8f",
+  "baselineMain": "19a7fc565cf092c54c94fcdbf456539f10a0cd75",
+  "baselineTree": "68eeb28a9cfe3549cf8e0bcb5e6548524dfb4c40",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-combined-rehearsal.yml",
@@ -64,6 +64,7 @@
     "docs/architecture/ADMISSIONS_AR13A_EVIDENCE_COMPARISON.md",
     "docs/architecture/ADMISSIONS_AR13B_ACHIEVEMENTS_POLISH.md",
     "docs/architecture/ADMISSIONS_HOMEPAGE_PROGRAMME_SHORTCUTS.md",
+    "docs/architecture/ADMISSIONS_PUBLIC_CAMPUS_READINESS.md",
     "docs/architecture/ADMISSIONS_SRI_RAAMA_GALLERY_PUBLICATION.md",
     "docs/architecture/ADMISSIONS_SRI_RAAMA_INSTITUTIONAL_VOICE.md",
     "docs/architecture/ADMISSIONS_SRI_RAAMA_PUBLIC_URL_MIGRATION.md",
@@ -94,6 +95,7 @@
     "infrastructure/search/publication-policy.json",
     "packages/academy/site/public-routes.ts",
     "packages/design-system/academy-programme-navigation.css",
+    "packages/design-system/tiny-steps-icon.svg",
     "scripts/academy-discovery-smoke.mjs",
     "scripts/academy-materialized-release.mjs",
     "scripts/academy-public-indexing.mjs",
@@ -110,6 +112,7 @@
     "scripts/admissions-achievements-experience.mjs",
     "scripts/admissions-brochure-content.mjs",
     "scripts/admissions-campus-map-evidence.mjs",
+    "scripts/admissions-campus-publication.mjs",
     "scripts/admissions-configuration-reconciliation.mjs",
     "scripts/admissions-crm-operations-insights.mjs",
     "scripts/admissions-crm-operations-insights.test.mjs",
@@ -154,6 +157,7 @@
     "scripts/serve-admissions-multibrand.mjs",
     "scripts/sri-raama-approved-gallery.mjs",
     "scripts/verify-admissions-academic-hosting.mjs",
+    "scripts/verify-admissions-campus-publication.mjs",
     "scripts/verify-admissions-enterprise-local.mjs",
     "scripts/verify-admissions-integration-local.mjs",
     "scripts/verify-admissions-multibrand.mjs",
@@ -185,15 +189,16 @@
     "tests/sri-raama-approved-gallery.test.mjs"
   ],
   "allowedCandidateChanges": [
-    "apps/academy-public/src/AdvancedProgramme.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
-    "apps/ap-eapcet-review/src/main.jsx",
+    "apps/academy-public/src/main.tsx",
+    "apps/academy-public/src/premium.css",
+    "apps/tg-eapcet-academy/src/main.tsx",
     "docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json",
     "packages/design-system/academy-programme-navigation.css",
-    "packages/design-system/tiny-steps-icon.svg",
+    "scripts/academy-shell-router.js",
     "scripts/academy-unified-public-smoke.mjs",
-    "scripts/build-academy-unified-public.mjs",
-    "scripts/build-admissions-multibrand.mjs"
+    "scripts/build-academy-owner-preview.mjs",
+    "scripts/build-academy-unified-public.mjs"
   ],
   "publicationAuthorized": false,
   "deployAuthorized": false

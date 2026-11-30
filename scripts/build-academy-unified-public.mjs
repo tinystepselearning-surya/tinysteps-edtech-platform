@@ -70,9 +70,11 @@ try{
  }
  assert.equal(guideCount,135);
  // Shared programme navigation styling across all six student surfaces.
- const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/">Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+(path.startsWith(p.entry)?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':path.startsWith(p.entry)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
+ const groupFor=path=>programmeRegistry.find(p=>p.id!=='jee-main'&&path.startsWith(p.entry))?.id??'jee-main';
+ const globalPath=path=>['/','/about/','/blog/'].includes(path);
+ const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/"'+(path==='/'?' aria-current="page"':'')+'>Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+((p.id===groupFor(path)&&!globalPath(path))?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':p.id===groupFor(path)&&!globalPath(path)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
  const studyLink=path=>path.startsWith('/jee-advanced/')?'/jee-advanced/#subjects':path.startsWith('/neet/')?'/neet/#neet-programme':path.startsWith('/tg-eapcet/')?'/tg-eapcet/#library':path.startsWith('/ap-eapcet/')?'/ap-eapcet/practice/':'/classes-6-10/#stem-learning';
- const shellFor=path=>'<header class="academy-shared-header academy-document-header"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a><div class="academy-shared-actions"><span class="academy-shared-edition">STEM · COMPETITIVE EXAM PREPARATION</span><a class="academy-shared-cta" href="'+studyLink(path)+'">Start learning</a></div></div>'+navFor(path)+'</header>';
+ const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a><div class="academy-shared-actions"><span class="academy-shared-edition">STEM · COMPETITIVE EXAM PREPARATION</span><a class="academy-shared-cta" href="'+(globalPath(path)?(path==='/'?'#academy-programmes':'/#academy-programmes'):groupFor(path)==='jee-main'?jeeResource:studyLink(path))+'">'+(globalPath(path)?'Explore programmes':'Start learning')+'</a></div></div>'+navFor(path)+'</header>';
  writeFileSync(join(site,'assets/tiny-steps-icon.svg'),readFileSync(join(root,'packages/design-system/tiny-steps-icon.svg')));
  writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
@@ -86,8 +88,8 @@ try{
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+shellFor(path)+'</noscript>':shellFor(path)));
-  if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>');
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
+  if(path.startsWith('/tg-eapcet/'))h=h.replace(/<body\b[^>]*>/i,m=>m+'<nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>');
   if(path.startsWith('/ap-eapcet/')&&!path.startsWith('/ap-eapcet/practice/')){
    h=h.replace('<body>','<body class="academy-ap-guide">');
    h=h.replace('<header><a href="/">Tiny Steps Academy</a><a href="/jee/">JEE Main</a><a href="/ap-eapcet/">AP EAPCET</a><a href="/ap-eapcet/practice/">Student workspace</a></header>','<nav class="academy-programme-local" aria-label="AP EAPCET study links"><a href="/ap-eapcet/practice/">Student workspace</a></nav>');
@@ -104,15 +106,35 @@ try{
  assert.equal(indexable.length,786);assert.equal(new Set(indexable).size,786);
  assert.ok(previousIndexable.every(u=>indexable.includes(u)),'Lost previously indexable route');
  const staticFallbacks=[];
+ const entryPaths=new Set(['/','/jee/',...programmeRegistry.filter(p=>p.id!=='jee-main').map(p=>p.entry)]);
+ const jeeResource=read(join(site,'jee/index.html')).match(/<a href="([^"]+)"[^>]*>Study materials<\/a>/)?.[1];assert.ok(jeeResource,'JEE study materials link missing');
+ const routePayloads=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),initialNavigation:shellFor(path),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
   const result=publishStudentPage(read(file),path,details);
   result.html=result.html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg"></head>');
+  if(!result.html.includes('href="/academy-navigation.css"'))result.html=result.html.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
+  result.html=result.html.replace(/<html\b/i,'<html data-academy-shell="true"').replace(/<body\b[^>]*>/i,m=>m.slice(0,-1)+' data-academy-programme="'+groupFor(path)+'">'+shellFor(path)+'<!--academy-shell-end-->');
+  result.html=result.html.replace(/<head\b[^>]*>/i,m=>m+'<script src="/academy-shell-router.js"></script>');
+  if(entryPaths.has(path)){
+   const h=result.html,head=h.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1],body=h.match(/<!--academy-shell-end-->([\s\S]*?)<\/body>/i)[1];
+   const scripts=[...h.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*>/gi)].map(m=>m[1]);
+   const styles=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gi)].map(m=>m[1]).filter(x=>x!=='/academy-navigation.css');
+   const meta=(name)=>head.match(new RegExp('<meta name="'+name+'" content="([^"]*)">'))?.[1]??'';
+   const payload={path,group:groupFor(path),bodyClass:h.match(/<body\b[^>]*class="([^"]*)"/i)?.[1]??'',body:body.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/gi,''),scripts,styles,title:head.match(/<title>([^<]*)<\/title>/i)[1],description:meta('description'),schema:[...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]),cta:path==='/'?'#academy-programmes':groupFor(path)==='jee-main'?jeeResource:studyLink(path)};
+   assert.ok(scripts.every(x=>x.startsWith('/'))&&styles.every(x=>x.startsWith('/')),path+' non-local programme assets');
+   if(path!=='/ap-eapcet/')assert.ok(scripts.length,path+' missing mount modules');
+   routePayloads.push(payload);
+  }
   verifyIndexablePage(result.html,path);
   if(result.fallback)staticFallbacks.push(path);
   writeFileSync(file,result.html);
  }
+ assert.equal(routePayloads.length,7);
+ mkdirSync(join(site,'academy-shell-routes'),{recursive:true});
+ for(const payload of routePayloads)writeFileSync(join(site,'academy-shell-routes',payload.path==='/'?'home.js':payload.path.slice(1,-1)+'.js'),'export default '+JSON.stringify(payload)+';\n');
+ writeFileSync(join(site,'academy-shell-router.js'),read(join(root,'scripts/academy-shell-router.js')));
  writeFileSync(join(site,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
  assert.match(read(join(site,'404.html')),/noindex/,'404 document must not be indexed');
  const indexNowKeyFile=writeIndexNowKey('academy',site);

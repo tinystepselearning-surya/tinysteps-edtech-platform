@@ -64,3 +64,45 @@
 .academy-programme-document .academy-shell .academy-top{justify-content:flex-end}
 @media(max-width:920px){.academy-document-header .academy-shared-edition{display:none}}
 @media(max-width:600px){.academy-shared-header .academy-shared-top{padding:12px;gap:8px}.academy-shared-header .academy-brand-mark{width:36px;height:36px;flex-basis:36px;font-size:28px}.academy-shared-header .academy-shared-brand strong{font-size:1rem}.academy-shared-header .academy-shared-brand small{font-size:.57rem}.academy-document-header .academy-shared-cta{font-size:.8rem;padding:8px 12px}}
+
+/* One desktop shell, independent of programme-specific global header/nav/svg rules. */
+html[data-academy-shell] body>.academy-shell-fixed{position:relative;z-index:12;display:block;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;border:0;background:#0b1c35;color:#eef7ff;font:400 16px/1.4 system-ui,sans-serif;letter-spacing:normal}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-top{height:84px;min-height:84px;box-sizing:border-box;max-width:1800px;padding:16px clamp(12px,2.5vw,40px);margin:auto;flex-wrap:nowrap}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-brand span{letter-spacing:normal;font:inherit;color:inherit}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-brand .academy-brand-mark{font-size:34px;color:#aabfff;line-height:1;display:inline-grid}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-brand .academy-mark-core{font:inherit;color:inherit}
+html[data-academy-shell] .academy-shell-fixed .academy-mark-sparkle{width:7px;height:7px;background:none;border:0;border-radius:0;display:block}
+html[data-academy-shell] .academy-shell-fixed .academy-release-nav{display:block;margin:0;padding:0;border-top:1px solid #29415d;border-bottom:1px solid #29415d;max-width:none}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner{justify-content:center;gap:0 8px;margin:0 auto;padding:4px clamp(12px,2.5vw,40px);max-width:1800px;font:650 14px/1.4 system-ui,sans-serif}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner>span,html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{font:inherit;letter-spacing:normal}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{color:#d8e9f9;min-height:44px}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner [aria-current],html[data-academy-shell] .academy-shell-fixed .academy-release-inner [data-active=true] a{color:#baf5ff}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner .academy-release-home{color:#8ee9f6}
+html[data-academy-shell] #root :is(.premium-header,.ja-premium-header)>.academy-shared-top,html[data-academy-shell] #root :is(.premium-header,.ja-premium-header)>.academy-release-nav{display:none!important}
+html[data-academy-shell] #root :is(.premium-header,.ja-premium-header){position:static;padding:0;margin:0;border:0}
+html[data-academy-shell] #root .premium-header .inst-nav{margin:0 auto}
+html[data-academy-shell] body>.academy-programme-local{margin:0;padding:4px clamp(12px,2.5vw,40px)}
+html[data-academy-shell] .academy-static-fallback,html[data-academy-shell] .ja-programme .ja-main,html[data-academy-shell] body.academy-ap-guide>main,html[data-academy-shell] body[data-academy-programme=neet]>main,html[data-academy-shell] body[data-academy-programme=school-stem] #root>main{box-sizing:border-box;width:100%;max-width:1800px;margin:0 auto;padding:clamp(12px,2.2vw,30px) clamp(12px,2.5vw,40px) 56px}
+html[data-academy-shell] body[data-academy-programme=neet]{background:#f0f4fa}
+html[data-academy-shell] body[data-academy-programme=neet] main .neet-hero{margin:0 0 20px;background:radial-gradient(ellipse at 88% 18%,#214879 0%,transparent 55%),linear-gradient(128deg,#09182d,#142a49 62%,#172e50);border-color:#355778}
+html[data-academy-shell] body[data-academy-programme=neet] main>h2{color:#182b42}
+html[data-academy-shell] body[data-academy-programme=neet] main .programme-nav{margin:12px 0;background:#132b43;border-radius:10px;padding:8px}
+html[data-academy-shell] body[data-academy-programme=school-stem] .stem-hero{background:radial-gradient(ellipse at 88% 18%,#214879 0%,transparent 55%),linear-gradient(128deg,#09182d,#142a49 62%,#172e50);border-color:#355778}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-frame{max-width:1800px}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-top{position:static;padding:8px clamp(12px,2.5vw,40px)}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-content{padding:clamp(12px,2.2vw,30px)}
+html[data-academy-shell] body[data-academy-programme=neet] .academy-shell-fixed .academy-shared-edition{font:700 .68rem/1.4 system-ui,sans-serif;letter-spacing:.12em}
+@media(max-width:920px){html[data-academy-shell] .academy-shell-fixed .academy-shared-edition{display:none}}
+@media(max-width:600px){html[data-academy-shell] .academy-shell-fixed .academy-shared-top{height:68px;min-height:68px;padding:12px}html[data-academy-shell] .academy-shell-fixed .academy-shared-brand .academy-brand-mark{font-size:28px}html[data-academy-shell] .academy-shell-fixed .academy-release-inner{gap:0 2px;padding-inline:8px;justify-content:center}html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{font-size:.79rem;padding:6px 8px}}
+@media print{html[data-academy-shell] .academy-shell-fixed{display:none!important}}
+
+/* Keep the workspace controls accessible in the same horizontal programme layout. */
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-frame{display:block;width:100%;max-width:1800px;margin:auto}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar{position:static;width:100%;height:auto;border:0;background:#132b43;color:#d8e9f9;padding:6px clamp(12px,2.5vw,40px);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar>p{margin:0;color:#a8c7e3}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar nav{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;flex:1}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar nav button{width:auto;margin:0;color:#d8e9f9;border:1px solid transparent;background:transparent;min-height:44px}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar nav button[aria-current=page]{background:#173b56;color:#baf5ff;border-color:#4f8eaa}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar .sidebar-note{flex-basis:100%;margin:0;padding:3px 0;border:0;color:#c6d7e9;font-size:.75rem}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar .sidebar-note p{display:inline;margin:0 0 0 8px;color:inherit}
+html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-content{width:100%;max-width:none;margin:0}

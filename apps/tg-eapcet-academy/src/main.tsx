@@ -64,4 +64,6 @@ function App(){
  {visitedTests&&<div hidden={view!=='tests'} className="academy-test-view"><PageHeading eyebrow="FREE TEST CENTRE" heading="Practise with purpose" description="Configure assessments, take historical-format mocks and review device-local performance."/><TestCentreWorkspace key={stream+':'+launchKey} embedded streamScope={stream} initialConfig={launch} onActiveStreamChange={setActiveStream} onProgressChange={()=>setProgressVersion(v=>v+1)}/></div>}
  <footer className="academy-footer">Tiny Steps Academy · Internal development preview · Historical topic mapping is not official syllabus certification.</footer></main></div></div>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+function mount(){const root=createRoot(document.getElementById('root')!);root.render(<App/>);return ()=>root.unmount();}
+const shell=(window as Window & {__academyShell?:{register:(id:string,mount:()=>unknown)=>void}}).__academyShell;
+if(shell)shell.register('tg-eapcet',mount);else mount();
