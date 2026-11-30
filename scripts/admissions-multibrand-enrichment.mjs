@@ -91,7 +91,7 @@ export function enrichMultibrand(out){
     ['Understand fees','Review the cost components to confirm with admissions.',fees,'Fee guidance'],
     ['Talk to admissions','Prepare questions and arrange a campus visit.',base+'apply/','Admission guidance']
    ]))+section('institution-faq','Sri Raama admissions questions',questions([
-    ['What academic pathways can I explore?','The website describes MPC, BiPC, MEC, CEC and JEE, NEET-UG and TG EAPCET preparation pathways. Confirm the current programme and campus availability with admissions.'],
+    ['What academic pathways can I explore?','All six active campuses offer MPC, BiPC, MEC and CEC, along with IIT-JEE Main and Advanced, NEET-UG and TG EAPCET (EAMCET) preparation pathways. Confirm batch schedules and eligibility with admissions.'],
     ['Does Sri Raama offer residential study options?','The published profiles include day, semi-residential and residential formats. Confirm room arrangements and eligibility with the institution.'],
     ['How do I get the current fee structure?','Ask the admissions team for a written, campus- and programme-specific quotation for the intended academic year.']
    ]));
@@ -105,7 +105,7 @@ export function enrichMultibrand(out){
    const c=page.campus,held=heldLocations.includes(c.slug),contact=campusContacts[c.slug];
    if(!held)html=applyMeta(html,c.name+' | Sri Raama Junior College Admissions, Hyderabad','Explore '+c.name+' at '+c.area+', Hyderabad. Review the published '+c.mode.toLowerCase()+' profile, contact information and questions about programmes, fees and campus visits.');
    const items=[
-    ['Which programmes are available at '+c.name+'?','Confirm the current intermediate stream and entrance preparation options directly with the campus before applying.'],
+    ['Which programmes are available at '+c.name+'?','This campus offers MPC, BiPC, MEC, CEC, IIT-JEE Main and Advanced, NEET-UG and EAMCET (TG EAPCET) preparation pathways. Confirm batch schedules and eligibility before applying.'],
     ['How can I confirm fees for this campus?','Request a written quote for your academic year, programme and '+c.mode.toLowerCase()+' study arrangement.'],
     ['How do I arrange a campus visit?',held?'Contact admissions to verify the correct campus entrance and visitor arrangements.':'Use the published campus contacts to confirm visitor timings and directions before travelling.']
    ];
@@ -190,7 +190,7 @@ export function enrichMultibrand(out){
   const source=pages.find(x=>x.path===path),hold=path===fees?'CURRENT_FEE_SCHEDULE_NOT_APPROVED':heldLocations.includes(source?.campus?.slug)?'EXISTING_CAMPUS_VERIFICATION_HOLD':null;
   routes.push({path,title,description,previewNoindex:true,priorProductionEligibility:path===fees?false:!hold,hold});
  }
- const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
+ const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,coverage:'OWNER_CONFIRMED',publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity requires confirmation; distinct landing-page content not approved':'Programme coverage owner-confirmed; distinct landing-page content not approved'})));
  assert.equal(combinations.length,42);
  return {routes,combinations,seo:{mode:seo.mode,reachableFromRoot:seo.reachableFromRoot,findings:seo.findings.length},enquiry:enquiryEvidence(),campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }
