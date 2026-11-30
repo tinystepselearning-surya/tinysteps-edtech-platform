@@ -1,5 +1,6 @@
 // Test the actual unified student artifact under the exact candidate Hosting policy.
 import assert from 'node:assert/strict';
+import {verifyStickyHeader} from './public-sticky-header-smoke.mjs';
 import {verifyDiscoveryLab} from './academy-discovery-smoke.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -127,6 +128,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await verifyRenderedIndex();
   await verifyNav(null);assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).count(),0);assert.equal(await page.locator('.premium-hero .hero-secondary').getAttribute('href'),'#academy-learning-method');
   await overflow('Academy homepage');
+  for(const width of [390,1440]){await page.setViewportSize({width,height:844});await verifyStickyHeader(page,'body > .academy-shell-fixed',engine+' Academy homepage '+width);}
   await page.setViewportSize({width:1512,height:755});await page.evaluate(()=>window.scrollTo(0,0));await settle(page);
   const heroLayout=await page.locator('.home-hero').evaluate(el=>{const hero=el.getBoundingClientRect(),copy=el.querySelector('.premium-hero-copy').getBoundingClientRect(),lab=el.querySelector('.discovery-lab').getBoundingClientRect();return {bottom:hero.bottom,viewport:innerHeight,ratio:lab.width/(lab.width+copy.width),topDifference:Math.abs(copy.top-lab.top)};});
   assert.ok(Math.abs(heroLayout.ratio-.6)<.015&&heroLayout.topDifference<=2&&heroLayout.bottom<=heroLayout.viewport+1,engine+' unified desktop hero '+JSON.stringify(heroLayout));
@@ -146,6 +148,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
    await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
+   await verifyStickyHeader(page,'body > .academy-shell-fixed',engine+' '+p.id+' mobile');
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){
     await page.getByRole('heading',{name:'JEE Advanced learning and practice',exact:true}).waitFor();
