@@ -58,7 +58,7 @@ export function buildKeywordRegistry(pages,heldLocations){
   add('Sri Raama '+slug.replaceAll('-',' ')+' campus','branded','campus',page.path,{campus:slug,held});
   if(held)continue;
   for(const area of areas)for(const term of ['junior college','intermediate college','day scholar college']){
-   const query=term+' near '+area+' '+areas[0];
+   const query=area===areas[0]?term+' in '+area:term+' near '+area+', '+areas[0];
    add(query,'direct','hyperlocal',page.path,{campus:slug,locationCandidate:area,catchmentVerified:false,held});
   }
  }
