@@ -9,7 +9,7 @@ const require=createRequire(import.meta.url);
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const output=new URL('quality-audit/',evidence);rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
 const inventory=JSON.parse(readFileSync(new URL('seo-audit.json',evidence),'utf8')).routes;
-assert.equal(inventory.length,29);
+assert.equal(inventory.length,26);
 const axeSource=readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
 const result={mode:'LOCAL_LAB_ONLY',commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),axeVersion:null,rows:[],keyboard:[],findings:[],lighthouse:[],limitations:['Automated WCAG-tagged tests are not WCAG certification; axe incomplete checks require human review','Visual acceptance is performed on localhost or dedicated Firebase review by the owner; no screenshot capture or storage','Lighthouse simulated results on loopback, not field Core Web Vitals or production network data','No screen reader, real-device Safari, user acceptance or independent schema validation in this run'],productionAuthorized:false};

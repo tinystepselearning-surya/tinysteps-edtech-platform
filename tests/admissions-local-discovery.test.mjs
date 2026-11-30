@@ -27,9 +27,9 @@ test('all programme intents link to four eligible campuses without promoting hel
  assert.match(intentFor(pages.find(p=>p.programme?.slug==='jee')).title,/IIT-JEE/);
  assert.match(intentFor(pages.find(p=>p.programme?.slug==='tg-eapcet')).title,/EAMCET \(TG EAPCET\)/);
 });
-test('five disputed campus profiles retain location-confirmation language and no new programme links',()=>{
+test('two disputed campus profiles retain location-confirmation language and no new programme links',()=>{
  const held=campus.filter(p=>heldLocations.includes(p.campus.slug));
- assert.equal(held.length,5);
+ assert.equal(held.length,2);
  for(const p of held){
   const i=intentFor(p);
   assert.match(i.answer,/Confirm the correct campus and entrance with central admissions/);

@@ -10,7 +10,7 @@ const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/adm
 const manifest=JSON.parse(readFileSync(new URL('permanent-review-manifest.json',evidence),'utf8'));
 const original=JSON.parse(readFileSync(new URL('firebase.admissions-owner-portal.json',root),'utf8'));
 const reviewConfig=JSON.parse(readFileSync(new URL('firebase.admissions-permanent-review.json',root),'utf8'));
-assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,29);
+assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,26);
 assert.equal(original.hosting.site,'tiny-steps-admissions');assert.notEqual(original.hosting.site,reviewConfig.hosting.site);
 assert.deepEqual(original.hosting.rewrites,[{source:'/surya/api/session',function:{functionId:'admissionsOwnerSession',region:'asia-south1'}}]);
 const ownerHeaders=Object.fromEntries(original.hosting.headers.find(x=>x.source==='/surya/**').headers.map(x=>[x.key,x.value]));
@@ -87,7 +87,7 @@ try{
   observations.push({width,publicNavigation:true,mockedDenial:true,mockedOwnerSession:true,logout:true,noOverflow:true});
   await context.close();
  }
- const result={mode:'LOCAL_FIXTURE_ONLY',publicCommit:manifest.commit,publicRoutes:29,publicFilesPreserved:manifest.entries.length,ownerFiles,observations,ownerRewrite:original.hosting.rewrites[0],productionAuthorized:false,hostedReviewVerified:false,administrationActivation:false,limitations:['Mocked identity and owner-session response; no live session verification','P05–P07 emulator workspaces excluded','No production hosting configuration generated','Actual deployed inventory, rollback and management acceptance pending']};
+ const result={mode:'LOCAL_FIXTURE_ONLY',publicCommit:manifest.commit,publicRoutes:26,publicFilesPreserved:manifest.entries.length,ownerFiles,observations,ownerRewrite:original.hosting.rewrites[0],productionAuthorized:false,hostedReviewVerified:false,administrationActivation:false,limitations:['Mocked identity and owner-session response; no live session verification','P05–P07 emulator workspaces excluded','No production hosting configuration generated','Actual deployed inventory, rollback and management acceptance pending']};
  writeFileSync(new URL('integration-local-evidence.json',evidence),JSON.stringify(result,null,2)+'\n');
- console.log('W07.9 local integration: 29 public routes, '+ownerFiles.length+' unchanged owner files, 3 viewport fixture journeys; no cloud access.');
+ console.log('W07.9 local integration: 26 public routes, '+ownerFiles.length+' unchanged owner files, 3 viewport fixture journeys; no cloud access.');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

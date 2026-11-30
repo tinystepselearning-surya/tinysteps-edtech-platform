@@ -4,10 +4,10 @@ import {pages,heldLocations} from '../scripts/admissions-public-content.mjs';
 import {buildKeywordRegistry,districts,regionalTownCandidates,residentialIntent} from '../scripts/admissions-geographic-keywords.mjs';
 import {intentFor} from '../scripts/admissions-search-readiness.mjs';
 const registry=buildKeywordRegistry(pages,heldLocations);
-test('geographic research covers all 33 districts, 27 towns, nine campus profiles and online acquisition',()=>{
+test('geographic research covers all 33 districts, 27 towns, six campus profiles and online acquisition',()=>{
  assert.equal(districts.length,33);
  assert.equal(regionalTownCandidates.length,27);
- assert.equal(registry.counts.campuses,9);
+ assert.equal(registry.counts.campuses,6);
  assert.equal(registry.rows.filter(r=>r.scope==='district-origin').length,264);
  assert.equal(registry.rows.filter(r=>r.scope==='town-origin').length,216);
  assert.equal(registry.rows.filter(r=>r.scope==='national-online').length,12);
@@ -15,6 +15,7 @@ test('geographic research covers all 33 districts, 27 towns, nine campus profile
  for(const district of districts)assert.equal(registry.rows.filter(r=>r.origin===district).length,8);
 });
 test('every research candidate has a single destination, no invented metrics or publishing authority',()=>{
+ assert.ok(registry.rows.every(r=>!/gokul/i.test(r.query+' '+r.target)));assert.ok(!Object.keys(registry.campusCatchments).some(k=>k.startsWith('gokul-')));
  const known=new Set([...pages.map(p=>p.path),'/sri-rama/fees/']);
  for(const r of registry.rows){
   assert.equal(r.monthlySearchVolume,null);

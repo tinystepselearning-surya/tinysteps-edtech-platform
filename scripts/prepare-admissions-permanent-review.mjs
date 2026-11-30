@@ -6,8 +6,8 @@ import {execFileSync} from 'node:child_process';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root),source=new URL('site/',evidence),dest=new URL('review-site/',evidence);
 const json=u=>JSON.parse(readFileSync(u,'utf8'));
 const audit=json(new URL('seo-audit.json',evidence)),manifest=json(new URL('preview-manifest.json',evidence)),lab=json(new URL('browser-lab.json',evidence));
-assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,29);assert.equal(audit.reachableFromRoot,29);assert.equal(audit.priorEligible,23);assert.equal(audit.held,6);assert.deepEqual(audit.findings,[]);
-assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.totalPreviewRoutes,29);assert.equal(lab.rows.length,87);
+assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,26);assert.equal(audit.reachableFromRoot,26);assert.equal(audit.priorEligible,23);assert.equal(audit.held,3);assert.deepEqual(audit.findings,[]);
+assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.totalPreviewRoutes,26);assert.equal(lab.rows.length,78);
 const config=json(new URL('firebase.admissions-permanent-review.json',root));
 assert.deepEqual(Object.keys(config),['hosting']);
 const h=config.hosting;
@@ -24,7 +24,7 @@ function walk(dir,prefix=''){
  });
 }
 const allowed=path=>routeFiles.has(path)||['robots.txt','404.html','assets/tiny-steps-icon.svg','assets/sri-raama-logo.jpg','assets/founder-vijay-vardhan.webp','assets/academic-director-hari-prasad.webp','assets/founder-vijay-vardhan.jpeg','assets/space-grotesk.ttf','assets/manrope.ttf','assets/space-grotesk-OFL.txt','assets/manrope-OFL.txt'].includes(path)||/^assets\/index-[A-Za-z0-9_-]+\.(css|js)$/.test(path)||/^assets\/site\.css$/.test(path)||/^images\/homepage\/(?:academy|admissions|english|hero-master|hero-mobile)\.webp$/.test(path);
-const files=walk(source);assert.ok(files.every(allowed),'Unexpected files: '+files.filter(x=>!allowed(x)).join(', '));assert.equal(files.filter(x=>routeFiles.has(x)).length,29);
+const files=walk(source);assert.ok(files.every(allowed),'Unexpected files: '+files.filter(x=>!allowed(x)).join(', '));assert.equal(files.filter(x=>routeFiles.has(x)).length,26);
 assert.ok(!existsSync(new URL('sitemap.xml',source)));
 rmSync(dest,{recursive:true,force:true});mkdirSync(dest,{recursive:true});cpSync(source,dest,{recursive:true});
 // A persistent public review URL should permit crawlers to read noindex. Do not

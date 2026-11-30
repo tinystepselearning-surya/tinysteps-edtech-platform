@@ -22,3 +22,6 @@ Baseline: main ce033971007428f4c2a417cb1bc841ee1b941fde (30 Nov 2026). This is a
 
 ## Release
 Run existing multi-brand preview and Hosting candidate CI, plus local-discovery unit tests. Review diff, test output and browser results before merging. No Firebase deployment, listing mutation or production data change is authorized by this increment. Actual indexing and ranking remain external outcomes.
+
+## Owner-directed campus retirement (30 November 2026)
+Remove all three Gokul accommodation profiles from public website routes, campus/contact directories, enquiry choices, geographic keyword research and release manifests. Retain historical review evidence; this does not assert physical closure or authorize deleting CRM records. The active candidate has six campuses, four index-eligible campus profiles and two Miyapur holds; the 23 previously eligible URLs remain eligible. The three retired routes are absent from the candidate and should return 404 after approved release. No GBP mutations, cloud changes or live deletion are implied. Existing historical counts above describe the pre-retirement baseline.
