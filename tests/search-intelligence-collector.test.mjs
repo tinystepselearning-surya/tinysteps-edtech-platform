@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {hosts,endpoint,dateWindow,buildRequest,parseAggregate,collectSnapshot} from '../scripts/collect-search-intelligence.mjs';
+import {hosts,endpoint,dateWindow,buildRequest,parseAggregate,collectSnapshot,dailyWindows,collectDailyReport} from '../scripts/collect-search-intelligence.mjs';
 const window={from:'2026-11-01',to:'2026-11-25'},now=new Date('2026-11-30T10:00:00Z');
 const token='fictional-test-token';
 const row={clicks:3,impressions:12,position:2.5,ctr:.25};
@@ -27,4 +27,12 @@ test('partial failures fail closed and error bodies are not read',async()=>{
  let calls=0;
  await assert.rejects(collectSnapshot({...window,now,token,fetchImpl:async()=>{calls++;return calls===1?{ok:true,json:async()=>({responseAggregationType:'byPage',rows:[row]})}:{ok:false,status:403,json:async()=>{throw Error('private response');}};}}),/HTTP 403/);
  await assert.rejects(collectSnapshot({...window,now,token,fetchImpl:async()=>{throw Error('sensitive');}}),/request unavailable/);
+});
+
+test('daily report has two complete adjacent 28-day windows, four requests and no partial result',async()=>{
+ const windows=dailyWindows(now);assert.deepEqual(windows,{current:{from:'2026-10-30',to:'2026-11-26'},previous:{from:'2026-10-02',to:'2026-10-29'}});
+ const bodies=[];const report=await collectDailyReport({now,token,fetchImpl:async(url,opt)=>{bodies.push(JSON.parse(opt.body));return {ok:true,json:async()=>({responseAggregationType:'byPage',rows:[row]})};}});
+ assert.equal(report.version,2);assert.equal(bodies.length,4);assert.equal(report.current.from,windows.current.from);assert.equal(report.previous.to,windows.previous.to);
+ assert.ok(!JSON.stringify(report).includes(token));
+ let n=0;await assert.rejects(collectDailyReport({now,token,fetchImpl:async()=>++n===4?{ok:false,status:429}:{ok:true,json:async()=>({responseAggregationType:'byPage',rows:[row]})}}),/HTTP 429/);
 });

@@ -4,7 +4,7 @@ import {mkdirSync,lstatSync,chmodSync,writeFileSync,renameSync,rmSync,mkdtempSyn
 import {homedir} from 'node:os';
 import {resolve,join,relative,isAbsolute} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {validateSearchSnapshot} from '../infrastructure/admissions/owner-portal/web/portal.js';
+import {validateSearchSnapshot,validateSearchReport} from '../infrastructure/admissions/owner-portal/web/portal.js';
 
 export const property='sc-domain:tinystepslearning.com';
 export const hosts=Object.freeze(['academy.tinystepslearning.com','admissions.tinystepslearning.com']);
@@ -52,6 +52,19 @@ export async function collectSnapshot({from,to,token,fetchImpl=fetch,now=new Dat
  validateSearchSnapshot(snapshot);
  return snapshot;
 }
+export function dailyWindows(now=new Date()){
+ assert.ok(now instanceof Date&&Number.isFinite(now.getTime()),'Invalid collection time');
+ const day=n=>new Date(now.getTime()-n*86400000).toISOString().slice(0,10);
+ return {current:{from:day(31),to:day(4)},previous:{from:day(59),to:day(32)}};
+}
+export async function collectDailyReport({token,fetchImpl=fetch,now=new Date()}){
+ const windows=dailyWindows(now);
+ const current=await collectSnapshot({...windows.current,token,fetchImpl,now});
+ const previous=await collectSnapshot({...windows.previous,token,fetchImpl,now});
+ const report={version:2,current,previous,collectedAt:now.toISOString()};
+ validateSearchReport(report);
+ return report;
+}
 function privateDirectory(){
  const home=realpathSync(homedir()),dir=join(home,'.config','tinysteps-edx','search-intelligence');
  // Refuse symlinks at every descendant, including existing parents.
@@ -69,14 +82,16 @@ function privateDirectory(){
 async function cli(){
  assert.ok(!process.env.CI&&!process.env.GITHUB_ACTIONS,'Search collection is owner-local only');
  const args=process.argv.slice(2);
- assert.equal(args.length,2,'Usage: node scripts/collect-search-intelligence.mjs YYYY-MM-DD YYYY-MM-DD < token-input');
+ const daily=args.length===1&&args[0]==='--daily';
+ assert.ok(daily||args.length===2,'Usage: node scripts/collect-search-intelligence.mjs [--daily | YYYY-MM-DD YYYY-MM-DD] < token-input');
  assert.ok(!process.stdin.isTTY,'Pipe a short-lived read-only OAuth token from an approved local credential provider');
- const [from,to]=args;dateWindow(from,to);
+ const [from,to]=args;if(!daily)dateWindow(from,to);
  let token='';
  for await(const chunk of process.stdin){token+=chunk.toString();assert.ok(token.length<=8192,'Token input too large');}
- const snapshot=await collectSnapshot({from,to,token:token.trim()});token='';
- const dir=privateDirectory(),file=join(dir,'gsc-'+from+'_'+to+'.json'),tmp=mkdtempSync(join(dir,'.pending-'));
+ const snapshot=daily?await collectDailyReport({token:token.trim()}):await collectSnapshot({from,to,token:token.trim()});token='';
+ const period=daily?snapshot.current:snapshot;
+ const dir=privateDirectory(),file=join(dir,(daily?'gsc-comparison-':'gsc-')+period.from+'_'+period.to+'.json'),tmp=mkdtempSync(join(dir,'.pending-'));
  try{const pending=join(tmp,'snapshot.json');writeFileSync(pending,JSON.stringify(snapshot,null,2)+'\n',{mode:0o600,flag:'wx'});renameSync(pending,file);}finally{rmSync(tmp,{recursive:true,force:true});}
- console.log('Owner-local snapshot saved: '+file+'; observed host rows: '+snapshot.rows.length+'/2. No upload or deployment.');
+ console.log('Owner-local snapshot saved: '+file+'; observed host rows: '+period.rows.length+'/2. No upload or deployment.');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)cli().catch(()=>{console.error('Search collection failed. Verify reporting dates, local output directory, read-only OAuth permission and API availability. No credentials or response body printed.');process.exitCode=1;});

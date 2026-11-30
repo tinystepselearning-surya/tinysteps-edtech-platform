@@ -88,6 +88,10 @@ try{
   await tab.locator('#search-upload').setInputFiles({name:'aggregate.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(example))});
   await tab.waitForFunction(()=>document.querySelector('#search-status').textContent.startsWith('Snapshot loaded'));
   assert.match(await tab.locator('#search-metrics').innerText(),/CTR: 20.00%/);assert.match(await tab.locator('#search-metrics').innerText(),/Admissions[\s\S]*Unavailable/);
+  const comparison={version:2,current:example,previous:{...example,from:'2026-10-05',to:'2026-10-31',rows:[{host:'academy.tinystepslearning.com',clicks:1,impressions:20,position:6}]},collectedAt:'2026-11-29T00:00:00.000Z'};
+  await tab.locator('#search-upload').setInputFiles({name:'comparison.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(comparison))});
+  await tab.waitForFunction(()=>document.querySelector('#search-period').textContent.includes('compared with'));
+  assert.match(await tab.locator('#search-metrics').innerText(),/CTR \+15.00 pp/);
   await tab.locator('#search-clear').click();assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Owner portal overflow '+width);
   await tab.locator('#sign-out').click();assert.ok(await tab.locator('#login').isVisible());assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#display-name').textContent(),'');assert.equal(sessionRequests,2);assert.deepEqual(blocked,[]);

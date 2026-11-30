@@ -13,6 +13,22 @@ export function validateSearchSnapshot(value){
  return {from:value.from,to:value.to,rows:searchHosts.map(host=>{const r=value.rows.find(x=>x.host===host);return r?{...r,ctr:r.impressions?r.clicks/r.impressions:null}: {host,clicks:null,impressions:null,position:null,ctr:null};})};
 }
 
+export function validateSearchReport(value){
+ if(value?.version===1)return {current:validateSearchSnapshot(value),previous:null,comparison:null,collectedAt:null};
+ if(!exactKeys(value,['version','current','previous','collectedAt'])||value.version!==2)throw Error('Invalid comparative report');
+ const current=validateSearchSnapshot(value.current),previous=validateSearchSnapshot(value.previous);
+ const days=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000+1;
+ if(days(current.from,current.to)!==days(previous.from,previous.to)||Date.parse(current.from)-Date.parse(previous.to)!==86400000)throw Error('Comparison periods must be consecutive and equally long');
+ const collectedAt=value.collectedAt;
+ if(typeof collectedAt!=='string'||!Number.isFinite(Date.parse(collectedAt))||new Date(collectedAt).toISOString()!==collectedAt||Date.parse(collectedAt)>Date.now()||collectedAt.slice(0,10)<current.to)throw Error('Invalid reported collection time');
+ const diff=(a,b)=>a===null||b===null?null:a-b;
+ const comparison=current.rows.map((r,i)=>{
+  const p=previous.rows[i];
+  return {host:r.host,clicks:diff(r.clicks,p.clicks),impressions:diff(r.impressions,p.impressions),ctrPoints:r.ctr===null||p.ctr===null?null:(r.ctr-p.ctr)*100,position:diff(r.position,p.position)};
+ });
+ return {current,previous,comparison,collectedAt};
+}
+
 if(typeof document!=='undefined'){
 const project='tiny-steps-admissions',app='1:528333125571:web:ab049091470bbdf383ef76';
 const $=id=>document.getElementById(id);
@@ -23,7 +39,7 @@ const example={version:1,source:'Google Search Console',searchType:'web',from:'2
 $('search-example').textContent=JSON.stringify(example,null,2);
 function clearSearch(){searchGeneration++;searchUpload.value='';$('search-period').textContent='No measurement snapshot loaded.';$('search-metrics').replaceChildren();const p=document.createElement('p');p.textContent='Clicks, impressions, CTR and average position: unavailable.';$('search-metrics').append(p);searchStatus.textContent='Local session only. No upload, storage or automatic refresh.';}
 $('search-clear').addEventListener('click',clearSearch);
-searchUpload.addEventListener('change',async()=>{const generation=++searchGeneration;const file=searchUpload.files?.[0];if(!file)return;try{if(file.size>16384)throw Error('size');const snapshot=validateSearchSnapshot(JSON.parse(await file.text()));if(generation!==searchGeneration||$('workspace').hidden)return;$('search-period').textContent=snapshot.from+' to '+snapshot.to+' · owner-supplied web search aggregates';$('search-metrics').replaceChildren();for(const r of snapshot.rows){const row=document.createElement('article');const h=document.createElement('h4');h.textContent=r.host.startsWith('academy.')?'Academy':'Admissions';const p=document.createElement('p');const fmt=n=>n===null?'Unavailable':n.toLocaleString('en-IN');p.textContent='Clicks: '+fmt(r.clicks)+' · Impressions: '+fmt(r.impressions)+' · CTR: '+(r.ctr===null?'Unavailable':(r.ctr*100).toFixed(2)+'%')+' · Avg position: '+(r.position===null?'Unavailable':r.position.toFixed(1));row.append(h,p);$('search-metrics').append(row);}searchStatus.textContent='Snapshot loaded for this session. No data was sent or stored.';}catch{if(generation!==searchGeneration||$('workspace').hidden)return;clearSearch();searchStatus.textContent='Snapshot rejected. Use the aggregate format shown below.';}});
+searchUpload.addEventListener('change',async()=>{const generation=++searchGeneration;const file=searchUpload.files?.[0];if(!file)return;try{if(file.size>16384)throw Error('size');const report=validateSearchReport(JSON.parse(await file.text())),snapshot=report.current;if(generation!==searchGeneration||$('workspace').hidden)return;$('search-period').textContent=snapshot.from+' to '+snapshot.to+' · owner-supplied web search aggregates'+(report.previous?' · compared with '+report.previous.from+' to '+report.previous.to+' · reported collection '+report.collectedAt.slice(0,10):'');$('search-metrics').replaceChildren();for(const r of snapshot.rows){const row=document.createElement('article');const h=document.createElement('h4');h.textContent=r.host.startsWith('academy.')?'Academy':'Admissions';const p=document.createElement('p');const fmt=n=>n===null?'Unavailable':n.toLocaleString('en-IN');p.textContent='Clicks: '+fmt(r.clicks)+' · Impressions: '+fmt(r.impressions)+' · CTR: '+(r.ctr===null?'Unavailable':(r.ctr*100).toFixed(2)+'%')+' · Avg position: '+(r.position===null?'Unavailable':r.position.toFixed(1));row.append(h,p);if(report.comparison){const d=report.comparison.find(x=>x.host===r.host),delta=document.createElement('p'),signed=(n,places)=>n===null?'Unavailable':(n>0?'+':'')+n.toFixed(places);delta.textContent='Change vs prior: clicks '+signed(d.clicks,0)+' · impressions '+signed(d.impressions,0)+' · CTR '+signed(d.ctrPoints,2)+' pp · position '+signed(d.position,1)+' (lower is better)';row.append(delta);}$('search-metrics').append(row);}searchStatus.textContent='Snapshot loaded for this session. No data was sent or stored.';}catch{if(generation!==searchGeneration||$('workspace').hidden)return;clearSearch();searchStatus.textContent='Snapshot rejected. Use the aggregate format shown below.';}});
 function logout(){clearSearch();form.reset();$('workspace').hidden=true;$('login').hidden=false;message.textContent='';$('display-name').textContent='';email.focus();}
 $('sign-out').addEventListener('click',logout);
 form.addEventListener('submit',async e=>{
