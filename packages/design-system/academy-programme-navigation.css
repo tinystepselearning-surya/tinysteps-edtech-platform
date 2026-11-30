@@ -39,3 +39,28 @@
 .academy-ap-guide .panel.hero h1{color:#f6fbff;margin-top:0;font-size:clamp(1.9rem,4vw,3.2rem)}
 .academy-ap-guide .panel.hero .action{background:#7ce5f5;color:#0a2940;border-radius:11px}
 .academy-ap-guide .panel:not(.hero){border-radius:16px;border-color:#cdd9e8}
+
+/* Shared Academy identity. Diamond and orbit reproduce the Admissions homepage mark. */
+.academy-shared-header .academy-shared-top{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1800px;margin:0 auto;padding:17px clamp(12px,2.5vw,40px)}
+.academy-shared-header .academy-shared-brand{display:flex;align-items:center;gap:11px;min-width:0;color:#f7fbff;text-decoration:none;font:400 16px/1.25 system-ui,sans-serif}
+.academy-shared-header .academy-shared-brand strong,.academy-shared-header .academy-shared-brand small{display:block;line-height:1.25}
+.academy-shared-header .academy-shared-brand strong{font-size:1.25rem;color:#f7fbff}
+.academy-shared-header .academy-shared-brand small{font-size:.68rem;color:#97c6e7;letter-spacing:.24em;font-weight:650}
+.academy-shared-header .academy-brand-mark{position:relative;display:inline-grid;place-items:center;flex:0 0 46px;width:46px;height:46px;color:#aabfff!important;font-size:34px;line-height:1;isolation:isolate}
+.academy-shared-header .academy-mark-core{display:block;color:inherit!important;animation:academy-mark-glow 4s ease-in-out infinite}
+.academy-shared-header .academy-mark-orbit{position:absolute;inset:3px 0;pointer-events:none;animation:academy-mark-orbit 7s linear infinite}
+.academy-shared-header .academy-mark-sparkle{position:absolute;top:0;right:5px;width:7px;height:7px;color:#d8f2ff;filter:drop-shadow(0 0 3px #9acaff);animation:academy-mark-twinkle 7s ease-in-out infinite}
+@keyframes academy-mark-glow{0%,100%{text-shadow:0 0 3px #9aaeff55;color:#aabfff}50%{text-shadow:0 0 7px #a9bcffb0,0 0 14px #7469e84d;color:#d2daff}}
+@keyframes academy-mark-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes academy-mark-twinkle{0%,12%,75%,100%{opacity:0}26%,62%{opacity:.65}40%{opacity:.95}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.academy-shared-header .academy-mark-core{animation:none;text-shadow:none}.academy-shared-header .academy-mark-orbit{display:none}}
+.academy-shared-header .academy-shared-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+.academy-document-header{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;background:#0b1c35;color:#eef7ff;border:0;border-bottom:1px solid #29415d;font:400 16px/1.4 system-ui,sans-serif}
+.academy-document-header .academy-shared-edition{font-size:.68rem;letter-spacing:.12em;color:#a8c7e3;font-weight:700}
+.academy-document-header .academy-shared-cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:11px;background:#7ce5f5;color:#0a2940;text-decoration:none;font-weight:750}
+.academy-document-header .academy-shared-cta:hover{background:#b2f3fd}
+.academy-document-header :is(a):focus-visible{outline:3px solid #a3efff;outline-offset:3px}
+.academy-programme-document .academy-shell .academy-top .identity,.academy-programme-document .tg-test-workspace .masthead .brand{display:none}
+.academy-programme-document .academy-shell .academy-top{justify-content:flex-end}
+@media(max-width:920px){.academy-document-header .academy-shared-edition{display:none}}
+@media(max-width:600px){.academy-shared-header .academy-shared-top{padding:12px;gap:8px}.academy-shared-header .academy-brand-mark{width:36px;height:36px;flex-basis:36px;font-size:28px}.academy-shared-header .academy-shared-brand strong{font-size:1rem}.academy-shared-header .academy-shared-brand small{font-size:.57rem}.academy-document-header .academy-shared-cta{font-size:.8rem;padding:8px 12px}}
