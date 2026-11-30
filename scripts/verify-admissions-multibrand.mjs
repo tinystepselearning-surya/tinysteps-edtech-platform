@@ -272,8 +272,8 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
  assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);
  assert.ok(await sparks.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).animationName==='none'&&Number(getComputedStyle(n).opacity)===0)));
  assert.deepEqual(await links.allTextContents(),['JEE','NEET','EAPCET (TG & AP)']);
- assert.equal(await motionTab.locator('.sr-hero-stats strong').innerText(),'9');
- assert.equal(await motionTab.locator('.sr-hero-campus-link span').innerText(),'Offline campuses across Hyderabad');
+ assert.equal(await motionTab.locator('.sr-hero-stats strong').innerText(),'6');
+ assert.equal(await motionTab.locator('.sr-hero-campus-link span').innerText(),'Campuses across Hyderabad');
  assert.equal(await motionTab.locator('.sr-hero-campus-link').getAttribute('href'),'/sri-rama/campuses/');
  for(const path of ['/sri-rama/programmes/']){
   await motionTab.goto(origin+path);const card=motionTab.locator('.sr-pathway-tg-eapcet');

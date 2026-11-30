@@ -72,7 +72,7 @@ const pairs=Object.freeze([
   ],
   [
     "Historical outcomes reported in Sri Raama institutional brochures, not results of Tiny Steps Academy online courses or guarantees of future performance.",
-    "Celebrate our students’ academic achievements. These selected historical results do not guarantee future performance."
+    "Celebrate our students’ academic achievements across earlier examination years."
   ],
   [
     "Reported institution destination",
