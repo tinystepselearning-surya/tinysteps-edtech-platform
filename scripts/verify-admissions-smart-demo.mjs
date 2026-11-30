@@ -17,9 +17,10 @@ try{
    const dialog=page.locator('#sr-smart-admission-demo');
    await page.locator('.sr-enquiry-actions [data-sr-demo-open]').click();
    assert.ok(await dialog.isVisible(),p.path);
-   assert.equal(await dialog.locator('input[name="demo-programme"]:checked').inputValue(),p.programme?.slug??'undecided');
+   assert.equal(await dialog.locator('input[name="demo-programme"]:checked').inputValue(),p.programme?.slug??'jee');
    assert.equal(await dialog.locator('#sr-demo-campus').inputValue(),p.campus?.slug??'');
    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1),p.path+' modal horizontal overflow');
+   assert.ok(await dialog.locator('.sr-demo-name-row').evaluate(row=>{const [a,b]=row.querySelectorAll('input');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)<2&&x.right<=y.left;}),p.path+' name inputs must share a row');
    await dialog.locator('[data-sr-demo-close]').first().click();
    assert.equal(await dialog.isVisible(),false);
   }
@@ -36,7 +37,7 @@ try{
   assert.ok(await form.isVisible());
   assert.equal(await form.locator('#sr-demo-mobile').evaluate(e=>e.validity.valid),false);
   await form.locator('#sr-demo-mobile').fill('9876543210');
-  await form.locator('.sr-demo-choice').filter({hasText:'NEET-UG'}).click();
+  await form.locator('.sr-demo-choice').filter({hasText:'NEET UG'}).click();
   assert.equal(await form.locator('input[name="demo-programme"]:checked').inputValue(),'neet');
   const requests=[];const onRequest=r=>requests.push(r.url());
   page.on('request',onRequest);
