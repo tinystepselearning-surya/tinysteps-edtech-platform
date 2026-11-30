@@ -40,7 +40,7 @@
         ]
       },
       {
-        "source": "/sri-rama",
+        "source": "/sri-raama",
         "headers": [
           {
             "key": "Referrer-Policy",
@@ -57,7 +57,7 @@
         ]
       },
       {
-        "source": "/sri-rama/**",
+        "source": "/sri-raama/**",
         "headers": [
           {
             "key": "Referrer-Policy",
@@ -212,6 +212,28 @@
           "functionId": "admissionsOwnerSession",
           "region": "asia-south1"
         }
+      }
+    ],
+    "redirects": [
+      {
+        "regex": "^/sri-rama/programmes/tg-eapcet/?$",
+        "destination": "/sri-raama/programmes/eapcet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-raama/programmes/(tg-eapcet|ap-eapcet)/?$",
+        "destination": "/sri-raama/programmes/eapcet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/?$",
+        "destination": "/sri-raama/",
+        "type": 301
+      },
+      {
+        "source": "/sri-rama/:rest*",
+        "destination": "/sri-raama/:rest",
+        "type": 301
       }
     ]
   }

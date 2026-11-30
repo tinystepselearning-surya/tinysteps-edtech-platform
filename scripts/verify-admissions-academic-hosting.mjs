@@ -5,7 +5,9 @@ import {readFileSync,statSync,writeFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
-import {aggregateRelease,datasetPath,datasetSchema,insightCards,primary} from './admissions-academic-publication.mjs';
+import {aggregateRelease,datasetPath as oldDataset,datasetSchema,insightCards,primary as oldPrimary} from './admissions-academic-publication.mjs';
+import {migrateUrl,legacyPath} from './admissions-sri-raama-public-migration.mjs';
+const datasetPath=migrateUrl(oldDataset),primary=migrateUrl(oldPrimary);
 const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
 assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.productionAuthorized,false);
@@ -15,7 +17,7 @@ const server=createServer((req,res)=>{try{const path=decodeURIComponent(new URL(
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
 const origin='http://127.0.0.1:'+server.address().port,rows=[];let browser;
 try{
- const res=await fetch(origin+datasetPath);assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/application\/json/);assert.deepEqual(await res.json(),aggregateRelease());
+ const res=await fetch(origin+datasetPath);assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/application\/json/);assert.deepEqual(await res.json(),JSON.parse(migrateUrl(JSON.stringify(aggregateRelease()))));
  for(const f of manifest.files){const bytes=readFileSync(resolve(root,f.path));assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256);}
  for(const route of manifest.routes.filter(r=>!r.indexable)){const h=await(await fetch(origin+route.path)).text();assert.match(h,/noindex,nofollow/);assert.doesNotMatch(h,/id="academic-(?:insights|data-access)"/);}
  browser=await chromium.launch({headless:true});
@@ -29,8 +31,8 @@ try{
    assert.ok(await block.getByRole('heading',{level:2}).isVisible(),path);
    const sizes=await block.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,viewport:document.documentElement.clientWidth,documentScroll:document.documentElement.scrollWidth}));
    assert.ok(sizes.scroll<=sizes.width+2,path+' academic overflow');assert.ok(sizes.documentScroll<=sizes.viewport+2,path+' viewport overflow');
-   if(path===primary){assert.equal(await page.locator('a[href="'+datasetPath+'"]').count(),0);assert.ok(await block.locator('summary').isVisible());const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];assert.deepEqual(graph.filter(x=>x['@type']==='Dataset'),[datasetSchema()]);}
-   else{assert.equal(await block.locator('article').count(),insightCards(path).length);assert.equal(await block.getByRole('link',{name:'Explore the complete historical achievements'}).getAttribute('href'),primary);}
+   if(path===primary){assert.equal(await page.locator('a[href="'+datasetPath+'"]').count(),0);assert.ok(await block.locator('summary').isVisible());const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];assert.deepEqual(graph.filter(x=>x['@type']==='Dataset'),[JSON.parse(migrateUrl(JSON.stringify(datasetSchema())))]);}
+   else{assert.equal(await block.locator('article').count(),insightCards(legacyPath(path)).length);assert.equal(await block.getByRole('link',{name:'Explore all our achievements'}).getAttribute('href'),primary);}
    rows.push({path,width,staticContentVisible:true});
   }
   await context.close();
