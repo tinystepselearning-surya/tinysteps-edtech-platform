@@ -71,6 +71,9 @@ try{
  assert.equal(guideCount,135);
  // Shared programme navigation styling across all six student surfaces.
  const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/">Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+(path.startsWith(p.entry)?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':path.startsWith(p.entry)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
+ const studyLink=path=>path.startsWith('/jee-advanced/')?'/jee-advanced/#subjects':path.startsWith('/neet/')?'/neet/#neet-programme':path.startsWith('/tg-eapcet/')?'/tg-eapcet/#library':path.startsWith('/ap-eapcet/')?'/ap-eapcet/practice/':'/classes-6-10/#stem-learning';
+ const shellFor=path=>'<header class="academy-shared-header academy-document-header"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a><div class="academy-shared-actions"><span class="academy-shared-edition">STEM · COMPETITIVE EXAM PREPARATION</span><a class="academy-shared-cta" href="'+studyLink(path)+'">Start learning</a></div></div>'+navFor(path)+'</header>';
+ writeFileSync(join(site,'assets/tiny-steps-icon.svg'),readFileSync(join(root,'packages/design-system/tiny-steps-icon.svg')));
  writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
  const previousIndexable=[...baseSitemap,...ap.indexable];assert.equal(new Set(previousIndexable).size,185);
@@ -83,12 +86,15 @@ try{
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+navFor(path)+'</noscript>':navFor(path)));
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+shellFor(path)+'</noscript>':shellFor(path)));
   if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>');
   if(path.startsWith('/ap-eapcet/')&&!path.startsWith('/ap-eapcet/practice/')){
    h=h.replace('<body>','<body class="academy-ap-guide">');
    h=h.replace('<header><a href="/">Tiny Steps Academy</a><a href="/jee/">JEE Main</a><a href="/ap-eapcet/">AP EAPCET</a><a href="/ap-eapcet/practice/">Student workspace</a></header>','<nav class="academy-programme-local" aria-label="AP EAPCET study links"><a href="/ap-eapcet/practice/">Student workspace</a></nav>');
   }
+  if(path.startsWith('/neet/')){const previous='<header><strong>Tiny Steps <span>ACADEMY</span></strong><span>NEET UG · SELF-STUDY</span></header>';assert.ok(h.includes(previous),'Unexpected NEET brand shell');h=h.replace(previous,'');}
+  if(path.startsWith('/tg-eapcet/'))h=h.replace('<strong>Tiny Steps Academy · TG EAPCET</strong>','');
+  h=h.replace(/<body\b([^>]*)>/i,(_m,attrs)=>'<body'+(/\bclass="[^"]*"/.test(attrs)?attrs.replace(/\bclass="([^"]*)"/,'class="$1 academy-programme-document"'):attrs+' class="academy-programme-document"')+'>');
   writeFileSync(p,h);
  }
  // Owner-directed indexing is applied only to the final assembled student artifact.
@@ -100,8 +106,9 @@ try{
  const staticFallbacks=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),initialNavigation:navFor(path),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),initialNavigation:shellFor(path),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
   const result=publishStudentPage(read(file),path,details);
+  result.html=result.html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg"></head>');
   verifyIndexablePage(result.html,path);
   if(result.fallback)staticFallbacks.push(path);
   writeFileSync(file,result.html);
