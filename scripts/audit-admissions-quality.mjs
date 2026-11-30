@@ -36,6 +36,21 @@ try{
     const main=document.querySelector('main');
     return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,mainCount:document.querySelectorAll('main').length,mainVisible:!!main?.getBoundingClientRect().height,transferBytes:n.transferSize+resources.reduce((sum,r)=>sum+r.transferSize,0),resources:resources.length,images:[...document.images].map(i=>({src:i.getAttribute('src'),altPresent:i.hasAttribute('alt'),width:i.getAttribute('width'),height:i.getAttribute('height'),lazy:i.loading==='lazy',loaded:i.complete&&i.naturalWidth>0})),tables:[...document.querySelectorAll('.table-scroll')].map(t=>({focusable:t.tabIndex===0,labelled:!!document.getElementById(t.getAttribute('aria-labelledby')),overflow:t.scrollWidth>t.clientWidth})),smallTargets:[...document.querySelectorAll('a[href],button,summary')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&(r.width<24||r.height<24)}).map(e=>({text:e.textContent.trim().slice(0,70),tag:e.tagName,href:e.getAttribute('href')}))};
    });
+   // LS34: explicitly exercise the expanded public quick guide, not just the page shell.
+   const quickGuide=await tab.evaluate(()=>{
+    const guide=document.querySelector('#search-answer');
+    if(!guide)return null;
+    const nav=guide.querySelector('nav'),links=[...guide.querySelectorAll('nav a,.sr-parent-guidance article>p:last-child a')];
+    return {scrollWidth:guide.scrollWidth,clientWidth:guide.clientWidth,navLabel:nav?.getAttribute('aria-label')??null,linkCount:links.length,smallLinks:links.filter(a=>a.getBoundingClientRect().height<43.5).map(a=>a.getAttribute('href')),questionCount:guide.querySelectorAll('.sr-parent-guidance h3').length};
+   });
+   metrics.quickGuide=quickGuide;
+   if(path!=='/'){
+    if(!quickGuide||!quickGuide.navLabel||!quickGuide.linkCount)saveFinding(path,width,'QUICK_GUIDE_STRUCTURE',quickGuide);
+    else{
+     if(quickGuide.scrollWidth>quickGuide.clientWidth+1)saveFinding(path,width,'QUICK_GUIDE_REFLOW',quickGuide);
+     if(quickGuide.smallLinks.length)saveFinding(path,width,'QUICK_GUIDE_TOUCH_TARGET',quickGuide.smallLinks);
+    }
+   }
    if(metrics.scrollWidth>width+1)saveFinding(path,width,'HORIZONTAL_OVERFLOW',metrics.scrollWidth);
    if(metrics.h1!==1||metrics.mainCount!==1||!metrics.mainVisible)saveFinding(path,width,'LANDMARK_STRUCTURE',{h1:metrics.h1,mainCount:metrics.mainCount});
    if(metrics.images.some(i=>!i.altPresent))saveFinding(path,width,'MISSING_ALT',metrics.images.filter(i=>!i.altPresent));
