@@ -231,8 +231,13 @@
         "type": 301
       },
       {
+        "regex": "^/sri-rama/achievements/academic-results\\.v1\\.json$",
+        "destination": "/sri-raama/achievements/academic-results.v1.json",
+        "type": 301
+      },
+      {
         "source": "/sri-rama/:rest*",
-        "destination": "/sri-raama/:rest",
+        "destination": "/sri-raama/:rest/",
         "type": 301
       }
     ]

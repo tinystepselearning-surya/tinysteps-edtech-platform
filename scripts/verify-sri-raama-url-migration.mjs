@@ -16,7 +16,7 @@ if(process.argv[2]==='prepare'){
   else{assert.match(html,/name="robots" content="noindex/);assert.doesNotMatch(html,/rel="canonical"/);}
   assert.match(fresh.headers.get('content-security-policy')??'',/default-src 'none'/,to);
  }
- for(const from of ['/sri-rama','/sri-raama/programmes/tg-eapcet/','/sri-raama/programmes/ap-eapcet/']){const old=await fetchLocal(from);assert.equal(old.status,301,from);assert.equal(new URL(old.headers.get('location'),origin).pathname,from==='/sri-rama'?'/sri-raama/':'/sri-raama/programmes/eapcet/');}
+ for(const from of ['/sri-rama','/sri-rama/programmes/tg-eapcet','/sri-raama/programmes/tg-eapcet/','/sri-raama/programmes/ap-eapcet/']){const old=await fetchLocal(from);assert.equal(old.status,301,from);assert.equal(new URL(old.headers.get('location'),origin).pathname,from==='/sri-rama'?'/sri-raama/':'/sri-raama/programmes/eapcet/');}
  const xml=await(await fetchLocal('/sitemap.xml')).text();assert.equal((xml.match(/<loc>/g)||[]).length,23);assert.doesNotMatch(xml,/\/sri-rama\/|\/sri-raama\/programmes\/tg-eapcet\//);
  const dataset=await fetchLocal('/sri-rama/achievements/academic-results.v1.json');assert.equal(dataset.status,301);assert.equal(new URL(dataset.headers.get('location'),origin).pathname,'/sri-raama/achievements/academic-results.v1.json');
  const browser=await chromium.launch();try{for(const width of [360,1440]){const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());const page=await ctx.newPage();await page.goto(origin+'/',{waitUntil:'networkidle'});assert.ok(await page.locator('a[href="/sri-raama/"]').count());assert.equal(await page.locator('a[href^="/sri-rama/"]').count(),0);
