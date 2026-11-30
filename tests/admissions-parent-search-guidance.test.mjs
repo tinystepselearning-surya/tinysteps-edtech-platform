@@ -12,3 +12,25 @@ test('parent guidance covers six campuses, seven programmes, residential educati
  for(const p of pages.filter(p=>heldLocations.includes(p.campus?.slug)))assert.match(guidanceFor(p)[0].answer,/central admissions/);
  assert.equal(retiredCampusSlugs.length,3);
 });
+
+test('deeper editorial answers differentiate campus and programme decisions, without expanding the route inventory',()=>{
+ const scoped=pages.filter(p=>p.campus||p.programme||['campus-life','learning-methodology','digital-learning','special-programmes','achievements','brochures'].includes(p.kind));
+ const all=scoped.flatMap(p=>{
+  const rows=guidanceFor(p);
+  assert.ok(rows.length>=(p.campus||p.programme?2:1),p.path);
+  for(const row of rows){
+   assert.ok(row.answer.length>80,p.path);
+   assert.ok(pages.some(target=>target.path===row.href),row.href);
+   assert.notEqual(row.href,p.path);
+   assert.doesNotMatch(row.answer,/gokul|guaranteed admission|guaranteed rank/i);
+  }
+  return rows;
+ });
+ assert.equal(new Set(all.map(q=>q.question)).size,all.length);
+ assert.equal(new Set(all.map(q=>q.answer)).size,all.length);
+ assert.equal(pages.length,25);
+ const campus=slug=>pages.find(p=>p.campus?.slug===slug);
+ assert.match(guidanceFor(campus('nizampet'))[1].answer,/should not be assumed to include overnight accommodation/);
+ for(const slug of heldLocations)assert.match(guidanceFor(campus(slug))[1].answer,/confirm/i);
+ assert.match(guidanceFor(pages.find(p=>p.kind==='achievements'))[0].answer,/do not provide the total cohort/);
+});
