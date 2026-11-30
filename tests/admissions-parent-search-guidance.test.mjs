@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pages,heldLocations,retiredCampusSlugs} from '../scripts/admissions-public-content.mjs';
 import {guidanceFor} from '../scripts/admissions-parent-search-guidance.mjs';
-import {auditContentUniqueness,intentFor} from '../scripts/admissions-search-readiness.mjs';
+import {auditContentUniqueness,intentFor,topicalLinksFor,editorialProvenance} from '../scripts/admissions-search-readiness.mjs';
 test('parent guidance covers six campuses, seven programmes, residential education and admission decisions',()=>{
  const inventory=pages.filter(p=>p.campus||p.programme||['campus-life','apply','guidance','programmes'].includes(p.kind));
  assert.equal(inventory.filter(p=>p.campus).length,6);
@@ -85,4 +85,36 @@ test('LS30A practical guidance covers every active campus and programme and pres
  assert.ok(guidanceFor(hub).some(q=>q.question.includes('sample residential college timetable')));
  assert.ok(guidanceFor(hub).some(q=>q.question.includes('first residential campus visit')));
  assert.ok(guidanceFor(pages.find(p=>p.kind==='achievements')).some(q=>q.answer.includes('denominator')));
+});
+
+test('LS31 contextual links connect existing complementary topics without self links or duplicates',()=>{
+ const inventory=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
+ const known=new Set(inventory.map(p=>p.path));
+ for(const page of inventory){
+  const links=topicalLinksFor(page);
+  assert.equal(new Set(links.map(([href])=>href)).size,links.length,page.path);
+  for(const [href,label] of links){
+   assert.ok(known.has(href),href);assert.notEqual(href,page.path);assert.ok(label.trim());
+  }
+ }
+ const jee=pages.find(p=>p.programme?.slug==='jee');
+ assert.ok(topicalLinksFor(jee).some(([href])=>href==='/sri-rama/programmes/mpc/'));
+ const mpc=pages.find(p=>p.programme?.slug==='mpc');
+ assert.ok(topicalLinksFor(mpc).some(([href])=>href===jee.path));
+ for(const page of pages.filter(p=>p.programme)){
+  assert.ok(topicalLinksFor(page).some(([href])=>href==='/sri-rama/achievements/'));
+ }
+});
+test('LS33 provenance separates historical source, confirmed coverage and editorial suggestions',()=>{
+ const results=pages.find(p=>p.kind==='achievements');
+ const historical=editorialProvenance(results);
+ assert.equal(historical.backgroundType,'HISTORICAL_INSTITUTIONAL_PUBLICATION');
+ assert.equal(historical.coverageConfirmedOn,null);
+ const campus=editorialProvenance(pages.find(p=>p.campus));
+ assert.equal(campus.coverageConfirmedOn,'2026-11-30');
+ assert.equal(campus.independentVerification,false);
+ assert.equal(campus.contextualGuidanceType,'EDITORIAL_DECISION_SUPPORT');
+ const residential=editorialProvenance(pages.find(p=>p.kind==='campus-life'));
+ assert.equal(residential.backgroundType,'HISTORICAL_INSTITUTIONAL_PUBLICATION');
+ assert.equal(residential.coverageConfirmedOn,'2026-11-30');
 });
