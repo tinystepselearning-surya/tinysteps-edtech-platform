@@ -71,3 +71,15 @@
 @media(max-width:1199px){.academy-public .home-hero .discovery-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-public .home-hero .discovery-experiment{grid-template-columns:minmax(0,1fr)}.academy-public .home-hero .discovery-experiment>*{grid-column:auto;grid-row:auto}.academy-public .home-hero .discovery-experiment svg{grid-column:auto;grid-row:auto;max-height:150px}.academy-public .home-hero .discovery-control,.academy-public .home-hero .discovery-select,.academy-public .home-hero .discovery-metrics,.academy-public .home-hero .discovery-insight{grid-column:auto;grid-row:auto}}
 @media(max-width:920px){.academy-public .academy-public-home>.home-hero{grid-template-columns:minmax(0,1fr);gap:18px}.academy-public .academy-public-home>.home-hero h1{font-size:clamp(1.35rem,8cqi,3.8rem)}.academy-public .home-hero .discovery-lab{max-width:none}.academy-public .academy-public-home .home-learning-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-public .academy-public-home .home-learning-steps li:after{display:none}}
 @media(max-width:680px){.academy-public .academy-public-home>.home-hero{padding:clamp(14px,4vw,22px);border-radius:18px}.academy-public .academy-public-home>.home-hero .premium-hero-copy{padding-block:0}.academy-public .home-hero .premium-actions{width:100%}.academy-public .home-hero .discovery-experiment{padding:10px}.academy-public .academy-public-home .home-learning-steps{grid-template-columns:1fr}.academy-public .academy-public-home>aside[aria-label="Historical institutional achievements"]{grid-template-columns:1fr}.academy-public .academy-public-home>aside[aria-label="Historical institutional achievements"] a{grid-column:1;grid-row:auto;justify-self:start}.academy-public .academy-public-home .ecosystem-grid article{padding:18px}}
+
+/* Compact desktop: leave room for both header rows and browser chrome.
+   Preserve readable text, native controls and the 40/60 horizontal split. */
+@media (min-width:1200px) and (max-height:800px){
+ .academy-public .academy-public-home>.home-hero{padding-block:16px}
+ .academy-public .academy-public-home>.home-hero .premium-hero-copy{padding-block:4px}
+ .academy-public .academy-public-home>.home-hero .discovery-lab{padding-block:12px}
+ .academy-public .home-hero .discovery-intro{margin-bottom:8px}
+ .academy-public .home-hero .discovery-subjects{margin-bottom:8px}
+ .academy-public .home-hero .discovery-experiment{padding-block:10px}
+ .academy-public .home-hero .discovery-footer{margin-top:4px}
+}
