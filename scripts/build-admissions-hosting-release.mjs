@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {aggregateRelease,enrichAggregate,primary,datasetPath,datasetSchema,insightCards} from './admissions-academic-publication.mjs';
+import {routes as galleryRoutes,assets as galleryAssets,enrich as enrichGallery,writeApprovedGallery,integrity as galleryIntegrity,assetCommit as gallerySource} from './sri-raama-approved-gallery.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const source=resolve(root,'release-evidence/admissions-multibrand/site');
@@ -28,6 +29,8 @@ for(const rule of previous.headers){
   const expected=structuredClone(rule);
   expected.headers.find(x=>x.key==='Content-Security-Policy').value=preview.hosting.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
   assert.deepEqual(now,expected);
+ }else if(['/sri-rama','/sri-rama/**'].includes(rule.source)){
+  const expected=structuredClone(rule);const c=expected.headers.find(x=>x.key==='Content-Security-Policy');c.value=c.value.replace("script-src 'none'","script-src '"+galleryIntegrity+"'");assert.deepEqual(now,expected);
  }else if(rule.source==='/404.html'){
   assert.deepEqual(now.headers,[...rule.headers,{key:'X-Robots-Tag',value:'noindex, follow'}]);
  }else assert.deepEqual(now,rule);
@@ -58,7 +61,8 @@ const sitemap=read('release-evidence/admissions-multibrand/production-sitemap-ca
 const expected=audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate);
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);assert.equal(new Set(expected).size,23);
 // Only previously public historical aggregates are added after reviewed preview checks.
-const academicData=aggregateRelease(),academicChanged=[];
+const academicData=aggregateRelease(),academicChanged=[],galleryChanged=[];
+assert.ok(galleryRoutes.every(path=>audit.routes.some(r=>r.path===path&&!r.hold)));
 assert.equal(audit.routes.filter(r=>r.path===primary&&!r.hold).length,1);
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(source,out,{recursive:true});
 for(const r of audit.routes){
@@ -79,8 +83,13 @@ for(const r of audit.routes){
   assert.doesNotMatch(enriched,/<script\b(?! type="application\/ld\+json">)/i);
   academicChanged.push(r.path);
  }
- writeFileSync(p,enriched);
+ const rendered=r.hold?enriched:enrichGallery(r.path,enriched);
+ if(rendered!==enriched){assert.ok(galleryRoutes.includes(r.path));assert.equal((rendered.match(/<script\b(?! type="application\/ld\+json">)/gi)||[]).length,1);assert.ok(rendered.includes('integrity="'+galleryIntegrity+'"'));galleryChanged.push(r.path);}
+ writeFileSync(p,rendered);
 }
+assert.deepEqual(galleryChanged.sort(),[...galleryRoutes].sort());
+const galleryFiles=writeApprovedGallery(root,out);
+assert.equal(galleryFiles.length,11);
 assert.equal(academicChanged.length,8);
 assert.ok(academicChanged.includes(primary));
 const datasetFile=datasetPath.slice(1);
@@ -98,11 +107,11 @@ assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofol
 assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
 const indexNowKeyFile=writeIndexNowKey('admissions',out);
 const all=walk(out);
-assert.deepEqual(all,[...files,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
+assert.deepEqual(all,[...files,...galleryFiles,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:3,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,academicPublication:{mode:'AGGREGATE_ONLY',primary,datasetPath,changedRoutes:academicChanged.sort(),namedRecords:0,firestoreReads:0},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:3,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,academicPublication:{mode:'AGGREGATE_ONLY',primary,datasetPath,changedRoutes:academicChanged.sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged,files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 26 public pages, 23 eligible, three held, existing admin files and rewrite preserved. No deployment.');

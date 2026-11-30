@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assets,routes,gallery,enrich,css,client,assetCommit} from '../scripts/sri-raama-approved-gallery.mjs';
+test('exact nine source assets and original dimensions',()=>{
+ assert.equal(assets.length,9);assert.equal(new Set(assets.map(a=>a.file)).size,9);
+ assert.ok(assets.every(a=>a.file.endsWith('.webp')&&a.width/a.height===16/9));
+ assert.match(assetCommit,/^[a-f0-9]{40}$/);
+});
+test('canonical page contains all nine originals exactly once and two distinct presentation styles',()=>{
+ const html=gallery('/sri-rama/achievements/');
+ assert.equal((html.match(/<img src=/g)||[]).length,9);
+ for(const a of assets)assert.equal(html.split('src="/images/sri-raama/'+a.file+'"').length,2);
+ assert.match(html,/data-stage/);assert.match(html,/data-rail/);assert.match(html,/Published with institutional permission/);
+ assert.match(html,/year and state not confirmed/);
+});
+test('relevant page placement, no leakage onto held routes',()=>{
+ assert.equal(routes.length,4);
+ assert.match(gallery('/sri-rama/'),/data-stage/);
+ assert.match(gallery('/sri-rama/programmes/jee/'),/engineering24/);
+ assert.doesNotMatch(gallery('/sri-rama/programmes/jee/'),/neet24|eapcet-rank/);
+ assert.match(gallery('/sri-rama/programmes/neet/'),/neet24/);
+ assert.doesNotMatch(gallery('/sri-rama/programmes/neet/'),/engineering24|jee-rank/);
+ for(const p of ['/','/surya/','/sri-rama/programmes/tg-eapcet/','/sri-rama/campuses/miyapur-ac/','/sri-rama/programmes/mpc/'])assert.equal(gallery(p),'');
+});
+test('HTML fallback and native motion features',()=>{
+ const base='<html><head><title>Original</title></head><body><main><h1>Original</h1><section>Keep me</section></main></body></html>';
+ const html=enrich('/sri-rama/',base);
+ assert.ok(html.includes('<h1>Original</h1><section>Keep me</section>'));
+ assert.equal(html.split('<h1>').length,2);
+ assert.match(html,/loading="lazy" decoding="async"/);
+ assert.ok(html.includes('<script defer src="/images/sri-raama/gallery.js" integrity="sha256-'));
+ assert.equal(enrich('/surya/',base),base);assert.throws(()=>enrich('/sri-rama/',html));
+ for(const term of ['IntersectionObserver','ResizeObserver','document.hidden','motion.matches','showModal','iterations:Infinity','cloneNode(true)','animation.pause()','card.inert'])assert.ok(client.includes(term),term);
+ assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/object-fit:contain/);
+ assert.doesNotMatch(css,/srvg-carousel::before|srvg-carousel::after/);
+ assert.doesNotThrow(()=>new Function(client));
+});

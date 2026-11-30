@@ -39,6 +39,8 @@ jobs:
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
       - run: node scripts/verify-admissions-academic-hosting.mjs
+      - run: node --test tests/sri-raama-approved-gallery.test.mjs
+      - run: node scripts/verify-sri-raama-approved-gallery.mjs
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
