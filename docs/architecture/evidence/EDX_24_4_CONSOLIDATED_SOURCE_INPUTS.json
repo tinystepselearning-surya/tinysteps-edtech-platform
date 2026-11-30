@@ -3,7 +3,7 @@
   "scope": "ACADEMY_CONSOLIDATED_SOURCE_CANDIDATE_NO_DEPLOYMENT",
   "asOf": "2026-11-29",
   "commonAncestor": "34eecaabff5d43dcf1118a879376aef837c1883d",
-  "main": "77e964e81e90130e618d77e2343cafc1407148f4",
+  "main": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
   "phase24": "6f1d1beb09da5e9e0b9544f0032cef572b3ac0a0",
   "governance": "826a8c7ec64206fe91c8fbab3a948df3095393dc",
   "programmes": [
@@ -231,19 +231,5 @@
       "scripts/academy-lab-smoke.mjs"
     ],
     "browserTests": "replace exact prior STEM insertion; preserve JEE remainder"
-  },
-  "previousMain": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
-  "admissionsFollowup": {
-    "sha": "f5ead87e83dfd59209c36ab3a673d26885b0859d",
-    "previousW07": "16efe0f7d561dcb4925f48148681fa9cdebf8131",
-    "verifiedCI": [
-      46262859055,
-      46262859093,
-      46262859111,
-      46262859160,
-      46262859096
-    ],
-    "status": "materialized-pending-combined-CI",
-    "releaseAuthorized": false
   }
 }

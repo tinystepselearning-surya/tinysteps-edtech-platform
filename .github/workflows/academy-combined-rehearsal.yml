@@ -4,6 +4,7 @@ on:
     paths:
       - 'docs/architecture/evidence/EDX_24_4_REFRESHED_INTEGRATION_INPUTS.json'
       - 'docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json'
+      - 'docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json'
       - 'docs/architecture/evidence/EDX_PLATFORM_R01_SOURCE_FREEZE.json'
       - 'scripts/academy-materialized-release.mjs'
       - 'docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json'

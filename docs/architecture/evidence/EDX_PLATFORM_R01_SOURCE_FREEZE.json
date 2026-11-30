@@ -9,31 +9,14 @@
     "07b6bc791e2909a7a7ac31e5046b4b12abfc6341",
     "4ecdb10c7b3c1c4a3a6c437635d7d7db396c822b",
     "dd34b28a88c49a7b1800fddff10149b6d71c3893",
-    "233eefd48b6a9eea3bcf57d58a683cb308c5fc77",
-    "77e964e81e90130e618d77e2343cafc1407148f4",
-    "f5ead87e83dfd59209c36ab3a673d26885b0859d"
+    "233eefd48b6a9eea3bcf57d58a683cb308c5fc77"
   ],
   "verifiedLeafPaths": 1290,
   "allowedFollowupPaths": [
     ".github/workflows/academy-combined-rehearsal.yml",
-    ".github/workflows/admissions-integrated-emulator.yml",
-    "docs/architecture/EDX_ADMISSIONS_W07_9D_3_PUBLIC_INTAKE.md",
-    "docs/architecture/EDX_ADMISSIONS_W07_9D_4_OPERATIONS.md",
-    "docs/architecture/EDX_ADMISSIONS_W07_MAIN_FOLLOWUP.md",
     "docs/architecture/EDX_PLATFORM_R01_FINAL_RECONCILIATION.md",
-    "docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json",
     "docs/architecture/evidence/EDX_PLATFORM_R01_SOURCE_FREEZE.json",
-    "scripts/academy-materialized-release.mjs",
-    "scripts/admissions-crm-operations-insights.mjs",
-    "scripts/admissions-crm-operations-insights.test.mjs",
-    "scripts/admissions-enquiry-handoff.mjs",
-    "scripts/admissions-enterprise-crm-local.mjs",
-    "scripts/admissions-enterprise-local-session.mjs",
-    "scripts/admissions-enterprise-release-preflight.mjs",
-    "scripts/admissions-public-intake-review-integration.mjs",
-    "scripts/admissions-public-intake-review.mjs",
-    "scripts/admissions-public-intake-review.test.mjs",
-    "scripts/verify-admissions-enterprise-local.mjs"
+    "scripts/academy-materialized-release.mjs"
   ],
   "publicationAuthorized": false,
   "deployAuthorized": false
