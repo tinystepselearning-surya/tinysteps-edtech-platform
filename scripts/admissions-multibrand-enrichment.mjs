@@ -191,6 +191,6 @@ export function enrichMultibrand(out){
   routes.push({path,title,description,previewNoindex:true,priorProductionEligibility:path===fees?false:!hold,hold});
  }
  const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
- assert.equal(combinations.length,63);
+ assert.equal(combinations.length,42);
  return {routes,combinations,seo:{mode:seo.mode,reachableFromRoot:seo.reachableFromRoot,findings:seo.findings.length},enquiry:enquiryEvidence(),campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }

@@ -11,9 +11,6 @@ export const campusCatchments=Object.freeze({
  gudimalkapur:['Gudimalkapur','SBI Colony','Karwan','Attapur','Asif Nagar','Jiyaguda','Kishan Bagh'],
  'miyapur-ac':['Miyapur','Mathrusree Nagar','Hafeezpet','Madinaguda','Chandanagar','Hydernagar'],
  'miyapur-girls':['Miyapur','Calvary Road','Hafeezpet','Madinaguda','Chandanagar','Lingampally'],
- 'gokul-ac':['Venkata Ramana Colony','Kukatpally','KPHB'],
- 'gokul-semi-ac':['Venkata Ramana Colony','Kukatpally','KPHB'],
- 'gokul-non-ac':['Venkata Ramana Colony','Kukatpally','KPHB']
 });
 export const residentialIntent=Object.freeze({
  title:'Residential Junior Colleges in Hyderabad for Telangana Students | Sri Raama',
@@ -54,7 +51,7 @@ export function buildKeywordRegistry(pages,heldLocations){
  for(const page of pages.filter(p=>p.campus)){
   const {slug,name}=page.campus,held=heldLocations.includes(slug),areas=campusCatchments[slug];
   assert.ok(areas?.length,slug);
-  // Shared accommodation profiles retain their distinct branded query only; no competing generic pages.
+  // Held residential profiles retain their distinct branded query only; no competing generic pages.
   add('Sri Raama '+slug.replaceAll('-',' ')+' campus','branded','campus',page.path,{campus:slug,held});
   if(held)continue;
   for(const area of areas)for(const term of ['junior college','intermediate college','day scholar college']){
@@ -64,6 +61,6 @@ export function buildKeywordRegistry(pages,heldLocations){
  }
  for(const [family,query,dest] of supporting)add(query,family,'statewide',route(dest));
  for(const query of academyTopics)add(query,'direct','national-online','https://academy.tinystepslearning.com/',{availability:'CONFIRM_CURRENT_OFFERING',routeMapping:'PENDING_ACADEMY_ROUTE_AUDIT'});
- assert.equal(districts.length,33);assert.equal(new Set(districts).size,33);assert.equal(Object.keys(campusCatchments).length,9);
- return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],campusCatchments,counts:{districts:districts.length,towns:regionalTownCandidates.length,campuses:9,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed','No automatic district pages, public keyword lists or eligibility changes']};
+ assert.equal(districts.length,33);assert.equal(new Set(districts).size,33);assert.equal(Object.keys(campusCatchments).length,6);
+ return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],campusCatchments,counts:{districts:districts.length,towns:regionalTownCandidates.length,campuses:6,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed','No automatic district pages, public keyword lists or eligibility changes']};
 }

@@ -66,5 +66,5 @@ writeFileSync(new URL('release-evidence/admissions-multibrand/resource-audit.jso
 console.log('W07.9B.3 CSS resources '+JSON.stringify(resourceAudit.css)+'; TTF bytes '+resourceAudit.fontBytes);
 writeFileSync(new URL('release-evidence/admissions-multibrand/search-candidate.json',root),JSON.stringify(search,null,2)+'\n');
 writeFileSync(new URL('release-evidence/admissions-multibrand/preview-manifest.json',root),JSON.stringify({mode:'LOCAL_PREVIEW_ONLY',sourceInstitution:'e633869cd7dd217980135127c8155c55a47b508c',sourceHomepage:'2f3d247a041972a4b436a8324eeed8b96d360949',root:'/',institutionalRoutes:expected,originalEligible:1+expected.filter(x=>x.productionIndexEligible).length,held:heldLocations,commercialRoutes:[search.feesPath],totalPreviewRoutes:search.routes.length},null,2)+'\n');
-console.log('Combined local candidate: 29 pages, 9 campus profiles, 7 programmes, fee guidance. All noindex; no deployment.');
+console.log('Combined local candidate: 26 pages, 6 campus profiles, 7 programmes, fee guidance. All noindex; no deployment.');
 console.log('W07.8F SEO evidence: '+search.seo.reachableFromRoot+' reachable routes, '+search.seo.findings+' recorded link/ID findings; production sitemap candidate outside hosting output.');
