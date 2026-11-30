@@ -10,7 +10,7 @@ if(process.argv[2]==='prepare'){
  assert.equal(process.argv[2],'verify');const origin='http://127.0.0.1:5198',publicOrigin='https://admissions.tinystepslearning.com';
  const fetchLocal=p=>fetch(origin+p,{redirect:'manual'});
  for(const {from,to,indexable} of manifest.urlMigration.oldRoutes){
-  const old=await fetchLocal(from);assert.equal(old.status,301,from);assert.equal(new URL(old.headers.get('location'),origin).pathname,to,from);
+  for(const alias of [from,from.replace(/\/$/,'')]){const old=await fetchLocal(alias);assert.equal(old.status,301,alias);assert.equal(new URL(old.headers.get('location'),origin).pathname,to,alias);}
   const fresh=await fetchLocal(to);assert.equal(fresh.status,200,to);const html=await fresh.text();assert.ok(!html.includes('/sri-rama/'),to);
   if(indexable){assert.ok(html.includes('rel="canonical" href="'+publicOrigin+to+'"'),to);assert.doesNotMatch(html,/name="robots" content="noindex/);}
   else{assert.match(html,/name="robots" content="noindex/);assert.doesNotMatch(html,/rel="canonical"/);}

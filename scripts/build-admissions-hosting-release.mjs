@@ -100,6 +100,8 @@ assert.equal(galleryFiles.length,11);
 const galleryCss=resolve(out,'images/sri-raama/gallery.css');writeFileSync(galleryCss,readFileSync(galleryCss,'utf8')+'\n'+achievementCss+'\n'+excellenceCss);
 assert.equal(academicChanged.length,8);
 assert.ok(academicChanged.includes(primary));
+// Each published legacy route must have a unique explicit 301, with or without trailing slash.
+for(const {path} of audit.routes.filter(r=>r.path.startsWith('/sri-rama/'))){for(const alias of [path,path.replace(/\/$/,'')]){const matches=redirects.filter(r=>r.regex&&new RegExp(r.regex).test(alias));assert.equal(matches.length,1,alias);assert.equal(matches[0].type,301,alias);assert.equal(matches[0].destination,migrateUrl(path),alias);}}
 const migrated=migrateArtifact(out,files);for(const f of migrated.retiredBundles)rmSync(resolve(out,f));
 const extraFile='images/sri-raama/eapcet-achievements.css';writeFileSync(resolve(out,extraFile),eapcetCss,{flag:'wx'});
 const datasetFile=migrateFile(datasetPath.slice(1));
