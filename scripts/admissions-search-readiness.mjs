@@ -103,15 +103,15 @@ export function topicalLinksFor(page,intent=intentFor(page)){
   more.push(topicLink('campus-life','Compare day and residential study'),topicLink('learning-methodology','Understand academic routines'));
  }else{
   const groups={
-   institution:[['leadership','Meet the academic leadership'],['achievements','Review documented outcomes'],['learning-methodology','Explore the teaching approach']],
+   institution:[['about-us','Meet the academic leadership'],['achievements','Review documented outcomes'],['learning-methodology','Explore the teaching approach']],
    directory:[['programmes','Compare academic pathways'],['learning-methodology','Compare learning routines']],
    programmes:[['learning-methodology','Understand academic preparation'],['campus-life','Compare study arrangements'],['achievements','Review historical results']],
    'campus-life':[['programmes','Choose an Intermediate pathway'],['learning-methodology','Compare academic routines'],['brochures','Read historical prospectuses']],
-   methodology:[['special-programmes','Compare integrated preparation'],['leadership','Understand academic leadership']],
+   methodology:[['special-programmes','Compare integrated preparation'],['about-us','Understand academic leadership']],
    'digital-learning':[['programmes','Explore subject pathways'],['learning-methodology','Compare study practices']],
    'special-programmes':[['programmes/jee','Explore integrated JEE'],['programmes/neet','Explore integrated NEET'],['programmes/tg-eapcet','Explore EAMCET preparation']],
-   achievements:[['leadership','Meet the academic leadership'],['programmes','Compare academic pathways']],
-   brochures:[['campus-life','Compare study formats'],['leadership','Explore institutional leadership']],
+   achievements:[['about-us','Meet the academic leadership'],['programmes','Compare academic pathways']],
+   brochures:[['campus-life','Compare study formats'],['about-us','Explore institutional leadership']],
    leadership:[['brochures','Read institutional prospectuses'],['programmes','Explore academic pathways']]
   };
   more.push(...(groups[page.kind]??[]).map(([slug,label])=>topicLink(slug,label)));
