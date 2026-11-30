@@ -22,3 +22,11 @@ test('comparisons use consecutive equal-length periods and do not turn missing o
  const zero={...previous,rows:[{...row,clicks:0,impressions:0,position:null}]};
  assert.equal(validateSearchReport({...report,previous:zero}).comparison[0].ctrPoints,null);
 });
+
+test('explicit validation clock preserves rejection of future reports and future data',()=>{
+ const previous={...fixture,from:'2026-10-05',to:'2026-10-31'};
+ const report={version:2,current:fixture,previous,collectedAt:'2026-11-29T10:00:00.000Z'};
+ assert.throws(()=>validateSearchReport(report,new Date('2026-11-29T09:59:59.000Z')),/collection time/);
+ assert.doesNotThrow(()=>validateSearchReport(report,new Date('2026-11-29T10:00:00.000Z')));
+ assert.throws(()=>validateSearchSnapshot(fixture,new Date('2026-11-26T00:00:00.000Z')));
+});

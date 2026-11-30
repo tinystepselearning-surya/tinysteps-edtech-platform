@@ -2,9 +2,10 @@
 const searchHosts=Object.freeze(['academy.tinystepslearning.com','admissions.tinystepslearning.com']);
 const exactKeys=(o,keys)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-export function validateSearchSnapshot(value){
+export function validateSearchSnapshot(value,now=new Date()){
+ if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error('Invalid validation clock');
  const reject=()=>{throw Error('Invalid aggregate search snapshot');};
- if(!exactKeys(value,['version','source','searchType','from','to','rows'])||value.version!==1||value.source!=='Google Search Console'||value.searchType!=='web'||!validDate(value.from)||!validDate(value.to)||value.from>value.to||value.to>new Date().toISOString().slice(0,10)||!Array.isArray(value.rows)||value.rows.length>2)reject();
+ if(!exactKeys(value,['version','source','searchType','from','to','rows'])||value.version!==1||value.source!=='Google Search Console'||value.searchType!=='web'||!validDate(value.from)||!validDate(value.to)||value.from>value.to||value.to>now.toISOString().slice(0,10)||!Array.isArray(value.rows)||value.rows.length>2)reject();
  const seen=new Set();
  for(const row of value.rows){
   if(!exactKeys(row,['host','clicks','impressions','position'])||!searchHosts.includes(row.host)||seen.has(row.host)||!Number.isSafeInteger(row.clicks)||!Number.isSafeInteger(row.impressions)||row.clicks<0||row.impressions<row.clicks||!(row.position===null||(row.impressions>0&&Number.isFinite(row.position)&&row.position>=1)))reject();
@@ -13,14 +14,15 @@ export function validateSearchSnapshot(value){
  return {from:value.from,to:value.to,rows:searchHosts.map(host=>{const r=value.rows.find(x=>x.host===host);return r?{...r,ctr:r.impressions?r.clicks/r.impressions:null}: {host,clicks:null,impressions:null,position:null,ctr:null};})};
 }
 
-export function validateSearchReport(value){
- if(value?.version===1)return {current:validateSearchSnapshot(value),previous:null,comparison:null,collectedAt:null};
+export function validateSearchReport(value,now=new Date()){
+ if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error('Invalid validation clock');
+ if(value?.version===1)return {current:validateSearchSnapshot(value,now),previous:null,comparison:null,collectedAt:null};
  if(!exactKeys(value,['version','current','previous','collectedAt'])||value.version!==2)throw Error('Invalid comparative report');
- const current=validateSearchSnapshot(value.current),previous=validateSearchSnapshot(value.previous);
+ const current=validateSearchSnapshot(value.current,now),previous=validateSearchSnapshot(value.previous,now);
  const days=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000+1;
  if(days(current.from,current.to)!==days(previous.from,previous.to)||Date.parse(current.from)-Date.parse(previous.to)!==86400000)throw Error('Comparison periods must be consecutive and equally long');
  const collectedAt=value.collectedAt;
- if(typeof collectedAt!=='string'||!Number.isFinite(Date.parse(collectedAt))||new Date(collectedAt).toISOString()!==collectedAt||Date.parse(collectedAt)>Date.now()||collectedAt.slice(0,10)<current.to)throw Error('Invalid reported collection time');
+ if(typeof collectedAt!=='string'||!Number.isFinite(Date.parse(collectedAt))||new Date(collectedAt).toISOString()!==collectedAt||Date.parse(collectedAt)>now.getTime()||collectedAt.slice(0,10)<current.to)throw Error('Invalid reported collection time');
  const diff=(a,b)=>a===null||b===null?null:a-b;
  const comparison=current.rows.map((r,i)=>{
   const p=previous.rows[i];

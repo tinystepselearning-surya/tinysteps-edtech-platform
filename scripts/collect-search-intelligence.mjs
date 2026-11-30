@@ -49,7 +49,7 @@ export async function collectSnapshot({from,to,token,fetchImpl=fetch,now=new Dat
   const row=parseAggregate(host,data);if(row)rows.push(row);
  }
  const snapshot={version:1,source:'Google Search Console',searchType:'web',...window,rows};
- validateSearchSnapshot(snapshot);
+ validateSearchSnapshot(snapshot,now);
  return snapshot;
 }
 export function dailyWindows(now=new Date()){
@@ -62,7 +62,7 @@ export async function collectDailyReport({token,fetchImpl=fetch,now=new Date()})
  const current=await collectSnapshot({...windows.current,token,fetchImpl,now});
  const previous=await collectSnapshot({...windows.previous,token,fetchImpl,now});
  const report={version:2,current,previous,collectedAt:now.toISOString()};
- validateSearchReport(report);
+ validateSearchReport(report,now);
  return report;
 }
 function privateDirectory(){
