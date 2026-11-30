@@ -45,7 +45,7 @@ const css=[
  '#sr-demo-success{text-align:center;padding:12px 0}#sr-demo-success h3{margin:8px 0;font-size:24px}#sr-demo-success p{line-height:1.5}.sr-demo-check{display:inline-grid;place-items:center;border-radius:50%;width:52px;height:52px;background:#e4f7eb;color:#106b40;font-size:28px;font-weight:700}',
  '@media(max-width:700px){.sr-demo-whatsapp{right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:50px;height:50px}.sr-demo-options{gap:6px}.sr-demo-inner{padding:18px}}'
 ].join('\n');
-const js=[
+export const demoClientScript=[
  "'use strict';",
  "(()=>{const dialog=document.getElementById('sr-smart-admission-demo');if(!dialog||typeof dialog.showModal!=='function')return;",
  "const form=document.getElementById('sr-demo-form'),parent=document.getElementById('sr-demo-parent'),mobile=document.getElementById('sr-demo-mobile'),student=document.getElementById('sr-demo-student'),success=document.getElementById('sr-demo-success'),wa=document.getElementById('sr-demo-wa-note');",
@@ -63,7 +63,7 @@ export function buildSmartDemo(){
  rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(source,out,{recursive:true});
  for(const page of demoPages){const target=new URL(page.path.slice(1)+'index.html',out);writeFileSync(target,enrichSmartDemo(readFileSync(target,'utf8'),page));}
  writeFileSync(new URL('assets/sr-admissions-smart-demo.css',out),css);
- writeFileSync(new URL('assets/sr-admissions-smart-demo.js',out),js);
+ writeFileSync(new URL('assets/sr-admissions-smart-demo.js',out),demoClientScript);
  writeFileSync(new URL('../README-DEMO.txt',out),'LOCAL DEMO ONLY. No lead storage, messaging, or network submission. Do not deploy this directory.\n');
  console.log('Smart admissions demo: '+demoPages.length+' institutional routes, isolated noindex output at release-evidence/admissions-smart-demo/site/. No cloud writes.');
 }
