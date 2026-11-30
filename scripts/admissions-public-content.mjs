@@ -24,6 +24,9 @@ export const pathways=Object.freeze([
 // Owner removed Gokul from active public discovery; historical review evidence remains intact.
 export const retiredCampusSlugs=Object.freeze(['gokul-ac','gokul-semi-ac','gokul-non-ac']);
 export const publicPartner=Object.freeze({...partners[0],campuses:Object.freeze(partners[0].campuses.filter(c=>!retiredCampusSlugs.includes(c.slug)))});
+// Owner-confirmed 2026-11-30: coverage is separate from batch timing, eligibility and location verification.
+export const programmeCoverage=Object.freeze({confirmedOn:'2026-11-30',source:'OWNER_CONFIRMATION',campuses:Object.freeze(publicPartner.campuses.map(c=>c.slug)),programmes:Object.freeze(pathways.map(p=>p.slug))});
+export const programmeCoverageText='All six active Sri Raama campus profiles offer MPC, BiPC, MEC and CEC, as well as IIT-JEE (Main and Advanced), NEET-UG and EAMCET (TG EAPCET) preparation pathways.';
 const partner=publicPartner;
 export const pages=Object.freeze([
  ...reviewPages.filter(p=>!retiredCampusSlugs.includes(p.campus?.slug)).map(p=>({...p,...(p.partner?{partner}:{}),...(p.kind==='programme'?{programme:pathways.find(x=>x.slug===p.programme.slug)}:{})})),
