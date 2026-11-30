@@ -104,6 +104,20 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   const context=await browser.newContext(settings);
   const {page,violations,faults,outside}=await observe(context);
   const overflow=async(label)=>{for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900],[1920,1080]]){await page.setViewportSize({width,height});await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+label+' '+width+' overflow');rows.push({engine,label,width,height});}};
+  // A separate no-script context exercises the actual first document, not the settled React page.
+  const firstPaint=await browser.newContext({...settings,javaScriptEnabled:false});
+  try{
+   const initial=await firstPaint.newPage();
+   for(const path of ['/jee-advanced/chemistry/','/jee-advanced/mathematics/','/classes-6-10/','/tg-eapcet/','/ap-eapcet/practice/']){
+    await initial.goto(origin+path);
+    const hero=initial.locator('.academy-static-hero');
+    await hero.waitFor({state:'visible'});
+    assert.equal(await initial.locator('h1').count(),1,engine+' first-paint heading '+path);
+    assert.notEqual(await hero.evaluate(e=>getComputedStyle(e).backgroundImage),'none',engine+' unstyled first paint '+path);
+    assert.equal(await initial.getByRole('navigation',{name:'All Academy programmes',exact:true}).count(),1,engine+' first-paint navigation '+path);
+    for(const width of [390,1440]){await initial.setViewportSize({width,height:900});assert.ok(await initial.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' first-paint overflow '+path);}
+   }
+  }finally{await firstPaint.close();}
   await page.goto(origin+'/');await page.locator('#academy-programmes [data-availability="available"]').first().waitFor();
   assert.equal(await page.locator('#academy-programmes [data-availability="available"]').count(),6);
   const globalNav=()=>page.getByRole('navigation',{name:'All Academy programmes',exact:true});

@@ -96,7 +96,7 @@ try{
  const staticFallbacks=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),initialNavigation:navFor(path),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
   const result=publishStudentPage(read(file),path,details);
   verifyIndexablePage(result.html,path);
   if(result.fallback)staticFallbacks.push(path);
