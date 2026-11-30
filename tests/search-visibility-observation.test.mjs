@@ -17,3 +17,12 @@ test('unavailable is not observed absence and organic rank is scoped to inspecte
  assert.throws(()=>validateObservation({...absent,brandMention:false}));
  const organic={...absent,surface:'google-organic',status:'OBSERVED_PRESENT',resultDepth:10,rank:3};assert.doesNotThrow(()=>validateObservation(organic));assert.throws(()=>validateObservation({...organic,rank:11}));
 });
+
+test('owner dashboard evidence separates verification, location conflicts and unknown profiles',()=>{
+ const rows=observationPlan().activeCampusListingInventory;
+ assert.equal(rows.filter(r=>r.listingStatus==='DASHBOARD_VERIFIED').length,4);
+ assert.deepEqual(rows.filter(r=>r.addressAlignment==='ADDRESS_CONFLICT').map(r=>r.slug).sort(),['mehdipatnam','miyapur-girls']);
+ assert.equal(rows.find(r=>r.slug==='kukatpally').listingStatus,'DASHBOARD_VERIFICATION_REQUIRED');
+ assert.equal(rows.find(r=>r.slug==='gudimalkapur').listingStatus,'NOT_SHOWN_IN_SUPPLIED_DASHBOARD');
+ assert.ok(rows.every(r=>r.verifiedOwner===null&&!r.listingMutationAuthorized&&r.evidenceDate==='2026-11-30'));
+});
