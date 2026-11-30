@@ -91,11 +91,45 @@ function meta(html,intent,page,held){
  const markup='<link rel="canonical" href="'+url+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(intent.title)+'"><meta property="og:description" content="'+esc(intent.description)+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+origin+image+'"><meta property="og:locale" content="en_IN"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>';
  return html.replace('</head>',()=>markup+'</head>');
 }
+// LS31: related destinations follow the reader's next decision, not a blanket link list.
+const topicLink=(slug,label)=>[base+slug+'/',label];
+const academicPairs=Object.freeze({jee:['mpc','tg-eapcet'],neet:['bipc'], 'tg-eapcet':['mpc','bipc','jee'],mpc:['jee','tg-eapcet'],bipc:['neet','tg-eapcet'],mec:['cec'],cec:['mec']});
+export function topicalLinksFor(page,intent=intentFor(page)){
+ const more=[];
+ if(page.programme){
+  for(const slug of academicPairs[page.programme.slug]??[])more.push(topicLink('programmes/'+slug,pathways.find(p=>p.slug===slug).name));
+  more.push(topicLink('special-programmes','Compare integrated preparation'),topicLink('achievements','Understand historical academic results'));
+ }else if(page.campus){
+  more.push(topicLink('campus-life','Compare day and residential study'),topicLink('learning-methodology','Understand academic routines'));
+ }else{
+  const groups={
+   institution:[['leadership','Meet the academic leadership'],['achievements','Review documented outcomes'],['learning-methodology','Explore the teaching approach']],
+   directory:[['programmes','Compare academic pathways'],['learning-methodology','Compare learning routines']],
+   programmes:[['learning-methodology','Understand academic preparation'],['campus-life','Compare study arrangements'],['achievements','Review historical results']],
+   'campus-life':[['programmes','Choose an Intermediate pathway'],['learning-methodology','Compare academic routines'],['brochures','Read historical prospectuses']],
+   methodology:[['special-programmes','Compare integrated preparation'],['leadership','Understand academic leadership']],
+   'digital-learning':[['programmes','Explore subject pathways'],['learning-methodology','Compare study practices']],
+   'special-programmes':[['programmes/jee','Explore integrated JEE'],['programmes/neet','Explore integrated NEET'],['programmes/tg-eapcet','Explore EAMCET preparation']],
+   achievements:[['leadership','Meet the academic leadership'],['programmes','Compare academic pathways']],
+   brochures:[['campus-life','Compare study formats'],['leadership','Explore institutional leadership']],
+   leadership:[['brochures','Read institutional prospectuses'],['programmes','Explore academic pathways']]
+  };
+  more.push(...(groups[page.kind]??[]).map(([slug,label])=>topicLink(slug,label)));
+ }
+ const seen=new Set([page.path]);
+ return [...intent.links,...more].filter(([href])=>{if(seen.has(href))return false;seen.add(href);return true;});
+}
+// LS33: distinguish documented background from owner confirmation and reader guidance.
+export function editorialProvenance(page,intent=intentFor(page)){
+ const historical=[authoritySources.brochure2023,authoritySources.brochure2025].includes(intent.source);
+ const coverage=!!(page.campus||page.programme||['institution','programmes','campus-life'].includes(page.kind));
+ return {backgroundUrl:intent.source,backgroundType:historical?'HISTORICAL_INSTITUTIONAL_PUBLICATION':page.path==='/'?'TINY_STEPS_WEBSITE':'INSTITUTION_PUBLISHED_BACKGROUND',coverageConfirmedOn:coverage?'2026-11-30':null,contextualGuidanceType:'EDITORIAL_DECISION_SUPPORT',independentVerification:false};
+}
 function answer(html,intent,page){
  if(page.path==='/')return html; // Keep React hydration byte-compatible; existing root FAQs remain.
- const questions=guidanceFor(page);
+ const questions=guidanceFor(page),provenance=editorialProvenance(page,intent);
  const guidance=questions.length?'<div class="sr-parent-guidance">'+questions.map(g=>'<article><h3>'+esc(g.question)+'</h3><p>'+esc(g.answer)+'</p><p>'+a(g.href,g.label)+'</p></article>').join('')+'</div>':'';
- const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+(page.kind==='achievements'?a('#section-5','Sources and result definitions'):a(intent.source,'Institution-published background source'))+'</p>'+((page.campus||page.programme||['institution','programmes'].includes(page.kind))?'<p class="sr-search-source">Programme coverage confirmed for this website on 30 November 2026. Batch schedules and location details should be checked separately.</p>':'')+guidance+'<nav aria-label="Related admission information">'+intent.links.map(([url,label])=>a(url,label)).join('')+'</nav></section>';
+ const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+(page.kind==='achievements'?a('#section-5','Sources and result definitions'):a(intent.source,provenance.backgroundType==='HISTORICAL_INSTITUTIONAL_PUBLICATION'?'Historical institutional prospectus':'Institution-published background source'))+'</p>'+(provenance.coverageConfirmedOn?'<p class="sr-search-source">Programme coverage confirmed for this website on 30 November 2026. Batch schedules and location details should be checked separately.</p>':'')+guidance+'<nav aria-label="Related admission information">'+topicalLinksFor(page,intent).map(([url,label])=>a(url,label)).join('')+'</nav></section>';
  const marker='<div class="wrap sr-enquiry-wrap">';
  assert.equal(html.split(marker).length,2,page.path+' enquiry anchor');
  return html.replace(marker,()=>'<div class="wrap sr-search-wrap">'+block+'</div>'+marker);
@@ -151,7 +185,7 @@ export function optimiseSearch(out){
   assert.match(html,/noindex,nofollow/);
   writeFileSync(file,html);
   contentEntries.push({path,html,intent,guidance:guidanceFor(page)});
-  rows.push({path,kind:page.kind,primaryIntent:intent.query,title:intent.title,description:intent.description,answerQuestion:intent.question,additionalQuestions:guidanceFor(page).map(g=>g.question),source:intent.source,canonicalCandidate:hold?null:origin+path,hold,previewIndexable:false});
+  rows.push({path,kind:page.kind,primaryIntent:intent.query,title:intent.title,description:intent.description,answerQuestion:intent.question,additionalQuestions:guidanceFor(page).map(g=>g.question),source:intent.source,provenance:editorialProvenance(page,intent),topicalDestinations:page.path==='/'?[]:topicalLinksFor(page,intent).map(([path])=>path),canonicalCandidate:hold?null:origin+path,hold,previewIndexable:false});
  }
  const ids=new Map(),links=new Map(),findings=[],details=[];
  for(const r of rows){
@@ -164,6 +198,7 @@ export function optimiseSearch(out){
    if(u.origin!==origin||!known.has(u.pathname))throw Error('Unknown internal target '+r.path+' '+href);
    targets.add(u.pathname);outgoing.push({path:u.pathname,fragment:decodeURIComponent(u.hash.slice(1))});
   }
+  for(const target of r.topicalDestinations)assert.ok(target!==r.path&&targets.has(target),r.path+' missing topical link '+target);
   links.set(r.path,targets);details.push({path:r.path,outgoing});
   const images=[...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);assert.ok(images.every(i=>/\balt="[^"]*"/.test(i)),r.path+' missing image alt');
   const graphs=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
@@ -187,7 +222,10 @@ export function optimiseSearch(out){
  const keywordRegistry=buildKeywordRegistry(pages,heldLocations);
  const contentUniqueness=auditContentUniqueness(contentEntries);
  assert.equal(contentUniqueness.routeCount,rows.length,'Content audit must cover every candidate route');
- const audit={mode:'PREVIEW_ONLY',contentUniqueness,geographicKeywordResearch:keywordRegistry,routes:rows,reachableFromRoot:reachable.size,priorEligible:eligible.length,held:rows.length-eligible.length,findings:[...new Map(findings.map(f=>[JSON.stringify(f),f])).values()],limitations:['Search demand and keyword volume not measured','Live indexing, Google Business Profiles and independent map verification not performed','Core Web Vitals require real field data; browser viewport checks are not field measurements','No publication or search engine submission authorised']};
+ const topicalAuthority={routeCount:rows.length,contextualEdges:rows.reduce((n,r)=>n+r.topicalDestinations.length,0),routes:rows.map(r=>({path:r.path,destinations:r.topicalDestinations,rootDepth:null}))};
+ const depth=new Map([['/',0]]);for(const from of queue)for(const to of links.get(from))if(!depth.has(to))depth.set(to,depth.get(from)+1);
+ for(const r of topicalAuthority.routes)r.rootDepth=depth.get(r.path);
+ const audit={mode:'PREVIEW_ONLY',topicalAuthority,contentUniqueness,geographicKeywordResearch:keywordRegistry,routes:rows,reachableFromRoot:reachable.size,priorEligible:eligible.length,held:rows.length-eligible.length,findings:[...new Map(findings.map(f=>[JSON.stringify(f),f])).values()],limitations:['Search demand and keyword volume not measured','Live indexing, Google Business Profiles and independent map verification not performed','Core Web Vitals require real field data; browser viewport checks are not field measurements','No publication or search engine submission authorised']};
  writeFileSync(new URL('../seo-audit.json',out),JSON.stringify(audit,null,2)+'\n');
  assert.equal(contentUniqueness.blocking.length,0,'LS26 editorial uniqueness regression; inspect seo-audit.json');
  return audit;
