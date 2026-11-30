@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {routeFor} from '../packages/academy/site/review-routes.ts';
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
 const origin='http://127.0.0.1:5094';
-const viewports=[[320,568],[375,667],[390,844],[430,932],[667,375],[768,1024],[820,1180],[1024,600],[1024,768],[1024,1366],[1280,720],[1366,768],[1440,900],[1512,982],[1920,1080],[2560,1440]];
+const viewports=[[320,568],[375,667],[390,844],[430,932],[667,375],[768,1024],[820,1180],[1024,600],[1024,768],[1024,1366],[1280,720],[1366,768],[1440,900],[1512,755],[1512,982],[1920,1080],[2560,1440]];
 const representative=['jee','resources','subject-physics','chapter-physics-11','revision','question-bank','test-centre','performance'];
 const out='release-evidence/academy-responsive';
 mkdirSync(out,{recursive:true});
@@ -52,7 +52,13 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.ok(layout.ecosystem.every(r=>r.left>=0&&r.right<=width+1),label+' ecosystem card clipped');
    assert.ok(layout.cards.every(r=>r.left>=0&&r.right<=width+1),label+' programme card clipped');
    assert.ok(layout.actions.every(r=>r.left>=layout.hero.left&&r.right<=layout.hero.right+1&&r.height>=40),label+' action clipped');
-   if(width>920)assert.ok(layout.model.left>=layout.copy.right-1,label+' desktop columns overlap');
+   if(width>920){
+    assert.ok(layout.model.left>=layout.copy.right-1,label+' desktop columns overlap');
+    const fraction=layout.model.width/(layout.model.width+layout.copy.width);
+    assert.ok(Math.abs(fraction-.6)<.015,label+' expected 40/60 hero split '+fraction);
+    assert.ok(Math.abs(layout.model.top-layout.copy.top)<=2,label+' hero copy must align to lab top');
+    if(width>=1280&&height>=720)assert.ok(layout.hero.bottom<=height+1,label+' hero extends below first viewport '+JSON.stringify(layout.hero));
+   }
    else assert.ok(layout.model.top>=layout.copy.bottom-1,label+' stacked model overlaps');
    results.push({engine,route:'/',width,height,layout});
    if([320,390,820,1024,1512,1920].includes(width))await page.screenshot({path:out+'/'+engine+'-home-'+width+'x'+height+'.png',animations:'disabled'});
