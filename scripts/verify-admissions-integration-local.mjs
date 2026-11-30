@@ -10,7 +10,7 @@ const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/adm
 const manifest=JSON.parse(readFileSync(new URL('permanent-review-manifest.json',evidence),'utf8'));
 const original=JSON.parse(readFileSync(new URL('firebase.admissions-owner-portal.json',root),'utf8'));
 const reviewConfig=JSON.parse(readFileSync(new URL('firebase.admissions-permanent-review.json',root),'utf8'));
-assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,29);
+assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,26);
 assert.equal(original.hosting.site,'tiny-steps-admissions');assert.notEqual(original.hosting.site,reviewConfig.hosting.site);
 assert.deepEqual(original.hosting.rewrites,[{source:'/surya/api/session',function:{functionId:'admissionsOwnerSession',region:'asia-south1'}}]);
 const ownerHeaders=Object.fromEntries(original.hosting.headers.find(x=>x.source==='/surya/**').headers.map(x=>[x.key,x.value]));
@@ -82,12 +82,23 @@ try{
   const enter=async()=>{await tab.locator('#email').fill('sample-owner@example.invalid');await tab.locator('#password').fill('fictional-local-test-password');await tab.locator('#submit').click();};
   await enter();await tab.waitForFunction(()=>document.querySelector('#message').textContent.includes('Sign-in unavailable'));assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#password').inputValue(),'');
   allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');assert.equal(await tab.locator('#workspace .modules article').count(),3);
+  assert.ok(await tab.locator('#search-intelligence').isVisible());
+  assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
+  const example={version:1,source:'Google Search Console',searchType:'web',from:'2026-11-01',to:'2026-11-27',rows:[{host:'academy.tinystepslearning.com',clicks:2,impressions:10,position:4}]};
+  await tab.locator('#search-upload').setInputFiles({name:'aggregate.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(example))});
+  await tab.waitForFunction(()=>document.querySelector('#search-status').textContent.startsWith('Snapshot loaded'));
+  assert.match(await tab.locator('#search-metrics').innerText(),/CTR: 20.00%/);assert.match(await tab.locator('#search-metrics').innerText(),/Admissions[\s\S]*Unavailable/);
+  const comparison={version:2,current:example,previous:{...example,from:'2026-10-05',to:'2026-10-31',rows:[{host:'academy.tinystepslearning.com',clicks:1,impressions:20,position:6}]},collectedAt:'2026-11-29T00:00:00.000Z'};
+  await tab.locator('#search-upload').setInputFiles({name:'comparison.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(comparison))});
+  await tab.waitForFunction(()=>document.querySelector('#search-period').textContent.includes('compared with'));
+  assert.match(await tab.locator('#search-metrics').innerText(),/CTR \+15.00 pp/);
+  await tab.locator('#search-clear').click();assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Owner portal overflow '+width);
   await tab.locator('#sign-out').click();assert.ok(await tab.locator('#login').isVisible());assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#display-name').textContent(),'');assert.equal(sessionRequests,2);assert.deepEqual(blocked,[]);
   observations.push({width,publicNavigation:true,mockedDenial:true,mockedOwnerSession:true,logout:true,noOverflow:true});
   await context.close();
  }
- const result={mode:'LOCAL_FIXTURE_ONLY',publicCommit:manifest.commit,publicRoutes:29,publicFilesPreserved:manifest.entries.length,ownerFiles,observations,ownerRewrite:original.hosting.rewrites[0],productionAuthorized:false,hostedReviewVerified:false,administrationActivation:false,limitations:['Mocked identity and owner-session response; no live session verification','P05–P07 emulator workspaces excluded','No production hosting configuration generated','Actual deployed inventory, rollback and management acceptance pending']};
+ const result={mode:'LOCAL_FIXTURE_ONLY',publicCommit:manifest.commit,publicRoutes:26,publicFilesPreserved:manifest.entries.length,ownerFiles,observations,ownerRewrite:original.hosting.rewrites[0],productionAuthorized:false,hostedReviewVerified:false,administrationActivation:false,limitations:['Mocked identity and owner-session response; no live session verification','P05–P07 emulator workspaces excluded','No production hosting configuration generated','Actual deployed inventory, rollback and management acceptance pending']};
  writeFileSync(new URL('integration-local-evidence.json',evidence),JSON.stringify(result,null,2)+'\n');
- console.log('W07.9 local integration: 29 public routes, '+ownerFiles.length+' unchanged owner files, 3 viewport fixture journeys; no cloud access.');
+ console.log('W07.9 local integration: 26 public routes, '+ownerFiles.length+' unchanged owner files, 3 viewport fixture journeys; no cloud access.');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

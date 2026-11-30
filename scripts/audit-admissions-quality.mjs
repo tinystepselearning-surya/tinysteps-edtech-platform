@@ -9,7 +9,7 @@ const require=createRequire(import.meta.url);
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const output=new URL('quality-audit/',evidence);rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
 const inventory=JSON.parse(readFileSync(new URL('seo-audit.json',evidence),'utf8')).routes;
-assert.equal(inventory.length,29);
+assert.equal(inventory.length,26);
 const axeSource=readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
 const result={mode:'LOCAL_LAB_ONLY',commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),axeVersion:null,rows:[],keyboard:[],findings:[],lighthouse:[],limitations:['Automated WCAG-tagged tests are not WCAG certification; axe incomplete checks require human review','Visual acceptance is performed on localhost or dedicated Firebase review by the owner; no screenshot capture or storage','Lighthouse simulated results on loopback, not field Core Web Vitals or production network data','No screen reader, real-device Safari, user acceptance or independent schema validation in this run'],productionAuthorized:false};
@@ -36,6 +36,21 @@ try{
     const main=document.querySelector('main');
     return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,mainCount:document.querySelectorAll('main').length,mainVisible:!!main?.getBoundingClientRect().height,transferBytes:n.transferSize+resources.reduce((sum,r)=>sum+r.transferSize,0),resources:resources.length,images:[...document.images].map(i=>({src:i.getAttribute('src'),altPresent:i.hasAttribute('alt'),width:i.getAttribute('width'),height:i.getAttribute('height'),lazy:i.loading==='lazy',loaded:i.complete&&i.naturalWidth>0})),tables:[...document.querySelectorAll('.table-scroll')].map(t=>({focusable:t.tabIndex===0,labelled:!!document.getElementById(t.getAttribute('aria-labelledby')),overflow:t.scrollWidth>t.clientWidth})),smallTargets:[...document.querySelectorAll('a[href],button,summary')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&(r.width<24||r.height<24)}).map(e=>({text:e.textContent.trim().slice(0,70),tag:e.tagName,href:e.getAttribute('href')}))};
    });
+   // LS34: explicitly exercise the expanded public quick guide, not just the page shell.
+   const quickGuide=await tab.evaluate(()=>{
+    const guide=document.querySelector('#search-answer');
+    if(!guide)return null;
+    const nav=guide.querySelector('nav'),links=[...guide.querySelectorAll('nav a,.sr-parent-guidance article>p:last-child a')];
+    return {scrollWidth:guide.scrollWidth,clientWidth:guide.clientWidth,navLabel:nav?.getAttribute('aria-label')??null,linkCount:links.length,smallLinks:links.filter(a=>a.getBoundingClientRect().height<43.5).map(a=>a.getAttribute('href')),questionCount:guide.querySelectorAll('.sr-parent-guidance h3').length};
+   });
+   metrics.quickGuide=quickGuide;
+   if(path!=='/'){
+    if(!quickGuide||!quickGuide.navLabel||!quickGuide.linkCount)saveFinding(path,width,'QUICK_GUIDE_STRUCTURE',quickGuide);
+    else{
+     if(quickGuide.scrollWidth>quickGuide.clientWidth+1)saveFinding(path,width,'QUICK_GUIDE_REFLOW',quickGuide);
+     if(quickGuide.smallLinks.length)saveFinding(path,width,'QUICK_GUIDE_TOUCH_TARGET',quickGuide.smallLinks);
+    }
+   }
    if(metrics.scrollWidth>width+1)saveFinding(path,width,'HORIZONTAL_OVERFLOW',metrics.scrollWidth);
    if(metrics.h1!==1||metrics.mainCount!==1||!metrics.mainVisible)saveFinding(path,width,'LANDMARK_STRUCTURE',{h1:metrics.h1,mainCount:metrics.mainCount});
    if(metrics.images.some(i=>!i.altPresent))saveFinding(path,width,'MISSING_ALT',metrics.images.filter(i=>!i.altPresent));
@@ -95,7 +110,8 @@ try{
   result.keyboard.push({width,rootSkip,rootFocus,menuKeyboard,institutionSkip:skip,institutionFocus:focus,tableFocus,tableJourneys});
   await context.close();write();
  }
- assert.equal(result.rows.length,116);
+ assert.equal(result.rows.length,inventory.length*4);
+ assert.equal(new Set(result.rows.map(r=>r.path+'|'+r.width)).size,inventory.length*4);
 }catch(error){await new Promise(ok=>server.close(ok));throw error;}finally{if(browser)await browser.close();write();}
 // Lighthouse uses a fresh headless Chrome profile for each selected navigation;
 // no live website, no cookies, no credentials, no report upload outside CI.

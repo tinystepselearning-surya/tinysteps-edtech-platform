@@ -51,6 +51,6 @@ export function enrichEnquiry(html,page){
 }
 export function enquiryEvidence(){
  const routes=[...allowedRoutes.values()].map(p=>{const c=contactContext(p.path);return {path:p.path,partnerId:c.partnerId,funnel:c.funnel,campusId:c.campusId,campusSourceKey:c.campusId,canonicalCampusId:null,canonicalProgrammeId:null,canonicalCourseId:null,programmeSlug:c.programmeSlug,courseKind:null,intent:c.intent,phoneScope:c.phoneScope};});
- assert.equal(routes.length,28);
+ assert.equal(routes.length,25);
  return {mode:'CONTACT_HANDOFF_ONLY',identifierSemantics:'partnerId and campusId are legacy editorial source keys, not canonical record identifiers',sourcePage:sources.contact,sourceCheckedOn:'2026-11-29',whatsapp:{enabled:false,reason:'No institution-authorised WhatsApp destination established by inspected contact page'},crm:{enabled:false,reason:'Canonical adult-contact, consent, trusted intake and delivery contracts require approval and verification'},routes};
 }

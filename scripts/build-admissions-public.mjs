@@ -3,8 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {partners} from '../apps/admissions-review/src/catalogue.ts';
-import {pages,pathways,campusContacts,heldLocations,admissionsEmail,guide,programmeSource,integratedOverview} from './admissions-public-content.mjs';
+import {publicPartner,pages,pathways,campusContacts,heldLocations,admissionsEmail,guide,programmeSource,integratedOverview} from './admissions-public-content.mjs';
 import {campusBrief,campusGroups} from '../apps/admissions-review/src/campus-content.ts';
 import {studyFormatGuide,decisionTopics} from '../apps/admissions-review/src/academic-guidance.ts';
 import {breadcrumbs,ORIGIN} from '../apps/admissions-review/src/seo.ts';
@@ -13,7 +12,7 @@ import {authoritySources,leaders,vision,mission,methods,milestones,leadershipRou
 import {brochureRoutes,integratedStreams,specialistBatches,coachingFormats,academicRhythm,residentialFeatures,ipeResults,destinationExamples,photoSlots,brochureCoverage,digitalLearning,academicBenefits,foundationFocus,brochureReasons,displayedScores,corporateOffice} from './admissions-brochure-content.mjs';
 const root=new URL('../',import.meta.url),out=new URL('release-evidence/admissions-public/site/',root);
 const research=JSON.parse(readFileSync(new URL('docs/architecture/EDX_ADMISSIONS_W02_LOCAL_RESEARCH.json',root),'utf8'));
-const partner=partners[0],base='/sri-rama/',source='https://sriraama.in/contact-us/';
+const partner=publicPartner,base='/sri-rama/',source='https://sriraama.in/contact-us/';
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const a=(path,label,cls='')=>'<a'+(cls?' class="'+esc(cls)+'"':'')+' href="'+esc(path)+'">'+esc(label)+'</a>';
 const p=t=>'<p>'+esc(t)+'</p>';
@@ -40,7 +39,7 @@ const partnershipLine='Sri Raama Educational Institutions in partnership with Ti
 const decisions=()=>cards(decisionTopics.map(t=>[t.title,p(t.text)]));
 const phoneLinks=c=>c.phones.map(n=>a('tel:'+n,n.slice(0,3)+' '+n.slice(3))).join(' · ');
 const programmes=()=>cards(pathways.map(x=>[x.name,p(x.description)+a(base+'programmes/'+x.slug+'/','Explore '+x.name)]));
-const directory=()=>cards(campusGroups(partner).map(g=>g.sharedAddress?['Gokul residential formats',p('Compare A/C, semi-A/C and non-A/C residential study options.')+'<ul>'+g.campuses.map(c=>'<li>'+campusPhoto(c)+a(pathFor(c),c.name)+'</li>').join('')+'</ul>']:[g.campuses[0].name,campusPhoto(g.campuses[0])+p(g.campuses[0].area)+p(campusBrief(partner,g.campuses[0]).focus)+a(pathFor(g.campuses[0]),'Explore campus')]));
+const directory=()=>cards(campusGroups(partner).flatMap(g=>g.campuses.map(c=>[c.name,campusPhoto(c)+p(c.area)+p(campusBrief(partner,c).focus)+a(pathFor(c),'Explore campus')])));
 const authorityLink=(key,label)=>a(authoritySources[key],label);
 const leadCards=()=>'<div class="leadership-grid">'+leaders.map((l,i)=>'<article class="leader">'+photo(i===0?'founder-vijay-vardhan':'academic-director-hari-prasad',l.name)+'<p class="eyebrow">'+esc(l.role)+'</p><h3>'+esc(l.name)+'</h3>'+p(l.heading)+p(l.summary)+'</article>').join('')+'</div>';
 const leadershipHighlights=()=>section('Leadership that inspires ambition',leadCards()+'<p>'+a(base+'about-us/','Meet our leadership','action')+'</p>');
@@ -76,7 +75,7 @@ function body(page){
  if(page.kind==='directory')return section('Compare study locations',directory())+section('Before travelling',p('Planning a campus visit? Contact the admissions team for current visitor timings and directions.')+a(source,'Contact admissions'));
  if(page.kind==='campus'){
   const c=page.campus,b=campusBrief(partner,c),f=byMode(c),contact=campusContacts[c.slug];assert.ok(b&&contact);
-  const issue=c.slug.startsWith('gokul-')?'Explore the different Gokul accommodation formats and speak with admissions about room allocation and availability.':c.slug.startsWith('miyapur-')?'Contact the admissions team for the correct residential campus entrance, accommodation eligibility and visitor arrangements.':null;
+  const issue=c.slug.startsWith('miyapur-')?'Contact the admissions team for the correct residential campus entrance, accommodation eligibility and visitor arrangements.':null;
   return section('Campus and locality',campusPhoto(c)+p(b.intro)+p(b.focus)+p('Locality: '+c.area)+p((disputed.has(c.slug)?'Published address: ':'Campus address: ')+contact.address)+p('Study format: '+c.mode)+(issue?'<p class="warning">'+esc(issue)+'</p>':''))+section('Campus admissions contact','<p class="contact-links">'+phoneLinks(contact)+'</p><p>'+a('mailto:'+admissionsEmail,admissionsEmail)+'</p>'+(contact.map?'<p>'+a(contact.map,'Get directions on Google Maps','action')+'</p>':p('Contact the campus team for the correct entrance and directions.'))+'<p>'+a(source,'Campus contact details on the institution website')+'</p>')+section(f.title,p(f.text)+a(base+'campus-life/','Explore campus life and residential support'))+section('Questions to ask the admissions team',list(b.questions))+section('Academic pathway choices',p('Explore the academic pathways and speak with admissions about the options available at this campus.')+a(base+'programmes/','Compare academic pathways'))+section('Other study options', '<ul>'+partner.campuses.filter(x=>x.id!==c.id).map(x=>'<li>'+a(pathFor(x),x.name)+'</li>').join('')+'</ul>')+section('Prepare for counselling',a(base+'apply/','Review admission guidance','action'));
  }
  if(page.kind==='programmes')return section('Explore the pathways',programmes())+section('Integrated intermediate pathways',streamsTable()+a(base+'special-programmes/','Explore special programmes'))+section('Choose with clarity',decisions());
@@ -125,7 +124,7 @@ const moreRoutes=(title,items)=>'<details class="explore-disclosure"><summary>'+
 const heroActions=page=>'<div class="hero-actions">'+a(page.kind==='guidance'?base+'campuses/':base+'apply/',page.kind==='guidance'?'Explore campuses':'Admission guidance','action')+a(page.kind==='programmes'?base+'campuses/':base+'programmes/',page.kind==='programmes'?'Compare campuses':'Explore programmes','action secondary')+'</div>';
 const quickExplore=page=>{
  if(!['home','institution'].includes(page.kind))return '';
- const choices=[[base+'programmes/','07','Academic pathways','Compare programmes'],[base+'campuses/','09','Campus profiles','Explore locations'],[base+'digital-learning/','DL','Digital learning','Explore technology'],[base+'achievements/','AR','Academic results','View published outcomes']];
+ const choices=[[base+'programmes/','07','Academic pathways','Compare programmes'],[base+'campuses/','06','Campus profiles','Explore locations'],[base+'digital-learning/','DL','Digital learning','Explore technology'],[base+'achievements/','AR','Academic results','View published outcomes']];
  return '<nav class="quick-explore wrap" aria-label="Explore admissions">'+choices.map(([path,mark,title,detail])=>'<a href="'+esc(path)+'"><span class="quick-mark" aria-hidden="true">'+esc(mark)+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span aria-hidden="true">↗</span></a>').join('')+'</nav>';
 };
 const footer=()=>'<footer><div class="wrap footer-grid"><div><strong class="footer-brand">Sri Raama <span>×</span> Tiny Steps</strong><p>'+esc(partnershipLine)+'.</p><p>Programme availability, eligibility and fees vary by campus and academic year. Contact admissions for current details.</p></div><nav aria-label="Footer navigation">'+navItems.map(([path,label])=>a(path,label)).join('')+'</nav><div class="footer-contact">'+a(base+'apply/','Admission guidance','action')+a(source,'Contact admissions')+'</div></div></footer>';
@@ -151,7 +150,7 @@ function render(page){
  return '<!doctype html><html lang="en-IN"><head>'+head+'</head><body class="page-'+esc(page.kind)+'"><a class="skip" href="#content">Skip to content</a>'+header(page)+crumb+'<main id="content"><div class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">'+esc(page.kind==='home'?'Institutional admissions':'Sri Raama Educational Institutions · Admissions')+'</p><h1>'+esc(heading)+'</h1>'+p(m.description)+(page.kind==='institution'||page.kind==='home'?'<p class="partnership">In partnership with Tiny Steps Learning</p>':'')+heroActions(page)+'</div>'+visual(page)+'</div></div>'+quickExplore(page)+editorial.nav+'<div class="wrap content">'+editorial.content+'</div></main>'+footer()+'</body></html>';
 }
 const css=readFileSync(new URL('scripts/admissions-public-theme.css',root),'utf8');
-assert.equal(pages.length,28);assert.equal(partner.campuses.length,9);assert.equal(research.publicIndexing,false);
+assert.equal(pages.length,25);assert.equal(partner.campuses.length,6);assert.equal(research.publicIndexing,false);
 rmSync(out,{recursive:true,force:true});mkdirSync(new URL('assets/',out),{recursive:true});writeFileSync(new URL('assets/site.css',out),css);
 for(const name of ['sri-raama-logo.jpg','founder-vijay-vardhan.jpeg','space-grotesk.ttf','manrope.ttf','space-grotesk-OFL.txt','manrope-OFL.txt'])writeFileSync(new URL('assets/'+name,out),readFileSync(new URL('scripts/admissions-media/'+name,root)));
 for(const page of pages){const dir=new URL(page.path.slice(1),out);mkdirSync(dir,{recursive:true});writeFileSync(new URL('index.html',dir),render(page));}
@@ -159,4 +158,4 @@ const urls=pages.filter(indexable).map(x=>ORIGIN+x.path);
 writeFileSync(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('')+'</urlset>\n');
 writeFileSync(new URL('robots.txt',out),'User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n');
 writeFileSync(new URL('404.html',out),'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found | Tiny Steps Admissions</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap"><h1>Page not found</h1>'+a('/','Return to admissions home')+'</main></body></html>');
-console.log('Admissions site: 28 routes, '+urls.length+' index-eligible, '+(pages.length-urls.length)+' disputed routes noindex, no client JS.');
+console.log('Admissions site: 25 routes, '+urls.length+' index-eligible, '+(pages.length-urls.length)+' disputed routes noindex, no client JS.');

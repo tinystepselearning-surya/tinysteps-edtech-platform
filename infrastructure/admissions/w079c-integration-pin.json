@@ -6,7 +6,7 @@
   "commonBase": "e633869cd7dd217980135127c8155c55a47b508c",
   "project": "demo-tiny-steps-admissions",
   "origin": "http://127.0.0.1:4178",
-  "publicRoutes": 29,
+  "publicRoutes": 26,
   "adminPages": [
     "/surya/",
     "/surya/institutions/",

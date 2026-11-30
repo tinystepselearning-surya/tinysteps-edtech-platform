@@ -36,15 +36,15 @@ export function verifyReleasePolicy(p,review,owner,readiness){
 }
 export function verifyIntegrationEvidence({manifest,integration,security,configuration,proposal,crm,pin,head}){
  for(const x of [manifest,integration,security,configuration,proposal,crm])equal(x.productionAuthorized,false);
- equal(manifest.commit,head);equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');equal(manifest.project,'tiny-steps-admissions');equal(manifest.site,'tiny-steps-admissions-preview');equal(manifest.adminIncluded,false);equal(manifest.searchIndexing,false);equal(manifest.routes.length,29);equal(manifest.entries.length,47);
+ equal(manifest.commit,head);equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');equal(manifest.project,'tiny-steps-admissions');equal(manifest.site,'tiny-steps-admissions-preview');equal(manifest.adminIncluded,false);equal(manifest.searchIndexing,false);equal(manifest.routes.length,pin.publicRoutes);equal(manifest.entries.length,44);
  for(const x of [integration,security]){equal(x.publicCommit,head);equal(x.adminCommit,pin.adminRef);equal(x.mode,'EMULATOR_ONLY');equal(x.publicationEnabled,false);}
  equal(crm.mode,'EMULATOR_ONLY');equal(crm.publicCommit,head);equal(crm.adminCommit,pin.adminRef);equal(crm.protectedOperations,21);equal(crm.publicIntakeEnabled,false);equal(crm.realContactData,false);equal(crm.communicationsEnabled,false);equal(crm.lifecycle.map(x=>x.channel).sort(),['online','physical']);for(const c of crm.lifecycle){equal(c.readiness,'review-held');equal(c.applicationSubmitted,false);equal(c.seatsReserved,false);equal(c.crossScopeDenied,true);}
- equal(integration.publicRoutes,29);equal(integration.adminPages,pin.adminPages);
+ equal(integration.publicRoutes,pin.publicRoutes);equal(integration.adminPages,pin.adminPages);
  for(const k of ['actualDemoAuthentication','unifiedLocalSession','canonicalRevocationDenied','scopedRevocationVerified','configurationConnectivity','intakeConnectivity','crossChannelDependenciesDenied','unauthenticatedAndCrossOriginDenied','publicPostDenied','protectedCrmIntegrated','publicCrmIntakeAbsent','productionSessionAbsent'])equal(integration[k],true,k);
  equal(security.publicFilesVerified,manifest.entries.length);equal(security.probes.length,integration.routeSecurityProbes);assert.ok(security.probes.length>=39);equal(security.scopedRevocationVerified,true);
  assert.equal(new Set(security.probes.map(x=>x.name)).size,security.probes.length);
  equal(configuration.publicationEnabled,false);equal(configuration.financialWrites,false);
- equal(configuration.combinations.length,63);assert.ok(configuration.combinations.every(c=>c.publication==='BLOCKED'&&c.offeringId===null));
+ equal(configuration.combinations.length,42);assert.ok(configuration.combinations.every(c=>c.publication==='BLOCKED'&&c.offeringId===null));
  equal(configuration.fees.approved,false);equal(configuration.intake.admissionsOpen,false);
  equal(configuration.scopedInspection.map(x=>x.channel).sort(),['online','physical']);
  for(const s of configuration.scopedInspection){equal(s.unresolvedReferences,[]);equal(s.canonicalPublicationAuthorized,false);equal(s.linkedOfferingsInWindow,1);equal(s.counts.intake.returned,1);equal(s.counts.offer.returned,1);}

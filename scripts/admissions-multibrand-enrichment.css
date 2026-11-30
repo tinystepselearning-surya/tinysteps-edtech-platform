@@ -376,3 +376,19 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @keyframes sr-score-fill-in{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:no-preference){.sr-inner-achievements .sr-result-metrics article{animation:sr-score-arrive .5s ease-out both;transition:box-shadow .22s,border-color .22s}.sr-inner-achievements .sr-result-metrics article:nth-child(2n){animation-delay:80ms}.sr-inner-achievements .sr-result-metrics article:nth-child(3n){animation-delay:140ms}.sr-score-fill{animation:sr-score-fill-in .85s ease-out both}@media(hover:hover){.sr-inner-achievements .sr-result-metrics article:hover{box-shadow:0 8px 20px #10274422;border-color:var(--sr-score-ink)}}}
 @media(prefers-reduced-motion:reduce){.sr-inner-achievements .sr-result-metrics article,.sr-score-fill{animation:none;transition:none}}
+
+.sr-parent-guidance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:16px 0}.sr-parent-guidance article{min-width:0;border-top:1px solid #d7e3f1;padding:14px 0 0}.sr-parent-guidance h3{font-size:1rem;line-height:1.35;margin:0 0 8px;color:#19334f}.sr-parent-guidance p{font-size:.9rem;line-height:1.6;color:#475973;margin:0 0 8px}.sr-parent-guidance a{color:#a51531;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* LS34 quick-guide: readable reflow and keyboard/touch access, no script or external asset. */
+.sr-search-answer,.sr-parent-guidance,.sr-search-answer nav{min-width:0}
+.sr-search-answer h2,.sr-parent-guidance h3,.sr-parent-guidance p{overflow-wrap:break-word}
+.sr-search-answer nav a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:6px 8px;border-radius:4px;text-decoration:underline;text-underline-offset:3px;line-height:1.45}
+.sr-search-answer a:focus-visible{outline:2px solid #173d67;outline-offset:3px;border-radius:2px}
+.sr-parent-guidance article>p:last-child a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+@media(max-width:640px){
+ .sr-search-answer{padding:16px}
+ .sr-search-answer>p:not(.sr-kicker),.sr-parent-guidance p{font-size:1rem;line-height:1.65}
+ .sr-parent-guidance{grid-template-columns:minmax(0,1fr);gap:12px}
+ .sr-search-answer nav{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ .sr-search-answer nav a{padding:6px 0}
+}

@@ -11,9 +11,9 @@ export function createReviewProposal(snapshot,{publicCommit,adminCommit,evidence
  assert.ok(hex(contentHash)&&digest(body)===contentHash,'Snapshot digest mismatch');
  assert.equal(body.mode,'EDITORIAL_SOURCE_ONLY');assert.equal(body.productionAuthorized,false);assert.equal(body.publicationEnabled,false);
  assert.equal(body.institution.canonicalOrganisationId,null);assert.equal(body.institution.legalIdentityVerified,false);
- assert.equal(body.campuses.length,9);assert.ok(body.campuses.every(c=>c.canonicalCampusId===null&&c.identityVerified===false));
+ assert.equal(body.campuses.length,6);assert.ok(body.campuses.every(c=>c.canonicalCampusId===null&&c.identityVerified===false));
  assert.equal(body.programmes.length,7);assert.ok(body.programmes.every(p=>p.programmeId===null&&p.courseId===null&&p.availability==='UNKNOWN'));
- assert.equal(body.combinations.length,63);assert.ok(body.combinations.every(c=>c.offeringId===null&&c.availability==='UNKNOWN'&&c.publication==='BLOCKED'));
+ assert.equal(body.combinations.length,42);assert.ok(body.combinations.every(c=>c.offeringId===null&&c.availability==='UNKNOWN'&&c.publication==='BLOCKED'));
  assert.equal(body.fees.approved,false);assert.equal(body.fees.amountMinor,null);assert.equal(body.intake.confirmedCapacity,null);assert.equal(body.intake.availableSeats,null);assert.equal(body.intake.admissionsOpen,false);
  assert.equal(body.online.pricesApproved,false);assert.equal(body.online.canonicalOrganisationId,null);assert.equal(body.online.physicalCampusAllowed,false);
  assert.ok(commit(publicCommit)&&commit(adminCommit)&&hex(evidenceHash));assert.ok(Number.isSafeInteger(revision)&&revision>=1);assert.ok(revision===1?previousReceiptHash===null:hex(previousReceiptHash));
