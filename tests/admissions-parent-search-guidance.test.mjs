@@ -14,7 +14,7 @@ test('parent guidance covers six campuses, seven programmes, residential educati
 });
 
 test('deeper editorial answers differentiate campus and programme decisions, without expanding the route inventory',()=>{
- const scoped=pages.filter(p=>p.campus||p.programme||['campus-life','learning-methodology','digital-learning','special-programmes','achievements','brochures'].includes(p.kind));
+ const scoped=pages.filter(p=>p.campus||p.programme||['campus-life','methodology','digital-learning','special-programmes','achievements','brochures'].includes(p.kind));
  const all=scoped.flatMap(p=>{
   const rows=guidanceFor(p);
   assert.ok(rows.length>=(p.campus||p.programme?2:1),p.path);
@@ -33,4 +33,7 @@ test('deeper editorial answers differentiate campus and programme decisions, wit
  assert.match(guidanceFor(campus('nizampet'))[1].answer,/should not be assumed to include overnight accommodation/);
  for(const slug of heldLocations)assert.match(guidanceFor(campus(slug))[1].answer,/confirm/i);
  assert.match(guidanceFor(pages.find(p=>p.kind==='achievements'))[0].answer,/do not provide the total cohort/);
+ assert.match(guidanceFor(campus('mehdipatnam'))[0].answer,/different Mehdipatnam addresses/);
+ assert.match(guidanceFor(pages.find(p=>p.kind==='methodology'))[0].question,/teaches for understanding/);
+ assert.ok(guidanceFor(pages.find(p=>p.kind==='campus-life')).some(q=>q.question.includes('arrange before moving')));
 });
