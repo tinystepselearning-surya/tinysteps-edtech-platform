@@ -71,7 +71,7 @@ export async function buildProgrammeSubtrees({root,out,student=false}){
   writeFileSync(join(dir,'main.tsx'),source);return dir;
  };
  try{
-  const advanced=makeEntry('advanced',"import {createRoot} from 'react-dom/client';\nimport {AdvancedProgramme} from '../../academy-public/src/AdvancedProgramme';\ncreateRoot(document.getElementById('root')!).render(<AdvancedProgramme path={location.pathname}/>);",student?'JEE Advanced | Tiny Steps Academy':'JEE Advanced — owner review');
+  const advanced=makeEntry('advanced',"import {createRoot} from 'react-dom/client';\nimport {AdvancedProgramme} from '../../academy-public/src/AdvancedProgramme';\nfunction mount(){const root=createRoot(document.getElementById('root')!);root.render(<AdvancedProgramme path={location.pathname}/>);return ()=>root.unmount();} const shell=(window as any).__academyShell;if(shell)shell.register('jee-advanced',mount);else mount();",student?'JEE Advanced | Tiny Steps Academy':'JEE Advanced — owner review');
   await buildApp(advanced,'jee-advanced');
   const {candidateRoutes}=await import(pathToFileURL(join(root,'packages/academy/advanced/programme-routes.ts')).href);
   assert.equal(candidateRoutes.length,326);
@@ -83,10 +83,10 @@ export async function buildProgrammeSubtrees({root,out,student=false}){
    if(!id.endsWith('/apps/neet-lab/academic-depth.mjs'))return;
    const marker="const auditBox=e('section'";assert.ok(s.includes(marker));neetStripped=true;
    return s.slice(0,s.indexOf(marker)).replace('finalTargetAudit,','');
-  }}]);assert.ok(neetStripped);
+  }},...(student?[{name:'neet-student-mount-lifecycle',enforce:'pre',transform(s,id){const name=id.match(/\/apps\/neet-lab\/(main|library|test-centre|programme|academic-depth)\.mjs$/)?.[1];if(!name)return;const imports=[];const body=s.replace(/^import [^\n]+;\s*$/gm,line=>{imports.push(line.trim());return '';});assert.ok(imports.length,'NEET mount imports '+name);return imports.join('\n')+'\nfunction mount(){\n'+body+'\n'+(name==='test-centre'?'return ()=>stop();':'')+'\n}\nif(window.__academyShell)window.__academyShell.register(\"neet\",mount);else mount();';}}]:[])]);assert.ok(neetStripped);
   await buildApp(join(apps,student?'tg-eapcet-academy':'tg-eapcet-lab'),'tg-eapcet');
   await buildApp(join(apps,'tg-eapcet-test-centre'),'tg-eapcet/test-centre');
-  const stem=makeEntry('stem',"import {createRoot} from 'react-dom/client';\nimport '../../../packages/design-system/academy-tokens.css';\nimport '../../master-data-lab/src/lab.css';\nimport '../../master-data-lab/src/institutional.css';\nimport {SchoolStemReview} from '../../master-data-lab/src/SchoolStemReview';\ncreateRoot(document.getElementById('root')!).render(<main><SchoolStemReview/></main>);",student?'School STEM foundations | Tiny Steps Academy':'School STEM — owner review');
+  const stem=makeEntry('stem',"import {createRoot} from 'react-dom/client';\nimport '../../../packages/design-system/academy-tokens.css';\nimport '../../master-data-lab/src/lab.css';\nimport '../../master-data-lab/src/institutional.css';\nimport {SchoolStemReview} from '../../master-data-lab/src/SchoolStemReview';\nfunction mount(){const root=createRoot(document.getElementById('root')!);root.render(<main><SchoolStemReview/></main>);return ()=>root.unmount();} const shell=(window as any).__academyShell;if(shell)shell.register('school-stem',mount);else mount();",student?'School STEM foundations | Tiny Steps Academy':'School STEM — owner review');
   let stemStripped=false;const virtual='\0owner-review-stem-no-faculty';
   await buildApp(stem,'classes-6-10',[{name:'stem-owner-student-only',enforce:'pre',resolveId(id,importer){
    if(id==='./SchoolStemQualityReview'&&importer?.endsWith('/SchoolStemReview.tsx')){stemStripped=true;return virtual;}
