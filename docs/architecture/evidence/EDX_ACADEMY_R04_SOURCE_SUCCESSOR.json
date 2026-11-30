@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "b23b0f629060c99c35e69c58facd5255861621fc",
-  "baselineTree": "ec21fcae1cb3ba70c3a93b64bc45880b711f9cee",
+  "baselineMain": "81eb8c09f55706e45d56212d5fd0bff35c642c61",
+  "baselineTree": "94c32248112dc2befddf402a66cef2a370289236",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-combined-rehearsal.yml",
