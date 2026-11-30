@@ -1,6 +1,7 @@
 // Local synthetic CRM lifecycle through existing P08F protected routes.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {boardPageInsights,taskPageInsights} from './admissions-crm-operations-insights.mjs';
 export const crmOperations=Object.freeze(['crm-campus-preferences','crm-context','crm-board','crm-list','crm-intake','crm-duplicates','crm-profile','crm-qualify','crm-reopen','crm-case','crm-pipeline','crm-assign','crm-schedule','crm-reschedule','crm-complete','crm-transition','crm-guidance','crm-recommend','crm-visit','crm-resolve-visit','crm-readiness']);
 export async function verifyCrmLifecycle({post,handle,scope,other,config,campusId}){
  const base={organisationId:scope.organisationId,channel:scope.channel},otherBase={organisationId:other.organisationId,channel:other.channel};
@@ -21,13 +22,22 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const roster=await call('crm-pipeline',{...base,kind:'roster',admissionCaseId:null,...page}),counsellor=roster.records.find(x=>x.campusId===campusId);assert.ok(counsellor);
  await call('crm-assign',op(0,{counsellorId:counsellor.counsellorId}));await call('crm-transition',op(1,{destination:'counselling-review',reason:'begin-review'}));
  const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString(),task=await call('crm-schedule',op(2,{taskType:'counselling-review',dueAt}));
- await call('crm-complete',op(3,{taskId:task.taskId,expectedTaskRevision:1,outcome:'sample-completed'}));await call('crm-transition',op(4,{destination:'recommendation-review',reason:'counselling-reviewed'}));
- const rec=await call('crm-recommend',op(5,{offeringDraftId:config.offering,offeringRevision:1,intakeDraftId:config.intake,intakeRevision:1,feeDraftId:config.fee,feeRevision:1,referenceDay:'2027-02-01',reason:'sample-interest-aligned'}));assert.equal(rec.revision,6);
- let revision=6,visitDisposition='online-not-applicable';
- if(scope.channel==='physical'){const visit=await call('crm-visit',op(6,{recommendationId:rec.recommendationId,dueAt}));await call('crm-transition',op(7,{destination:'closed-review',reason:'sample-withdrawn'}),403);await call('crm-resolve-visit',op(7,{visitId:visit.visitId,expectedVisitRevision:1,outcome:'sample-completed'}));revision=8;visitDisposition='sample-visit-completed';}else await call('crm-visit',op(6,{recommendationId:rec.recommendationId,dueAt}),403);
+ const pending=await call('crm-board',{...base,...page});assert.equal(boardPageInsights(pending.records).tasks,1);
+ await call('crm-transition',op(3,{destination:'closed-review',reason:'sample-withdrawn'}),403);
+ await call('crm-transition',op(3,{destination:'recommendation-review',reason:'counselling-reviewed'}),403);
+ const later=new Date(Date.parse(dueAt)+86400000).toISOString(),reschedule=op(3,{taskId:task.taskId,expectedTaskRevision:1,dueAt:later});
+ const moved=await call('crm-reschedule',reschedule);assert.equal(moved.taskRevision,2);assert.deepEqual(await call('crm-reschedule',reschedule),moved);
+ const before=await call('crm-pipeline',{...base,kind:'tasks',admissionCaseId:ac.admissionCaseId,...page});assert.equal(before.records.length,1);assert.equal(before.records[0].dueAt,later);assert.equal(taskPageInsights(before.records,Date.parse(dueAt)).counts.next24h,1);
+ await call('crm-complete',op(4,{taskId:task.taskId,expectedTaskRevision:1,outcome:'sample-completed'}),403);
+ await call('crm-complete',op(4,{taskId:task.taskId,expectedTaskRevision:2,outcome:'sample-completed'}));
+ const after=await call('crm-pipeline',{...base,kind:'tasks',admissionCaseId:ac.admissionCaseId,...page});assert.equal(taskPageInsights(after.records,Date.parse(later)+1).counts.completed,1);
+ await call('crm-transition',op(5,{destination:'recommendation-review',reason:'counselling-reviewed'}));
+ const rec=await call('crm-recommend',op(6,{offeringDraftId:config.offering,offeringRevision:1,intakeDraftId:config.intake,intakeRevision:1,feeDraftId:config.fee,feeRevision:1,referenceDay:'2027-02-01',reason:'sample-interest-aligned'}));assert.equal(rec.revision,7);
+ let revision=7,visitDisposition='online-not-applicable';
+ if(scope.channel==='physical'){const visit=await call('crm-visit',op(7,{recommendationId:rec.recommendationId,dueAt}));await call('crm-transition',op(8,{destination:'closed-review',reason:'sample-withdrawn'}),403);await call('crm-resolve-visit',op(8,{visitId:visit.visitId,expectedVisitRevision:1,outcome:'sample-completed'}));revision=9;visitDisposition='sample-visit-completed';}else await call('crm-visit',op(7,{recommendationId:rec.recommendationId,dueAt}),403);
  const ready=await call('crm-readiness',op(revision,{recommendationId:rec.recommendationId,visitDisposition,checklist:{academicPathReviewed:true,feeTermsReviewed:true,informationRequirementsReviewed:true}}));assert.equal(ready.readinessState,'review-held');assert.equal(ready.applicationSubmitted,false);assert.equal(ready.seatsReserved,false);
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,qualification:true,heldCase:true,counsellor:true,task:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }

@@ -1,0 +1,5 @@
+# 30 November 2026 — W07.9D source reconciliation
+
+Pinned main: 18008176de7437b12c6c3ac75c35033e2752f6f2. Incoming draft #151: fcbe3b8d4bfb59f88f46993cbd86af8ed6b1c59c. Original added files retain exact blob IDs. Current `pin.publicRoutes` (26) and 44-file review baseline remain in force; no real-contact endpoint, public intake, production data, CRM authority, Firebase config or named-result publication enabled.
+
+First candidate CI identified the stale R04 successor baseline (9f680625). Preserve the original R01 freeze and historical consolidated inputs byte-for-byte; do not rewrite the historical frozen interval to claim newer changes. Refresh R04 successor with exact current-main tree and prior-accepted-to-main changed paths from Git object comparison. Its candidate path allowlist is the exact current-main-to-candidate delta. Both rehearsal workflows explicitly trigger on successor changes. Fresh exact-head checks remain mandatory. No production deployment authorization from this document.
