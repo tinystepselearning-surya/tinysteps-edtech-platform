@@ -24,6 +24,27 @@ const topics=[
 ];
 const direct=[['junior college','campuses'],['intermediate college',''],['MPC junior college','programmes/mpc'],['BiPC junior college','programmes/bipc'],['MEC junior college','programmes/mec'],['CEC junior college','programmes/cec'],['IIT coaching','programmes/jee'],['JEE Main coaching','programmes/jee'],['JEE Advanced coaching','programmes/jee'],['NEET UG coaching','programmes/neet'],['EAMCET coaching','programmes/tg-eapcet'],['TG EAPCET coaching','programmes/tg-eapcet'],['TS EAMCET coaching','programmes/tg-eapcet'],['MSET coaching','programmes/tg-eapcet'],['integrated intermediate coaching','programmes']];
 const supporting=[
+ // LS32: additional search-intent hypotheses mapped to existing, relevant reader guidance.
+ ["indirect","which intermediate group to choose after class 10","programmes"],
+ ["indirect","MEC vs CEC after SSC","programmes"],
+ ["indirect","MPC regular versus integrated JEE","programmes/mpc"],
+ ["indirect","career pathways after BiPC other than medicine","programmes/bipc"],
+ ["semantic","mathematics economics commerce intermediate quantitative reasoning","programmes/mec"],
+ ["semantic","commerce economics civics intermediate law and public institutions","programmes/cec"],
+ ["semantic","JEE mock test error analysis and revision","programmes/jee"],
+ ["semantic","NEET biology physics chemistry active recall","programmes/neet"],
+ ["semantic","EAMCET timed multiple choice practice and accuracy","programmes/tg-eapcet"],
+ ["indirect","residential junior college daily timetable and parent communication","campus-life"],
+ ["indirect","semi residential versus day scholar intermediate college","campus-life"],
+ ["indirect","how to compare intermediate college examination results","achievements"],
+ ["semantic","intermediate IPE marks selected student outcomes and cohort size","achievements"],
+ ["indirect","how to evaluate academic leadership and teaching quality","leadership"],
+ ["semantic","independent study concept application feedback and revision","learning-methodology"],
+ ["indirect","how to evaluate tablet based learning resources for intermediate","digital-learning"],
+ ["indirect","integrated intermediate entrance coaching versus separate tuition","special-programmes"],
+ ["indirect","how to plan an outstation residential campus visit","campus-life"],
+ ["branded","Sri Raama intermediate prospectus and academic history","brochures"],
+ ["indirect","how to compare day college commute and study time","campuses"],
  ['indirect','what to study after SSC for IIT','programmes/jee'],['indirect','MPC vs BiPC after 10th','programmes'],['indirect','how to balance IPE and JEE','programmes/jee'],['indirect','how to choose a residential college for girls','campus-life'],['indirect','moving to Hyderabad for intermediate studies','campus-life'],['indirect','how to choose a junior college after class 10','apply'],['indirect','how to compare hostel and day scholar routines','campus-life'],
  ['semantic','junior inter senior inter IPE 10+2','programmes'],['semantic','Botany Zoology Physics Chemistry NCERT','programmes/neet'],['semantic','Mathematics Physics Chemistry problem solving','programmes/jee'],['semantic','mock tests doubt clarification revision mentoring','learning-methodology'],['semantic','tablet based learning question banks online assessment','digital-learning'],['semantic','warden meals health support parent visits supervised study','campus-life'],['semantic','A/C semi-A/C non-A/C accommodation','campus-life'],['semantic','IIT NIT medical college historical results','achievements'],
  ['transactional','intermediate admissions Telangana 2027 28','apply'],['transactional','college eligibility documents after SSC','apply'],['transactional','Sri Raama campus visit','apply'],['transactional','Sri Raama fee structure','fees'],['transactional','Sri Raama hostel fees','fees'],
@@ -72,6 +93,11 @@ export function buildKeywordRegistry(pages,heldLocations){
  for(const [family,query,dest] of supporting)add(query,family,'statewide',route(dest));
  for(const [query,dest] of languageCandidates)add(query,'regional-language','statewide',route(dest),{languageReview:'PENDING_NATIVE_EDITOR_AND_DEMAND_VALIDATION'});
  for(const query of academyTopics)add(query,'direct','national-online','https://academy.tinystepslearning.com/',{availability:'CONFIRM_CURRENT_OFFERING',routeMapping:'PENDING_ACADEMY_ROUTE_AUDIT'});
+ // Diagnose unassigned routes and intent diversity without treating candidates as measured demand.
+ const targetCoverage=[...known].map(target=>{
+  const candidates=[...rows.values()].filter(r=>r.target===target);
+  return {target,candidateCount:candidates.length,families:[...new Set(candidates.map(r=>r.family))].sort(),status:candidates.length?'MAPPED':'NO_CANDIDATES'};
+ });
  assert.equal(districts.length,33);assert.equal(new Set(districts).size,33);assert.equal(Object.keys(campusCatchments).length,6);
- return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],apOriginCandidates:[...apOriginCandidates],campusCatchments,counts:{districts:districts.length,towns:regionalTownCandidates.length,apOrigins:apOriginCandidates.length,campuses:6,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed; cross-state eligibility and demand not verified','No automatic district pages, public keyword lists or eligibility changes']};
+ return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],apOriginCandidates:[...apOriginCandidates],campusCatchments,targetCoverage,counts:{districts:districts.length,towns:regionalTownCandidates.length,apOrigins:apOriginCandidates.length,campuses:6,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed; cross-state eligibility and demand not verified','No automatic district pages, public keyword lists or eligibility changes']};
 }
