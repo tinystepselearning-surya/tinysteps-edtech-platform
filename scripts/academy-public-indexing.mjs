@@ -32,8 +32,9 @@ export function publishStudentPage(html,path,routeDetails){
  if(result.includes('<div id="root"></div>')){
   const heading=detail?.heading??title.replace(/\s*\|\s*Tiny Steps Academy.*$/,'');
   const links=(detail?.links??[]).map(r=>{safePath(r.path);return '<li><a href="'+r.path+'">'+escape(r.title)+'</a></li>';}).join('');
-  const summary='<main class="academy-static-fallback"><h1>'+escape(heading)+'</h1><p>'+escape(description)+'</p><p>Open the interactive learning workspace with JavaScript enabled.</p>'+(links?'<h2>Related learning resources</h2><ul>'+links+'</ul>':'')+'<p><a href="/">All Academy programmes</a></p></main>';
-  result=result.replace('<div id="root"></div>',()=>'<div id="root">'+summary+'</div>').replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'');
+  const summary=(detail?.initialNavigation??'')+'<main class="academy-static-fallback"><section class="academy-static-hero"><h1>'+escape(heading)+'</h1><p>'+escape(description)+'</p><noscript><p>Enable JavaScript to use interactive learning tools.</p></noscript></section>'+(links?'<section class="academy-static-resources"><h2>Related learning resources</h2><ul>'+links+'</ul></section>':'')+'<p class="academy-static-return"><a href="/">All Academy programmes</a></p></main>';
+  result=result.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'').replace('<div id="root"></div>',()=>'<div id="root">'+summary+'</div>');
+  if(!result.includes('href="/academy-navigation.css"'))result=result.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
   fallback=true;
  }
  return {html:result,fallback};

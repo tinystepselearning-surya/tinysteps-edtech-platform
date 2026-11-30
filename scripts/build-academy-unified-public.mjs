@@ -84,7 +84,11 @@ try{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
   h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+navFor(path)+'</noscript>':navFor(path)));
-  if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/">TG EAPCET workspace</a><a href="/tg-eapcet/study-guides/">Study guides</a><a href="/tg-eapcet/test-centre/">Test centre</a></nav>');
+  if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>');
+  if(path.startsWith('/ap-eapcet/')&&!path.startsWith('/ap-eapcet/practice/')){
+   h=h.replace('<body>','<body class="academy-ap-guide">');
+   h=h.replace('<header><a href="/">Tiny Steps Academy</a><a href="/jee/">JEE Main</a><a href="/ap-eapcet/">AP EAPCET</a><a href="/ap-eapcet/practice/">Student workspace</a></header>','<nav class="academy-programme-local" aria-label="AP EAPCET study links"><a href="/ap-eapcet/practice/">Student workspace</a></nav>');
+  }
   writeFileSync(p,h);
  }
  // Owner-directed indexing is applied only to the final assembled student artifact.
@@ -96,7 +100,7 @@ try{
  const staticFallbacks=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),initialNavigation:navFor(path),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
   const result=publishStudentPage(read(file),path,details);
   verifyIndexablePage(result.html,path);
   if(result.fallback)staticFallbacks.push(path);
