@@ -38,6 +38,8 @@ jobs:
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
+      - run: node --test tests/admissions-smart-demo.test.mjs
+      - run: node scripts/verify-admissions-smart-demo.mjs --hosting
       - run: node scripts/verify-admissions-academic-hosting.mjs
       - run: node --test tests/sri-raama-approved-gallery.test.mjs tests/admissions-institutional-copy.test.mjs tests/admissions-achievements-experience.test.mjs
       - run: node scripts/verify-sri-raama-approved-gallery.mjs
