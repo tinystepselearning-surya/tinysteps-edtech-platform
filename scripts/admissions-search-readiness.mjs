@@ -100,13 +100,57 @@ function answer(html,intent,page){
  assert.equal(html.split(marker).length,2,page.path+' enquiry anchor');
  return html.replace(marker,()=>'<div class="wrap sr-search-wrap">'+block+'</div>'+marker);
 }
+// LS26: deterministic lexical audit, not a search-engine score or semantic plagiarism test.
+// Generated HTML is controlled by the existing static renderer; no external content or private data.
+const normalText=html=>decode(String(html).replace(/<(?:script|style|svg)\b[^>]*>[\s\S]*?<\/(?:script|style|svg)>/gi,' ').replace(/<[^>]+>/g,' ')).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const words=s=>s.split(' ').filter(Boolean);
+const shingles=s=>{const w=words(s),set=new Set();for(let i=0;i+4<w.length;i++)set.add(w.slice(i,i+5).join(' '));return set;};
+const similarity=(a,b)=>{let shared=0;for(const x of a)if(b.has(x))shared++;return a.size+b.size-shared?shared/(a.size+b.size-shared):0;};
+export function auditContentUniqueness(entries){
+ const routes=[],paragraphs=new Map(),answerKeys=new Map(),questionKeys=new Map(),blocking=[],nearDuplicatePages=[];
+ const record=(map,key,ref,type)=>{
+  if(!key){blocking.push({type:'EMPTY_'+type,...ref});return;}
+  const prior=map.get(key);
+  if(prior)blocking.push({type:'DUPLICATE_'+type,first:prior,second:ref});else map.set(key,ref);
+ };
+ for(const entry of entries){
+  const {path,html,intent,guidance=[]}=entry;
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  if(main===undefined){blocking.push({type:'MISSING_MAIN',path});continue;}
+  // Retain actual editorial paragraphs, including shared facts. Ignore layout-only labels,
+  // navigation, footer and CTA/handoff sections when identifiable by their wrappers.
+  const body=main.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,' ').replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi,' ');
+  const prose=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>normalText(m[1])).filter(t=>words(t).length>=12);
+  const unique=[...new Set(prose)];
+  for(const text of unique){if(!paragraphs.has(text))paragraphs.set(text,new Set());paragraphs.get(text).add(path);}
+  // Only actual rendered quick-guide text is gated; homepage uses a separate React template.
+  const editorial=path==='/'?[]:[{question:intent.question,answer:intent.answer},...guidance];
+  for(const [index,row] of editorial.entries()){
+   const ref={path,index};
+   record(questionKeys,normalText(row.question),ref,'EDITORIAL_QUESTION');
+   record(answerKeys,normalText(row.answer),ref,'EDITORIAL_ANSWER');
+  }
+  const headings=[...body.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map(m=>normalText(m[1])).filter(Boolean);
+  if(!unique.length)blocking.push({type:'NO_SUBSTANTIVE_PROSE',path});
+  routes.push({path,headingCount:headings.length,substantiveParagraphs:prose.length,distinctParagraphs:unique.length,editorialQuestions:editorial.length,prose:unique});
+ }
+ const sharedParagraphs=[...paragraphs].filter(([,paths])=>paths.size>1).map(([text,paths])=>({excerpt:text.slice(0,180),wordCount:words(text).length,routes:[...paths]})).sort((a,b)=>b.routes.length-a.routes.length||b.wordCount-a.wordCount);
+ const fingerprints=routes.map(r=>shingles(r.prose.join(' ')));
+ for(let i=0;i<routes.length;i++)for(let j=i+1;j<routes.length;j++){
+  const score=similarity(fingerprints[i],fingerprints[j]);
+  if(score>=0.45)nearDuplicatePages.push({first:routes[i].path,second:routes[j].path,fiveWordShingleJaccard:Number(score.toFixed(3))});
+ }
+ nearDuplicatePages.sort((a,b)=>b.fiveWordShingleJaccard-a.fiveWordShingleJaccard);
+ return {method:'NORMALIZED_EDITORIAL_EXACT_AND_FIVE_WORD_SHINGLE_JACCARD',threshold:0.45,minimumParagraphWords:12,routeCount:routes.length,editorialQuestions:questionKeys.size,editorialAnswers:answerKeys.size,blocking,sharedParagraphs,nearDuplicatePages,routes:routes.map(({prose,...r})=>({...r,exclusiveParagraphs:prose.filter(t=>paragraphs.get(t).size===1).length})),limitations:['Lexical similarity is a review signal, not proof of duplication or search performance.','Shared academic facts, source disclosures and contact language may legitimately recur.','Only generated main-element paragraph text is sampled; lists, tables, dynamic content, visual quality and semantic usefulness require editorial review.','Primary and contextual quick-guide questions and answers must be distinct; homepage is assessed through its generated prose.']};
+}
 export function optimiseSearch(out){
- const inventory=[...pages,{path:fees,kind:'fees'}],known=new Set(inventory.map(p=>p.path)),rows=[];
+ const inventory=[...pages,{path:fees,kind:'fees'}],known=new Set(inventory.map(p=>p.path)),rows=[],contentEntries=[];
  for(const page of inventory){
   const path=page.path,file=new URL(path.slice(1)+'index.html',out),hold=path===fees?'CURRENT_FEE_SCHEDULE_NOT_APPROVED':heldLocations.includes(page.campus?.slug)?'EXISTING_CAMPUS_VERIFICATION_HOLD':null;
   const intent=intentFor(page),html=answer(meta(readFileSync(file,'utf8'),intent,page,hold),intent,page);
   assert.match(html,/noindex,nofollow/);
   writeFileSync(file,html);
+  contentEntries.push({path,html,intent,guidance:guidanceFor(page)});
   rows.push({path,kind:page.kind,primaryIntent:intent.query,title:intent.title,description:intent.description,answerQuestion:intent.question,additionalQuestions:guidanceFor(page).map(g=>g.question),source:intent.source,canonicalCandidate:hold?null:origin+path,hold,previewIndexable:false});
  }
  const ids=new Map(),links=new Map(),findings=[],details=[];
@@ -141,7 +185,10 @@ export function optimiseSearch(out){
  writeFileSync(new URL('../production-sitemap-candidate.xml',out),sitemap);
  assert.ok(!existsSync(new URL('sitemap.xml',out)));
  const keywordRegistry=buildKeywordRegistry(pages,heldLocations);
- const audit={mode:'PREVIEW_ONLY',geographicKeywordResearch:keywordRegistry,routes:rows,reachableFromRoot:reachable.size,priorEligible:eligible.length,held:rows.length-eligible.length,findings:[...new Map(findings.map(f=>[JSON.stringify(f),f])).values()],limitations:['Search demand and keyword volume not measured','Live indexing, Google Business Profiles and independent map verification not performed','Core Web Vitals require real field data; browser viewport checks are not field measurements','No publication or search engine submission authorised']};
+ const contentUniqueness=auditContentUniqueness(contentEntries);
+ assert.equal(contentUniqueness.routeCount,rows.length,'Content audit must cover every candidate route');
+ const audit={mode:'PREVIEW_ONLY',contentUniqueness,geographicKeywordResearch:keywordRegistry,routes:rows,reachableFromRoot:reachable.size,priorEligible:eligible.length,held:rows.length-eligible.length,findings:[...new Map(findings.map(f=>[JSON.stringify(f),f])).values()],limitations:['Search demand and keyword volume not measured','Live indexing, Google Business Profiles and independent map verification not performed','Core Web Vitals require real field data; browser viewport checks are not field measurements','No publication or search engine submission authorised']};
  writeFileSync(new URL('../seo-audit.json',out),JSON.stringify(audit,null,2)+'\n');
+ assert.equal(contentUniqueness.blocking.length,0,'LS26 editorial uniqueness regression; inspect seo-audit.json');
  return audit;
 }
