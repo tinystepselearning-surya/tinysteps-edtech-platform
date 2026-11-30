@@ -34,19 +34,30 @@ const programmeTopics={
  bipc:['BiPC Intermediate College in Hyderabad','BiPC intermediate college Hyderabad','What is the BiPC intermediate stream?','BiPC combines Biology, Physics and Chemistry. It provides a foundation for students considering medicine, life sciences and related higher studies.'],
  mec:['MEC Intermediate College in Hyderabad','MEC intermediate college Hyderabad','What is the MEC intermediate stream?','MEC combines Mathematics, Economics and Commerce. Students can explore further study in business, economics, finance and quantitative disciplines.'],
  cec:['CEC Intermediate College in Hyderabad','CEC intermediate college Hyderabad','What is the CEC intermediate stream?','CEC combines Commerce, Economics and Civics. Students can explore further study in commerce, economics and social science disciplines.'],
- jee:['MPC with JEE Main & Advanced Coaching in Hyderabad','intermediate MPC with JEE coaching Hyderabad','How does integrated MPC and JEE preparation work?','The published pathway combines intermediate Mathematics, Physics and Chemistry with JEE preparation. Confirm the current teaching schedule, mock tests, campus offering and eligibility with admissions.'],
+ jee:['MPC with IIT-JEE Main & Advanced Coaching in Hyderabad','intermediate MPC with JEE coaching Hyderabad','How does integrated MPC and JEE preparation work?','The published pathway combines intermediate Mathematics, Physics and Chemistry with JEE preparation. Confirm the current teaching schedule, mock tests, campus offering and eligibility with admissions.'],
  neet:['BiPC with NEET-UG Coaching in Hyderabad','intermediate BiPC with NEET coaching Hyderabad','How does integrated BiPC and NEET preparation work?','The published pathway combines intermediate Biology, Physics and Chemistry with medical entrance preparation. Confirm the current timetable, subject support, campus offering and eligibility with admissions.'],
- 'tg-eapcet':['TG EAPCET Preparation in Hyderabad','TG EAPCET coaching Hyderabad','What should students confirm before choosing TG EAPCET preparation?','Confirm the relevant entrance stream, intermediate subject combination, preparation duration and current campus availability. The institution’s published material describes entrance coaching options.']
+ 'tg-eapcet':['EAMCET (TG EAPCET) Preparation in Hyderabad','TG EAPCET coaching Hyderabad','What should students confirm before choosing TG EAPCET preparation?','Confirm the relevant entrance stream, intermediate subject combination, preparation duration and current campus availability. The institution’s published material describes entrance coaching options. TG EAPCET is commonly searched for as Telangana EAMCET.']
 };
+// Local discovery targets only the four currently index-eligible campus profiles.
+const localAreas=Object.freeze({kukatpally:'Kukatpally',nizampet:'Nizampet',mehdipatnam:'Mehdipatnam',gudimalkapur:'Gudimalkapur'});
+const localProgrammeLinks=['jee','neet','tg-eapcet'].map(slug=>[base+'programmes/'+slug+'/',slug==='jee'?'Explore IIT-JEE preparation':slug==='neet'?'Explore NEET preparation':'Explore EAMCET (TG EAPCET) preparation']);
+const localCampusLinks=Object.entries(localAreas).map(([slug,area])=>[base+'campuses/'+slug+'/',area+' campus']);
 export function intentFor(page){
  if(page.path==='/')return row('Tiny Steps Admissions | Academic Partnerships & Learning Pathways','Discover Tiny Steps’ English learning and Academy pathways, and explore Sri Raama institutional admissions through our dedicated academic partnerships website.','Tiny Steps admissions academic partnerships','How can I explore Tiny Steps learning pathways?','Choose English Learning, Academy or institutional admissions from the homepage.','https://tinystepslearning.com/',[]);
  if(page.campus){
   const c=page.campus,held=heldLocations.includes(c.slug);
+  const area=Object.hasOwn(localAreas,c.slug)?localAreas[c.slug]:null;
+  if(!held&&area){
+   const title='Sri Raama Junior College in '+area+' | Hyderabad Admissions';
+   const description='Explore Sri Raama’s intermediate college in '+area+', Hyderabad: '+c.mode.toLowerCase()+' study format, published address, contact and campus visits. Ask about MPC, BiPC, IIT-JEE, NEET and EAMCET (TG EAPCET) availability.';
+   const answer='Sri Raama lists its '+area+' campus at '+campusContacts[c.slug].address+'. The published study format is '+c.mode+'. Contact this campus to confirm current intermediate streams, IIT-JEE, NEET and EAMCET (TG EAPCET) preparation options and visitor timings before applying.';
+   return row(title,description,'intermediate junior college '+area+' Hyderabad','Where is Sri Raama Junior College in '+area+' and what can I enquire about?',answer,sources.contact,[[base+'campuses/','Compare other campuses'],...localProgrammeLinks,[base+'apply/','Admission guidance']]);
+  }
   return row(c.name+' | Sri Raama Hyderabad','Explore the published '+c.name+' profile at '+c.area+', Hyderabad. Compare study format, address and admissions contacts'+(held?'; confirm the correct location before visiting.':'.'),'Sri Raama '+c.name+' Hyderabad','Where is '+c.name+' and how can I enquire?',c.name+' is listed at '+campusContacts[c.slug].address+'. The published study format is '+c.mode+'. '+(held?'Confirm the correct campus and entrance with central admissions before travelling.':'Use the published campus contact to confirm current programmes and visiting arrangements.'),sources.contact,[[base+'campuses/','Compare other campuses'],[fees,'Request fee guidance']]);
  }
  if(page.programme){
   const slug=page.programme.slug,[title,query,question,answer]=programmeTopics[slug];
-  return row(title+' | Sri Raama',answer+' Confirm current campus availability before enrolling.',query,question,answer,programmeSource(slug),[[base+'programmes/','Compare other academic pathways'],[base+'learning-methodology/','Learning methodology'],[base+'campuses/','Explore campus options']]);
+  return row(title+' | Sri Raama',answer+' Confirm current campus availability before enrolling.',query,question,answer,programmeSource(slug),[[base+'programmes/','Compare other academic pathways'],[base+'learning-methodology/','Learning methodology'],[base+'campuses/','Explore campus options'],...localCampusLinks]);
  }
  assert.ok(editorial[page.kind],page.path);
  return editorial[page.kind];
