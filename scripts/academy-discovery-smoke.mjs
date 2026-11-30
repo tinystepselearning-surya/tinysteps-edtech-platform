@@ -4,7 +4,7 @@ export async function verifyDiscoveryLab(page){
  const lab=page.getByRole('region',{name:'Curiosity starts here.',exact:true});
  await lab.locator('button[aria-pressed="true"]:enabled').waitFor();
  const choose=async name=>{const button=lab.getByRole('button',{name,exact:true});await button.click();assert.equal(await button.getAttribute('aria-pressed'),'true');assert.equal(await lab.locator('button[aria-pressed="true"]').count(),1);};
- const metric=async(label,value)=>{const row=lab.locator('.discovery-metrics>div').filter({has:lab.getByText(label,{exact:true})});await row.getByText(value,{exact:true}).waitFor();};
+ const metric=async(label,value)=>{const row=lab.locator('.discovery-metrics>div').filter({has:page.getByText(label,{exact:true})});await row.getByText(value,{exact:true}).waitFor();};
  const reset=()=>lab.getByRole('button',{name:'Reset experiment',exact:true}).click();
  const checkWidth=async()=>assert.ok(await page.evaluate(()=>{const lab=document.querySelector('.discovery-lab'),r=lab.getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth+1&&lab.scrollWidth<=lab.clientWidth+1&&r.left>=0&&r.right<=innerWidth+1;}),'Discovery Lab horizontal overflow');
  await choose('Physics');await reset();
