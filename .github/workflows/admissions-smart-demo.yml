@@ -1,0 +1,28 @@
+name: Admissions smart enquiry demo
+on:
+  pull_request:
+    paths:
+      - 'scripts/*admissions-smart-demo*'
+      - 'scripts/serve-admissions-multibrand.mjs'
+      - 'scripts/*admissions-multibrand*'
+      - 'scripts/admissions-public-content.mjs'
+      - 'tests/admissions-smart-demo.test.mjs'
+      - '.github/workflows/admissions-smart-demo.yml'
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: node --test tests/admissions-smart-demo.test.mjs
+      - run: node scripts/build-admissions-smart-demo.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - run: node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/verify-admissions-smart-demo.mjs
