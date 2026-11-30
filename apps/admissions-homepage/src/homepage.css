@@ -20,3 +20,9 @@
 .ts-hero-programmes a:focus-visible{outline:3px solid #b4e7ff;outline-offset:2px}
 @media(min-width:1200px){.ts-hero-programmes{flex-wrap:nowrap;width:max-content;max-width:none}}
 @media(max-width:900px){.ts-hero-programmes{gap:8px;margin-top:14px}.ts-hero-programmes a{font-size:13px;padding-inline:12px}}
+
+/* The root navigation stays visible without adding a fixed-position spacer. */
+.ts-header{position:sticky;top:0;z-index:50}
+html:has(.ts-home){scroll-padding-top:88px}
+@media(max-width:900px){.ts-header .ts-nav.ts-open{max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}}
+@media print{.ts-header{position:static}}
