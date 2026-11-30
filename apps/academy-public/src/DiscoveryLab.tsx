@@ -4,7 +4,7 @@ import './discovery-lab.css';
 
 const subjects=[
  {id:'physics',name:'Physics',symbol:'↗',title:'How far can it travel?',prompt:'Predict the launch angle that sends a projectile furthest.'},
- {id:'math',name:'Mathematics',symbol:'ƒ',title:'What changes a wave?',prompt:'Change the amplitude. Does the wavelength change too?'},
+ {id:'math',name:'Mathematics',symbol:'ƒ',title:'What changes a wave?',prompt:'Change the amplitude. Does the period change too?'},
  {id:'chemistry',name:'Chemistry',symbol:'C',title:'What happens when we dilute?',prompt:'Add pure water to a solution without changing the amount of solute.'},
  {id:'biology',name:'Biology',symbol:'Aa',title:'How are traits inherited?',prompt:'Cross two parents and predict the chance of a recessive phenotype.'}
 ] as const;
