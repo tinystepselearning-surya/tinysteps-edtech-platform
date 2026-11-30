@@ -1,8 +1,9 @@
-// Owner-requested demonstration only. Never feed this output into a production release.
+// Owner-approved demonstration UI; public release requires an explicit hosting-candidate mode.
 import assert from 'node:assert/strict';
 import {cpSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {pages,pathways} from './admissions-public-content.mjs';
 
 const root=new URL('../',import.meta.url);
@@ -21,9 +22,10 @@ function modal(page){
  const title=page.kind==='fees'?'Request Fee Details':'Admission Inquiry';
  return '<dialog id="sr-smart-admission-demo" aria-labelledby="sr-demo-heading" aria-describedby="sr-demo-notice"><div class="sr-demo-inner"><button type="button" class="sr-demo-close" data-sr-demo-close aria-label="Close admission inquiry">×</button><p class="sr-demo-kicker">SRI RAAMA · DEMO</p><h2 id="sr-demo-heading">'+title+'</h2><p id="sr-demo-notice">Explore the inquiry experience using sample details only. Nothing is saved or sent.</p><p id="sr-demo-wa-note" hidden>WhatsApp is shown for demonstration only. No conversation will be opened.</p><form method="dialog" id="sr-demo-form"><div class="sr-demo-name-row"><label class="sr-demo-field">Parent name<input id="sr-demo-parent" autocomplete="name" maxlength="80" placeholder="Parent name" required></label><label class="sr-demo-field">Student name <small>(optional)</small><input id="sr-demo-student" autocomplete="off" maxlength="80" placeholder="Student name"></label></div><label class="sr-demo-field">Parent mobile number<span class="sr-demo-phone"><span>+91</span><input id="sr-demo-mobile" autocomplete="tel-national" inputmode="tel" type="tel" maxlength="20" placeholder="Enter mobile number" required></span></label><fieldset class="sr-demo-programmes"><legend>Interested programme</legend><div class="sr-demo-options">'+programmeButtons(page)+'</div></fieldset><label class="sr-demo-field">Preferred campus <small>(optional)</small><select id="sr-demo-campus">'+campusOptions(page)+'</select></label><button type="submit" class="sr-demo-submit">Submit Admission Inquiry</button></form><div id="sr-demo-success" role="status" tabindex="-1" hidden><span class="sr-demo-check" aria-hidden="true">✓</span><h3>Thank you!</h3><p>Demo inquiry completed successfully. No information was saved or sent to the admissions team.</p><button type="button" class="sr-demo-submit" data-sr-demo-close>Done</button></div></div></dialog>';
 }
-export function enrichSmartDemo(html,page){
+export function enrichSmartDemo(html,page,{mode='preview'}={}){
  assert.ok(demoPages.some(p=>p.path===page.path),'Unknown demo route');
- assert.match(html,/<meta name="robots" content="noindex,nofollow">/,'Only noindex preview HTML is accepted');
+ assert.ok(['preview','hosting-demo'].includes(mode),'Unknown smart demo mode');
+ assert.match(html,mode==='preview'?/<meta name="robots" content="noindex,nofollow">/:/<meta name="robots" content="(?:noindex,nofollow|index,follow)">/,'Unexpected robots policy');
  assert.ok(!html.includes('sr-smart-admission-demo'),'Already enriched');
  assert.equal(html.split('</head>').length,2);
  assert.equal(html.split('</body>').length,2);
@@ -32,7 +34,7 @@ export function enrichSmartDemo(html,page){
  result=result.replace('<div class="sr-enquiry-actions">','<div class="sr-enquiry-actions">'+cta(page.kind==='fees'?'Request Fee Details':'Enquire About Admissions'));
  // Keep existing editorial links and native destinations; JS enhances applicable admission CTAs.
  result=result.replace(/<div class="hero-actions">([\s\S]*?)<\/div>/, (all,inside)=>inside.includes(base+'apply/')||inside.includes('#admissions-enquiry')?all:'<div class="hero-actions">'+cta()+inside+'</div>');
- return result.replace('</body>',modal(page)+'<button type="button" class="sr-demo-whatsapp" aria-label="WhatsApp — demo only" title="WhatsApp (demo)" data-sr-demo-open="whatsapp">'+icon+'</button><script defer src="/assets/sr-admissions-smart-demo.js"></script></body>');
+ return result.replace('</body>',modal(page)+'<button type="button" class="sr-demo-whatsapp" aria-label="WhatsApp — demo only" title="WhatsApp (demo)" data-sr-demo-open="whatsapp">'+icon+'</button><script defer src="/assets/sr-admissions-smart-demo.js" integrity="'+demoScriptIntegrity+'"></script></body>');
 }
 const css=[
  '#sr-smart-admission-demo{box-sizing:border-box;border:0;border-radius:22px;width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;background:#fff;color:#182234;box-shadow:0 24px 100px #10182e55;font:inherit}',
@@ -58,14 +60,20 @@ export const demoClientScript=[
  "form.addEventListener('submit',event=>{event.preventDefault();const raw=mobile.value.replace(/[\\s()-]/g,'');const normalized=raw.replace(/^\\+?91(?=[6-9]\\d{9}$)/,'');parent.setCustomValidity(parent.value.trim()?'':'Enter a parent name.');mobile.setCustomValidity(/^[6-9]\\d{9}$/.test(normalized)?'':'Enter a valid 10-digit Indian mobile number.');if(!form.reportValidity())return;form.reset();parent.value='';student.value='';mobile.value='';form.hidden=true;success.hidden=false;success.focus();});",
  "})();"
 ].join('\n');
+export const demoScriptIntegrity='sha256-'+createHash('sha256').update(demoClientScript).digest('base64');
+export const demoAssetPaths=Object.freeze(['assets/sr-admissions-smart-demo.css','assets/sr-admissions-smart-demo.js']);
+export function writeSmartDemoAssets(out){
+ writeFileSync(new URL(demoAssetPaths[0],out),css,{flag:'wx'});
+ writeFileSync(new URL(demoAssetPaths[1],out),demoClientScript,{flag:'wx'});
+ return [...demoAssetPaths];
+}
 export function buildSmartDemo(){
  execFileSync(process.execPath,[fileURLToPath(new URL('scripts/build-admissions-multibrand.mjs',root))],{cwd:fileURLToPath(root),stdio:'inherit'});
  const source=new URL('release-evidence/admissions-multibrand/site/',root),out=new URL('release-evidence/admissions-smart-demo/site/',root);
  assert.match(readFileSync(new URL('robots.txt',source),'utf8'),/Disallow:\s*\//);
  rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(source,out,{recursive:true});
  for(const page of demoPages){const target=new URL(page.path.slice(1)+'index.html',out);writeFileSync(target,enrichSmartDemo(readFileSync(target,'utf8'),page));}
- writeFileSync(new URL('assets/sr-admissions-smart-demo.css',out),css);
- writeFileSync(new URL('assets/sr-admissions-smart-demo.js',out),demoClientScript);
+ writeSmartDemoAssets(out);
  writeFileSync(new URL('../README-DEMO.txt',out),'LOCAL DEMO ONLY. No lead storage, messaging, or network submission. Do not deploy this directory.\n');
  console.log('Smart admissions demo: '+demoPages.length+' institutional routes, isolated noindex output at release-evidence/admissions-smart-demo/site/. No cloud writes.');
 }
