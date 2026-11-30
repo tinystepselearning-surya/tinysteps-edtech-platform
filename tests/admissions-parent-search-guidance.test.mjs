@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pages,heldLocations,retiredCampusSlugs} from '../scripts/admissions-public-content.mjs';
 import {guidanceFor} from '../scripts/admissions-parent-search-guidance.mjs';
+import {auditContentUniqueness,intentFor} from '../scripts/admissions-search-readiness.mjs';
 test('parent guidance covers six campuses, seven programmes, residential education and admission decisions',()=>{
  const inventory=pages.filter(p=>p.campus||p.programme||['campus-life','apply','guidance','programmes'].includes(p.kind));
  assert.equal(inventory.filter(p=>p.campus).length,6);
@@ -36,4 +37,31 @@ test('deeper editorial answers differentiate campus and programme decisions, wit
  assert.match(guidanceFor(campus('mehdipatnam'))[0].answer,/different Mehdipatnam addresses/);
  assert.match(guidanceFor(pages.find(p=>p.kind==='methodology'))[0].question,/teaches for understanding/);
  assert.ok(guidanceFor(pages.find(p=>p.kind==='campus-life')).some(q=>q.question.includes('arrange before moving')));
+});
+
+test('LS26 audits all editorial questions and answers, detecting normalized duplicates and repeated prose',()=>{
+ const para='Students compare the academic timetable with their independent revision plan and discuss feedback from teachers before deciding.';
+ const entry=(path,question,answer,paragraph=para)=>({path,intent:{question,answer},html:'<main><h1>Page title</h1><p>'+paragraph+'</p><nav><p>Navigation is deliberately excluded from the substantive prose audit for editorial decisions.</p></nav></main>'});
+ const a=entry('/a/','What is MPC?','Mathematics, Physics and Chemistry');
+ const b=entry('/b/','What is BiPC?','Biology, Physics and Chemistry');
+ const report=auditContentUniqueness([a,b]);
+ assert.equal(report.routeCount,2);
+ assert.equal(report.blocking.length,0);
+ assert.equal(report.sharedParagraphs.length,1);
+ assert.equal(report.nearDuplicatePages[0].fiveWordShingleJaccard,1);
+ assert.equal(report.routes[0].exclusiveParagraphs,0);
+ const duplicate=entry('/c/',' WHAT is MPC! ','Mathematics &amp; Physics and Chemistry');
+ const detected=auditContentUniqueness([a,duplicate]);
+ assert.ok(detected.blocking.some(x=>x.type==='DUPLICATE_EDITORIAL_QUESTION'));
+ assert.ok(detected.blocking.some(x=>x.type==='DUPLICATE_EDITORIAL_ANSWER'));
+ assert.ok(auditContentUniqueness([{...a,html:'<main><p>Short.</p></main>'}]).blocking.some(x=>x.type==='NO_SUBSTANTIVE_PROSE'));
+ assert.ok(auditContentUniqueness([{...a,html:'<p>Missing main.</p>'}]).blocking.some(x=>x.type==='MISSING_MAIN'));
+});
+test('LS26 source editorial copy has no normalized duplicate questions or answers across all candidate routes',()=>{
+ const inventory=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
+ const entries=inventory.map(page=>({path:page.path,intent:intentFor(page),guidance:guidanceFor(page),html:'<main><p>Editorial source fixture for testing normalized questions and answers before generating actual public HTML content.</p></main>'}));
+ const report=auditContentUniqueness(entries);
+ assert.equal(report.routeCount,26);
+ assert.equal(report.blocking.length,0,JSON.stringify(report.blocking));
+ assert.equal(report.editorialQuestions,report.editorialAnswers);
 });
