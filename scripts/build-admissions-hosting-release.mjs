@@ -12,6 +12,7 @@ import {routes as galleryRoutes,assets as galleryAssets,enrich as enrichGallery,
 import {institutionalCopy,institutionalCopyAudit} from './admissions-institutional-copy.mjs';
 import {redesignAchievements,achievementCss,excellenceCss} from './admissions-achievements-experience.mjs';
 import {redirects,migrateUrl,migrateFile,migrateArtifact,publicCopy,eapcetCss} from './admissions-sri-raama-public-migration.mjs';
+import {campusPublication,eligibleForHosting,expandCampusSitemap,campusPublicationEvidence,publicCampusAudit} from './admissions-campus-publication.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const source=resolve(root,'release-evidence/admissions-multibrand/site');
@@ -103,6 +104,8 @@ for(const r of audit.routes){
   assert.doesNotMatch(final,/<form[^>]*\baction=|https:\/\/wa\.me\//i);
   smartDemoRoutes.push(migrateUrl(r.path));
  }
+ final=campusPublication(r.path,final);
+ if(r.path.startsWith('/sri-rama/campuses/')&&r.path!=='/sri-rama/campuses/')publicCampusAudit(r.path,final);
  writeFileSync(p,final);
 }
 assert.deepEqual(galleryChanged.sort(),[...galleryRoutes].sort());
@@ -126,7 +129,7 @@ assert.ok(!academicHtml.includes('href="'+migrateUrl(datasetPath)+'"'),'Raw JSON
 const academicGraph=JSON.parse(academicHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[JSON.parse(migrateUrl(JSON.stringify(datasetSchema())))]);
 assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
-writeFileSync(resolve(out,'sitemap.xml'),migrateUrl(sitemap));
+writeFileSync(resolve(out,'sitemap.xml'),migrateUrl(expandCampusSitemap(sitemap)));
 writeFileSync(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya'));
 for(const name of admin)cpSync(resolve(root,'infrastructure/admissions/owner-portal/web',name),resolve(out,'surya',name),{errorOnExist:true,force:false});
@@ -139,6 +142,9 @@ const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:migrateUrl(r.path),indexable:!r.hold,hold:r.hold})),indexable:23,held:3,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,smartAdmissionDemo:{mode:'LOCAL_INTERACTION_ONLY',routes:smartDemoRoutes,files:smartDemoFiles,scriptIntegrity:demoScriptIntegrity,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:!r.hold}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const publicRoutes=audit.routes.map(r=>({path:migrateUrl(r.path),indexable:eligibleForHosting(r),hold:eligibleForHosting(r)?null:r.hold}));
+assert.equal(publicRoutes.filter(r=>r.indexable).length,25);assert.equal(publicRoutes.filter(r=>!r.indexable).length,1);
+const campusReadiness=campusPublicationEvidence().map(r=>({...r,path:migrateUrl(r.path)}));
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25,held:1,campusReadiness,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,smartAdmissionDemo:{mode:'LOCAL_INTERACTION_ONLY',routes:smartDemoRoutes,files:smartDemoFiles,scriptIntegrity:demoScriptIntegrity,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
-console.log('Hosting candidate: '+all.length+' files, 26 public pages, 23 eligible, three held, existing admin files and rewrite preserved. No deployment.');
+console.log('Hosting candidate: '+all.length+' files, 26 public pages, 25 eligible, one held, existing admin files and rewrite preserved. No deployment.');

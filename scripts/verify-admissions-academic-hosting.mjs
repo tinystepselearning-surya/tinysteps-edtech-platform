@@ -11,7 +11,7 @@ const datasetPath=migrateUrl(oldDataset),primary=migrateUrl(oldPrimary);
 const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
 assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.productionAuthorized,false);
-assert.equal(manifest.academicPublication.mode,'AGGREGATE_ONLY');assert.equal(manifest.academicPublication.namedRecords,0);assert.equal(manifest.indexable,23);assert.equal(manifest.held,3);
+assert.equal(manifest.academicPublication.mode,'AGGREGATE_ONLY');assert.equal(manifest.academicPublication.namedRecords,0);assert.equal(manifest.indexable,25);assert.equal(manifest.held,1);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.js':'text/javascript; charset=utf-8','.ttf':'font/ttf','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
 const server=createServer((req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=resolve(root,'.'+path);assert.ok(file===root||file.startsWith(root+sep));if(statSync(file).isDirectory())file=resolve(file,'index.html');const data=readFileSync(file);res.writeHead(200,{'content-type':mime[extname(file)]??'application/octet-stream','x-content-type-options':'nosniff'});res.end(data);}catch{res.writeHead(404);res.end('Not found');}});
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
