@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "c2af9ecf7fc9aeabaa84f8a68ecb58b249fe7ae2",
-  "baselineTree": "14da6cb35e9197cd3d3cdd33b8b406f31b9f9b84",
+  "baselineMain": "3736895d996534be3ae80d098c953a913e39f7b4",
+  "baselineTree": "dcc712543bea81cd983b5bb265dddd4d604b8971",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-combined-rehearsal.yml",
@@ -23,6 +23,7 @@
     "apps/academy-public/src/InstitutionalAchievementsLink.tsx",
     "apps/academy-public/src/JeeProgramme.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
+    "apps/academy-public/src/academy-home-refinement.css",
     "apps/academy-public/src/advanced-programme.css",
     "apps/academy-public/src/discovery-lab.css",
     "apps/academy-public/src/premium.css",
@@ -153,6 +154,7 @@
     "scripts/verify-admissions-permanent-review-hosted.mjs",
     "scripts/verify-admissions-public.mjs",
     "scripts/verify-sri-raama-approved-gallery.mjs",
+    "tests/academy-jee-advanced-lab.test.mjs",
     "tests/academy-public-indexing.test.mjs",
     "tests/academy-r05-production-audit.test.mjs",
     "tests/admissions-academic-catalogue.test.mjs",

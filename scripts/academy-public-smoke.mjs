@@ -44,10 +44,6 @@ try{
  await wave.waitFor();await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();await slider.focus();await slider.press('End');await page.getByRole('img',{name:'Sine wave with amplitude 2',exact:true}).waitFor();assert.match(await page.locator('.stem-equation').innerText(),/Peak \|y\| = 2\.0/);
  await slider.press('Home');await page.getByRole('img',{name:'Sine wave with amplitude 0.5',exact:true}).waitFor();
  await slider.press('ArrowRight');await wave.waitFor();
- await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Academy home',exact:true}).click();
- await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
- assert.equal(new URL(page.url()).pathname,'/');
- await verifyDiscoveryLab(page);
  mkdirSync('release-evidence/academy-public-visuals',{recursive:true});
  const lab=page.getByRole('region',{name:'What happens if you change one thing?'});
  await lab.getByRole('heading',{name:'Shape a parabola'}).waitFor();
@@ -56,6 +52,16 @@ try{
  await lab.getByRole('button',{name:/Chemistry/}).click();const water=lab.getByRole('slider',{name:/Added pure water/});await water.focus();await water.press('End');assert.match(await lab.innerText(),/0\.333 mol\/L/);await lab.getByRole('button',{name:'Reset models'}).click();assert.match(await lab.innerText(),/0\.500 mol\/L/);
  await page.screenshot({path:'release-evidence/academy-public-visuals/stem-lab-desktop.png',fullPage:true,animations:'disabled'});
  await lab.getByRole('button',{name:/Mathematics/}).click();
+ await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Academy home',exact:true}).click();
+ await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
+ assert.equal(new URL(page.url()).pathname,'/');
+ await verifyDiscoveryLab(page);
+ mkdirSync('release-evidence/academy-public-visuals',{recursive:true});
+ assert.equal(await page.getByRole('region',{name:'What happens if you change one thing?'}).count(),0,'Duplicate lab on Academy home');
+ assert.equal(await page.locator('#available-jee-title').count(),0,'JEE-only library belongs on the JEE page');
+ await page.getByRole('heading',{name:'Understand, explore, apply.',exact:true}).waitFor();
+ assert.equal(await page.locator('.home-learning-steps li').count(),4);
+ assert.equal(await page.locator('.academy-public-home .academy-programme-symbol,.academy-public-home .ecosystem-icon,.academy-public-home .tool-symbol').count(),0);
  await page.screenshot({path:'release-evidence/academy-public-visuals/home-desktop.png',fullPage:true,animations:'disabled'});
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
