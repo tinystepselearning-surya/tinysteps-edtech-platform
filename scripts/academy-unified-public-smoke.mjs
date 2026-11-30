@@ -15,7 +15,7 @@ for(const f of manifest.files){
  const res=await fetch(origin+route(f.path),{redirect:'manual'});assert.equal(res.status,f.path==='404.html'?404:200,f.path);
  const bytes=Buffer.from(await res.arrayBuffer());
  assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256,f.path);
- if(f.path.endsWith('index.html')){verifyIndexablePage(bytes.toString('utf8'),route(f.path));assert.doesNotMatch(res.headers.get('x-robots-tag')??'',/noindex|nofollow/i,f.path);}
+ if(f.path.endsWith('index.html')){assert.match(bytes.toString('utf8'),/<link rel="icon" type="image\/svg\+xml" href="\/assets\/tiny-steps-icon.svg">/);verifyIndexablePage(bytes.toString('utf8'),route(f.path));assert.doesNotMatch(res.headers.get('x-robots-tag')??'',/noindex|nofollow/i,f.path);}
  if(f.path==='sitemap.xml'){const locs=[...bytes.toString('utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(locs,manifest.files.filter(x=>x.path.endsWith('index.html')).map(x=>'https://academy.tinystepslearning.com'+route(x.path)).sort());}
  assert.match(res.headers.get('content-security-policy')??'',/connect-src 'none'/);
 }
@@ -115,13 +115,14 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(await initial.locator('h1').count(),1,engine+' first-paint heading '+path);
     assert.notEqual(await hero.evaluate(e=>getComputedStyle(e).backgroundImage),'none',engine+' unstyled first paint '+path);
     assert.equal(await initial.getByRole('navigation',{name:'All Academy programmes',exact:true}).count(),1,engine+' first-paint navigation '+path);
+    assert.equal(await initial.locator('.academy-shared-header .academy-brand-mark:visible').count(),1,engine+' initial Academy brand '+path);
     for(const width of [390,1440]){await initial.setViewportSize({width,height:900});assert.ok(await initial.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' first-paint overflow '+path);}
    }
   }finally{await firstPaint.close();}
   await page.goto(origin+'/');await page.locator('#academy-programmes [data-availability="available"]').first().waitFor();
   assert.equal(await page.locator('#academy-programmes [data-availability="available"]').count(),6);
   const globalNav=()=>page.getByRole('navigation',{name:'All Academy programmes',exact:true});
-  const verifyNav=async(active)=>{const nav=globalNav();await nav.waitFor();assert.equal(await nav.locator('[data-programme-nav] a').count(),6);for(const p of manifest.programmes)assert.equal(await nav.locator('[data-programme-nav="'+p.id+'"] a').getAttribute('href'),p.path);if(active){assert.equal(await nav.locator('[data-active="true"]').count(),1);assert.equal(await nav.locator('[data-active="true"]').getAttribute('data-programme-nav'),active);}else assert.equal(await nav.locator('[data-active="true"]').count(),0);};
+  const verifyNav=async(active)=>{const nav=globalNav();await nav.waitFor();assert.equal(await page.locator('.academy-shared-header:visible').count(),1,engine+' shared header');assert.equal(await page.locator('.academy-shared-header .academy-brand-mark:visible').count(),1,engine+' shared logo');assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/assets/tiny-steps-icon.svg');assert.equal(await nav.locator('[data-programme-nav] a').count(),6);for(const p of manifest.programmes)assert.equal(await nav.locator('[data-programme-nav="'+p.id+'"] a').getAttribute('href'),p.path);if(active){assert.equal(await nav.locator('[data-active="true"]').count(),1);assert.equal(await nav.locator('[data-active="true"]').getAttribute('data-programme-nav'),active);}else assert.equal(await nav.locator('[data-active="true"]').count(),0);};
   const verifyRenderedIndex=async()=>{await page.locator('.academy-static-fallback').waitFor({state:'detached'});await settle(page);const path=new URL(page.url()).pathname;const m=await page.evaluate(()=>({robots:[...document.head.querySelectorAll('meta[name="robots"]')].map(e=>e.content),canonical:[...document.head.querySelectorAll('link[rel="canonical"]')].map(e=>e.href),title:document.title,description:document.head.querySelector('meta[name="description"]')?.content??'',fallback:document.querySelector('.academy-static-fallback')!==null}));assert.deepEqual(m.robots,['index,follow'],engine+' runtime robots '+path);assert.deepEqual(m.canonical,['https://academy.tinystepslearning.com'+path],engine+' runtime canonical '+path);assert.ok(m.title&&m.description,engine+' runtime metadata '+path);assert.equal(m.fallback,false,engine+' application failed to replace static fallback '+path);renderedIndexChecks.push({engine,path});};
   await verifyRenderedIndex();
   await verifyNav(null);assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).count(),0);assert.equal(await page.locator('.premium-hero .hero-secondary').getAttribute('href'),'#academy-learning-method');

@@ -49,7 +49,7 @@ for(const folder of ['assets','images']){
  for(const name of readdirSync(src)){assert.ok(!existsSync(new URL(name,dest)),'Asset collision '+name);cpSync(new URL(name,src),new URL(name,dest),{recursive:true});}
 }
 writeFileSync(new URL('index.html',out),html.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>'));
-writeFileSync(new URL('assets/tiny-steps-icon.svg',out),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#10182e"/><path d="M32 7 57 32 32 57 7 32Z M32 19 19 32 32 45 45 32Z" fill="#b9c9ff" fill-rule="evenodd"/></svg>');
+writeFileSync(new URL('assets/tiny-steps-icon.svg',out),readFileSync(new URL('packages/design-system/tiny-steps-icon.svg',root)));
 const search=enrichMultibrand(out);
 const authoredCss=readFileSync(siteCss,'utf8').replaceAll('font-display:swap','font-display:optional')+'\n'+readFileSync(new URL('scripts/admissions-multibrand-enrichment.css',root),'utf8');
 // Use the existing lockfile-pinned Vite/esbuild dependency, not a new runtime package.
