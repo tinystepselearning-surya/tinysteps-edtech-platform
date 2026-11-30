@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {pages,pathways,heldLocations,campusContacts,guide,programmeSource,sources} from './admissions-public-content.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
 import {buildKeywordRegistry,residentialIntent} from './admissions-geographic-keywords.mjs';
+import {guidanceFor} from './admissions-parent-search-guidance.mjs';
 import {authoritySources} from './admissions-leadership-content.mjs';
 const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
 const tinyId='https://tinystepslearning.com/#organization',institutionId=origin+base+'#institution',siteId=origin+'/#website';
@@ -19,7 +20,7 @@ const residentialLink=[base+'campus-life/','Residential education for Telangana 
 const pLinks=[[base+'programmes/','Compare academic programmes'],[base+'campuses/','Compare campus profiles'],residentialLink,[base+'apply/','Admission guidance'],[fees,'Fee guidance']];
 const editorial={
  institution:row('Sri Raama Educational Institutions | Intermediate Colleges in Hyderabad','Explore Sri Raama’s intermediate streams, JEE and NEET preparation, day and residential study options in Hyderabad for families across Telangana.','Sri Raama intermediate college Hyderabad','What is Sri Raama Educational Institutions?','Sri Raama offers intermediate education in Hyderabad, with published MPC, BiPC, MEC and CEC streams and JEE, NEET-UG and TG EAPCET preparation pathways. Families from across Telangana can compare residential options in Hyderabad. Confirm current programme availability with admissions.',sources.intermediate,pLinks),
- directory:row('Sri Raama Campuses in Hyderabad | Day & Residential Colleges','Compare six Sri Raama campus profiles, published addresses, study formats and contact options across Hyderabad. Confirm the correct location before visiting.','Sri Raama campus locations Hyderabad','Where are Sri Raama campuses in Hyderabad?','The six published campus profiles cover Kukatpally, Nizampet, Mehdipatnam, Gudimalkapur, Miyapur. Compare day, semi-residential and residential options and confirm the correct entrance with admissions.',sources.contact,[[base+'campus-life/','Residential study information'],[base+'apply/','Plan a campus visit']]),
+ directory:row('Sri Raama Campuses in Hyderabad | Day & Residential Colleges','Compare six Sri Raama campus profiles, published addresses, study formats and contact options across Hyderabad. Confirm the correct location before visiting.','Sri Raama campus locations Hyderabad','Where are Sri Raama campuses in Hyderabad?','The six published campus profiles cover Kukatpally, Nizampet, Mehdipatnam, Gudimalkapur and Miyapur. Compare day, semi-residential and residential options and confirm the correct entrance with admissions.',sources.contact,[[base+'campus-life/','Residential study information'],[base+'apply/','Plan a campus visit']]),
  programmes:row('Intermediate Streams & Entrance Coaching | Sri Raama Hyderabad','Compare MPC, BiPC, MEC and CEC streams and JEE, NEET-UG and TG EAPCET preparation at Sri Raama. Confirm campus-specific offerings before applying.','intermediate streams and entrance coaching Hyderabad','How do intermediate streams differ?','MPC focuses on mathematics and physical sciences; BiPC on biology and physical sciences; MEC on mathematics, economics and commerce; and CEC on commerce, economics and civics. Choose according to your further-study goals.',sources.intermediate,[[base+'special-programmes/','Integrated pathways'],[base+'apply/','Discuss subject selection']]),
  guidance:row('Sri Raama Admissions in Hyderabad | Eligibility & Campus Visits','Plan Sri Raama admissions: compare programmes, confirm eligibility and campus availability, arrange a visit and request a written fee quotation.','Sri Raama admission process Hyderabad','How do I enquire about Sri Raama admissions?','Choose your programme and intended academic year, confirm eligibility and campus availability with admissions, arrange a visit if useful and obtain a written quotation before applying.',sources.contact,[[fees,'Understand fees'],[base+'campuses/','Choose a campus']]),
  fees:row('Sri Raama College Fees | Tuition & Residential Cost Guidance','Contact Sri Raama admissions for college fees in Hyderabad. Fees depend on programme, campus, study format and individual support requirements.','Sri Raama college fee structure','How can I get Sri Raama’s current fee structure?','Contact admissions on +91 81849 81234 or use the email enquiry below. Share the intended course and campus so the team can provide the applicable fee information.',sources.contact,[[base+'apply/','Contact admissions'],[base+'campuses/','Compare study formats']]),
@@ -92,7 +93,9 @@ function meta(html,intent,page,held){
 }
 function answer(html,intent,page){
  if(page.path==='/')return html; // Keep React hydration byte-compatible; existing root FAQs remain.
- const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+(page.kind==='achievements'?a('#section-5','Sources and result definitions'):a(intent.source,'Institution-published source'))+'</p><nav aria-label="Related admission information">'+intent.links.map(([url,label])=>a(url,label)).join('')+'</nav></section>';
+ const questions=guidanceFor(page);
+ const guidance=questions.length?'<div class="sr-parent-guidance">'+questions.map(g=>'<article><h3>'+esc(g.question)+'</h3><p>'+esc(g.answer)+'</p><p>'+a(g.href,g.label)+'</p></article>').join('')+'</div>':'';
+ const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+(page.kind==='achievements'?a('#section-5','Sources and result definitions'):a(intent.source,'Institution-published source'))+'</p>'+guidance+'<nav aria-label="Related admission information">'+intent.links.map(([url,label])=>a(url,label)).join('')+'</nav></section>';
  const marker='<div class="wrap sr-enquiry-wrap">';
  assert.equal(html.split(marker).length,2,page.path+' enquiry anchor');
  return html.replace(marker,()=>'<div class="wrap sr-search-wrap">'+block+'</div>'+marker);
@@ -104,7 +107,7 @@ export function optimiseSearch(out){
   const intent=intentFor(page),html=answer(meta(readFileSync(file,'utf8'),intent,page,hold),intent,page);
   assert.match(html,/noindex,nofollow/);
   writeFileSync(file,html);
-  rows.push({path,kind:page.kind,primaryIntent:intent.query,title:intent.title,description:intent.description,answerQuestion:intent.question,source:intent.source,canonicalCandidate:hold?null:origin+path,hold,previewIndexable:false});
+  rows.push({path,kind:page.kind,primaryIntent:intent.query,title:intent.title,description:intent.description,answerQuestion:intent.question,additionalQuestions:guidanceFor(page).map(g=>g.question),source:intent.source,canonicalCandidate:hold?null:origin+path,hold,previewIndexable:false});
  }
  const ids=new Map(),links=new Map(),findings=[],details=[];
  for(const r of rows){
