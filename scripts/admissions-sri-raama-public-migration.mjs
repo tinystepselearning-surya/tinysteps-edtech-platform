@@ -39,6 +39,12 @@ const common=[
  ['EAPCET / EAMCET (TG & AP)','EAPCET / EAMCET (TG & AP)'],
  ['EAMCET (TG & AP)','EAPCET / EAMCET (TG & AP)'],
  ['JEE, NEET-UG and TG EAPCET','JEE, NEET-UG and EAPCET (TG & AP)'],
+ ['JEE, NEET and TG EAPCET','JEE, NEET and EAPCET (TG & AP)'],
+ ['JEE, NEET-UG and TG EAPCET preparation pathways','JEE, NEET-UG and EAPCET (TG & AP) preparation pathways'],
+ ['TG EAPCET preparation pathways','EAPCET (TG & AP) preparation pathways'],
+ ['TG EAPCET academic pathways','EAPCET (TG & AP) academic pathways'],
+ ['Explore TG EAPCET','Explore EAPCET (TG & AP)'],
+ ['EAMCET is the familiar former name used by many Telangana families for the state entrance examination now called TG EAPCET.','EAMCET is a familiar name for the state entrance examinations now called TG EAPCET and AP EAPCET.'],
  ['JEE, NEET-UG and EAPCET (TG & AP) preparation','JEE, NEET-UG and EAPCET (TG & AP) preparation'],
  ['Explore TG preparation','Explore EAPCET preparation'],
  ['Explore subject-focused entrance preparation for TG EAPCET and ask our admissions team about AP EAPCET options.','Prepare for Telangana and Andhra Pradesh entrance examinations with focused subject learning and timed practice.'],
@@ -100,11 +106,11 @@ export function publicCopy(path,html){
  const isArchive=path==='/sri-rama/brochures/';
  const isEapcet=path==='/sri-rama/programmes/tg-eapcet/';
  html=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>|[^<]+/gi,t=>{
-  if(/^<script\b/i.test(t)){if(!isEapcet||!t.includes('application/ld+json'))return t;return t.replace(/(<script[^>]*>)([\s\S]*)(<\/script>)/,(m,open,raw,close)=>{const data=JSON.parse(raw);const rec=(v,k)=>typeof v==='string'&&['name','headline','description','text','alternateName'].includes(k)?apply(v,[...eapcet,...common]):Array.isArray(v)?v.map(x=>rec(x,k)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([key,val])=>[key,rec(val,key)])):v;return open+JSON.stringify(rec(data,'')).replaceAll('<','\\u003c')+close;});}
+  if(/^<script\b/i.test(t)){if(!t.includes('application/ld+json'))return t;return t.replace(/(<script[^>]*>)([\s\S]*)(<\/script>)/,(m,open,raw,close)=>{const data=JSON.parse(raw);const rec=(v,k)=>v&&typeof v==='object'&&v['@type']==='Dataset'?v:typeof v==='string'&&['name','headline','description','text','alternateName'].includes(k)?(v==='TG EAPCET'?'EAPCET (TG & AP)':apply(v,isEapcet?[...eapcet,...common]:common)):Array.isArray(v)?v.map(x=>rec(x,k)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([key,val])=>[key,rec(val,key)])):v;return open+JSON.stringify(rec(data,'')).replaceAll('<','\\u003c')+close;});}
   if(/^<style\b/i.test(t))return t;
   if(t.startsWith('<')){if(/^<meta\b/i.test(t)&&/name="description"|property="og:description"|name="twitter:description"|property="og:title"|name="twitter:title"/i.test(t))return t.replace(/content="([^"]*)"/,(m,v)=>'content="'+apply(v,isEapcet?[...eapcet,...common]:common)+'"');return t;}
   let value=apply(t,isEapcet?[...eapcet,...common]:common);
-  if(isEapcet&&value.trim()==='TG EAPCET')value=value.replace('TG EAPCET','EAPCET (TG &amp; AP)');
+  if(value.trim()==='TG EAPCET')value=value.replace('TG EAPCET','EAPCET (TG &amp; AP)');
   return value;
  });
  // Remove direct source PDF links from marketing pages only. Preserve archive and official exam links.
