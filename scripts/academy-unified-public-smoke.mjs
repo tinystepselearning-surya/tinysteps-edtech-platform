@@ -1,5 +1,6 @@
 // Test the actual unified student artifact under the exact candidate Hosting policy.
 import assert from 'node:assert/strict';
+import {verifyDiscoveryLab} from './academy-discovery-smoke.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -111,6 +112,14 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await verifyRenderedIndex();
   await verifyNav(null);assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).count(),0);assert.equal(await page.locator('.premium-hero .hero-secondary').getAttribute('href'),'#academy-learning-method');
   await overflow('Academy homepage');
+  await page.setViewportSize({width:1512,height:755});await page.evaluate(()=>window.scrollTo(0,0));await settle(page);
+  const heroLayout=await page.locator('.home-hero').evaluate(el=>{const hero=el.getBoundingClientRect(),copy=el.querySelector('.premium-hero-copy').getBoundingClientRect(),lab=el.querySelector('.discovery-lab').getBoundingClientRect();return {bottom:hero.bottom,viewport:innerHeight,ratio:lab.width/(lab.width+copy.width),topDifference:Math.abs(copy.top-lab.top)};});
+  assert.ok(Math.abs(heroLayout.ratio-.6)<.015&&heroLayout.topDifference<=2&&heroLayout.bottom<=heroLayout.viewport+1,engine+' unified desktop hero '+JSON.stringify(heroLayout));
+  assert.equal(await page.locator('.academy-public-home .academy-programme-symbol,.academy-public-home .ecosystem-icon,.academy-public-home .tool-symbol,#available-jee-title,.academy-public-home .interactive-lab').count(),0);
+  assert.equal(await page.locator('.home-learning-steps li').count(),4);
+  await verifyDiscoveryLab(page);
+  await page.setViewportSize({width:390,height:844});await verifyDiscoveryLab(page);
+
   for(const p of manifest.programmes){
    await page.goto(origin+'/');const tile=page.locator('#academy-programmes [data-programme="'+p.id+'"] a');
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
