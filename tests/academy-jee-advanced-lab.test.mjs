@@ -27,5 +27,9 @@ test('all allowed control grid combinations produce finite plots and metrics',()
 });
 test('preview is explicitly development gated and does not import draft answer banks into the browser',()=>{
  const home=readFileSync(new URL('../apps/academy-public/src/AcademyHome.tsx',import.meta.url),'utf8'),gate=readFileSync(new URL('../apps/academy-public/src/AdvancedLabPreview.tsx',import.meta.url),'utf8'),view=readFileSync(new URL('../apps/academy-public/src/AdvancedLab.tsx',import.meta.url),'utf8');
- assert.ok(home.includes('<InteractiveLab go={go}/>')&&home.includes('<AdvancedLabPreview/>'));assert.ok(gate.includes('import.meta.env.DEV')&&gate.includes("get('advancedLab')==='1'"));assert.ok(!view.includes('-drafts.json'));
+ const jee=readFileSync(new URL('../apps/academy-public/src/JeeProgramme.tsx',import.meta.url),'utf8');
+ const homeView=home.slice(home.indexOf('export function AcademyHome('),home.indexOf('export function JeeStudyWorkspace('));
+ assert.ok(homeView.includes('<DiscoveryLab/>'));assert.ok(!homeView.includes('<InteractiveLab go={go}/>'));
+ assert.ok(jee.includes('<InteractiveLab go={go}/>')&&jee.includes('<JeeStudyWorkspace go={go}/>'));
+ assert.ok(home.includes('import.meta.env.DEV&&<><AdvancedLabPreview/>'));assert.ok(gate.includes('import.meta.env.DEV')&&gate.includes("get('advancedLab')==='1'"));assert.ok(!view.includes('-drafts.json'));
 });
