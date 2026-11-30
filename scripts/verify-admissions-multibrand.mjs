@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {pages,heldLocations} from './admissions-public-content.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
+import {guidanceFor} from './admissions-parent-search-guidance.mjs';
 import {resultPanels} from './admissions-result-panels.mjs';
 import {ipeResults,corporateOffice} from './admissions-brochure-content.mjs';
 import {contactContext,contactEmail} from './admissions-enquiry-handoff.mjs';
@@ -16,6 +17,13 @@ const previewPages=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
 const audit=JSON.parse(readFileSync(new URL('../seo-audit.json',out),'utf8'));
 assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,26);assert.equal(audit.reachableFromRoot,26);assert.equal(audit.priorEligible,23);assert.equal(audit.held,3);
 assert.ok(audit.routes.every(r=>r.inboundRoutes>0&&r.previewIndexable===false));
+assert.equal(audit.contentUniqueness.routeCount,previewPages.length);
+assert.deepEqual(audit.contentUniqueness.blocking,[]);
+assert.deepEqual(audit.contentUniqueness.routes.map(r=>r.path).sort(),previewPages.map(p=>p.path).sort());
+assert.equal(audit.contentUniqueness.editorialQuestions,audit.contentUniqueness.editorialAnswers);
+assert.equal(audit.contentUniqueness.editorialQuestions,previewPages.filter(p=>p.path!=='/').reduce((sum,p)=>sum+1+guidanceFor(p).length,0));
+assert.ok(search.combinations.every(c=>c.coverage==='OWNER_CONFIRMED'));
+
 const sitemap=readFileSync(new URL('../production-sitemap-candidate.xml',out),'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate));
 assert.ok(audit.routes.filter(r=>r.hold).every(r=>r.schemaNodes===0&&r.canonicalCandidate===null));
@@ -43,6 +51,21 @@ let browser;const labRows=[];
 try{
  for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){if(p.kind!=='institution')assert.match(h,/sr-inner-page/);else assert.doesNotMatch(h,/sr-inner-page/);assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
  for(const p of previewPages.filter(x=>x.path!=='/')){const h=await (await fetch(origin+p.path)).text();assert.equal((h.match(/id="search-answer"/g)||[]).length,1);assert.equal((h.match(/id="admissions-enquiry"/g)||[]).length,1);assert.doesNotMatch(h,/<(?:form|input|textarea)\b|https:\/\/wa\.me\//i);}
+ // LS30: compare the final served quick-guide content with source and audit evidence.
+ const escaped=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ for(const p of previewPages.filter(x=>x.path!=='/')){
+  const h=await (await fetch(origin+p.path)).text();
+  const guide=h.match(/<section id="search-answer"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(guide,p.path+' missing served quick guide');
+  const expected=guidanceFor(p),row=audit.routes.find(r=>r.path===p.path);
+  assert.deepEqual(row.additionalQuestions,expected.map(q=>q.question),p.path+' audit/source mismatch');
+  assert.equal((guide.match(/<h3>/g)||[]).length,expected.length,p.path+' served question count');
+  for(const q of expected){
+   assert.ok(guide.includes('<h3>'+escaped(q.question)+'</h3>'),p.path+' missing question');
+   assert.ok(guide.includes('<p>'+escaped(q.answer)+'</p>'),p.path+' missing answer');
+   assert.ok(guide.includes('href="'+escaped(q.href)+'"'),p.path+' missing contextual link');
+  }
+ }
  for(const p of pages.filter(x=>x.campus)){
   const h=await (await fetch(origin+p.path)).text(),m=campusMaps[p.campus.slug];
   assert.match(h,/id="visit-campus"/);assert.match(h,/sr-campus-panel/);assert.doesNotMatch(h,/data-photo-slot="campus-/);
