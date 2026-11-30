@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pages,heldLocations} from '../scripts/admissions-public-content.mjs';
-import {buildKeywordRegistry,districts,regionalTownCandidates,residentialIntent} from '../scripts/admissions-geographic-keywords.mjs';
+import {buildKeywordRegistry,districts,regionalTownCandidates,apOriginCandidates,residentialIntent} from '../scripts/admissions-geographic-keywords.mjs';
 import {intentFor} from '../scripts/admissions-search-readiness.mjs';
 const registry=buildKeywordRegistry(pages,heldLocations);
 test('geographic research covers all 33 districts, 27 towns, six campus profiles and online acquisition',()=>{
@@ -11,6 +11,9 @@ test('geographic research covers all 33 districts, 27 towns, six campus profiles
  assert.equal(registry.rows.filter(r=>r.scope==='district-origin').length,264);
  assert.equal(registry.rows.filter(r=>r.scope==='town-origin').length,216);
  assert.equal(registry.rows.filter(r=>r.scope==='national-online').length,12);
+ assert.equal(apOriginCandidates.length,16);
+ assert.equal(registry.rows.filter(r=>r.scope==='ap-origin').length,128);
+ assert.equal(registry.rows.filter(r=>r.scope==='hyperlocal'&&r.intentType==='LOCAL_DISCOVERY_NOT_PROGRAMME_ASSERTION').length,52);
  assert.equal(registry.rows.length,new Set(registry.rows.map(r=>r.query.toLowerCase())).size);
  for(const district of districts)assert.equal(registry.rows.filter(r=>r.origin===district).length,8);
 });
@@ -23,7 +26,7 @@ test('every research candidate has a single destination, no invented metrics or 
   assert.equal(r.publication,'RESEARCH_ONLY');
   if(r.scope==='national-online')assert.equal(r.target,'https://academy.tinystepslearning.com/');
   else assert.ok(known.has(r.target));
-  if(['district-origin','town-origin'].includes(r.scope)){
+  if(['district-origin','town-origin','ap-origin'].includes(r.scope)){
    assert.equal(r.physicalLocation,'Hyderabad');
    assert.ok(r.query.includes('in Hyderabad for students from '));
    assert.ok(!r.target.includes('/campuses/'));

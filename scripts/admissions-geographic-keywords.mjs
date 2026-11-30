@@ -30,6 +30,14 @@ const supporting=[
  ['branded','Sri Rama junior college Hyderabad',''],['branded','Srirama intermediate college Telangana',''],['branded','Sriraama college reviews',''],['branded','Sri Raama results','achievements'],['branded','Sree Rama residential college','campus-life'],
  ['regional-language','తెలంగాణ రెసిడెన్షియల్ జూనియర్ కాలేజీలు','campus-life'],['regional-language','హైదరాబాద్ ఇంటర్మీడియట్ కాలేజీలు',''],['regional-language','ఐఐటీ కోచింగ్ హైదరాబాద్','programmes/jee'],['regional-language','నీట్ కోచింగ్ హైదరాబాద్','programmes/neet'],['regional-language','ఎంసెట్ కోచింగ్ హైదరాబాద్','programmes/tg-eapcet'],['regional-language','హాస్టల్ ఉన్న జూనియర్ కాలేజీలు','campus-life'],['regional-language','10th tarvata best course','programmes'],['regional-language','MPC better aa BiPC better aa','programmes']
 ];
+// Secondary origin markets, not a district census or physical service locations.
+export const apOriginCandidates=Object.freeze(['Vijayawada','Visakhapatnam','Guntur','Kurnool','Tirupati','Nellore','Rajahmundry','Kakinada','Anantapur','Kadapa','Ongole','Eluru','Srikakulam','Vizianagaram','Machilipatnam','Nandyal']);
+const localProgrammeTerms=['MPC college','BiPC college','IIT coaching','JEE Main coaching','JEE Advanced coaching','NEET coaching','EAMCET coaching','TG EAPCET coaching','integrated MPC with JEE','integrated BiPC with NEET','junior college admissions','best junior college','junior college fees'];
+const languageCandidates=[
+ ['కూకట్‌పల్లి జూనియర్ కాలేజీలు','campuses/kukatpally'],['నిజాంపేట్ ఇంటర్ కాలేజీలు','campuses/nizampet'],['మెహదీపట్నం జూనియర్ కాలేజీలు','campuses/mehdipatnam'],['గుడిమల్కాపూర్ ఇంటర్ కాలేజీలు','campuses/gudimalkapur'],['మియాపూర్ రెసిడెన్షియల్ కాలేజీలు','campus-life'],
+ ['తెలంగాణలో ఇంటర్ అడ్మిషన్లు','apply'],['పదో తరగతి తర్వాత ఏ గ్రూప్ తీసుకోవాలి','programmes'],['అమ్మాయిల రెసిడెన్షియల్ జూనియర్ కాలేజీలు హైదరాబాద్','campus-life'],['హైదరాబాద్ లో హాస్టల్ తో ఐఐటీ కోచింగ్','programmes/jee'],['హైదరాబాద్ లో హాస్టల్ తో నీట్ కోచింగ్','programmes/neet'],
+ ['inter college hostel unda hyderabad','campus-life'],['10th tarvata MPC or BiPC','programmes'],['inter admissions hyderabad ela apply cheyali','apply'],['iit coaching hostel tho hyderabad','programmes/jee']
+];
 const academyTopics=['online JEE Main preparation','online JEE Advanced preparation','online NEET UG preparation','online TG EAPCET preparation','online JEE crash course','online NEET crash course','online EAMCET crash course','online BITSAT preparation','class 6 to 10 STEM foundation','competitive exam mock tests','chapter wise question banks','previous year question practice'];
 const route=s=>base+(s?s+'/':'');
 export function buildKeywordRegistry(pages,heldLocations){
@@ -48,19 +56,22 @@ export function buildKeywordRegistry(pages,heldLocations){
  for(const [locations,scope] of [[districts,'district-origin'],[regionalTownCandidates,'town-origin']]){
   for(const location of locations)for(const [term,dest] of topics)add(term+' in Hyderabad for students from '+location,'geographic',scope,route(dest),{origin:location,physicalLocation:'Hyderabad',availability:'CONFIRM_CURRENT_OFFERING'});
  }
+ for(const location of apOriginCandidates)for(const [term,dest] of topics)add(term+' in Hyderabad for students from '+location+', Andhra Pradesh','geographic','ap-origin',route(dest),{origin:location,originState:'Andhra Pradesh',physicalLocation:'Hyderabad',availability:'CONFIRM_CROSS_STATE_ELIGIBILITY_AND_OFFERING'});
  for(const page of pages.filter(p=>p.campus)){
   const {slug,name}=page.campus,held=heldLocations.includes(slug),areas=campusCatchments[slug];
   assert.ok(areas?.length,slug);
   // Held residential profiles retain their distinct branded query only; no competing generic pages.
   add('Sri Raama '+slug.replaceAll('-',' ')+' campus','branded','campus',page.path,{campus:slug,held});
   if(held)continue;
+  for(const term of localProgrammeTerms)add(term+' in '+areas[0],'direct','hyperlocal',page.path,{campus:slug,locationCandidate:areas[0],catchmentVerified:false,held,availability:'CONFIRM_CURRENT_OFFERING',intentType:'LOCAL_DISCOVERY_NOT_PROGRAMME_ASSERTION'});
   for(const area of areas)for(const term of ['junior college','intermediate college','day scholar college']){
    const query=area===areas[0]?term+' in '+area:term+' near '+area+', '+areas[0];
    add(query,'direct','hyperlocal',page.path,{campus:slug,locationCandidate:area,catchmentVerified:false,held});
   }
  }
  for(const [family,query,dest] of supporting)add(query,family,'statewide',route(dest));
+ for(const [query,dest] of languageCandidates)add(query,'regional-language','statewide',route(dest),{languageReview:'PENDING_NATIVE_EDITOR_AND_DEMAND_VALIDATION'});
  for(const query of academyTopics)add(query,'direct','national-online','https://academy.tinystepslearning.com/',{availability:'CONFIRM_CURRENT_OFFERING',routeMapping:'PENDING_ACADEMY_ROUTE_AUDIT'});
  assert.equal(districts.length,33);assert.equal(new Set(districts).size,33);assert.equal(Object.keys(campusCatchments).length,6);
- return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],campusCatchments,counts:{districts:districts.length,towns:regionalTownCandidates.length,campuses:6,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed','No automatic district pages, public keyword lists or eligibility changes']};
+ return {version:1,date:'2026-11-30',mode:'INTERNAL_RESEARCH_ONLY',sources:[districtSource,'https://sriraama.in/contact-us/','https://developers.google.com/search/docs/essentials/spam-policies'],districts:[...districts],townCandidates:[...regionalTownCandidates],apOriginCandidates:[...apOriginCandidates],campusCatchments,counts:{districts:districts.length,towns:regionalTownCandidates.length,apOrigins:apOriginCandidates.length,campuses:6,keywords:rows.size},rows:[...rows.values()],limitations:['No measured search volume, difficulty, CPC, rankings or student origins','Catchments and town queries are hypotheses, not verified demand','No physical locations outside Hyderabad claimed; cross-state eligibility and demand not verified','No automatic district pages, public keyword lists or eligibility changes']};
 }

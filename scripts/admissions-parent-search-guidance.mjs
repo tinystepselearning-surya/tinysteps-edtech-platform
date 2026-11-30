@@ -12,7 +12,7 @@ const q={
  item('Which Intermediate group should I choose after Class 10 or SSC?','Choose according to your interests, subject strengths and further-study goals. MPC suits many engineering pathways, BiPC supports medical and life-science pathways, MEC combines quantitative and commercial subjects, and CEC combines commerce, economics and civics. Check current eligibility for the intended degree.','apply','Discuss subject choices'),
  item('What is the difference between integrated coaching and separate tuition?','An integrated pathway combines Intermediate coursework with entrance preparation. Separate tuition adds preparation outside the college timetable. Compare teaching hours, feedback, independent study time, travel, total cost and the way board and entrance preparation are coordinated.','special-programmes','Explore integrated pathways')
  ],
- 'apply':[
+ 'guidance':[
  item('How do I shortlist a junior college after Class 10 in Telangana?','Start with the subject stream and future education goal. Compare teaching approach, academic support, location or accommodation, daily timetable and written fee inclusions. Ask the institution to confirm the admission process for the intended academic year.','programmes','Compare Intermediate groups'),
  item('What should I confirm before applying for residential Intermediate?','Confirm the exact Hyderabad campus, accommodation eligibility, room arrangements, supervision, parent visits, student support and total fees. Request current admission requirements directly; do not send sensitive student documents in an initial enquiry.','campus-life','Residential education guide')
  ],
