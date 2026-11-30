@@ -12,6 +12,8 @@ on:
       - 'tests/admissions-search-intelligence.test.mjs'
       - 'scripts/collect-search-intelligence.mjs'
       - 'tests/search-intelligence-collector.test.mjs'
+      - 'scripts/search-visibility-observation.mjs'
+      - 'tests/search-visibility-observation.test.mjs'
       - 'tests/admissions-geographic-keywords.test.mjs'
       - 'tests/admissions-local-discovery.test.mjs'
       - 'scripts/*admissions-permanent-review*'
@@ -35,7 +37,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
-      - run: node --test tests/admissions-local-discovery.test.mjs tests/admissions-geographic-keywords.test.mjs tests/admissions-parent-search-guidance.test.mjs tests/admissions-search-intelligence.test.mjs tests/search-intelligence-collector.test.mjs
+      - run: node --test tests/admissions-local-discovery.test.mjs tests/admissions-geographic-keywords.test.mjs tests/admissions-parent-search-guidance.test.mjs tests/admissions-search-intelligence.test.mjs tests/search-intelligence-collector.test.mjs tests/search-visibility-observation.test.mjs
       - run: node scripts/build-admissions-multibrand.mjs
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
       - run: node_modules/.bin/playwright install --with-deps chromium
