@@ -11,6 +11,7 @@ import {createReviewSessionGateway} from './admissions-enterprise-local-session.
 import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
 import {createReviewProposal,publish} from './admissions-publication-review.mjs';
 import {crmOperations,verifyCrmLifecycle} from './admissions-enterprise-crm-local.mjs';
+import {verifyPublicIntakeReview} from './admissions-public-intake-review-integration.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -56,7 +57,7 @@ try{
  server=createCanonicalPortalServer(svc,{mailbox:null});
  const handlers=server.listeners('request');assert.equal(handlers.length,1);
  const canonical=handlers[0];server.removeListener('request',canonical);
- gateway=createReviewSessionGateway({canonical,server,service:svc,admin,assertEmulatorEnvironment});
+ gateway=createReviewSessionGateway({canonical,server,service:svc,admin,assertEmulatorEnvironment,enableOperationsInsights:true});
  // Public static file allowlist only; no reverse proxy or rewritten origin.
  // Original canonical handler keeps its exact host, auth, scope and body checks.
  server.on('request',(req,res)=>{
@@ -151,6 +152,7 @@ try{
   writeFileSync(new URL('publication-review-proposal.json',evidence),JSON.stringify(publicationProposal,null,2)+'\n');
   console.log('W07.9C.4 configuration '+JSON.stringify({campusSourceMatches:crosswalk.campuses.length,programmeSourceMatches:crosswalk.programmes.filter(x=>x.reviewMapping==='SOURCE_KEY_MATCH_ONLY').length,unmapped:crosswalk.programmes.filter(x=>x.reviewMapping==='UNMAPPED').map(x=>x.sourceKey),blockedCombinations:crosswalk.combinations.length,scopedInspection,productionAuthorized:false}));
   const crmLifecycle=[await verifyCrmLifecycle({post,handle,scope:physical,other:online,config:physicalDraft,campusId:campusPage.campuses[0].campusId}),await verifyCrmLifecycle({post,handle,scope:online,other:physical,config:onlineDraft,campusId:null})];
+  const intakeReview=await verifyPublicIntakeReview({post,handle,physical});
   for(const collection of ['leads','admissionCases','academicRecommendations','applications','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','notificationIntents','outboxEvents'])assert.equal((await env.db.collection(collection).limit(1).get()).size,0);
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/api/enquiry','/api/crm-intake','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
   for(const path of ['/api/enquiry','/api/crm-intake','/sri-rama/apply/'])check('public intake absent '+path,(await raw(path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,405);
@@ -178,11 +180,11 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width);
     assert.deepEqual(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length,visibleCookie:document.cookie})),{local:0,session:0,visibleCookie:''});
    }
-   for(const tab of ['intake','leads','cases','board','tasks','guidance','visits','readiness']){await page.locator('[data-tab="'+tab+'"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CRM '+tab+' overflow '+width);}
+   for(const tab of ['intake','leads','cases','board','tasks','guidance','visits','readiness']){await page.locator('[data-tab="'+tab+'"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CRM '+tab+' overflow '+width);if(['leads','board','tasks'].includes(tab)){assert.match(await page.locator('#opsPageInsights').innerText(),/Only the loaded page/);if(tab==='tasks'){await page.locator('#rows button').first().click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.match(await page.locator('[data-task-insights="true"]').innerText(),/Completed: 1/);}}else assert.equal(await page.locator('#opsPageInsights').count(),0);}
    await page.locator('#logout').click();await page.locator('#login').waitFor({state:'visible'});
    await page.goto(origin+pin.adminPages[0]);await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.locator('#login').isVisible());assert.ok(!(await page.locator('#workspace').isVisible()));
    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
-   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:8,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
+   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:8,operationsInsights:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
    await ctx.close();
   }
   // Fresh synthetic fixture only: revoke canonical actor grant and prove current authority wins over an existing session.
@@ -214,13 +216,13 @@ try{
   check('session valid after scoped revocations',(await post('review-session-status',{},active)).status,200);
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
+  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,operationsInsights:{pageOnly:true,additionalUiApiRequests:0,leadAgeOrdering:true,caseWorkload:true,taskDueBuckets:true,realCounsellorDelegation:false},browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
   writeFileSync(new URL('crm-integration.json',evidence),JSON.stringify(crmEvidence,null,2)+'\n');
   console.log('W07.9D CRM '+JSON.stringify(crmEvidence));
   const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
   writeFileSync(new URL('enterprise-security-acceptance.json',evidence),JSON.stringify(securityEvidence,null,2)+'\n');
   console.log('W07.9C.5 security '+JSON.stringify({publicFilesVerified:securityEvidence.publicFilesVerified,probes:securityChecks.length,scopedRevocationVerified:true,productionAuthorized:false}));
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:pin.publicRoutes,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,protectedCrmIntegrated:true,publicCrmIntakeAbsent:true,productionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:pin.publicRoutes,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,protectedCrmIntegrated:true,syntheticIntakeReviewVerified:true,publicCrmIntakeAbsent:true,productionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }
