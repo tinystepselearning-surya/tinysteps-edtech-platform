@@ -40,7 +40,7 @@
         ]
       },
       {
-        "source": "/sri-rama",
+        "source": "/sri-raama",
         "headers": [
           {
             "key": "Referrer-Policy",
@@ -57,7 +57,7 @@
         ]
       },
       {
-        "source": "/sri-rama/**",
+        "source": "/sri-raama/**",
         "headers": [
           {
             "key": "Referrer-Policy",
@@ -212,6 +212,143 @@
           "functionId": "admissionsOwnerSession",
           "region": "asia-south1"
         }
+      }
+    ],
+    "redirects": [
+      {
+        "regex": "^/sri-rama/programmes/tg-eapcet/?$",
+        "destination": "/sri-raama/programmes/eapcet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-raama/programmes/(tg-eapcet|ap-eapcet)/?$",
+        "destination": "/sri-raama/programmes/eapcet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/?$",
+        "destination": "/sri-raama/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/achievements/academic-results\\.v1\\.json$",
+        "destination": "/sri-raama/achievements/academic-results.v1.json",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/?$",
+        "destination": "/sri-raama/campuses/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/?$",
+        "destination": "/sri-raama/programmes/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/apply/?$",
+        "destination": "/sri-raama/apply/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/kukatpally/?$",
+        "destination": "/sri-raama/campuses/kukatpally/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/nizampet/?$",
+        "destination": "/sri-raama/campuses/nizampet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/mehdipatnam/?$",
+        "destination": "/sri-raama/campuses/mehdipatnam/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/miyapur-ac/?$",
+        "destination": "/sri-raama/campuses/miyapur-ac/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/miyapur-girls/?$",
+        "destination": "/sri-raama/campuses/miyapur-girls/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campuses/gudimalkapur/?$",
+        "destination": "/sri-raama/campuses/gudimalkapur/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/mpc/?$",
+        "destination": "/sri-raama/programmes/mpc/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/bipc/?$",
+        "destination": "/sri-raama/programmes/bipc/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/jee/?$",
+        "destination": "/sri-raama/programmes/jee/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/neet/?$",
+        "destination": "/sri-raama/programmes/neet/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/mec/?$",
+        "destination": "/sri-raama/programmes/mec/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/programmes/cec/?$",
+        "destination": "/sri-raama/programmes/cec/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/about-us/?$",
+        "destination": "/sri-raama/about-us/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/learning-methodology/?$",
+        "destination": "/sri-raama/learning-methodology/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/achievements/?$",
+        "destination": "/sri-raama/achievements/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/digital-learning/?$",
+        "destination": "/sri-raama/digital-learning/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/special-programmes/?$",
+        "destination": "/sri-raama/special-programmes/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/campus-life/?$",
+        "destination": "/sri-raama/campus-life/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/brochures/?$",
+        "destination": "/sri-raama/brochures/",
+        "type": 301
+      },
+      {
+        "regex": "^/sri-rama/fees/?$",
+        "destination": "/sri-raama/fees/",
+        "type": 301
       }
     ]
   }

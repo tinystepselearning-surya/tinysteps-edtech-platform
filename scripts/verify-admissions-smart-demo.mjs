@@ -4,14 +4,16 @@ import {startPreview} from './serve-admissions-multibrand.mjs';
 import {demoPages,demoScriptIntegrity,demoAssetPaths} from './build-admissions-smart-demo.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {migrateUrl} from './admissions-sri-raama-public-migration.mjs';
 const hosting=process.argv.includes('--hosting');
+const routePath=p=>hosting?migrateUrl(p.path):p.path;
 const server=await startPreview(0,hosting?'hosting-demo':'smart-demo'),origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
  if(hosting){
   const root=new URL('../release-evidence/admissions-hosting-release/',import.meta.url);
   const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
-  assert.deepEqual(manifest.smartAdmissionDemo,{mode:'LOCAL_INTERACTION_ONLY',routes:demoPages.map(p=>p.path).sort(),files:[...demoAssetPaths],scriptIntegrity:demoScriptIntegrity,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false});
+  assert.deepEqual(manifest.smartAdmissionDemo,{mode:'LOCAL_INTERACTION_ONLY',routes:demoPages.map(routePath).sort(),files:[...demoAssetPaths],scriptIntegrity:demoScriptIntegrity,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false});
   assert.equal('sha256-'+createHash('sha256').update(readFileSync(new URL('site/'+demoAssetPaths[1],root))).digest('base64'),demoScriptIntegrity);
   for(const path of demoAssetPaths){const entry=manifest.files.find(x=>x.path===path);assert.ok(entry,path);assert.equal(createHash('sha256').update(readFileSync(new URL('site/'+path,root))).digest('hex'),entry.sha256);}
   for(const route of ['/', '/surya/'])assert.doesNotMatch(await(await fetch(origin+route)).text(),/sr-smart-admission-demo|sr-admissions-smart-demo/);
@@ -25,7 +27,7 @@ try{
   page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|integrity/i.test(m.text()))errors.push(m.text());});
   await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
   for(const p of demoPages){
-   const response=await page.goto(origin+p.path);assert.equal(response.status(),200,p.path);
+   const response=await page.goto(origin+routePath(p));assert.equal(response.status(),200,p.path);
    if(hosting){const csp=response.headers()['content-security-policy'];assert.ok(csp.includes("'"+demoScriptIntegrity+"'"),p.path);assert.match(csp,/connect-src 'none'/);assert.match(csp,/form-action 'none'/);}
    const dialog=page.locator('#sr-smart-admission-demo');
    await page.locator('.sr-enquiry-actions [data-sr-demo-open]').click();
@@ -39,7 +41,7 @@ try{
   }
   const programme=demoPages.find(p=>p.programme?.slug==='jee');
   assert.ok(programme);
-  await page.goto(origin+programme.path);
+  await page.goto(origin+routePath(programme));
   await page.locator('.sr-demo-whatsapp').click();
   assert.ok(await page.locator('#sr-demo-wa-note').isVisible());
   const form=page.locator('#sr-demo-form');

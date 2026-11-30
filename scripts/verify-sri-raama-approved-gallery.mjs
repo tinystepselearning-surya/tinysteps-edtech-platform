@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {chromium} from 'playwright';
-import {routes,assets,prefix,integrity} from './sri-raama-approved-gallery.mjs';
+import {routes as oldRoutes,assets,prefix,integrity} from './sri-raama-approved-gallery.mjs';
 import {createServer} from 'node:http';
 import {readFileSync,statSync} from 'node:fs';
 import {resolve,sep,extname} from 'node:path';
 import {createHash} from 'node:crypto';
+import {migrateUrl} from './admissions-sri-raama-public-migration.mjs';
+const routes=oldRoutes.map(migrateUrl);
 const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
 const config=JSON.parse(readFileSync('firebase.admissions-multibrand-public.json','utf8')).hosting;
@@ -28,7 +30,7 @@ try{
    const section=page.locator('#visual-achievements');assert.ok(await section.isVisible(),path);
    await section.scrollIntoViewIfNeeded();
    const size=await page.locator('html').evaluate(e=>[e.clientWidth,e.scrollWidth]);assert.ok(size[1]<=size[0]+2,path+' viewport overflow at '+width);
-   if(path==='/sri-rama/achievements/'){const hero=page.locator('.sra-hero');assert.ok(await hero.isVisible());assert.equal(await hero.locator('.sr-results-hero-number').count(),0);assert.equal(await hero.locator('.sra-hero-stages a').count(),4);const chart=page.locator('#score-curve');assert.ok(await chart.isVisible());assert.equal(await chart.locator('.sra-tier').count(),5);assert.deepEqual(await chart.locator('.sra-tier-count strong').allTextContents(),['42','40','38','34','13']);assert.equal(await chart.locator('polyline,polygon').count(),0);await chart.locator('summary').click();assert.equal(await chart.locator('.sra-thresholds>div:visible').count(),5);assert.equal(await page.locator('#academic-growth .sra-path-grid>a').count(),4);assert.equal(await section.locator('.srvg-image img').count(),9);assert.ok(await section.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#section-2'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.doesNotMatch(await page.locator('body').innerText(),/not Tiny Steps Academy|published historical student outcomes|Historical results do not guarantee future performance/i);}
+   if(path==='/sri-raama/achievements/'){const hero=page.locator('.sra-hero');assert.ok(await hero.isVisible());assert.equal(await hero.locator('.sr-results-hero-number').count(),0);assert.equal(await hero.locator('.sra-hero-stages a').count(),4);const chart=page.locator('#score-curve');assert.ok(await chart.isVisible());assert.equal(await chart.locator('.sra-tier').count(),5);assert.deepEqual(await chart.locator('.sra-tier-count strong').allTextContents(),['42','40','38','34','13']);assert.equal(await chart.locator('polyline,polygon').count(),0);await chart.locator('summary').click();assert.equal(await chart.locator('.sra-thresholds>div:visible').count(),5);assert.equal(await page.locator('#academic-growth .sra-path-grid>a').count(),4);assert.equal(await section.locator('.srvg-image img').count(),9);assert.ok(await section.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#section-2'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.doesNotMatch(await page.locator('body').innerText(),/not Tiny Steps Academy|published historical student outcomes|Historical results do not guarantee future performance/i);}
    const imgs=section.locator('.srvg-image img');assert.ok(await imgs.count()>0);
    for(let i=0;i<await imgs.count();i++){
     const im=imgs.nth(i);await im.scrollIntoViewIfNeeded();
@@ -44,7 +46,7 @@ try{
  const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference',serviceWorkers:'block'});
  await motionContext.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const page=await motionContext.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(origin+'/sri-rama/achievements/',{waitUntil:'load'});
+ await page.goto(origin+'/sri-raama/achievements/',{waitUntil:'load'});
  const stage=page.locator('[data-stage]'),rail=page.locator('[data-rail]');
  assert.equal(await stage.count(),1);assert.equal(await rail.count(),1);
  await stage.scrollIntoViewIfNeeded();await page.mouse.move(0,0);
@@ -76,7 +78,7 @@ try{
  await motionContext.close();
  const reduce=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
  await reduce.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
- const mobile=await reduce.newPage();await mobile.goto(origin+'/sri-rama/',{waitUntil:'load'});
+ const mobile=await reduce.newPage();await mobile.goto(origin+'/sri-raama/',{waitUntil:'load'});
  const mobileStage=mobile.locator('[data-stage]');await mobileStage.scrollIntoViewIfNeeded();
  assert.equal(await mobileStage.locator('[data-pause]').textContent(),'Motion off');assert.ok(await mobileStage.locator('[data-pause]').isDisabled());
  const bounds=await mobile.locator('html').evaluate(el=>[el.clientWidth,el.scrollWidth]);assert.ok(bounds[1]<=bounds[0]+2);
