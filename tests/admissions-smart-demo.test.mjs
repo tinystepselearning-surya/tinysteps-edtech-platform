@@ -10,7 +10,9 @@ test('every institutional route receives exactly one isolated demo with catalogu
   const html=enrichSmartDemo(fixture,page);
   assert.equal((html.match(/id="sr-smart-admission-demo"/g)||[]).length,1,page.path);
   assert.match(html,/<form method="dialog"/);
+  assert.match(html,/<div class="sr-demo-name-row"><label[^>]*>Parent name[\s\S]*?id="sr-demo-student"[\s\S]*?<\/label><\/div><label[^>]*>Parent mobile number/);
   assert.match(html,/autocomplete="name"/);
+  assert.deepEqual([...html.matchAll(/name="demo-programme"[^>]*><span>([^<]+)<\/span>/g)].map(m=>m[1]),["JEE Main &amp; Advanced","NEET UG","EAPCET (TG &amp; AP)","MPC","BiPC","MEC","CEC","Help Me Choose"]);
   assert.match(html,/autocomplete="tel-national"/);
   assert.match(html,/Submit Admission Inquiry/);
   assert.match(html,/aria-label="WhatsApp — demo only"/);
@@ -18,7 +20,7 @@ test('every institutional route receives exactly one isolated demo with catalogu
   assert.match(html,/sr-admissions-demo" content="synthetic-only"/);
   assert.equal((html.match(/name="demo-programme"/g)||[]).length,pathways.length+1);
   assert.equal((html.match(/<option value=/g)||[]).length,pages.filter(p=>p.campus).length+1);
-  assert.ok(html.includes('value="'+(page.programme?.slug??'undecided')+'" checked'),page.path);
+  assert.ok(html.includes('value="'+(page.programme?.slug??'jee')+'" checked'),page.path);
   if(page.campus)assert.ok(html.includes('value="'+page.campus.slug+'" selected'),page.path);
   assert.doesNotMatch(html,/https:\/\/wa\.me\/|<form[^>]+action=/);
  }
