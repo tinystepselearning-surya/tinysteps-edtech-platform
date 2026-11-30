@@ -69,8 +69,50 @@ const deeper={
  'achievements':[item('Do the published Sri Raama examination results represent every student?','The achievements page presents selected historical examination records from institutional brochures. The selected records demonstrate reported individual outcomes, but they do not provide the total cohort or a college-wide success rate. Compare the original evidence and request current cohort-level information if available.','brochures','Inspect the original evidence')],
  'brochures':[item('How should families use older college prospectuses when comparing current options?','Use dated prospectuses as evidence of what the institution previously published. Separate historical student outcomes from current course schedules, campus arrangements and admission requirements. Confirm present-year details directly rather than assuming that historical descriptions remain unchanged.','achievements','Interpret historical results')]
 };
+// LS30A: practical decision support; suggestions are not promises of campus facilities or timetables.
+const appliedCampus={
+ kukatpally:item('How can a Kukatpally day scholar compare two college timetables?','Write down the expected departure, class start, return-home time and evening revision window for each option. Compare whether there is enough uninterrupted time for homework, meals and rest. Ask the campus how missed lessons and doubts are addressed when a student has a long commute.','learning-methodology','Review academic support'),
+ nizampet:item('When might semi-residential study suit a Nizampet family better than day study?','Compare whether the student benefits more from supervised practice at college or quiet independent revision at home. Ask about actual departure times, breaks, meals and access to teachers during extended study. Test the return-home journey before choosing the longer format.','programmes','Explore academic pathways'),
+ mehdipatnam:item('How can Mehdipatnam families compare college routines without relying on an uncertain map pin?','First obtain the current physical location from admissions. Use the confirmed entrance to estimate the journey during college hours. Compare a full week of commuting and study commitments with other suitable campuses, rather than relying on distance from the legacy address.','campuses','Compare study locations'),
+ gudimalkapur:item('How should a Gudimalkapur day scholar organise home revision?','After returning home, review the lesson while it is fresh, attempt a few questions independently and note unresolved doubts for the next class. When comparing college schedules, allow sufficient time for written board-exam work as well as entrance questions, without sacrificing sleep.','learning-methodology','Explore independent practice'),
+ 'miyapur-ac':item('What daily routine should families discuss before choosing boys’ residential education in Miyapur?','Request a sample weekday and weekend timetable covering lessons, supervised study, recreation, meals and sleep. Ask how students can request help when they fall behind. Confirm the actual campus entrance, accommodation eligibility and family contact arrangements with central admissions.','campus-life','Review residential considerations'),
+ 'miyapur-girls':item('How can families evaluate the transition to girls’ residential education?','Discuss how a new student would settle into the room and study routine, reach staff when worried, maintain contact with family and obtain support during illness. Ask who handles these concerns and how parents are informed. Confirm the correct location and visit the accommodation before deciding.','campus-life','Explore residential education')
+};
+const applied={
+ programmes:[
+  item('How can a student compare MPC, BiPC, MEC and CEC before deciding?','Try representative tasks from each possible stream: a mathematics or physics problem, a biology explanation, an economics interpretation and a short civics or commerce response. Discuss which tasks the student understands and enjoys. Check the subject prerequisites for the intended degree before committing.','special-programmes','Explore integrated pathways')
+ ],
+ jee:[
+  item('How should a JEE student respond to a mock-test result?','Separate errors into concept gaps, incorrect setup, calculation mistakes and time-pressure decisions. Rework missed questions without the solution, then attempt related questions after revision. Compare improvement across several assessments rather than judging preparation by a single score.','learning-methodology','Explore assessment and practice')
+ ],
+ neet:[
+  item('How can a NEET aspirant connect Biology, Physics and Chemistry practice?','Use separate revision goals for each subject: explain a biological mechanism from memory, solve a physics problem with units and reasoning, and justify the steps of a chemistry question. Keep a record of recurring errors and revisit weaker topics before the next mixed practice session.','learning-methodology','Explore learning routines')
+ ],
+ 'tg-eapcet':[
+  item('How can a student improve accuracy and pacing for EAMCET preparation?','Begin with untimed practice to establish correct methods. Move to timed topic sets, record unanswered and incorrect questions separately, and revise weak concepts before another mixed set. Use the current official examination pattern when planning full-length practice.','learning-methodology','Explore assessment guidance')
+ ],
+ mpc:[
+  item('What does strong MPC preparation look like beyond memorising formulas?','Explain why a mathematical relation works, identify the assumptions in a physics problem and connect chemical equations to the concepts they represent. Alternate written derivations with application questions and check the reasoning, not only the final numerical answer.','programmes/jee','Explore engineering preparation')
+ ],
+ bipc:[
+  item('How can a BiPC student strengthen understanding in science subjects?','Explain biological structures and processes in their own words, draw diagrams from memory and use physics and chemistry examples to connect concepts. Review written explanations for accuracy and test recall after a gap, rather than repeatedly reading the same notes.','programmes/neet','Explore medical entrance preparation')
+ ],
+ mec:[
+  item('How can MEC students connect mathematics with economics and commerce?','Practise reading numerical tables, comparing percentages, interpreting changes in cost or revenue and explaining the economic assumptions behind a conclusion. Use these tasks to explore how quantitative reasoning supports business decisions while also developing clear written explanations.','programmes/cec','Compare commerce-oriented streams')
+ ],
+ cec:[
+  item('What skills can CEC students develop for further study?','Practise distinguishing evidence from opinion, comparing economic choices, explaining civic institutions and presenting a reasoned written argument. Use everyday examples of business and public decisions to connect subjects, then review degree prerequisites independently.','programmes/mec','Compare quantitative and commerce pathways')
+ ],
+ 'campus-life':[
+  item('What should parents compare in a sample residential college timetable?','Look at the balance of instruction, independent study, doubt clarification, meals, movement and sleep. Ask how the schedule changes on weekends, when a student is unwell or when examination demands increase. A longer study day is not necessarily more effective if students cannot recover or seek help.','learning-methodology','Explore academic routines'),
+  item('How can families travelling from other Telangana districts prepare for a first residential campus visit?','Arrange the visit with admissions after confirming the exact location. Set aside time to inspect the proposed accommodation, discuss the academic timetable, review family contact arrangements and clarify what students must bring. Plan the return journey without assuming transport is provided.','campuses','Compare Hyderabad campus profiles')
+ ],
+ achievements:[
+  item('How can parents compare published academic results from different colleges fairly?','Check the examination year, stream, maximum possible marks and whether results cover every candidate or selected achievers. Ask for the denominator before comparing percentages or success rates. Distinguish examination marks from reported college destinations, and do not treat past outcomes as a guarantee.','brochures','Read the dated institutional sources')
+ ]
+};
 export function guidanceFor(page){
  const key=page.programme?.slug??page.kind;
- const list=page.campus?[campus[page.campus.slug],deeperCampus[page.campus.slug]].filter(Boolean):[...(q[key]??[]),...(deeper[key]??[])];
+ const list=page.campus?[campus[page.campus.slug],deeperCampus[page.campus.slug],appliedCampus[page.campus.slug]].filter(Boolean):[...(q[key]??[]),...(deeper[key]??[]),...(applied[key]??[])];
  return structuredClone(list);
 }
