@@ -28,6 +28,7 @@ try{
    const section=page.locator('#visual-achievements');assert.ok(await section.isVisible(),path);
    await section.scrollIntoViewIfNeeded();
    const size=await page.locator('html').evaluate(e=>[e.clientWidth,e.scrollWidth]);assert.ok(size[1]<=size[0]+2,path+' viewport overflow at '+width);
+   if(path==='/sri-rama/achievements/'){const hero=page.locator('.sra-hero');assert.ok(await hero.isVisible());assert.equal(await hero.locator('.sr-results-hero-number').count(),0);assert.equal(await hero.locator('.sra-hero-stages a').count(),4);const chart=page.locator('#score-curve');assert.ok(await chart.isVisible());await chart.locator('summary').click();assert.equal(await chart.locator('.sra-thresholds>div:visible').count(),5);assert.equal(await page.locator('#academic-growth .sra-path-grid>a').count(),4);assert.equal(await section.locator('.srvg-image img').count(),9);assert.ok(await section.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#section-2'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.doesNotMatch(await page.locator('body').innerText(),/not Tiny Steps Academy|published historical student outcomes|Historical results do not guarantee future performance/i);}
    const imgs=section.locator('.srvg-image img');assert.ok(await imgs.count()>0);
    for(let i=0;i<await imgs.count();i++){
     const im=imgs.nth(i);await im.scrollIntoViewIfNeeded();

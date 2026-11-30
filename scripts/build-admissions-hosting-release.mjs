@@ -9,6 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {aggregateRelease,enrichAggregate,primary,datasetPath,datasetSchema,insightCards} from './admissions-academic-publication.mjs';
 import {routes as galleryRoutes,assets as galleryAssets,enrich as enrichGallery,writeApprovedGallery,integrity as galleryIntegrity,assetCommit as gallerySource} from './sri-raama-approved-gallery.mjs';
 import {institutionalCopy,institutionalCopyAudit} from './admissions-institutional-copy.mjs';
+import {redesignAchievements,achievementCss} from './admissions-achievements-experience.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const source=resolve(root,'release-evidence/admissions-multibrand/site');
@@ -86,7 +87,7 @@ for(const r of audit.routes){
  }
  const rendered=r.hold?enriched:enrichGallery(r.path,enriched);
  if(rendered!==enriched){assert.ok(galleryRoutes.includes(r.path));assert.equal((rendered.match(/<script\b(?! type="application\/ld\+json">)/gi)||[]).length,1);assert.ok(rendered.includes('integrity="'+galleryIntegrity+'"'));galleryChanged.push(r.path);}
- const editorial=institutionalCopy(r.path,rendered);
+ const editorial=institutionalCopy(r.path,r.path===primary?redesignAchievements(rendered):rendered);
  if(r.path.startsWith('/sri-rama/'))institutionalCopyRows.push({...institutionalCopyAudit(r.path,editorial.html),replacements:editorial.hits});
  writeFileSync(p,editorial.html);
 }
@@ -95,6 +96,7 @@ assert.equal(institutionalCopyRows.length,25);
 writeFileSync(resolve(out,'../institutional-copy-audit.json'),JSON.stringify({mode:'PUBLIC_INSTITUTIONAL_COPY_AUDIT',routes:institutionalCopyRows},null,2)+'\n');
 const galleryFiles=writeApprovedGallery(root,out);
 assert.equal(galleryFiles.length,11);
+const galleryCss=resolve(out,'images/sri-raama/gallery.css');writeFileSync(galleryCss,readFileSync(galleryCss,'utf8')+'\n'+achievementCss);
 assert.equal(academicChanged.length,8);
 assert.ok(academicChanged.includes(primary));
 const datasetFile=datasetPath.slice(1);

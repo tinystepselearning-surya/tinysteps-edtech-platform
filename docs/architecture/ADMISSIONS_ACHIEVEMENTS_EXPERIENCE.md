@@ -1,0 +1,3 @@
+# Sri Raama achievements experience
+
+Owner requested a growth-oriented, career-focused achievements landing page. The hero curve represents an illustrative learning pathway, not a performance trend. The actual line chart uses exact selected 2024 IPE score thresholds and does not infer annual growth, cohort success rates or admission totals. Earlier prospectus entries lack consistently established examination years. All nine authorized original images remain in the gallery, moved before detailed stream marks. Preserve canonical, sitemap, institutional identity, data provenance, historical qualifications and existing owner portal controls. Rendered acceptance checks all four gallery pages and 25 institutional routes. No deployment authorization implied by CI.
