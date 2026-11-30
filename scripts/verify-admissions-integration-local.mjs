@@ -82,6 +82,13 @@ try{
   const enter=async()=>{await tab.locator('#email').fill('sample-owner@example.invalid');await tab.locator('#password').fill('fictional-local-test-password');await tab.locator('#submit').click();};
   await enter();await tab.waitForFunction(()=>document.querySelector('#message').textContent.includes('Sign-in unavailable'));assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#password').inputValue(),'');
   allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');assert.equal(await tab.locator('#workspace .modules article').count(),3);
+  assert.ok(await tab.locator('#search-intelligence').isVisible());
+  assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
+  const example={version:1,source:'Google Search Console',searchType:'web',from:'2026-11-01',to:'2026-11-27',rows:[{host:'academy.tinystepslearning.com',clicks:2,impressions:10,position:4}]};
+  await tab.locator('#search-upload').setInputFiles({name:'aggregate.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(example))});
+  await tab.waitForFunction(()=>document.querySelector('#search-status').textContent.startsWith('Snapshot loaded'));
+  assert.match(await tab.locator('#search-metrics').innerText(),/CTR: 20.00%/);assert.match(await tab.locator('#search-metrics').innerText(),/Admissions[\s\S]*Unavailable/);
+  await tab.locator('#search-clear').click();assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Owner portal overflow '+width);
   await tab.locator('#sign-out').click();assert.ok(await tab.locator('#login').isVisible());assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#display-name').textContent(),'');assert.equal(sessionRequests,2);assert.deepEqual(blocked,[]);
   observations.push({width,publicNavigation:true,mockedDenial:true,mockedOwnerSession:true,logout:true,noOverflow:true});

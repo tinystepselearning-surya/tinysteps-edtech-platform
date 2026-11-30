@@ -1,8 +1,30 @@
+// Aggregate-only input. No query strings, identifiers, credentials, network or persistence.
+const searchHosts=Object.freeze(['academy.tinystepslearning.com','admissions.tinystepslearning.com']);
+const exactKeys=(o,keys)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+export function validateSearchSnapshot(value){
+ const reject=()=>{throw Error('Invalid aggregate search snapshot');};
+ if(!exactKeys(value,['version','source','searchType','from','to','rows'])||value.version!==1||value.source!=='Google Search Console'||value.searchType!=='web'||!validDate(value.from)||!validDate(value.to)||value.from>value.to||value.to>new Date().toISOString().slice(0,10)||!Array.isArray(value.rows)||value.rows.length>2)reject();
+ const seen=new Set();
+ for(const row of value.rows){
+  if(!exactKeys(row,['host','clicks','impressions','position'])||!searchHosts.includes(row.host)||seen.has(row.host)||!Number.isSafeInteger(row.clicks)||!Number.isSafeInteger(row.impressions)||row.clicks<0||row.impressions<row.clicks||!(row.position===null||(row.impressions>0&&Number.isFinite(row.position)&&row.position>=1)))reject();
+  seen.add(row.host);
+ }
+ return {from:value.from,to:value.to,rows:searchHosts.map(host=>{const r=value.rows.find(x=>x.host===host);return r?{...r,ctr:r.impressions?r.clicks/r.impressions:null}: {host,clicks:null,impressions:null,position:null,ctr:null};})};
+}
+
+if(typeof document!=='undefined'){
 const project='tiny-steps-admissions',app='1:528333125571:web:ab049091470bbdf383ef76';
 const $=id=>document.getElementById(id);
 const form=$('sign-in'),submit=$('submit'),message=$('message'),pw=$('password'),email=$('email');
-let busy=false;
-function logout(){form.reset();$('workspace').hidden=true;$('login').hidden=false;message.textContent='';$('display-name').textContent='';email.focus();}
+let busy=false,searchGeneration=0;
+const searchUpload=$('search-upload'),searchStatus=$('search-status');
+const example={version:1,source:'Google Search Console',searchType:'web',from:'2026-11-01',to:'2026-11-27',rows:[]};
+$('search-example').textContent=JSON.stringify(example,null,2);
+function clearSearch(){searchGeneration++;searchUpload.value='';$('search-period').textContent='No measurement snapshot loaded.';$('search-metrics').replaceChildren();const p=document.createElement('p');p.textContent='Clicks, impressions, CTR and average position: unavailable.';$('search-metrics').append(p);searchStatus.textContent='Local session only. No upload, storage or automatic refresh.';}
+$('search-clear').addEventListener('click',clearSearch);
+searchUpload.addEventListener('change',async()=>{const generation=++searchGeneration;const file=searchUpload.files?.[0];if(!file)return;try{if(file.size>16384)throw Error('size');const snapshot=validateSearchSnapshot(JSON.parse(await file.text()));if(generation!==searchGeneration||$('workspace').hidden)return;$('search-period').textContent=snapshot.from+' to '+snapshot.to+' · owner-supplied web search aggregates';$('search-metrics').replaceChildren();for(const r of snapshot.rows){const row=document.createElement('article');const h=document.createElement('h4');h.textContent=r.host.startsWith('academy.')?'Academy':'Admissions';const p=document.createElement('p');const fmt=n=>n===null?'Unavailable':n.toLocaleString('en-IN');p.textContent='Clicks: '+fmt(r.clicks)+' · Impressions: '+fmt(r.impressions)+' · CTR: '+(r.ctr===null?'Unavailable':(r.ctr*100).toFixed(2)+'%')+' · Avg position: '+(r.position===null?'Unavailable':r.position.toFixed(1));row.append(h,p);$('search-metrics').append(row);}searchStatus.textContent='Snapshot loaded for this session. No data was sent or stored.';}catch{if(generation!==searchGeneration||$('workspace').hidden)return;clearSearch();searchStatus.textContent='Snapshot rejected. Use the aggregate format shown below.';}});
+function logout(){clearSearch();form.reset();$('workspace').hidden=true;$('login').hidden=false;message.textContent='';$('display-name').textContent='';email.focus();}
 $('sign-out').addEventListener('click',logout);
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;busy=true;submit.disabled=true;message.textContent='Signing in…';
@@ -21,3 +43,5 @@ form.addEventListener('submit',async e=>{
  }catch{message.textContent='Sign-in unavailable. Check your credentials or contact the platform owner.';}
  finally{pw.value='';submit.disabled=false;busy=false;}
 });
+
+}
