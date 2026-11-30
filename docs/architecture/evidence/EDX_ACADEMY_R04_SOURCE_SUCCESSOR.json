@@ -2,7 +2,7 @@
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
   "baselineMain": "18008176de7437b12c6c3ac75c35033e2752f6f2",
-  "baselineTree": "18008176de7437b12c6c3ac75c35033e2752f6f2",
+  "baselineTree": "fb22a8be1b6199f1efc4a232c9b821269c6488c5",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-r05-production-audit.yml",
