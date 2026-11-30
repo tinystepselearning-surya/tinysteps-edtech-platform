@@ -63,7 +63,7 @@ export function buildKeywordRegistry(pages,heldLocations){
   // Held residential profiles retain their distinct branded query only; no competing generic pages.
   add('Sri Raama '+slug.replaceAll('-',' ')+' campus','branded','campus',page.path,{campus:slug,held});
   if(held)continue;
-  for(const term of localProgrammeTerms)add(term+' in '+areas[0],'direct','hyperlocal',page.path,{campus:slug,locationCandidate:areas[0],catchmentVerified:false,held,availability:'CONFIRM_CURRENT_OFFERING',intentType:'LOCAL_DISCOVERY_NOT_PROGRAMME_ASSERTION'});
+  for(const term of localProgrammeTerms)add(term+' in '+areas[0],'direct','hyperlocal',page.path,{campus:slug,locationCandidate:areas[0],catchmentVerified:false,held,availability:'OWNER_CONFIRMED_SEVEN_PATHWAYS',intentType:'LOCAL_DISCOVERY_NOT_PROGRAMME_ASSERTION'});
   for(const area of areas)for(const term of ['junior college','intermediate college','day scholar college']){
    const query=area===areas[0]?term+' in '+area:term+' near '+area+', '+areas[0];
    add(query,'direct','hyperlocal',page.path,{campus:slug,locationCandidate:area,catchmentVerified:false,held});
