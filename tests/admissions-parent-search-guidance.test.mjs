@@ -65,3 +65,24 @@ test('LS26 source editorial copy has no normalized duplicate questions or answer
  assert.equal(report.blocking.length,0,JSON.stringify(report.blocking));
  assert.equal(report.editorialQuestions,report.editorialAnswers);
 });
+
+test('LS30A practical guidance covers every active campus and programme and preserves residential location cautions',()=>{
+ const campus=pages.filter(p=>p.campus),programmes=pages.filter(p=>p.programme);
+ assert.equal(campus.length,6);assert.equal(programmes.length,7);
+ for(const p of [...campus,...programmes]){
+  const rows=guidanceFor(p);
+  assert.ok(rows.length>=3,p.path);
+  for(const q of rows){
+   assert.ok(pages.some(x=>x.path===q.href),q.href);
+   assert.notEqual(q.href,p.path);
+   assert.doesNotMatch(q.answer,/guaranteed admission|guaranteed rank|gokul/i);
+  }
+ }
+ for(const p of campus.filter(p=>heldLocations.includes(p.campus.slug))){
+  assert.match(guidanceFor(p).at(-1).answer,/confirm the (actual campus entrance|correct location)/i);
+ }
+ const hub=pages.find(p=>p.kind==='campus-life');
+ assert.ok(guidanceFor(hub).some(q=>q.question.includes('sample residential college timetable')));
+ assert.ok(guidanceFor(hub).some(q=>q.question.includes('first residential campus visit')));
+ assert.ok(guidanceFor(pages.find(p=>p.kind==='achievements')).some(q=>q.answer.includes('denominator')));
+});
