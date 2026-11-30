@@ -89,7 +89,7 @@ export function campusPublication(path,html){
  const x=profiles[slug],contact=campusContacts[slug];
  html=replaceText(html);
  // Replace the internal answer block with distinct visitor-first questions and directly linked programmes.
- const section=/<section id="search-answer"\b[^>]*>[\s\S]*?<\/section>/;
+ const section=/<section id="search-answer"[^>]*>[\s\S]*?<\/section>/;
  assert.match(html,section,path);
  html=html.replace(section,'<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">CAMPUS GUIDE</p><h2 id="sr-search-question">'+esc(x.search)+'</h2><p>'+esc(x.intro)+'</p><p><strong>Academic programmes:</strong> '+esc(programmeText)+'</p><div class="sr-parent-guidance"><article><h3>'+esc(x.q)+'</h3><p>'+esc(x.a)+'</p></article><article><h3>'+esc(x.q2)+'</h3><p>'+esc(x.a2)+'</p></article></div><nav aria-label="Related admission information">'+programmeLinks+link(base+'campus-life/','Study formats and campus life')+link(base+'campuses/','Compare campuses')+link(base+'apply/','Admission guidance')+'</nav></section>');
  if(uncertainMaps.has(slug)){
