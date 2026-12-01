@@ -6,12 +6,13 @@ test('exact nine source assets and original dimensions',()=>{
  assert.ok(assets.every(a=>a.file.endsWith('.webp')&&a.width/a.height===16/9));
  assert.match(assetCommit,/^[a-f0-9]{40}$/);
 });
-test('canonical page contains all nine originals exactly once and two distinct presentation styles',()=>{
+test('canonical page contains six selected originals exactly once and retains two presentation styles',()=>{
  const html=gallery('/sri-rama/achievements/');
- assert.equal((html.match(/<img src=/g)||[]).length,9);
- for(const a of assets)assert.equal(html.split('src="/images/sri-raama/'+a.file+'"').length,2);
+ assert.equal((html.match(/<img src=/g)||[]).length,6);
+ const withheld=new Set(['eapcet-rank','ipe25','eapcet-panel']);
+ for(const a of assets)assert.equal(html.split('src="/images/sri-raama/'+a.file+'"').length,withheld.has(a.id)?1:2);
  assert.match(html,/data-stage/);assert.match(html,/data-rail/);assert.match(html,/Published with institutional permission/);
- assert.match(html,/year and state not confirmed/);
+ assert.doesNotMatch(html,/year and state not confirmed|senior totals require confirmation/);
 });
 test('relevant page placement, no leakage onto held routes',()=>{
  assert.equal(routes.length,4);
