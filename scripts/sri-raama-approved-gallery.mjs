@@ -21,7 +21,7 @@ export const assets=Object.freeze([
 const withheld=new Set(['eapcet-rank','ipe25','eapcet-panel']);
 const canonical='/sri-rama/achievements/';
 const map=Object.freeze({
- '/sri-rama/':{title:'Academic achievements, across pathways',kind:'carousel',ids:['jee-rank','engineering24','ipe24']},
+ '/sri-rama/':{title:'Student results and destinations',kind:'carousel',ids:['jee-rank','engineering24','ipe24']},
  [canonical]:{title:'Explore the historical achievement galleries',kind:'sheet',ids:assets.filter(x=>!withheld.has(x.id)).map(x=>x.id)},
  '/sri-rama/programmes/jee/':{title:'Historical engineering achievements',kind:'carousel',ids:['jee-rank','engineering24','engineering23']},
  '/sri-rama/programmes/neet/':{title:'Historical medical-related achievements',kind:'carousel',ids:['neet24','neet23']},
@@ -56,7 +56,15 @@ export function enrich(path,html){
  const fragment=gallery(path);if(!fragment)return html;
  assert.equal(html.split('</main>').length,2,'Expected one main element: '+path);
  assert.ok(!html.includes('id="visual-achievements"'));assert.ok(html.includes('</head>'));
- return html.replace('</head>','<link rel="stylesheet" href="'+prefix+'gallery.css"><script defer src="'+prefix+'gallery.js" integrity="'+integrity+'"></script></head>').replace('</main>','<div class="wrap content">'+fragment+'</div></main>');
+ const withAssets=html.replace('</head>','<link rel="stylesheet" href="'+prefix+'gallery.css"><script defer src="'+prefix+'gallery.js" integrity="'+integrity+'"></script></head>');
+ // Keep the institutional homepage gallery alongside the verified score cards.
+ // Legacy preview fixtures without the consolidated section retain their existing layout.
+ if(path==='/sri-rama/'&&withAssets.includes('<div id="achievements"><section class="content-section" id="academic-insights">')){
+  const marker=/<div id="achievements"><section class="content-section" id="academic-insights">[\s\S]*?<\/section><\/div>/g;
+  assert.equal([...withAssets.matchAll(marker)].length,1);
+  return withAssets.replace(marker,block=>block.slice(0,-6)+fragment+'</div>');
+ }
+ return withAssets.replace('</main>','<div class="wrap content">'+fragment+'</div></main>');
 }
 export const css=`
 .srvg{margin:clamp(30px,5vw,64px) auto;min-width:0;max-width:100%;color:#172238;box-sizing:border-box}
