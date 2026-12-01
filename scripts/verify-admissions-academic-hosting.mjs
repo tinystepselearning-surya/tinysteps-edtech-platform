@@ -17,11 +17,19 @@ const commercialHtml=p=>readFileSync(resolve(root,p.slice(1)+'index.html'),'utf8
 const institutionalHome=commercialHtml('/sri-raama/');
 assert.equal((institutionalHome.match(/id="achievements"/g)||[]).length,1);
 assert.doesNotMatch(institutionalHome,/<div class="sr-results-band">|class="sr-brochure-link"/);
+const faqPairs=new Set();
+const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
 for(const slug of ['mpc','bipc','jee','neet','eapcet','mec','cec']){
- const html=commercialHtml('/sri-raama/programmes/'+slug+'/');
+ const path='/sri-raama/programmes/'+slug+'/',url='https://admissions.tinystepslearning.com'+path,html=commercialHtml(path);
+ assert.ok(sitemap.includes('<loc>'+url+'</loc>'),path+' sitemap membership');
+ assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),path+' canonical');
+ assert.match(html,/<meta name="robots" content="index,follow">/,path+' indexing policy');
  const faq=html.match(/<div class="sr-question-list">([\s\S]*?)<\/div>/)?.[1];assert.ok(faq,slug+' missing programme FAQ');
- const answers=[...faq.matchAll(/<details><summary>[^<]+<\/summary><p>([^<]+)<\/p><\/details>/g)].map(m=>m[1]);assert.equal(answers.length,3,slug);assert.equal(new Set(answers).size,3,slug);assert.ok(answers.every(a=>a.length>80),slug);assert.doesNotMatch(faq,/Discuss this with admissions for the intended academic year and selected campus/);
+ const pairs=[...faq.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
+ for(const [,question,answer] of pairs){const key=question.trim()+'\n'+answer.trim();assert.ok(!faqPairs.has(key),path+' duplicated FAQ');faqPairs.add(key);}
+ const answers=pairs.map(m=>m[2]);assert.equal(answers.length,3,slug);assert.equal(new Set(answers).size,3,slug);assert.ok(answers.every(a=>a.length>80),slug);assert.doesNotMatch(faq,/Discuss this with admissions for the intended academic year and selected campus/);
 }
+assert.equal(faqPairs.size,21,'Distinct crawlable programme FAQs');
 assert.match(institutionalHome,/<a href="\/sri-raama\/programmes\/eapcet\/" aria-label="Explore EAPCET \(TG &amp; AP\) preparation">/);
 const academyPaths={
  '/sri-raama/digital-learning/':['/','/jee/','/jee-advanced/','/neet/','/neet/#lab','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'],

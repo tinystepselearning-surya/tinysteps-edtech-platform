@@ -35,7 +35,12 @@ try{
    assert.deepEqual(await dialog.locator('#sr-demo-form input').evaluateAll(nodes=>nodes.map(n=>n.id)),['sr-demo-parent','sr-demo-student','sr-demo-mobile']);
    assert.equal(await dialog.locator('#sr-demo-form select,#sr-demo-form textarea,#sr-demo-form fieldset').count(),0);
    assert.equal(await dialog.locator('.sr-demo-context').count(),p.programme||p.campus?1:0);
-   if(p.campus)assert.ok((await dialog.locator('.sr-demo-context').innerText()).includes(p.campus.name));
+   if(p.campus){
+    // Hosting normalizes the two distinct Miyapur campus names after demo enrichment.
+    const publishedNames={'miyapur-ac':'Miyapur Boys A/C Residential Campus','miyapur-girls':'Miyapur Girls Residential Campus'};
+    const expected=hosting?(publishedNames[p.campus.slug]??p.campus.name):p.campus.name;
+    assert.equal(await dialog.locator('.sr-demo-context').innerText(),'You are exploring '+expected+'.',p.path+' campus context');
+   }
    assert.equal(await dialog.locator('#sr-demo-form button').count(),1);
    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1),p.path+' modal horizontal overflow');
    assert.ok(await dialog.locator('.sr-demo-name-row').evaluate(row=>{const [a,b]=row.querySelectorAll('input');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)<2&&x.right<=y.left;}),p.path+' name inputs must share a row');
