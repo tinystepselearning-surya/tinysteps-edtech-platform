@@ -36,3 +36,9 @@ test('HTML fallback and native motion features',()=>{
  assert.doesNotMatch(css,/srvg-carousel::before|srvg-carousel::after/);
  assert.doesNotThrow(()=>new Function(client));
 });
+
+test('R06 gallery belongs to the consolidated home achievements area',()=>{
+ const h=enrich('/sri-rama/','<html><head></head><body><main><div id="achievements"><section class="content-section" id="academic-insights"><h2>Academic results</h2></section></div><section id="admissions">Admissions</section></main></body></html>');
+ assert.equal((h.match(/id="visual-achievements"/g)||[]).length,1);
+ assert.match(h,/<div id="achievements"><section class="content-section" id="academic-insights">[\s\S]*?<\/section><section class="srvg" id="visual-achievements"[\s\S]*?<\/section><\/div><section id="admissions">/);
+});
