@@ -59,6 +59,51 @@ export function summarizeContent(rows){
  };
  return {checked:Object.keys(rows).length,duplicateTitles:duplicates('title'),duplicateDescriptions:duplicates('description'),missingStructuredData:Object.entries(rows).filter(([,r])=>!r.structuredData).map(([u])=>u),semanticReviewRequired:true};
 }
+
+// Final static artifact link graph. Advisory findings require human review:
+// a dynamic anchor, deliberate redirect or external URL is not a proven live failure.
+export function auditPublicLinks(htmlByUrl,artifactPaths,origin){
+ const urls=Object.keys(htmlByUrl).sort(),canonical=new Set(urls),files=new Set(artifactPaths);
+ const edges=new Map(),mainEdges=new Map(),missing=[],noncanonical=[],crossSite=new Map(),held=[],privateLinks=[],missingAnchors=[];
+ const clean=html=>html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+ const body=Object.fromEntries(urls.map(url=>[url,clean(htmlByUrl[url])]));
+ const ids=new Map(urls.map(url=>[url,new Set([...body[url].matchAll(/<[a-z][^>]*>/gi)].map(m=>attrs(m[0]).id).filter(Boolean))]));
+ const hrefs=html=>[...html.matchAll(/<a\b[^>]*>/gi)].map(m=>attrs(m[0]).href).filter(Boolean);
+ const decode=s=>s.replace(/&amp;|&#38;|&#x26;/gi,'&');
+ const push=(arr,source,target)=>{if(!arr.some(x=>x.source===source&&x.target===target))arr.push({source,target});};
+ for(const source of urls){
+  const links=new Set(),contextual=new Set();edges.set(source,links);mainEdges.set(source,contextual);
+  const mainHrefs=new Set(hrefs(body[source].match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]??''));
+  for(const raw of new Set(hrefs(body[source]))){
+   let u;try{u=new URL(decode(raw),source);}catch{continue;}
+   if(!['http:','https:'].includes(u.protocol)||u.username||u.password)continue;
+   if(u.origin!==origin){
+    if(Object.values(origins).includes(u.origin)){const target=u.origin+u.pathname+u.hash;const sources=crossSite.get(target)??new Set();sources.add(source);crossSite.set(target,sources);}
+    continue;
+   }
+   const pathname=u.pathname,exact=u.origin+pathname,normalized=pathname.endsWith('/')?exact:exact+'/';
+   const target=canonical.has(exact)?exact:canonical.has(normalized)?normalized:null;
+   if(target){
+    if(target!==source){links.add(target);if(mainHrefs.has(raw))contextual.add(target);}
+    if(target!==exact)push(noncanonical,source,exact);
+    if(u.hash.length>1){let id;try{id=decodeURIComponent(u.hash.slice(1));}catch{continue;}if(!ids.get(target).has(id))push(missingAnchors,source,target+u.hash);}
+    continue;
+   }
+   if(forbidden(pathname)){push(privateLinks,source,exact);continue;}
+   const file=pathname.slice(1),index=(file.endsWith('/')?file:file+'/')+'index.html';
+   if(files.has(index)||(file.endsWith('.html')&&files.has(file))){push(held,source,exact);continue;}
+   if(files.has(file))continue;
+   push(missing,source,exact);
+  }
+ }
+ const reached=new Set(),queue=[origin+'/'];
+ for(let i=0;i<queue.length;i++){const url=queue[i];if(reached.has(url)||!canonical.has(url))continue;reached.add(url);for(const target of edges.get(url))if(!reached.has(target))queue.push(target);}
+ const incoming=new Map(urls.map(u=>[u,0])),contextualIncoming=new Map(urls.map(u=>[u,0]));
+ for(const targets of edges.values())for(const t of targets)incoming.set(t,incoming.get(t)+1);
+ for(const targets of mainEdges.values())for(const t of targets)contextualIncoming.set(t,contextualIncoming.get(t)+1);
+ return {mode:'STATIC_LINK_REVIEW',checked:urls.length,reachableFromHomepage:reached.size,unreachable:urls.filter(u=>!reached.has(u)),noIncomingLinks:urls.filter(u=>u!==origin+'/'&&!incoming.get(u)),noContextualIncomingLinks:urls.filter(u=>u!==origin+'/'&&!contextualIncoming.get(u)),missingArtifactTargets:missing,noncanonicalTargets:noncanonical,heldTargets:held,privateTargets:privateLinks,unresolvedStaticFragments:missingAnchors,crossSiteTargets:[...crossSite].sort(([a],[b])=>a.localeCompare(b)).map(([target,sources])=>({target,sources:[...sources].sort()})),reviewRequired:true,liveReachabilityVerified:false};
+}
+
 export function checkHeldHtml(html,path){
  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
  const tags=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]));
@@ -138,15 +183,15 @@ export function validateArtifact(site,dir,manifest,config){
   assert.equal(digest(bytes),sha256,'IndexNow key metadata hash mismatch');
   assert.equal(sha256,hashes.get(path),'IndexNow key missing from manifest hashes');
  }
- const contentRows={};
+ const contentRows={},htmlByUrl={};
  const publicFiles=new Set(urls.map(pageFile));
  for(const [p,h] of hashes){if(!p.endsWith('.html')||publicFiles.has(p))continue;const bytes=read(p);assert.equal(digest(bytes),h,'Manifest hash mismatch: '+p);checkHeldHtml(bytes.toString(),p);}
  const pages=Object.fromEntries(urls.map(url=>{
   const p=pageFile(url),bytes=read(p),hash=digest(bytes);
   assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
-  checkHtml(bytes.toString(),url);contentRows[url]=checkPublicContent(bytes.toString(),url);return [url,hash];
+  const html=bytes.toString();checkHtml(html,url);contentRows[url]=checkPublicContent(html,url);htmlByUrl[url]=html;return [url,hash];
  }));
- return {site,origin,sourceHead:manifest.sourceHead,manifestFilesVerified:hashes.size,keyFileVerified:!!manifest.indexNowKeyFile,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows)};
+ return {site,origin,sourceHead:manifest.sourceHead,manifestFilesVerified:hashes.size,keyFileVerified:!!manifest.indexNowKeyFile,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows),linkQuality:auditPublicLinks(htmlByUrl,[...hashes.keys()],origin)};
 }
 export function delta(current,previous){
  assert.equal(previous.site,current.site,'Previous report site mismatch');assert.equal(previous.origin,current.origin,'Previous report origin mismatch');
