@@ -55,7 +55,7 @@
       const owner=styleOwner(link);if(owner!==null)link.media=owner===group?'all':'not all';
     }
   }
-  function updateHeader(path,cta) {
+  function updateHeader(path) {
     const header=shell();if(!header)return;
     const group=groupFor(path),global=['/','/about/','/blog/'].includes(path);
     const home=header.querySelector('.academy-release-home');
@@ -65,10 +65,6 @@
       if(active){span.dataset.active='true';a.setAttribute('aria-current',localPath(a.href)===path?'page':'location');}
       else {delete span.dataset.active;a.removeAttribute('aria-current');}
     }
-    const action=header.querySelector('.academy-shared-cta');
-    action.textContent=global?'Explore programmes':'Start learning';
-    if(cta)action.setAttribute('href',cta);
-    else if(group==='jee-main')action.setAttribute('href',global?(path==='/'?'#academy-programmes':'/#academy-programmes'):'/study-materials/');
   }
   function decode(text){const el=document.createElement('textarea');el.innerHTML=text;return el.value;}
   function updateMetadata(payload){
@@ -109,7 +105,7 @@
       document.body.append(template.content);
       if(!historyChange)history.pushState({academyEntry:true},'',path);
       currentPath=path;currentGroup=payload.group;
-      activateStyles(currentGroup);updateMetadata(payload);updateHeader(path,payload.cta);
+      activateStyles(currentGroup);updateMetadata(payload);updateHeader(path);
       await mountCurrent();
       window.scrollTo(0,0);
       ready=true;

@@ -73,8 +73,7 @@ try{
  const groupFor=path=>programmeRegistry.find(p=>p.id!=='jee-main'&&path.startsWith(p.entry))?.id??'jee-main';
  const globalPath=path=>['/','/about/','/blog/'].includes(path);
  const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/"'+(path==='/'?' aria-current="page"':'')+'>Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+((p.id===groupFor(path)&&!globalPath(path))?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':p.id===groupFor(path)&&!globalPath(path)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
- const studyLink=path=>path.startsWith('/jee-advanced/')?'/jee-advanced/#subjects':path.startsWith('/neet/')?'/neet/#neet-programme':path.startsWith('/tg-eapcet/')?'/tg-eapcet/#library':path.startsWith('/ap-eapcet/')?'/ap-eapcet/practice/':'/classes-6-10/#stem-learning';
- const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a><div class="academy-shared-actions"><span class="academy-shared-edition">STEM · COMPETITIVE EXAM PREPARATION</span><a class="academy-shared-cta" href="'+(globalPath(path)?(path==='/'?'#academy-programmes':'/#academy-programmes'):groupFor(path)==='jee-main'?jeeResource:studyLink(path))+'">'+(globalPath(path)?'Explore programmes':'Start learning')+'</a></div></div>'+navFor(path)+'</header>';
+ const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a></div>'+navFor(path)+'</header>';
  writeFileSync(join(site,'assets/tiny-steps-icon.svg'),readFileSync(join(root,'packages/design-system/tiny-steps-icon.svg')));
  writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
@@ -107,7 +106,6 @@ try{
  assert.ok(previousIndexable.every(u=>indexable.includes(u)),'Lost previously indexable route');
  const staticFallbacks=[];
  const entryPaths=new Set(['/','/jee/',...programmeRegistry.filter(p=>p.id!=='jee-main').map(p=>p.entry)]);
- const jeeResource=read(join(site,'jee/index.html')).match(/<a href="([^"]+)"[^>]*>Study materials<\/a>/)?.[1];assert.ok(jeeResource,'JEE study materials link missing');
  const routePayloads=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
@@ -122,7 +120,7 @@ try{
    const scripts=[...h.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*>/gi)].map(m=>m[1]);
    const styles=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gi)].map(m=>m[1]).filter(x=>x!=='/academy-navigation.css');
    const meta=(name)=>head.match(new RegExp('<meta name="'+name+'" content="([^"]*)">'))?.[1]??'';
-   const payload={path,group:groupFor(path),bodyClass:h.match(/<body\b[^>]*class="([^"]*)"/i)?.[1]??'',body:body.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/gi,''),scripts,styles,title:head.match(/<title>([^<]*)<\/title>/i)[1],description:meta('description'),schema:[...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]),cta:path==='/'?'#academy-programmes':groupFor(path)==='jee-main'?jeeResource:studyLink(path)};
+   const payload={path,group:groupFor(path),bodyClass:h.match(/<body\b[^>]*class="([^"]*)"/i)?.[1]??'',body:body.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/gi,''),scripts,styles,title:head.match(/<title>([^<]*)<\/title>/i)[1],description:meta('description'),schema:[...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1])};
    assert.ok(scripts.every(x=>x.startsWith('/'))&&styles.every(x=>x.startsWith('/')),path+' non-local programme assets');
    if(path!=='/ap-eapcet/')assert.ok(scripts.length,path+' missing mount modules');
    routePayloads.push(payload);
