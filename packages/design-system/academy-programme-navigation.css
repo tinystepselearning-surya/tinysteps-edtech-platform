@@ -107,7 +107,24 @@ html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar
 html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar .sidebar-note p{display:inline;margin:0 0 0 8px;color:inherit}
 html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-content{width:100%;max-width:none;margin:0}
 
-/* Keep the persistent document shell in normal flow while it remains at the viewport top. */
-html[data-academy-shell]{scroll-padding-top:148px}
-@media(max-width:920px){html[data-academy-shell]{scroll-padding-top:210px}}
-@media(max-width:600px){html[data-academy-shell]{scroll-padding-top:220px}}
+/* Compact sticky shell: brand and programme links share one desktop row. */
+html[data-academy-shell] body>.academy-shell-fixed{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.5vw,24px);padding:0 clamp(12px,2.5vw,40px);min-height:68px}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-top{flex:0 0 auto;height:auto;min-height:68px;padding:8px 0;margin:0;max-width:none}
+html[data-academy-shell] .academy-shell-fixed .academy-shared-brand{white-space:nowrap}
+html[data-academy-shell] .academy-shell-fixed .academy-release-nav{flex:0 1 auto;min-width:0;border:0}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner{flex-wrap:nowrap;justify-content:flex-start;padding:4px 0;gap:0 4px}
+html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{white-space:nowrap;padding:7px 10px}
+html[data-academy-shell]{scroll-padding-top:80px}
+/* At compact widths, keep the logo above a single, touch-scrollable row of full-size tabs. */
+@media(max-width:1199px){
+ html[data-academy-shell] body>.academy-shell-fixed{display:block;min-height:0;padding:0}
+ html[data-academy-shell] .academy-shell-fixed .academy-shared-top{min-height:52px;padding:6px 12px}
+ html[data-academy-shell] .academy-shell-fixed .academy-release-nav{border-top:1px solid #29415d;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#4f8eaa #0b1c35}
+ html[data-academy-shell] .academy-shell-fixed .academy-release-inner{width:max-content;min-width:100%;max-width:none;padding:4px 12px;gap:0 4px;justify-content:flex-start}
+ html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{padding:7px 10px}
+ html[data-academy-shell]{scroll-padding-top:132px}
+}
+@media(max-width:600px){
+ html[data-academy-shell] .academy-shell-fixed .academy-shared-top{height:auto;min-height:50px}
+ html[data-academy-shell] .academy-shell-fixed .academy-release-inner a{font-size:.79rem}
+}
