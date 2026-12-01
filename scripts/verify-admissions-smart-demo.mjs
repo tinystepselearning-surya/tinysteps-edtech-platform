@@ -32,8 +32,11 @@ try{
    const dialog=page.locator('#sr-smart-admission-demo');
    await page.locator('.sr-enquiry-actions [data-sr-demo-open]').click();
    assert.ok(await dialog.isVisible(),p.path);
-   assert.equal(await dialog.locator('input[name="demo-programme"]:checked').inputValue(),p.programme?.slug??'jee');
-   assert.equal(await dialog.locator('#sr-demo-campus').inputValue(),p.campus?.slug??'');
+   assert.deepEqual(await dialog.locator('#sr-demo-form input').evaluateAll(nodes=>nodes.map(n=>n.id)),['sr-demo-parent','sr-demo-student','sr-demo-mobile']);
+   assert.equal(await dialog.locator('#sr-demo-form select,#sr-demo-form textarea,#sr-demo-form fieldset').count(),0);
+   assert.equal(await dialog.locator('.sr-demo-context').count(),p.programme||p.campus?1:0);
+   if(p.campus)assert.ok((await dialog.locator('.sr-demo-context').innerText()).includes(p.campus.name));
+   assert.equal(await dialog.locator('#sr-demo-form button').count(),1);
    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1),p.path+' modal horizontal overflow');
    assert.ok(await dialog.locator('.sr-demo-name-row').evaluate(row=>{const [a,b]=row.querySelectorAll('input');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)<2&&x.right<=y.left;}),p.path+' name inputs must share a row');
    await dialog.locator('[data-sr-demo-close]').first().click();
@@ -52,8 +55,7 @@ try{
   assert.ok(await form.isVisible());
   assert.equal(await form.locator('#sr-demo-mobile').evaluate(e=>e.validity.valid),false);
   await form.locator('#sr-demo-mobile').fill('9876543210');
-  await form.locator('.sr-demo-choice').filter({hasText:'NEET UG'}).click();
-  assert.equal(await form.locator('input[name="demo-programme"]:checked').inputValue(),'neet');
+  assert.equal(await form.locator('input').count(),3);
   const requests=[];const onRequest=r=>requests.push(r.url());
   page.on('request',onRequest);
   await form.locator('button[type=submit]').click();
