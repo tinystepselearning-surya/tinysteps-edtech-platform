@@ -46,6 +46,7 @@ jobs:
       - run: node scripts/verify-admissions-academic-hosting.mjs
       - run: node --test tests/sri-raama-approved-gallery.test.mjs tests/admissions-institutional-copy.test.mjs tests/admissions-achievements-experience.test.mjs tests/admissions-sri-raama-public-migration.test.mjs
       - run: node scripts/verify-sri-raama-approved-gallery.mjs
+      - run: node scripts/verify-r06-admissions-commercial.mjs
       - name: Verify real Firebase Hosting redirects (demo only)
         run: |
           node scripts/verify-sri-raama-url-migration.mjs prepare
@@ -59,4 +60,6 @@ jobs:
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
             release-evidence/admissions-hosting-release/institutional-copy-audit.json
+            release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
+            release-evidence/admissions-hosting-release/r06-screenshots/
           if-no-files-found: error

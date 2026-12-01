@@ -197,6 +197,7 @@
     "tests/sri-raama-approved-gallery.test.mjs"
   ],
   "allowedCandidateChanges": [
+    ".github/workflows/admissions-hosting-release.yml",
     "apps/academy-public/src/AcademyHome.tsx",
     "apps/academy-public/src/InstitutionalAchievementsLink.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
@@ -205,6 +206,7 @@
     "docs/architecture/EDX_R06_COMMERCIAL_SEARCH_ACCEPTANCE.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "scripts/academy-materialized-release.mjs",
+    "scripts/academy-public-indexing.mjs",
     "scripts/academy-public-smoke.mjs",
     "scripts/academy-unified-public-smoke.mjs",
     "scripts/admissions-academic-publication.mjs",
@@ -218,8 +220,10 @@
     "scripts/verify-admissions-college-discovery.mjs",
     "scripts/verify-admissions-multibrand.mjs",
     "scripts/verify-admissions-smart-demo.mjs",
+    "scripts/verify-r06-admissions-commercial.mjs",
     "scripts/verify-sri-raama-approved-gallery.mjs",
     "scripts/verify-sri-raama-url-migration.mjs",
+    "tests/academy-public-indexing.test.mjs",
     "tests/admissions-academic-publication.test.mjs",
     "tests/admissions-college-discovery.test.mjs",
     "tests/admissions-smart-demo.test.mjs",

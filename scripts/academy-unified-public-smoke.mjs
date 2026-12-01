@@ -22,7 +22,7 @@ for(const f of manifest.files){
 }
 for(const p of ['/owner-review/','/review/academic/','/ap-eapcet/faculty/','/bitsat/','/unknown-academy-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[];
+const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[],commercialMetrics=[];
 mkdirSync(join(dir,'screenshots'),{recursive:true});
 const policy=(await fetch(origin+'/')).headers.get('content-security-policy');
 assert.ok(policy&&/(?:^|;\s*)style-src 'self'(?:;|$)/.test(policy),'Expected exact strict stylesheet CSP');
@@ -154,7 +154,9 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
-   await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
+   await verifyNav(p.id);await verifyRenderedIndex();
+   commercialMetrics.push(await page.evaluate(({engine,path})=>{const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource');return {engine,path,viewport:innerWidth,source:'same-document programme journey; timing diagnostic only',resourceCount:r.length,transferBytes:(n?.transferSize??0)+r.reduce((s,x)=>s+x.transferSize,0),mainCount:document.querySelectorAll('main').length,missingAlt:[...document.images].filter(e=>!e.hasAttribute('alt')).length,structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length};},{engine,path:p.path}));
+   await overflow(p.name);await page.setViewportSize({width:390,height:844});
    await verifyStickyHeader(page,'body > .academy-shell-fixed',engine+' '+p.id+' mobile');
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){
@@ -215,5 +217,5 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await context.close();await captureVisuals(browser,engine,expected);
  }finally{await browser.close();}
 }
-writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
+writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
 console.log('Unified public Hosting candidate: '+manifest.files.length+' hashes, '+rows.length+' viewport checks and '+journeys.length+' programme journeys passed.');
