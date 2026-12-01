@@ -17,10 +17,12 @@ export const assets=Object.freeze([
  ['neet23','sri-raama-neet-achievers-2023-brochure.webp','NEET and medical-related achievers — 2023 brochure','Historical brochure · examination year not separately confirmed',3840,2160],
  ['eapcet-panel','sri-raama-eapcet-extended-gallery.webp','EAPCET achievers — additional brochure panel','Photographed brochure · some labels unclear; year/state not confirmed',3840,2160],
 ].map(([id,file,title,note,width,height])=>Object.freeze({id,file,title,note,width,height})));
+// R06: keep institution-approved originals and their provenance, but exclude unresolved panels from visitor galleries pending confirmation.
+const withheld=new Set(['eapcet-rank','ipe25','eapcet-panel']);
 const canonical='/sri-rama/achievements/';
 const map=Object.freeze({
- '/sri-rama/':{title:'Academic achievements, across pathways',kind:'carousel',ids:['jee-rank','eapcet-rank','ipe25']},
- [canonical]:{title:'Explore the historical achievement galleries',kind:'sheet',ids:assets.map(x=>x.id)},
+ '/sri-rama/':{title:'Academic achievements, across pathways',kind:'carousel',ids:['jee-rank','engineering24','ipe24']},
+ [canonical]:{title:'Explore the historical achievement galleries',kind:'sheet',ids:assets.filter(x=>!withheld.has(x.id)).map(x=>x.id)},
  '/sri-rama/programmes/jee/':{title:'Historical engineering achievements',kind:'carousel',ids:['jee-rank','engineering24','engineering23']},
  '/sri-rama/programmes/neet/':{title:'Historical medical-related achievements',kind:'carousel',ids:['neet24','neet23']},
 });
