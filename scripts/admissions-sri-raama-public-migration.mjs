@@ -239,9 +239,9 @@ export function publicCopy(path,html){
  // R06: contextual public learning destinations, independent of admissions submission.
  const academyOrigin='https://academy.tinystepslearning.com';
  const academyLinks={
-  '/sri-rama/digital-learning/':[['/','Explore Tiny Steps Academy'],['/jee/','JEE Main'],['/jee-advanced/','JEE Advanced'],['/neet/','NEET UG'],['/tg-eapcet/','TG EAPCET'],['/ap-eapcet/','AP EAPCET'],['/classes-6-10/','School STEM']],
+  '/sri-rama/digital-learning/':[['/','Explore Tiny Steps Academy'],['/jee/','JEE Main'],['/jee-advanced/','JEE Advanced'],['/neet/','NEET UG'],['/neet/#lab','Biology Visual Lab'],['/tg-eapcet/','TG EAPCET'],['/ap-eapcet/','AP EAPCET'],['/classes-6-10/','School STEM']],
   '/sri-rama/programmes/jee/':[['/jee/','Explore JEE Main learning resources'],['/jee-advanced/','Explore JEE Advanced learning resources']],
-  '/sri-rama/programmes/neet/':[['/neet/','Explore NEET UG learning resources']],
+  '/sri-rama/programmes/neet/':[['/neet/','Explore NEET UG learning resources'],['/neet/#lab','Explore the Biology Visual Lab']],
   '/sri-rama/programmes/tg-eapcet/':[['/tg-eapcet/','Explore TG EAPCET learning resources'],['/ap-eapcet/','Explore AP EAPCET learning resources']]
  };
  if(Object.hasOwn(academyLinks,path)){
