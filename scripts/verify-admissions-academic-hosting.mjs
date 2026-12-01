@@ -17,9 +17,9 @@ const commercialHtml=p=>readFileSync(resolve(root,p.slice(1)+'index.html'),'utf8
 const institutionalHome=commercialHtml('/sri-raama/');
 assert.match(institutionalHome,/<a href="\/sri-raama\/programmes\/eapcet\/" aria-label="Explore EAPCET \(TG &amp; AP\) preparation">/);
 const academyPaths={
- '/sri-raama/digital-learning/':['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'],
+ '/sri-raama/digital-learning/':['/','/jee/','/jee-advanced/','/neet/','/neet/#lab','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'],
  '/sri-raama/programmes/jee/':['/jee/','/jee-advanced/'],
- '/sri-raama/programmes/neet/':['/neet/'],
+ '/sri-raama/programmes/neet/':['/neet/','/neet/#lab'],
  '/sri-raama/programmes/eapcet/':['/tg-eapcet/','/ap-eapcet/']
 };
 for(const [path,links] of Object.entries(academyPaths)){
