@@ -12,6 +12,25 @@ const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
 assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.productionAuthorized,false);
 assert.equal(manifest.academicPublication.mode,'AGGREGATE_ONLY');assert.equal(manifest.academicPublication.namedRecords,0);assert.equal(manifest.indexable,33);assert.equal(manifest.held,1);
+// R06: verify final production-path links and the selected result presentation.
+const commercialHtml=p=>readFileSync(resolve(root,p.slice(1)+'index.html'),'utf8');
+const institutionalHome=commercialHtml('/sri-raama/');
+assert.match(institutionalHome,/<a href="\/sri-raama\/programmes\/eapcet\/" aria-label="Explore EAPCET \(TG &amp; AP\) preparation">/);
+const academyPaths={
+ '/sri-raama/digital-learning/':['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'],
+ '/sri-raama/programmes/jee/':['/jee/','/jee-advanced/'],
+ '/sri-raama/programmes/neet/':['/neet/'],
+ '/sri-raama/programmes/eapcet/':['/tg-eapcet/','/ap-eapcet/']
+};
+for(const [path,links] of Object.entries(academyPaths)){
+ const html=commercialHtml(path),block=html.match(/<section class="content-section" id="tiny-steps-academy">[\s\S]*?<\/section>/)?.[0];
+ assert.ok(block,path+' Academy section');
+ for(const href of links)assert.ok(block.includes('href="https://academy.tinystepslearning.com'+href+'"'),path+' '+href);
+}
+for(const path of ['/sri-raama/','/sri-raama/achievements/','/sri-raama/programmes/eapcet/']){
+ const html=commercialHtml(path);
+ assert.doesNotMatch(html,/<(?:a|img)\b[^>]*(?:sri-raama-eapcet-state-rank-174|sri-raama-ipe-2025-achievers|sri-raama-eapcet-extended-gallery)\.webp/i,path+' unresolved achievement panels');
+}
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.js':'text/javascript; charset=utf-8','.ttf':'font/ttf','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
 const server=createServer((req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=resolve(root,'.'+path);assert.ok(file===root||file.startsWith(root+sep));if(statSync(file).isDirectory())file=resolve(file,'index.html');const data=readFileSync(file);res.writeHead(200,{'content-type':mime[extname(file)]??'application/octet-stream','x-content-type-options':'nosniff'});res.end(data);}catch{res.writeHead(404);res.end('Not found');}});
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
