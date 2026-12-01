@@ -129,6 +129,45 @@ const courseStory={
 };
 const svg=(kind,draw)=>'<svg class="sr-profile-art" data-art="'+esc(kind)+'"'+(['jee','neet','tg-eapcet'].includes(kind)?' data-motion-art="'+esc(kind)+'"':'')+' viewBox="0 0 320 210" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg>';
 const contactRow=(label,value)=>'<div class="sr-profile-fact"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+// R06: useful answers grounded in the existing subject guides and published pathway
+// coverage. Do not invent campus schedules, staffing, class sizes or eligibility.
+const programmeAnswers=Object.freeze({
+ mpc:[
+  'MPC combines Mathematics, Physics and Chemistry. Confirm the applicable board and subject requirements with admissions for the intended academic year.',
+  'Intermediate subject study builds the foundations used in engineering entrance preparation. Families can discuss how the chosen campus schedules coursework alongside JEE or EAPCET practice.',
+  'Worked examples, independent problems and review of misconceptions help students strengthen mathematics and science. Ask the campus about its available doubt-resolution arrangements.'
+ ],
+ bipc:[
+  'BiPC combines Biology, Physics and Chemistry. Biology includes the study of living systems; confirm the applicable practical and board requirements with admissions.',
+  'BiPC provides subject foundations relevant to NEET UG. Effective preparation combines Biology revision with numerical and conceptual practice in Physics and Chemistry.',
+  'Diagram interpretation, scientific explanations and error review are useful study methods. Confirm laboratory access and individual feedback arrangements at the chosen campus.'
+ ],
+ jee:[
+  'Sri Raama offers integrated MPC with JEE Main and Advanced preparation. They are distinct examinations with separate requirements; confirm the intended course duration and current official eligibility.',
+  'Mathematics, Physics and Chemistry are common foundations for intermediate and JEE study. Progress from concept explanations to independent problems, then more demanding mixed-topic practice.',
+  'Timed practice and analysis of incorrect answers help identify learning gaps. Ask admissions about the current mock-test schedule, feedback and faculty doubt-resolution arrangements.'
+ ],
+ neet:[
+  'NEET UG preparation involves Physics, Chemistry and Biology. The applicable syllabus and eligibility should be checked against the current official examination documents before selecting a course.',
+  'Botany and Zoology require careful conceptual recall and diagram interpretation, while Physics and Chemistry combine understanding with numerical application. A balanced study plan should include all three subjects.',
+  'Mixed practice, spaced revision and reviewing incorrect answers can help students identify gaps. Confirm the campus-specific assessment schedule and feedback arrangements with admissions.'
+ ],
+ 'tg-eapcet':[
+  'TG EAPCET and AP EAPCET are separate state examinations. Choose the relevant engineering or agriculture and pharmacy pathway, then check the official notification for the intended year.',
+  'The engineering pathway draws on Mathematics, Physics and Chemistry; agriculture and pharmacy pathways can involve Biology, Physics and Chemistry. Confirm the specific eligibility for the intended course.',
+  'Build subject fluency through topic practice and timed mixed questions. Review errors against the applicable state examination syllabus and confirm the campus assessment schedule.'
+ ],
+ mec:[
+  'MEC combines Mathematics, Economics and Commerce. Confirm the applicable board syllabus and the selected campus timetable for the intended year.',
+  'Mathematical reasoning, interpreting numerical information and real-world examples support understanding in economics and commerce. Ask the campus about available academic support.',
+  'MEC can support exploration of economics, business, finance and quantitative study. Check the admission requirements of the intended higher-education course before making a decision.'
+ ],
+ cec:[
+  'CEC combines Commerce, Economics and Civics. Confirm the applicable board requirements, subjects and timetable with the selected campus.',
+  'Students can develop written explanations, compare economic decisions and connect commerce and civics concepts to familiar examples. Confirm the board assessment format for the intended year.',
+  'CEC can support exploration of commerce, economics and social science pathways. Check the eligibility requirements for the specific higher-education course of interest.'
+ ]
+});
 function programmeExperience(html,page){
  const slug=page.programme.slug,g=guide(slug),story=courseStory[slug];
  assert.ok(g&&story&&illustrations[slug],'Unknown programme '+slug);
@@ -140,7 +179,8 @@ function programmeExperience(html,page){
  }).join('')+'</div>';
  html=replaceSectionList(html,'Subject foundations','ul',subjectCards);
  html=replaceSectionList(html,'Suggested study approach','ol','<ol class="sr-study-roadmap">'+g.approach.map((s,i)=>'<li><span aria-hidden="true">0'+(i+1)+'</span><div><strong>'+['Establish the foundations','Apply and practise','Review and improve'][i]+'</strong>'+p(s)+'</div></li>').join('')+'</ol>');
- html=replaceSectionList(html,'Questions to confirm before enrolment','ul','<div class="sr-question-list">'+g.questions.map(s=>'<details><summary>'+esc(s)+'</summary><p>Discuss this with admissions for the intended academic year and selected campus.</p></details>').join('')+'</div>');
+ const answers=programmeAnswers[slug];assert.equal(answers?.length,g.questions.length,'Programme FAQ answer coverage '+slug);
+ html=replaceSectionList(html,'Questions to confirm before enrolment','ul','<div class="sr-question-list">'+g.questions.map((question,i)=>faq(question,answers[i])).join('')+'</div>');
  return html;
 }
 function campusExperience(html,page){
