@@ -136,6 +136,11 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   assert.ok(Math.abs(heroLayout.ratio-.6)<.015&&heroLayout.topDifference<=2&&heroLayout.bottom<=heroLayout.viewport+1,engine+' unified desktop hero '+JSON.stringify(heroLayout));
   assert.equal(await page.locator('.academy-public-home .academy-programme-symbol,.academy-public-home .ecosystem-icon,.academy-public-home .tool-symbol,#available-jee-title,.academy-public-home .interactive-lab').count(),0);
   assert.equal(await page.locator('.home-learning-steps li').count(),4);
+  assert.equal(await page.locator('.premium-edition:visible,.academy-shared-edition:visible').count(),0,engine+' redundant edition strip');
+  assert.equal(await page.locator('[data-programme="school-stem"] h3').innerText(),'School STEM · Classes 6–7');
+  const scope=page.getByRole('complementary',{name:'Academic scope and validation'});assert.match(await scope.innerText(),/faculty validation vary/);assert.match(await scope.innerText(),/Classes 8–10 are planned/);
+  assert.equal(await page.locator('.academy-global-footer-grid .academy-footer-programmes a').count(),6);assert.equal(await page.locator('.academy-global-footer-grid h3').count(),1);
+  assert.equal(await page.locator('.academy-public-home aside[aria-label="Historical institutional achievements"] a').getAttribute('href'),'https://admissions.tinystepslearning.com/sri-raama/achievements/');
   await verifyDiscoveryLab(page);
   await page.setViewportSize({width:390,height:844});await verifyDiscoveryLab(page);
 
