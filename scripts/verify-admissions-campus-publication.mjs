@@ -5,7 +5,7 @@ import {campusContacts} from './admissions-public-content.mjs';
 import {publicCampusAudit} from './admissions-campus-publication.mjs';
 const dir=resolve('release-evidence/admissions-hosting-release'),read=p=>readFileSync(resolve(dir,'site',p),'utf8');
 const manifest=JSON.parse(readFileSync(resolve(dir,'manifest.json'),'utf8'));
-assert.equal(manifest.indexable,25);assert.equal(manifest.held,1);
+assert.equal(manifest.indexable,33);assert.equal(manifest.held,1);
 assert.equal(manifest.routes.filter(r=>!r.indexable)[0].path,'/sri-raama/fees/');
 const campusRows=manifest.campusReadiness;
 assert.equal(campusRows.length,6);
