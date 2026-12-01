@@ -66,7 +66,7 @@
 @media(max-width:600px){.academy-shared-header .academy-shared-top{padding:12px;gap:8px}.academy-shared-header .academy-brand-mark{width:36px;height:36px;flex-basis:36px;font-size:28px}.academy-shared-header .academy-shared-brand strong{font-size:1rem}.academy-shared-header .academy-shared-brand small{font-size:.57rem}.academy-document-header .academy-shared-cta{font-size:.8rem;padding:8px 12px}}
 
 /* One desktop shell, independent of programme-specific global header/nav/svg rules. */
-html[data-academy-shell] body>.academy-shell-fixed{position:relative;z-index:12;display:block;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;border:0;background:#0b1c35;color:#eef7ff;font:400 16px/1.4 system-ui,sans-serif;letter-spacing:normal}
+html[data-academy-shell] body>.academy-shell-fixed{position:sticky;top:0;z-index:100;display:block;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;border:0;background:#0b1c35;color:#eef7ff;font:400 16px/1.4 system-ui,sans-serif;letter-spacing:normal}
 html[data-academy-shell] .academy-shell-fixed .academy-shared-top{height:84px;min-height:84px;box-sizing:border-box;max-width:1800px;padding:16px clamp(12px,2.5vw,40px);margin:auto;flex-wrap:nowrap}
 html[data-academy-shell] .academy-shell-fixed .academy-shared-brand span{letter-spacing:normal;font:inherit;color:inherit}
 html[data-academy-shell] .academy-shell-fixed .academy-shared-brand .academy-brand-mark{font-size:34px;color:#aabfff;line-height:1;display:inline-grid}
@@ -106,3 +106,8 @@ html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar
 html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar .sidebar-note{flex-basis:100%;margin:0;padding:3px 0;border:0;color:#c6d7e9;font-size:.75rem}
 html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-sidebar .sidebar-note p{display:inline;margin:0 0 0 8px;color:inherit}
 html[data-academy-shell] body[data-academy-programme=tg-eapcet] .academy-content{width:100%;max-width:none;margin:0}
+
+/* Keep the persistent document shell in normal flow while it remains at the viewport top. */
+html[data-academy-shell]{scroll-padding-top:148px}
+@media(max-width:920px){html[data-academy-shell]{scroll-padding-top:210px}}
+@media(max-width:600px){html[data-academy-shell]{scroll-padding-top:220px}}

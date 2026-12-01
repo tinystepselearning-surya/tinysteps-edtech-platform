@@ -59,7 +59,7 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
  @supports(animation-timeline:view()){.w77-leader-profile .portrait-photo{animation:w77-portrait-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
 }
 @keyframes w77-portrait-arrival{from{transform:translateY(9px);opacity:.92}to{transform:translateY(0);opacity:1}}
-@media print{*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}.top{position:static}.hero{padding-block:24px!important}.content{padding-block:18px}.content-section{margin-bottom:24px}.w77-leader-profile{box-shadow:none;break-inside:avoid-page}.scroll-progress{display:none!important}}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}.top{position:sticky;top:0;z-index:50}.hero{padding-block:24px!important}.content{padding-block:18px}.content-section{margin-bottom:24px}.w77-leader-profile{box-shadow:none;break-inside:avoid-page}.scroll-progress{display:none!important}}
 
 /* W07.7C: premium institutional overview with rich contrast and purposeful layouts. */
 :root{--ink:#142744;--muted:#475973;--night:#102744;--night2:#153961;--violet:#bc1738;--violet-dark:#a51531;--lime:#f2d093;--surface:#f7f9fc;--line:#dbe3ee;--lavender:#ecf2fa}
@@ -392,3 +392,5 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
  .sr-search-answer nav{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
  .sr-search-answer nav a{padding:6px 0}
 }
+
+@media print{.top{position:static}}
