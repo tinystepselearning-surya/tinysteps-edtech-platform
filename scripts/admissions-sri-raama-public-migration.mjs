@@ -231,10 +231,25 @@ export function publicCopy(path,html){
  }
  // EAPCET achievements use already approved panels, no unsupported allocation by state/year.
  if(isEapcet){
-  const section='<div class="wrap content w77-extra"><section class="content-section" id="eapcet-achievements"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2>Our EAPCET achievements</h2></div><p>Celebrating our students’ entrance examination milestones.</p><div class="cards"><article><a href="/images/sri-raama/sri-raama-eapcet-state-rank-174.webp" target="_blank" rel="noopener"><img src="/images/sri-raama/sri-raama-eapcet-state-rank-174.webp" alt="Sri Raama EAPCET rank achievement" width="2560" height="1440" loading="lazy" decoding="async"></a><h3>EAPCET rank achievement</h3><p>State rank 174 · examination year and state not confirmed.</p></article><article><a href="/images/sri-raama/sri-raama-eapcet-extended-gallery.webp" target="_blank" rel="noopener"><img src="/images/sri-raama/sri-raama-eapcet-extended-gallery.webp" alt="Sri Raama EAPCET student achievements" width="3840" height="2160" loading="lazy" decoding="async"></a><h3>Celebrating our achievers</h3><p>Selected results from earlier examination years.</p></article></div><p><a href="/sri-rama/achievements/">Explore all our achievements</a></p></section></div>';
+  const section='<div class="wrap content w77-extra"><section class="content-section" id="eapcet-achievements"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2>Our academic achievements</h2></div><p>Explore Sri Raama’s students’ academic milestones and higher-education journeys.</p><p><a href="/sri-rama/achievements/">Explore all our achievements</a></p></section></div>';
   assert.equal(html.split('</main>').length,2);
   // Use existing responsive image styles through a dedicated external stylesheet.
   html=html.replace('</head>','<link rel="stylesheet" href="/images/sri-raama/eapcet-achievements.css"></head>').replace('</main>',section+'</main>');
+ }
+ // R06: contextual public learning destinations, independent of admissions submission.
+ const academyOrigin='https://academy.tinystepslearning.com';
+ const academyLinks={
+  '/sri-rama/digital-learning/':[['/','Explore Tiny Steps Academy'],['/jee/','JEE Main'],['/jee-advanced/','JEE Advanced'],['/neet/','NEET UG'],['/tg-eapcet/','TG EAPCET'],['/ap-eapcet/','AP EAPCET'],['/classes-6-10/','School STEM']],
+  '/sri-rama/programmes/jee/':[['/jee/','Explore JEE Main learning resources'],['/jee-advanced/','Explore JEE Advanced learning resources']],
+  '/sri-rama/programmes/neet/':[['/neet/','Explore NEET UG learning resources']],
+  '/sri-rama/programmes/tg-eapcet/':[['/tg-eapcet/','Explore TG EAPCET learning resources'],['/ap-eapcet/','Explore AP EAPCET learning resources']]
+ };
+ if(Object.hasOwn(academyLinks,path)){
+  const links=academyLinks[path];
+  const intro=path==='/sri-rama/digital-learning/'?'Complement classroom and existing tablet-based learning with the separate Tiny Steps Academy platform. Explore its digital subject resources, interactive learning and examination practice. Programme coverage and academic validation are described in each Academy workspace.':'Explore related independent-learning resources on Tiny Steps Academy. Review programme coverage and academic scope in the workspace.';
+  const section='<div class="wrap content w77-extra"><section class="content-section" id="tiny-steps-academy"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2>Digital learning with Tiny Steps Academy</h2></div><p>'+esc(intro)+'</p><ul>'+links.map(([href,label])=>'<li><a href="'+academyOrigin+href+'">'+esc(label)+'</a></li>').join('')+'</ul></section></div>';
+  assert.equal(html.split('</main>').length,2);
+  html=html.replace('</main>',section+'</main>');
  }
  const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>/gi,' ');
  assert.doesNotMatch(visible,/historical academic achievements|not results of Tiny Steps Academy|not Tiny Steps Academy course outcomes|guarantees of future performance|reported (?:medical )?institution destination|selected historical brochure example/i,path);
