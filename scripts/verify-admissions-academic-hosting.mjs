@@ -15,6 +15,13 @@ assert.equal(manifest.academicPublication.mode,'AGGREGATE_ONLY');assert.equal(ma
 // R06: verify final production-path links and the selected result presentation.
 const commercialHtml=p=>readFileSync(resolve(root,p.slice(1)+'index.html'),'utf8');
 const institutionalHome=commercialHtml('/sri-raama/');
+assert.equal((institutionalHome.match(/id="achievements"/g)||[]).length,1);
+assert.doesNotMatch(institutionalHome,/<div class="sr-results-band">|class="sr-brochure-link"/);
+for(const slug of ['mpc','bipc','jee','neet','eapcet','mec','cec']){
+ const html=commercialHtml('/sri-raama/programmes/'+slug+'/');
+ const faq=html.match(/<div class="sr-question-list">([\s\S]*?)<\/div>/)?.[1];assert.ok(faq,slug+' missing programme FAQ');
+ const answers=[...faq.matchAll(/<details><summary>[^<]+<\/summary><p>([^<]+)<\/p><\/details>/g)].map(m=>m[1]);assert.equal(answers.length,3,slug);assert.equal(new Set(answers).size,3,slug);assert.ok(answers.every(a=>a.length>80),slug);assert.doesNotMatch(faq,/Discuss this with admissions for the intended academic year and selected campus/);
+}
 assert.match(institutionalHome,/<a href="\/sri-raama\/programmes\/eapcet\/" aria-label="Explore EAPCET \(TG &amp; AP\) preparation">/);
 const academyPaths={
  '/sri-raama/digital-learning/':['/','/jee/','/jee-advanced/','/neet/','/neet/#lab','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'],
@@ -46,6 +53,7 @@ try{
   const page=await context.newPage();
   for(const path of manifest.academicPublication.changedRoutes){
    const response=await page.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);assert.equal(await page.locator('h1').count(),1,path);
+   if(path==='/sri-raama/'){assert.equal(await page.locator('#achievements #academic-insights').count(),1);assert.equal(await page.locator('#achievements #visual-achievements').count(),1);}
    const block=page.locator(path===primary?'#academic-data-access':'#academic-insights');assert.equal(await block.count(),1,path);assert.ok(await block.isVisible(),path);
    assert.ok(await block.getByRole('heading',{level:2}).isVisible(),path);
    const sizes=await block.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,viewport:document.documentElement.clientWidth,documentScroll:document.documentElement.scrollWidth}));
