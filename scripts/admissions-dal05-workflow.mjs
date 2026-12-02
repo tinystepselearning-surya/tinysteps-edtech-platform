@@ -20,6 +20,17 @@ function validateContent(r,asOf){
  if(r.examScope.mode==='year-specific')validateFactReferences(r.examScope.factIds,r.examScope.year,asOf);
  else requireThat(r.examScope.year===null&&Array.isArray(r.examScope.factIds)&&r.examScope.factIds.length===0,'Evergreen scope cannot carry exam facts');
 }
+// Draft saving permits incomplete text, but not malformed fields or unknown source keys.
+// All submit, approval and release transitions still call the strict content validator.
+function validateDraftContent(r){
+ const a=r.article,e=r.evidence,str=(v,n)=>typeof v==='string'&&v.length<=n;
+ requireThat(slug(a.slug)&&categories.includes(a.topic)&&str(a.title,180)&&str(a.summary,500)&&Array.isArray(a.sections)&&a.sections.length<=30&&a.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>str(v,8000))),'Invalid draft article');
+ requireThat(e&&str(e.answer,8000)&&str(e.application,8000)&&str(e.limitations,8000)&&Array.isArray(e.sourceIds)&&e.sourceIds.length<=30&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)),'Unresolved research evidence');
+ requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&str(q.q,500)&&str(q.a,8000)),'Invalid article questions');
+ const scope=r.examScope;
+ requireThat(scope&&Object.keys(scope).length===3&&Array.isArray(scope.factIds)&&scope.factIds.length<=20&&new Set(scope.factIds).size===scope.factIds.length&&scope.factIds.every(v=>str(v,100)), 'Invalid draft evidence scope');
+ requireThat((scope.mode==='evergreen'&&scope.year===null&&scope.factIds.length===0)||(scope.mode==='year-specific'&&Number.isInteger(scope.year)&&scope.year>=2000&&scope.year<=2100),'Invalid draft evidence scope');
+}
 function authorValid(r,asOf){
  const a=r.author;
  return a&&a.approved===true&&text(a.id)&&text(a.name)&&text(a.designation)&&text(a.bio)&&slug(a.slug)&&validDate(a.approvedAt)&&a.approvedAt<=asOf;
@@ -42,14 +53,15 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
  requireThat(!record.audit.length||record.audit.at(-1).date<=asOf,'Workflow date moved backwards');
  const r=clone(record),action=command?.action;
  const from=r.status;
- if(action==='edit'){
+ if(action==='edit'||action==='save-draft'){
   role(actor,'platform-admin');requireThat(['draft','changes-requested','reviewed','approved','release-ready'].includes(r.status),'Deleted articles cannot be edited');
   const patch=command.patch||{};
   requireThat(Object.keys(patch).every(k=>['title','summary','sections'].includes(k)),'Unsupported article edit');
   Object.assign(r.article,clone(patch));
   if(command.evidence!==undefined)r.evidence=clone(command.evidence);
   if(command.examScope!==undefined)r.examScope=clone(command.examScope);
-  validateContent(r,asOf);r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
+  if(action==='save-draft')validateDraftContent(r);else validateContent(r,asOf);
+  r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
  }else if(action==='assign-author'){
   role(actor,'platform-admin');requireThat(['draft','changes-requested'].includes(r.status),'Author assignment requires draft');
   r.author=clone(command.author);requireThat(authorValid(r,asOf),'Author approval required');r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';

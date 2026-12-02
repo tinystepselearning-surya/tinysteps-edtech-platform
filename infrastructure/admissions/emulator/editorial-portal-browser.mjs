@@ -29,6 +29,8 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   assert.equal(await f.locator('#newBlog').isVisible(),false);assert.equal(await f.locator('#filterLabel').isVisible(),false);
   report.steps.push('Admin and Founder routed automatically');
   await a.locator('#newBlog').click();await a.locator('#newTitle').fill('Browser fixture article');await a.locator('#newTopic').selectOption(d.topic);await a.locator('#newFounder').selectOption(founder.personId);await a.locator('#create').click();await wait(a,'status','Draft created.');
+  await a.locator('#save').click();await wait(a,'status','Changes saved.');await wait(a,'articleMeta','Draft');
+  await a.locator('#editPanel > summary').click();
   await a.locator('#summary').fill(d.summary);await a.locator('#answer').fill(e.answer);
   for(const [h,t] of d.sections){await a.locator('#addSection').click();await a.locator('#sections .entry').last().locator('input').fill(h);await a.locator('#sections .entry').last().locator('textarea').fill(t);}
   await a.getByText('Research and additional guidance',{exact:true}).click();await a.locator('#application').fill(e.application);await a.locator('#limitations').fill(e.limitations);

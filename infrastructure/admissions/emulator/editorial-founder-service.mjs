@@ -174,10 +174,11 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    },true,'platform-admin');
   },
   async adminCommand(token,input){
-   const fields={edit:['patch','evidence','examScope'],submit:['confirmEvidence'],'approve-on-behalf':['confirmFounderConsent','confirmEvidence','note'],delete:['confirmDelete'],'prepare-release':[]};
+   const fields={edit:['patch','evidence','examScope'],'save-draft':['patch','evidence','examScope'],'assign-author':['founderId'],submit:['confirmEvidence'],'approve-on-behalf':['confirmFounderConsent','confirmEvidence','note'],delete:['confirmDelete'],'prepare-release':[]};
    const action=input?.action;
    need(Object.hasOwn(fields,action)&&exact(input,['articleId','expectedVersion','action',...fields[action]])&&uuid(input.articleId)&&version(input.expectedVersion));
-   if(action==='edit')boundedEdit(input);
+   if(action==='edit'||action==='save-draft')boundedEdit(input);
+   if(action==='assign-author')need(uuid(input.founderId));
    if(action==='submit')need(input.confirmEvidence===true);
    if(action==='approve-on-behalf')need(input.confirmFounderConsent===true&&input.confirmEvidence===true&&typeof input.note==='string'&&input.note.length<=1000);
    if(action==='delete')need(input.confirmDelete===true);
@@ -189,10 +190,13 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
     }
     const command={action};
-    for(const key of fields[action])command[key]=structuredClone(input[key]);
+    if(action==='assign-author'){
+     need(['draft','changes-requested'].includes(x.status)&&input.founderId!==x.assignedFounderId);
+     command.author=await authorFor(tx,g,input.founderId,now,asOf);
+    }else for(const key of fields[action])command[key]=structuredClone(input[key]);
     if(action==='submit')command.note='Admin reviewed content and evidence';
     const next=transition(x.record,command,{id:g.personId,role:g.role},{expectedVersion:input.expectedVersion,asOf});
-    return persist(tx,g,x,next,now);
+    return persist(tx,g,action==='assign-author'?{...x,assignedFounderId:input.founderId}:x,next,now);
    },false,'platform-admin');
   },
   async list(token,{limit=20,after=null}={}){

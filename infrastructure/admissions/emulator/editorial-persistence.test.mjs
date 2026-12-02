@@ -42,7 +42,13 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const list=await service.adminList(admin.token,{status:'draft'});assert.equal(list.items.length,1);assert.equal(list.items[0].articleId,created.articleId);
   const edit={action:'edit',patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}};
   const command=(r,c,t=admin.token)=>service.adminCommand(t,{articleId:r.articleId,expectedVersion:r.version,...c});
-  const edited=await command(created,edit);assert.equal(edited.status,'draft');
+  const partial=await command(created,{action:'save-draft',patch:{title:'Work in progress',summary:'',sections:[['','']]},evidence:{answer:'',application:'',limitations:'',sourceIds:[],questions:[{q:'',a:''}]},examScope:{mode:'evergreen',year:null,factIds:[]}});
+  assert.equal(partial.status,'draft');await assert.rejects(command(partial,{action:'submit',confirmEvidence:true}));
+  await assert.rejects(command(partial,{action:'assign-author',founderId:other.personId}));
+  const reassigned=await command(partial,{action:'assign-author',founderId:peer.personId});
+  assert.equal((await service.adminDetail(admin.token,reassigned.articleId)).author.id,peer.personId);
+  const restored=await command(reassigned,{action:'assign-author',founderId:founder.personId});
+  const edited=await command(restored,edit);assert.equal(edited.status,'draft');
   const raw=(await db.doc(collections.articles+'/'+created.articleId).get()).data();assert.equal(typeof raw.recordJson,'string');assert.ok(!Object.hasOwn(raw,'record'));
   assert.deepEqual((await service.adminDetail(admin.token,created.articleId)).sections,d.sections);
   const submitted=await command(edited,{action:'submit',confirmEvidence:true});assert.equal(submitted.status,'reviewed');
