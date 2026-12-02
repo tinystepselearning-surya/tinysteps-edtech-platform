@@ -66,7 +66,7 @@ jobs:
           printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/checkout@v4
         with:
-          ref: 68362f7c4ffe9e59ecc39ba0246480a97681911b
+          ref: 192a11a31f9db45daecb1117592ac2a94e7e01b1
           path: admin
           persist-credentials: false
       - uses: actions/setup-node@v4

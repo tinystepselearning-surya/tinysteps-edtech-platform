@@ -54,8 +54,10 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const scheduledQueue=await call('crm-pipeline',{...base,...taskQueue});
  assert.equal(scheduledQueue.countsArePageOnly,true);assert.equal(scheduledQueue.productionAuthorized,false);assert.equal(scheduledQueue.grantRevision,1);
  assert.ok(scheduledQueue.records.some(x=>x.taskId===task.taskId&&x.admissionCaseId===ac.admissionCaseId&&x.counsellorId===counsellor.counsellorId&&x.communicationSent===false));
- await call('crm-pipeline',{...otherBase,...taskQueue,after:task.taskId},403);
- await call('crm-pipeline',{...base,...taskQueue,taskState:'completed',after:task.taskId},403);
+ const boundary=scheduledQueue.records.find(x=>x.taskId===task.taskId),taskCursor={taskId:boundary.taskId,dueAt:boundary.dueAt,revision:boundary.revision};
+ await call('crm-pipeline',{...otherBase,...taskQueue,after:taskCursor},403);
+ await call('crm-pipeline',{...base,...taskQueue,taskState:'completed',after:taskCursor},403);
+ await call('crm-pipeline',{...base,...taskQueue,after:{...taskCursor,revision:taskCursor.revision+1}},403);
  await call('crm-transition',op(3,{destination:'closed-review',reason:'sample-withdrawn'}),403);
  await call('crm-transition',op(3,{destination:'recommendation-review',reason:'counselling-reviewed'}),403);
  const later=new Date(Date.parse(dueAt)+86400000).toISOString(),reschedule=op(3,{taskId:task.taskId,expectedTaskRevision:1,dueAt:later});
@@ -107,5 +109,5 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,scopedFollowupQueueVerified:true,counsellorAllocationFilterVerified:true,heldApplicationDraftVerified:true,applicationInformationReviewVerified:true,applicationRevisionHistoryVerified:true,applicationWithdrawalVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,existingCaseLookupVerified:true,eligibilityRevisionFenceVerified:true,taskCursorBindingVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,scopedFollowupQueueVerified:true,counsellorAllocationFilterVerified:true,heldApplicationDraftVerified:true,applicationInformationReviewVerified:true,applicationRevisionHistoryVerified:true,applicationWithdrawalVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }
