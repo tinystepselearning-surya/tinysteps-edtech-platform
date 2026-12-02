@@ -44,3 +44,6 @@ Score = 3 × non-provisional programme references + 2 × interaction rating (2 o
 ## Proposed next implementation
 
 Start with induction, AC resonance, fluid flow, gas processes and photoelectric effect (shared Physics). Reserve subsequent dedicated batches for Mathematics, Chemistry and NEET Biology. Do not alter release visibility, add assessment scores, or count candidate links as implemented coverage.
+
+## 08E implementation update
+Five proposed Physics lab IDs are now implemented in the preview candidate: `induction`, `ac-resonance`, `fluid-flow`, `gas-processes`, `photoelectric`. Keep the original 24-entry backlog as planning history; pending acceptance, not release completion. Remaining 19 candidates include the dedicated Mathematics, Chemistry and Biology streams plus wave interference and diode work.
