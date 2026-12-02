@@ -208,8 +208,8 @@ html[data-academy-shell] .cf-hero .cf-subjects span{background:#203e55;color:#e7
 html[data-academy-shell] .cf-experience{min-width:0;background:#0d2135;border:1px solid #436176;border-radius:16px;padding:clamp(14px,2vw,24px);color:var(--cf-accent)}
 html[data-academy-shell] .cf-visual-label{font-size:.72rem;letter-spacing:.12em;font-weight:700;margin:0!important;color:var(--cf-accent)!important}
 html[data-academy-shell] .cf-motif{display:block;width:100%;max-height:230px;margin:auto;color:var(--cf-accent,#80e1ed)}
-html[data-academy-shell] .cf-orbit{transform-origin:160px 100px;animation:cf-orbit-spin 28s linear infinite}
-html[data-academy-shell] .cf-nucleus{transform-origin:center;transform-box:fill-box;animation:cf-pulse 4s ease-in-out infinite}
+html[data-academy-shell] .cf-orbit{transform-origin:160px 100px;animation:cf-orbit-spin 5s ease-out 1}
+html[data-academy-shell] .cf-nucleus{transform-origin:center;transform-box:fill-box;animation:cf-pulse 4s ease-in-out 1}
 @keyframes cf-orbit-spin{to{transform:rotate(360deg)}}
 @keyframes cf-pulse{50%{opacity:.65;transform:scale(1.08)}}
 html[data-academy-shell] .cf-visual-title{color:var(--cf-accent)!important;font-weight:750;font-size:1.05rem;margin:0 0 10px}

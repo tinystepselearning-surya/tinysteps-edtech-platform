@@ -1,0 +1,16 @@
+{
+  "functions": [
+    {
+      "source": "infrastructure/admissions/public-enquiry/functions",
+      "codebase": "admissions-public-enquiry",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        ".env*"
+      ]
+    }
+  ]
+}

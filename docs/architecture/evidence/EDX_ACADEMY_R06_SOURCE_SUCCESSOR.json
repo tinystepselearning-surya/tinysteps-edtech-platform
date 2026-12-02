@@ -216,10 +216,19 @@
   "allowedCandidateChanges": [
     "docs/architecture/EDX_CF_R11_ONLINE_COMMERCIAL_LAUNCH.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
+    "firebase.admissions-public-enquiry.candidate.json",
+    "infrastructure/admissions/public-enquiry/functions/contract.mjs",
+    "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",
+    "infrastructure/admissions/public-enquiry/functions/handler.mjs",
+    "infrastructure/admissions/public-enquiry/functions/index.mjs",
+    "infrastructure/admissions/public-enquiry/functions/package-lock.json",
+    "infrastructure/admissions/public-enquiry/functions/package.json",
     "packages/academy/site/online-coaching-routes.mjs",
+    "packages/academy/site/online-enquiry-form.mjs",
     "packages/design-system/academy-programme-navigation.css",
     "scripts/academy-unified-public-smoke.mjs",
-    "tests/academy-online-coaching.test.mjs"
+    "tests/academy-online-coaching.test.mjs",
+    "tests/admissions-public-online-enquiry.test.mjs"
   ],
   "publicationAuthorized": false,
   "deployAuthorized": false
