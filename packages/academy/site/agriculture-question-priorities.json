@@ -1,0 +1,354 @@
+{
+  "version": "R03",
+  "selectionDate": "2026-12-03",
+  "referenceCycle": 2026,
+  "measuredSearchDemand": false,
+  "independentFacultyApproved": false,
+  "selectionBasis": "Historical chapter registry and existing revision/editorial content; curated study priorities, not search-volume or examination-frequency rankings",
+  "groups": [
+    {
+      "programme": "TG EAPCET",
+      "subject": "botany",
+      "rows": [
+        {
+          "chapterId": "tg-botany-01",
+          "concept": "Plant life cycles",
+          "query": "tg eapcet botany alternation of generations moss fern",
+          "question": "Which generation is dominant in a typical moss?",
+          "answer": "The haploid gametophyte.",
+          "explanation": "The conspicuous moss plant produces gametes; its attached diploid sporophyte produces spores by meiosis."
+        },
+        {
+          "chapterId": "tg-botany-02",
+          "concept": "Root and stem modifications",
+          "query": "tg eapcet botany potato stem sweet potato root",
+          "question": "Why is a potato tuber a modified stem rather than a root?",
+          "answer": "Its eyes are buds associated with stem nodes.",
+          "explanation": "A sweet potato is a storage root; the diagnostic features, not the underground position, distinguish them."
+        },
+        {
+          "chapterId": "tg-plant-reproduction",
+          "concept": "Double fertilisation",
+          "query": "tg eapcet botany double fertilisation angiosperms",
+          "question": "What two fusion events occur in double fertilisation?",
+          "answer": "Syngamy and triple fusion.",
+          "explanation": "One sperm fuses with the egg to form the zygote; the other fuses with the central cell's polar nuclei to form the typically triploid primary endosperm nucleus."
+        },
+        {
+          "chapterId": "tg-botany-04",
+          "concept": "Floral classification",
+          "query": "tg eapcet botany floral characters plant families",
+          "question": "Why can a single floral character be insufficient to identify a plant family?",
+          "answer": "Different families may share that character.",
+          "explanation": "Compare symmetry, petal arrangement, stamens and ovary characters together rather than identifying from one similarity."
+        },
+        {
+          "chapterId": "tg-botany-05",
+          "concept": "Cell division",
+          "query": "tg eapcet botany meiosis crossing over prophase i",
+          "question": "Between which chromatids does ordinary meiotic crossing over occur?",
+          "answer": "Non-sister chromatids of homologous chromosomes.",
+          "explanation": "During prophase I, exchange of corresponding DNA segments generates new combinations of alleles."
+        },
+        {
+          "chapterId": "tg-botany-06",
+          "concept": "Secondary growth",
+          "query": "tg eapcet botany vascular cambium secondary growth",
+          "question": "Which meristem produces secondary xylem and phloem?",
+          "answer": "Vascular cambium.",
+          "explanation": "It typically produces secondary xylem inward and secondary phloem outward, increasing stem or root girth."
+        },
+        {
+          "chapterId": "tg-botany-08",
+          "concept": "C4 photosynthesis",
+          "query": "tg eapcet botany c4 plants photorespiration",
+          "question": "How does concentrating carbon dioxide near Rubisco reduce photorespiration?",
+          "answer": "It favours Rubisco's carboxylation reaction over oxygenation.",
+          "explanation": "In typical C4 plants initial carbon fixation and release of carbon dioxide in bundle-sheath cells raise local CO₂ concentration."
+        },
+        {
+          "chapterId": "tg-botany-10",
+          "concept": "Incomplete dominance",
+          "query": "tg eapcet botany incomplete dominance phenotype ratio",
+          "question": "Two pink snapdragons are crossed. What phenotypic ratio is expected under simple incomplete dominance?",
+          "answer": "1 red : 2 pink : 1 white.",
+          "explanation": "Each heterozygote produces both allele types equally. The three genotypes have three distinguishable phenotypes."
+        },
+        {
+          "chapterId": "tg-botany-11",
+          "concept": "DNA replication",
+          "query": "tg eapcet botany semiconservative dna replication",
+          "question": "After one round of semiconservative replication, what strands are in each daughter DNA molecule?",
+          "answer": "One parental strand and one newly made strand.",
+          "explanation": "Each original strand acts as a template for a complementary new strand."
+        },
+        {
+          "chapterId": "tg-botany-12",
+          "concept": "DNA electrophoresis",
+          "query": "tg eapcet botany gel electrophoresis dna fragment size",
+          "question": "Why do smaller linear DNA fragments usually travel farther through an agarose gel?",
+          "answer": "They move more readily through the gel matrix.",
+          "explanation": "DNA migrates toward the positive electrode; for comparable linear fragments, smaller lengths generally move faster under the same conditions."
+        }
+      ]
+    },
+    {
+      "programme": "TG EAPCET",
+      "subject": "zoology",
+      "rows": [
+        {
+          "chapterId": "tg-zoology-02",
+          "concept": "Animal tissues",
+          "query": "tg eapcet zoology squamous epithelium gas exchange",
+          "question": "Why is thin squamous epithelium suited to respiratory exchange?",
+          "answer": "It provides a short diffusion distance.",
+          "explanation": "A thin barrier reduces the path gases cross between alveolar air and blood."
+        },
+        {
+          "chapterId": "tg-zoology-03",
+          "concept": "Earthworm respiration",
+          "query": "tg eapcet zoology earthworm cutaneous respiration",
+          "question": "Why must an earthworm's respiratory surface remain moist?",
+          "answer": "Gases must dissolve at the surface before diffusion.",
+          "explanation": "Oxygen crosses the moist body surface into the circulatory system, while carbon dioxide moves in the opposite direction."
+        },
+        {
+          "chapterId": "tg-zoology-04",
+          "concept": "Chordate features",
+          "query": "tg eapcet zoology dorsal hollow nerve cord chordates",
+          "question": "How does the typical chordate nerve cord differ from an annelid nerve cord?",
+          "answer": "The chordate cord is dorsal and hollow; the typical annelid cord is ventral and solid.",
+          "explanation": "These positional and structural characters help distinguish body organisation."
+        },
+        {
+          "chapterId": "tg-zoology-05",
+          "concept": "Protozoan movement",
+          "query": "tg eapcet zoology amoeba pseudopodia phagocytosis",
+          "question": "How can Amoeba use the same structures for locomotion and feeding?",
+          "answer": "Pseudopodia extend and can enclose food particles.",
+          "explanation": "Changes in cell shape support crawling and surround food to form a food vacuole."
+        },
+        {
+          "chapterId": "tg-zoology-07",
+          "concept": "Cockroach respiration",
+          "query": "tg eapcet zoology cockroach tracheal respiration spiracles",
+          "question": "What route does air take from the exterior to tissues in a cockroach?",
+          "answer": "Spiracles, tracheae and fine tracheoles.",
+          "explanation": "The tracheal system delivers gases close to cells; haemolymph is not the main oxygen carrier."
+        },
+        {
+          "chapterId": "tg-zoology-09",
+          "concept": "Intestinal absorption",
+          "query": "tg eapcet zoology villi microvilli absorption",
+          "question": "Why are microvilli present on absorptive intestinal epithelial cells?",
+          "answer": "They increase the available surface area for absorption.",
+          "explanation": "Villi and cellular microvilli enlarge the interface where digested nutrients are transported."
+        },
+        {
+          "chapterId": "tg-circulation",
+          "concept": "Cardiac output",
+          "query": "tg eapcet zoology cardiac output calculation",
+          "question": "A heart beats 72 times per minute with a stroke volume of 70 mL. What is cardiac output?",
+          "answer": "5.04 L per minute.",
+          "explanation": "Multiply 72 × 70 = 5040 mL per minute and convert millilitres to litres."
+        },
+        {
+          "chapterId": "tg-zoology-11",
+          "concept": "Muscle contraction",
+          "query": "tg eapcet zoology sliding filament sarcomere",
+          "question": "Does the A band shorten when a skeletal muscle sarcomere contracts?",
+          "answer": "No; its length stays approximately constant.",
+          "explanation": "The A band corresponds to thick filament length. Thin filaments slide inward, decreasing the I band and H zone."
+        },
+        {
+          "chapterId": "tg-zoology-12",
+          "concept": "Immunity",
+          "query": "tg eapcet zoology active passive immunity vaccination",
+          "question": "Why is passive immunity usually faster but less durable than active immunity?",
+          "answer": "Preformed antibodies act immediately but do not normally establish the recipient's own immune memory.",
+          "explanation": "Active immune responses take time to develop and can produce memory cells."
+        },
+        {
+          "chapterId": "tg-zoology-14",
+          "concept": "X-linked inheritance",
+          "query": "tg eapcet zoology x linked recessive inheritance",
+          "question": "For a carrier mother and unaffected father, what fraction of sons are expected to inherit an X-linked recessive disorder under a simple fully penetrant model?",
+          "answer": "One half.",
+          "explanation": "Each son receives the father's Y and one of the mother's two X chromosomes; half are expected to receive the affected allele."
+        }
+      ]
+    },
+    {
+      "programme": "AP EAPCET",
+      "subject": "botany",
+      "rows": [
+        {
+          "chapterId": "ap26-botany-diversity",
+          "concept": "Alternation of generations",
+          "query": "ap eapcet botany fern sporophyte gametophyte",
+          "question": "Is the familiar leafy fern plant haploid or diploid?",
+          "answer": "Diploid.",
+          "explanation": "The visible fern is the sporophyte. It produces haploid spores by meiosis; spores grow into gametophytes."
+        },
+        {
+          "chapterId": "ap26-botany-morphology",
+          "concept": "Stem identification",
+          "query": "ap eapcet botany nodes internodes modified stems",
+          "question": "Which structural feature distinguishes a typical stem from a root?",
+          "answer": "Nodes bearing leaves or buds.",
+          "explanation": "Internodes separate successive nodes; ordinary roots do not have this stem arrangement."
+        },
+        {
+          "chapterId": "ap26-botany-plant-reproduction",
+          "concept": "Endosperm formation",
+          "query": "ap eapcet botany triploid endosperm triple fusion",
+          "question": "Why is the primary endosperm nucleus typically triploid in flowering plants?",
+          "answer": "A haploid sperm nucleus fuses with two haploid polar nuclei.",
+          "explanation": "The combined chromosome sets give 3n in the typical angiosperm embryo-sac model."
+        },
+        {
+          "chapterId": "ap26-botany-cell",
+          "concept": "Chromosome count",
+          "query": "ap eapcet botany mitosis dna content chromosome number",
+          "question": "A diploid cell has 12 chromosomes before S phase. How many chromosomes are counted by centromeres immediately after DNA replication?",
+          "answer": "12 chromosomes.",
+          "explanation": "DNA content doubles and each chromosome has two sister chromatids; chromosome number does not double until sister chromatids separate."
+        },
+        {
+          "chapterId": "ap26-botany-anatomy",
+          "concept": "Transport tissues",
+          "query": "ap eapcet botany xylem phloem source sink",
+          "question": "Can phloem transport assimilates downward from a leaf?",
+          "answer": "Yes, if the destination is a sink below the leaf.",
+          "explanation": "Phloem transport follows source-to-sink relationships, not a universally upward or downward direction."
+        },
+        {
+          "chapterId": "ap26-botany-physiology",
+          "concept": "Water potential",
+          "query": "ap eapcet botany water potential osmosis calculation",
+          "question": "A cell has solute potential −0.8 MPa and pressure potential +0.3 MPa. What is its water potential?",
+          "answer": "−0.5 MPa.",
+          "explanation": "Using the simple model Ψw = Ψs + Ψp gives −0.8 + 0.3 = −0.5 MPa."
+        },
+        {
+          "chapterId": "ap26-botany-microbiology",
+          "concept": "Bacterial gene transfer",
+          "query": "ap eapcet botany transformation transduction conjugation",
+          "question": "Which horizontal gene-transfer mechanism uses a bacteriophage?",
+          "answer": "Transduction.",
+          "explanation": "A phage transfers bacterial DNA. Transformation instead takes up free DNA, while conjugation uses cell-to-cell contact."
+        },
+        {
+          "chapterId": "ap26-botany-inheritance",
+          "concept": "Mendelian genetics",
+          "query": "ap eapcet botany monohybrid cross genotype ratio",
+          "question": "In a simple Aa × Aa cross, what probability does an offspring have of being heterozygous?",
+          "answer": "One half.",
+          "explanation": "The possible combinations AA, Aa, aA and aa include two heterozygous outcomes."
+        },
+        {
+          "chapterId": "ap26-botany-molecular",
+          "concept": "Gene expression",
+          "query": "ap eapcet botany transcription translation ribosome",
+          "question": "Which cellular process uses an mRNA sequence to assemble a polypeptide?",
+          "answer": "Translation.",
+          "explanation": "Ribosomes read mRNA codons and tRNAs supply corresponding amino acids; transcription instead makes RNA from DNA."
+        },
+        {
+          "chapterId": "ap26-botany-biotech",
+          "concept": "Recombinant DNA",
+          "query": "ap eapcet botany restriction enzymes dna ligase",
+          "question": "What is the difference between a restriction enzyme and DNA ligase in cloning?",
+          "answer": "Restriction enzymes cut DNA at recognised sites; ligase joins DNA backbone breaks.",
+          "explanation": "Compatible DNA ends can be joined through phosphodiester-bond formation, enabling construction of a recombinant molecule."
+        }
+      ]
+    },
+    {
+      "programme": "AP EAPCET",
+      "subject": "zoology",
+      "rows": [
+        {
+          "chapterId": "ap26-zoology-structure",
+          "concept": "Body cavities",
+          "query": "ap eapcet zoology true coelom pseudocoelom",
+          "question": "What distinguishes a true coelom from a pseudocoelom?",
+          "answer": "A true coelom is completely lined by mesoderm.",
+          "explanation": "A pseudocoelom lacks a complete mesodermal lining; the digestive lumen is not the coelom."
+        },
+        {
+          "chapterId": "ap26-zoology-invertebrates",
+          "concept": "Echinoderm symmetry",
+          "query": "ap eapcet zoology echinoderm larval adult symmetry",
+          "question": "How does symmetry typically change from echinoderm larva to adult?",
+          "answer": "Bilateral larval symmetry changes to typically pentaradial adult symmetry.",
+          "explanation": "The adult organisation differs from the larval body plan; both stages belong to the same group."
+        },
+        {
+          "chapterId": "ap26-zoology-protozoa",
+          "concept": "Protozoan reproduction",
+          "query": "ap eapcet zoology paramecium conjugation",
+          "question": "Why does Paramecium conjugation not immediately increase the number of individuals?",
+          "answer": "Two individuals exchange genetic material rather than dividing during conjugation.",
+          "explanation": "Genetic recombination occurs; subsequent binary fission can increase population size."
+        },
+        {
+          "chapterId": "ap26-zoology-cockroach",
+          "concept": "Excretory organs",
+          "query": "ap eapcet zoology malpighian tubules cockroach",
+          "question": "What is the main excretory role of Malpighian tubules in cockroach?",
+          "answer": "Removal of nitrogenous waste from haemolymph into the gut.",
+          "explanation": "Water and useful solutes can be recovered through associated hindgut processes, supporting water conservation."
+        },
+        {
+          "chapterId": "ap26-zoology-physiology-1",
+          "concept": "Fat digestion",
+          "query": "ap eapcet zoology bile salts pancreatic lipase",
+          "question": "Does bile itself hydrolyse triglycerides into digestion products?",
+          "answer": "No. Bile salts emulsify fats; lipase hydrolyses triglycerides.",
+          "explanation": "Emulsification increases the interface available for lipase action but is not enzymatic hydrolysis."
+        },
+        {
+          "chapterId": "ap26-zoology-physiology-2",
+          "concept": "Circulatory calculations",
+          "query": "ap eapcet zoology stroke volume cardiac output",
+          "question": "Cardiac output is 4.8 L/min at 80 beats/min. What is stroke volume?",
+          "answer": "60 mL per beat.",
+          "explanation": "Convert 4.8 L to 4800 mL and divide by 80 beats per minute."
+        },
+        {
+          "chapterId": "ap26-zoology-physiology-3",
+          "concept": "Neural signalling",
+          "query": "ap eapcet zoology neuron depolarisation sodium ions",
+          "question": "Which ion movement usually drives the rapid depolarisation phase of a neuronal action potential?",
+          "answer": "Sodium ions enter through voltage-gated channels.",
+          "explanation": "Inward positive current makes the membrane potential less negative; potassium efflux contributes to repolarisation."
+        },
+        {
+          "chapterId": "ap26-zoology-physiology-4",
+          "concept": "Hormonal regulation",
+          "query": "ap eapcet zoology insulin blood glucose regulation",
+          "question": "How does insulin help lower elevated blood glucose?",
+          "answer": "It promotes glucose uptake in insulin-responsive tissues and storage of glucose.",
+          "explanation": "Insulin also reduces hepatic glucose output, helping restore blood glucose toward its regulated range."
+        },
+        {
+          "chapterId": "ap26-zoology-evolution",
+          "concept": "Hardy–Weinberg equilibrium",
+          "query": "ap eapcet zoology hardy weinberg heterozygote calculation",
+          "question": "If p = 0.7 and q = 0.3 at a two-allele locus in Hardy–Weinberg equilibrium, what is the expected heterozygote frequency?",
+          "answer": "0.42 or 42%.",
+          "explanation": "Apply 2pq = 2 × 0.7 × 0.3. The result assumes the equilibrium model's conditions."
+        },
+        {
+          "chapterId": "ap26-zoology-applied",
+          "concept": "PCR",
+          "query": "ap eapcet zoology pcr primers dna amplification",
+          "question": "What determines which region of DNA is amplified in ordinary PCR?",
+          "answer": "The primer pair that binds flanking sequences on complementary strands.",
+          "explanation": "Repeated denaturation, annealing and extension amplify the targeted region between the primer sites."
+        }
+      ]
+    }
+  ]
+}
