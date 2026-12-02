@@ -71,6 +71,37 @@ jobs:
             release-evidence/ilp-academy-baseline.json
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
+      - name: Student question coverage and selection evidence
+        run: node --test tests/student-question-standard.test.mjs
+      - name: Compose and validate full-learning public candidate
+        run: node scripts/build-academy-full-learning-public.mjs
+      - name: Verify full-learning public Hosting (no deployment)
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-full-learning-public/firebase.unified-emulator.json "node scripts/academy-full-learning-public-smoke.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-full-learning-public-verification
+          path: |
+            release-evidence/academy-full-learning-public/manifest.json
+            release-evidence/academy-full-learning-public/search-report.json
+            release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
+          if-no-files-found: ignore
+      - name: Package full-learning public candidate
+        if: success()
+        run: tar -czf release-evidence/academy-full-learning-public.tar.gz -C release-evidence/academy-full-learning-public site firebase.unified-public.json manifest.json full-learning-hosting-verification.json search-report.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: academy-full-learning-public-candidate
+          path: release-evidence/academy-full-learning-public.tar.gz
+          if-no-files-found: error
+          retention-days: 7
       - name: Package verified student candidate
         if: success()
         run: tar -czf release-evidence/academy-unified-public.tar.gz -C release-evidence/academy-unified-public site firebase.unified-public.json manifest.json hosting-verification.json

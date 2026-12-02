@@ -11,6 +11,18 @@ Applies to every future Academy and Admissions increment, whether created by a d
 5. Run exact-head CI, compare against latest main, preserve all parallel changes, review artifact hashes, route counts, content and browser evidence. The shared search acceptance is executed by both Hosting workflows and applies to final artifacts. Broad source-path triggers include shared packages, content, infrastructure, scripts and tests. A new or renamed release workflow must preserve the shared gate.
 6. Only an owner-approved exact production artifact may be deployed; verify correct Firebase target and live HTTP 200, sitemap/robots hashes, canonical and index restrictions. Run owner-local post-deployment search audit and approved IndexNow invocation. Retain per-host accepted notification baselines and inspect Google/Bing webmaster processing. Sitemap discovery and accepted IndexNow notification do not guarantee indexation, rankings or AI citations.
 
+## Top 10 student question and learning challenge standard
+
+Owner requirement (2026-12-02). Applies prospectively to all new and substantively revised public commercial pages, course/programme pages, student/family enquiry and landing pages, subject/chapter pages, study labs, and academic blogs in Academy and Admissions. Existing pages should be inventoried and backfilled in prioritised batches, not bulk-published with duplicated FAQs. For narrow-intent pages, integrate a relevant parent-page question set or document why a smaller contextual subset is better; keep all ten covered by the linked learning journey. Do not put a long FAQ inside the enquiry form or interrupt submission.
+
+**Discovery:** identify ten distinct questions or concept difficulties relevant to the page audience, age/grade, subject and intent. Use available Search Console query impressions/clicks, keyword demand (market, period, source), real learner doubts or common misconceptions, official exam/syllabus evidence where applicable, and competitive content-gap research. Record the query, source/date, selection rationale and confidence; distinguish measured demand from pedagogical priority. If search metrics are unavailable, explicitly label the selection as an academic-priority hypothesis and plan re-ranking once data exists. Never fabricate search volumes, ranking or faculty approval.
+
+**Content:** give an immediate understandable answer followed by concept-first explanation, examples and worked solutions when useful, plus contextual links to actual canonical lessons, simulations, flashcards, practice, assessments or revision resources appropriate to the question. Do not imply a linked tool supports a specific activity unless verified. Prefer meaningful original learning value over keyword repetition, generic commercial FAQs or superficial duplication. No requirement to use every resource type for every question. Keep academic limitations and exam-year provenance truthful.
+
+**Discovery to learning:** render core questions and answers in accessible crawlable HTML on eligible discovery pages; use canonical links and unique metadata. Route learners to the best actual resource, and offer an optional, non-obstructive enquiry path. Keep private data and restricted content out of discovery and analytics. Avoid duplicate or thin per-question routes and unsupported structured-data or search-ranking claims.
+
+**Acceptance evidence:** PRs must list impacted page(s), ten selected questions (or documented scoped exception with canonical linked coverage), basis and date of selection, coverage/target resources, missing or deferred resource formats, factual checks and follow-up measurement. Automated checks should verify structured records, uniqueness, static HTML coverage and actual links when practical; automated checks cannot establish true search demand, explanatory quality or academic accuracy. Existing search, security and release checks remain intact. Review query and engagement evidence periodically; refresh priorities without automatically changing indexed URLs.
+
 ## Acceptance matrix
 
 | Control | Enforcement |
@@ -23,6 +35,7 @@ Applies to every future Academy and Admissions increment, whether created by a d
 | Duplicate normalized title/description and missing structured data | Report for human review; no silent publication of unresolved newly introduced issues |
 | JSON-LD syntax when present | Blocking structural check; semantic truth and relevance require review |
 | AEO/GEO, academic quality, source accuracy, content intent and internal links | Review evidence plus existing programme-specific gates; not automatically proven by markup |
+| Top 10 student questions / learning challenges | Required page-specific coverage and evidence for applicable changes; structural CI where implemented; documented scope exceptions; demand and quality require review |
 | Mobile, accessibility, security and performance | Existing applicable browser and security gates plus manual review; do not claim unmeasured compliance |
 | Training crawlers (GPTBot, ClaudeBot, Google-Extended etc.) | Preserve current policy; separate owner decision required |
 | Live crawler access | Verify actual production responses; robots simulation alone does not establish bot-IP/WAF reachability |

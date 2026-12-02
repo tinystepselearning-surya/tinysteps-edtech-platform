@@ -1,0 +1,46 @@
+// Owner-authorized provisional learning release. Extend only the verified unified
+// candidate. Never mutate the legacy artifact, preview guards, Firebase rules or live state.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,cpSync,readdirSync,lstatSync,existsSync} from 'node:fs';
+import {resolve,join,relative,sep} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {build} from 'vite';
+import {verifyManifestFiles,validateArtifact} from './search-release.mjs';
+import {publishStudentPage,verifyIndexablePage,publicOrigin} from './academy-public-indexing.mjs';
+import {ilpPublicRoute,ilpNavLink} from '../packages/academy/site/ilp-public-route.mjs';
+import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
+const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
+assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
+const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha256').update(b).digest('hex');
+const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),old=json(join(baseline,'manifest.json')),accept=json(join(baseline,'ilp-release-acceptance.json'));
+assert.equal(accept.sourceHead,head);assert.equal(accept.automatedEvidenceAccepted,true);assert.equal(accept.deployAuthorized,false);assert.equal(old.routes,786);assert.equal(old.indexable,786);
+auditPublicArtifact(old,join(baseline,'site'),head);
+const inventory=auditAcademicInventory();assert.equal(inventory.distinctModules,76);assert.equal(inventory.slots,825);assert.equal(inventory.facultyApproved,0);
+mkdirSync(out,{recursive:true});cpSync(join(baseline,'site'),site,{recursive:true});
+for(const file of ['firebase.unified-public.json','firebase.unified-emulator.json'])cpSync(join(baseline,file),join(out,file));
+const target=join(site,'learning-lab');assert.ok(!existsSync(target));
+const forbiddenModule=id=>/(?:^|\/)(?:apps\/(?:ilp-preview|master-data-lab|admissions[^/]*|academy-review[^/]*)|packages\/interactive-learning\/assessment\/academy-handoff\.ts|infrastructure\/admissions)(?:\/|$)/i.test(id.replaceAll('\\','/').split('?')[0]);
+await build({configFile:false,root:resolve('apps/ilp-public'),base:ilpPublicRoute.path,plugins:[{name:'public-learning-module-boundary',generateBundle(){for(const id of this.getModuleIds())if(forbiddenModule(id))this.error('Private module in student learning graph: '+id);}}],build:{outDir:target,emptyOutDir:false,sourcemap:false},logLevel:'warn'});
+const page=join(target,'index.html'),published=publishStudentPage(read(page),ilpPublicRoute.path,ilpPublicRoute).html;verifyIndexablePage(published,ilpPublicRoute.path);writeFileSync(page,published);
+const oldHtml=old.files.filter(f=>f.path.endsWith('index.html'));
+assert.equal(oldHtml.length,786);
+for(const f of oldHtml){
+ const file=join(site,f.path),html=read(file),needle='</div></nav></header><!--academy-shell-end-->';
+ assert.equal(html.split(needle).length,2,'Shared navigation boundary missing: '+f.path);
+ writeFileSync(file,html.replace(needle,ilpNavLink+needle));
+}
+const sitemap=join(site,'sitemap.xml'),xml=read(sitemap),url=publicOrigin+ilpPublicRoute.path;
+assert.ok(!xml.includes(url)&&xml.includes('</urlset>'));writeFileSync(sitemap,xml.replace('</urlset>','  <url><loc>'+url+'</loc></url>\n</urlset>'));
+const files=[];function scan(dir){for(const name of readdirSync(dir).sort()){const p=join(dir,name),st=lstatSync(p);assert.ok(!st.isSymbolicLink());if(st.isDirectory())scan(p);else{assert.ok(st.isFile());files.push({path:relative(site,p).split(sep).join('/'),sha256:hash(readFileSync(p))});}}}scan(site);
+const changed=new Set([...oldHtml.map(f=>f.path),'sitemap.xml']),byPath=new Map(files.map(f=>[f.path,f.sha256]));
+for(const f of old.files){assert.ok(byPath.has(f.path));if(!changed.has(f.path))assert.equal(byPath.get(f.path),f.sha256,'Baseline artifact changed: '+f.path);}
+for(const f of files.filter(f=>!old.files.some(x=>x.path===f.path))){assert.match(f.path,/^learning-lab\/(?:index\.html|assets\/[A-Za-z0-9_.-]+\.(?:js|css))$/,'Unexpected learning output');}
+assert.equal(files.filter(f=>f.path.endsWith('index.html')).length,787);
+const manifest={...old,mode:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT',routes:787,indexable:787,newlyIndexable:old.newlyIndexable+1,files,ilpPublicRelease:{ownerRequested:true,path:ilpPublicRoute.path,disposition:'indexable-provisional-self-study',modules:inventory.distinctModules,questionSlots:inventory.slots,facultyApproved:0,officialMock:false,sourceClaimsIndependentlyReverified:false,persistentStudentRecords:false},deployAuthorized:false};
+const config=json(join(out,'firebase.unified-public.json')),report=validateArtifact('academy',site,manifest,config);
+assert.equal(report.manifestFilesVerified,files.length);
+writeFileSync(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+writeFileSync(join(out,'search-report.json'),JSON.stringify(report,null,2)+'\n');
+verifyManifestFiles(site,files);verifyManifestFiles(join(baseline,'site'),old.files);
+console.log('Full-learning public candidate: 787 routes, 76 laboratories, 825 provisional question slots. No deployment.');
