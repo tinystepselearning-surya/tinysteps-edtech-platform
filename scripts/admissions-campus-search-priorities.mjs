@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {campusContacts,publicPartner,programmeCoverage,retiredCampusSlugs,pages} from './admissions-public-content.mjs';
 import {campusPublicationEvidence,publicCampusAudit} from './admissions-campus-publication.mjs';
 import {migrateUrl} from './admissions-sri-raama-public-migration.mjs';
+import {regionalGuides,neighbourhoodTargets} from './admissions-regional-search-intents.mjs';
 export const campusSearchResearch=JSON.parse(readFileSync(new URL('./admissions-campus-search-priorities.json',import.meta.url),'utf8'));
 export const campusSearchGroups=campusSearchResearch.groups;
 const base='/sri-raama/',directory=base+'campuses/';
@@ -23,9 +24,14 @@ for(const g of campusSearchGroups){
   assert.ok(!retiredCampusSlugs.some(slug=>r.href.includes('/'+slug+'/')));
  }
 }
+function regionalNavigation(group){
+ const target=neighbourhoodTargets.find(c=>c.slug===group.slug);
+ const guidance=target?'<p>Comparing Intermediate colleges near '+esc(target.location)+'? Families considering '+esc(target.catchments.join(', '))+' can use this campus profile to check the published address and compare actual travel or residential arrangements. Confirm visitor directions before travelling.</p>':'<p>Looking for a junior college near home? Compare the published locations and study formats below. The closest suitable campus depends on your actual journey and academic needs.</p>';
+ return guidance+'<nav aria-label="Regional college comparison">'+regionalGuides.map(g=>'<a href="'+esc(g.path)+'">Compare Intermediate and junior colleges in '+esc(g.region)+'</a>').join(' · ')+'</nav>';
+}
 export function renderCampusSearchPriorities(group){
  assert.ok(campusSearchGroups.includes(group));
- return '<div class="wrap content" id="campus-search-priorities"><section class="content-section" data-r06-campus="'+esc(group.slug)+'" aria-labelledby="campus-search-heading"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2 id="campus-search-heading">'+esc(group.title)+': questions for students and parents</h2></div><p>Compare subject choices, study routines and current campus arrangements before making an admission decision.</p><div class="sr-parent-guidance">'+group.rows.map(r=>'<article data-r06-question="'+esc(r.id)+'"><h3>'+esc(r.question)+'</h3><p>'+esc(r.answer)+'</p><p><a href="'+esc(r.href)+'">'+esc(r.label)+'</a></p></article>').join('')+'</div><p><a href="#admissions-enquiry">Discuss admission and campus preferences</a></p></section></div>';
+ return '<div class="wrap content" id="campus-search-priorities"><section class="content-section" data-r06-campus="'+esc(group.slug)+'" aria-labelledby="campus-search-heading"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2 id="campus-search-heading">'+esc(group.title)+': questions for students and parents</h2></div><p>Compare subject choices, study routines and current campus arrangements before making an admission decision.</p>'+regionalNavigation(group)+'<div class="sr-parent-guidance">'+group.rows.map(r=>'<article data-r06-question="'+esc(r.id)+'"><h3>'+esc(r.question)+'</h3><p>'+esc(r.answer)+'</p><p><a href="'+esc(r.href)+'">'+esc(r.label)+'</a></p></article>').join('')+'</div><p><a href="#admissions-enquiry">Discuss admission and campus preferences</a></p></section></div>';
 }
 export function enrichCampusSearchPriorities(html,group){
  assert.ok(!html.includes('id="campus-search-priorities"'));assert.equal(html.split('</main>').length,2);
