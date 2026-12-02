@@ -18,6 +18,7 @@ function approvedBinding(doc,principal,expectedRevision,registryCommit){
  const v=doc.value;
  const keys=['status','registryCommit','storageApproved','privacyApproved','retentionVerified','principal','scope','programmeBindings'];
  if(v&&Object.hasOwn(v,'qualificationApproved'))keys.push('qualificationApproved');
+ if(v&&Object.hasOwn(v,'casePolicy'))keys.push('casePolicy');
  need(exact(v,keys)&&(!Object.hasOwn(v,'qualificationApproved')||typeof v.qualificationApproved==='boolean'));
  need(v.status==='approved'&&typeof registryCommit==='string'&&/^[a-f0-9]{40}$/.test(registryCommit)&&v.registryCommit===registryCommit&&v.storageApproved===true&&v.privacyApproved===true&&v.retentionVerified===true);
  need(exact(v.principal,principalFields)&&principal&&principalFields.every(k=>v.principal[k]===principal[k]));
@@ -25,10 +26,11 @@ function approvedBinding(doc,principal,expectedRevision,registryCommit){
  const s=v.scope;
  need(exact(s,['tenantId','organisationId','channel','campusId'])&&s.tenantId===principal.tenantId&&uuid(s.organisationId)&&s.channel==='online'&&s.campusId===null);
  need(v.programmeBindings&&Object.getPrototypeOf(v.programmeBindings)===Object.prototype);
- return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true};
+ return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true,casePolicy:v.casePolicy??null};
 }
 const inputKeys=['sourceRequestId','expectedBindingRevision'];
 const leadStatuses=['received','qualified','closed'];
+const instant=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
 const qualificationReasons=Object.freeze({qualified:['ready-for-counselling'],closed:['not-proceeding','unsuitable-for-counselling']});
 const sameScope=(r,s)=>r&&['tenantId','organisationId','channel','campusId','scopeKey'].every(k=>r[k]===s[k]);
 const sourceLink=(r,source)=>r?.sourceRequestId===source.requestId&&r.sourceReceipt===source.receipt&&r.sourceExpiresAt===source.expiresAt;
@@ -69,13 +71,68 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   }
   return {b,sourceRef,source,programmeId,existing,leadRecord};
  }
+ // Case authority is distinct from acquisition, and assignment is separately approved.
+ // Cycle and programme-course relationship remain explicit configuration proposals.
+ function casePolicy(b){
+  const p=b.casePolicy;
+  need(exact(p,['openApproved','assignmentApproved','offerings','counsellors'])&&p.openApproved===true&&typeof p.assignmentApproved==='boolean'&&p.offerings&&Object.getPrototypeOf(p.offerings)===Object.prototype&&p.counsellors&&Object.getPrototypeOf(p.counsellors)===Object.prototype);
+  return p;
+ }
+ async function qualifiedLead(tx,token,b,leadId){
+  const read=readFrom(tx),row=await read('leads/'+leadId);
+  need(sameScope(row,b.scope)&&row.leadId===leadId&&uuid(row.sourceRequestId)&&row.status==='qualified');
+  const resolved=await resolve(tx,token,{sourceRequestId:row.sourceRequestId,expectedBindingRevision:b.revision},b);
+  need(resolved.existing?.leadId===leadId&&resolved.leadRecord.revision===row.revision);
+  const q=row.qualification,t=now();
+  need(q&&uuid(q.decisionId)&&q.decision==='qualified'&&q.reason==='ready-for-counselling'&&q.resultRevision===row.revision&&q.sourceRevision===row.revision-1&&uuid(q.actorPersonId)&&/^[a-f0-9]{64}$/.test(q.fingerprint??'')&&expiryMillis(q.recordedAt)>=Date.parse(resolved.source.receivedAt)&&expiryMillis(q.recordedAt)<=t);
+  const audit=await read('auditLogs/'+q.decisionId);
+  need(audit?.auditEventId===q.decisionId&&audit.scopeType==='tenant'&&audit.tenantId===b.scope.tenantId&&audit.actorPersonId===q.actorPersonId&&audit.action==='crm-lead-qualified'&&audit.entityReference===leadId&&expiryMillis(audit.occurredAt)===expiryMillis(q.recordedAt));
+  return {...resolved,row};
+ }
+ async function mappedOffering(tx,b,lead,offeringId,cycleId){
+  const p=casePolicy(b),m=Object.hasOwn(p.offerings,lead.source.programme)?p.offerings[lead.source.programme]:null;
+  need(exact(m,['programmeId','courseId','offeringId','cycleId','startsAt','endsAt'])&&m.programmeId===lead.programmeId&&uuid(m.courseId)&&uuid(m.offeringId)&&uuid(m.cycleId)&&m.offeringId===offeringId&&m.cycleId===cycleId&&instant(m.startsAt)&&instant(m.endsAt));
+  const t=now();need(Date.parse(m.startsAt)<=t&&t<Date.parse(m.endsAt));
+  const read=readFrom(tx),[course,offering]=await Promise.all([read('courses/'+m.courseId),read('deliveryOfferings/'+m.offeringId)]);
+  need(course?.courseId===m.courseId&&course.ownerTenantId===b.scope.tenantId&&course.status==='active');
+  need(offering?.deliveryOfferingId===m.offeringId&&offering.courseId===m.courseId&&offering.tenantId===b.scope.tenantId&&offering.organisationId===b.scope.organisationId&&offering.campusId===null&&offering.deliveryChannel==='online'&&offering.status==='active');
+  return m;
+ }
+ function auditMatches(a,id,b,actor,action,entity,recordedAt){
+  return a?.auditEventId===id&&a.scopeType==='tenant'&&a.tenantId===b.scope.tenantId&&a.actorPersonId===actor&&a.action===action&&a.entityReference===entity&&expiryMillis(a.occurredAt)===expiryMillis(recordedAt);
+ }
+ function auditRecord(id,b,action,entity,at){return {auditEventId:id,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:b.principal.personId,action,entityReference:entity,occurredAt:at};}
+ function fingerprint(b,action,input,source){return createHash('sha256').update(JSON.stringify([1,b.scope.scopeKey,b.revision,b.principal.grantId,b.principal.grantRevision,b.principal.personId,action,input,source.receipt])).digest('hex');}
+ function caseView(c){return {admissionCaseId:c.admissionCaseId,leadId:c.leadId,offeringId:c.offeringId,cycleId:c.cycleId,status:c.status,revision:c.revision,counsellorId:c.assignedPersonId,admissionConfirmed:false,enrollmentConfirmed:false};}
+ async function loadCase(tx,token,b,id){
+  const read=readFrom(tx),c=await read('admissionCases/'+id);
+  need(sameScope(c,b.scope)&&c.admissionCaseId===id&&uuid(c.leadId)&&uuid(c.offeringId)&&uuid(c.cycleId)&&rev(c.revision)&&['opened','assigned'].includes(c.status)&&c.learnerProfileId===null&&c.actualAdmission===false);
+  const lead=await qualifiedLead(tx,token,b,c.leadId);
+  need(lead.row.admissionCaseId===id&&c.qualificationDecisionId===lead.row.qualification.decisionId&&c.leadRevision===lead.row.revision&&sourceLink(c,lead.source)&&expiryMillis(c.expiresAt)===Date.parse(lead.source.expiresAt));
+  need(c.openEvidence&&uuid(c.openEvidence.requestId)&&uuid(c.openEvidence.actorPersonId)&&/^[a-f0-9]{64}$/.test(c.openEvidence.fingerprint??'')&&expiryMillis(c.openedAt)===expiryMillis(c.openEvidence.recordedAt));
+  need(auditMatches(await read('auditLogs/'+c.openEvidence.requestId),c.openEvidence.requestId,b,c.openEvidence.actorPersonId,'crm-case-opened',id,c.openedAt));
+  need(c.status==='opened'?c.revision===1&&c.assignedPersonId===null&&!Object.hasOwn(c,'assignment'):c.revision===2&&uuid(c.assignedPersonId)&&c.assignment?.counsellorId===c.assignedPersonId&&uuid(c.assignment.requestId)&&uuid(c.assignment.actorPersonId)&&/^[a-f0-9]{64}$/.test(c.assignment.fingerprint??''));
+  if(c.status==='assigned')need(auditMatches(await read('auditLogs/'+c.assignment.requestId),c.assignment.requestId,b,c.assignment.actorPersonId,'crm-case-assigned',id,c.assignment.recordedAt));
+  await mappedOffering(tx,b,lead,c.offeringId,c.cycleId);
+  return {c,lead};
+ }
+ async function eligibleCounsellor(tx,b,id){
+  const p=casePolicy(b);need(p.assignmentApproved&&Object.hasOwn(p.counsellors,id));
+  const m=p.counsellors[id];need(exact(m,['roleAssignmentId','organisationMembershipId','tenantMembershipId'])&&Object.values(m).every(uuid));
+  const read=readFrom(tx),[person,role,org,tenant]=await Promise.all([read('people/'+id),read('roleAssignments/'+m.roleAssignmentId),read('organisationMemberships/'+m.organisationMembershipId),read('tenantMemberships/'+m.tenantMembershipId)]);
+  const t=now(),current=x=>x?.status==='active'&&Number.isFinite(expiryMillis(x.effectiveStartAt))&&expiryMillis(x.effectiveStartAt)<=t&&(x.effectiveEndAt===null||expiryMillis(x.effectiveEndAt)>t);
+  need(person?.personId===id&&person.kind==='adult'&&person.status==='active'&&role?.roleAssignmentId===m.roleAssignmentId&&role.personId===id&&role.role==='academy-counsellor'&&role.scopeType==='organisation'&&role.scopeId===b.scope.organisationId&&role.status==='active');
+  need(org?.organisationMembershipId===m.organisationMembershipId&&org.personId===id&&org.organisationId===b.scope.organisationId&&current(org));
+  need(tenant?.tenantMembershipId===m.tenantMembershipId&&tenant.personId===id&&tenant.tenantId===b.scope.tenantId&&current(tenant));
+  return m;
+ }
  const validateInput=input=>need(exact(input,inputKeys)&&uuid(input.sourceRequestId)&&rev(input.expectedBindingRevision));
  return Object.freeze({
   async context(token,input){
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads',...(b.qualificationApproved?['qualify-online-lead']:[])]};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads',...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[]),...(b.casePolicy?.openApproved===true&&b.casePolicy.assignmentApproved===true?['assign-online-case']:[])]};
    },{readOnly:true});
   },
   // Production directory uses the same canonical candidates and authority as intake.
@@ -143,6 +200,50 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     tx.create(auditRef,{auditEventId:input.requestId,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:actor,action,entityReference:input.leadId,occurredAt:recordedAt});
     tx.update(leadRef,{status:result.status,revision:result.revision,qualification});
     return {...result,replayed:false};
+   });
+  },
+  async openCase(token,input){
+   guard(token);need(exact(input,['requestId','leadId','expectedBindingRevision','expectedRevision','offeringId','cycleId'])&&[input.requestId,input.leadId,input.offeringId,input.cycleId].every(uuid)&&rev(input.expectedBindingRevision)&&rev(input.expectedRevision));
+   const id=newId();need(uuid(id)&&id!==input.requestId&&id!==input.leadId);
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);
+    const lead=await qualifiedLead(tx,token,b,input.leadId);need(lead.row.revision===input.expectedRevision);
+    await mappedOffering(tx,b,lead,input.offeringId,input.cycleId);
+    const read=readFrom(tx),old=await read('auditLogs/'+input.requestId),actor=b.principal.personId;
+    const fp=fingerprint(b,'open-case',[input.requestId,input.leadId,input.expectedRevision,input.offeringId,input.cycleId],lead.source);
+    if(Object.hasOwn(lead.row,'admissionCaseId')||old!==undefined){
+     need(uuid(lead.row.admissionCaseId));const {c}=await loadCase(tx,token,b,lead.row.admissionCaseId);
+     need(c.openEvidence.requestId===input.requestId&&c.openEvidence.actorPersonId===actor&&c.openEvidence.fingerprint===fp&&auditMatches(old,input.requestId,b,actor,'crm-case-opened',c.admissionCaseId,c.openedAt));
+     return {...caseView(c),status:'opened',revision:1,counsellorId:null,replayed:true};
+    }
+    const at=new Date(now());need(at.getTime()<Date.parse(lead.source.expiresAt)&&at.getTime()>=expiryMillis(lead.row.qualification.recordedAt));
+    const c={...b.scope,admissionCaseId:id,leadId:input.leadId,programmeId:lead.programmeId,offeringId:input.offeringId,cycleId:input.cycleId,qualificationDecisionId:lead.row.qualification.decisionId,leadRevision:lead.row.revision,sourceRequestId:lead.source.requestId,sourceReceipt:lead.source.receipt,sourceExpiresAt:lead.source.expiresAt,expiresAt:new Date(lead.source.expiresAt),openedAt:at,learnerProfileId:null,assignedPersonId:null,actualAdmission:false,status:'opened',revision:1,openEvidence:{requestId:input.requestId,actorPersonId:actor,fingerprint:fp,recordedAt:at}};
+    tx.create(db.doc('admissionCases/'+id),c);tx.create(db.doc('auditLogs/'+input.requestId),auditRecord(input.requestId,b,'crm-case-opened',id,at));
+    // Immutable one-case reservation. Qualification revision is independent of case revision.
+    tx.update(db.doc('leads/'+input.leadId),{admissionCaseId:id});
+    return {...caseView(c),replayed:false};
+   });
+  },
+  async getCase(token,input){
+   guard(token);need(exact(input,['admissionCaseId','expectedBindingRevision'])&&uuid(input.admissionCaseId)&&rev(input.expectedBindingRevision));
+   return db.runTransaction(async tx=>{const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);const {c}=await loadCase(tx,token,b,input.admissionCaseId);return caseView(c);},{readOnly:true});
+  },
+  async assignCase(token,input){
+   guard(token);need(exact(input,['requestId','admissionCaseId','expectedBindingRevision','expectedRevision','counsellorId'])&&[input.requestId,input.admissionCaseId,input.counsellorId].every(uuid)&&rev(input.expectedBindingRevision)&&input.expectedRevision===1);
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);need(casePolicy(b).assignmentApproved);
+    const {c,lead}=await loadCase(tx,token,b,input.admissionCaseId),m=await eligibleCounsellor(tx,b,input.counsellorId),old=await readFrom(tx)('auditLogs/'+input.requestId),actor=b.principal.personId;
+    const fp=fingerprint(b,'assign-case',[input.requestId,input.admissionCaseId,input.expectedRevision,input.counsellorId,m.roleAssignmentId,m.organisationMembershipId,m.tenantMembershipId],lead.source);
+    if(c.status==='assigned'||old!==undefined){
+     need(c.status==='assigned'&&c.assignment.requestId===input.requestId&&c.assignment.actorPersonId===actor&&c.assignment.fingerprint===fp&&c.assignedPersonId===input.counsellorId&&auditMatches(old,input.requestId,b,actor,'crm-case-assigned',c.admissionCaseId,c.assignment.recordedAt));
+     return {...caseView(c),replayed:true};
+    }
+    need(c.status==='opened'&&c.revision===1&&c.assignedPersonId===null);
+    const at=new Date(now());need(at.getTime()>=expiryMillis(c.openedAt)&&at.getTime()<Date.parse(lead.source.expiresAt));
+    const patch={status:'assigned',revision:2,assignedPersonId:input.counsellorId,assignment:{requestId:input.requestId,counsellorId:input.counsellorId,actorPersonId:actor,roleAssignmentId:m.roleAssignmentId,organisationMembershipId:m.organisationMembershipId,tenantMembershipId:m.tenantMembershipId,recordedAt:at,fingerprint:fp}};
+    // Allocation is operational metadata, never a grant of access or admission.
+    tx.create(db.doc('auditLogs/'+input.requestId),auditRecord(input.requestId,b,'crm-case-assigned',c.admissionCaseId,at));tx.update(db.doc('admissionCases/'+c.admissionCaseId),patch);
+    return {...caseView({...c,...patch}),replayed:false};
    });
   },
   async inspect(token,input){

@@ -16,6 +16,9 @@ function fixture(){
  const idTokenService={async context(t,v){assert.equal(t,idToken);assert.deepEqual(v,{});return context;}};
  const sessionService={
   async context(t,v){await auth.verifySessionCookie(t,true);assert.deepEqual(v,{});return context;},
+  async openCase(t,v){await auth.verifySessionCookie(t,true);return {status:'opened',leadId:v.leadId};},
+  async getCase(t,v){await auth.verifySessionCookie(t,true);return {status:'opened',admissionCaseId:v.admissionCaseId};},
+  async assignCase(t,v){await auth.verifySessionCookie(t,true);return {status:'assigned',admissionCaseId:v.admissionCaseId};},
   async qualify(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,status:'qualified',revision:2};},
   async listLeads(t,v){await auth.verifySessionCookie(t,true);return {records:[],status:v.status,pageOnly:true};},
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
@@ -44,12 +47,15 @@ test('production session uses fresh verified Firebase identity, secure forwarded
  const inspected=await call(f.handler,'inspect-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(inspected.status,200);
  const delivered=await call(f.handler,'deliver-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(delivered.status,200);
  const qualified=await call(f.handler,'qualify-online-lead',{leadId:'fictional'},{headers});assert.equal(qualified.status,200);assert.equal(qualified.body.status,'qualified');
+ const opened=await call(f.handler,'open-online-case',{leadId:'fictional'},{headers});assert.equal(opened.status,200);assert.equal(opened.body.status,'opened');
+ const detail=await call(f.handler,'get-online-case',{admissionCaseId:'fictional'},{headers});assert.equal(detail.status,200);
+ const assigned=await call(f.handler,'assign-online-case',{admissionCaseId:'fictional'},{headers});assert.equal(assigned.status,200);assert.equal(assigned.body.status,'assigned');
  const logout=await call(f.handler,'logout',{}, {headers});assert.equal(logout.status,200);assert.equal(logout.body.allAdmissionsSessionsRevoked,true);assert.match(logout.headers['Set-Cookie'],/Max-Age=0$/);
  assert.equal((await call(f.handler,'session',{}, {headers})).status,401);assert.equal(f.state().revoked,true);
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,7);
+ assert.equal(productionCrmRoutes.length,10);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
