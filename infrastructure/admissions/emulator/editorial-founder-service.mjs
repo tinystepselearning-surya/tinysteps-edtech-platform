@@ -2,6 +2,7 @@
 // Do not export a live HTTPS function or provision real grants from this module.
 import {createHash,randomUUID} from 'node:crypto';
 import {createAdminDraft,transition} from '../../../scripts/admissions-dal05-workflow.mjs';
+import {sources} from '../../../scripts/admissions-dal02-evidence.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -26,7 +27,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   need(t?.aud===projectId&&t.email_verified===true&&t.firebase?.sign_in_provider==='password'&&typeof t.uid==='string'&&t.uid.length>0&&t.uid.length<=128&&Number.isSafeInteger(t.auth_time)&&t.auth_time<=Math.floor(clockValue.getTime()/1000)&&Math.floor(clockValue.getTime()/1000)-t.auth_time<=900);
   return transaction(async tx=>{
    const g=await tx.read(collections.grants+'/'+founderGrantKey(t.uid));
-   need(g?.role===role&&g.status==='active'&&version(g.revision)&&['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(g[k]))&&current(g.effectiveStartAt,now)&&g.effectiveEndAt===null);
+   need(g&&['platform-admin','founder'].includes(g.role)&&(role===null||g.role===role)&&g.status==='active'&&version(g.revision)&&['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(g[k]))&&current(g.effectiveStartAt,now)&&g.effectiveEndAt===null);
    const [tenant,org,p,i,m,tm]=await Promise.all([tx.read('tenants/'+g.tenantId),tx.read('organisations/'+g.organisationId),tx.read('people/'+g.personId),tx.read('authIdentities/'+g.authIdentityId),tx.read('organisationMemberships/'+g.organisationMembershipId),tx.read('tenantMemberships/'+g.tenantMembershipId)]);
    need(tenant?.tenantId===g.tenantId&&tenant.status==='active'&&org?.organisationId===g.organisationId&&org.tenantId===g.tenantId&&org.status==='active');
    need(p?.personId===g.personId&&p.kind==='adult'&&p.status==='active'&&i?.authIdentityId===g.authIdentityId&&i.personId===g.personId&&i.provider==='firebase'&&i.providerSubject===t.uid&&i.status==='active');
@@ -70,6 +71,18 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   return {articleId:x.articleId,status:next.status,version:next.version,revision:next.revision,productionAuthorized:false};
  }
  return {
+  async session(token){
+   return run(token,async(tx,g,now,asOf)=>{
+    const result={role:g.role,productionAuthorized:false,references:Object.entries(sources).map(([id,s])=>({id,title:s.title,url:s.url}))};
+    if(g.role==='platform-admin'){
+     const profiles=await tx.profiles(g.tenantId,g.organisationId,26);need(Array.isArray(profiles)&&profiles.length<=26);
+     const founders=[];
+     for(const profile of profiles.slice(0,25)){need(same(profile,g)&&uuid(profile.personId));try{const a=await authorFor(tx,g,profile.personId,asOf);founders.push({id:a.id,name:a.name});}catch{}}
+     return {...result,founders,founderListLimited:profiles.length>25};
+    }
+    return result;
+   },true,null);
+  },
   async adminCreate(token,input){
    need(exact(input,['title','slug','topic','founderId'])&&uuid(input.founderId)&&typeof input.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)&&input.slug.length<=100);
    const articleId=randomUUID();
@@ -118,12 +131,12 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     return persist(tx,g,x,next,now);
    },false,'platform-admin');
   },
-  async list(token,{limit=20}={}){
-   need(Number.isSafeInteger(limit)&&limit>=1&&limit<=25);
+  async list(token,{limit=20,after=null}={}){
+   need(Number.isSafeInteger(limit)&&limit>=1&&limit<=25&&(after===null||uuid(after)));
    return run(token,async(tx,g)=>{
-    const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:g.personId,status:'reviewed',limit:limit+1});
+    const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:g.personId,status:'reviewed',limit:limit+1,...(after?{after}:{})});
     need(Array.isArray(rows)&&rows.length<=limit+1&&rows.every(x=>assigned(x,g))&&new Set(rows.map(x=>x.articleId)).size===rows.length);
-    return {role:'founder',capabilities:['review-assigned-blogs','approve-assigned-blogs','return-assigned-blogs'],items:rows.slice(0,limit).map(x=>({articleId:x.articleId,title:x.record.article.title,topic:x.record.article.topic,revision:x.record.revision,version:x.record.version,reviewedOn:x.record.review.date})),hasMore:rows.length>limit,productionAuthorized:false};
+    return {role:'founder',capabilities:['review-assigned-blogs','approve-assigned-blogs','return-assigned-blogs'],items:rows.slice(0,limit).map(x=>({articleId:x.articleId,title:x.record.article.title,topic:x.record.article.topic,revision:x.record.revision,version:x.record.version,reviewedOn:x.record.review.date})),hasMore:rows.length>limit,nextCursor:rows.length>limit?rows[limit-1].articleId:null,productionAuthorized:false};
    },true);
   },
   async detail(token,articleId){
@@ -153,6 +166,7 @@ export function createEmulatorFounderQueueService({db,auth,clock}){
  assertLocal();need(db?.projectId===reviewProject&&auth?.app?.options?.projectId===reviewProject);
  return createFounderQueueService({projectId:reviewProject,clock,verifyToken:(t,revoked)=>{assertLocal();return auth.verifyIdToken(t,revoked);},transaction:(work,{readOnly})=>db.runTransaction(async tx=>work({
   read:async path=>decodeArticle(path,(await tx.get(db.doc(path))).data()),
+  profiles:async(tenantId,organisationId,limit)=>{const q=db.collection(collections.profiles).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('status','==','active').limit(limit);const snap=await tx.get(q);return snap.docs.map(d=>{const p=d.data();need(p.personId===d.id);return p;});},
   queue:async({tenantId,organisationId,assignedFounderId,status,limit,after})=>{
    let query=db.collection(collections.articles).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('status','==',status);if(assignedFounderId)query=query.where('assignedFounderId','==',assignedFounderId);query=query.orderBy('articleId');if(after)query=query.startAfter(after);query=query.limit(limit);
    const snapshot=await tx.get(query);return snapshot.docs.map(d=>{const x=decodeArticle(collections.articles+'/'+d.id,d.data());need(d.id===x.articleId);return x;});
