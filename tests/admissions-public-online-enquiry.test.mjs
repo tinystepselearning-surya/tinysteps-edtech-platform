@@ -4,8 +4,9 @@ import {randomUUID} from 'node:crypto';
 import {programmes,needs,levels,noticeVersion,validateEnquiry,normalizeMobile,createEnquiryService,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createAppCheckVerifier} from '../infrastructure/admissions/public-enquiry/functions/app-check-boundary.mjs';
 import {coachingRoutes,renderCoachingGuide,preparationNeeds} from '../packages/academy/site/online-coaching-routes.mjs';
-import {renderOnlineEnquiryForm,createOnlineEnquiryTransport} from '../packages/academy/site/online-enquiry-form.mjs';
+import {renderOnlineEnquiryForm,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
 const request=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'jee-main',adultName:'Synthetic Review',mobile:'9999999999',level:'class-11',stream:null,preparationNeed:'build-foundations',adultAttested:true,callbackRequested:true,noticeVersion,...extra});
 const client={verified:true,appId:'synthetic-web-app',rateSubject:'fixture-client'};
 const policy={enabled:true,retentionDays:30,rateSecret:'synthetic-test-secret-not-used-in-production',now:()=>1800000000000};
@@ -72,4 +73,30 @@ test('browser transport requires exact Admissions endpoint and an App Check toke
  const submit=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=> 'fixture',fetcher:async(url,options)=>{calls++;assert.equal(url,'https://admissions.tinystepslearning.com/api/public-enquiry');assert.equal(options.headers['X-Firebase-AppCheck'],'fixture');assert.equal(options.credentials,'omit');assert.deepEqual(JSON.parse(options.body),x);return {ok:true,json:async()=>({state:'received',receipt:randomUUID()})};}});
  assert.equal((await submit(x)).state,'received');assert.equal(calls,1);
  const blocked=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'',fetcher:async()=>{throw Error('must not call');}});await assert.rejects(()=>blocked(x),/Verification unavailable/);
+});
+
+test('sensitive intake consumes App Check tokens and rejects reuse or unknown apps before persistence',async()=>{
+ const allowedAppId='1:123456789:web:abcdef1234',consumed=new Set();
+ let verifies=0;
+ const appCheck={verifyToken:async(token,options)=>{verifies++;assert.deepEqual(options,{consume:true});const alreadyConsumed=consumed.has(token);consumed.add(token);return {appId:token==='wrong-app'?'1:123456789:web:abcdef9999':allowedAppId,alreadyConsumed};}};
+ const verifyClient=createAppCheckVerifier({appCheck,allowedAppId,resolveRateSubject:req=>req.ip});
+ assert.equal(await verifyClient('untrusted-ip',{ip:'spoofed'}),null);assert.equal(verifies,0);
+ assert.equal(await verifyClient('wrong-app',{ip:'192.0.2.1'}),null);
+ assert.equal(await createAppCheckVerifier({appCheck:{verifyToken:async()=>({appId:allowedAppId})},allowedAppId,resolveRateSubject:()=> '192.0.2.1'})('missing-consumption-proof',{}),null);
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)}),handler=createEnquiryHandler({enabled:true,verifyClient,submit});
+ const x=request(),req=token=>({...httpReq({token,body:x}),ip:'::ffff:192.0.2.1'});
+ const first=await call(handler,req('one-use-token'));assert.equal(first.status,201);
+ const writes=fake.writes();assert.equal((await call(handler,req('one-use-token'))).status,403);assert.equal(fake.writes(),writes);
+ const retry=await call(handler,req('fresh-token'));assert.equal(retry.status,201);assert.deepEqual(retry.body,first.body);assert.equal(fake.writes(),writes);
+});
+test('limited-use browser provider is project-bound and supplies fresh tokens for an identical retry',async()=>{
+ const allowedAppId='1:123456789:web:abcdef1234',appCheck={app:{options:{projectId:'tiny-steps-admissions',appId:allowedAppId}}};
+ let issued=0;const seen=[],getLimitedUseToken=async a=>{assert.equal(a,appCheck);return {token:'fresh-'+(++issued)}};
+ assert.throws(()=>createLimitedUseEnquiryTokenProvider({appCheck:{app:{options:{projectId:'tiny-steps-academy-7a886',appId:allowedAppId}}},allowedAppId,getLimitedUseToken}));
+ assert.throws(()=>createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId:'1:123:web:abcdef',getLimitedUseToken}));
+ const getAppCheckToken=createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId,getLimitedUseToken});
+ const x=request(),receipt=randomUUID(),send=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken,fetcher:async(_,options)=>{seen.push(options.headers['X-Firebase-AppCheck']);assert.deepEqual(JSON.parse(options.body),x);return {ok:true,json:async()=>({receipt,state:'received'})};}});
+ assert.deepEqual(await send(x),await send(x));assert.deepEqual(seen,['fresh-1','fresh-2']);
+ const invalid=createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId,getLimitedUseToken:async()=>({token:''})});await assert.rejects(()=>invalid(),/Verification unavailable/);
+ assert.throws(()=>createOnlineEnquiryTransport({endpoint:'https://user:pass@admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken}));
 });

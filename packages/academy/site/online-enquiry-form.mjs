@@ -14,33 +14,46 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
  if(!coachingRoutes.some(r=>r.id===programme&&r.path===landingPath))throw Error('Unregistered enquiry form');
  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[role="status"]'),fieldset=form.querySelector('fieldset');
  if(!button||!status||!fieldset)throw Error('Incomplete enquiry form');
- let active=false,completed=false,last=null;
+ let active=false,completed=false,disposed=false,last=null;
  fieldset.disabled=false;button.disabled=false;
  const onSubmit=async event=>{
-  event.preventDefault();if(active||completed||!form.reportValidity())return;
+  event.preventDefault();if(disposed||active||completed||!form.reportValidity())return;
   const f=new FormData(form),fields={version:1,landingPath,programme,adultName:String(f.get('adultName')??''),mobile:String(f.get('mobile')??''),level:String(f.get('level')??''),stream:f.has('stream')?String(f.get('stream')):null,preparationNeed:String(f.get('preparationNeed')??''),adultAttested:f.has('adultAttested'),callbackRequested:f.has('callbackRequested'),noticeVersion:'academy-enquiry-response-v1'};
   const fingerprint=JSON.stringify(fields);
   if(!last||last.fingerprint!==fingerprint)last={fingerprint,requestId:requestId()};
-  active=true;button.disabled=true;status.textContent='Submitting enquiry…';
+  active=true;fieldset.disabled=true;button.disabled=true;status.textContent='Submitting enquiry…';
   try{
    const result=await submit({...fields,requestId:last.requestId});
    if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(result.receipt))throw Error('No valid receipt');
+   if(disposed)return;
    completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
-  }catch{status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
-  finally{active=false;button.disabled=completed;}
+  }catch{if(!disposed)status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
+  finally{active=false;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
  };
  form.addEventListener('submit',onSubmit);
- return ()=>{form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;};
+ return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';};
 }
 // Real transport for a separately configured Firebase App Check provider and approved HTTPS endpoint.
 export function createOnlineEnquiryTransport({endpoint,getAppCheckToken,fetcher=globalThis.fetch}={}){
  const u=new URL(endpoint);
- if(u.origin!=='https://admissions.tinystepslearning.com'||u.pathname!=='/api/public-enquiry'||u.search||u.hash||typeof getAppCheckToken!=='function'||typeof fetcher!=='function')throw Error('Unapproved intake transport');
+ if(u.origin!=='https://admissions.tinystepslearning.com'||u.pathname!=='/api/public-enquiry'||u.username||u.password||u.search||u.hash||typeof getAppCheckToken!=='function'||typeof fetcher!=='function')throw Error('Unapproved intake transport');
  return async data=>{
   const token=await getAppCheckToken();
   if(typeof token!=='string'||!token)throw Error('Verification unavailable');
   const response=await fetcher(u.href,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-AppCheck':token},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error'});
   if(!response.ok)throw Error('Enquiry not confirmed');
   return response.json();
+ };
+}
+
+// The future approved browser bundle supplies Firebase's modular getLimitedUseToken.
+// The app registration must belong to Admissions, not the unrelated learning project.
+// Tokens are obtained fresh for every attempt; never persist or log them here.
+export function createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId,getLimitedUseToken}={}){
+ if(typeof getLimitedUseToken!=='function'||typeof allowedAppId!=='string'||!/^1:\d+:web:[a-f0-9]+$/.test(allowedAppId)||appCheck?.app?.options?.projectId!=='tiny-steps-admissions'||appCheck.app.options.appId!==allowedAppId)throw Error('Unapproved enquiry App Check configuration');
+ return async()=>{
+  const result=await getLimitedUseToken(appCheck);
+  if(typeof result?.token!=='string'||!result.token||result.token.length>4096)throw Error('Verification unavailable');
+  return result.token;
  };
 }

@@ -218,6 +218,7 @@
     "docs/architecture/EDX_CF_R11_ONLINE_COMMERCIAL_LAUNCH.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "firebase.admissions-public-enquiry.candidate.json",
+    "infrastructure/admissions/public-enquiry/functions/app-check-boundary.mjs",
     "infrastructure/admissions/public-enquiry/functions/contract.mjs",
     "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",
     "infrastructure/admissions/public-enquiry/functions/handler.mjs",
