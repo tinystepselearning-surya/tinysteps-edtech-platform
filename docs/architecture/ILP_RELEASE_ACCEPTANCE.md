@@ -17,3 +17,5 @@ Independent faculty approval of question/model accuracy and numerical convention
 
 ## Rollback and handoff
 No production change in this batch. Candidate is a draft PR against the pinned main history; no force push, automatic merge or deployment. If acceptance fails, retain prior production state, fix on the candidate and rerun exact-head checks. Do not close historical stack or delete branches until cumulative reconciliation and owner approval.
+
+- 11C (2026-12-02): valid numeric edits saved immediately, invalid edits block navigation/submission and preserve last valid response; expiry uses recorded responses only. Local evidence survives curriculum/laboratory navigation within one studio mount, explicit clear and 100-assessment limit retained. Allocated, visited and attempted distinguished; per-question latest blank wording corrected. Accessible numeric error/status and focused question/results headings; targeted regression tests added. No new storage or production exposure. Exact CI pending.

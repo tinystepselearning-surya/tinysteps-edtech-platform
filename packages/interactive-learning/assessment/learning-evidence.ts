@@ -5,7 +5,7 @@ import type {Pathway} from '../activities/academic-practice.ts';
 import type {ExamLab} from '../activities/exam-practice.ts';
 import type {SyllabusSubject} from '../activities/syllabus-mapping.ts';
 type Answered=Exclude<Outcome,'blank'>;
-type Observation={pathway:Pathway;lab:ExamLab;subject:SyllabusSubject;level:string;promptKey:string;first?:Answered;latest?:Answered;firstAttemptSession?:number;lastSubmission:Outcome;presentations:number;attempts:number;blank:number};
+type Observation={pathway:Pathway;lab:ExamLab;subject:SyllabusSubject;level:string;promptKey:string;first?:Answered;latest?:Answered;firstAttemptSession?:number;lastSubmission:Outcome;presentations:number;visits:number;attempts:number;blank:number};
 export type EvidenceStatus='not-assessed'|'unanswered-only'|'needs-reinforcement'|'mixed-evidence'|'positive-evidence'|'ready-for-fresh-check';
 const levels=['Predict','Apply','Extend'] as const;
 const maxSessions=100;
@@ -44,8 +44,8 @@ export class LocalLearningEvidence{
   });
   const sessionNumber=this.#sessions+1;
   for(const r of rows){
-   const k=key(r),prior=this.#observations.get(k),o:Observation=prior??{pathway,lab:r.lab,subject:r.subject,level:r.level,promptKey:k,presentations:0,attempts:0,blank:0,lastSubmission:'blank'};
-   o.presentations++;o.lastSubmission=r.outcome;
+   const k=key(r),prior=this.#observations.get(k),o:Observation=prior??{pathway,lab:r.lab,subject:r.subject,level:r.level,promptKey:k,presentations:0,visits:0,attempts:0,blank:0,lastSubmission:'blank'};
+   o.presentations++;if(r.visited)o.visits++;o.lastSubmission=r.outcome;
    if(r.outcome==='blank')o.blank++;
    else {if(o.first===undefined){o.first=r.outcome;o.firstAttemptSession=sessionNumber;}o.latest=r.outcome;o.attempts++;}
    this.#observations.set(k,o);
@@ -55,7 +55,7 @@ export class LocalLearningEvidence{
  itemEvidence(pathway:Pathway){
   if(!assessmentPathways.includes(pathway))throw new Error('Unknown pathway');
   const bank=buildAssessmentBank(pathway),seen=new Set([...this.#observations.values()].filter(o=>o.pathway===pathway).map(o=>JSON.parse(o.promptKey)[2] as string));
-  return structuredClone(bank.map(q=>{const o=this.#observations.get(bankKey(q));return {id:q.id,lab:q.lab,presentations:o?.presentations??0,attempts:o?.attempts??0,first:o?.first,latest:o?.latest,lastSubmission:o?.lastSubmission,seenInPathway:seen.has(stem(q.item.prompt))};}));
+  return structuredClone(bank.map(q=>{const o=this.#observations.get(bankKey(q));return {id:q.id,lab:q.lab,presentations:o?.presentations??0,visits:o?.visits??0,attempts:o?.attempts??0,first:o?.first,latest:o?.latest,lastSubmission:o?.lastSubmission,seenInPathway:seen.has(stem(q.item.prompt))};}));
  }
  report(pathway:Pathway){
   if(!assessmentPathways.includes(pathway))throw new Error('Unknown pathway');
@@ -68,7 +68,7 @@ export class LocalLearningEvidence{
    const firstSessions=new Set(attempts.map(o=>o.firstAttemptSession)).size;
    const presentations=obs.reduce((n,o)=>n+o.presentations,0),answered=obs.reduce((n,o)=>n+o.attempts,0);
    return {lab,subject:items[0].subject,unit:items[0].unit,mapping:items[0].mapping,provisional:items[0].provisional,
-    availableDistinct:keys.size,presentedDistinct:obs.length,attemptedDistinct:attempts.length,firstCorrect,latestCorrect,
+    availableDistinct:keys.size,presentedDistinct:obs.length,visitedDistinct:obs.filter(o=>o.visits>0).length,attemptedDistinct:attempts.length,firstCorrect,latestCorrect,
     latestIncorrect:attempts.filter(o=>o.latest==='incorrect').length,latestPartial:attempts.filter(o=>o.latest==='partial').length,
     unansweredOnly:obs.filter(o=>o.first===undefined).length,lastSubmissionBlank:obs.filter(o=>o.lastSubmission==='blank').length,
     repeatAttempts:answered-attempts.length,recovered:attempts.filter(o=>o.first!=='correct'&&o.latest==='correct').length,

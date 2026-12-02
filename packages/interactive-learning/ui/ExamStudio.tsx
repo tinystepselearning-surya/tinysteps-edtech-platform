@@ -18,6 +18,7 @@ import {physicsLabs,physicsScenarios,type PhysicsLab} from '../activities/physic
 import {CircularLab,OrbitLab,RotationLab,PendulumLab,SpringLab} from './AdvancedMechanicsLabs.tsx';
 import {completionPhysicsLabs,completionPhysicsEntry,completionPhysicsAvailable,type CompletionPhysicsLab} from '../activities/physics-completion-scenarios.ts';
 import {CurriculumPreview} from './CurriculumPreview.tsx';
+import {LocalLearningEvidence} from '../assessment/learning-evidence.ts';
 import type {BankFilter} from '../assessment/bank.ts';
 import {AssessmentPreview} from './AssessmentPreview.tsx';
 import {PhysicsCompletionLab} from './PhysicsCompletionLabs.tsx';
@@ -91,6 +92,7 @@ export function ExamStudio({initialCurriculumUnit}:{initialCurriculumUnit?:strin
  const available=labs.filter(l=>subjects.includes(l.subject)&&completionPhysicsAvailable(pathway,l.id));
  const [subject,setSubject]=useState('All subjects');
  const [view,setView]=useState<WorkspaceView>(initialCurriculumUnit?'curriculum':'experiment');
+ const [evidence,setEvidence]=useState(()=>new LocalLearningEvidence());
  const [curriculumUnit,setCurriculumUnit]=useState(initialCurriculumUnit),[assessmentFilter,setAssessmentFilter]=useState<BankFilter|undefined>(),[assessmentReturn,setAssessmentReturn]=useState<'browse'|'curriculum'>('browse');
  const selected=labs.find(l=>l.id===lab)!;
  const focus=(id:Lab)=>isNeet?(neetEntry(id)?.focus??'Draft concept'):completionPhysicsEntry(programme,id)?completionPhysicsEntry(programme,id)!.focus:id in expansionPhysicsScenarios[programme]?expansionPhysicsScenarios[programme][id as ExpansionPhysicsLab].focus:id in physicalScenarios[programme]?physicalScenarios[programme][id as PhysicalLab].focus:id in chemistryScenarios[programme]?chemistryScenarios[programme][id as ChemistryLab].focus:id in fieldScenarios[programme]?fieldScenarios[programme][id as FieldLab].focus:id in physicsScenarios[programme]?physicsScenarios[programme][id as PhysicsLab].focus:id in mathScenarios[programme]?mathScenarios[programme][id as MathLab].focus:examScenarios[programme].focus[id as Exclude<Lab,BiologyLab|MathLab|PhysicsLab|FieldLab|ChemistryLab|PhysicalLab|ExpansionPhysicsLab|CompletionPhysicsLab>];
@@ -104,7 +106,7 @@ export function ExamStudio({initialCurriculumUnit}:{initialCurriculumUnit?:strin
  function chooseSubject(s:string){setSubject(s);if(s!=='All subjects'&&selected.subject!==s)setLab(available.find(l=>l.subject===s)!.id);}
  function choosePathway(p:Pathway){setPathway(p);if(!completionPhysicsAvailable(p,lab))setLab('wave-interference');if((p==='NEET UG')!==isNeet){setSubject('All subjects');if(p==='NEET UG'&&selected.subject==='Mathematics')setLab('physics');else if(p!=='NEET UG'&&selected.subject==='Biology')setLab('math');}}
  if(view==='curriculum')return <main className="exam-studio exam-viewport exam-view-assessment"><CurriculumPreview key={pathway} pathway={pathway} initialUnit={curriculumUnit} onPathway={p=>{choosePathway(p);setCurriculumUnit(undefined);}} onBack={()=>setView('browse')} onLab={(id,v,unitId)=>{setCurriculumUnit(unitId);setSubject('All subjects');chooseLab(id);setView(v);}} onAssessment={filter=>{setCurriculumUnit(filter.subject+':'+filter.unit);setAssessmentFilter(filter);setAssessmentReturn('curriculum');setView('assessment');}} labNames={Object.fromEntries(labs.map(l=>[l.id,l.title]))}/></main>;
- if(view==='assessment')return <main className="exam-studio exam-viewport exam-view-assessment"><AssessmentPreview initialPathway={pathway} initialFilter={assessmentFilter} exitLabel={assessmentReturn==='curriculum'?'Return to curriculum':'Return to laboratories'} onExit={()=>setView(assessmentReturn)}/></main>;
+ if(view==='assessment')return <main className="exam-studio exam-viewport exam-view-assessment"><AssessmentPreview evidence={evidence} onClearEvidence={()=>setEvidence(new LocalLearningEvidence())} initialPathway={pathway} initialFilter={assessmentFilter} exitLabel={assessmentReturn==='curriculum'?'Return to curriculum':'Return to laboratories'} onExit={()=>setView(assessmentReturn)}/></main>;
  return <main className={'exam-studio exam-viewport exam-view-'+view}>
   <header className="exam-header"><div><p className="exam-kicker">TINY STEPS ACADEMY · CONCEPT STUDIO</p><h1>Exam Concept Laboratories</h1></div><a href="?" className="exam-back">Block Builder</a></header>
   <div className="exam-location"><div className="exam-current"><span>{pathway} · {selected.subject}</span><strong>{selected.title}</strong><span className="exam-learning-focus" title={focus(lab)}>{focus(lab)}</span></div><div className="exam-stepper"><button aria-label="Previous laboratory" disabled={index<=0} onClick={()=>chooseLab(visible[index-1].id)}>←</button><span>{index+1}/{visible.length}</span><button aria-label="Next laboratory" disabled={index===visible.length-1} onClick={()=>chooseLab(visible[index+1].id)}>→</button></div></div>

@@ -31,12 +31,13 @@ export function createAssessmentPlan(config:Config){
  check(selected.length===config.count,'Insufficient distinct eligible questions: '+selected.length+' of '+config.count);
  return {version:bankVersion,config:copy(config),items:copy(selected),maximum:selected.reduce((n,q)=>n+practiceRule(config.pathway,q.item.kind).full,0)};
 }
+export function isValidNumericalResponse(value:unknown):value is string{return typeof value==='string'&&value.length<=32&&/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(value.trim())&&Number.isFinite(Number(value));}
 function validateResponse(q:PracticeItem,response:Response){
  if(response===null)return;
  const valid=(n:unknown)=>typeof n==='number'&&Number.isInteger(n)&&q.kind!=='numeric'&&n>=0&&n<q.options.length;
  if(q.kind==='single'){check(valid(response),'Invalid single response');return;}
  if(q.kind==='multiple'){check(Array.isArray(response)&&response.length>0&&new Set(response).size===response.length&&response.every(valid),'Invalid multiple response');return;}
- check(typeof response==='string'&&response.length<=32&&/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(response.trim())&&Number.isFinite(Number(response)),'Invalid numerical response');
+ check(isValidNumericalResponse(response),'Invalid numerical response');
 }
 export type Outcome='correct'|'partial'|'incorrect'|'blank';
 export function scoreItem(pathway:Pathway,q:PracticeItem,response:Response):{outcome:Outcome;points:number;maximum:number}{
