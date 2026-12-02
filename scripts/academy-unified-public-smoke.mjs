@@ -7,10 +7,11 @@ import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {verifyIndexablePage} from './academy-public-indexing.mjs';
+import {coachingHub,coachingRoutes,coachingPageCount,enquiryHref} from '../packages/academy/site/online-coaching-routes.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-unified-public'),manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
 const origin='http://127.0.0.1:5097';
 assert.equal(manifest.mode,'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT');
-assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.routes,786);assert.equal(manifest.indexable,786);assert.equal(manifest.held,0);assert.equal(manifest.ownerRequestedAllPublicRoutesIndexable,true);
+assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.routes,786+coachingPageCount);assert.equal(manifest.indexable,786+coachingPageCount);assert.deepEqual(manifest.coachingGuidanceRoutes,[coachingHub,...coachingRoutes.map(r=>r.path)]);assert.equal(manifest.held,0);assert.equal(manifest.ownerRequestedAllPublicRoutesIndexable,true);
 const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
 for(const f of manifest.files){
  const res=await fetch(origin+route(f.path),{redirect:'manual'});assert.equal(res.status,f.path==='404.html'?404:200,f.path);
@@ -337,6 +338,18 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await verifyRenderedIndex();
   // Previously held interactive JEE pages plus a representative Advanced chapter and objective.
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
+  // Guidance remains usable without registering, tracking, or submitting a form.
+  await page.goto(origin+'/');await page.locator('#academy-programmes').waitFor();
+  await page.getByRole('link',{name:'Explore online coaching guidance',exact:true}).click();
+  await page.waitForURL(origin+coachingHub);await page.getByRole('heading',{level:1,name:'Find the right online preparation pathway'}).waitFor();
+  for(const r of coachingRoutes){
+   await page.goto(origin+r.path);await page.getByRole('heading',{level:1,name:r.title,exact:true}).waitFor();await verifyRenderedIndex();
+   assert.equal(await page.getByRole('link',{name:'Prepare online coaching enquiry',exact:true}).getAttribute('href'),enquiryHref(r).replaceAll('&amp;','&'));
+   assert.equal(await page.locator('main form,main input').count(),0);
+   if(r.offline)assert.equal(await page.getByRole('link',{name:'Explore offline admissions',exact:true}).getAttribute('href'),r.offline);
+   for(const width of [390,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' coaching guide overflow '+r.path);}
+   assert.equal(await page.locator('a:not([href]),a[href=""]').count(),0);
+  }
   await settle(page);
   assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' persistent storage after functional journeys');
   assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');
