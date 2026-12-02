@@ -169,3 +169,18 @@ test('diagnostic transaction only creates a synthetic TTL counter; no lead data 
  assert.deepEqual(ops,['create','update']);assert.deepEqual(records.get('diagnostic-'+id),{kind:'synthetic-iam-diagnostic',count:1,expiresAt:new Date(now+3600000)});
  await assert.rejects(()=>probe(),/Diagnostic collision/);
 });
+
+import {assertDiagnosticDeployment,assertDiagnosticResult} from '../scripts/run-admissions-private-enquiry-diagnostic.mjs';
+test('owner diagnostic preflight refuses public IAM, mismatched service or enabled customer intake',()=>{
+ const project=enquiryWebConfig.projectId,region='asia-south1',service='admissionsenquirydiagnostic',uri='https://admissionsenquirydiagnostic-example.a.run.app';
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:enquiryWebConfig.appId,ADMISSIONS_PUBLIC_ENQUIRY_DIAGNOSTIC_ENABLED:'true'};
+ const fixture=name=>({name:'projects/'+project+'/locations/'+region+'/functions/'+name,state:'ACTIVE',environment:'GEN_2',serviceConfig:{serviceAccountEmail:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',environmentVariables:{...env},service:'projects/'+project+'/locations/'+region+'/services/'+service,uri}});
+ const diag=fixture('admissionsEnquiryDiagnostic'),intake=fixture('admissionsPublicEnquiry'),run={metadata:{name:service,annotations:{}},status:{url:uri}},policies=[{bindings:[]},{bindings:[]}];
+ assert.equal(assertDiagnosticDeployment(diag,intake,run,policies),uri);
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,run,[{bindings:[{members:['allUsers']}]}]));
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,{...run,metadata:{...run.metadata,annotations:{'run.googleapis.com/invoker-iam-disabled':'true'}}},policies));
+ assert.throws(()=>assertDiagnosticDeployment(diag,{...intake,serviceConfig:{...intake.serviceConfig,environmentVariables:{...env,ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true'}}},run,policies));
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,{...run,status:{url:'https://different.a.run.app'}},policies));
+ assertDiagnosticResult(200,{state:'verified',appCheckConsumed:true,firestore:{created:true,read:true,updated:true,ttlHours:1}});
+ assert.throws(()=>assertDiagnosticResult(503,{}));
+});

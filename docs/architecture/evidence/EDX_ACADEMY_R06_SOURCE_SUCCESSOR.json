@@ -237,6 +237,7 @@
     "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
     "packages/academy/site/online-enquiry-firebase-entry.mjs",
     "scripts/build-academy-enquiry-browser-candidate.mjs",
+    "scripts/run-admissions-private-enquiry-diagnostic.mjs",
     "scripts/verify-admissions-online-enquiry-emulator.mjs",
     "tests/admissions-public-online-enquiry.test.mjs"
   ],
