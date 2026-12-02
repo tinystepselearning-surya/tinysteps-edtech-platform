@@ -110,10 +110,26 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   await assert.rejects(command(incomplete,{action:'submit',confirmEvidence:true}),/requires ten questions/);
   await assert.rejects(command(incomplete,{action:'approve-on-behalf',confirmEvidence:true,confirmFounderConsent:true,note:'Fixture'}),/requires ten questions/);
   const restoredQuestions=await command(incomplete,{action:'save-draft',...original});
-  const submittedDraft=await command(restoredQuestions,{action:'submit',confirmEvidence:true});assert.equal((await service.list(founder.token)).items.length,1);
+  const equalSource=await service.adminSourceComparison(admin.token,{articleId:chosen.articleId,expectedVersion:restoredQuestions.version});assert.equal(equalSource.available,true);assert.equal(equalSource.changes.length,0);
+  const custom=await command(restoredQuestions,{action:'save-draft',...original,patch:{...original.patch,title:'Custom local title',summary:'Custom local summary'}});
+  const difference=await service.adminSourceComparison(admin.token,{articleId:chosen.articleId,expectedVersion:custom.version});
+  assert.deepEqual(difference.changes.map(x=>x.id),['article:title','article:summary']);
+  await assert.rejects(service.adminSourceComparison(founder.token,{articleId:chosen.articleId,expectedVersion:custom.version}));
+  const adoption={action:'adopt-source-corrections',comparisonDigest:difference.comparisonDigest,changeIds:['article:title'],confirmReplacement:true};
+  await assert.rejects(command(custom,{...adoption,changeIds:['article:slug']}));
+  await assert.rejects(command(custom,{...adoption,confirmReplacement:false}));
+  const synced=await command(custom,adoption);assert.equal(synced.status,'draft');
+  const syncedDetail=await service.adminDetail(admin.token,chosen.articleId);assert.equal(syncedDetail.title,original.patch.title);assert.equal(syncedDetail.summary,'Custom local summary');
+  assert.match(syncedDetail.audit.at(-1).note,/Selected foundational corrections: article:title/);
+  await assert.rejects(command(synced,adoption),/comparison has changed/);
+  await assert.rejects(command(custom,adoption),/saved blog has changed/i);
+  const submittedDraft=await command(synced,{action:'submit',confirmEvidence:true});assert.equal((await service.list(founder.token)).items.length,1);
   const approvedDraft=await service.decide(founder.token,{articleId:chosen.articleId,expectedVersion:submittedDraft.version,decision:'approve',confirmAttribution:true});
   const readyDraft=await command(approvedDraft,{action:'prepare-release'});const review=await service.publicationReview(admin.token);assert.equal(review.articleCount,1);assert.equal(review.routeCount,4);assert.equal(review.productionAuthorized,false);assert.equal(review.resourceAcceptance.status,'ACADEMY_CANDIDATE_EVIDENCE_PENDING');assert.equal(review.articles[0].articleId,chosen.articleId);
-  await assert.rejects(service.publicationReview(founder.token));const readership=await service.readershipRehearsal(admin.token);assert.equal(readership.classification,'SYNTHETIC_REHEARSAL_ONLY');assert.equal(readership.rows.length,1);assert.equal(readership.rows[0].events.referenceOpenEvents,150);assert.equal(readership.rows[0].events.guidanceClickEvents,null);await assert.rejects(service.readershipRehearsal(founder.token));await command(readyDraft,{action:'delete',confirmDelete:true});assert.equal((await service.publicationReview(admin.token)).articleCount,0);
+  await assert.rejects(service.publicationReview(founder.token));const readership=await service.readershipRehearsal(admin.token);assert.equal(readership.classification,'SYNTHETIC_REHEARSAL_ONLY');assert.equal(readership.rows.length,1);assert.equal(readership.rows[0].events.referenceOpenEvents,150);assert.equal(readership.rows[0].events.guidanceClickEvents,null);await assert.rejects(service.readershipRehearsal(founder.token));const approvedDiff=await service.adminSourceComparison(admin.token,{articleId:chosen.articleId,expectedVersion:readyDraft.version});
+  const resetApproval=await command(readyDraft,{action:'adopt-source-corrections',comparisonDigest:approvedDiff.comparisonDigest,changeIds:['article:summary'],confirmReplacement:true});
+  assert.equal(resetApproval.status,'draft');assert.equal((await service.adminDetail(admin.token,chosen.articleId)).approval,null);assert.equal((await service.publicationReview(admin.token)).articleCount,0);
+  await command(resetApproval,{action:'delete',confirmDelete:true});assert.equal((await service.publicationReview(admin.token)).articleCount,0);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
  }finally{await db.terminate();await deleteApp(app);}

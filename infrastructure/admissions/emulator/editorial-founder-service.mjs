@@ -9,6 +9,7 @@ import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mj
 import {editorialFactCatalogue} from '../../../scripts/admissions-dal04-authorities.mjs';
 import {editorialResourceCatalogue,suggestedEditorialResources,validateEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
 import {editorialQuestionStandard} from '../../../scripts/admissions-dal-l1-question-standard.mjs';
+import {compareFoundationalSource,selectedFoundationalUpdate} from '../../../scripts/admissions-dal-l1-foundational-sync.mjs';
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
@@ -176,6 +177,15 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(uuid(articleId));
    return run(token,async(tx,g)=>{const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId);return {...recordView(x),author:structuredClone(x.record.author),approval:structuredClone(x.record.approval),audit:structuredClone(x.record.audit)};},true,'platform-admin');
   },
+  async adminSourceComparison(token,{articleId,expectedVersion}){
+   need(uuid(articleId)&&version(expectedVersion));
+   return run(token,async(tx,g)=>{
+    const x=await tx.read(collections.articles+'/'+articleId);
+    need(scoped(x,g)&&x.articleId===articleId&&x.status!=='deleted');
+    if(x.record.version!==expectedVersion)throw new EditorialVersionConflict();
+    return compareFoundationalSource(x.record);
+   },true,'platform-admin');
+  },
   async adminHistory(token,{articleId,limit=20,before=null}={}){
    need(uuid(articleId)&&Number.isSafeInteger(limit)&&limit>=1&&limit<=25&&(before===null||version(before)));
    return run(token,async(tx,g)=>{
@@ -187,10 +197,11 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    },true,'platform-admin');
   },
   async adminCommand(token,input){
-   const fields={edit:['patch','evidence','examScope'],'save-draft':['patch','evidence','examScope'],'assign-author':['founderId'],submit:['confirmEvidence'],'approve-on-behalf':['confirmFounderConsent','confirmEvidence','note'],delete:['confirmDelete'],'prepare-release':[]};
+   const fields={edit:['patch','evidence','examScope'],'save-draft':['patch','evidence','examScope'],'adopt-source-corrections':['comparisonDigest','changeIds','confirmReplacement'],'assign-author':['founderId'],submit:['confirmEvidence'],'approve-on-behalf':['confirmFounderConsent','confirmEvidence','note'],delete:['confirmDelete'],'prepare-release':[]};
    const action=input?.action;
    need(Object.hasOwn(fields,action)&&exact(input,['articleId','expectedVersion','action',...fields[action]])&&uuid(input.articleId)&&version(input.expectedVersion));
    if(action==='edit'||action==='save-draft')boundedEdit(input);
+   if(action==='adopt-source-corrections')need(input.confirmReplacement===true&&typeof input.comparisonDigest==='string'&&/^[a-f0-9]{64}$/.test(input.comparisonDigest)&&Array.isArray(input.changeIds)&&input.changeIds.length>=1&&input.changeIds.length<=70&&input.changeIds.every(id=>typeof id==='string'&&id.length<=60));
    if(action==='assign-author')need(uuid(input.founderId));
    if(action==='submit')need(input.confirmEvidence===true);
    if(action==='approve-on-behalf')need(input.confirmFounderConsent===true&&input.confirmEvidence===true&&typeof input.note==='string'&&input.note.length<=1000);
@@ -203,8 +214,11 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
      const author=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
     }
-    const command={action};
-    if(action==='assign-author'){
+    let command={action};
+    if(action==='adopt-source-corrections'){
+     command=selectedFoundationalUpdate(x.record,input);
+     boundedEdit(command);
+    }else if(action==='assign-author'){
      need(['draft','changes-requested'].includes(x.status)&&input.founderId!==x.assignedFounderId);
      command.author=await authorFor(tx,g,input.founderId,now,asOf);
     }else for(const key of fields[action])command[key]=structuredClone(input[key]);
