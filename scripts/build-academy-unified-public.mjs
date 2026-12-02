@@ -14,6 +14,7 @@ import {candidateRoutes,routeById,children} from '../packages/academy/advanced/p
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
 import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,coachingContext,coachingPageSchema} from '../packages/academy/site/online-coaching-routes.mjs';
+import {composeOnlineEnquiryCta} from '../packages/academy/site/online-enquiry-form.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
@@ -102,7 +103,7 @@ try{
  // Owner-directed indexing is applied only to the final assembled student artifact.
  const advancedByPath=new Map(candidateRoutes.map(r=>[r.path,r]));
  // Add substantive discovery guides through the existing unified route and publication pass.
- const guidancePages=[[coachingHub,renderCoachingHub()],...coachingRoutes.map(r=>[r.path,renderCoachingGuide(r)])];
+ const guidancePages=[[coachingHub,composeOnlineEnquiryCta(renderCoachingHub())],...coachingRoutes.map(r=>[r.path,r.id==='bitsat-preparation'?renderCoachingGuide(r):composeOnlineEnquiryCta(renderCoachingGuide(r),r)])];
  for(const [path,html] of guidancePages){const dest=join(site,path.slice(1),'index.html');assert.ok(!existsSync(dest),'Coaching route collision: '+path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);}
  const allPages=scan(site).filter(f=>f.path.endsWith('index.html'));
  const indexable=allPages.map(f=>origin+route(f.path)).sort();
@@ -170,7 +171,7 @@ try{
  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
  const {site:ignored,...local}=hosting;
  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:guidancePages.map(([path])=>path),staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
+ const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:guidancePages.map(([path])=>path),onlineEnquiryCta:{mode:'VISUAL_SELECTION_ONLY',routes:[coachingHub,...coachingRoutes.filter(r=>r.id!=='bitsat-preparation').map(r=>r.path)],contactInputsEnabled:false,networkSubmission:false},staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
  writeAcademicEvidence(root,out,report.sourceHead);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');

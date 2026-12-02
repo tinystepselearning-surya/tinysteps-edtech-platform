@@ -5,13 +5,16 @@ export const project='tiny-steps-admissions';
 export const academyOrigin='https://academy.tinystepslearning.com';
 export const hub='/online-coaching/';
 export const noticeVersion='academy-enquiry-response-v1';
+export const simplifiedNoticeVersion='academy-enquiry-response-v2';
 export const programmes=Object.freeze(['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet','school-stem','bitsat-preparation']);
 export const needs=Object.freeze(['build-foundations','strengthen-topics','revision-practice','undecided']);
 export const levels=Object.freeze(['class-6-7','class-8-10','class-11','class-12','completed-class-12','other','unsure']);
 const streamKeys=Object.freeze(['mpc','bipc','undecided']);
 const keys=['version','requestId','landingPath','programme','adultName','mobile','level','stream','preparationNeed','adultAttested','callbackRequested','noticeVersion'];
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(x);
-const exact=x=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
+const simpleKeys=['version','requestId','landingPath','programme','adultName','mobile','level','callbackRequested','noticeVersion'];
+export const simpleLevels=Object.freeze(['completed-class-12','class-11','class-12','class-8-10','class-6-7']);
+const exact=(x,fields=keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===fields.length&&fields.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
 export class EnquiryError extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const invalid=()=>{throw new EnquiryError(400,'INVALID_ENQUIRY');};
 export function normalizeMobile(v){
@@ -22,6 +25,14 @@ export function normalizeMobile(v){
  return n;
 }
 export function validateEnquiry(input){
+ if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===2){
+  if(!exact(input,simpleKeys)||!uuid(input.requestId)||!programmes.includes(input.programme)||input.programme==='bitsat-preparation'||!simpleLevels.includes(input.level)||input.callbackRequested!==true||input.noticeVersion!==simplifiedNoticeVersion)invalid();
+  if(input.landingPath!==hub&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>input.landingPath===hub+p+'/'))invalid();
+  if(typeof input.adultName!=='string'||input.adultName.length>100||/[\u0000-\u001f\u007f<>]/.test(input.adultName))invalid();
+  const adultName=input.adultName.normalize('NFC').trim().replace(/\s+/gu,' ');
+  if(adultName.length<2||adultName.length>80||!/[\p{L}]/u.test(adultName))invalid();
+  return Object.freeze({version:2,requestId:input.requestId,origin:academyOrigin,landingPath:input.landingPath,programme:input.programme,adultName,mobile:normalizeMobile(input.mobile),level:input.level,stream:null,preparationNeed:null,adultAttested:null,callbackRequested:true,noticeVersion:simplifiedNoticeVersion,marketingAuthorized:false,channel:'online',funnel:'online'});
+ }
  if(!exact(input)||input.version!==1||!uuid(input.requestId)||!programmes.includes(input.programme)||!needs.includes(input.preparationNeed)||!levels.includes(input.level))invalid();
  if(input.landingPath!==hub&&input.landingPath!==hub+input.programme+'/')invalid();
  if(!['tg-eapcet','ap-eapcet'].includes(input.programme)?input.stream!==null:!streamKeys.includes(input.stream))invalid();
@@ -46,7 +57,7 @@ export function createEnquiryService({enabled=false,store,retentionDays,rateSecr
   const rateKeys=[{id:key('contact:'+data.mobile+':'+window),limit:4},{id:key('client:'+verifiedClient.rateSubject+':'+window),limit:12}];
   const receipt=receiptId();
   if(!uuid(receipt))throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
-  const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:true,callbackRequested:true,noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};
+  const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:data.adultAttested,callbackRequested:true,noticeVersion:data.noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};
   const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,acceptedAtMs:time,clock:now,rateExpiry:new Date((window+2)*3600000)});
   return {receipt:result.receipt,state:'received'};
  };

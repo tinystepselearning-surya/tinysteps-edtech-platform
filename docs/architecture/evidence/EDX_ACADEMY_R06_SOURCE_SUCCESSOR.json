@@ -231,6 +231,7 @@
   ],
   "allowedCandidateChanges": [
     "docs/architecture/EDX_CF_R12_PRODUCTION_ENQUIRY_VERIFICATION.md",
+    "docs/architecture/EDX_CF_R13_ROUTING_STAGE.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "infrastructure/admissions/public-enquiry/functions/contract.mjs",
     "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",
@@ -240,8 +241,10 @@
     "package.json",
     "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
     "packages/academy/site/online-enquiry-firebase-entry.mjs",
+    "packages/academy/site/online-enquiry-form.mjs",
     "packages/academy/site/online-enquiry-release-plan.mjs",
     "scripts/admissions-enquiry-roadmap-review.mjs",
+    "scripts/admissions-enquiry-routing-stage.mjs",
     "scripts/build-academy-enquiry-browser-candidate.mjs",
     "scripts/run-admissions-private-enquiry-diagnostic.mjs",
     "scripts/verify-admissions-online-enquiry-emulator.mjs",

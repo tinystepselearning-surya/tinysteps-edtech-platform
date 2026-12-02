@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {programmes,needs,levels,noticeVersion,validateEnquiry,normalizeMobile,createEnquiryService,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {programmes,needs,levels,noticeVersion,simplifiedNoticeVersion,simpleLevels,validateEnquiry,normalizeMobile,createEnquiryService,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createAppCheckVerifier} from '../infrastructure/admissions/public-enquiry/functions/app-check-boundary.mjs';
@@ -27,7 +27,7 @@ test('public launch registry and review form agree with strict central contract;
   const x=validateEnquiry(request({programme:r.id,landingPath:r.path,stream}));
   assert.equal(x.programme,r.id);assert.equal(x.channel,'online');
   const html=renderOnlineEnquiryForm(r);assert.match(html,/<form id="cf-enquiry-form"/);assert.match(html,/Submit enquiry<\/button>/);assert.match(html,/disabled>Submit enquiry/);
-  for(const level of levels)assert.ok(html.includes('value="'+level+'"'));
+  for(const level of simpleLevels)assert.ok(html.includes('value="'+level+'"'));assert.doesNotMatch(html,/name="(?:adultAttested|preparationNeed|stream)"|<select\b/);
   assert.doesNotMatch(renderCoachingGuide(r),/<form\b|mailto:/);
   assert.throws(()=>renderOnlineEnquiryForm(r,{mode:'public'}));
  }
@@ -111,7 +111,7 @@ test('each full commercial page has a separate noindex form review, never a publ
   assert.match(html,/name="robots" content="noindex,nofollow"/);
   assert.match(html,/data-academy-shell="true"/);
   assert.equal((html.match(/<form\b/g)||[]).length,1);
-  assert.ok(html.includes('data-programme="'+r.id+'"'));
+  assert.ok(html.includes('data-programme="'+(r.id==='bitsat-preparation'?'':r.id)+'"'));
   assert.ok(html.indexOf('id="online-enquiry"')<html.indexOf('id="cf-enquiry-form"'));
   assert.ok(html.indexOf('id="cf-enquiry-form"')<html.indexOf('id="free-learning"'));
   assert.doesNotMatch(renderCoachingGuide(r),/<form\b|\/review\.mjs/);
@@ -298,3 +298,42 @@ test('R14 delayed replay rechecks expiry at transaction time',async()=>{
  const writes=fake.writes();await assert.rejects(()=>delayed(x,client),e=>e.status===410&&e.code==='REQUEST_EXPIRED');
  assert.equal(fake.writes(),writes);
 });
+
+import {stageDisabledEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {composeHeldAcademyEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
+import {checkRoutingResponse} from '../scripts/admissions-enquiry-routing-stage.mjs';
+test('R13 stages only exact disabled rewrite, rejects static route collisions',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ const before=JSON.stringify(admissions),x=stageDisabledEnquiryRouting(academy,admissions,[{path:'index.html'},{path:'surya/index.html'}]);
+ assert.equal(JSON.stringify(admissions),before);assert.equal(x.publicIntakeEnabled,false);assert.equal(x.productionAuthorized,false);
+ assert.deepEqual(x.config.hosting.rewrites,[...admissions.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]);
+ const restored=structuredClone(x.config);restored.hosting.rewrites.pop();assert.deepEqual(restored,admissions);
+ for(const path of ['api','api/public-enquiry','api/public-enquiry.html','api/public-enquiry/index.html','API/PUBLIC-ENQUIRY/index.html','../index.html'])assert.throws(()=>stageDisabledEnquiryRouting(academy,admissions,[{path}]));
+});
+test('R13 disabled route verification rejects redirects, cacheable responses and wrong CORS',()=>{
+ const headers=new Headers({'cache-control':'no-store','x-robots-tag':'noindex, nofollow','vary':'Origin','access-control-allow-origin':academyOrigin});
+ const response={status:503,headers,redirected:false,body:{error:'INTAKE_UNAVAILABLE'}},expected={status:503,error:'INTAKE_UNAVAILABLE',allow:true};
+ checkRoutingResponse(response,expected);assert.throws(()=>checkRoutingResponse({...response,status:301},expected));assert.throws(()=>checkRoutingResponse({...response,redirected:true},expected));
+ for(const key of ['cache-control','x-robots-tag','vary','access-control-allow-origin']){const h=new Headers(headers);h.delete(key);assert.throws(()=>checkRoutingResponse({...response,headers:h},expected));}
+});
+test('Academy held form candidate keeps original contact and is not activated',()=>{
+ const h='<main><section id="online-enquiry"><a href="https://wa.me/123">WhatsApp</a></section><p>Learning</p></main>';
+ for(const r of coachingRoutes.filter(r=>r.id!=='bitsat-preparation')){const v=composeHeldAcademyEnquiryForm(h,r);assert.match(v,/fieldset disabled/);assert.match(v,/not yet accepting submissions/);assert.match(v,/https:\/\/wa.me\/123/);assert.ok(v.includes('<p>Learning</p>'));assert.doesNotMatch(v,/<script\b/);assert.throws(()=>composeHeldAcademyEnquiryForm(v,r));}
+ assert.throws(()=>composeHeldAcademyEnquiryForm(h,coachingRoutes.find(r=>r.id==='bitsat-preparation')));
+});
+
+import {renderOnlineEnquiryCta,composeOnlineEnquiryCta} from '../packages/academy/site/online-enquiry-form.mjs';
+test('simplified v2 accepts explicit programme and class, records no false adult attestation, retains exact landing path',async()=>{
+ const x={version:2,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',callbackRequested:true,noticeVersion:simplifiedNoticeVersion};
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)});
+ const first=await submit(x,client);assert.deepEqual(await submit(x,client),first);
+ const record=fake.records.get(collection+'/'+x.requestId);assert.equal(record.programme,'neet-ug');assert.equal(record.landingPath,x.landingPath);assert.equal(record.preparationNeed,null);assert.equal(record.stream,null);assert.equal(record.consent.adultAttested,null);assert.equal(record.consent.noticeVersion,simplifiedNoticeVersion);assert.equal(record.marketingAuthorized,false);
+ assert.equal(summarizeOnlineEnquiryReview([record],{now:policy.now()}).received,1);
+ for(const extra of [{programme:'bitsat-preparation'},{level:'unsure'},{adultAttested:true},{preparationNeed:'undecided'},{stream:'mpc'},{callbackRequested:false},{noticeVersion},{landingPath:'/sri-raama/'},{channel:'physical'}])assert.throws(()=>validateEnquiry({...x,...extra}));
+});
+test('public CTA-only preview has no form or network adapter, six programme and five class choices, no enabled contacts',()=>{
+ for(const r of [null,...coachingRoutes.filter(x=>x.id!=='bitsat-preparation')]){const h=renderOnlineEnquiryCta(r);assert.equal((h.match(/name="programme"/g)||[]).length,6);assert.equal((h.match(/name="level"/g)||[]).length,5);assert.equal((h.match(/type="checkbox"/g)||[]).length,1);assert.match(h,/name="adultName"[^>]* disabled/);assert.match(h,/name="mobile"[^>]* disabled/);assert.match(h,/type="submit" disabled/);assert.doesNotMatch(h,/<form\b|<script\b|<select\b|name="(?:preparationNeed|adultAttested|stream)"|bitsat-preparation/);}
+ const r=coachingRoutes[0],h=composeOnlineEnquiryCta(renderCoachingGuide(r),r);assert.match(h,/id="online-enquiry-preview"/);assert.match(h,/Chat on WhatsApp/);assert.throws(()=>composeOnlineEnquiryCta(h,r));
+});
+
+test('held form staging replaces CTA preview rather than duplicating controls',()=>{const r=coachingRoutes[0],preview=composeOnlineEnquiryCta(renderCoachingGuide(r),r),held=composeHeldAcademyEnquiryForm(preview,r);assert.equal((held.match(/id="cf-enquiry-form"/g)||[]).length,1);assert.doesNotMatch(held,/id="online-enquiry-preview"/);assert.match(held,/fieldset disabled/);});

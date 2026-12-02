@@ -254,3 +254,14 @@ html[data-academy-shell] .cf-form-panel button:disabled{opacity:.55;cursor:not-a
 html[data-academy-shell] .cf-form-panel :is(input,select,button):focus-visible{outline:3px solid #227fa2;outline-offset:2px}
 html[data-academy-shell] .cf-form-panel [role=status]{min-height:1.5em;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:720px){html[data-academy-shell] .cf-form-fields{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-form-panel button{width:100%}}
+
+/* CF-R13: native radio buttons styled as compact choice tiles, no script needed. */
+html[data-academy-shell] .cf-form-panel .cf-choice-group{margin:0 0 16px;min-width:0}
+html[data-academy-shell] .cf-form-panel .cf-button-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-academy-shell] .cf-form-panel .cf-choice-button{position:relative;display:block;min-width:0}
+html[data-academy-shell] .cf-form-panel .cf-choice-button input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0}
+html[data-academy-shell] .cf-form-panel .cf-choice-button span{display:grid;place-items:center;box-sizing:border-box;min-height:46px;padding:9px 8px;text-align:center;border:1px solid #a4bac8;border-radius:9px;background:white;color:#142e45;overflow-wrap:anywhere;cursor:pointer}
+html[data-academy-shell] .cf-form-panel .cf-choice-button input:checked+span{background:#0c5b68;color:white;border-color:#0c5b68}
+html[data-academy-shell] .cf-form-panel .cf-choice-button input:focus-visible+span{outline:3px solid #227fa2;outline-offset:2px}
+html[data-academy-shell] .cf-form-panel:not(:has(input[name=programme]:checked)) .cf-class-choices{display:none}
+@media(max-width:520px){html[data-academy-shell] .cf-form-panel .cf-button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
