@@ -91,6 +91,14 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   const visit=(await svc.guidanceOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId,kind:'visits',limit:10,after:null})).records[0];
   await choose('visitOutcome-'+visit.visitId,'sample-completed');await click('Resolve review visit');
   await nav('readiness','Application readiness');for(const id of ['academicPathReviewed','feeTermsReviewed','informationRequirementsReviewed'])await p.locator('#'+id).check();await choose('disposition','sample-visit-completed');await click('Record held readiness');await wait('history','Held readiness');
+  await wait('applicationCap','Review');await click('Create held application draft');await wait('history','Held application draft');
+  assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
+  const app=(await svc.applicationDraftOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId})).draft;
+  assert.equal(app.state,'draft-held');assert.equal(app.actualAdmission,false);assert.equal(app.seatReserved,false);assert.equal(app.currentEligibilityVerified,false);
+  const applicationKey=createHash('sha256').update(JSON.stringify([fixture.actorPersonId,(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data().tenantId,physical.organisationId,'application-physical-review'])).digest('hex');
+  await env.db.collection('reviewApplicationGrants').doc(applicationKey).update({status:'inactive',revision:2});
+  assert.equal((await post('crm-application-detail',{...s,admissionCaseId:ac.admissionCaseId},fixture.idToken)).status,403);
+  await p.locator('#refresh').click();await wait('applicationCap','Held');await pick();await wait('actions','Independent application permission held');assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
   for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [tab,title] of [['intake','Enquiry intake'],['leads','Lead directory'],['cases','Admission cases'],['board','Admissions pipeline'],['tasks','Counsellor & tasks'],['guidance','Recommendations'],['visits','Campus visits'],['readiness','Application readiness']]){await nav(tab,title);await pick();const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+tab+' '+width);}}
   await choose('scope',online.organisationId+':online');await wait('rows','No records');await choose('scope',physical.organisationId+':physical');await wait('rows','Case');
   const a=(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data(),key=createHash('sha256').update(JSON.stringify([a.personId,a.tenantId,physical.organisationId,'crm-guidance-physical-review'])).digest('hex');
