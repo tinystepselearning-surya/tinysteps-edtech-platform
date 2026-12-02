@@ -56,3 +56,6 @@ Five Chemistry candidate IDs now implemented in the preview: `stoichiometry`, `c
 
 ## 08H implementation update
 Seven NEET Biology candidate IDs are now implemented in the preview: `enzyme-rate`, `gene-expression`, `plant-reproduction`, `immune-response`, `recombinant-dna`, `ecosystem-energy`, `endocrine-feedback`. 22 of 24 initial expansion candidates implemented. Two shared Physics candidates remain: wave interference and diode characteristic/rectification. Pending acceptance, not released. Full assessment, adaptive, production, and broader master-plan work remain separate.
+
+## 08I implementation update
+`wave-interference` and `diode-iv` implemented in preview. All 24 original expansion candidates now have an interactive module or conceptual sequence; this is implementation-level closure, not CI or release certification. Diode excluded from Advanced on syllabus evidence. Original long-term 600-activity and ILP00–28 ledger remain separate; 76 exam entries alone are 12.7% of 600, not an audited all-domain completion figure. Next exam priority is assessment engine.
