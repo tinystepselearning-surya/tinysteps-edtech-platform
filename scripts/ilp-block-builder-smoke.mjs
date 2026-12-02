@@ -85,12 +85,13 @@ try{
      await page.getByLabel('Shape',{exact:true}).selectOption(shape);
      await page.getByLabel('Column',{exact:true}).selectOption(String(x));
      await page.getByLabel('Row',{exact:true}).selectOption(String(y));
-     if(width===390)await button('Place block').tap();else await press('Place block');
+     assert.equal(await page.getByLabel('Column',{exact:true}).inputValue(),String(x));assert.equal(await page.getByLabel('Row',{exact:true}).inputValue(),String(y));assert.equal(await page.getByLabel('Shape',{exact:true}).inputValue(),shape);
+     if(width===390)await button('Place block').tap();else await button('Place block').click();
     };
     await press('Check my build');await feedback.getByText('Use exactly three small square blocks.',{exact:true}).waitFor();
     await press('Need a hint?');await feedback.getByText('Choose square blocks, not beams or plates.',{exact:true}).waitFor();
     await place(0,0);await page.getByRole('heading',{name:'Blocks on the board (1)',exact:true}).waitFor();
-    await place(1,0);await page.getByRole('heading',{name:'Blocks on the board (2)',exact:true}).waitFor();
+    await place(1,0);await page.getByText('Piece placed!',{exact:true}).waitFor();await page.getByRole('heading',{name:'Blocks on the board (2)',exact:true}).waitFor();
     await place(3,0);await page.getByRole('heading',{name:'Blocks on the board (3)',exact:true}).waitFor();
     const placed=await page.locator('.ilp-block-list button').allTextContents();
     assert.deepEqual(placed.map(s=>s.match(/column (\d+), row (\d+)/)?.slice(1)),[['1','1'],['2','1'],['4','1']],JSON.stringify(placed));

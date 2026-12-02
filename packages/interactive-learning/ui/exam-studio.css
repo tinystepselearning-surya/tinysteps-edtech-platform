@@ -103,3 +103,17 @@
 .exam-view-practice .exam-lab-content{justify-content:center;overflow:auto;padding:3px}
 @media(max-width:760px){.exam-view-practice .exam-lab-content{justify-content:flex-start}.exam-viewport .exam-predict .exam-options{grid-template-columns:1fr}}
 @media(max-height:540px){.exam-view-practice .exam-lab-content{justify-content:flex-start}}
+
+.exam-viewport .exam-inline-reset{min-height:32px;padding:3px 8px;font-size:11px;line-height:1.2;vertical-align:middle;margin-left:4px}
+.exam-practice-intro{font-size:13px;color:#526a87}.exam-predict h3{font-size:clamp(16px,1.5vw,21px);line-height:1.4;margin:14px 0}
+.exam-practice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.exam-practice-hint{background:#f2edf9;border-radius:8px;padding:10px;color:#493575;font-size:13px}
+.exam-viewport .exam-predict .exam-options{grid-template-columns:minmax(0,1fr)}
+.exam-viewport .exam-predict .exam-options button{text-align:left;padding:10px 14px;min-height:44px}
+.exam-view-practice .exam-lab-content{justify-content:flex-start}
+@media(min-width:1000px) and (min-height:601px){
+ .exam-view-practice .exam-lab-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);grid-template-rows:minmax(0,1fr);gap:8px;overflow:hidden;align-items:stretch;padding:0}
+ .exam-view-practice .exam-grid{display:grid;min-height:0}
+ .exam-view-practice .exam-predict{align-self:stretch;max-width:none;min-height:0;padding:16px;overflow:auto}
+}
+@media(max-height:540px){.exam-viewport .exam-inline-reset{min-height:26px;padding:2px 6px;font-size:10px}}

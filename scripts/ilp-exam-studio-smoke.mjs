@@ -81,12 +81,18 @@ try{
      const scale=await handle.evaluate(el=>el.ownerSVGElement.getScreenCTM().a);
      await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(start.x+dx*scale,start.y+dy*scale,{steps:8});await page.mouse.up();
     };
+    await dragHandle('Drag vertex',35,0);
+    await page.waitForFunction(()=>document.querySelector('input[aria-label="Coefficient b"]').value==='-6');
+    await press('Reset graph');
     await dragHandle('Drag y-intercept',0,-15);
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Coefficient c"]').value==='5');
     await precision();await press('Reset');await press('Experiment');
     await selectLab(/Projectile motion/);await dragHandle('Drag launch vector',-20,-20);assert.notEqual(await page.locator('input[aria-label="Launch angle"]').inputValue(),'30');await press('Launch here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Flight progress"]').value==='100',null,{timeout:15000});
     await selectLab(/Solution dilution/);
+    await dragHandle('Drag initial liquid level',0,-8.75);
+    await page.waitForFunction(()=>document.querySelector('input[aria-label="Initial volume"]').value==='125');
+    await press('Reset solution');
     await dragHandle('Drag final liquid level',0,-35);await page.waitForFunction(()=>document.querySelector('input[aria-label="Water added"]').value==='100');await press('Pour water +50');
     await page.getByText('0.4 mol/L',{exact:true}).waitFor();
     await press('Practice');await page.getByRole('button',{name:'0.40 M',exact:true}).click();await press('Check prediction');await page.getByText(/Correct\. C₂/).waitFor();
@@ -94,16 +100,44 @@ try{
     await dragHandle('Drag applied force',16,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Applied force"]').value==='24');await press('Push here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await page.locator('.exam-metrics').getByText('6 m',{exact:true}).waitFor();
-    await selectLab(/Work and energy/);await press('Release here');
+    await selectLab(/Work and energy/);
+    await dragHandle('Drag ramp height',0,-40);await page.waitForFunction(()=>document.querySelector('input[aria-label="Starting height"]').value==='4');
+    await dragHandle('Drag ramp height',0,40);await page.waitForFunction(()=>document.querySelector('input[aria-label="Starting height"]').value==='3');await press('Release here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.exam-metrics strong')).filter(el=>el.textContent==='60 J').length===2);
-    await selectLab(/Momentum and collisions/);await press('Collide here');
+    await selectLab(/Momentum and collisions/);
+    await dragHandle('Drag cart 1 velocity',9,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Initial velocity 1"]').value==='5');
+    await dragHandle('Drag cart 2 velocity',-9,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Initial velocity 2"]').value==='-1');
+    await dragHandle('Drag cart 1 velocity',-9,0);await dragHandle('Drag cart 2 velocity',9,0);
+    await page.waitForFunction(()=>document.querySelector('input[aria-label="Initial velocity 1"]').value==='4'&&document.querySelector('input[aria-label="Initial velocity 2"]').value==='0');await press('Collide here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await precision();await page.getByText('v₁ = 0 m/s · v₂ = 4 m/s',{exact:true}).waitFor();await press('Experiment');
-    await selectLab(/Series and parallel circuits/);await press('Rewire here');
+    await selectLab(/Series and parallel circuits/);
+    await dragHandle('Drag resistor R2 value',20,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Resistance R₂"]').value==='8');await press('Reset circuit');await press('Rewire here');
     await page.locator('.exam-metrics').getByText('4 A',{exact:true}).waitFor();
     await press('Toggle circuit switch on diagram');await page.locator('.exam-metrics').getByText('0 A',{exact:true}).first().waitFor();
     await press('Toggle circuit switch on diagram');await press('Rewire here');await page.locator('.exam-metrics').getByText('12 Ω',{exact:true}).waitFor();
+    // Every programme/lab pair has a visible question, independent answer state,
+    // wrong-answer feedback, correct-answer feedback and a return path.
+    if(width===1440){
+     const cases=[['JEE Main',[1,1,1,1,1,1,2]],['JEE Advanced',[1,2,0,0,1,0,1]],['TG EAPCET',[0,1,1,1,2,2,2]],['AP EAPCET',[2,1,0,1,1,1,2]]];
+     const names=[/Quadratic roots/,/Projectile motion/,/Solution dilution/,/Forces and friction/,/Work and energy/,/Momentum and collisions/,/Series and parallel circuits/];
+     row.practiceChecks=[];
+     for(const [p,answers] of cases){
+      await browse();await press(p);
+      for(let i=0;i<names.length;i++){
+       await selectLab(names[i]);await press('Practice');await fitView();
+       const panel=page.getByRole('region',{name:'Concept practice'});await panel.waitFor();
+       const options=panel.locator('.exam-options button');assert.equal(await options.count(),3);
+       assert.equal(await panel.getByRole('button',{name:'Check prediction'}).isDisabled(),true);
+       await panel.getByRole('button',{name:'Show hint'}).click();await panel.locator('.exam-practice-hint').waitFor();
+       await options.nth((answers[i]+1)%3).click();await press('Check prediction');await panel.getByText(/^Not quite\./).waitFor();
+       await options.nth(answers[i]).click();await press('Check prediction');await panel.getByText(/^Correct\./).waitFor();
+       await press('Return to experiment');await page.locator('.exam-stage').waitFor();await press('Practice');await panel.getByText(/^Correct\./).waitFor();
+       row.practiceChecks.push({programme:p,lab:String(names[i])});
+      }
+     }
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Preview overflow');
     await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
     assert.deepEqual(row.errors,[]);assert.deepEqual(row.violations,[]);assert.deepEqual(row.unexpected,[]);row.status='passed';

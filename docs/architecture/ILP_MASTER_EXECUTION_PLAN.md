@@ -245,3 +245,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 02C follow-up: essential parameter values visible in experiment view; previous unified exam smoke selector narrowed to the actual 6 m result. Separate Block Builder row-feedback timeout remains open. Latest exact CI pending.
 
 - 02D owner screenshot review: fixed confirmed exam root content-box overflow, bounded practice panel and compacted construction workspace. Added viewport and row placement diagnostics; previous exact EDX passed, unified failed on documented overflow and separate row feedback, Admissions R06 missing. Latest CI pending; no deployment.
+
+- 02E holistic QA: previous exam browser journeys green; Block Builder keyboard second placement failed. Synchronized main into feature via verified disjoint tree merge, practice+experiment view and feedback/hints, scene reset actions, friction bound, native accessible placement candidate fix, ten drag handles and all 28 question journeys tested by updated CI assertions. Exact new candidate CI pending; no main merge/deploy or further lab expansion.
