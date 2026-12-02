@@ -73,7 +73,7 @@ try{
  const groupFor=path=>programmeRegistry.find(p=>p.id!=='jee-main'&&path.startsWith(p.entry))?.id??'jee-main';
  const globalPath=path=>['/','/about/','/blog/'].includes(path);
  const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/"'+(path==='/'?' aria-current="page"':'')+'>Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+((p.id===groupFor(path)&&!globalPath(path))?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':p.id===groupFor(path)&&!globalPath(path)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
- const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a></div>'+navFor(path)+'</header>';
+ const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><a class="academy-global-skip" href="#academy-content-start">Skip to main content</a><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a></div>'+navFor(path)+'</header>';
  writeFileSync(join(site,'assets/tiny-steps-icon.svg'),readFileSync(join(root,'packages/design-system/tiny-steps-icon.svg')));
  writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
@@ -113,7 +113,7 @@ try{
   const result=publishStudentPage(read(file),path,details);
   result.html=result.html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg"></head>');
   if(!result.html.includes('href="/academy-navigation.css"'))result.html=result.html.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
-  result.html=result.html.replace(/<html\b/i,'<html data-academy-shell="true"').replace(/<body\b[^>]*>/i,m=>m.slice(0,-1)+' data-academy-programme="'+groupFor(path)+'">'+shellFor(path)+'<!--academy-shell-end-->');
+  result.html=result.html.replace(/<html\b/i,'<html data-academy-shell="true"').replace(/<body\b[^>]*>/i,m=>m.slice(0,-1)+' data-academy-programme="'+groupFor(path)+'">'+shellFor(path)+'<!--academy-shell-end--><div id="academy-content-start" tabindex="-1"></div>');
   result.html=result.html.replace(/<head\b[^>]*>/i,m=>m+'<script src="/academy-shell-router.js"></script>');
   if(entryPaths.has(path)){
    const h=result.html,head=h.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1],body=h.match(/<!--academy-shell-end-->([\s\S]*?)<\/body>/i)[1];

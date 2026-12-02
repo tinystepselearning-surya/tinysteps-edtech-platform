@@ -125,6 +125,21 @@ async function captureColdCommercialMetrics(browser,engine){
      return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,language:document.documentElement.lang,mainCount:document.querySelectorAll('main').length,headings:document.querySelectorAll('h1').length,duplicateIds:[...ids].filter(([,count])=>count>1).map(([id])=>id),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length,resourceCount:resources.length,document:n?bytes([n]):null,resources:bytes(resources),scripts:bytes(scripts),scriptCount:scripts.length,largestScripts:scripts.map(r=>({path:new URL(r.name).pathname,decodedBodyBytes:r.decodedBodySize,encodedBodyBytes:r.encodedBodySize})).sort((a,b)=>b.decodedBodyBytes-a.decodedBodyBytes).slice(0,5),loadMs:n?Math.round(n.loadEventEnd):null,fcpMs:fcp?Math.round(fcp.startTime):null};
     });
     assert.ok(metrics.documentWidth<=width+1,engine+' cold overflow '+path);
+    // These structural properties were zero-defect across the previous 32 cold loads.
+    assert.equal(metrics.mainCount,1,engine+' main landmark '+path);
+    assert.equal(metrics.headings,1,engine+' primary heading '+path);
+    assert.match(metrics.language,/^[a-z]{2,3}(?:-[a-z0-9]+)*$/i,engine+' language '+path);
+    assert.deepEqual(metrics.duplicateIds,[],engine+' duplicate ids '+path);
+    assert.deepEqual(metrics.missingAlt,[],engine+' missing image alt '+path);
+    assert.ok(metrics.structuredData>0,engine+' missing rendered structured data '+path);
+    const skip=page.locator('.academy-shell-fixed .academy-global-skip');
+    await skip.focus();
+    assert.ok(await skip.evaluate(e=>{const b=e.getBoundingClientRect();return document.activeElement===e&&b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth;}),engine+' visible keyboard skip '+path);
+    const priorHash=new URL(page.url()).hash;
+    await skip.press('Enter');
+    assert.ok(await page.evaluate(()=>document.activeElement?.matches('main,[role="main"]')),engine+' skip focus main '+path);
+    assert.equal(new URL(page.url()).hash,priorHash,engine+' skip altered workspace hash '+path);
+    await page.evaluate(()=>window.scrollTo(0,0));
     assert.deepEqual(violations,[],engine+' cold CSP '+path);
     assert.deepEqual(faults,[],engine+' cold errors '+path);
     assert.deepEqual(outside,[],engine+' cold network '+path);
@@ -210,6 +225,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(await initial.getByRole('navigation',{name:'All Academy programmes',exact:true}).count(),1,engine+' first-paint navigation '+path);
     assert.equal(await initial.locator('.academy-shared-header .academy-brand-mark:visible').count(),1,engine+' initial Academy brand '+path);
     for(const width of [390,1440]){await initial.setViewportSize({width,height:900});assert.ok(await initial.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' first-paint overflow '+path);}
+    const staticSkip=initial.locator('.academy-shell-fixed .academy-global-skip');assert.equal(await staticSkip.getAttribute('href'),'#academy-content-start');assert.equal(await initial.locator('#academy-content-start').count(),1);await staticSkip.focus();await staticSkip.press('Enter');await initial.waitForURL(origin+path+'#academy-content-start');
    }
   }finally{await firstPaint.close();}
   await page.goto(origin+'/');await page.locator('#academy-programmes [data-availability="available"]').first().waitFor();
@@ -323,5 +339,5 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
  }finally{await browser.close();}
 }
 assert.equal(coldCommercialMetrics.length,2*2*(manifest.programmes.length+2));
-writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,coldCommercialMetrics,coldMetricsMode:'FRESH_CONTEXT_LOCAL_EMULATOR_ONLY',fieldCoreWebVitalsVerified:false,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
+writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,coldCommercialMetrics,coldMetricsMode:'FRESH_CONTEXT_LOCAL_EMULATOR_ONLY',fieldCoreWebVitalsVerified:false,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,structuralAccessibilityGatePassed:true,keyboardBypassVerified:true,wcagConformanceVerified:false,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
 console.log('Unified public Hosting candidate: '+manifest.files.length+' hashes, '+rows.length+' viewport checks and '+journeys.length+' programme journeys passed.');

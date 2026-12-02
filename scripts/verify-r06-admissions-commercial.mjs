@@ -50,5 +50,7 @@ try{
  }
  assert.equal(rows.length,102);
  writeFileSync(join(root,'r06-commercial-acceptance.json'),JSON.stringify({mode:'LOCAL_CHROMIUM_DIAGNOSTICS_NO_DEPLOYMENT',sourceHead:manifest.sourceHead,rows,fieldCoreWebVitalsVerified:false,wcagConformanceVerified:false,manualVisualAcceptanceRequired:true,deployAuthorized:false},null,2)+'\n');
+ const findings=rows.filter(r=>r.mainCount!==1||!r.language||r.duplicateIds.length||r.imagesMissingAlt||r.skip.some(s=>!s.targetExists)).map(r=>({path:r.path,width:r.width,mainCount:r.mainCount,language:r.language,duplicateIds:r.duplicateIds,imagesMissingAlt:r.imagesMissingAlt,invalidSkipTargets:r.skip.filter(s=>!s.targetExists)}));
+ console.log('R08 Admissions structural accessibility '+JSON.stringify({sourceHead:manifest.sourceHead,checked:rows.length,findings,manualReviewRequired:true,wcagConformanceVerified:false}));
  console.log('R06: 102 final-artifact route/viewport checks, static accessibility diagnostics and local resource/timing measurements; no live performance claim.');
 }finally{await browser?.close();await new Promise(ok=>server.close(ok));}
