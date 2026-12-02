@@ -45,17 +45,17 @@ async function live(){
  console.log(JSON.stringify({mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0,providerCspVerified:false,trustedIngressVerified:false}));
 }
 function stage(){
- const dir='release-evidence/admissions-hosting-release',a='release-evidence/academy-unified-public',admissions=json('firebase.admissions-multibrand-public.json'),academy=json('firebase.academy-public.json');
+ const dir='release-evidence/admissions-hosting-release',a='release-evidence/academy-unified-public',admissions=json('firebase.admissions-multibrand-public.json'),academy=json(a+'/firebase.unified-public.json');
  const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const manifest=json(dir+'/manifest.json'),am=json(a+'/manifest.json');assert.equal(manifest.sourceHead,head);assert.equal(am.sourceHead,head);
- validateArtifact('admissions',dir+'/site',manifest,admissions);validateArtifact('academy',a+'/site',am,json(a+'/firebase.unified-public.json'));
+ validateArtifact('admissions',dir+'/site',manifest,admissions);validateArtifact('academy',a+'/site',am,academy);
  const result=stageDisabledEnquiryRouting(academy,admissions,manifest.files);
  const config='firebase.admissions-enquiry-routing.stage.json',out='release-evidence/academy-enquiry-held-review';
  assert.ok(!existsSync(config)&&!existsSync(out),'Fresh staging output required');
  mkdirSync(out,{recursive:true});
  for(const r of coachingRoutes.filter(r=>r.id!=='bitsat-preparation')){
   const source=join(a,'site',r.entry.slice(1),'index.html');assert.ok(readFileSync(source,'utf8').includes('id="academy-enquiry-dialog"'),'Missing canonical entry enquiry');
-  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Held enquiry review</title></head><body>'+renderOnlineEnquiryForm(r).replace('data-landing-path="'+r.path+'"','data-landing-path="'+r.entry+'"')+'</body></html>';
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Held enquiry review</title></head><body>'+renderOnlineEnquiryForm(r,{canonicalEntry:true})+'</body></html>';
   const target=join(out,r.id+'.html');writeFileSync(target,html.replace(/(<meta\s+name="robots"\s+content=")[^"]+(")/i,'$1noindex,nofollow$2'));
  }
  writeFileSync(config,JSON.stringify(result.config,null,2)+'\n',{flag:'wx'});
