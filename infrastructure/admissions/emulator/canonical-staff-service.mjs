@@ -1585,12 +1585,30 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   },{readOnly:true});
  }
  async function crmBoardPage(token,input){
-  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  const t=await tokenClaims(token),fields=['organisationId','channel','limit','after'],filtered=exact(input,[...fields,'counsellorId']);
+  need((exact(input,fields)||filtered&&uuid(input.counsellorId))&&uuid(input.organisationId)&&channelOk(input.channel)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
-   const {a,p,scopeKey}=await pipelineContext(tx,t,input);let q=db.collection(crmCases).where('scopeKey','==',scopeKey).orderBy('__name__');
-   if(input.after){await pipelineCase(tx,a,input,input.after);q=q.startAfter(ref(crmCases,input.after));}
+   const {a,p,scopeKey}=await pipelineContext(tx,t,input),collection=filtered?crmWorkflows:crmCases;
+   let q=db.collection(collection).where('scopeKey','==',scopeKey);
+   if(filtered){
+    const r=await get(tx,crmRoster,input.counsellorId);
+    need(r?.counsellorId===input.counsellorId&&crmScope(r,a,input)&&r.syntheticOnly===true&&r.personId===null&&['active','inactive'].includes(r.status));
+    q=q.where('counsellorId','==',input.counsellorId);
+   }
+   q=q.orderBy('__name__');
+   if(input.after){
+    if(filtered){const w=await pipelineWorkflow(tx,a,input,input.after);need(w.counsellorId===input.counsellorId);}
+    else await pipelineCase(tx,a,input,input.after);
+    q=q.startAfter(ref(collection,input.after));
+   }
    const page=await tx.get(q.limit(input.limit+1)),records=[];
-   for(const row of page.docs.slice(0,input.limit)){const v=row.data();need(v.admissionCaseId===row.id&&crmScope(v,a,input));const w=await pipelineWorkflow(tx,a,input,row.id,v);records.push({...workflowResult(w),leadId:v.leadId,openVisitPending:!!w.openVisitId});}
+   for(const row of page.docs.slice(0,input.limit)){
+    const v=filtered?await get(tx,crmCases,row.id):row.data();
+    need(v?.admissionCaseId===row.id&&crmScope(v,a,input));
+    const w=await pipelineWorkflow(tx,a,input,row.id,v);
+    if(filtered)need(w.counsellorId===input.counsellorId&&w.stage!=='unassigned');
+    records.push({...workflowResult(w),leadId:v.leadId,openVisitPending:!!w.openVisitId});
+   }
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,countsArePageOnly:true,productionAuthorized:false};
   },{readOnly:true});
  }

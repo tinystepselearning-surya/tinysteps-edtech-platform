@@ -63,9 +63,11 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await choose('leadState','received');await wait('rows','No records');
   await choose('leadState','review-ready');await wait('rows','Lead');await pick();
   await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');
-  await nav('board','Admissions pipeline');await pick();await wait('board','unassigned');
+  await nav('board','Admissions pipeline');await wait('allocationSummary','Unassigned: 1');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
-  await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await click('Begin counselling');
+  await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await wait('allocationSummary','Unassigned: 0');
+  await choose('boardCounsellor',roster.counsellorId);await wait('rows','Case');await pick();await click('Begin counselling');
+  await choose('boardCounsellor','');await wait('rows','Case');await pick();
   const local=new Date(Date.now()+86400000+19800000).toISOString().slice(0,16);
   await choose('taskType','counselling-review');await fill('dueAt',local);await click('Schedule task');
   const ac=(await svc.crmBoardPage(fixture.idToken,{...s,limit:10,after:null})).records[0];

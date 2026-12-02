@@ -42,8 +42,13 @@ test('P08C review pipeline: independent scope, accountable assignment, task revi
   assert.equal((await list(physical,'tasks',p.admissionCaseId)).workflow.stage,'unassigned');
   await assert.rejects(()=>svc.assignReviewCase(token,pc(0,{counsellorId:c3})),/unavailable/);
   await assert.rejects(()=>list(online,'tasks',p.admissionCaseId),/unavailable/);
+  const board=(s,counsellorId,limit=10,after=null)=>svc.crmBoardPage(token,{...s,limit,after,...(counsellorId===undefined?{}:{counsellorId})});
+  assert.equal((await board(physical)).records.filter(x=>x.stage==='unassigned').length,2);assert.deepEqual((await board(physical,c1)).records,[]);
+  await assert.rejects(()=>board(physical,c3),/unavailable/);await assert.rejects(()=>board(physical,randomUUID()),/unavailable/);await assert.rejects(()=>board(physical,null),/unavailable/);
   const ass=pc(0,{counsellorId:c1}),assigned=await svc.assignReviewCase(token,ass);assert.equal(assigned.stage,'assigned');assert.equal(assigned.businessAccess,false);assert.deepEqual(await svc.assignReviewCase(token,ass),assigned);
   await assert.rejects(()=>svc.assignReviewCase(token,{...ass,counsellorId:c2}),/unavailable/);
+  assert.deepEqual((await board(physical,c1)).records.map(x=>x.admissionCaseId),[p.admissionCaseId]);assert.deepEqual((await board(physical,c2)).records,[]);
+  await assert.rejects(()=>board(physical,c1,1,p2.admissionCaseId),/unavailable/);await assert.rejects(()=>board(online,c3,1,p.admissionCaseId),/unavailable/);
   const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString();
   await assert.rejects(()=>svc.scheduleReviewTask(token,pc(1,{taskType:'contact-review',dueAt:'2001-01-01T00:00:00.000Z'})),/unavailable/);
   const schedule=pc(1,{taskType:'contact-review',dueAt}),t=await svc.scheduleReviewTask(token,schedule);assert.equal(t.openTaskCount,1);assert.deepEqual(await svc.scheduleReviewTask(token,schedule),t);
@@ -57,6 +62,7 @@ test('P08C review pipeline: independent scope, accountable assignment, task revi
   await assert.rejects(()=>svc.completeReviewTask(token,{...complete,requestId:randomUUID(),expectedRevision:3}),/unavailable/);
   assert.deepEqual((await queue(physical)).records,[]);assert.equal((await queue(physical,'completed')).records[0].taskId,t.taskId);
   const reassigned=await svc.assignReviewCase(token,pc(3,{counsellorId:c2}));assert.equal(reassigned.revision,4);
+  assert.deepEqual((await board(physical,c1)).records,[]);assert.deepEqual((await board(physical,c2)).records.map(x=>x.admissionCaseId),[p.admissionCaseId]);
   const history=(await list(physical,'assignments',p.admissionCaseId)).records;assert.equal(history.length,2);assert.ok(history.find(x=>x.counsellorId===c1).endedAt);assert.equal(history.find(x=>x.counsellorId===c2).endedAt,null);
   await assert.rejects(()=>svc.transitionReviewCase(token,pc(4,{destination:'recommendation-review',reason:'counselling-reviewed'})),/unavailable/);
   const started=await svc.transitionReviewCase(token,pc(4,{destination:'counselling-review',reason:'begin-review'}));assert.equal(started.revision,5);
@@ -91,7 +97,9 @@ test('P08C review pipeline: independent scope, accountable assignment, task revi
   await svc.completeReviewTask(token,otherCase(5,{taskId:secondTask.taskId,expectedTaskRevision:1,outcome:'sample-completed'}));
   await assert.rejects(()=>svc.campusLifecycle(token,{version:1,requestId:randomUUID(),organisationId:physical.organisationId,campusId:campuses[0].campusId,expectedGrantRevision:1,expectedRevision:1,action:'archive',name:null}),/unavailable/);
   const onlineAssigned=await svc.assignReviewCase(token,command(online,o.admissionCaseId,0,{counsellorId:c3}));assert.equal(onlineAssigned.campusId,null);
-  await pg.update({status:'inactive',revision:2});await assert.rejects(()=>queue(physical),/unavailable/);await assert.rejects(()=>list(physical,'tasks',p.admissionCaseId),/unavailable/);assert.equal((await list(online,'tasks',o.admissionCaseId)).workflow.stage,'assigned');
+  const p3=await createCase(physical);await svc.assignReviewCase(token,command(physical,p3.admissionCaseId,0,{counsellorId:c1}));
+  const firstOwner=await board(physical,c1,1);assert.ok(firstOwner.nextCursor);const nextOwner=await board(physical,c1,1,firstOwner.nextCursor);assert.equal(nextOwner.records.length,1);assert.equal(nextOwner.nextCursor,null);assert.deepEqual(new Set([...firstOwner.records,...nextOwner.records].map(x=>x.admissionCaseId)),new Set([p2.admissionCaseId,p3.admissionCaseId]));assert.equal((await board(physical,c2)).records[0].stage,'closed-review');
+  await pg.update({status:'inactive',revision:2});await assert.rejects(()=>board(physical,c1),/unavailable/);await assert.rejects(()=>queue(physical),/unavailable/);await assert.rejects(()=>list(physical,'tasks',p.admissionCaseId),/unavailable/);assert.equal((await list(online,'tasks',o.admissionCaseId)).workflow.stage,'assigned');
   for(const collection of ['admissionCases','roleAssignments','enrollments','commercialAgreements','payments','outboxEvents','notificationIntents'])assert.equal((await db.collection(collection).get()).size,0);
  }finally{await env.close();}
 });
