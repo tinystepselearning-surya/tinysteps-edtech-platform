@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
-import {platforms} from '../packages/analytics/ga01-policy.mjs';
+import {platforms,analyticsCookieNames} from '../packages/analytics/ga01-policy.mjs';
 import {proposedPolicy,readBaseline} from './ga01-csp-review.mjs';
 const toolDir=process.env.GA01_TOOL_DIR;assert.ok(toolDir,'Set GA01_TOOL_DIR to isolated Playwright installation');
 const {chromium}=createRequire(join(toolDir,'package.json'))('playwright');
@@ -13,7 +13,7 @@ let cases=0;
 try{
  for(const [platform,path] of [['academy','/online-coaching/'],['admissions','/'],['admissions','/sri-raama/']]){
   const p=platforms[platform],url=p.origin+path,csp=proposedPolicy(platform,path,readBaseline(platform)).proposed;
-  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement','contact','late-contact']){
+  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement','contact','late-contact','post-consent-contact','cookie-isolation']){
    const context=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    const tags=[],unexpected=[],errors=[];
    try{
@@ -54,7 +54,18 @@ try{
       const data=await page.evaluate(()=>window.dataLayer.map(x=>x&&x[0]==='consent'?Array.from(x):x));
       assert.equal(data.filter(x=>x.event==='ts_page_view').length,1);assert.equal(data.find(x=>x.event==='ts_page_view').ts_page_location,url);
       assert.equal(data[0][2].analytics_storage,'denied');assert.equal(data[1][2].analytics_storage,'granted');assert.equal(data[1][2].ad_storage,'denied');assert.equal(await yes.isDisabled(),true);
-      if(mode==='engagement'){
+      if(mode==='post-consent-contact'){
+       await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>{const form=document.createElement('form');const input=document.createElement('input');input.name='studentName';form.append(input);document.body.append(form);})]);
+       await yes.waitFor();assert.equal(tags.length,1);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
+      }else if(mode==='cookie-isolation'){
+       const own=analyticsCookieNames(platform);
+       await context.addCookies([...own.map(name=>({name,value:'synthetic',url:p.origin+'/'})),{name:'_ga',value:'synthetic-main',domain:'.tinystepslearning.com',path:'/',secure:true},{name:'app_session',value:'synthetic-other',url:p.origin+'/'}]);
+       const cookieNames=async()=>new Set((await context.cookies(p.origin+'/')).map(c=>c.name));
+       assert.ok((await cookieNames()).has(own[0]));assert.ok((await cookieNames()).has(own[1]));
+       await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.getByRole('button',{name:'Withdraw analytics consent'}).click()]);
+       await yes.waitFor();const remaining=await cookieNames();
+       assert.ok(own.every(name=>!remaining.has(name)));assert.ok(remaining.has('_ga'));assert.ok(remaining.has('app_session'));assert.equal(tags.length,1);
+      }else if(mode==='engagement'){
        await page.locator('#engage').click();await page.locator('#engage').click();
        await page.locator('#engage').evaluate(el=>el.click());
        const events=await page.evaluate(()=>window.dataLayer.filter(x=>x.event==='ts_programme_select'||x.event==='ts_campus_select'));

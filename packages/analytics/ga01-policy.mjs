@@ -8,6 +8,16 @@ export const platforms=Object.freeze({
 export const academyProgrammes=Object.freeze(['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet']);
 export const admissionsProgrammes=Object.freeze(['mpc','bipc','jee','neet','eapcet','mec','cec']);
 export const campusKeys=Object.freeze(['kukatpally','nizampet','mehdipatnam','gudimalkapur','miyapur-ac','miyapur-girls']);
+// Separate host-only, property-specific analytics cookie namespaces.
+// Never reuse or delete the main English site's default _ga cookies.
+export function analyticsCookieSettings(platform){
+ if(!Object.hasOwn(platforms,platform))throw Error('Unknown analytics platform');
+ return Object.freeze({cookie_domain:'none',cookie_prefix:'ts_'+platform});
+}
+export function analyticsCookieNames(platform){
+ const {cookie_prefix}=analyticsCookieSettings(platform);
+ return Object.freeze([cookie_prefix+'_ga',cookie_prefix+'_ga_'+platforms[platform].measurement.slice(2)]);
+}
 const aHub='/online-coaching/',sHub='/sri-raama/';
 // Outbound destination classification only; these learning entries remain ineligible for tag loading.
 const canonicalAcademyDestinations=new Set(['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']);

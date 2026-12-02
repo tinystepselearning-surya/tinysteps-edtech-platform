@@ -1,6 +1,6 @@
 // Strict static acceptance for the owner-reviewed upgraded Google tag export format.
 // Not a proof of publication, consent execution, or live destinations.
-import {platforms} from './ga01-policy.mjs';
+import {platforms,analyticsCookieSettings} from './ga01-policy.mjs';
 import {inspectExport} from './ga01-gtm-export-review.mjs';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -46,7 +46,14 @@ export function reviewSemantics(platform,doc){
  check(typeof v.accountId==='string'&&typeof v.containerId==='string'&&v.accountId===v.container.accountId&&v.containerId===v.container.containerId,'CONTAINER_IDENTITY');
  const baseTag=tags.find(x=>x.type==='dest_ga'),pv=tags.find(x=>x.name==='TS - GA4 Page View'),eng=tags.find(x=>x.name==='TS - GA4 Commercial Engagement');
  check(!!baseTag&&baseTag.name==='Google Analytics '+p.measurement&&pv?.type==='gaawe'&&eng?.type==='gaawe','TAG_TYPES');
- attempt(()=>same(normalize(params(baseTag.parameter)),normalize({destinationId:t(p.measurement),ignoreDupeGtagConfigCalls:b(true),configSettingsTable:table(baseValues)})),'BASE_TAG_PARAMETERS');
+ let cookieIsolationConfigured=false;
+ attempt(()=>{
+  const actual=normalize(params(baseTag.parameter));
+  const legacy=normalize({destinationId:t(p.measurement),ignoreDupeGtagConfigCalls:b(true),configSettingsTable:table(baseValues)});
+  const isolated=normalize({destinationId:t(p.measurement),ignoreDupeGtagConfigCalls:b(true),configSettingsTable:table({...baseValues,...analyticsCookieSettings(platform)})});
+  cookieIsolationConfigured=same(actual,isolated);
+  return cookieIsolationConfigured||same(actual,legacy);
+ },'BASE_TAG_PARAMETERS');
  attempt(()=>same(normalize(params(pv.parameter)),normalize({eventName:t('page_view'),measurementIdOverride:t(p.measurement),sendEcommerceData:b(false),eventSettingsTable:table(eventValues)})),'PAGE_VIEW_PARAMETERS');
  attempt(()=>same(normalize(params(eng.parameter)),normalize({eventName:t('{{Event}}'),measurementIdOverride:t(p.measurement),sendEcommerceData:b(false),eventSettingsTable:table({...eventValues,ts_target_key:'{{DLV - Target Key}}'})})),'ENGAGEMENT_PARAMETERS');
  for(const [tag,option,type,match] of [[baseTag,'ONCE_PER_LOAD','EQUALS','ts_analytics_ready'],[pv,'ONCE_PER_EVENT','EQUALS','ts_page_view'],[eng,'ONCE_PER_EVENT','MATCH_REGEX',engagementRegex]]){
@@ -66,5 +73,5 @@ export function reviewSemantics(platform,doc){
  },'DLV_SEMANTICS');
  const expectedSettings={ogt_auto_events:Object.fromEntries(['enableOutboundClick','enableScroll','enableDownload','enableHistoryEvents','enableForm','enableVideo'].map(k=>[k,b(false)])),ogt_1p_data_v2:{isEnabled:b(false)},ogt_dtc:{level:t('aggregatedOnly'),preventAnalytics:b(false),restrictAdvertisingTransmission:b(true),preventAllConsent:b(false)}};
  for(const [type,expected] of Object.entries(expectedSettings))attempt(()=>same(params(settings.find(x=>x.type===type).parameter),sorted(expected)),'GOOGLE_TAG_PRIVACY_SETTINGS');
- return {...inventory,mode:'STATIC_SEMANTIC_REVIEW_ONLY',flags:[...flags].sort(),staticSemanticsPassed:flags.size===0,publishedVersionVerified:false,destinationVerified:false,triggerAndConsentSemanticsVerified:false,livePayloadVerified:false,deployAuthorized:false};
+ return {...inventory,mode:'STATIC_SEMANTIC_REVIEW_ONLY',flags:[...flags].sort(),staticSemanticsPassed:flags.size===0,cookieIsolationConfigured,staticActivationChecksPassed:flags.size===0&&cookieIsolationConfigured,publishedVersionVerified:false,destinationVerified:false,triggerAndConsentSemanticsVerified:false,livePayloadVerified:false,deployAuthorized:false};
 }

@@ -234,6 +234,7 @@
     "docs/architecture/EDX_CF_R13_ROUTING_STAGE.md",
     "docs/architecture/EDX_CF_R19_ACADEMY_COMMERCIAL_EXPERIENCE.md",
     "docs/architecture/EDX_CF_R20_CANONICAL_ACADEMY_ENQUIRY.md",
+    "docs/architecture/EDX_CF_R23_FAMILY_ENQUIRY_INTAKE.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "infrastructure/admissions/public-enquiry/functions/contract.mjs",
     "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",

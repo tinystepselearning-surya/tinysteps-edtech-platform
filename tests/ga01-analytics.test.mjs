@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {platforms,eligiblePage,createAnalytics,denied,granted,searchSource} from '../packages/analytics/ga01-policy.mjs';
+import {platforms,eligiblePage,createAnalytics,denied,granted,searchSource,analyticsCookieSettings,analyticsCookieNames} from '../packages/analytics/ga01-policy.mjs';
 import {candidatePages,insertCandidate,buildCandidate} from '../scripts/ga01-analytics-candidate.mjs';
 test('verified destinations stay independent',()=>{assert.equal(platforms.academy.measurement,'G-9PG73LDPK7');assert.equal(platforms.admissions.measurement,'G-1R562HNRC8');assert.equal(platforms.academy.container,'GTM-PRB259LF');assert.equal(platforms.admissions.container,'GTM-MVP46SKZ');});
 test('only exact marketing paths on HTTPS production origins',()=>{
@@ -39,4 +39,12 @@ test('overlay cannot bypass the contact hold, even for disabled popover fields',
   writeFileSync(join(source,'sitemap.xml'),'<urlset><url><loc>https://academy.tinystepslearning.com/online-coaching/</loc></url></urlset>');
   const report=buildCandidate('academy',source,out);assert.deepEqual(report.heldContactPages,['/online-coaching/']);assert.deepEqual(report.routes,[]);assert.equal(report.deployAuthorized,false);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('each GA property owns a separate cookie namespace; no shared default cookie deletion',()=>{
+ assert.deepEqual(analyticsCookieSettings('admissions'),{cookie_domain:'none',cookie_prefix:'ts_admissions'});
+ assert.deepEqual(analyticsCookieSettings('academy'),{cookie_domain:'none',cookie_prefix:'ts_academy'});
+ assert.deepEqual(analyticsCookieNames('admissions'),['ts_admissions_ga','ts_admissions_ga_1R562HNRC8']);
+ assert.deepEqual(analyticsCookieNames('academy'),['ts_academy_ga','ts_academy_ga_9PG73LDPK7']);
+ assert.throws(()=>analyticsCookieSettings('english'));
 });

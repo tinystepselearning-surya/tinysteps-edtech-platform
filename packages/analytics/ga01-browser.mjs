@@ -1,10 +1,10 @@
 // Candidate only: this is not a production consent-management or age-verification solution.
-import {createAnalytics,eligiblePage,platforms} from './ga01-policy.mjs';
+import {createAnalytics,eligiblePage,platforms,analyticsCookieNames} from './ga01-policy.mjs';
 import {documentHasContactSurface} from './ga01-contact-boundary.mjs';
 const platform=Object.keys(platforms).find(k=>platforms[k].origin===location.origin);
 if(platform && !document.getElementById('ts-analytics-choice')){
  const page=eligiblePage(platform,location.href),config=platforms[platform];
- let tag;
+ let tag,observer,active=false;
  const model=createAnalytics({platform,href:location.href,referrer:document.referrer,
  push(value){window.dataLayer=window.dataLayer||[];if(Array.isArray(value)){(function(){window.dataLayer.push(arguments)})(...value);}else window.dataLayer.push(value);},
  load(src){window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});tag=document.createElement('script');tag.async=true;tag.src=src;tag.referrerPolicy='no-referrer';document.head.append(tag);}
@@ -18,22 +18,43 @@ if(platform && !document.getElementById('ts-analytics-choice')){
   const yes=document.createElement('button');yes.type='button';yes.textContent='I am an adult — allow analytics';
   const no=document.createElement('button');no.type='button';no.textContent='Continue without analytics';
   const css=document.createElement('link');css.rel='stylesheet';css.href='/ga01-candidate/ga01.css';document.head.append(css);
+  // Explicit refusal/withdrawal clears only our two expected host-only cookies.
+  // Do not clear default _ga, parent-domain cookies, application storage or other sites.
+  function clearOwnCookies(){
+   for(const name of analyticsCookieNames(platform)){
+    try{document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax';}catch{}
+   }
+  }
   function stop(){
-   const wasActive=model.decline();
-   if(wasActive){window['ga-disable-'+config.measurement]=true;tag?.remove();}
+   if(active)window['ga-disable-'+config.measurement]=true;
+   const wasActive=model.decline();active=false;observer?.disconnect();
+   if(wasActive)tag?.remove();
    yes.disabled=true;status.textContent='Analytics is off.';
    return wasActive;
+  }
+  // Defense in depth only, not permission to place a real form in a tagged document.
+  function guardContact(){
+   if(active&&documentHasContactSurface(document)){
+    stop();clearOwnCookies();location.reload();return false;
+   }
+   return true;
   }
   yes.addEventListener('click',()=>{
    if(eligiblePage(platform,location.href)!==page||documentHasContactSurface(document)){stop();status.textContent='Analytics unavailable on this page.';return;}
    if(window.dataLayer!==undefined||document.querySelector('script[src*="googletagmanager.com"]')){stop();status.textContent='Analytics unavailable on this page.';return;}
-   if(model.accept(true)){yes.disabled=true;no.textContent='Withdraw analytics consent';status.textContent='You have allowed optional analytics on this page.';no.focus();}
+   if(model.accept(true)){
+    active=true;
+    yes.disabled=true;no.textContent='Withdraw analytics consent';status.textContent='You have allowed optional analytics on this page.';no.focus();
+    observer=new MutationObserver(guardContact);
+    observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['type','contenteditable']});
+    guardContact();
+   }
   });
-  no.addEventListener('click',()=>{const active=stop();if(active){location.reload();return;}choices.remove();status.focus?.();});
+  no.addEventListener('click',()=>{const wasActive=stop();clearOwnCookies();if(wasActive){location.reload();return;}choices.remove();status.focus?.();});
   choices.append(yes,no);section.append(heading,note,status,choices);document.body.append(section);
   // Trusted user link activations only; do not intercept, delay or modify navigation.
   document.addEventListener('click',event=>{
-   if(!event.isTrusted||event.button!==0)return;
+   if(!guardContact()||!event.isTrusted||event.button!==0)return;
    const link=event.target instanceof Element?event.target.closest('a[href]'):null;
    if(!link||link.closest('form')||link.hasAttribute('download'))return;
    model.engage(link.getAttribute('href'),location.href);

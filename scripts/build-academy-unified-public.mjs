@@ -16,7 +16,10 @@ import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
 import {canonicalEnquiryEntries,coachingRedirects,retiredCoachingRoutes,retiredBitsatPath,renderCanonicalEnquiry,renderCanonicalCourses} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
+const familyIntakeCandidate=process.argv[3]==='--family-intake-candidate';
+assert.ok(process.argv.length<=4&&(process.argv[3]===undefined||familyIntakeCandidate),'Unknown release argument');
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
+if(familyIntakeCandidate)assert.equal(out,resolve('release-evidence/academy-family-intake-candidate'),'Use the isolated family intake candidate output');
 assert.ok(out!==root&&!existsSync(out),'Use a new output directory');
 const scratch=mkdtempSync(join(tmpdir(),'academy-unified-'));
 const dist=resolve('apps/academy-public/dist'),base=join(scratch,'base'),baseEvidence=join(scratch,'base-evidence.json');
@@ -118,7 +121,7 @@ try{
   result.html=result.html.replace(/<html\b/i,'<html data-academy-shell="true"').replace(/<body\b[^>]*>/i,m=>m.slice(0,-1)+' data-academy-programme="'+groupFor(path)+'">'+shellFor(path)+'<!--academy-shell-end--><div id="academy-content-start" tabindex="-1"></div>');
   result.html=result.html.replace(/<head\b[^>]*>/i,m=>m+'<script src="/academy-shell-router.js"></script>');
   if(entryPaths.has(path)){
-   const {band,dialog}=renderCanonicalEnquiry(path);
+   const {band,dialog}=renderCanonicalEnquiry(path,{familyIntakeCandidate});
    result.html=result.html.replace('<div id="academy-content-start" tabindex="-1"></div>','<div id="academy-content-start" tabindex="-1"></div>'+band).replace('</body>',renderCanonicalCourses(path)+dialog+'</body>');
   }
   if(entryPaths.has(path)){
@@ -141,7 +144,13 @@ try{
  writeFileSync(join(site,'academy-shell-router.js'),read(join(root,'scripts/academy-shell-router.js')));
  writeFileSync(join(site,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
  assert.match(read(join(site,'404.html')),/noindex/,'404 document must not be indexed');
- const indexNowKeyFile=writeIndexNowKey('academy',site);
+ if(familyIntakeCandidate){
+  const dir=resolve('release-evidence/admissions-multibrand/online-enquiry-browser-candidate'),sdk=json(join(dir,'manifest.json'));
+  assert.equal(sdk.mode,'ISOLATED_BROWSER_SDK_CANDIDATE');assert.equal(sdk.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(sdk.firebaseVersion,'13.4.0');assert.equal(sdk.productionAuthorized,false);assert.equal(sdk.liveAppCheckVerified,false);
+  const dest=join(site,'academy-enquiry');mkdirSync(dest,{recursive:true});assert.ok(sdk.files.length>1&&sdk.files.some(f=>f.path==='online-enquiry-firebase.mjs'));
+  for(const f of sdk.files){assert.match(f.path,/^(?:online-enquiry-firebase|sdk-[A-Za-z0-9_-]+)\.mjs$/);assert.equal(sha(join(dir,f.path)),f.sha256);cpSync(join(dir,f.path),join(dest,f.path));}
+ }
+ const indexNowKeyFile=familyIntakeCandidate?null:writeIndexNowKey('academy',site);
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
@@ -171,10 +180,13 @@ try{
  hosting.redirects=coachingRedirects.map(x=>({...x}));
  for(const rule of hosting.redirects){assert.ok(!routeSet.has(rule.source)&&routeSet.has(rule.destination));}
  assert.ok(!routeSet.has(retiredBitsatPath));
- writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
- const {site:ignored,...local}=hosting;
- writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:[],retiredCoachingRoutes,retiredBitsatPath,coachingRedirects,onlineEnquiryCta:{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false},staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
+ // The full intake rehearsal has no deployable Hosting configuration until live provider CSP and privacy gates pass.
+ if(!familyIntakeCandidate){
+  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
+  const {site:ignored,...local}=hosting;
+  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
+ }
+ const report={mode:familyIntakeCandidate?'FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT':'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:[],retiredCoachingRoutes,retiredBitsatPath,coachingRedirects,onlineEnquiryCta:familyIntakeCandidate?{mode:'CANONICAL_FAMILY_FORM_REHEARSAL',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false,secureAdapterIncluded:true,productionAuthorized:false}:{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false},staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
  writeAcademicEvidence(root,out,report.sourceHead);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');
