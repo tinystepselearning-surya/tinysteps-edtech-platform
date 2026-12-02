@@ -20,7 +20,7 @@ test('single-screen secure form candidate on every canonical entry, held by defa
  for(const path of canonicalEnquiryEntries){
   const html=renderCanonicalEnquiryReview(path);
   assert.match(html,/<dialog [^>]* open>/);assert.match(html,/<form id="cf-enquiry-form"/);assert.match(html,/<fieldset disabled>/);
-  assert.match(html,/name="adultName" autocomplete="name"/);assert.match(html,/name="mobile" type="tel" inputmode="tel" autocomplete="tel"/);
+  assert.match(html,/name="adultName" autocomplete="section-parent name"/);assert.match(html,/name="studentName" autocomplete="section-student name" required/);assert.match(html,/name="mobile" type="tel" inputmode="tel" autocomplete="section-parent tel"/);assert.match(html,/data-enquiry-version="3"/);assert.match(html,/data-enquiry-whatsapp-after hidden/);
   assert.equal((html.match(/name="programme"/g)||[]).length,6);assert.equal((html.match(/name="level"/g)||[]).length,5);
   assert.match(html,/name="callbackRequested" required/);assert.match(html,/type="submit" disabled>Submit enquiry/);
   assert.ok(html.includes('data-landing-path="'+path+'"'));assert.match(html,/noindex,nofollow/);assert.doesNotMatch(html,/<script|data-enquiry-next|academy-enquiry-progress/);

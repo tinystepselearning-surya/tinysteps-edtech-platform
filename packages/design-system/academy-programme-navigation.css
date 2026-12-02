@@ -388,3 +388,10 @@ html[data-academy-shell] .academy-compact-form [role=status]:empty{display:none}
 html[data-academy-shell] .academy-compact-form .academy-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-academy-shell] .academy-enquiry-review{position:relative;margin:12px auto;max-height:calc(100dvh - 24px)}
 @media(max-width:360px){html[data-academy-shell] .academy-enquiry-single :is(.academy-enquiry-choice-grid,.academy-enquiry-class-grid),html[data-academy-shell] .academy-compact-form .cf-button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CF-R23: three identity fields in a single secure enquiry. */
+html[data-academy-shell] .academy-compact-form .academy-family-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-academy-shell] .academy-family-phone{grid-column:1/-1}
+html[data-academy-shell] .academy-compact-form .academy-enquiry-after[hidden]{display:none!important}
+html[data-academy-shell] .academy-compact-form .academy-enquiry-after{display:block;margin-top:10px;padding:10px;text-align:center;font-size:.85rem;border:1px solid #c6d8e2;border-radius:10px}
+@media(max-width:360px){html[data-academy-shell] .academy-compact-form .academy-family-fields{grid-template-columns:minmax(0,1fr)}}
