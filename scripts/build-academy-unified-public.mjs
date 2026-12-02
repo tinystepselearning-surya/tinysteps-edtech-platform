@@ -13,8 +13,7 @@ import {programmeRegistry} from '../packages/academy/site/programme-registry.ts'
 import {candidateRoutes,routeById,children} from '../packages/academy/advanced/programme-routes.ts';
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
-import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,coachingContext,coachingPageSchema} from '../packages/academy/site/online-coaching-routes.mjs';
-import {composeOnlineEnquiryCta} from '../packages/academy/site/online-enquiry-form.mjs';
+import {canonicalEnquiryEntries,coachingRedirects,retiredCoachingRoutes,retiredBitsatPath,renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
@@ -73,7 +72,7 @@ try{
  assert.equal(guideCount,135);
  // Shared programme navigation styling across all six student surfaces.
  const groupFor=path=>programmeRegistry.find(p=>p.id!=='jee-main'&&path.startsWith(p.entry))?.id??'jee-main';
- const globalPath=path=>['/','/about/','/blog/'].includes(path)||path.startsWith(coachingHub);
+ const globalPath=path=>['/','/about/','/blog/'].includes(path);
  const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/"'+(path==='/'?' aria-current="page"':'')+'>Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+((p.id===groupFor(path)&&!globalPath(path))?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':p.id===groupFor(path)&&!globalPath(path)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
  const shellFor=path=>'<header class="academy-shared-header academy-document-header academy-shell-fixed"><a class="academy-global-skip" href="#academy-content-start">Skip to main content</a><div class="academy-shared-top"><a class="academy-shared-brand" href="/" aria-label="Tiny Steps Academy home"><span aria-hidden="true" class="academy-brand-mark"><span class="academy-mark-core">◈</span><span class="academy-mark-orbit"><svg class="academy-mark-sparkle" viewBox="0 0 12 12" focusable="false"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="currentColor"/></svg></span></span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></a></div>'+navFor(path)+'</header>';
  writeFileSync(join(site,'assets/tiny-steps-icon.svg'),readFileSync(join(root,'packages/design-system/tiny-steps-icon.svg')));
@@ -102,25 +101,26 @@ try{
  }
  // Owner-directed indexing is applied only to the final assembled student artifact.
  const advancedByPath=new Map(candidateRoutes.map(r=>[r.path,r]));
- // Add substantive discovery guides through the existing unified route and publication pass.
- const guidancePages=[[coachingHub,composeOnlineEnquiryCta(renderCoachingHub())],...coachingRoutes.map(r=>[r.path,r.id==='bitsat-preparation'?renderCoachingGuide(r):composeOnlineEnquiryCta(renderCoachingGuide(r),r)])];
- for(const [path,html] of guidancePages){const dest=join(site,path.slice(1),'index.html');assert.ok(!existsSync(dest),'Coaching route collision: '+path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);}
+ // Retire duplicate commercial pages; the exact canonical entry pages own CTAs.
  const allPages=scan(site).filter(f=>f.path.endsWith('index.html'));
  const indexable=allPages.map(f=>origin+route(f.path)).sort();
- assert.equal(indexable.length,786+coachingPageCount);assert.equal(new Set(indexable).size,indexable.length);
+ assert.equal(indexable.length,786);assert.equal(new Set(indexable).size,indexable.length);
  assert.ok(previousIndexable.every(u=>indexable.includes(u)),'Lost previously indexable route');
  const staticFallbacks=[];
  const entryPaths=new Set(['/','/jee/',...programmeRegistry.filter(p=>p.id!=='jee-main').map(p=>p.entry)]);
  const routePayloads=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:path.startsWith(coachingHub)?{schema:coachingPageSchema(path)}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
   const result=publishStudentPage(read(file),path,details);
   result.html=result.html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg"></head>');
   if(!result.html.includes('href="/academy-navigation.css"'))result.html=result.html.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
   result.html=result.html.replace(/<html\b/i,'<html data-academy-shell="true"').replace(/<body\b[^>]*>/i,m=>m.slice(0,-1)+' data-academy-programme="'+groupFor(path)+'">'+shellFor(path)+'<!--academy-shell-end--><div id="academy-content-start" tabindex="-1"></div>');
   result.html=result.html.replace(/<head\b[^>]*>/i,m=>m+'<script src="/academy-shell-router.js"></script>');
-  if(entryPaths.has(path)&&path!=='/')result.html=result.html.replace('</body>',coachingContext(path)+'</body>');
+  if(entryPaths.has(path)){
+   const {band,dialog}=renderCanonicalEnquiry(path);
+   result.html=result.html.replace('<div id="academy-content-start" tabindex="-1"></div>','<div id="academy-content-start" tabindex="-1"></div>'+band).replace('</body>',dialog+'</body>');
+  }
   if(entryPaths.has(path)){
    const h=result.html,head=h.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1],body=h.match(/<!--academy-shell-end-->([\s\S]*?)<\/body>/i)[1];
    const scripts=[...h.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*>/gi)].map(m=>m[1]);
@@ -143,7 +143,7 @@ try{
  assert.match(read(join(site,'404.html')),/noindex/,'404 document must not be indexed');
  const indexNowKeyFile=writeIndexNowKey('academy',site);
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
- const routeSet=new Set(routes);assert.equal(routes.length,786+coachingPageCount);assert.equal(routeSet.size,routes.length);
+ const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
  for(const u of indexable)assert.ok(routeSet.has(new URL(u).pathname),u);
  assert.deepEqual(validateSitemapUrls(read(join(site,'sitemap.xml')),origin),indexable);
@@ -168,10 +168,13 @@ try{
  assert.deepEqual(Object.keys(config),['hosting']);assert.equal(config.hosting.site,'tiny-steps-academy-7a886');
  const hosting={...config.hosting,public:'site'};
  assert.ok(!hosting.rewrites&&!hosting.redirects&&!hosting.predeploy&&!hosting.postdeploy);
+ hosting.redirects=coachingRedirects.map(x=>({...x}));
+ for(const rule of hosting.redirects){assert.ok(!routeSet.has(rule.source)&&routeSet.has(rule.destination));}
+ assert.ok(!routeSet.has(retiredBitsatPath));
  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
  const {site:ignored,...local}=hosting;
  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:guidancePages.map(([path])=>path),onlineEnquiryCta:{mode:'VISUAL_SELECTION_ONLY',routes:[coachingHub,...coachingRoutes.filter(r=>r.id!=='bitsat-preparation').map(r=>r.path)],contactInputsEnabled:false,networkSubmission:false},staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
+ const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:indexable.length-185,coachingGuidanceRoutes:[],retiredCoachingRoutes,retiredBitsatPath,coachingRedirects,onlineEnquiryCta:{mode:'CANONICAL_WHATSAPP_GUIDED_PREVIEW',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false},staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
  writeAcademicEvidence(root,out,report.sourceHead);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');

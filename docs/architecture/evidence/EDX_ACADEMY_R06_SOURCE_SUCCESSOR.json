@@ -233,6 +233,7 @@
     "docs/architecture/EDX_CF_R12_PRODUCTION_ENQUIRY_VERIFICATION.md",
     "docs/architecture/EDX_CF_R13_ROUTING_STAGE.md",
     "docs/architecture/EDX_CF_R19_ACADEMY_COMMERCIAL_EXPERIENCE.md",
+    "docs/architecture/EDX_CF_R20_CANONICAL_ACADEMY_ENQUIRY.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "infrastructure/admissions/public-enquiry/functions/contract.mjs",
     "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",
@@ -240,6 +241,7 @@
     "infrastructure/admissions/public-enquiry/functions/lifecycle.mjs",
     "infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs",
     "package.json",
+    "packages/academy/site/canonical-enquiry-experience.mjs",
     "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
     "packages/academy/site/online-enquiry-firebase-entry.mjs",
     "packages/academy/site/online-enquiry-form.mjs",
@@ -249,6 +251,7 @@
     "scripts/build-academy-enquiry-browser-candidate.mjs",
     "scripts/run-admissions-private-enquiry-diagnostic.mjs",
     "scripts/verify-admissions-online-enquiry-emulator.mjs",
+    "tests/academy-canonical-enquiry.test.mjs",
     "tests/admissions-public-online-enquiry.test.mjs"
   ],
   "publicationAuthorized": false,

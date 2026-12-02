@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {validateArtifact} from './search-release.mjs';
 import {stageDisabledEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
-import {composeHeldAcademyEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
+import {renderOnlineEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
 import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
 const project='tiny-steps-admissions',region='asia-south1',host='https://admissions.tinystepslearning.com',origin='https://academy.tinystepslearning.com',endpoint=host+'/api/public-enquiry';
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -54,7 +54,8 @@ function stage(){
  assert.ok(!existsSync(config)&&!existsSync(out),'Fresh staging output required');
  mkdirSync(out,{recursive:true});
  for(const r of coachingRoutes.filter(r=>r.id!=='bitsat-preparation')){
-  const source=join(a,'site',r.path.slice(1),'index.html'),html=composeHeldAcademyEnquiryForm(readFileSync(source,'utf8'),r);
+  const source=join(a,'site',r.entry.slice(1),'index.html');assert.ok(readFileSync(source,'utf8').includes('id="academy-enquiry-dialog"'),'Missing canonical entry enquiry');
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Held enquiry review</title></head><body>'+renderOnlineEnquiryForm(r).replace('data-landing-path="'+r.path+'"','data-landing-path="'+r.entry+'"')+'</body></html>';
   const target=join(out,r.id+'.html');writeFileSync(target,html.replace(/(<meta\s+name="robots"\s+content=")[^"]+(")/i,'$1noindex,nofollow$2'));
  }
  writeFileSync(config,JSON.stringify(result.config,null,2)+'\n',{flag:'wx'});
