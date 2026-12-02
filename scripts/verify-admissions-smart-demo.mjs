@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startPreview} from './serve-admissions-multibrand.mjs';
 import {demoPages,demoScriptIntegrity,demoAssetPaths} from './build-admissions-smart-demo.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
+import {contactContext} from './admissions-enquiry-handoff.mjs';
 import {createHash} from 'node:crypto';
 import {migrateUrl} from './admissions-sri-raama-public-migration.mjs';
 const hosting=process.argv.includes('--hosting');
@@ -13,11 +14,36 @@ try{
  if(hosting){
   const root=new URL('../release-evidence/admissions-hosting-release/',import.meta.url);
   const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
-  assert.deepEqual(manifest.smartAdmissionDemo,{mode:'LOCAL_INTERACTION_ONLY',routes:demoPages.map(routePath).sort(),files:[...demoAssetPaths],scriptIntegrity:demoScriptIntegrity,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false});
-  assert.equal('sha256-'+createHash('sha256').update(readFileSync(new URL('site/'+demoAssetPaths[1],root))).digest('base64'),demoScriptIntegrity);
-  for(const path of demoAssetPaths){const entry=manifest.files.find(x=>x.path===path);assert.ok(entry,path);assert.equal(createHash('sha256').update(readFileSync(new URL('site/'+path,root))).digest('hex'),entry.sha256);}
-  for(const route of ['/', '/surya/'])assert.doesNotMatch(await(await fetch(origin+route)).text(),/sr-smart-admission-demo|sr-admissions-smart-demo/);
- }
+  assert.deepEqual(manifest.publicEnquiry,{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:demoPages.map(routePath).sort(),localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false});
+  for(const path of demoAssetPaths){assert.ok(!manifest.files.some(x=>x.path===path));assert.equal(existsSync(new URL('site/'+path,root)),false);}
+  browser=await chromium.launch({headless:true});
+  for(const width of [390,1366]){
+   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:true});
+   const page=await context.newPage(),errors=[],external=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
+   for(const p of demoPages){
+    const response=await page.goto(origin+routePath(p));assert.equal(response.status(),200,p.path);
+    const csp=response.headers()['content-security-policy'];assert.ok(!csp.includes("'"+demoScriptIntegrity+"'"),p.path+' demo script authority');assert.match(csp,/connect-src 'none'/);assert.match(csp,/form-action 'none'/);
+    assert.equal(await page.locator('#sr-smart-admission-demo,.sr-demo-whatsapp,form,input,textarea').count(),0,p.path+' demo controls');
+    const contact=page.locator('#admissions-enquiry'),expected=contactContext(p.path);
+    assert.equal(await contact.count(),1);
+    const phone=contact.locator('.sr-enquiry-primary'),email=contact.locator('.sr-enquiry-secondary');
+    assert.equal(await phone.getAttribute('href'),'tel:'+expected.phone);
+    const destination=new URL(await email.getAttribute('href'));assert.equal(destination.protocol,'mailto:');assert.equal(destination.pathname,'admissions@sriraama.in');assert.ok(destination.searchParams.get('subject'));assert.ok(destination.searchParams.get('body'));
+    assert.ok(await phone.isVisible()&&await email.isVisible());await email.focus();assert.ok(await email.evaluate(e=>e===document.activeElement));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow');
+   }
+   const guide=origin+'/sri-raama/apply/';
+   await page.goto(origin+'/sri-raama/');
+   const guidance=page.locator('main a[href="/sri-raama/apply/"]:visible').first();assert.ok(await guidance.isVisible());
+   await guidance.click();await page.waitForURL(guide);assert.equal(await page.locator('#admissions-enquiry').count(),1);
+   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
+  }
+  // The non-submitting demo stays independently tested by the existing local preview workflow.
+  console.log('Public enquiry acceptance: native telephone/email handoff on all institutional routes, no demo form, no fake WhatsApp or public submission.');
+ }else{
+
  browser=await chromium.launch({headless:true});
  for(const width of [390,1366]){
   const context=await browser.newContext({viewport:{width,height:900}});
@@ -80,4 +106,5 @@ try{
   await context.close();
  }
  console.log('Smart demo: all institutional routes verified at mobile and desktop widths; validation, local confirmation and zero outbound delivery verified.');
+ }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

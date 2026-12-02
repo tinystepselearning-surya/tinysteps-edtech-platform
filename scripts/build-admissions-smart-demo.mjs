@@ -1,4 +1,4 @@
-// Owner-approved demonstration UI; public release requires an explicit hosting-candidate mode.
+// Owner-approved demonstration UI, isolated noindex review only. Never compose into public Hosting.
 import assert from 'node:assert/strict';
 import {cpSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -23,8 +23,8 @@ function modal(page){
 }
 export function enrichSmartDemo(html,page,{mode='preview'}={}){
  assert.ok(demoPages.some(p=>p.path===page.path),'Unknown demo route');
- assert.ok(['preview','hosting-demo'].includes(mode),'Unknown smart demo mode');
- assert.match(html,mode==='preview'?/<meta name="robots" content="noindex,nofollow">/:/<meta name="robots" content="(?:noindex,nofollow|index,follow)">/,'Unexpected robots policy');
+ assert.equal(mode,'preview','Public or unknown smart demo mode denied');
+ assert.match(html,/<meta name="robots" content="noindex,nofollow">/,'Unexpected robots policy');
  assert.ok(!html.includes('sr-smart-admission-demo'),'Already enriched');
  assert.equal(html.split('</head>').length,2);
  assert.equal(html.split('</body>').length,2);

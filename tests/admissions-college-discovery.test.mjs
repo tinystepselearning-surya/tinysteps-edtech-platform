@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {discoveryRoutes,renderDiscovery,base,origin,publishDiscovery} from '../scripts/admissions-college-discovery.mjs';
+import {discoveryRoutes,renderDiscovery,base,origin,publishDiscovery,discoveryContact} from '../scripts/admissions-college-discovery.mjs';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,dirname} from 'node:path';
@@ -16,6 +16,7 @@ test('eight unique search intents and self-canonical static pages',()=>{
   assert.ok(row.structuredData);assert.doesNotMatch(html,/<(?:form|input|iframe)\b|<script\b(?! type="application\/ld\+json")/i);
   assert.ok(html.includes('href="'+base+'apply/"'));
   assert.ok(html.includes('href="'+base+'campuses/"'));
+  const contact=discoveryContact(r),email=new URL(contact.email);assert.match(contact.phone,/^tel:\+91\d{10}$/);assert.equal(email.pathname,'admissions@sriraama.in');assert.ok(email.searchParams.get('body').includes(r.h1));assert.ok(html.includes('href="'+contact.phone+'"'));assert.match(html,/Nothing is sent by this website/);
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const page=graph.find(x=>x['@type']==='WebPage');
   assert.equal(page.about['@id'],origin+base+'#institution');assert.equal(page.isPartOf['@id'],origin+'/#website');
