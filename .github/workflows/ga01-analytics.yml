@@ -1,0 +1,45 @@
+name: Family intake security regression (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'packages/analytics/**'
+      - 'infrastructure/admissions/public-enquiry/functions/contract.mjs'
+      - 'infrastructure/admissions/public-enquiry/functions/handler.mjs'
+      - 'infrastructure/admissions/public-enquiry/functions/lifecycle.mjs'
+      - 'scripts/ga01-*.mjs'
+      - 'tests/ga01-*.test.mjs'
+      - '.github/workflows/ga01-analytics.yml'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.1'
+      # Preserve the existing workflow identity and exact-head trigger contract.
+      # The GA01 analytics prototype was retired; only independent family intake safeguards remain.
+      - name: Verify retained family intake security and exact-head evidence
+        run: node --test tests/ga01-academy-isolation.test.mjs tests/ga01-release-acceptance.test.mjs
