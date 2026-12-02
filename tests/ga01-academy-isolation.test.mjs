@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {verifyAcademyIsolation,canonicalEntries,reviewTextForAnalytics} from '../scripts/ga01-academy-isolation.mjs';
-import {readBaseline} from '../scripts/ga01-csp-review.mjs';
+const readBaseline=()=>JSON.parse(readFileSync(new URL('../firebase.academy-public.json',import.meta.url),'utf8'));
 const origin='https://academy.tinystepslearning.com';
 function fixture(fn,family=false){
  const root=mkdtempSync(join(tmpdir(),'ga01-academy-isolation-'));
