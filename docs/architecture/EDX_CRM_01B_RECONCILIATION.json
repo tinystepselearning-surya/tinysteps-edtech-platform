@@ -3315,9 +3315,14 @@
     {
       "path": "infrastructure/admissions/emulator/canonical-staff-service.mjs",
       "previousBlob": "1506c2d91fca8613211389c3d14e5974a8ed7e51",
-      "currentBlob": "7b94221f190b98e77e87e9602a48b17e024cddb6",
-      "commit": "278f8c370c44b60f22b19bd72f978a53a0bbf806",
-      "reason": "CRM-01E shared DTO and scoped record-detail lookup only; existing canonical record and command semantics unchanged"
+      "currentBlob": "0d066df1f7657f586f304d08013159bb21adc1fc",
+      "commit": "eb45bfb867439d2f3a1321ff91bcc163e381d62a",
+      "reason": "CRM-01E detail DTO and CRM-02A optional scope-bound lead state filter only; original unfiltered API and canonical semantics retained",
+      "priorReviewedSuccessor": {
+        "blob": "7b94221f190b98e77e87e9602a48b17e024cddb6",
+        "commit": "278f8c370c44b60f22b19bd72f978a53a0bbf806",
+        "reason": "CRM-01E shared DTO and scoped record-detail lookup only; existing canonical record and command semantics unchanged"
+      }
     }
   ]
 }
