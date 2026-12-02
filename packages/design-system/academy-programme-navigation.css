@@ -303,3 +303,88 @@ html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="neet
 html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="tg-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="tg-eapcet"],
 html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="ap-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="ap-eapcet"],
 html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="school-stem"]:checked) .cf-modal-whatsapp[data-wa-programme="school-stem"]{display:block}
+
+/* CF-R20: consolidated entry-page CTA and a guided, native modal. No new CSP permissions. */
+html[data-academy-shell] .academy-enquire-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 19px;border:1px solid #b4eee6;border-radius:12px;background:linear-gradient(115deg,#0d675f,#145b84);color:#fff;font:inherit;font-weight:750;text-decoration:none;cursor:pointer;box-sizing:border-box;box-shadow:0 5px 18px #12645f22}
+html[data-academy-shell] .academy-enquire-cta:focus-visible,html[data-academy-shell] .academy-enquiry-dialog :is(button,a):focus-visible{outline:3px solid #20a6bd;outline-offset:3px}
+html[data-academy-shell] .academy-enquire-cta:disabled,html[data-academy-shell] .academy-enquire-cta[aria-disabled=true]{opacity:.46;cursor:not-allowed}
+html[data-academy-shell] .premium-hero .academy-enquire-cta{background:linear-gradient(115deg,#77ded1,#b0e6ff);color:#10283f;border-color:#a6ebe2}
+html[data-academy-shell] .academy-enquire-band{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1440px;margin:16px auto;padding:12px 22px;border:1px solid #b9d8e0;border-radius:16px;background:linear-gradient(105deg,#f4fbfa,#eef5ff);color:#142e45;box-sizing:border-box;width:calc(100% - 32px)}
+html[data-academy-shell] .academy-enquire-band>div:first-child{display:grid;gap:4px;min-width:0}
+html[data-academy-shell] .academy-enquire-band strong{font-size:1.05rem}
+html[data-academy-shell] .academy-enquire-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#156a72}
+html[data-academy-shell] .academy-enquire-band>div:first-child>span:last-child{font-size:.82rem}
+html[data-academy-shell] .academy-enquire-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html[data-academy-shell] .academy-enquire-chat{color:#176248;font-weight:700}
+html[data-academy-shell] .academy-enquiry-dialog{width:min(540px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid #d7e3ed;border-radius:24px;color:#152e45;background:#fff;box-shadow:0 26px 100px #051b3b66;box-sizing:border-box}
+html[data-academy-shell] .academy-enquiry-dialog::backdrop{background:#10243eb0;backdrop-filter:blur(5px)}
+html[data-academy-shell] .academy-enquiry-dialog [hidden]{display:none!important}
+html[data-academy-shell] .academy-enquiry-inner{position:relative;padding:22px;display:grid;gap:12px}
+html[data-academy-shell] .academy-enquiry-brand{display:flex;align-items:center;gap:9px;font-size:.68rem;letter-spacing:.15em;font-weight:800;color:#176870;padding-right:38px}
+html[data-academy-shell] .academy-enquiry-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:white;background:#126b72;font-size:1.2rem}
+html[data-academy-shell] .academy-enquiry-close{position:absolute;top:15px;right:15px;border:0;border-radius:50%;width:36px;height:36px;background:#edf3f7;color:#15334d;font-size:23px;cursor:pointer}
+html[data-academy-shell] .academy-enquiry-inner h2{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.15;margin:0;padding-right:32px}
+html[data-academy-shell] .academy-enquiry-note,html[data-academy-shell] .academy-enquiry-helper{margin:0;font-size:.82rem;line-height:1.5;color:#4c6172}
+html[data-academy-shell] .academy-enquiry-status{font-size:.78rem;color:#216675;margin:0;font-weight:700}
+html[data-academy-shell] .academy-enquiry-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+html[data-academy-shell] .academy-enquiry-progress span{border-bottom:3px solid #e4ebf0;padding:5px 1px;font-size:.72rem;color:#4a6374}
+html[data-academy-shell] .academy-enquiry-progress span[data-active]{border-color:#0d827b;color:#105f65}
+html[data-academy-shell] .academy-enquiry-step-heading{font-weight:800;font-size:1rem;margin:0 0 12px}
+html[data-academy-shell] .academy-enquiry-mode-grid,html[data-academy-shell] .academy-enquiry-choice-grid,html[data-academy-shell] .academy-enquiry-class-grid,html[data-academy-shell] .academy-enquiry-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+html[data-academy-shell] .academy-enquiry-option{display:grid;gap:6px;min-width:0;padding:13px;text-align:left;border:1px solid #c6d8e2;border-radius:13px;background:#f6fafc;color:#183950;font:inherit;text-decoration:none;cursor:pointer;box-sizing:border-box}
+html[data-academy-shell] .academy-enquiry-option strong{font-size:.94rem;line-height:1.25}
+html[data-academy-shell] .academy-enquiry-option small{font-size:.72rem;line-height:1.35;color:#536a79}
+html[data-academy-shell] .academy-enquiry-option-index,html[data-academy-shell] .academy-enquiry-option-icon{color:#127578;font-weight:800;font-size:.82rem}
+html[data-academy-shell] .academy-enquiry-option[aria-pressed=true],html[data-academy-shell] .academy-enquiry-class[aria-pressed=true]{background:#e3f6f1;border:2px solid #16857e;color:#0d5755}
+html[data-academy-shell] .academy-enquiry-class{min-height:44px;border:1px solid #c6d8e2;border-radius:10px;background:#f6fafc;color:#183950;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;padding:8px}
+html[data-academy-shell] .academy-enquiry-contact-grid label{font-size:.78rem;font-weight:700;display:grid;gap:5px;min-width:0}
+html[data-academy-shell] .academy-enquiry-contact-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid #d3dee5;border-radius:10px;background:#f4f7fa;color:#677c8a;padding:8px 10px;font:inherit}
+html[data-academy-shell] .academy-enquiry-helper{margin:12px 0}
+html[data-academy-shell] .academy-enquiry-next{width:100%}
+html[data-academy-shell] .academy-enquiry-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+html[data-academy-shell] .academy-enquiry-back{border:0;background:none;color:#315873;font:inherit;font-weight:700;cursor:pointer;padding:8px}
+html[data-academy-shell] .academy-enquiry-selected{margin:0 0 12px;color:#146c70;font-size:.85rem;font-weight:700}
+@media(max-width:560px){html[data-academy-shell] .academy-enquire-band{align-items:flex-start;flex-direction:column;padding:12px 15px}html[data-academy-shell] .academy-enquiry-inner{padding:16px;gap:10px}html[data-academy-shell] .academy-enquiry-option{padding:10px}html[data-academy-shell] .academy-enquiry-contact-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .academy-enquiry-bottom .academy-enquire-cta{padding:10px 12px;font-size:.83rem}}
+
+/* R21: one catalogue, existing entry pages only. */
+html[data-academy-shell] .academy-course-catalogue{max-width:1440px;width:calc(100% - 32px);box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,30px);border:1px solid #c7dce4;border-radius:20px;background:#f5fafc;color:#15334d;scroll-margin-top:100px}
+html[data-academy-shell] .academy-course-catalogue[hidden],html[data-academy-shell] .academy-course-catalogue [hidden]{display:none!important}
+html[data-academy-shell] .academy-course-heading{max-width:720px;margin-bottom:18px}
+html[data-academy-shell] .academy-course-heading h2{margin:5px 0;font-size:clamp(1.35rem,3vw,1.9rem)}
+html[data-academy-shell] .academy-course-heading p:last-child{font-size:.9rem;line-height:1.5}
+html[data-academy-shell] .academy-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+html[data-academy-shell] .academy-course-card{display:grid;align-content:start;gap:9px;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #cbdde6;border-radius:15px;padding:17px;box-shadow:0 4px 18px #12324e08}
+html[data-academy-shell] .academy-course-card h3{font-size:1.1rem;margin:0;line-height:1.3}
+html[data-academy-shell] .academy-course-card p{margin:0;line-height:1.45}
+html[data-academy-shell] .academy-course-fee{display:grid;gap:4px;border-top:1px solid #dce7ed;padding-top:11px;margin-top:4px}
+html[data-academy-shell] .academy-course-fee strong{color:#126b72;font-size:1.1rem}
+html[data-academy-shell] .academy-course-fee span{font-size:.78rem;color:#506677}
+html[data-academy-shell] .academy-course-card .academy-enquire-cta{justify-self:start;font-size:.88rem}
+html[data-academy-shell] .academy-course-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.82rem;margin:0}
+html[data-academy-shell] .academy-course-card dd{margin:0;overflow-wrap:anywhere}
+html[data-academy-shell] .academy-hero-course-link{display:inline-block;margin-top:10px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* CF-R22: compact single-screen enquiry; no progress indicators or next buttons. */
+html[data-academy-shell] .academy-enquiry-dialog{width:min(560px,calc(100% - 24px));}
+html[data-academy-shell] .academy-enquiry-single{display:grid;gap:12px}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-step-heading{margin:0 0 7px;font-size:.86rem}
+html[data-academy-shell] .academy-enquiry-single :is(.academy-enquiry-choice-grid,.academy-enquiry-class-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-class{min-height:42px;padding:6px;font-size:.82rem}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-helper{margin:0}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-send{width:100%}
+html[data-academy-shell] .academy-enquiry-dialog .academy-compact-form{padding:0;border:0;border-radius:0;background:transparent}
+html[data-academy-shell] .academy-compact-form fieldset{min-width:0}
+html[data-academy-shell] .academy-compact-form .cf-form-fields{gap:8px;margin-bottom:12px;font-size:.78rem}
+html[data-academy-shell] .academy-compact-form .cf-form-fields input{min-height:42px;padding:8px 10px}
+html[data-academy-shell] .academy-compact-form .cf-choice-group{margin-bottom:10px}
+html[data-academy-shell] .academy-compact-form .cf-choice-group legend{margin-bottom:7px;font-size:.84rem}
+html[data-academy-shell] .academy-compact-form .cf-class-choices{display:block!important}
+html[data-academy-shell] .academy-compact-form .cf-button-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html[data-academy-shell] .academy-compact-form .cf-choice-button span{min-height:42px;padding:6px;font-size:.79rem}
+html[data-academy-shell] .academy-compact-form .cf-note{font-size:.76rem;margin:6px 0}
+html[data-academy-shell] .academy-compact-form label:has(input[type=checkbox]){font-size:.8rem;line-height:1.4;margin:9px 0}
+html[data-academy-shell] .academy-compact-form button[type=submit]{width:100%;min-height:44px;padding:9px;background:linear-gradient(115deg,#0d675f,#145b84)}
+html[data-academy-shell] .academy-compact-form [role=status]:empty{display:none}
+html[data-academy-shell] .academy-compact-form .academy-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-academy-shell] .academy-enquiry-review{position:relative;margin:12px auto;max-height:calc(100dvh - 24px)}
+@media(max-width:360px){html[data-academy-shell] .academy-enquiry-single :is(.academy-enquiry-choice-grid,.academy-enquiry-class-grid),html[data-academy-shell] .academy-compact-form .cf-button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

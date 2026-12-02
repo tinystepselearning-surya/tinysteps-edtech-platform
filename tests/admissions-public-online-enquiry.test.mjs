@@ -221,7 +221,9 @@ test('R13 routing proposal preserves production configs and owner route; refuses
  const before=JSON.stringify([academy,admissions]),p=planOnlineEnquiryRouting(academy,admissions);
  assert.equal(JSON.stringify([academy,admissions]),before);
  assert.equal(p.productionAuthorized,false);assert.equal(p.publicIntakeEnabled,false);assert.equal(p.academy.providerCspVerified,false);
- assert.deepEqual(p.academy.scope,coachingRoutes.map(r=>r.path));
+ assert.deepEqual(p.academy.scope,canonicalEnquiryEntries);
+ const unified=structuredClone(academy);unified.hosting.redirects=coachingRedirects.map(x=>({...x}));assert.deepEqual(planOnlineEnquiryRouting(unified,admissions).academy.scope,canonicalEnquiryEntries);
+ unified.hosting.redirects[0].destination='/unknown/';assert.throws(()=>planOnlineEnquiryRouting(unified,admissions));
  assert.match(p.academy.apiOnlyCsp,/connect-src https:\/\/admissions[.]tinystepslearning[.]com;/);
  assert.ok(p.academy.apiOnlyCsp.includes("form-action 'none'"));assert.ok(p.academy.apiOnlyCsp.includes("script-src 'self'"));
  assert.deepEqual(p.admissions.proposedExactRewrite,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}});
@@ -343,3 +345,11 @@ test('commercial CTA is compact, closed by default, contact fields precede choic
 test('public overlay contains only prebuilt programme-specific WhatsApp drafts and a generic fallback',()=>{const h=renderOnlineEnquiryCta();assert.equal((h.match(/data-wa-programme="/g)||[]).length,7);for(const r of coachingRoutes.filter(x=>x.id!=='bitsat-preparation')){assert.ok(h.includes('data-wa-programme="'+r.id+'"'));assert.ok(h.includes('href="'+enquiryHref(r)+'"'));}assert.doesNotMatch(h,/<script\b|<form\b/);});
 
 import {enquiryHref} from '../packages/academy/site/online-coaching-routes.mjs';
+
+import {canonicalEnquiryEntries,coachingRedirects} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+import {canonicalEnquiryPaths} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+test('canonical Academy entries agree across public renderer, backend and secure routing',()=>{
+ assert.deepEqual(new Set(canonicalEnquiryPaths),new Set(canonicalEnquiryEntries));
+ for(const landingPath of canonicalEnquiryEntries){const input={version:2,requestId:randomUUID(),landingPath,programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',callbackRequested:true,noticeVersion:simplifiedNoticeVersion};assert.equal(validateEnquiry(input).landingPath,landingPath);}
+ for(const r of coachingRoutes.filter(x=>x.id!=='bitsat-preparation'))assert.ok(renderOnlineEnquiryForm(r,{canonicalEntry:true}).includes('data-landing-path="'+r.entry+'"'));
+});
