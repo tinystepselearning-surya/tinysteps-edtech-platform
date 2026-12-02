@@ -293,3 +293,13 @@ html[data-academy-shell] .cf-motion-control[open]+.cf-admissions-art *{animation
 @keyframes cf-admissions-wave{from{transform:translateX(0)}to{transform:translateX(-200px)}}
 @media(prefers-reduced-motion:reduce){html[data-academy-shell] .cf-admissions-art *{animation:none!important}}
 @media(max-width:560px){html[data-academy-shell] .cf-lab-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-cta-preview .cf-form-fields{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-cta-preview[popover]{padding:16px}}
+
+/* R19 audit: display exactly one contextual draft link, including the unselected hub fallback. */
+html[data-academy-shell] .cf-cta-preview .cf-modal-whatsapp-links .cf-modal-whatsapp{display:none}
+html[data-academy-shell] .cf-cta-preview:not(:has(input[name="programme"]:checked)) .cf-modal-whatsapp[data-wa-programme="generic"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="jee-main"]:checked) .cf-modal-whatsapp[data-wa-programme="jee-main"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="jee-advanced"]:checked) .cf-modal-whatsapp[data-wa-programme="jee-advanced"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="neet-ug"]:checked) .cf-modal-whatsapp[data-wa-programme="neet-ug"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="tg-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="tg-eapcet"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="ap-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="ap-eapcet"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="school-stem"]:checked) .cf-modal-whatsapp[data-wa-programme="school-stem"]{display:block}

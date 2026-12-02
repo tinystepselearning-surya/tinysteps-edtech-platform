@@ -64,13 +64,15 @@ const admissionsArt=Object.freeze({"jee":"<g stroke=\"#b6dcff\" opacity=\".18\">
 const artKeys={'jee-main':'jee','jee-advanced':'jee','neet-ug':'neet','tg-eapcet':'tg-eapcet','ap-eapcet':'tg-eapcet','school-stem':'mpc'};
 function sharedProgrammeArt(r){
  const kind=artKeys[r.id];if(!kind)return motif(coachingPresentation[r.id].motif);
- return '<details class="cf-motion-control"><summary>Pause / resume illustration</summary></details><svg class="cf-motif cf-admissions-art" data-art="'+kind+'" viewBox="0 0 320 210" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+admissionsArt[kind]+'</svg>';
+ return (kind==='mpc'?'':'<details class="cf-motion-control"><summary>Pause / resume illustration</summary></details>')+'<svg class="cf-motif cf-admissions-art" data-art="'+kind+'" viewBox="0 0 320 210" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+admissionsArt[kind]+'</svg>';
 }
 const commercialNames={'jee-main':'JEE Main','jee-advanced':'JEE Advanced','neet-ug':'NEET UG','tg-eapcet':'TG EAPCET','ap-eapcet':'AP EAPCET','school-stem':'School STEM'};
 export function enquiryHref(r,need=null){
  if(!coachingRoutes.includes(r))throw Error('Unknown coaching guidance route');
  if(need!==null&&!preparationNeeds.includes(need))throw Error('Unknown preparation need');
- return 'https://wa.me/'+academyContact+'?text='+encodeURIComponent('Hello Tiny Steps Academy, I would like to know about '+(commercialNames[r.id]??r.name)+' online programmes.'+(need?'\nI am interested in: '+preparationOptions(r).find(o=>o.id===need).title+'.':'')+'\nPlease share the available courses, class schedules and fees.');
+ const preference=need?'\nI am interested in: '+preparationOptions(r).find(o=>o.id===need).title+'.':'';
+ if(r.id==='bitsat-preparation')return 'https://wa.me/'+academyContact+'?text='+encodeURIComponent('Hello Tiny Steps Academy, I would like to know about BITSAT preparation guidance.'+preference+'\nPlease share the available free learning resources and guidance.');
+ return 'https://wa.me/'+academyContact+'?text='+encodeURIComponent('Hello Tiny Steps Academy, I would like to know about '+commercialNames[r.id]+' online programmes.'+preference+'\nPlease share the available courses, class schedules and fees.');
 }
 export function coachingContext(path){
  if(path==='/')return '<aside class="academy-coaching-context" aria-label="Online course guidance"><div><h2>Looking for guided online learning?</h2><p>Compare preparation pathways and enquire about suitable online support.</p></div>'+link(coachingHub,'Explore online coaching guidance','cf-primary')+'</aside>';

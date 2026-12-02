@@ -364,6 +364,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await program.count(),preselected?1:0);
    if(preselected)assert.equal(await program.inputValue(),preselected);
    assert.equal(await classes.isVisible(),!!preselected);assert.equal(await level.count(),0);
+   const verifyDraft=async(id)=>{const visible=cta.locator('.cf-modal-whatsapp:visible');assert.equal(await visible.count(),1);assert.equal(await visible.getAttribute('data-wa-programme'),id??'generic');const href=await visible.getAttribute('href');if(id)assert.equal(href,enquiryHref(coachingRoutes.find(r=>r.id===id)));else assert.match(new URL(href).searchParams.get('text'),/please share your online programmes/);};
+   await verifyDraft(preselected);
    await page.waitForLoadState('networkidle');
    const calls=[],record=req=>{if(req.method()!=='GET'||['xhr','fetch','websocket','eventsource'].includes(req.resourceType())||new URL(req.url()).origin!==origin)calls.push(req.method()+' '+req.url());};
    const before=await page.evaluate(()=>[localStorage.length,sessionStorage.length]);
@@ -378,7 +380,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
      await tile.click();
      assert.equal(await cta.locator('input[name='+name+']:checked').inputValue(),id);
     };
-    for(const id of preselected?[ctaProgrammes.find(id=>id!==preselected),preselected]:ctaProgrammes){await pick('programme',id);assert.ok(await classes.isVisible());}
+    for(const id of preselected?[ctaProgrammes.find(id=>id!==preselected),preselected]:ctaProgrammes){await pick('programme',id);assert.ok(await classes.isVisible());await verifyDraft(id);}
     for(const id of preselected?['class-12']:ctaLevels)await pick('level',id);
     for(const width of [390,1440]){await page.setViewportSize({width,height:900});await settle(page);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' enquiry CTA overflow '+width);assert.ok(await cta.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().width<=innerWidth&&e.getBoundingClientRect().height<=innerHeight),engine+' enquiry overlay overflow '+width);}
     assert.equal(page.url(),url);assert.equal(await cta.getByRole('button',{name:'Submit enquiry',exact:true}).isDisabled(),true);
@@ -400,6 +402,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await page.locator('.cf-motif').count(),1);
    assert.equal(await page.locator('main a[href^="mailto:"]').count(),0);
    if(r.id==='bitsat-preparation'){assert.equal(await page.locator('main form,main input,#online-enquiry-preview').count(),0);}else await verifyEnquiryCta(r.id);
+   if(r.id!=='bitsat-preparation'){assert.equal(await page.locator('.cf-admissions-art').count(),1);assert.ok(await page.locator('#online-courses .cf-course-card').count()>=1);assert.ok(await page.locator('#online-courses').getByText('Request course fees',{exact:true}).first().isVisible());const lab=page.locator('#learning-experience');await lab.getByText('Reveal the explanation',{exact:true}).click();assert.ok(await lab.locator('details[open] p').isVisible());}
    const decision=coachingDecisionContent(r);
    for(const [path,label] of decision.resources)assert.equal(await page.locator('#free-learning').getByRole('link',{name:label,exact:true}).getAttribute('href'),path);
    for(const [q] of decision.questions)assert.ok(await page.locator('#coaching-questions').getByRole('heading',{name:q,exact:true}).isVisible());
