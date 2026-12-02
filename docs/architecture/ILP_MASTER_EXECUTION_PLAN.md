@@ -285,3 +285,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 06C: five plant physiology/ecology/evolution labs, five NEET draft questions, 52 distinct labs / 189 pairs cumulative. Stacked independently while 06B checks run. Scientific scope, syllabus review and candidate CI pending; no deployment.
 
 - 06C follow-up: zero-rate scene behavior clarified; exact CI pending.
+
+- Academic depth 07A: six pilot guided investigations, 3-question sequences, numeric/exact-set/single response grading, temporary first/latest attempt tracking, 2026 NEET Biology topic/supplementary mapping. 52 labs, 231 eligible question slots; remaining 46 labs original practice. Exact candidate CI and academic approval pending. No deployment.
