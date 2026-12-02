@@ -19,12 +19,12 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('data:'))unexpected.push(r.url());});
   try{
    const assertSection=async group=>{
-    const section=page.locator('.academy-priority-questions');
+    const section=page.locator('.academy-priority-questions[data-priority-path="'+group.path+'"]');
     await section.getByRole('heading',{level:2}).waitFor();
     assert.equal(await section.getAttribute('data-priority-path'),group.path);
     assert.equal(await section.locator('[data-priority-question]').count(),10);
     assert.ok(await section.isVisible(),'Programme question section hidden: '+group.path);
-    assert.ok(await page.evaluate(p=>[...document.styleSheets].some(s=>s.href&&new URL(s.href).pathname===p&&(!s.media.mediaText||matchMedia(s.media.mediaText).matches)),priorityCssPath),'Priority stylesheet inactive');
+    await page.waitForFunction(p=>[...document.styleSheets].some(s=>s.href&&new URL(s.href).pathname===p&&(!s.media.mediaText||matchMedia(s.media.mediaText).matches)),priorityCssPath);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Programme priority section overflow: '+group.path);
    };
    for(const group of programmeQuestions){
@@ -38,10 +38,12 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    }
    // All six shared-header programme switches plus back/forward and JEE internal home transition.
    await page.goto(origin+'/');
+   await page.evaluate(()=>{window.__r01NavigationProbe='same-document';});
    for(const group of programmeQuestions){
     await page.waitForFunction(()=>window.__academyShell?.ready===true);
     await page.locator('body > .academy-shell-fixed a[href="'+group.path+'"]').first().click();
     await page.waitForURL(origin+group.path);await assertSection(group);
+    assert.equal(await page.evaluate(()=>window.__r01NavigationProbe),'same-document','Unexpected full reload: '+group.path);
    }
    await page.goBack();await page.waitForURL(origin+'/ap-eapcet/');await assertSection(programmeQuestions[4]);
    await page.goForward();await page.waitForURL(origin+'/classes-6-10/');await assertSection(programmeQuestions[5]);
@@ -53,13 +55,14 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
    await page.goBack();await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});
    await page.goForward();await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
+   assert.equal(await page.evaluate(()=>window.__r01NavigationProbe),'same-document','Programme history lost same-document navigation');
    // Every new mapped exam link gets a programme-and-exact-lab assertion on both engines.
    // Run once per engine at desktop; the six landing checks still run at both widths.
    if(width===1440)for(const group of programmeQuestions)for(const row of group.rows){
     const href=resourceHref(group,row);if(!href)continue;
     const res=await page.goto(origin+href);assert.equal(res.status(),200);
     if(row.resourceTitle){
-     await page.locator('.exam-current strong').getByText(row.resourceTitle,{exact:true}).waitFor();
+     await page.waitForFunction(title=>document.querySelector('.exam-current strong')?.textContent===title,row.resourceTitle);
      assert.ok((await page.locator('.exam-current > span').first().textContent()).startsWith(group.pathway+' · '));
      assert.equal(await page.getByRole('button',{name:'Experiment',exact:true}).getAttribute('aria-pressed'),'true');
     }else if(row.resource==='builder')await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();
@@ -92,7 +95,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-   rows.push({engine,width,slots:825,errors,violations,unexpected,status:'passed'});
+   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
   }finally{await ctx.close();}
  }}finally{await browser.close();}
 }

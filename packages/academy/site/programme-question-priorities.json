@@ -661,7 +661,8 @@
         "keyword": "class 7 rational numbers multiplication",
         "question": "Why does multiplying by a fraction less than one make a positive number smaller?",
         "answer": "A fraction such as 1/2 selects part of a positive amount. Half of 8 is 4. This rule is about a positive number multiplied by a positive fraction below 1; signs matter in other cases.",
-        "resource": null
+        "resource": null,
+        "stemLesson": "Compare fraction products and quotients using bounds"
       },
       {
         "id": "g7-motion",
