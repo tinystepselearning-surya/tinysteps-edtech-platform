@@ -72,7 +72,7 @@ jobs:
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
       - name: Student question coverage and selection evidence
-        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs
+        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs tests/subject-question-priorities.test.mjs
       - name: Compose and validate full-learning public candidate
         run: node scripts/build-academy-full-learning-public.mjs
       - name: Verify full-learning public Hosting (no deployment)

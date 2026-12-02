@@ -5,8 +5,9 @@ import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {programmeQuestions,resourceHref,priorityCssPath} from '../packages/academy/site/programme-question-priorities.mjs';
+import {subjectGroups,subjectAnswerPaths,subjectRoots,subjectPrioritySummary} from '../packages/academy/site/subject-question-priorities.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-full-learning-public'),origin='http://127.0.0.1:5097',manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
-assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);
+assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);assert.deepEqual(manifest.subjectPriorityRelease,subjectPrioritySummary);
 const response=await fetch(origin+'/learning-lab/');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy')??'',/connect-src 'none'/);
 const html=await response.text();assert.match(html,/825 original question slots/);assert.match(html,/76 interactive concept laboratories/);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href),rows=[];
@@ -35,6 +36,49 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
      const href=resourceHref(group,row);if(!href)continue;
      assert.equal(await page.locator('[data-priority-question="'+row.id+'"] a').getAttribute('href'),href);
     }
+   }
+   // R02: each canonical answer page serves exactly the selected subject questions.
+   for(const path of subjectAnswerPaths){
+    const res=await page.goto(origin+path);assert.equal(res.status(),200);
+    const section=page.locator('[data-r02-path="'+path+'"]');await section.waitFor();
+    const expected=subjectGroups.filter(g=>g.path===path);
+    assert.equal(await section.locator('[data-r02-question]').count(),expected.length*10);
+    for(const g of expected)for(const row of g.rows){
+     const card=section.locator('[data-r02-question="'+row.bankId+'"]');
+     assert.equal(await card.locator('a').getAttribute('href'),row.href);
+     assert.ok((await card.textContent()).includes(row.answer));
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Subject priority overflow: '+path);
+   }
+   for(const path of subjectRoots){
+    await page.goto(origin+path);
+    const nav=page.locator('[data-r02-path="'+path+'"] nav[aria-label="Subject practice priorities"]');await nav.waitFor();
+    assert.equal(await nav.getByRole('link').count(),3);
+   }
+   // JEE uses React's own same-document subject navigation; no stale root or subject content.
+   await page.goto(origin+'/jee/');
+   await page.waitForFunction(()=>window.__academyShell?.ready===true);
+   await page.evaluate(()=>{window.__r02NavigationProbe='same-document';});
+   const subjectPath='/jee-main/mathematics/';
+   await page.locator('#root a[href="'+subjectPath+'"]').first().click();
+   await page.waitForURL(origin+subjectPath);
+   await page.locator('[data-r02-path="'+subjectPath+'"]').waitFor();
+   assert.equal(await page.locator('[data-r02-question]').count(),10);
+   assert.equal(await page.evaluate(()=>window.__r02NavigationProbe),'same-document');
+   await page.goBack();await page.waitForURL(origin+'/jee/');
+   await page.locator('[data-r02-path="/jee/"]').waitFor();
+   assert.equal(await page.locator('[data-r02-question]').count(),0);
+   await page.goForward();await page.waitForURL(origin+subjectPath);
+   await page.locator('[data-r02-path="'+subjectPath+'"]').waitFor();
+   assert.equal(await page.locator('[data-r02-question]').count(),10);
+   assert.equal(await page.evaluate(()=>window.__r02NavigationProbe),'same-document');
+   // Every subject association's actual lab destination on Chromium desktop;
+   // one per subject group on WebKit desktop, in addition to all static links on both widths.
+   if(width===1440)for(const g of subjectGroups)for(const row of engine==='chromium'?g.rows:g.rows.slice(0,1)){
+    const res=await page.goto(origin+row.href);assert.equal(res.status(),200);
+    await page.waitForFunction(title=>document.querySelector('.exam-current strong')?.textContent===title,row.title);
+    assert.ok((await page.locator('.exam-current > span').first().textContent()).startsWith(g.programme+' · '+g.subject));
+    assert.equal(await page.getByRole('button',{name:'Experiment',exact:true}).getAttribute('aria-pressed'),'true');
    }
    // All six shared-header programme switches plus back/forward and JEE internal home transition.
    await page.goto(origin+'/');
@@ -95,7 +139,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
+   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,subjectPriorityGroups:15,subjectPriorityQuestions:150,subjectNavigationVerified:true,subjectLabDestinations:width===1440?(engine==='chromium'?150:15):0,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
   }finally{await ctx.close();}
  }}finally{await browser.close();}
 }
