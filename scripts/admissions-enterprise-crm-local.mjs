@@ -41,7 +41,12 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
   await call('crm-detail',{...base,kind,recordId:randomUUID()},403);
  }
  const roster=await call('crm-pipeline',{...base,kind:'roster',admissionCaseId:null,...page}),counsellor=roster.records.find(x=>x.campusId===campusId);assert.ok(counsellor);
- await call('crm-assign',op(0,{counsellorId:counsellor.counsellorId}));await call('crm-transition',op(1,{destination:'counselling-review',reason:'begin-review'}));
+ const ownerQuery={...base,...page,counsellorId:counsellor.counsellorId};
+ assert.deepEqual((await call('crm-board',ownerQuery)).records,[]);
+ await call('crm-board',{...otherBase,...page,counsellorId:counsellor.counsellorId},403);
+ await call('crm-board',{...ownerQuery,after:ac.admissionCaseId},403);
+ await call('crm-assign',op(0,{counsellorId:counsellor.counsellorId}));
+ const owned=await call('crm-board',ownerQuery);assert.equal(owned.records.length,1);assert.equal(owned.records[0].admissionCaseId,ac.admissionCaseId);assert.equal(owned.records[0].counsellorId,counsellor.counsellorId);assert.equal(owned.countsArePageOnly,true);await call('crm-transition',op(1,{destination:'counselling-review',reason:'begin-review'}));
  const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString(),task=await call('crm-schedule',op(2,{taskType:'counselling-review',dueAt}));
  const pending=await call('crm-board',{...base,...page});assert.equal(boardPageInsights(pending.records).tasks,1);
  const taskQueue={kind:'task-queue',admissionCaseId:null,taskState:'scheduled',...page};
@@ -69,5 +74,5 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,scopedFollowupQueueVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,scopedFollowupQueueVerified:true,counsellorAllocationFilterVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }
