@@ -188,7 +188,7 @@ try{
    await page.locator('[data-tab="overview"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
    assert.equal(await page.locator('#operationsCentre').isVisible(),true);assert.equal(await page.locator('#recordWorkspace').isVisible(),false);
    assert.match(await page.locator('#opsFreshness').innerText(),/leads.*cases.*tasks/);assert.equal(await page.locator('#opsMetrics .ops-metric').count(),4);
-   assert.match(await page.locator('.ops-map .note').innerText(),/Illustrative movement only/);assert.equal(await page.locator('#opsMotion').isDisabled(),true);
+   assert.equal(await page.locator('.ops-map .note').filter({hasText:'Illustrative movement only'}).count(),1);assert.equal(await page.locator('.ops-map .note').filter({hasText:'Animated roles represent workflow stations'}).count(),1);assert.equal(await page.locator('#opsMotion').isDisabled(),true);
    assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline']);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations centre overflow '+width);
    assert.match(await page.locator('.ops-channel').first().innerText(),/Not connected/);
