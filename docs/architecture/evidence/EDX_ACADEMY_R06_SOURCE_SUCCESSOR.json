@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R06_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "6d0b64ba8c7f1eb894cc90bd3ab6aae2b3f07204",
-  "baselineTree": "39e94c71daaa04cfaa8855eebfb01021a5c0eddd",
+  "baselineMain": "add8b36449a8127a657c529036947e3d7df53ed2",
+  "baselineTree": "51ff69bb7aef3e46e9d7e24da6d177d58a179be0",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-combined-rehearsal.yml",
@@ -97,6 +97,7 @@
     "docs/architecture/EDX_CF_R13_ROUTING_STAGE.md",
     "docs/architecture/EDX_CF_R19_ACADEMY_COMMERCIAL_EXPERIENCE.md",
     "docs/architecture/EDX_CF_R20_CANONICAL_ACADEMY_ENQUIRY.md",
+    "docs/architecture/EDX_CF_R23_FAMILY_ENQUIRY_INTAKE.md",
     "docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md",
     "docs/architecture/EDX_R06_COMMERCIAL_SEARCH_ACCEPTANCE.md",
     "docs/architecture/EDX_SEARCH_INFRASTRUCTURE_R09.md",

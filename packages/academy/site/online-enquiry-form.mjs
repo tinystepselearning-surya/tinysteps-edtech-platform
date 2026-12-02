@@ -9,13 +9,17 @@ function selectionMarkup(r){
  return '<fieldset class="cf-choice-group"><legend>Choose programme</legend><div class="cf-button-grid">'+radios('programme',onlineChoices.map(x=>[x.id,programmeLabels[x.id]]),r?.id??null)+'</div></fieldset><fieldset class="cf-choice-group cf-class-choices"><legend>Choose current class</legend><div class="cf-button-grid">'+radios('level',levelOptions)+'</div></fieldset>';
 }
 const contactFields=disabled=>'<div class="cf-form-fields"><label>Parent name / adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"'+(disabled?' disabled':'')+'></label><label>Parent mobile / WhatsApp number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32"'+(disabled?' disabled':'')+'></label></div>';
+// Parent/guardian and learner have separate autocomplete sections, so browsers
+// can distinguish the names. Autofill is a browser feature, never a data lookup.
+const familyContactFields=()=>'<div class="cf-form-fields academy-family-fields"><label>Parent / guardian name<input name="adultName" autocomplete="section-parent name" required minlength="2" maxlength="80" placeholder="Full name"></label><label>Student name<input name="studentName" autocomplete="section-student name" required minlength="2" maxlength="80" placeholder="Full name"></label><label class="academy-family-phone">Parent mobile / WhatsApp number<input name="mobile" type="tel" inputmode="tel" autocomplete="section-parent tel" required maxlength="32" placeholder="Mobile number"></label></div>';
+const familyConsentFields=()=>'<p class="cf-note">Use the parent or guardian contact details. Adult learners may enter their own name in both fields. We use these details to respond to this enquiry, not for marketing.</p><label><input type="checkbox" name="callbackRequested" required> I am the student’s parent/guardian or an adult learner, and agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button>';
 const consentFields=disabled=>'<p class="cf-note">Please provide adult contact details only. We use them to respond to this enquiry, not for marketing.</p><label><input type="checkbox" name="callbackRequested" required'+(disabled?' disabled':'')+'> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button>';
 export function renderOnlineEnquiryForm(r,{mode='isolated-review',canonicalEntry=false,compact=false}={}){
  if(mode!=='isolated-review'||!coachingRoutes.includes(r)&&!(r===null&&canonicalEntry)||compact&&!canonicalEntry)throw Error('Public form activation requires a separately approved intake release');
  // Legacy BITSAT guidance is never a public contact form. Test fixtures may render the generic six-choice form with no BITSAT option.
  const selected=onlineChoices.includes(r)?r:null;
  const landingPath=canonicalEntry?(selected?.entry??'/'):(selected?.path??'/online-coaching/');
- return '<section class="cf-form-panel'+(compact?' academy-compact-form':'')+'">'+(compact?'':'<h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p>')+'<form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'" method="post"><fieldset disabled>'+ (compact?'<legend class="academy-sr-only">Online enquiry</legend>':'<legend>Online enquiry</legend>')+contactFields(false)+selectionMarkup(selected)+consentFields(false)+'</fieldset><p role="status" aria-live="polite"></p></form></section>';
+ return '<section class="cf-form-panel'+(compact?' academy-compact-form':'')+'">'+(compact?'':'<h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p>')+'<form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'"'+(compact?' data-enquiry-version="3"':'')+' method="post"><fieldset disabled>'+ (compact?'<legend class="academy-sr-only">Online enquiry</legend>':'<legend>Online enquiry</legend>')+(compact?familyContactFields():contactFields(false))+selectionMarkup(selected)+(compact?familyConsentFields():consentFields(false))+'</fieldset><p role="status" aria-live="polite"></p>'+(compact?'<a class="academy-enquire-chat academy-enquiry-after" data-enquiry-whatsapp-after hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Optional: chat on WhatsApp about this enquiry ↗</a>':'')+'</form></section>';
 }
 // Public CTA-only review: native selectable radio buttons, no form element,
 // no contact collection, no request, no new script or CSP exception.
@@ -44,25 +48,29 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
  if(!['/','/online-coaching/'].includes(landingPath)&&!onlineChoices.some(r=>r.path===landingPath||r.entry===landingPath))throw Error('Unregistered enquiry form');
  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[role="status"]'),fieldset=form.querySelector('fieldset');
  if(!button||!status||!fieldset)throw Error('Incomplete enquiry form');
+ const family=form.dataset.enquiryVersion==='3',whatsapp=form.querySelector('[data-enquiry-whatsapp-after]');
+ if(family&&(!whatsapp||!form.querySelector('input[name="studentName"]')))throw Error('Incomplete family enquiry form');
  let active=false,completed=false,disposed=false,last=null;
  fieldset.disabled=false;button.disabled=false;
  const onSubmit=async event=>{
   event.preventDefault();if(disposed||active||completed||!form.reportValidity())return;
   const f=new FormData(form),fields={version:2,landingPath,programme:String(f.get('programme')??''),adultName:String(f.get('adultName')??''),mobile:String(f.get('mobile')??''),level:String(f.get('level')??''),callbackRequested:f.has('callbackRequested'),noticeVersion:'academy-enquiry-response-v2'};
+  if(family){fields.version=3;fields.studentName=String(f.get('studentName')??'');fields.adultAttested=f.has('callbackRequested');fields.noticeVersion='academy-enquiry-response-v3';}
   if(!onlineChoices.some(r=>r.id===fields.programme)||!levelOptions.some(([value])=>value===fields.level)||!fields.callbackRequested)return;
   const fingerprint=JSON.stringify(fields);
   if(!last||last.fingerprint!==fingerprint)last={fingerprint,requestId:requestId()};
-  active=true;fieldset.disabled=true;button.disabled=true;status.textContent='Submitting enquiry…';
+  active=true;form.dataset.enquiryPending='true';fieldset.disabled=true;button.disabled=true;status.textContent='Submitting enquiry…';
   try{
    const result=await submit({...fields,requestId:last.requestId});
    if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(result.receipt))throw Error('No valid receipt');
    if(disposed)return;
    completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
+   if(family){const choice=onlineChoices.find(r=>r.id===fields.programme),label=levelOptions.find(([v])=>v===fields.level)?.[1];const url=new URL(enquiryHref(choice));url.searchParams.set('text','Hello Tiny Steps Academy, I have submitted an online enquiry.\nReference: '+result.receipt+'\nProgramme: '+programmeLabels[fields.programme]+'\nCurrent class: '+label+'.');whatsapp.href=url.href;whatsapp.hidden=false;}
   }catch{if(!disposed)status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
-  finally{active=false;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
+  finally{active=false;delete form.dataset.enquiryPending;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
  };
  form.addEventListener('submit',onSubmit);
- return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';};
+ return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';if(whatsapp){whatsapp.hidden=true;whatsapp.removeAttribute('href');}};
 }
 // Real transport for a separately configured Firebase App Check provider and approved HTTPS endpoint.
 export function createOnlineEnquiryTransport({endpoint,getAppCheckToken,fetcher=globalThis.fetch}={}){

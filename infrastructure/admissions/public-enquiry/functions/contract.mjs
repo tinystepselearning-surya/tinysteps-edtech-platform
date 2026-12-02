@@ -6,6 +6,7 @@ export const academyOrigin='https://academy.tinystepslearning.com';
 export const hub='/online-coaching/';
 export const noticeVersion='academy-enquiry-response-v1';
 export const simplifiedNoticeVersion='academy-enquiry-response-v2';
+export const familyNoticeVersion='academy-enquiry-response-v3';
 export const programmes=Object.freeze(['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet','school-stem','bitsat-preparation']);
 export const needs=Object.freeze(['build-foundations','strengthen-topics','revision-practice','undecided']);
 export const levels=Object.freeze(['class-6-7','class-8-10','class-11','class-12','completed-class-12','other','unsure']);
@@ -25,7 +26,18 @@ export function normalizeMobile(v){
  if(!/^\+[1-9][0-9]{7,14}$/.test(n)||/^\+91(?![6-9][0-9]{9}$)/.test(n))invalid();
  return n;
 }
+const familyKeys=[...simpleKeys,'studentName','adultAttested'];
+function normalizePersonName(value){
+ if(typeof value!=='string'||value.length>100||/[\u0000-\u001f\u007f<>]/.test(value))invalid();
+ const name=value.normalize('NFC').trim().replace(/\s+/gu,' ');
+ if(name.length<2||name.length>80||!/[\p{L}]/u.test(name))invalid();
+ return name;
+}
 export function validateEnquiry(input){
+ if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===3){
+  if(!exact(input,familyKeys)||!uuid(input.requestId)||!canonicalEnquiryPaths.includes(input.landingPath)||!programmes.includes(input.programme)||input.programme==='bitsat-preparation'||!simpleLevels.includes(input.level)||input.callbackRequested!==true||input.adultAttested!==true||input.noticeVersion!==familyNoticeVersion)invalid();
+  return Object.freeze({version:3,requestId:input.requestId,origin:academyOrigin,landingPath:input.landingPath,programme:input.programme,adultName:normalizePersonName(input.adultName),studentName:normalizePersonName(input.studentName),mobile:normalizeMobile(input.mobile),level:input.level,stream:null,preparationNeed:null,adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion,marketingAuthorized:false,channel:'online',funnel:'online'});
+ }
  if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===2){
   if(!exact(input,simpleKeys)||!uuid(input.requestId)||!programmes.includes(input.programme)||input.programme==='bitsat-preparation'||!simpleLevels.includes(input.level)||input.callbackRequested!==true||input.noticeVersion!==simplifiedNoticeVersion)invalid();
   if(!canonicalEnquiryPaths.includes(input.landingPath)&&input.landingPath!==hub&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>input.landingPath===hub+p+'/'))invalid();
