@@ -10,7 +10,7 @@ import {renderCanonicalEnquiryReview,canonicalEnquiryEntries} from '../packages/
 const project='tiny-steps-admissions',region='asia-south1',host='https://admissions.tinystepslearning.com',origin='https://academy.tinystepslearning.com',endpoint=host+'/api/public-enquiry';
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const gcloud=args=>JSON.parse(execFileSync('gcloud',[...args,'--project='+project,'--billing-project='+project,'--format=json'],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000}));
-function disabledProduction(){
+export function disabledProduction(){
  const f=gcloud(['functions','describe','admissionsPublicEnquiry','--gen2','--region='+region]);
  assert.equal(f.name,'projects/'+project+'/locations/'+region+'/functions/admissionsPublicEnquiry');assert.equal(f.state,'ACTIVE');assert.equal(f.serviceConfig.serviceAccountEmail,'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com');
  const env=f.serviceConfig.environmentVariables;assert.equal(env.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(env.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED,'false');

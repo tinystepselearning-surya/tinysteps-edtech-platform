@@ -250,6 +250,8 @@
     "scripts/admissions-enquiry-roadmap-review.mjs",
     "scripts/admissions-enquiry-routing-stage.mjs",
     "scripts/build-academy-enquiry-browser-candidate.mjs",
+    "scripts/prepare-academy-family-intake-release.mjs",
+    "scripts/run-academy-family-intake-csp-probe.mjs",
     "scripts/run-admissions-private-enquiry-diagnostic.mjs",
     "scripts/verify-admissions-online-enquiry-emulator.mjs",
     "tests/academy-canonical-enquiry.test.mjs",

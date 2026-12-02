@@ -374,3 +374,27 @@ test('exact original enquiry request target enforced even while disabled; no COR
  const forged={...httpReq({originalUrl:'/'}),get:k=>k==='X-Original-URL'?'/api/public-enquiry':httpReq().get(k)};assert.equal((await call(enabled,forged)).status,404);
  assert.equal(verifies,0);assert.equal(writes,0);assert.equal((await call(createEnquiryHandler(),httpReq())).status,503);assert.equal((await call(enabled,httpReq({method:'OPTIONS'}))).status,204);assert.equal((await call(enabled,httpReq())).status,201);assert.equal(verifies,1);assert.equal(writes,1);
 });
+
+import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+test('family provider policy is explicit, candidate-only, and retains strict baseline controls',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ academy.hosting.public='site';academy.hosting.redirects=coachingRedirects.map(x=>({...x}));
+ const before=JSON.stringify(academy),p=planFamilyIntakeBrowserPolicy(academy,admissions);
+ assert.equal(JSON.stringify(academy),before);assert.equal(p.deployAuthorized,false);assert.equal(p.providerCspVerified,false);
+ assert.match(p.providerCsp,/script-src 'self' https:\/\/www.google.com\/recaptcha\/ https:\/\/www.gstatic.com\/recaptcha\//);
+ assert.match(p.providerCsp,/connect-src https:\/\/admissions.tinystepslearning.com\/api\/public-enquiry https:\/\/www.google.com\/recaptcha\/ https:\/\/firebaseappcheck.googleapis.com\//);
+ assert.match(p.providerCsp,/frame-src https:\/\/www.google.com\/recaptcha\/ https:\/\/recaptcha.google.com\/recaptcha\//);
+ for(const directive of ["object-src 'none'","form-action 'none'","frame-ancestors 'none'","base-uri 'none'","style-src 'self'"])assert.ok(p.providerCsp.includes(directive));
+ assert.doesNotMatch(p.providerCsp,/unsafe-inline|unsafe-eval|\*/);
+ const restored=structuredClone(p.config);restored.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value=p.baselineCsp;assert.deepEqual(restored,academy);
+ for(const change of [a=>a.hosting.public='wrong',a=>a.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; img-src *",a=>a.hosting.redirects.pop()]){const x=structuredClone(academy);change(x);assert.throws(()=>planFamilyIntakeBrowserPolicy(x,admissions));}
+});
+test('family release inventory refuses unrelated changes, missing files and mixed source',()=>{
+ const hash='a'.repeat(64),updated='b'.repeat(64),sourceHead='c'.repeat(40),file=(path,sha256=hash)=>({path,sha256});
+ const entries=canonicalEnquiryPaths.flatMap(p=>[p==='/'?'index.html':p.slice(1)+'index.html','academy-shell-routes/'+(p==='/'?'home':p.slice(1,-1))+'.js']);
+ const normal={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead,deployAuthorized:false,routes:786,indexable:786,held:0,onlineEnquiryCta:{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN'},indexNowKeyFile:file(hash+'.txt'),files:[...entries.map(p=>file(p)),file('sitemap.xml'),file('robots.txt'),file('jee/physics/index.html'),file(hash+'.txt')]};
+ const sdk={mode:'ISOLATED_BROWSER_SDK_CANDIDATE',sourceHead,productionAuthorized:false,liveAppCheckVerified:false,firebaseVersion:'13.4.0',files:[file('online-enquiry-firebase.mjs'),file('sdk-example.mjs')]};
+ const family={...normal,mode:'FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT',onlineEnquiryCta:{mode:'CANONICAL_FAMILY_FORM_REHEARSAL',secureAdapterIncluded:true,productionAuthorized:false},indexNowKeyFile:null,files:[...normal.files.filter(f=>f.path!==normal.indexNowKeyFile.path).map(f=>entries.includes(f.path)?file(f.path,updated):f),...sdk.files.map(f=>file('academy-enquiry/'+f.path,f.sha256))]};
+ assert.deepEqual(compareFamilyIntakeInventory(normal,family,sdk),{canonicalDocuments:7,canonicalPayloads:7,sdkFiles:2,unchangedPublicInventory:true,indexNowKeyRestored:true});
+ for(const mutate of [f=>f.sourceHead='wrong',f=>f.files.find(x=>x.path==='sitemap.xml').sha256=updated,f=>f.files.find(x=>x.path==='jee/physics/index.html').sha256=updated,f=>f.files.pop(),f=>f.files.push(file('extra.mjs')),f=>f.files.find(x=>x.path==='index.html').sha256=hash]){const x=structuredClone(family);mutate(x);assert.throws(()=>compareFamilyIntakeInventory(normal,x,sdk));}
+});
