@@ -38,3 +38,41 @@ export function stageDisabledEnquiryRouting(academy,admissions,files){
  config.hosting.rewrites=[...config.hosting.rewrites,plan.admissions.proposedExactRewrite];
  return {mode:'DISABLED_INTAKE_ROUTING_STAGE',config,publicIntakeEnabled:false,productionAuthorized:false,requiresLiveVerification:true};
 }
+
+// Static Hosting cannot use fresh per-request script nonces. Propose only the
+// documented reCAPTCHA paths and Firebase App Check exchange endpoint.
+// This is a candidate policy, not evidence that the live provider works.
+// The shared same-document shell may traverse canonical routes from other
+// learning routes; a single policy keeps the document's CSP consistent.
+export const familyProviderSources=Object.freeze({
+ script:Object.freeze(['https://www.google.com/recaptcha/','https://www.gstatic.com/recaptcha/']),
+ frame:Object.freeze(['https://www.google.com/recaptcha/','https://recaptcha.google.com/recaptcha/']),
+ connect:Object.freeze(['https://www.google.com/recaptcha/','https://firebaseappcheck.googleapis.com/'])
+});
+export function planFamilyIntakeBrowserPolicy(academy,admissions){
+ const baseline=planOnlineEnquiryRouting(academy,admissions).academy.baselineCsp;
+ const expected="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+ if(baseline!==expected)throw Error('Baseline CSP drift; independent review required');
+ const providerCsp=baseline.replace("script-src 'self'","script-src 'self' "+familyProviderSources.script.join(' ')).replace("connect-src 'none'",'connect-src '+endpoint.origin+source+' '+familyProviderSources.connect.join(' '))+'; frame-src '+familyProviderSources.frame.join(' ');
+ const config=structuredClone(academy);
+ if(Object.keys(config).length!==1||config.hosting.public!=='site'||config.hosting.predeploy||config.hosting.postdeploy||config.hosting.rewrites||!Array.isArray(config.hosting.redirects)||config.hosting.redirects.length!==coachingRedirects.length)throw Error('Exact unified Academy Hosting artifact required');
+ config.hosting.headers[0].headers.find(h=>h.key.toLowerCase()===cspKey).value=providerCsp;
+ return {mode:'FAMILY_INTAKE_BROWSER_POLICY_REVIEW',config,providerCsp,baselineCsp:baseline,scope:'shared-academy-document-policy',providerCspVerified:false,productionAuthorized:false,deployAuthorized:false};
+}
+// The full release review may change only canonical HTML, their same-document
+// payloads, the isolated SDK modules and the deliberately excluded IndexNow key.
+export function compareFamilyIntakeInventory(normal,family,sdk){
+ if(normal?.mode!=='UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT'||family?.mode!=='FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT'||sdk?.mode!=='ISOLATED_BROWSER_SDK_CANDIDATE'||!normal.sourceHead||normal.sourceHead!==family.sourceHead||normal.sourceHead!==sdk.sourceHead||normal.deployAuthorized!==false||family.deployAuthorized!==false||sdk.productionAuthorized!==false)throw Error('Exact-source candidate manifests required');
+ if(normal.routes!==family.routes||normal.indexable!==family.indexable||normal.held!==family.held||normal.routes!==normal.indexable||normal.onlineEnquiryCta?.mode!=='CANONICAL_WHATSAPP_SINGLE_SCREEN'||family.onlineEnquiryCta?.mode!=='CANONICAL_FAMILY_FORM_REHEARSAL'||family.onlineEnquiryCta?.secureAdapterIncluded!==true||family.onlineEnquiryCta?.productionAuthorized!==false||family.indexNowKeyFile!==null||sdk.firebaseVersion!=='13.4.0'||sdk.liveAppCheckVerified!==false)throw Error('Unexpected family release baseline');
+ const map=files=>{const result=new Map();for(const f of files??[]){if(typeof f.path!=='string'||!f.path||f.path.includes('\\')||f.path.split('/').some(x=>!x||x==='.'||x==='..')||!/^[a-f0-9]{64}$/.test(f.sha256)||result.has(f.path))throw Error('Invalid artifact inventory');result.set(f.path,f.sha256);}return result;};
+ const base=map(normal.files),candidate=map(family.files),sdkFiles=map(sdk.files);
+ const allowed=new Set(canonicalEnquiryEntries.flatMap(p=>[p==='/'?'index.html':p.slice(1)+'index.html','academy-shell-routes/'+(p==='/'?'home':p.slice(1,-1))+'.js']));
+ const key=normal.indexNowKeyFile?.path;if(key&&(!/^[a-f0-9]{64}\.txt$/.test(key)||base.get(key)!==normal.indexNowKeyFile.sha256||candidate.has(key)))throw Error('IndexNow inventory mismatch');
+ if(sdkFiles.size<2||!sdkFiles.has('online-enquiry-firebase.mjs'))throw Error('Incomplete SDK inventory');
+ for(const [p,h] of sdkFiles){if(!/^(?:online-enquiry-firebase|sdk-[A-Za-z0-9_-]+)\.mjs$/.test(p)||candidate.get('academy-enquiry/'+p)!==h||base.has('academy-enquiry/'+p))throw Error('SDK inventory mismatch');}
+ for(const [p,h] of base){if(p===key)continue;if(!candidate.has(p)||!allowed.has(p)&&candidate.get(p)!==h)throw Error('Unrelated artifact drift: '+p);}
+ for(const p of candidate.keys()){if(!base.has(p)&&!sdkFiles.has(p.replace(/^academy-enquiry\//,'')))throw Error('Unexpected candidate file: '+p);if(!base.has(p)&&!p.startsWith('academy-enquiry/'))throw Error('Unexpected SDK location');}
+ for(const p of allowed){if(!base.has(p)||!candidate.has(p)||base.get(p)===candidate.get(p))throw Error('Missing family entry change: '+p);}
+ for(const p of ['sitemap.xml','robots.txt'])if(!base.has(p)||candidate.get(p)!==base.get(p))throw Error('Search inventory changed');
+ return {canonicalDocuments:canonicalEnquiryEntries.length,canonicalPayloads:canonicalEnquiryEntries.length,sdkFiles:sdkFiles.size,unchangedPublicInventory:true,indexNowKeyRestored:!!key};
+}
