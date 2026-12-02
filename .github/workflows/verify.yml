@@ -166,7 +166,7 @@ jobs:
     if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' }}
     needs: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 45
     permissions:
       contents: read
       actions: read
@@ -181,7 +181,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Verify merge gate contract
-        run: node --test .github/ci/merge-gate.test.mjs
+        run: node --test .github/ci/merge-gate.test.mjs .github/ci/merge-gate-wait.test.mjs
       - name: Require successful applicable exact-head PR workflows
         env:
           GH_TOKEN: ${{ github.token }}

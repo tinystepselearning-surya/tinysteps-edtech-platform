@@ -53,3 +53,11 @@ test('tested EDX tree must match the exact head tree, including synthetic PR mer
   assert.equal(validateVerifyTree({...f,testedCommit:head}),true);
   for(const change of [{testedTree:'d'.repeat(40)},{testedTree:undefined},{testedCommit:'d'.repeat(40)},{eventSha:'bad'}])assert.throws(()=>validateVerifyTree({...f,...change}));
 });
+
+test('pending blockers distinguish incomplete registration and running from real failures',()=>{
+  const f=fixture();f.runs[1].status='in_progress';f.runs[1].conclusion=null;
+  let r=evaluateRuns(f);assert.equal(r.mergeChecksPassed,false);assert.deepEqual(r.pendingBlockers,r.blockers);
+  f.runs[1].status='completed';f.runs[1].conclusion='failure';r=evaluateRuns(f);assert.equal(r.mergeChecksPassed,false);assert.deepEqual(r.pendingBlockers,[]);
+  f.runs.pop();r=evaluateRuns(f);assert.deepEqual(r.pendingBlockers,['Missing exact-head run: '+other]);
+  f.verifyResult='failure';r=evaluateRuns(f);assert.ok(r.blockers.includes('EDX verify job is not successful'));assert.ok(!r.pendingBlockers.includes('EDX verify job is not successful'));
+});

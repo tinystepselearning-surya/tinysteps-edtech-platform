@@ -55,7 +55,7 @@ export function validateVerifyTree({testedCommit,testedTree,head,headTree,eventS
 }
 
 export function evaluateRuns({expected,known,runs,head,prNumber,repoId,headRepoId,verifyResult,runId,runAttempt}){
-  const blockers=[], evidence=[];
+  const blockers=[], pendingBlockers=[], evidence=[];
   if(verifyResult!=='success')blockers.push('EDX verify job is not successful');
   const matched=[];
   for(const r of runs.filter(r=>r?.event==='pull_request'&&r.head_sha===head)){
@@ -75,19 +75,23 @@ export function evaluateRuns({expected,known,runs,head,prNumber,repoId,headRepoI
     if(!known.includes(path)){blockers.push('Unreviewed PR workflow: '+path);continue;}
     const candidates=matched.filter(r=>r.path===path).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)||b.id-a.id||b.run_attempt-a.run_attempt);
     const latest=candidates[0];
-    if(!latest){blockers.push('Missing exact-head run: '+path);continue;}
+    if(!latest){const reason='Missing exact-head run: '+path;blockers.push(reason);pendingBlockers.push(reason);continue;}
     evidence.push({path,id:latest.id,attempt:latest.run_attempt,status:latest.status,conclusion:latest.conclusion});
     if(path===own){if(String(latest.id)!==String(runId)||String(latest.run_attempt)!==String(runAttempt))blockers.push('Different or stale EDX run attempt');continue;}
-    if(latest.status!=='completed'||latest.conclusion!=='success')blockers.push('Not successful: '+path+' ('+latest.status+'/'+latest.conclusion+')');
+    if(latest.status!=='completed'||latest.conclusion!=='success'){
+      const reason='Not successful: '+path+' ('+latest.status+'/'+latest.conclusion+')';
+      blockers.push(reason);
+      if(isPendingRun(latest))pendingBlockers.push(reason);
+    }
   }
-  return {blockers,evidence,required:[...required].sort(),mergeChecksPassed:blockers.length===0,releaseAuthorized:false,deployAuthorized:false};
+  return {blockers,pendingBlockers,evidence,required:[...required].sort(),mergeChecksPassed:blockers.length===0,releaseAuthorized:false,deployAuthorized:false};
 }
 
 import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {setTimeout as delay} from 'node:timers/promises';
+import {isPendingRun,observeMergeGate} from './merge-gate-wait.mjs';
 
 function git(args){return execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});}
 function api(path,paginate=false){
@@ -119,14 +123,14 @@ async function main(){
     const changed=git(['diff','--name-only','-z','--no-renames',e.CI_BASE+'...'+e.CI_HEAD,'--']).split('\0').filter(Boolean);
     const plan=expectedWorkflows(inventory(e.CI_BASE),inventory(e.CI_HEAD),changed);
     const route='repos/'+e.GITHUB_REPOSITORY+'/actions/runs?event=pull_request&head_sha='+e.CI_HEAD+'&per_page=100';
-    // Short bounded observation only. Rerun this failed job after slower checks finish.
-    for(let attempt=0;attempt<3;attempt++){
+    // Independent specialist workflows can finish later than the core EDX job.
+    report=await observeMergeGate({checkIdentity:()=>currentPr(e),observe:()=>{
       const pages=api(route,true);
       requireCondition(Array.isArray(pages)&&pages.every(p=>Array.isArray(p.workflow_runs)),'Invalid workflow evidence');
       report={head:e.CI_HEAD,base:e.CI_BASE,pr:Number(e.CI_PR_NUMBER),changedPaths:changed.length,verifiedCheckout:e.CI_VERIFY_CHECKOUT,verifiedTree:e.CI_VERIFY_TREE,headTree,...evaluateRuns({...plan,runs:pages.flatMap(p=>p.workflow_runs),head:e.CI_HEAD,prNumber:Number(e.CI_PR_NUMBER),repoId:pr.base.repo.id,headRepoId:pr.head.repo.id,verifyResult:e.CI_VERIFY_RESULT,runId:e.GITHUB_RUN_ID,runAttempt:e.GITHUB_RUN_ATTEMPT})};
-      if(report.mergeChecksPassed||attempt===2)break;
-      await delay(20000);
-    }
+      if(report.pendingBlockers.length)console.log('Awaiting exact-head CI evidence: '+JSON.stringify(report.pendingBlockers));
+      return report;
+    }});
     currentPr(e);
   }catch(error){report={...report,mergeChecksPassed:false,blockers:[...(report.blockers??[]),String(error.message)],releaseAuthorized:false,deployAuthorized:false};}
   writeFileSync('ci-merge-gate.json',JSON.stringify(report,null,2)+'\n');

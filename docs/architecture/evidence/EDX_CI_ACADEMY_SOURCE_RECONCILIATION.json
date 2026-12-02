@@ -251,6 +251,11 @@
     "tests/academy-source-reconciliation.test.mjs"
   ],
   "allowedFollowupPaths": [
+    ".github/ci/merge-gate-wait.mjs",
+    ".github/ci/merge-gate-wait.test.mjs",
+    ".github/ci/merge-gate.mjs",
+    ".github/ci/merge-gate.test.mjs",
+    ".github/workflows/verify.yml",
     "docs/architecture/EDX_CI_SOURCE_RECONCILIATION.md",
     "docs/architecture/evidence/EDX_CI_ACADEMY_SOURCE_RECONCILIATION.json"
   ],
