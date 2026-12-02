@@ -267,3 +267,10 @@ test('R17 bounded review aggregates accepted intake only, no contact or conversi
  assert.ok(!JSON.stringify(result).includes(r.mobile));assert.ok(!JSON.stringify(result).includes(r.requestId));assert.ok(!JSON.stringify(result).includes(r.adultName));
  assert.throws(()=>summarizeOnlineEnquiryReview(Array(501).fill(r),{now}));
 });
+
+test('R17 aggregation accepts every registered programme and undecided preparation preference',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)});
+ for(const [i,programme] of programmes.entries())await submit(request({programme,landingPath:'/online-coaching/'+programme+'/',stream:programme.endsWith('eapcet')?'undecided':null,preparationNeed:'undecided',mobile:'99999999'+String(i).padStart(2,'0')}),client);
+ const records=[...fake.records.entries()].filter(([key])=>key.startsWith(collection+'/')).map(([,row])=>row);
+ const result=summarizeOnlineEnquiryReview(records,{now:policy.now()});assert.equal(result.received,programmes.length);assert.equal(result.excluded,0);assert.equal(result.byProgramme.length,programmes.length);assert.ok(result.byProgramme.every(x=>x.received===1));
+});

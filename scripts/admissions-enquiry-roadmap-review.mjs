@@ -21,7 +21,7 @@ export function summarizeOnlineEnquiryReview(rows,{now}={}){
  for(const row of rows){
   if(!isEnquiryCurrent(row,now)||row.origin!==academyOrigin||row.channel!=='online'||row.funnel!=='online'||row.source!=='academy-website'||row.state!=='new'||row.consent?.adultAttested!==true||row.consent?.callbackRequested!==true||row.consent?.noticeVersion!==noticeVersion||row.consent?.marketingAuthorized!==false||row.marketingAuthorized!==false){excluded++;continue;}
   if(typeof row.requestId!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/).test(row.requestId)||seen.has(row.requestId)){excluded++;continue;}
-  let c;try{c=resolvePublicEnquiryContext({origin:row.origin,path:row.landingPath,programme:row.programme,preparationNeed:row.preparationNeed});}catch{excluded++;continue;}
+  let c;try{c=resolvePublicEnquiryContext({origin:row.origin,path:row.landingPath,programme:row.programme,preparationNeed:row.preparationNeed==='undecided'?null:row.preparationNeed});}catch{excluded++;continue;}
   if(c.interestKey!==row.programme||c.interestKey==='undecided'){excluded++;continue;}
   seen.add(row.requestId);
   counts.set(c.interestKey,(counts.get(c.interestKey)??0)+1);
