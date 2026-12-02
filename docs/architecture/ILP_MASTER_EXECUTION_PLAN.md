@@ -277,3 +277,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 06A: 05A corrective candidate all three CI green; 05B Unified pending at staging. Separate NEET candidate, five biology labs and 31 NEET practice entries (42 distinct labs / 179 question pairs). Shared Physics/Chemistry presets intentionally reused with independent NEET questions. No deployment; exact CI and academic approval pending.
 
 - 06A follow-up: 05B verified 3/3 green; corrected discrete diffusion equilibrium status and added regression. NEET candidate CI pending.
+
+- Exam-first 06B: five human physiology labs, five additional NEET questions, 47 distinct labs / 184 pairs. Staged on isolated branch while 06A browser CI runs. Scientific scope disclosed; exact candidate CI and academic acceptance pending. No deployment.
