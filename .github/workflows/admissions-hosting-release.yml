@@ -1,5 +1,6 @@
 name: Admissions informational Hosting release verification (no deployment)
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'apps/**'

@@ -22,7 +22,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Validate CI control-plane helpers
-        run: node --test .github/ci/change-impact.test.mjs .github/ci/prepare-firestore-emulator.test.mjs .github/ci/routing-plan.test.mjs
+        run: node --test .github/ci/change-impact.test.mjs .github/ci/prepare-firestore-emulator.test.mjs .github/ci/routing-plan.test.mjs .github/ci/release-gate.test.mjs
       - name: Report exact-head impact without altering release checks
         id: impact
         shell: bash

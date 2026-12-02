@@ -1,5 +1,6 @@
 name: EDX verification (no deployment)
 on:
+  workflow_call:
   pull_request:
   push:
     branches: [main, dev/edx-02-foundation, dev/edx-03-04-master-data]

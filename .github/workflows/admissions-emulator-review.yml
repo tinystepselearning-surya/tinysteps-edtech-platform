@@ -1,5 +1,6 @@
 name: Admissions Auth and Firestore emulator verification
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'infrastructure/admissions/**'

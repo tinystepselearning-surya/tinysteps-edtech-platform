@@ -1,0 +1,97 @@
+name: Scoped core and Admissions release verification (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character source commit to verify
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      head: ${{ steps.source.outputs.head }}
+      base: ${{ steps.source.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact source and current main ancestry
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          head="$(git rev-parse HEAD)"
+          [[ "$head" == "$EXPECTED_HEAD" && "$head" == "$GITHUB_SHA" ]]
+          remote_head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          base="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          [[ "$head" == "$remote_head" && "$base" =~ ^[a-f0-9]{40}$ ]]
+          git merge-base --is-ancestor "$base" "$head"
+          printf 'head=%s\nbase=%s\n' "$head" "$base" >> "$GITHUB_OUTPUT"
+  edx:
+    needs: preflight
+    uses: ./.github/workflows/verify.yml
+  academy:
+    needs: preflight
+    uses: ./.github/workflows/academy-unified-public.yml
+  admissions:
+    needs: preflight
+    uses: ./.github/workflows/admissions-hosting-release.yml
+  admissions-auth:
+    needs: preflight
+    uses: ./.github/workflows/admissions-emulator-review.yml
+  admissions-integrated:
+    needs: preflight
+    uses: ./.github/workflows/admissions-integrated-emulator.yml
+  admissions-review:
+    needs: preflight
+    uses: ./.github/workflows/admissions-review.yml
+  scoped-release-gate:
+    name: Scoped release engineering evidence gate (not deployment approval)
+    if: ${{ always() }}
+    needs: [preflight, edx, academy, admissions, admissions-auth, admissions-integrated, admissions-review]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validate gate implementation
+        run: node --test .github/ci/release-gate.test.mjs
+      - name: Check latest source and aggregate all six verification suites
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_EXPECTED_HEAD: ${{ inputs.expected_head }}
+          CI_START_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_START_BASE: ${{ needs.preflight.outputs.base }}
+          CI_JOB_RESULTS: '${{ toJSON(needs) }}'
+        run: |
+          set -euo pipefail
+          # Missing API evidence fails the gate; keep the failure report.
+          export CI_END_HEAD="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha || true)"
+          export CI_END_BASE="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha || true)"
+          export CI_JOB_RESULTS="$(node --input-type=module -e 'console.log(JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(process.env.CI_JOB_RESULTS)).map(([key,value])=>[key,value.result]))))')"
+          node .github/ci/release-gate.mjs
+      - name: Preserve scoped gate evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-scoped-release-gate
+          path: ci-release-gate.json
+          if-no-files-found: warn
+          retention-days: 7
