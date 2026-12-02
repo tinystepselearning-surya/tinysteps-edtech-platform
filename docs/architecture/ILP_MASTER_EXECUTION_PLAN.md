@@ -77,8 +77,8 @@ All 29 increments are initially Planned except ILP00 Audit in progress (prelimin
 | ILP00 | — | Exact-SHA inventory, baseline tests, gap/risk register; Academy & English | Two pinned inventories with route, model, game, data/access, dependency, deployment and CI baselines; missing evidence explicit | Audit in progress |
 | ILP01 | 00 | Architecture decisions, package/API boundaries, integration and rollback | Reviewed ADRs; dependency/license/CSP/SSR/bundle evaluation; no cross-app data coupling | Candidate design in progress; ILP00 gate open |
 | ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Prototype in progress; prerequisite gates open |
-| ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Planned |
-| ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Planned |
+| ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Prototype in progress; prerequisite gates open |
+| ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Prototype in progress; prerequisite gates open |
 | ILP05 | 02–04 | Activity registry, scaffolding, hints, scoring, challenge contract | Schema checks, learning feedback, accessible controls, content/review gating | Planned |
 | ILP06 | 05 | Block and shape construction, balance | Free build and constraint challenge; valid connections, reset and alternative controls; model assumptions | Planned |
 | ILP07 | 06 | Early STEM patterns, sorting, spatial play, magnets and number grouping | Age-band reviews and short guided real-world extensions; no timers required | Planned |
@@ -192,3 +192,7 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - [Canvas foundation design and evidence](ILP02_CANVAS_FOUNDATION.md). Prior exact head a0d76dc EDX unit tests/build/advisory and release plan stages passed; full CI still running at observation.
 - Implemented pure viewport and bounded backing allocation, injectable frame loop, browser Canvas mount/resize/visibility/motion/cleanup adapter; unit tests and isolated Vite/Chromium/WebKit fixture probe added to existing non-deploy CI. No new dependencies, public routes, application migration, English/Admissions changes or policy relaxation.
 - ILP02-A isolated prototype underway; ILP00/01 gates remain open, full ILP02 not complete. Latest candidate CI pending; 0/29 formally accepted. Next: verify exact head and implement bounded interaction/state and construction preview.
+
+### ILP03-A / ILP04-A checkpoint — object commands and workspace history (2026-12-02)
+- [Grid interaction and state architecture](ILP03_04_WORKSPACE_STATE.md). Previous Canvas candidate 2e119de npm test/build and unified build/search stages passed at observation; full workflow results pending.
+- Added bounded immutable construction model, placement/rotation/collision and symbolic joints, deterministic history/replay and validated versioned import/export, drag preview and pointer lifecycle adapter, focused tests. No production integration or dependency changes. CI pending; full phase acceptance remains open; no public lab counted.
