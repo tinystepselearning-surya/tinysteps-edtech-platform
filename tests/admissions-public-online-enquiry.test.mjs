@@ -298,3 +298,26 @@ test('R14 delayed replay rechecks expiry at transaction time',async()=>{
  const writes=fake.writes();await assert.rejects(()=>delayed(x,client),e=>e.status===410&&e.code==='REQUEST_EXPIRED');
  assert.equal(fake.writes(),writes);
 });
+
+import {stageDisabledEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {composeHeldAcademyEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
+import {checkRoutingResponse} from '../scripts/admissions-enquiry-routing-stage.mjs';
+test('R13 stages only exact disabled rewrite, rejects static route collisions',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ const before=JSON.stringify(admissions),x=stageDisabledEnquiryRouting(academy,admissions,[{path:'index.html'},{path:'surya/index.html'}]);
+ assert.equal(JSON.stringify(admissions),before);assert.equal(x.publicIntakeEnabled,false);assert.equal(x.productionAuthorized,false);
+ assert.deepEqual(x.config.hosting.rewrites,[...admissions.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]);
+ const restored=structuredClone(x.config);restored.hosting.rewrites.pop();assert.deepEqual(restored,admissions);
+ for(const path of ['api','api/public-enquiry','api/public-enquiry.html','api/public-enquiry/index.html','API/PUBLIC-ENQUIRY/index.html','../index.html'])assert.throws(()=>stageDisabledEnquiryRouting(academy,admissions,[{path}]));
+});
+test('R13 disabled route verification rejects redirects, cacheable responses and wrong CORS',()=>{
+ const headers=new Headers({'cache-control':'no-store','x-robots-tag':'noindex, nofollow','vary':'Origin','access-control-allow-origin':academyOrigin});
+ const response={status:503,headers,redirected:false,body:{error:'INTAKE_UNAVAILABLE'}},expected={status:503,error:'INTAKE_UNAVAILABLE',allow:true};
+ checkRoutingResponse(response,expected);assert.throws(()=>checkRoutingResponse({...response,status:301},expected));assert.throws(()=>checkRoutingResponse({...response,redirected:true},expected));
+ for(const key of ['cache-control','x-robots-tag','vary','access-control-allow-origin']){const h=new Headers(headers);h.delete(key);assert.throws(()=>checkRoutingResponse({...response,headers:h},expected));}
+});
+test('Academy held form candidate keeps original contact and is not activated',()=>{
+ const h='<main><section id="online-enquiry"><a href="https://wa.me/123">WhatsApp</a></section><p>Learning</p></main>';
+ for(const r of coachingRoutes.filter(r=>r.id!=='bitsat-preparation')){const v=composeHeldAcademyEnquiryForm(h,r);assert.match(v,/fieldset disabled/);assert.match(v,/not yet accepting submissions/);assert.match(v,/https:\/\/wa.me\/123/);assert.ok(v.includes('<p>Learning</p>'));assert.doesNotMatch(v,/<script\b/);assert.throws(()=>composeHeldAcademyEnquiryForm(v,r));}
+ assert.throws(()=>composeHeldAcademyEnquiryForm(h,coachingRoutes.find(r=>r.id==='bitsat-preparation')));
+});

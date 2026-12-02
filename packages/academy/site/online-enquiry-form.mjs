@@ -68,3 +68,16 @@ export function renderCoachingEnquiryReview(r){
  .replace('<html lang="en">','<html lang="en" data-academy-shell="true">')
  .replace('</head>','<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/review.css"><script type="module" src="/review.mjs"></script></head>');
 }
+
+// Render the future form copy on the exact final public guide for release
+// review only. No activation script, network adapter, or deployable config.
+export function composeHeldAcademyEnquiryForm(html,r){
+ if(!coachingRoutes.includes(r)||r.id==='bitsat-preparation')throw Error('No approved coaching enquiry candidate');
+ if(typeof html!=='string'||!html.includes('id="online-enquiry"')||html.includes('id="cf-enquiry-form"'))throw Error('Unexpected guide source');
+ const start=html.indexOf('id="online-enquiry"'),end=html.indexOf('</section>',start);
+ if(end<0)throw Error('Missing enquiry section boundary');
+ const markup=renderOnlineEnquiryForm(r).replace('Isolated review only — use synthetic details. No live customer submission is enabled.','Online enquiry form is not yet accepting submissions. Please contact us on WhatsApp for now.');
+ if(!markup.includes('<fieldset disabled>')||!markup.includes('type="submit" disabled'))throw Error('Form must remain disabled');
+ const after=end+'</section>'.length;
+ return html.slice(0,after)+markup+html.slice(after);
+}

@@ -25,3 +25,16 @@ export function planOnlineEnquiryRouting(academy,admissions){
  const apiOnlyCsp=directives.map(x=>x===connection[0]?'connect-src '+endpoint.origin:x).join('; ');
  return {mode:'NON_DEPLOYABLE_ROUTING_PROPOSAL',productionAuthorized:false,publicIntakeEnabled:false,academy:{scope:coachingRoutes.map(r=>r.path),baselineCsp:base,apiOnlyCsp,providerCspVerified:false},admissions:{proposedExactRewrite:{source,function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}},preserveOwnerRewrite:structuredClone(rewrites[0]),trailingSlashRequiresLiveVerification:d.trailingSlash===true},unresolved:['static API path collision check','Firebase Hosting exact rewrite and slash behavior','App Check provider CSP','trusted ingress and effective IAM','approved privacy notice and customer TTL']};
 }
+
+// Stage an exact rewrite only from the verified static-file inventory. The
+// existing production config and Academy browser policy are not mutated.
+export function stageDisabledEnquiryRouting(academy,admissions,files){
+ const plan=planOnlineEnquiryRouting(academy,admissions);
+ if(!Array.isArray(files)||!files.length||files.some(f=>typeof f.path!=='string'||!f.path||f.path.includes('\\')||f.path.split('/').some(x=>!x||x==='.'||x==='..')))throw Error('Verified artifact inventory required');
+ const reserved=source.slice(1).toLowerCase();
+ if(files.some(f=>{const p=f.path.toLowerCase();return p===reserved||p===reserved+'.html'||p.startsWith(reserved+'/')||reserved.startsWith(p+'/');}))throw Error('Static API path collision');
+ const config=structuredClone(admissions);
+ if(Object.keys(config).length!==1||!config.hosting||config.hosting.predeploy||config.hosting.postdeploy||config.hosting.i18n||config.hosting.cleanUrls===true)throw Error('Unexpected Hosting release configuration');
+ config.hosting.rewrites=[...config.hosting.rewrites,plan.admissions.proposedExactRewrite];
+ return {mode:'DISABLED_INTAKE_ROUTING_STAGE',config,publicIntakeEnabled:false,productionAuthorized:false,requiresLiveVerification:true};
+}
