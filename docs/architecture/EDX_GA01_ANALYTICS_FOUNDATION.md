@@ -42,3 +42,6 @@ Previous exact head 56c14bc61d639db9794ca0d10729bc47bc68f1eb: 4/4 green; main 43
 
 ## GA01G2/G3 and H1 — reconciliation and reporting preparation
 Previous head f8ad032ed4f760ab2579c5316d919703984c0c58 passed 4/4. Reconcile main 42a7c89fcd40f294abe9f9a3abde9efdfb55f6a2; branch and main changed paths were disjoint. Preserve CF-R19 approved commercial UX and native popover. Overlay skips held contact routes; browser refuses contact documents initially or at opt-in. Expand mock browser cases to include both contact conditions. Owner reporting plan defines independent property requests and tested calculations, no API access. See EDX_GA01_REPORTING_AND_ACTIVATION.md. No public page, production config, source pin, enquiry or learning functionality changed. Fresh exact-head CI required.
+
+## GA01G4 — real-artifact mock rehearsal and GTM inventory
+Prior head b448806a6cd0bc52cfe2493722b645ff170d5f00 all four CI green. New actual-artifact browser test checks all release review routes, including every Academy contact hold and all currently reviewable Admissions routes. Mocked requests only, no source artifact changes. Added owner-local GTM export inventory and tests; the actual exported versions remain unavailable, and no live verification is inferred. See EDX_GA01_REPORTING_AND_ACTIVATION.md. New exact-head CI pending.

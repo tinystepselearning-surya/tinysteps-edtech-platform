@@ -40,6 +40,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
           "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Rehearse analytics against actual Academy release (all requests intercepted)
+        env:
+          GA01_TOOL_DIR: ${{ runner.temp }}/edx-tools
+        run: node scripts/ga01-final-artifact-browser.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-browser-review.json
       - name: Verify complete student Hosting artifact
         env:
           CI: "true"
@@ -57,6 +61,7 @@ jobs:
             release-evidence/academy-unified-public/academic-evidence.json
             release-evidence/academy-unified-public/search-report.json
             release-evidence/academy-unified-public/ga01-release-review.json
+            release-evidence/academy-unified-public/ga01-browser-review.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/screenshots/
