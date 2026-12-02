@@ -68,9 +68,9 @@ function createLifecycleFixture(scope,initialGeneration=1){
   }else if(e.kind==="qualify"){
    const l=state.leads.get(p.lead);invariant(l&&l.revision===e.expectedRevision&&l.status==="received"&&l.lastAt<=asOf,"qualification state or revision");
    if(p.decision==="qualified")invariant(l.interest!=="undecided"&&currentConsent(state.prospects.get(l.prospect).contact),"qualification prerequisites");
-   revision=l.revision+1;target=p.lead;next.leads.set(target,{...l,status:p.decision,revision,qualificationEvidence:p.evidence});
+   revision=l.revision+1;target=p.lead;next.leads.set(target,{...l,status:p.decision,revision,qualificationEvidence:p.evidence,qualifiedAt:asOf});
   }else{
-   const l=state.leads.get(p.lead);invariant(l&&l.status==="qualified"&&l.revision===e.expectedRevision&&l.cycle===p.cycle&&l.qualificationEvidence===p.evidence&&l.lastAt<=asOf&&currentConsent(state.prospects.get(l.prospect).contact),"case prerequisites");
+   const l=state.leads.get(p.lead);invariant(l&&l.status==="qualified"&&l.revision===e.expectedRevision&&l.cycle===p.cycle&&l.qualificationEvidence===p.evidence&&l.qualifiedAt<=asOf&&l.lastAt<=asOf&&currentConsent(state.prospects.get(l.prospect).contact),"case prerequisites");
    invariant(!state.cases.has(p.caseId)&&![...state.cases.values()].some(c=>c.lead===p.lead||c.prospect===l.prospect&&c.offering===p.offering&&c.cycle===p.cycle),"case uniqueness");
    target=p.caseId;revision=1;next.cases.set(target,{lead:p.lead,prospect:l.prospect,offering:p.offering,cycle:p.cycle,stage:"opened",revision});
   }

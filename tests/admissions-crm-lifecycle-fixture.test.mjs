@@ -33,3 +33,4 @@ test("qualification and case distinct",()=>{const f=fresh();f.action(qualify(),a
 test("case evidence must match",()=>{const f=fresh();f.action(qualify(),auth(),now);mustReject(f,open("wrong",{evidence:"sample-decision-b"}),auth("central-admissions"))});
 test("wrong role cannot open case",()=>{const f=fresh();f.action(qualify(),auth(),now);mustReject(f,open())});
 test("injected contact field rejected",()=>{const f=fresh(false),e=intake();mustReject(f,{...e,payload:{...e.payload,mobile:"9999999999"}})});
+test("case cannot predate qualification",()=>{const f=fresh(),later="2026-12-03T05:00:00.000Z";f.action(qualify(),auth(),later);mustReject(f,open(),auth("central-admissions"),now);const result=f.action(open(),auth("central-admissions"),later);invariant(result.admissionConfirmed===false&&f.counts().cases===1,"valid chronological case rejected")});
