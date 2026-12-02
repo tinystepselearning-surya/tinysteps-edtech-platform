@@ -47,3 +47,6 @@ Start with induction, AC resonance, fluid flow, gas processes and photoelectric 
 
 ## 08E implementation update
 Five proposed Physics lab IDs are now implemented in the preview candidate: `induction`, `ac-resonance`, `fluid-flow`, `gas-processes`, `photoelectric`. Keep the original 24-entry backlog as planning history; pending acceptance, not release completion. Remaining 19 candidates include the dedicated Mathematics, Chemistry and Biology streams plus wave interference and diode work.
+
+## 08F implementation update
+Five Mathematics candidate IDs implemented in the preview: `matrix-transform`, `probability-tree`, `counting-arrangements`, `space-lines`, `binomial-coefficients`. Binomial coefficient explorer is interactive rather than guided-only; remaining 14 candidates in original backlog. Pending verification, no release completion claim.
