@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {programmeQuestions,renderProgrammeQuestions,attachProgrammeQuestions,resourceHref} from '../packages/academy/site/programme-question-priorities.mjs';
+import {readFileSync} from 'node:fs';
+import {lessons} from '../packages/academy/content/school-stem.ts';
+import {programmeQuestions,renderProgrammeQuestions,attachProgrammeQuestions,resourceHref,enrichProgrammePayload,enrichPriorityRouter,priorityCssPath} from '../packages/academy/site/programme-question-priorities.mjs';
 test('six canonical programme roots each have ten original concept questions, ten query hypotheses, and dated evidence without invented search metrics',()=>{
  assert.deepEqual(programmeQuestions.map(g=>g.path),['/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']);
  const prompts=new Set();
@@ -24,4 +26,22 @@ test('six canonical programme roots each have ten original concept questions, te
  assert.equal(stem.rows.filter(r=>r.subject.startsWith('Class 6')).length,5);
  assert.equal(stem.rows.filter(r=>r.subject.startsWith('Class 7')).length,5);
  assert.match(renderProgrammeQuestions(stem),/Classes 8–10 are planned/);
+});
+
+test('derived payloads and router preserve matching programme sections across same-document transitions',()=>{
+ for(const group of programmeQuestions){
+  const payload={path:group.path,body:'<main>Existing</main>',styles:[],scripts:[]};
+  const output=enrichProgrammePayload('export default '+JSON.stringify(payload)+';\n',group);
+  const enriched=JSON.parse(output.slice('export default '.length,-2));
+  assert.equal(enriched.body,payload.body+renderProgrammeQuestions(group));
+  assert.ok(enriched.body.includes('data-priority-path="'+group.path+'"'));
+  assert.deepEqual(enriched.styles,payload.styles);
+  for(const row of group.rows){
+   if(row.resourceTitle)assert.ok(row.resource&&!row.resource.startsWith('/'));
+   if(row.stemLesson)assert.ok(lessons.some(l=>l.title===row.stemLesson&&l.pathwayId.startsWith('stem-g'+row.subject.slice(6,7)+'-')),row.stemLesson);
+  }
+ }
+ const router=readFileSync(new URL('../scripts/academy-shell-router.js',import.meta.url),'utf8'),derived=enrichPriorityRouter(router);
+ assert.ok(derived.includes(priorityCssPath)&&derived.includes('syncPriorityView(path);'));
+ assert.ok(derived.includes("location.pathname!==path")&&derived.includes("if(path!=='/jee/')return"));
 });
