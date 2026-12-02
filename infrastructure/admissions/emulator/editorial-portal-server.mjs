@@ -23,6 +23,7 @@ export function createEditorialPortalServer(service){
   'admin-create':(t,x)=>service.adminCreate(t,x),
   'admin-import':(t,x)=>service.importFoundationalDrafts(t,x),
   'publication-review':(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.publicationReview(t);},
+  'readership-rehearsal':(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.readershipRehearsal(t);},
   'admin-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.adminDetail(t,x.articleId);},
   'admin-command':(t,x)=>service.adminCommand(t,x),
   'founder-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.list(t,x);},

@@ -5,6 +5,7 @@ import {createAdminDraft,transition} from '../../../scripts/admissions-dal05-wor
 import {sources,evidenceByArticle} from '../../../scripts/admissions-dal02-evidence.mjs';
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.mjs';
+import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -122,6 +123,14 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
     return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
    },true,'platform-admin');
+  },
+  async readershipRehearsal(token){
+   const inventory=await this.publicationReview(token);
+   const catalogue=inventory.articles.map(a=>({path:new URL(a.canonical).pathname,sourceIds:[]}));
+   const day=clock().toISOString().slice(0,10),from=day.slice(0,8)+'01';
+   const ga4={version:1,kind:'GA4_DAL_EVENT_COUNTS',from,to:day,observedThrough:day,rows:catalogue.map(c=>({path:c.path,state:'OBSERVED',articleViewEvents:120,depth75Events:45,active30Events:65,referenceOpenEvents:150,guidanceClickEvents:null}))};
+   const searchConsole={version:1,kind:'SEARCH_CONSOLE_PAGE_AGGREGATE',from,to:day,observedThrough:day,rows:catalogue.map(c=>({path:c.path,state:'OBSERVED',impressions:400,clicks:20}))};
+   return {...readershipReview({ga4,searchConsole},catalogue,{asOf:day}),classification:'SYNTHETIC_REHEARSAL_ONLY',productionAuthorized:false,articles:inventory.articles.map(a=>({path:new URL(a.canonical).pathname,title:a.title}))};
   },
   async adminCreate(token,input){
    need(exact(input,['title','slug','topic','founderId'])&&uuid(input.founderId)&&typeof input.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)&&input.slug.length<=100);

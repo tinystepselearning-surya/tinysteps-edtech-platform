@@ -1,0 +1,17 @@
+# DAL-R06 — measurement handoff and release reconciliation
+
+## Implemented candidate
+Five allowlisted DAL events retain their existing measurement semantics. The new injected GTM sink requires exact approved article catalogue, explicit release authorization and current analytics consent; denies mismatched events, unexpected params and query strings. It clears optional event-specific data-layer values and sends a blank referrer. It does not load GTM, read global gtag, infer consent, make network calls, or alter existing GTM containers. Actual tag configuration must map only the nested dal fields, not raw URL/referrer/title variables; verify GA4 auto/enhanced-measurement behavior separately. Do not enable on preview, private routes or unapproved pages.
+
+Report contract accepts only sanitized per-path GA4 DAL event totals and Search Console page aggregates with matching periods. Event counts are not distinct visitors or per-view outcome counts. Reference events can exceed views. Low/unknown counts null; no cross-source conversion rates or inferred enquiries. Existing DAL08 distinct-view aggregate contract remains separate and requires a verified exporter; no source export or real reports are claimed. Admin-only emulator demonstration is labelled fictional, derives scope from the validated ready-to-release inventory, sends no data to external services, accepts no real analytics records, and adds no role. Founder queue unchanged. Real report retrieval and published catalogue integration remain pending.
+
+## Before activation
+- Exact-head CI: last observed successful runs were 63fc407; later runs absent. Investigate Actions trigger/permissions and run all required suites on latest head. No merge based on stale green CI.
+- Verify Firebase real-auth and persistence, correct grant registry/IAM, production endpoints, real founder account and trusted author profile; emulator records cannot become live approval evidence.
+- Obtain exact-revision approvals and academic/translation review; no automatic attribution.
+- Integrate only authorized catalogue into existing production release builder, assets, route manifest and sitemap; preserve shared R12 checks and publication hold until this gate is explicitly satisfied.
+- Review actual Admissions GTM export/workspace and consent provider. Add five custom-event triggers and field mappings for article_slug, academic_topic, content_language, page_location and event-specific depth_percent, active_seconds, source_key, destination_kind. Use canonical page location, no free text, IDs, raw referrer or query. Require analytics_storage consent, preview/debug with consent denied/granted/revoked, check duplicate tags and privacy; no tag publish without owner review. Custom dimensions needed only if report actually uses them.
+- Source verified sanitized aggregate exports for live reporting; confirm dates, thresholding, data freshness and event count definition. No real metrics before launch.
+- Final artifact hashes, source head, release owner authorization, live HTTP/sitemap/robots verification and Search Console/IndexNow from existing R12 workflow. No ranking/citation guarantee.
+
+R06 code committed for development review, not deployed. Unit and emulator tests added, execution unverified. Existing production rules, portal, routes, sitemap and analytics unchanged. The user approved continued development, not a main merge or deployment.
