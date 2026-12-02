@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const requiredJobs = Object.freeze(['preflight', 'edx', 'academy', 'admissions', 'admissions-auth', 'admissions-integrated', 'admissions-review']);
+export const requiredJobs = Object.freeze(['preflight', 'edx', 'academy', 'admissions', 'admissions-auth', 'admissions-integrated', 'admissions-review', 'hosting-artifacts']);
 const validSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 
 // This is a scoped engineering gate, not authorization to publish or deploy.

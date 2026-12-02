@@ -1,6 +1,10 @@
 name: Admissions informational Hosting release verification (no deployment)
 on:
   workflow_call:
+    outputs:
+      bundle_digest:
+        description: SHA-256 of the verified Hosting provenance descriptor
+        value: ${{ jobs.candidate.outputs.bundle_digest }}
   pull_request:
     paths:
       - 'apps/**'
@@ -16,11 +20,14 @@ on:
       - 'AGENTS.md'
       - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
       - '.github/workflows/**'
+      - '.github/ci/hosting-bundle*.mjs'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   candidate:
+    outputs:
+      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -82,3 +89,18 @@ jobs:
             release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
             release-evidence/admissions-hosting-release/r06-screenshots/
           if-no-files-found: error
+      - name: Prepare exact-source verified Hosting bundle
+        id: bundle
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node --test .github/ci/hosting-bundle.test.mjs
+          node .github/ci/hosting-bundle.mjs pack admissions release-evidence/admissions-hosting-release firebase.admissions-multibrand-public.json "$RUNNER_TEMP/ci-verified-admissions"
+      - name: Upload reusable Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-admissions-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-admissions/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

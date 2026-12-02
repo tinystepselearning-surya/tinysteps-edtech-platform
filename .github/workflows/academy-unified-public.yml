@@ -1,6 +1,10 @@
 name: Unified Academy student Hosting verification (no deployment)
 on:
   workflow_call:
+    outputs:
+      bundle_digest:
+        description: SHA-256 of the verified Hosting provenance descriptor
+        value: ${{ jobs.student.outputs.bundle_digest }}
   pull_request:
     paths:
       - 'apps/**'
@@ -16,11 +20,14 @@ on:
       - 'AGENTS.md'
       - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
       - '.github/workflows/**'
+      - '.github/ci/hosting-bundle*.mjs'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   student:
+    outputs:
+      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -98,5 +105,20 @@ jobs:
         with:
           name: academy-unified-public-candidate
           path: release-evidence/academy-unified-public.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare exact-source verified Hosting bundle
+        id: bundle
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node --test .github/ci/hosting-bundle.test.mjs
+          node .github/ci/hosting-bundle.mjs pack academy release-evidence/academy-unified-public release-evidence/academy-unified-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy"
+      - name: Upload reusable Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-academy-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

@@ -56,10 +56,60 @@ jobs:
   admissions-review:
     needs: preflight
     uses: ./.github/workflows/admissions-review.yml
+  hosting-artifacts:
+    name: Reuse and independently verify same-run Hosting bundles
+    needs: [preflight, academy, admissions]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Download Academy bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-academy-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy
+      - name: Download Admissions bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-admissions-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-admissions
+      - name: Validate Academy provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.academy.outputs.bundle_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-academy"
+          mkdir -p "$RUNNER_TEMP/ci-reuse-evidence"
+          node .github/ci/hosting-bundle.mjs verify academy "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/academy-provenance.json"
+          node scripts/search-release.mjs validate academy "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/academy-search.json"
+      - name: Validate Admissions provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.admissions.outputs.bundle_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-admissions"
+          node .github/ci/hosting-bundle.mjs verify admissions "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/admissions-provenance.json"
+          node scripts/search-release.mjs validate admissions "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/admissions-search.json"
+      - name: Preserve independent artifact validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-hosting-reuse-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-reuse-evidence/
+          if-no-files-found: warn
+          retention-days: 7
   scoped-release-gate:
     name: Scoped release engineering evidence gate (not deployment approval)
     if: ${{ always() }}
-    needs: [preflight, edx, academy, admissions, admissions-auth, admissions-integrated, admissions-review]
+    needs: [preflight, edx, academy, admissions, admissions-auth, admissions-integrated, admissions-review, hosting-artifacts]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

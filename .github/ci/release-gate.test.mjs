@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { evaluate, requiredJobs } from './release-gate.mjs';
 const head = 'a'.repeat(40), base = 'b'.repeat(40);
 const fixture = () => ({ expectedHead: head, runHead: head, startHead: head, endHead: head, startBase: base, endBase: base, results: Object.fromEntries(requiredJobs.map(job => [job, 'success'])) });
-test('all six scoped suites and preflight must pass; no deployment approval', () => {
+test('all six scoped suites, preflight and artifact verification must pass; no deployment approval', () => {
   const r = evaluate(fixture());
   assert.equal(r.engineeringChecksPassed, true);
   assert.equal(r.releaseAuthorized, false);
