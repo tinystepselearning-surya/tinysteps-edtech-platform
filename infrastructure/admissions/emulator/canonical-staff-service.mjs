@@ -1171,9 +1171,9 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   });
  }
  // Shared minimal DTO for list and direct lookup; no raw contact or fixture matching keys.
- function crmRecordView(kind,v,id,leadId=null){
+ function crmRecordView(kind,v,channel,leadId=null){
     if(kind==='lead'){need(revision(v.revision)&&['received','review-ready','review-closed'].includes(v.state)&&v.learnerProfileId===null&&reviewInterests.includes(v.interestTrack)&&safeInt(v.inquiryCount,1,1000));return {leadId:v.leadId,interestTrack:v.interestTrack,state:v.state,revision:v.revision,inquiryCount:v.inquiryCount,firstInquiryAt:v.firstInquiryAt.toDate().toISOString(),lastInquiryAt:v.lastInquiryAt.toDate().toISOString()};}
-    if(kind==='inquiry'){need(v.leadId===leadId&&(v.source==='synthetic-review'||v.syntheticOnly===true&&safeSource(input.channel,v.source))&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
+    if(kind==='inquiry'){need(v.leadId===leadId&&(v.source==='synthetic-review'||v.syntheticOnly===true&&safeSource(channel,v.source))&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
     need(v.state==='review-held'&&v.actualAdmission===false&&v.learnerProfileId===null&&v.assignedPersonId===null&&v.campusId===null&&revision(v.revision));return {admissionCaseId:v.admissionCaseId,leadId:v.leadId,state:v.state,revision:v.revision,openedAt:v.openedAt.toDate().toISOString(),actualAdmission:false};
  }
  // Direct lookup for the future workspace. Existing review authority and collections only.
@@ -1185,7 +1185,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const collection=input.kind==='lead'?crmLeads:crmCases,idKey=input.kind==='lead'?'leadId':'admissionCaseId';
    const v=await get(tx,collection,input.recordId);
    need(v?.[idKey]===input.recordId&&crmScope(v,a,input));
-   return {record:crmRecordView(input.kind,v,input.recordId),grantRevision:g.revision,productionAuthorized:false};
+   return {record:crmRecordView(input.kind,v,input.channel),grantRevision:g.revision,productionAuthorized:false};
   },{readOnly:true});
  }
  async function crmOverview(token,input){
@@ -1200,7 +1200,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    if(input.after){const v=await get(tx,collection,input.after);need(crmScope(v,a,input)&&v[idKey]===input.after&&(input.kind!=='inquiry'||v.leadId===input.leadId));q=q.startAfter(ref(collection,input.after));}
    const rows=await tx.get(q.limit(input.limit+1)),records=rows.docs.slice(0,input.limit).map(row=>{
     const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input));
-    return crmRecordView(input.kind,v,row.id,input.leadId);
+    return crmRecordView(input.kind,v,input.channel,input.leadId);
    });
    return {records,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
