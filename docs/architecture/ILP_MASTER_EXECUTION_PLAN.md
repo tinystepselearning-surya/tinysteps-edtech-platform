@@ -75,7 +75,7 @@ All 29 increments are initially Planned except ILP00 Audit in progress (prelimin
 | ID | Depends on | Deliverable | Acceptance evidence | Status |
 | --- | --- | --- | --- | --- |
 | ILP00 | — | Exact-SHA inventory, baseline tests, gap/risk register; Academy & English | Two pinned inventories with route, model, game, data/access, dependency, deployment and CI baselines; missing evidence explicit | Audit in progress |
-| ILP01 | 00 | Architecture decisions, package/API boundaries, integration and rollback | Reviewed ADRs; dependency/license/CSP/SSR/bundle evaluation; no cross-app data coupling | Planned |
+| ILP01 | 00 | Architecture decisions, package/API boundaries, integration and rollback | Reviewed ADRs; dependency/license/CSP/SSR/bundle evaluation; no cross-app data coupling | Candidate design in progress; ILP00 gate open |
 | ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Planned |
 | ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Planned |
 | ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Planned |
@@ -182,3 +182,8 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - [Technical readiness evidence](ILP00_TECHNICAL_READINESS.md): actual strict Academy CSP/permissions, native/SVG interaction and cleanup patterns, English guest/audio separation, existing browser tests and proposed renderer/lifecycle constraints.
 - Added scripts/ilp-browser-baseline.mjs; integrated exact-source inventory, focused unit tests and isolated Chromium/WebKit keyboard/touch-capable, security and advisory timing probe in existing unified verification workflow. Existing full smoke and release gates retained; no production or English changes.
 - Prior head 67b9dba EDX npm test/build and unified build/search stages observed successful; full workflows still running. New exact candidate CI and evidence collection pending. ILP00 remains in progress; runtime, English-focused baseline, manual accessibility/device/security, curriculum and release gates remain. 0/29 accepted; no merge/deployment.
+
+### ILP00-C / ILP01-A checkpoint (2026-12-02)
+- [Technical reconciliation and candidate architecture](ILP01_ENGINE_ARCHITECTURE.md). Prior exact head ebce0e2: all three CI workflows success (EDX 46819863484, unified 46819863479, Admissions 46819863487); 900/900 unit tests, 786 unified routes/sitemap URLs, 840 hashes, 84 viewport checks, 12 journeys, four ILP browser profiles, all inventory issues empty. School: 150 lessons (70 grade 6, 80 grade 7), 21 model-linked, grades 8–10 pathways only.
+- ILP00 Academy automated baseline verified; English-focused, device/manual accessibility, current live artifact/rollback, independent academic and dependency review gates remain open. ILP00 not accepted. Historical release evidence recorded without claiming current deployment.
+- ILP01 candidate ADRs and isolated pure model contract + projectile prototype committed for verification; explicitly preserve 9.81 and 10 m/s² existing teaching assumptions with golden tests. No application migration, dependencies, routes or deployment. Architecture work in progress in isolation; formal acceptance waits for ILP00 closure. No increment counted Implemented/Verified/Accepted yet (0/29); candidate CI pending.
