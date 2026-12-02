@@ -9,7 +9,22 @@ export const evidenceByArticle=Object.freeze({'weekly-error-review':Object.freez
  application:'The weekly error review and classification workflow is a suggested practical application of general learning research, not a separately tested JEE intervention.',
  limitations:'These sources concern general learning, not Sri Raama outcomes or guaranteed JEE ranks or score increases.',
  questions:Object.freeze([{q:'Should I only review incorrect answers?',a:'No. Review correct answers too if you cannot independently explain the reasoning.'},{q:'How should I revisit a difficult topic?',a:'Study the missing concept, attempt a fresh question without notes and return to it later.'}])
-})});
+}),
+ 'spaced-revision-plan':Object.freeze({
+ answer:'Revisit previously studied chapters across multiple sessions, using retrieval and feedback rather than only rereading.',
+ sourceIds:Object.freeze(['review','ies']),
+ application:'A weekly revision calendar is one practical implementation of distributed practice. The recommended intervals should be adapted to the learner and subject.',
+ limitations:'General research does not establish one optimal timetable for Telangana or Andhra Pradesh Intermediate students, or guarantee board marks.',
+ questions:Object.freeze([{q:'How often should I revise a chapter?',a:'There is no universal interval. Revisit difficult topics sooner and adjust the schedule using actual recall.'},{q:'Should I still study new chapters?',a:'Yes. Plan short revisits alongside current coursework.'}])
+ }),
+ 'biology-active-recall':Object.freeze({
+ answer:'Recall and explain a biology concept without notes, check it against trusted material, and return to it later.',
+ sourceIds:Object.freeze(['review','ies']),
+ application:'Diagram reconstruction is a suggested biology-specific application of practice testing; the cited studies do not evaluate this exact NEET routine.',
+ limitations:'General learning evidence does not predict NEET marks or a particular medical admission outcome.',
+ questions:Object.freeze([{q:'Is rereading always useless?',a:'No. Use reading to clarify a gap, then retrieve and check your understanding.'},{q:'How should I check a diagram?',a:'Compare its labels and relationships with the relevant prescribed textbook.'}])
+ })
+});
 const origin='https://admissions.tinystepslearning.com';
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
 const slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
