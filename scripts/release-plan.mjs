@@ -19,9 +19,11 @@ export function validateTarget(name,projectId,siteId,manifest,config){
   assert.ok(!config.hosting.rewrites&&!config.hosting.redirects&&!config.hosting.predeploy&&!config.hosting.postdeploy,'Unexpected hosting behaviour');
   assert.ok(config.hosting.headers?.some(r=>r.source==='**'&&r.headers.some(h=>h.key==='X-Robots-Tag'&&h.value==='noindex, nofollow')),'Preview indexing guard missing');
 }
-function hashFiles(dir){
+const admissionsImages = new Set(['hero-master','hero-mobile','english','academy','admissions'].map(name=>'images/homepage/'+name+'.webp'));
+export function isAllowedReleaseFile(name,rel){return /^(index\.html|404\.html|robots\.txt|assets\/[A-Za-z0-9_.-]+\.(js|css))$/.test(rel)||(name==='admissions'&&admissionsImages.has(rel));}
+function hashFiles(dir,division){
   const entries=[];
-  function visit(p){for(const name of readdirSync(p).sort()){const full=resolve(p,name);const stat=lstatSync(full);assert.ok(!stat.isSymbolicLink(),'Symlinks prohibited');if(stat.isDirectory())visit(full);else{assert.ok(stat.isFile(),'Unexpected file type');const rel=relative(dir,full).split(sep).join('/');assert.ok(/^(index\.html|404\.html|robots\.txt|assets\/[A-Za-z0-9_.-]+\.(js|css))$/.test(rel),'Unexpected release file: '+rel);entries.push({path:rel,sha256:createHash('sha256').update(readFileSync(full)).digest('hex')});}}}
+  function visit(p){for(const name of readdirSync(p).sort()){const full=resolve(p,name);const stat=lstatSync(full);assert.ok(!stat.isSymbolicLink(),'Symlinks prohibited');if(stat.isDirectory())visit(full);else{assert.ok(stat.isFile(),'Unexpected file type');const rel=relative(dir,full).split(sep).join('/');assert.ok(isAllowedReleaseFile(division,rel),'Unexpected release file: '+rel);entries.push({path:rel,sha256:createHash('sha256').update(readFileSync(full)).digest('hex')});}}}
   visit(dir);return entries;
 }
 export function plan(name,projectId,siteId){
@@ -29,7 +31,7 @@ export function plan(name,projectId,siteId){
   const configPath='firebase.'+name+'.json';
   const config=read(configPath);
   validateTarget(name,projectId,siteId,read('infrastructure/targets.json'),config);
-  const files=hashFiles(resolve(root,config.hosting.public));
+  const files=hashFiles(resolve(root,config.hosting.public),name);
   assert.ok(['index.html','404.html','robots.txt'].every(p=>files.some(f=>f.path===p)),'Incomplete build');
   return {mode:'PLAN_ONLY',division:name,projectId,siteId,configPath,public:config.hosting.public,files};
 }
