@@ -11,7 +11,7 @@ test('R08 revision decks preserve all 825 existing bank slots and exact programm
    const deck=conceptReviewFromBank(bank,pathway,lab);assert.ok(deck);
    const selected=filterBank(bank,deck.filter);
    assert.equal(selected.length,3);assert.deepEqual(deck.cards.map(c=>c.id),selected.map(q=>q.id));
-   for(let i=0;i<3;i++){const item=selected[i].item,card=deck.cards[i];assert.equal(card.prompt,item.prompt);assert.equal(card.explanation,item.explanation);assert.equal(card.answer,reviewAnswer(item));assert.ok(card.answer.trim());kinds.add(item.kind);assert.ok(!ids.has(card.id));ids.add(card.id);}
+   for(let i=0;i<3;i++){const item=selected[i].item,card=deck.cards[i];assert.equal(card.prompt,item.prompt);assert.equal(card.explanation,item.explanation);assert.equal(card.answer,reviewAnswer(item));assert.deepEqual(card.options,item.kind==='numeric'?[]:item.options);assert.ok(card.answer.trim());kinds.add(item.kind);assert.ok(!ids.has(card.id));ids.add(card.id);}
   }
   assert.equal(conceptReviewFromBank(bank,pathway,'unknown'),null);
  }

@@ -215,7 +215,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
     await page.getByRole('heading',{name:'Concept revision cards',exact:true}).waitFor();
     for(let i=0;i<deck.cards.length;i++){
      const card=deck.cards[i],panel=page.locator('[data-review-card="'+card.id+'"]');
-     await panel.waitFor();assert.equal(await panel.locator('[data-review-answer]').count(),0);
+     await panel.waitFor();assert.equal(await panel.locator('[data-review-answer]').count(),0);assert.deepEqual(await panel.locator('ul[aria-label="Original question choices"] li').allTextContents(),card.options);
      await panel.getByRole('button',{name:'Reveal answer and explanation'}).click();
      const answer=panel.locator('[data-review-answer]');await answer.waitFor();
      assert.ok((await answer.textContent()).includes(card.answer));assert.ok((await answer.textContent()).includes(card.explanation));

@@ -2,7 +2,7 @@
 import {assessmentPathways,buildAssessmentBank,defaultFilter,type BankFilter,type BankItem} from './bank.ts';
 import type {Pathway,PracticeItem} from '../activities/academic-practice.ts';
 import type {ExamLab} from '../activities/exam-practice.ts';
-export type ReviewCard={id:string;level:string;prompt:string;answer:string;explanation:string;kind:PracticeItem['kind']};
+export type ReviewCard={id:string;level:string;prompt:string;answer:string;explanation:string;kind:PracticeItem['kind'];options:readonly string[]};
 export function reviewAnswer(item:PracticeItem):string{
  if(item.kind==='numeric')return String(item.answer);
  if(item.kind==='single')return item.options[item.answer];
@@ -14,7 +14,7 @@ export function conceptReviewFromBank(bank:readonly BankItem[],pathway:Pathway,l
  const first=items[0];
  if(!items.every(q=>q.subject===first.subject&&q.unit===first.unit&&q.mapping===first.mapping&&q.sourceYear===first.sourceYear&&q.review==='pending'))return null;
  const filter:BankFilter={...defaultFilter,subject:first.subject,unit:first.unit,lab,includeSupplementary:first.mapping==='supplementary'};
- const cards:ReviewCard[]=items.map(q=>({id:q.id,level:q.item.level,prompt:q.item.prompt,answer:reviewAnswer(q.item),explanation:q.item.explanation,kind:q.item.kind}));
+ const cards:ReviewCard[]=items.map(q=>({id:q.id,level:q.item.level,prompt:q.item.prompt,answer:reviewAnswer(q.item),explanation:q.item.explanation,kind:q.item.kind,options:q.item.kind==='numeric'?[]:[...q.item.options]}));
  return {pathway,lab,subject:first.subject,unit:first.unit,mapping:first.mapping,sourceYear:first.sourceYear,filter,cards};
 }
 export function conceptReview(pathway:Pathway,lab:ExamLab){return conceptReviewFromBank(buildAssessmentBank(pathway),pathway,lab);}

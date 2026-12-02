@@ -11,7 +11,7 @@ export function ConceptReview({deck,title,onExperiment,onPractice,onAssessment,o
  <div className="ilp-assessment-card" data-review-card={card.id}>
  <p role="status">Card {index+1} of {deck.cards.length} · {card.level} · {seen.length} revealed this visit</p>
  <p className="ilp-assessment-note">Try to explain or solve the question independently before revealing the answer. For multiple-answer questions, recall all applicable choices.</p>
- <h2>{card.prompt}</h2>
+ <h2>{card.prompt}</h2>{card.options.length>0&&<ul aria-label="Original question choices">{card.options.map(option=><li key={option}>{option}</li>)}</ul>}
  {revealed?<div data-review-answer="true"><h3>Answer</h3><p>{card.answer}</p><h3>Reasoning and explanation</h3><p>{card.explanation}</p><button aria-expanded={true} onClick={()=>R(false)}>Hide answer</button></div>:<button className="exam-primary" aria-expanded={false} onClick={reveal}>Reveal answer and explanation</button>}
  <div className="ilp-assessment-actions"><button disabled={index===0} onClick={()=>navigate(index-1)}>Previous card</button><button disabled={index===deck.cards.length-1} onClick={()=>navigate(index+1)}>Next card</button><button onClick={()=>{S([]);navigate(0);}}>Restart cards</button></div>
  <p className="ilp-assessment-note">{deck.sourceYear} {deck.mapping==='supplementary'?'supplementary topic':'historical topic link'} · Original provisional practice; independent academic and source review pending.</p></div>
