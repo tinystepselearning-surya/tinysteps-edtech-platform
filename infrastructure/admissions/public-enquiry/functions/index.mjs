@@ -4,7 +4,7 @@ import {getAppCheck} from 'firebase-admin/app-check';
 import {onRequest} from 'firebase-functions/v2/https';
 import {defineSecret} from 'firebase-functions/params';
 import {project,createEnquiryService,familyNoticeVersion,EnquiryError} from './contract.mjs';
-import {privacyReleaseApproved} from './lifecycle.mjs';
+import {familyIntakeActivationApproved} from './lifecycle.mjs';
 import {createFirestoreEnquiryStore} from './firestore-store.mjs';
 import {createEnquiryHandler} from './handler.mjs';
 import {createAppCheckVerifier,validWebAppId} from './app-check-boundary.mjs';
@@ -19,7 +19,7 @@ export const admissionsPublicEnquiry=onRequest({
  const production=process.env.FUNCTIONS_EMULATOR!=='true'&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FIREBASE_AUTH_EMULATOR_HOST&&(process.env.GCLOUD_PROJECT??process.env.GOOGLE_CLOUD_PROJECT)===project;
  const allowedAppId=process.env.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID;
  const retentionDays=Number(process.env.ADMISSIONS_PUBLIC_ENQUIRY_RETENTION_DAYS);
- const enabled=production&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='true'&&validWebAppId(allowedAppId)&&privacyReleaseApproved(process.env,familyNoticeVersion,retentionDays)&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true';
+ const enabled=familyIntakeActivationApproved(process.env,{noticeVersion:familyNoticeVersion,retentionDays,production});
  // The flag remains unset; no contact collection until IAM, notice, TTL, App Check and deployment are approved.
  if(!enabled)return createEnquiryHandler()(req,res);
  const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(getFirestore(app)),retentionDays,rateSecret:rateSecret.value()});
