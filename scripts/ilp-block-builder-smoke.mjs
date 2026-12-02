@@ -105,6 +105,17 @@ try{
     await press('Remove');await feedback.getByText('Your three pieces fill a square with two cells on each side.',{exact:true}).waitFor();
     await page.getByRole('button',{name:/Free building/}).click();
     await press('Reflect on my build');await feedback.getByText('Explore your design. Explain what you made and what you could change.',{exact:true}).waitFor();
+    await page.goto(origin+prefix+'?lab=exam');
+    await page.getByRole('heading',{name:'Exam Concept Laboratories'}).waitFor();
+    await page.getByRole('button',{name:'4',exact:true}).click();await press('Check prediction');
+    await page.getByText(/Correct\. Equal roots require/).waitFor();
+    await page.getByRole('button',{name:/Projectile motion/}).click();await press('Launch');
+    await page.getByRole('slider',{name:'Flight progress'}).evaluate(el=>{if(el.value==='0'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)throw Error('Expected reduced-motion endpoint');});
+    await page.waitForFunction(()=>document.querySelector('input[aria-label="Flight progress"]').value==='100',null,{timeout:15000});
+    await page.getByRole('button',{name:/Solution dilution/}).click();
+    await press('Pour 50 mL');await press('Pour 50 mL');await press('Pour 50 mL');
+    await page.getByText('0.4 mol/L',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'0.40 M',exact:true}).click();await press('Check prediction');await page.getByText(/Correct\. C₂/).waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Preview overflow');
     await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
     assert.deepEqual(row.errors,[]);assert.deepEqual(row.violations,[]);assert.deepEqual(row.unexpected,[]);row.status='passed';

@@ -226,3 +226,7 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 
 ### ILP06-F — Shape mission live coaching (2026-12-02)
 - Added deterministic partial shape recognition, exact automatic completion, contextual delayed guidance and visual correction for row/square missions. Correct sub-build acknowledged without accepting extra pieces. Updated focused tests and corrected sidebar test locator after prior unified Block Builder timeout; Canvas/workspace probes passed. No release or formal phase acceptance; latest CI pending.
+
+### Exam-first priority revision (2026-12-02)
+- Owner prioritised JEE Main/Advanced and TG/AP EAPCET after Block Builder review. Preserve prior work; defer early years expansion/English, advance isolated ILP09–12/15 slices without waiving gates. [Exam priority and implementation](ILP_EXAM_PRIORITY.md).
+- New local exam studio: quadratic roots, animated projectile and dilution; shared model conservation/golden tests, prediction/verification, existing programmes and routes unchanged. Browser checks and explicit labels for existing Block Builder selects. Previous EDX green, unified and Admissions failed; latest CI pending. No academic approval, production deployment or accepted phase.
