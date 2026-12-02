@@ -1,6 +1,7 @@
 name: Admissions smart enquiry demo
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'scripts/*admissions-smart-demo*'
       - 'scripts/serve-admissions-multibrand.mjs'
@@ -10,6 +11,9 @@ on:
       - '.github/workflows/admissions-smart-demo.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 && format('edx-ci-dev-admissions-smart-demo-pr-{0}', github.event.pull_request.number) || format('edx-ci-retain-admissions-smart-demo-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 }}
 jobs:
   demo:
     runs-on: ubuntu-24.04

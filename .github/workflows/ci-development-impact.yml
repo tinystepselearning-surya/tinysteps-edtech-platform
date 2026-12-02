@@ -1,11 +1,12 @@
 name: CI development impact preview (advisory, no deployment)
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 concurrency:
-  group: ci-development-impact-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 && format('edx-ci-dev-ci-development-impact-pr-{0}', github.event.pull_request.number) || format('edx-ci-retain-ci-development-impact-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 }}
 jobs:
   impact-preview:
     runs-on: ubuntu-24.04
@@ -22,7 +23,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Validate CI control-plane helpers
-        run: node --test .github/ci/change-impact.test.mjs .github/ci/prepare-firestore-emulator.test.mjs .github/ci/routing-plan.test.mjs .github/ci/release-gate.test.mjs .github/ci/hosting-bundle.test.mjs
+        run: node --test .github/ci/change-impact.test.mjs .github/ci/prepare-firestore-emulator.test.mjs .github/ci/routing-plan.test.mjs .github/ci/release-gate.test.mjs .github/ci/hosting-bundle.test.mjs .github/ci/concurrency-policy.test.mjs
       - name: Report exact-head impact without altering release checks
         id: impact
         shell: bash
