@@ -15,6 +15,9 @@ export function auditAcademicContent({articles=drafts,evidence=evidenceByArticle
  unique(articles.map(x=>x.title),'article title');unique(articles.map(x=>x.summary),'article summary');
  unique(Object.values(review).map(x=>x.query),'primary search hypothesis');
  const questions=[],answers=[],examples=[],rows=[];
+ // Check duplicates before rendering so an inconsistent preview cannot hide the content defect.
+ const inventory=articles.flatMap(d=>evidence[d.slug].questions);
+ unique(inventory.map(q=>q.q),'question across library');unique(inventory.map(q=>q.a),'answer across library');
  for(const d of articles){
   const e=evidence[d.slug],intent=review[d.slug],links=validateEditorialResources(resourceFor(d.slug));
   assert.equal(d.status,'draft');assert.equal(d.authorId,null);assert.equal(d.approvedAt,null);

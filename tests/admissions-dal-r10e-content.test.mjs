@@ -15,7 +15,7 @@ test('R10E checks every existing draft, distinct questions, answers, example, me
 test('audit rejects duplicated questions and missing draft resources',()=>{
  const ev=structuredClone(evidenceByArticle),a=drafts[0].slug,b=drafts[1].slug;
  ev[b].questions[0].q=ev[a].questions[0].q;
- assert.throws(()=>auditAcademicContent({evidence:ev}),/Duplicate question|Assertion/);
+ assert.throws(()=>auditAcademicContent({evidence:ev}),/Duplicate question across library/);
  assert.throws(()=>auditAcademicContent({resourceFor:()=>[]}),/missing application link/);
 });
 test('corrected worked examples preserve exact educational checks',()=>{
