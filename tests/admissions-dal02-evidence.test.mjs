@@ -7,7 +7,7 @@ const author={id:'test-author',name:'Synthetic Test Author',designation:'Test de
 const approved={...draft,status:'published',authorId:author.id,reviewerId:'test-reviewer',approvedAt:clock,publishedAt:clock,modifiedAt:clock};
 test('visible research sources and answer-first structure remain non-indexable',()=>{
  const html=renderPreview(base+draft.topic+'/'+draft.slug+'/');
- for(const s of Object.values(sources))assert.ok(html.includes(s.url)&&html.includes(s.checkedOn));
+ for(const s of ev.sourceIds.map(id=>sources[id]))assert.ok(html.includes(s.url)&&html.includes(s.checkedOn));
  for(const label of ['In brief','What the research says','Limits of the evidence','Common questions'])assert.ok(html.includes(label));
  assert.match(html,/noindex,nofollow,noarchive/);assert.doesNotMatch(html,/application\/ld\+json|rel="canonical"/);
  assert.match(previewCss,/prefers-reduced-motion/);

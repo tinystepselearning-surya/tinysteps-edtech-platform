@@ -1,9 +1,11 @@
-// DAL02: research sources verified 2026-12-02. Not evidence of institution-specific outcomes.
+// DAL02/DAL07: education and career research, not institution-specific outcomes.
+import {foundationalEvidence,foundationalSources} from './admissions-dal07-foundational.mjs';
 export const sources=Object.freeze({
+ ...foundationalSources,
  ies:Object.freeze({title:'Organizing Instruction and Study to Improve Student Learning',publisher:'Institute of Education Sciences / What Works Clearinghouse',year:2007,url:'https://ies.ed.gov/ncee/wwc/PracticeGuide/1',checkedOn:'2026-12-02',finding:'Quizzing supports learning and helps students identify material requiring further study.'}),
  review:Object.freeze({title:'Improving Students’ Learning With Effective Learning Techniques',publisher:'Dunlosky et al. · Psychological Science in the Public Interest',year:2013,url:'https://doi.org/10.1177/1529100612453266',checkedOn:'2026-12-02',finding:'Practice testing and distributed practice received high utility ratings in the review.'})
 });
-export const evidenceByArticle=Object.freeze({'weekly-error-review':Object.freeze({
+export const evidenceByArticle=Object.freeze({...foundationalEvidence,'weekly-error-review':Object.freeze({
  answer:'Identify gaps after practice, revisit the underlying concepts and use spaced self-testing to check progress.',
  sourceIds:Object.freeze(['ies','review']),
  application:'The weekly error review and classification workflow is a suggested practical application of general learning research, not a separately tested JEE intervention.',
