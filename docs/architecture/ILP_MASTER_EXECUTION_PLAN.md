@@ -76,7 +76,7 @@ All 29 increments are initially Planned except ILP00 Audit in progress (prelimin
 | --- | --- | --- | --- | --- |
 | ILP00 | — | Exact-SHA inventory, baseline tests, gap/risk register; Academy & English | Two pinned inventories with route, model, game, data/access, dependency, deployment and CI baselines; missing evidence explicit | Audit in progress |
 | ILP01 | 00 | Architecture decisions, package/API boundaries, integration and rollback | Reviewed ADRs; dependency/license/CSP/SSR/bundle evaluation; no cross-app data coupling | Candidate design in progress; ILP00 gate open |
-| ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Planned |
+| ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Prototype in progress; prerequisite gates open |
 | ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Planned |
 | ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Planned |
 | ILP05 | 02–04 | Activity registry, scaffolding, hints, scoring, challenge contract | Schema checks, learning feedback, accessible controls, content/review gating | Planned |
@@ -187,3 +187,8 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - [Technical reconciliation and candidate architecture](ILP01_ENGINE_ARCHITECTURE.md). Prior exact head ebce0e2: all three CI workflows success (EDX 46819863484, unified 46819863479, Admissions 46819863487); 900/900 unit tests, 786 unified routes/sitemap URLs, 840 hashes, 84 viewport checks, 12 journeys, four ILP browser profiles, all inventory issues empty. School: 150 lessons (70 grade 6, 80 grade 7), 21 model-linked, grades 8–10 pathways only.
 - ILP00 Academy automated baseline verified; English-focused, device/manual accessibility, current live artifact/rollback, independent academic and dependency review gates remain open. ILP00 not accepted. Historical release evidence recorded without claiming current deployment.
 - ILP01 candidate ADRs and isolated pure model contract + projectile prototype committed for verification; explicitly preserve 9.81 and 10 m/s² existing teaching assumptions with golden tests. No application migration, dependencies, routes or deployment. Architecture work in progress in isolation; formal acceptance waits for ILP00 closure. No increment counted Implemented/Verified/Accepted yet (0/29); candidate CI pending.
+
+### ILP02-A checkpoint — Canvas rendering foundation (2026-12-02)
+- [Canvas foundation design and evidence](ILP02_CANVAS_FOUNDATION.md). Prior exact head a0d76dc EDX unit tests/build/advisory and release plan stages passed; full CI still running at observation.
+- Implemented pure viewport and bounded backing allocation, injectable frame loop, browser Canvas mount/resize/visibility/motion/cleanup adapter; unit tests and isolated Vite/Chromium/WebKit fixture probe added to existing non-deploy CI. No new dependencies, public routes, application migration, English/Admissions changes or policy relaxation.
+- ILP02-A isolated prototype underway; ILP00/01 gates remain open, full ILP02 not complete. Latest candidate CI pending; 0/29 formally accepted. Next: verify exact head and implement bounded interaction/state and construction preview.
