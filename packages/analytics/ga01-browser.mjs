@@ -1,5 +1,6 @@
 // Candidate only: this is not a production consent-management or age-verification solution.
 import {createAnalytics,eligiblePage,platforms} from './ga01-policy.mjs';
+import {documentHasContactSurface} from './ga01-contact-boundary.mjs';
 const platform=Object.keys(platforms).find(k=>platforms[k].origin===location.origin);
 if(platform && !document.getElementById('ts-analytics-choice')){
  const page=eligiblePage(platform,location.href),config=platforms[platform];
@@ -8,7 +9,7 @@ if(platform && !document.getElementById('ts-analytics-choice')){
  push(value){window.dataLayer=window.dataLayer||[];if(Array.isArray(value)){(function(){window.dataLayer.push(arguments)})(...value);}else window.dataLayer.push(value);},
  load(src){window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});tag=document.createElement('script');tag.async=true;tag.src=src;tag.referrerPolicy='no-referrer';document.head.append(tag);}
  });
- if(model.eligible){
+ if(model.eligible && !documentHasContactSurface(document)){
   const section=document.createElement('section');section.id='ts-analytics-choice';section.setAttribute('aria-labelledby','ts-analytics-heading');
   const heading=document.createElement('h2');heading.id='ts-analytics-heading';heading.textContent='Optional website analytics';
   const note=document.createElement('p');note.textContent='If you are an adult, you may choose to allow Google Analytics to measure visits to this information page. Advertising and enquiry information are not part of the intended measurement. Declining does not affect access. Your choice applies to this page only.';
@@ -24,7 +25,7 @@ if(platform && !document.getElementById('ts-analytics-choice')){
    return wasActive;
   }
   yes.addEventListener('click',()=>{
-   if(eligiblePage(platform,location.href)!==page){stop();return;}
+   if(eligiblePage(platform,location.href)!==page||documentHasContactSurface(document)){stop();status.textContent='Analytics unavailable on this page.';return;}
    if(window.dataLayer!==undefined||document.querySelector('script[src*="googletagmanager.com"]')){stop();status.textContent='Analytics unavailable on this page.';return;}
    if(model.accept(true)){yes.disabled=true;no.textContent='Withdraw analytics consent';status.textContent='You have allowed optional analytics on this page.';no.focus();}
   });

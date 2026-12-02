@@ -29,3 +29,14 @@ test('overlay preserves original HTML and excludes unsanctioned pages',()=>{
  assert.throws(()=>insertCandidate(html.replace('<head>','<head><meta name="robots" content="noindex">')));assert.throws(()=>buildCandidate('admissions',source,out));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('overlay cannot bypass the contact hold, even for disabled popover fields',()=>{
+ const html='<html><body><section popover><input name="adultName" disabled></section></body></html>';
+ assert.throws(()=>insertCandidate(html),/Contact surface held/);
+ const dir=mkdtempSync(join(tmpdir(),'ga01-held-'));try{
+  const source=join(dir,'source'),out=join(dir,'out');mkdirSync(join(source,'online-coaching'),{recursive:true});
+  writeFileSync(join(source,'online-coaching/index.html'),html);
+  writeFileSync(join(source,'sitemap.xml'),'<urlset><url><loc>https://academy.tinystepslearning.com/online-coaching/</loc></url></urlset>');
+  const report=buildCandidate('academy',source,out);assert.deepEqual(report.heldContactPages,['/online-coaching/']);assert.deepEqual(report.routes,[]);assert.equal(report.deployAuthorized,false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

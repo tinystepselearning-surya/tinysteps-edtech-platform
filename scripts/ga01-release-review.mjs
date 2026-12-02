@@ -10,13 +10,8 @@ import {proposedPolicy} from './ga01-csp-review.mjs';
 import {insertCandidate} from './ga01-analytics-candidate.mjs';
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const vendor=/googletagmanager\.com|google-analytics\.com|doubleclick\.net|googlesyndication\.com/i;
-// Conservative static review, not evidence of runtime absence of sensitive controls.
-export function reviewContactSurface(html){
- const inputs=[...html.matchAll(/<input\b[^>]*>/gi)].map(m=>m[0]);
- const sensitive=inputs.filter(t=>/\b(?:name\s*=\s*["'](?:adultName|mobile|parentName|studentName|email|phone)["']|type\s*=\s*["'](?:tel|email|password)["']|autocomplete\s*=\s*["'](?:name|tel|email)["'])/i.test(t));
- const forms=/<(?:form|textarea|iframe)\b/i.test(html);
- return {formOrEmbeddedSurface:forms,contactInputCount:sensitive.length,enabledContactInputCount:sensitive.filter(t=>!/\sdisabled(?:\s|=|>)/i.test(t)).length,requiresSeparation:forms||sensitive.length>0};
-}
+import {reviewContactSurface} from '../packages/analytics/ga01-contact-boundary.mjs';
+export {reviewContactSurface};
 export function reviewRelease(platform,dir,manifest,config){
  assert.ok(Object.hasOwn(platforms,platform),'Unknown platform');
  const p=platforms[platform];

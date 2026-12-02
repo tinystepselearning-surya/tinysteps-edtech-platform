@@ -8,12 +8,12 @@ import {proposedPolicy,readBaseline} from './ga01-csp-review.mjs';
 const toolDir=process.env.GA01_TOOL_DIR;assert.ok(toolDir,'Set GA01_TOOL_DIR to isolated Playwright installation');
 const {chromium}=createRequire(join(toolDir,'package.json'))('playwright');
 const browser=await chromium.launch({headless:true,args:['--disable-background-networking']});
-const assets=new Map(['ga01-browser.mjs','ga01-policy.mjs','ga01.css'].map(name=>[name,readFileSync(new URL('../packages/analytics/'+name,import.meta.url),'utf8')]));
+const assets=new Map(['ga01-browser.mjs','ga01-policy.mjs','ga01-contact-boundary.mjs','ga01.css'].map(name=>[name,readFileSync(new URL('../packages/analytics/'+name,import.meta.url),'utf8')]));
 let cases=0;
 try{
  for(const [platform,path] of [['academy','/online-coaching/'],['admissions','/'],['admissions','/sri-raama/']]){
   const p=platforms[platform],url=p.origin+path,csp=proposedPolicy(platform,path,readBaseline(platform)).proposed;
-  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement']){
+  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement','contact','late-contact']){
    const context=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    const tags=[],unexpected=[],errors=[];
    try{
@@ -24,7 +24,7 @@ try{
        const name=u.pathname.split('/').at(-1);if(!assets.has(name)){unexpected.push(u.href);return route.abort();}
        return route.fulfill({status:200,contentType:name.endsWith('.css')?'text/css':'text/javascript',body:assets.get(name)});
       }
-      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rehearsal</title></head><body><main><h1>Information</h1><a id="engage" href="'+(platform==='academy'?'/online-coaching/jee-main/':'/sri-raama/campuses/miyapur-ac/')+'">Explore</a></main><script type="module" src="/ga01-candidate/ga01-browser.mjs"></script></body></html>'});
+      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rehearsal</title></head><body><main><h1>Information</h1><a id="engage" href="'+(platform==='academy'?'/online-coaching/jee-main/':'/sri-raama/campuses/miyapur-ac/')+'">Explore</a>'+ (mode==='contact'?'<section popover><input name="adultName" disabled></section>':'') +'</main><script type="module" src="/ga01-candidate/ga01-browser.mjs"></script></body></html>'});
      }
      if(u.href==='https://www.googletagmanager.com/gtm.js?id='+p.container){tags.push(u.href);return route.fulfill({status:200,contentType:'text/javascript',body:'window.__ga01MockLoaded=true;'});}
      if(u.pathname==='/favicon.ico')return route.fulfill({status:204,body:''});
@@ -34,12 +34,15 @@ try{
     const target=mode==='query'?url+'?email=synthetic%40example.test':mode==='private'?p.origin+(platform==='academy'?'/jee/':'/surya/'):url;
     await page.goto(target,{waitUntil:'load'});
     const yes=page.getByRole('button',{name:'I am an adult — allow analytics',exact:true});
-    if(['query','private'].includes(mode)){assert.equal(await yes.count(),0);assert.equal(tags.length,0);}
+    if(['query','private','contact'].includes(mode)){assert.equal(await yes.count(),0);assert.equal(tags.length,0);}
     else{
      await yes.waitFor();assert.equal(tags.length,0);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
      if(mode==='decline'){
       await page.getByRole('button',{name:'Continue without analytics'}).click();assert.equal(tags.length,0);assert.equal(await yes.count(),0);
+     }else if(mode==='late-contact'){
+      await page.evaluate(()=>{const field=document.createElement('input');field.type='tel';field.disabled=true;document.body.append(field);});
+      await yes.click();assert.equal(tags.length,0);assert.equal(await yes.isDisabled(),true);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
      }else if(mode==='duplicate'){
       await page.evaluate(()=>{window.dataLayer=[];});await yes.click();assert.equal(tags.length,0);assert.equal(await yes.isDisabled(),true);
      }else{
