@@ -1,0 +1,157 @@
+.exam-studio{max-width:1280px;margin:auto;padding:18px 24px;color:#18324e;font:15px/1.5 system-ui,sans-serif}.exam-studio *{box-sizing:border-box}.exam-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.exam-header h1{font-size:clamp(26px,3vw,39px);line-height:1.15;margin:4px 0}.exam-header p{margin:4px 0}.exam-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#536e91}.exam-studio h2{font-size:18px;margin:0 0 12px}.exam-studio button,.exam-studio a{min-height:44px;padding:8px 13px;border:1px solid #b9cce0;border-radius:9px;background:white;color:#18324e;font:inherit;font-weight:650;cursor:pointer}.exam-studio button[aria-pressed=true],.exam-studio .exam-primary{background:#245da8;color:white;border-color:#245da8}.exam-studio button:disabled{opacity:.5}.exam-studio button:focus-visible,.exam-studio input:focus-visible,.exam-studio a:focus-visible{outline:3px solid #7b56bb;outline-offset:2px}.exam-tabs,.exam-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.exam-tabs button small{display:block;font-size:11px}.exam-context,.exam-note{font-size:12px;color:#526a87}.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);gap:14px}.exam-stage,.exam-controls,.exam-predict{border:1px solid #c9d8e7;background:white;padding:16px;border-radius:16px;min-width:0}.exam-stage svg{width:100%;display:block;max-height:390px;fill:#18324e;font:14px system-ui}.exam-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.exam-metrics>div{background:#edf3fb;border-radius:9px;padding:10px;overflow-wrap:anywhere}.exam-metrics small,.exam-metrics strong{display:block}.exam-slider{display:block;margin:14px 0}.exam-slider span{display:flex;justify-content:space-between;gap:6px}.exam-slider input{width:100%;accent-color:#245da8;min-height:28px}.exam-controls>button{margin:4px}.exam-predict{margin-top:14px}.exam-feedback{padding:10px;background:#edf3fb;border-radius:8px}.exam-studio footer{font-size:12px;color:#526a87;margin-top:12px}.ilp-preview-link{display:block;max-width:1520px;margin:8px auto;padding:0 20px;font:600 14px system-ui;color:#254c86}@media(max-width:700px){.exam-studio{padding:12px}.exam-grid{grid-template-columns:1fr}.exam-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-header{flex-wrap:wrap}}
+
+.exam-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#526a87;margin:8px 0}.exam-tabs button{white-space:normal}.exam-controls .exam-options button{font-size:13px}
+
+/* Direct manipulation is primary; precision controls remain available. */
+.exam-studio{max-width:1520px;padding:12px 20px}.exam-header h1{font-size:clamp(26px,2.8vw,37px)}.exam-tabs{margin:8px 0}.exam-subjects button{min-height:36px;font-size:13px;padding:5px 12px}.exam-stage svg{max-height:clamp(270px,calc(100dvh - 390px),410px)}.exam-grid{grid-template-columns:minmax(0,1fr) minmax(240px,285px)}.exam-interaction-note{font-size:13px;color:#526a87;margin:0 0 8px}.exam-handle{cursor:grab;touch-action:none;user-select:none}.exam-handle:active{cursor:grabbing}.exam-handle[data-disabled=true]{opacity:.45;cursor:default}.exam-scene-action{cursor:pointer}.exam-scene-action[aria-disabled=true]{opacity:.45;cursor:default}.exam-scene-action:focus-visible{outline:3px solid #7453ad;outline-offset:2px}.exam-stage svg:has(.exam-handle){touch-action:none}.exam-controls .exam-slider{margin:9px 0}.exam-controls{font-size:13px}.exam-stage{padding:12px}.exam-studio .exam-predict{margin-top:10px}@media(max-width:700px){.exam-studio{padding:10px}.exam-grid{grid-template-columns:1fr}.exam-stage svg{max-height:320px}}
+
+.exam-workspace-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px;font-size:12px;color:#526a87}.exam-workspace-tools button{font-size:13px;min-height:38px}.exam-hide-precision .exam-grid{grid-template-columns:minmax(0,1fr)}.exam-hide-precision .exam-controls{display:none}.exam-hide-precision .exam-stage svg{max-height:clamp(290px,calc(100dvh - 365px),460px)}
+
+/* Exam 02C: viewport-driven workspace, not a tall document.
+   All alternate views preserve the mounted scientific model. Content can scroll
+   inside its own panel when zoom, short landscape or long explanations require it. */
+.exam-viewport{height:100vh;height:100dvh;width:100%;max-width:none;display:flex;flex-direction:column;gap:6px;padding:clamp(6px,1vw,14px);padding-top:max(clamp(6px,1vw,14px),env(safe-area-inset-top));padding-bottom:max(clamp(6px,1vw,14px),env(safe-area-inset-bottom));overflow:hidden}
+.exam-viewport [hidden]{display:none!important}
+.exam-viewport .exam-header{align-items:center;flex-wrap:nowrap;gap:8px;flex:none}
+.exam-viewport .exam-header h1{font-size:clamp(19px,2.2vw,31px);margin:0;letter-spacing:-.025em}
+.exam-viewport .exam-header .exam-kicker{font-size:10px;margin:0 0 3px}
+.exam-viewport .exam-back{font-size:12px;min-height:36px;padding:7px 10px;white-space:nowrap}
+.exam-location{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.exam-current{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.exam-current span{font-size:11px;color:#526a87}.exam-current strong{font-size:clamp(15px,1.5vw,20px);overflow-wrap:anywhere}
+.exam-stepper{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:#526a87}
+.exam-viewport .exam-stepper button{min-width:40px;min-height:38px;padding:4px 9px}
+.exam-view-nav{display:flex;gap:6px;align-items:stretch;flex:none}
+.exam-viewport .exam-view-nav button{min-width:0;min-height:42px;padding:5px 10px;font-size:clamp(11px,1.15vw,14px);line-height:1.2;flex:1;overflow-wrap:normal}
+.exam-viewport .exam-view-nav button:last-child{flex:1.5}
+.exam-browser,.exam-lab-content{flex:1;min-height:0;min-width:0}
+.exam-browser{overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #c9d8e7;border-radius:12px;padding:12px}
+.exam-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.exam-library button{text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px;min-width:0}
+.exam-library small,.exam-library span{font-size:12px;font-weight:500}.exam-library strong{font-size:15px}
+.exam-lab-content{display:flex;flex-direction:column;overflow:hidden}
+.exam-viewport .exam-grid{flex:1;min-height:0;gap:8px;grid-template-columns:minmax(0,1fr)}
+.exam-viewport .exam-stage{display:flex;flex-direction:column;min-height:0;padding:10px;gap:5px;overflow:auto;overscroll-behavior:contain}
+.exam-viewport .exam-stage h2{font-size:clamp(14px,1.4vw,19px);margin:0;line-height:1.25;flex:none}
+.exam-viewport .exam-interaction-note{font-size:12px;line-height:1.3;margin:0;flex:none}
+.exam-viewport .exam-stage svg{flex:1 1 0;min-height:120px;height:0;width:100%;max-height:none;max-width:none;display:block}
+.exam-viewport .exam-stage svg:has(.exam-handle){touch-action:auto}
+.exam-viewport .exam-handle{touch-action:none}
+.exam-viewport .exam-metrics{flex:none;gap:5px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.exam-viewport .exam-metrics>div{padding:6px 8px;line-height:1.25;min-width:0}
+.exam-viewport .exam-metrics small{font-size:11px}.exam-viewport .exam-metrics strong{font-size:clamp(12px,1.35vw,17px)}
+.exam-viewport .exam-legend{flex:none;gap:8px;margin:0;font-size:11px}
+.exam-viewport .exam-controls{min-height:0;overflow:auto;overscroll-behavior:contain}
+.exam-viewport .exam-predict{flex:1;min-height:0;overflow:auto;margin:0;overscroll-behavior:contain}
+.exam-viewport .exam-controls,.exam-viewport .exam-predict{display:none}
+.exam-view-practice .exam-grid{display:none}
+.exam-view-practice .exam-predict{display:block}
+.exam-view-precision .exam-controls{display:block}
+.exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr) minmax(250px,310px)}
+.exam-viewport .exam-preview-note{font-size:10px;line-height:1.2;margin:0;flex:none;color:#526a87}
+@media(max-width:760px){
+ .exam-viewport{gap:5px}
+ .exam-viewport .exam-header .exam-kicker{font-size:9px;letter-spacing:.06em}
+ .exam-viewport .exam-header h1{font-size:19px}
+ .exam-viewport .exam-back{font-size:11px;min-height:36px;padding:6px}
+ .exam-viewport .exam-view-nav button{min-height:44px;padding:4px}
+ .exam-viewport .exam-stage{padding:8px}
+ .exam-viewport .exam-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exam-viewport .exam-metrics strong{font-size:13px}
+ .exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr)}
+ .exam-view-precision .exam-stage{display:none}
+}
+@media(max-height:540px) and (min-width:560px){
+ .exam-viewport{gap:4px;padding:6px}
+ .exam-viewport .exam-header h1{font-size:19px}
+ .exam-viewport .exam-header .exam-kicker,.exam-viewport .exam-preview-note{display:none}
+ .exam-current{flex-direction:row;align-items:center;gap:8px}
+ .exam-viewport .exam-stepper button,.exam-viewport .exam-view-nav button{min-height:34px}
+ .exam-viewport .exam-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,155px);grid-template-rows:auto auto minmax(120px,1fr) auto;grid-template-areas:"title title" "note note" "scene readings" "legend readings";padding:6px;gap:4px}
+ .exam-viewport .exam-stage h2{grid-area:title}
+ .exam-viewport .exam-interaction-note{grid-area:note;font-size:11px}
+ .exam-viewport .exam-stage svg{grid-area:scene;height:100%;min-height:120px}
+ .exam-viewport .exam-metrics{grid-area:readings;align-content:start;grid-template-columns:minmax(0,1fr)}
+ .exam-viewport .exam-metrics>div{padding:4px 6px}
+ .exam-viewport .exam-metrics small{font-size:10px}.exam-viewport .exam-metrics strong{font-size:12px}
+ .exam-viewport .exam-legend{grid-area:legend;font-size:10px}
+ .exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr)}
+ .exam-view-precision .exam-stage{display:none}
+}
+@media(max-width:340px){
+ .exam-viewport .exam-header h1{font-size:16px}
+ .exam-viewport .exam-header .exam-kicker{display:none}
+ .exam-viewport .exam-view-nav button{font-size:10px}
+ .exam-viewport .exam-stepper button{min-width:34px}
+}
+/* Extremely short or enlarged-text layouts may scroll; do not clip content
+   or make the accessible controls too small just to force one screen. */
+@media(max-height:300px){.exam-viewport{height:auto;min-height:100dvh;overflow:visible}.exam-viewport .exam-lab-content,.exam-viewport .exam-stage,.exam-viewport .exam-browser{overflow:visible}.exam-viewport .exam-stage svg{height:180px;min-height:180px}}
+
+/* Owner viewport review 02D: include padding in the viewport itself. */
+.exam-viewport{box-sizing:border-box;max-width:100%;min-width:0;min-height:0;margin:0}
+.exam-viewport .exam-header>div{min-width:0}
+.exam-viewport .exam-back{flex:none}
+.exam-viewport .exam-header h1{overflow-wrap:anywhere}
+.exam-viewport .exam-view-nav,.exam-viewport .exam-location{min-width:0}
+.exam-viewport .exam-grid{grid-template-rows:minmax(0,1fr)}
+.exam-viewport .exam-library button{overflow-wrap:anywhere}
+.exam-viewport .exam-predict{width:100%;max-width:820px;align-self:center;flex:0 1 auto;padding:clamp(14px,3vw,28px)}
+.exam-viewport .exam-predict .exam-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.exam-viewport .exam-predict .exam-options button{min-height:52px;overflow-wrap:anywhere}
+.exam-viewport .exam-predict .exam-primary{margin-top:6px}
+.exam-view-practice .exam-lab-content{justify-content:center;overflow:auto;padding:3px}
+@media(max-width:760px){.exam-view-practice .exam-lab-content{justify-content:flex-start}.exam-viewport .exam-predict .exam-options{grid-template-columns:1fr}}
+@media(max-height:540px){.exam-view-practice .exam-lab-content{justify-content:flex-start}}
+
+.exam-viewport .exam-inline-reset{min-height:32px;padding:3px 8px;font-size:11px;line-height:1.2;vertical-align:middle;margin-left:4px}
+.exam-practice-intro{font-size:13px;color:#526a87}.exam-predict h3{font-size:clamp(16px,1.5vw,21px);line-height:1.4;margin:14px 0}
+.exam-practice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.exam-practice-hint{background:#f2edf9;border-radius:8px;padding:10px;color:#493575;font-size:13px}
+.exam-viewport .exam-predict .exam-options{grid-template-columns:minmax(0,1fr)}
+.exam-viewport .exam-predict .exam-options button{text-align:left;padding:10px 14px;min-height:44px}
+.exam-view-practice .exam-lab-content{justify-content:flex-start}
+@media(min-width:1000px) and (min-height:601px){
+ .exam-view-practice .exam-lab-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);grid-template-rows:minmax(0,1fr);gap:8px;overflow:hidden;align-items:stretch;padding:0}
+ .exam-view-practice .exam-grid{display:grid;min-height:0}
+ .exam-view-practice .exam-predict{align-self:stretch;max-width:none;min-height:0;padding:16px;overflow:auto}
+}
+@media(max-height:540px){.exam-viewport .exam-inline-reset{min-height:26px;padding:2px 6px;font-size:10px}}
+
+/* Stable browse-and-open workflow. Library cards are grouped by subject. */
+.exam-library-intro{font-size:13px;color:#526a87;margin:3px 0 8px}
+.exam-learning-focus{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.exam-library-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);align-items:start;gap:12px}
+.exam-library-groups{min-width:0;display:grid;gap:12px}
+.exam-library-group{min-width:0}.exam-library-group h3{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.exam-library-group h3 small{font-size:11px;color:#526a87;font-weight:500}
+.exam-library-group .exam-library{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px}
+.exam-library-group .exam-library button{padding:9px;gap:4px;line-height:1.3}
+.exam-library-group .exam-library button span{font-size:12px}
+.exam-library-detail{border:1px solid #c9d8e7;border-radius:12px;padding:12px;background:#edf3fb;position:sticky;top:0;min-width:0}
+.exam-library-detail h3{font-size:19px;margin:6px 0}.exam-library-detail h4{font-size:13px;margin:12px 0 4px}.exam-library-detail p{font-size:13px;line-height:1.4;margin:6px 0}.exam-library-detail button{display:block;width:100%;margin-top:7px;min-height:42px}
+@media(max-width:760px){.exam-library-layout{grid-template-columns:minmax(0,1fr)}.exam-library-detail{position:static;grid-row:1}.exam-library-group .exam-library{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}.exam-learning-focus{font-size:10px}}
+@media(max-height:540px) and (min-width:560px){.exam-current{flex-wrap:wrap;gap:4px}.exam-learning-focus{display:none}}
+
+/* 03A: avoid stretching a solitary library tile; keep open actions compact. */
+.exam-library-group .exam-library{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}.exam-library-group .exam-library button{max-width:310px}.exam-library-detail{padding:9px}.exam-library-detail p{margin:4px 0}.exam-library-detail h3{margin:4px 0}.exam-library-detail h4{margin:6px 0 2px}.exam-library-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}.exam-library-actions button{font-size:12px;padding:5px;margin-top:4px;min-height:40px}
+
+.exam-geometry-actions{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:6px;vertical-align:middle}.exam-viewport .exam-geometry-actions button{min-height:36px;font-size:12px;padding:4px 9px;line-height:1.2;text-transform:capitalize}@media(max-width:760px){.exam-geometry-actions{margin-left:0;display:flex;margin-top:4px}.exam-viewport .exam-geometry-actions button{min-height:44px;flex:1}}@media(max-height:540px) and (min-width:560px){.exam-viewport .exam-geometry-actions button{min-height:30px;font-size:11px}}
+
+.exam-guided{border:1px solid #c9d8e7;border-radius:8px;padding:8px 10px;margin:8px 0;background:#f5f8fc}.exam-guided summary{cursor:pointer;font-weight:650}.exam-guided dl{font-size:13px;margin:8px 0}.exam-guided dt{font-weight:700;margin-top:6px}.exam-guided dd{margin:2px 0 0}.exam-numeric{display:grid;gap:6px;margin:12px 0}.exam-numeric input{width:100%;min-height:44px;padding:8px 12px;border:1px solid #829ab3;border-radius:8px;font:inherit;color:#18324e;background:white}.exam-practice-progress{border-top:1px solid #c9d8e7;margin-top:12px;padding-top:4px;font-size:13px}.exam-syllabus{border-top:1px solid #c9d8e7;padding:8px 0;font-size:12px}.exam-syllabus a{display:inline-block;min-height:0;font-size:12px;padding:3px 6px}
+
+/* 09A local assessment preview; isolated from the existing laboratory viewport layout. */
+.ilp-assessment{flex:1;min-width:0;min-height:0;overflow:auto;background:#f5f8fc;border-radius:12px;padding:clamp(8px,2vw,24px);overscroll-behavior:contain}.ilp-assessment-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ilp-assessment-heading h1,.ilp-assessment-heading h2{margin:4px 0}.ilp-assessment-note{font-size:13px;color:#526a87}.ilp-assessment-card{max-width:900px;margin:12px auto;background:white;border:1px solid #c9d8e7;border-radius:12px;padding:clamp(10px,2vw,24px);overflow-wrap:anywhere}.ilp-assessment-card h2,.ilp-assessment-card h3{line-height:1.35}.ilp-assessment-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.ilp-assessment-form label,.ilp-assessment-card .exam-numeric label{display:grid;gap:5px;font-size:13px;font-weight:650}.ilp-assessment-form select,.ilp-assessment-form input{min-width:0;max-width:100%;width:100%;min-height:44px;padding:8px;border:1px solid #829ab3;border-radius:8px;background:white;color:#18324e;font:inherit}.ilp-check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px}.ilp-assessment-options{display:grid;gap:8px}.ilp-assessment-options button{text-align:left;min-height:44px}.ilp-assessment-actions,.ilp-question-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ilp-question-nav button{min-width:44px;min-height:44px}.ilp-question-nav button[aria-current]{outline:2px solid #245da8}.ilp-assessment-error{color:#a32222}.ilp-assessment-score{font-size:26px;font-weight:750}.ilp-assessment-card details{border-top:1px solid #c9d8e7;padding:12px 0}.ilp-assessment-card summary{cursor:pointer;font-weight:650}
+
+/* Compact experiment viewport: recover vertical space without shrinking 44px portrait controls or the 120px scene minimum. */
+@media(max-width:760px) and (max-height:700px){.exam-viewport .exam-stage{padding:6px;gap:3px}.exam-viewport .exam-metrics{gap:3px}.exam-viewport .exam-metrics>div{padding:4px 6px;line-height:1.15}.exam-viewport .exam-metrics small{font-size:10px}.exam-viewport .exam-metrics strong{font-size:12px}.exam-viewport .exam-interaction-note{font-size:11px;line-height:1.2}.exam-viewport .exam-geometry-actions{gap:3px;margin-top:2px}.exam-viewport .exam-geometry-actions button{padding:3px 5px;font-size:11px}.exam-viewport .exam-current{gap:3px}.exam-viewport .exam-learning-focus{display:none}}
+.ilp-result-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}.ilp-result-metrics>div{background:#edf3fb;border-radius:8px;padding:10px}.ilp-result-metrics small,.ilp-result-metrics strong{display:block}.ilp-result-metrics strong{font-size:20px}.ilp-subject-result progress{width:100%;accent-color:#245da8}.ilp-quality a{display:inline;padding:0;border:0;background:none;color:#245da8;text-decoration:underline}.ilp-assessment select:focus-visible{outline:3px solid #7b56bb;outline-offset:2px}
+
+/* 10A descriptive concept evidence; no mastery percentage or automatic promotion. */
+.ilp-evidence{margin:16px 0;padding:12px;border:1px solid #c9d8e7;border-radius:10px;background:#f5f8fc}.ilp-evidence-row{padding:9px 0;border-top:1px solid #c9d8e7}.ilp-evidence-row>strong,.ilp-evidence-row>span{display:block}.ilp-evidence-row>span{font-size:13px;font-weight:600;color:#36536e}.ilp-evidence-row p{font-size:12px;margin:5px 0;overflow-wrap:anywhere}
+
+/* 10B bounded local revision suggestions */
+.ilp-revision{margin:16px 0;padding:12px;border:1px solid #c9d8e7;border-radius:10px;background:#f5f8fc}.ilp-revision label{display:grid;gap:5px;font-size:13px;font-weight:650}.ilp-revision select{min-height:44px;width:100%;max-width:340px;padding:8px;border:1px solid #829ab3;border-radius:8px;background:white;color:#18324e;font:inherit}.ilp-revision-row{border-top:1px solid #c9d8e7;padding:9px 0;display:grid;gap:4px;overflow-wrap:anywhere}.ilp-revision-row span,.ilp-revision-row small{font-size:13px;color:#36536e}
+
+/* 11A isolated curriculum review */
+.ilp-curriculum-lab{border-top:1px solid #c9d8e7;margin-top:12px;padding:12px 0;overflow-wrap:anywhere}.ilp-curriculum-lab h3{margin-top:0}.ilp-curriculum .ilp-assessment-card details h4{margin-bottom:4px}
