@@ -34,10 +34,14 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
-      - run: node scripts/build-admissions-hosting-release.mjs
+      - run: node scripts/build-admissions-hosting-release.mjs --ga01-review-candidate
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
+      - name: Review analytics against final Admissions artifact (no activation)
+        run: node scripts/ga01-release-review.mjs admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/ga01-release-review.json
+      - name: Rehearse analytics against actual Admissions release (all requests intercepted)
+        run: node scripts/ga01-final-artifact-browser.mjs admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/ga01-browser-review.json
       - run: node --test tests/admissions-smart-demo.test.mjs
       - run: node scripts/verify-admissions-smart-demo.mjs --hosting
       - run: node scripts/verify-admissions-campus-publication.mjs
@@ -51,6 +55,23 @@ jobs:
         run: |
           node scripts/verify-sri-raama-url-migration.mjs prepare
           npx --yes firebase-tools@15.37.0 emulators:exec --only hosting --project demo-sri-raama-migration --config release-evidence/admissions-hosting-release/firebase.migration-emulator.json "node scripts/verify-sri-raama-url-migration.mjs verify"
+      - name: Verify scoped analytics headers using a local-only Firebase candidate
+        env:
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          node scripts/ga01-admissions-emulator-stage.mjs prepare
+          npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-ga01-admissions --config release-evidence/ga01-admissions-local-only/firebase.local-emulator.json "node scripts/ga01-admissions-emulator-stage.mjs verify"
+      - name: Verify integrated analytics candidate through real local Hosting and Chromium
+        env:
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-ga01-admissions --config release-evidence/ga01-admissions-integrated-review/firebase.local-emulator.json "node scripts/ga01-admissions-integrated-browser.mjs"
+      - name: Independent exact-head analytics release acceptance
+        env:
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ga01-release-acceptance.mjs admissions
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
@@ -59,6 +80,13 @@ jobs:
             release-evidence/admissions-hosting-release/manifest.json
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
+            release-evidence/admissions-hosting-release/ga01-release-review.json
+            release-evidence/admissions-hosting-release/ga01-release-acceptance.json
+            release-evidence/admissions-hosting-release/ga01-browser-review.json
+            release-evidence/admissions-hosting-release/ga01-emulator-review.json
+            release-evidence/ga01-admissions-integrated-review/integration-review.json
+            release-evidence/ga01-admissions-integrated-review/browser-emulator-review.json
+            release-evidence/ga01-admissions-integrated-review/search-review.json
             release-evidence/admissions-hosting-release/institutional-copy-audit.json
             release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
             release-evidence/admissions-hosting-release/r06-screenshots/
