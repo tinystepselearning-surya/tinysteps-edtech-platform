@@ -346,7 +346,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   // inputs may appear; keep the original zero-form/no-intake security gate.
   async function verifyEnquiryCta(preselected=null){
    const cta=page.locator('main #online-enquiry-preview');
-   assert.equal(await cta.count(),1);assert.equal(await cta.getAttribute('data-enquiry-funnel'),'online');
+   assert.equal(await cta.count(),1);assert.equal(await cta.getAttribute('data-enquiry-funnel'),'online');assert.equal(await cta.isVisible(),false);const opener=page.locator('.cf-hero button[popovertarget=online-enquiry-preview]').first();await opener.click();assert.ok(await cta.isVisible());
    assert.equal(await page.locator('main form').count(),0);
    assert.equal(await page.locator('main input').count(),14);
    assert.equal(await cta.locator('input').count(),14);
@@ -358,7 +358,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await cta.locator('input[name=mobile]:disabled').count(),1);
    assert.equal(await cta.locator('input[type=checkbox][name=callbackRequested]:disabled').count(),1);
    assert.equal(await cta.locator('input[name=adultAttested],input[name=preparationNeed],input[name=stream]').count(),0);
-   assert.equal(await cta.locator('button').count(),1);
+   assert.equal(await cta.locator('button').count(),2);assert.equal(await cta.locator('.cf-form-fields').evaluate(e=>e.nextElementSibling.classList.contains('cf-choice-group')),true);
    assert.equal(await cta.getByRole('button',{name:'Submit enquiry',exact:true}).isDisabled(),true);
    const program=cta.locator('input[name=programme]:checked'),level=cta.locator('input[name=level]:checked'),classes=cta.locator('.cf-class-choices');
    assert.equal(await program.count(),preselected?1:0);
@@ -384,6 +384,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(page.url(),url);assert.equal(await cta.getByRole('button',{name:'Submit enquiry',exact:true}).isDisabled(),true);
     await settle(page);assert.deepEqual(calls,[],engine+' enquiry CTA attempted network submission');assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),before,engine+' enquiry CTA persisted data');
    }finally{page.off('request',record);}
+   await cta.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await cta.isVisible(),false);
   }
   await page.goto(origin+'/');await page.locator('#academy-programmes').waitFor();
   const heroCoaching=page.getByRole('link',{name:'Explore online coaching',exact:true});assert.ok(await heroCoaching.isVisible());assert.equal(await heroCoaching.getAttribute('href'),coachingHub);
@@ -394,7 +395,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    await page.goto(origin+r.path);await page.getByRole('heading',{level:1,name:r.title,exact:true}).waitFor();await verifyRenderedIndex();
    assert.equal(await page.getByRole('link',{name:'Chat with Tiny Steps on WhatsApp',exact:true}).getAttribute('href'),enquiryHref(r));
    assert.equal(await page.getByRole('link',{name:'Chat on WhatsApp',exact:true}).getAttribute('href'),enquiryHref(r));
-   assert.equal(await page.getByRole('link',{name:'Enquire about online coaching',exact:true}).getAttribute('href'),'#online-enquiry');
+   if(r.id==='bitsat-preparation')assert.equal(await page.getByRole('link',{name:'Enquire about online coaching',exact:true}).getAttribute('href'),'#online-enquiry');else assert.equal(await page.getByRole('button',{name:'Enquire about online coaching',exact:true}).getAttribute('popovertarget'),'online-enquiry-preview');
    await page.locator('.cf-discovery summary').click();assert.ok(await page.locator('.cf-discovery p').isVisible());
    assert.equal(await page.locator('.cf-motif').count(),1);
    assert.equal(await page.locator('main a[href^="mailto:"]').count(),0);

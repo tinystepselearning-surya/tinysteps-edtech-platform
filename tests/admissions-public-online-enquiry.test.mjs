@@ -337,3 +337,5 @@ test('public CTA-only preview has no form or network adapter, six programme and 
 });
 
 test('held form staging replaces CTA preview rather than duplicating controls',()=>{const r=coachingRoutes[0],preview=composeOnlineEnquiryCta(renderCoachingGuide(r),r),held=composeHeldAcademyEnquiryForm(preview,r);assert.equal((held.match(/id="cf-enquiry-form"/g)||[]).length,1);assert.doesNotMatch(held,/id="online-enquiry-preview"/);assert.match(held,/fieldset disabled/);});
+
+test('commercial CTA is compact, closed by default, contact fields precede choices; prices held',()=>{for(const r of coachingRoutes.filter(x=>x.id!=='bitsat-preparation')){const h=composeOnlineEnquiryCta(renderCoachingGuide(r),r);assert.match(h,/popover="auto" role="dialog"/);assert.match(h,/popovertarget="online-enquiry-preview"/);assert.ok(h.indexOf('name="adultName"')<h.indexOf('name="programme"'));assert.match(h,/id="online-courses"/);assert.match(h,/Request course fees/);assert.match(h,/id="learning-experience"/);assert.match(h,/cf-admissions-art/);assert.doesNotMatch(h,/₹|<form\\b/);}});
