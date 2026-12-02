@@ -10,6 +10,8 @@ import {createEditorialRecord,transition} from './admissions-dal05-workflow.mjs'
 import {planEditorialCandidate,hub,assertEditorialHold} from './admissions-dal06-release.mjs';
 import {approveTranslation,sampleTranslation} from './admissions-dal10-regional.mjs';
 import {editorialCss,integrateEditorialNav} from './admissions-dal-r03-design.mjs';
+import {auditEditorialSearch} from './admissions-dal-r05-search.mjs';
+import {sitemapUrls} from './search-release.mjs';
 const out=resolve('release-evidence/admissions-dal-r03'),site=resolve('release-evidence/admissions-hosting-release/site');
 mkdirSync(join(out,'screenshots'),{recursive:true});
 const manifest=JSON.parse(readFileSync(resolve(site,'../manifest.json'),'utf8')),sitemap=readFileSync(resolve(site,'sitemap.xml'),'utf8');
@@ -24,6 +26,10 @@ assert.equal(paths.length,29);assert.equal(plan.measurementCatalogue.length,21);
 const root=readFileSync(join(site,'sri-raama/index.html'),'utf8'),integrated=integrateEditorialNav(root,paths);
 assert.ok(integrated.includes('href="'+hub+'"'));assert.equal(integrateEditorialNav(root,[]),root);
 assert.equal(root,readFileSync(join(site,'sri-raama/index.html'),'utf8'));
+const baseline=Object.fromEntries(sitemapUrls(sitemap,'https://admissions.tinystepslearning.com').map(u=>[u,readFileSync(join(site,new URL(u).pathname.slice(1)+'index.html'),'utf8')]));
+baseline['https://admissions.tinystepslearning.com/sri-raama/']=integrated;
+const search=auditEditorialSearch(plan,{baseHtml:baseline,baseSitemap:sitemap,baseFiles:manifest.files.map(f=>f.path),robots:readFileSync(join(site,'robots.txt'),'utf8'),asOf});
+writeFileSync(join(out,'search-acceptance.json'),JSON.stringify(search,null,2)+'\n');
 const html=new Map(plan.files.map(f=>['/'+f.path.replace(/index\.html$/,''),f.html.replace('content="index,follow"','content="noindex,nofollow,noarchive"')]));
 // The real institutional page remains unmodified; only its copied nav is inspected here.
 const assets=new Map([['/assets/site.css',readFileSync(join(site,'assets/site.css'))],['/assets/dal-editorial.css',Buffer.from(editorialCss)],['/assets/sri-raama-logo.jpg',readFileSync(join(site,'assets/sri-raama-logo.jpg'))]]);

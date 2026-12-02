@@ -23,7 +23,9 @@ export function integrateEditorialNav(html,paths){
  if(typeof html!=='string'||html.includes('href="'+hub+'"'))throw Error('Unexpected or duplicate editorial navigation');
  const re=/<nav\b[^>]*aria-label="Sri Raama navigation"[^>]*>[\s\S]*?<\/nav>/g,matches=[...html.matchAll(re)];
  if(matches.length!==1)throw Error('Institutional navigation contract changed');
- return html.replace(re,nav=>nav.replace('</nav>', '<a href="'+hub+'">Academic Insights</a></nav>'));
+ const updated=html.replace(re,nav=>nav.replace('</nav>', '<a href="'+hub+'">Academic Insights</a></nav>'));
+ if((updated.match(/<\/main>/g)||[]).length!==1)throw Error('Institutional main contract changed');
+ return updated.replace('</main>','<section class="wrap"><h2>Academic Insights</h2><p>Explore research-supported academic articles for students and parents.</p><a href="'+hub+'">Explore Academic Insights</a></section></main>');
 }
 export const editorialCss=String.raw`
 .dal-site{--dal-navy:#142b46;--dal-burgundy:#742e40;--dal-gold:#a08043;--dal-teal:#245b53;--dal-paper:#f7f5ef;--dal-line:#dfd9ce;--dal-ink:#28384b;background:var(--dal-paper);color:var(--dal-ink);margin:0;font-family:Manrope,system-ui,sans-serif;line-height:1.7}
