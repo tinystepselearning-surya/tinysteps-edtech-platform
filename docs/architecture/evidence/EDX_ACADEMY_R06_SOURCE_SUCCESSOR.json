@@ -214,6 +214,7 @@
     "tests/sri-raama-approved-gallery.test.mjs"
   ],
   "allowedCandidateChanges": [
+    ".github/workflows/admissions-integrated-emulator.yml",
     "docs/architecture/EDX_CF_R11_ONLINE_COMMERCIAL_LAUNCH.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "firebase.admissions-public-enquiry.candidate.json",
@@ -227,6 +228,7 @@
     "packages/academy/site/online-enquiry-form.mjs",
     "packages/design-system/academy-programme-navigation.css",
     "scripts/academy-unified-public-smoke.mjs",
+    "scripts/verify-admissions-online-enquiry-emulator.mjs",
     "tests/academy-online-coaching.test.mjs",
     "tests/admissions-public-online-enquiry.test.mjs"
   ],

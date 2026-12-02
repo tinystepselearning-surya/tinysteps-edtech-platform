@@ -6,15 +6,16 @@ const levelOptions=[['class-6-7','Class 6–7'],['class-8-10','Class 8–10'],['
 export function renderOnlineEnquiryForm(r,{mode='isolated-review'}={}){
  if(mode!=='isolated-review'||!coachingRoutes.includes(r))throw Error('Public form activation requires a separately approved intake release');
  const stream=['tg-eapcet','ap-eapcet'].includes(r.id)?'<label>Preferred stream<select name="stream" required>'+option('undecided','Help me choose')+option('mpc','MPC · Engineering')+option('bipc','BiPC · Agriculture and pharmacy')+'</select></label>':'';
- return '<section class="cf-form-panel"><h2>Enquire about '+esc(r.name)+' online coaching</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p><form id="cf-enquiry-form" data-programme="'+r.id+'" data-landing-path="'+r.path+'" method="post"><label>Parent, guardian or adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"></label><label>Mobile / WhatsApp number<input name="mobile" type="tel" autocomplete="tel" required maxlength="32"></label><label>Current class or level<select name="level" required>'+option('unsure','Not sure')+levelOptions.filter(x=>x[0]!=='unsure').map(x=>option(...x)).join('')+'</select></label>'+stream+'<label>Preparation preference<select name="preparationNeed" required>'+option('undecided','Help me choose')+preparationOptions(r).map(o=>option(o.id,o.title)).join('')+'</select></label><p>Use adult contact details only. This enquiry requests a response about coaching; it does not enrol a student or authorise marketing. Do not include documents or sensitive student data.</p><label><input type="checkbox" name="adultAttested" required> I am a parent, guardian or adult learner.</label><label><input type="checkbox" name="callbackRequested" required> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button><p role="status" aria-live="polite"></p></form></section>';
+ return '<section class="cf-form-panel"><h2>Enquire about '+esc(r.name)+' online coaching</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p><form id="cf-enquiry-form" data-programme="'+r.id+'" data-landing-path="'+r.path+'" method="post"><fieldset disabled><legend>Your contact and preparation details</legend><div class="cf-form-fields"><label>Parent, guardian or adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"></label><label>Mobile / WhatsApp number<input name="mobile" type="tel" autocomplete="tel" required maxlength="32"></label><label>Current class or level<select name="level" required>'+option('unsure','Not sure')+levelOptions.filter(x=>x[0]!=='unsure').map(x=>option(...x)).join('')+'</select></label>'+stream+'<label>Preparation preference<select name="preparationNeed" required>'+option('undecided','Help me choose')+preparationOptions(r).map(o=>option(o.id,o.title)).join('')+'</select></label></div><p>Use adult contact details only. This enquiry requests a response about coaching; it does not enrol a student or authorise marketing. Do not include documents or sensitive student data.</p><label><input type="checkbox" name="adultAttested" required> I am a parent, guardian or adult learner.</label><label><input type="checkbox" name="callbackRequested" required> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button></fieldset><p role="status" aria-live="polite"></p></form></section>';
 }
 export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.crypto.randomUUID()}={}){
  if(typeof submit!=='function'||!form?.querySelector)throw Error('Verified intake adapter required');
  const programme=form.dataset.programme,landingPath=form.dataset.landingPath;
  if(!coachingRoutes.some(r=>r.id===programme&&r.path===landingPath))throw Error('Unregistered enquiry form');
- const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[role="status"]');
+ const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[role="status"]'),fieldset=form.querySelector('fieldset');
+ if(!button||!status||!fieldset)throw Error('Incomplete enquiry form');
  let active=false,completed=false,last=null;
- button.disabled=false;
+ fieldset.disabled=false;button.disabled=false;
  const onSubmit=async event=>{
   event.preventDefault();if(active||completed||!form.reportValidity())return;
   const f=new FormData(form),fields={version:1,landingPath,programme,adultName:String(f.get('adultName')??''),mobile:String(f.get('mobile')??''),level:String(f.get('level')??''),stream:f.has('stream')?String(f.get('stream')):null,preparationNeed:String(f.get('preparationNeed')??''),adultAttested:f.has('adultAttested'),callbackRequested:f.has('callbackRequested'),noticeVersion:'academy-enquiry-response-v1'};
@@ -23,13 +24,13 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
   active=true;button.disabled=true;status.textContent='Submitting enquiry…';
   try{
    const result=await submit({...fields,requestId:last.requestId});
-   if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f-]{36}$/.test(result.receipt))throw Error('No valid receipt');
-   completed=true;form.reset();status.textContent='Enquiry received. Reference: '+result.receipt;
+   if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(result.receipt))throw Error('No valid receipt');
+   completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
   }catch{status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
   finally{active=false;button.disabled=completed;}
  };
  form.addEventListener('submit',onSubmit);
- return ()=>{form.removeEventListener('submit',onSubmit);button.disabled=true;};
+ return ()=>{form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;};
 }
 // Real transport for a separately configured Firebase App Check provider and approved HTTPS endpoint.
 export function createOnlineEnquiryTransport({endpoint,getAppCheckToken,fetcher=globalThis.fetch}={}){

@@ -1,0 +1,111 @@
+// Isolated real Firestore emulator + browser review. Never serve production contacts.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
+import {renderOnlineEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
+import {academyOrigin,createEnquiryService,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
+import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+const project='demo-tiny-steps-admissions';
+assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
+for(const k of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_TOKEN'])assert.ok(!process.env[k]);
+for(const k of ['GOOGLE_CLOUD_PROJECT','GCP_PROJECT'])assert.ok(!process.env[k]||process.env[k]===project);
+const admin=resolve(process.argv[2]??'.');
+const {openStaffEmulator,assertEmulatorEnvironment}=await import(pathToFileURL(resolve(admin,'infrastructure/admissions/emulator/staff-service.mjs')).href);
+assertEmulatorEnvironment();
+const env=openStaffEmulator();assert.equal(env.db.projectId,project);
+const root=new URL('../',import.meta.url);
+const {chromium}=await import('playwright');
+const token='synthetic-app-check-adapter-only',client={verified:true,appId:'synthetic-review-app',rateSubject:'fixture-browser'};
+const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(env.db),retentionDays:30,rateSecret:randomUUID()+randomUUID()});
+const verifyClient=async t=>t===token?client:null;
+const handler=createEnquiryHandler({enabled:true,submit,verifyClient});
+const css=readFileSync(new URL('packages/design-system/academy-programme-navigation.css',root),'utf8');
+const modules=new Map([['/online-enquiry-form.mjs',readFileSync(new URL('packages/academy/site/online-enquiry-form.mjs',root),'utf8')],['/online-coaching-routes.mjs',readFileSync(new URL('packages/academy/site/online-coaching-routes.mjs',root),'utf8')]]);
+const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
+const requests=[],faults=[];
+const pageHtml='<!doctype html><html lang="en" data-academy-shell="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Isolated online enquiry review</title><link rel="stylesheet" href="/review.css"><script type="module" src="/review.mjs"></script></head><body class="cf-document"><main class="cf-main">'+renderOnlineEnquiryForm(r)+'</main></body></html>';
+const clientModule=`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
+const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('/fixture-intake',options)});
+bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
+let browser,server,origin,loseFirstResponse=true;
+const reply=(res,status,body,type='text/plain; charset=utf-8')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});res.end(body);};
+try{
+ server=createServer(async(req,res)=>{
+  try{
+   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(origin).host)return reply(res,403,'Denied');
+   if(req.method==='GET'){
+    if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
+    if(req.url==='/review.css')return reply(res,200,css,'text/css');
+    if(req.url==='/review.mjs')return reply(res,200,clientModule,'text/javascript');
+    if(modules.has(req.url))return reply(res,200,modules.get(req.url),'text/javascript');
+    return reply(res,404,'Not found');
+   }
+   if(req.method!=='POST'||req.url!=='/fixture-intake'||req.headers.origin!==origin)return reply(res,403,'Denied');
+   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4096)return reply(res,413,'Too large');chunks.push(chunk);}
+   const body=Buffer.concat(chunks);
+   const input=JSON.parse(body.toString());requests.push(input.requestId);
+   // The synthetic adapter translates the local origin to exercise the production origin guard.
+   // It is not an App Check token verifier, public rewrite or production endpoint.
+   const headers={...req.headers,origin:academyOrigin},result={status:0,headers:{}};
+   const adapter={set:(k,v)=>{result.headers[k]=v;return adapter;},status:s=>{result.status=s;return adapter;},json:v=>{result.body=v;return adapter;},end:()=>adapter};
+   await handler({method:'POST',rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
+   if(result.status===201&&loseFirstResponse){loseFirstResponse=false;return reply(res,503,JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}),'application/json');}
+   return reply(res,result.status,JSON.stringify(result.body),'application/json');
+  }catch{faults.push('fixture-server-error');if(!res.headersSent)reply(res,500,'Review unavailable');else res.end();}
+ });
+ await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});origin='http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch({headless:true});
+ const ctx=await browser.newContext({viewport:{width:390,height:844}});const page=await ctx.newPage(),outside=[];
+ await ctx.route('**/*',route=>{if(new URL(route.request().url()).origin!==origin){outside.push('unexpected-origin');return route.abort();}return route.continue();});
+ page.on('pageerror',()=>faults.push('browser-error'));
+ await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
+ await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
+ assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await page.getByLabel('Parent, guardian or adult learner name').fill('Synthetic Review');
+ await page.getByLabel('Mobile / WhatsApp number').fill('9999999999');
+ await page.getByLabel('Current class or level').selectOption('class-12');
+ await page.getByLabel('Preferred stream').selectOption('bipc');
+ await page.getByLabel('Preparation preference').selectOption('revision-practice');
+ await button.click();assert.equal(requests.length,0,'Consent bypass');
+ await page.getByLabel('I am a parent, guardian or adult learner.').check();
+ await page.getByLabel('I agree to be contacted about this enquiry.').check();
+ await button.click();await page.getByRole('status').getByText('Enquiry not confirmed.',{exact:false}).waitFor();
+ assert.equal(requests.length,1);const firstId=requests[0],ref=env.db.collection(collection).doc(firstId);
+ const first=(await ref.get()).data();assert.ok(first);assert.equal(first.programme,'tg-eapcet');assert.equal(first.stream,'bipc');assert.equal(first.preparationNeed,'revision-practice');assert.equal(first.mobile,'+919999999999');assert.equal(first.consent.marketingAuthorized,false);
+ const counterBefore=(await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort();
+ await button.click();await page.getByText('Enquiry received. Reference: '+first.receipt,{exact:true}).waitFor();
+ assert.deepEqual(requests,[firstId,firstId]);assert.equal((await ref.get()).data().receipt,first.receipt);
+ assert.deepEqual((await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort(),counterBefore);
+ assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Parent, guardian or adult learner name').inputValue(),'');
+ assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
+ await page.setViewportSize({width:1440,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
+ const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
+ await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
+ assert.equal((await env.db.collection(collection).doc(x.requestId).get()).exists,false);
+ const [a,b]=await Promise.all([submit(x,client),submit(x,client)]);assert.deepEqual(a,b);
+ assert.equal((await env.db.collection(collection).doc(x.requestId).get()).data().receipt,a.receipt);
+ await assert.rejects(()=>submit({...x,programme:'jee-main',landingPath:'/online-coaching/jee-main/'},client),/REQUEST_CONFLICT/);
+ const concurrent=await Promise.allSettled(Array.from({length:4},()=>submit({...x,requestId:randomUUID()},client)));
+ assert.equal(concurrent.filter(y=>y.status==='fulfilled').length,2);assert.equal(concurrent.filter(y=>y.status==='rejected'&&y.reason.code==='TRY_LATER').length,2);
+ const stored=await env.db.collection(collection).get();assert.equal(stored.size,4);
+ const counters=await env.db.collection(rateCollection).get();assert.equal(counters.size,2);assert.ok(counters.docs.every(d=>d.data().count===4&&d.data().expiresAt.toMillis()>0));
+ const unauth=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'/'+firstId);
+ assert.equal(unauth.status,403,'Unauthenticated Firestore read was not denied');
+ const unauthWrite=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'?documentId='+randomUUID(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:'fixture'}}})});
+ assert.equal(unauthWrite.status,403,'Unauthenticated Firestore write was not denied');
+ const report={mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
+ console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
+}finally{
+ if(browser)await browser.close();
+ if(server)await new Promise(ok=>server.close(ok));
+ // Only synthetic demo-project collections are affected.
+ for(const name of [collection,rateCollection]){const rows=await env.db.collection(name).get();if(rows.size){const batch=env.db.batch();for(const d of rows.docs)batch.delete(d.ref);await batch.commit();}}
+ await env.close();
+}

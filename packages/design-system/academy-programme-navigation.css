@@ -238,3 +238,19 @@ html[data-academy-shell] .cf-main summary:focus-visible{outline:3px solid #25a4b
 @media(max-width:960px){html[data-academy-shell] .cf-programme-grid,html[data-academy-shell] .cf-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){html[data-academy-shell] .cf-programme-hero,html[data-academy-shell] .cf-enquiry,html[data-academy-shell] .cf-programme-grid,html[data-academy-shell] .cf-step-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-hero .cf-actions>a{width:100%;justify-content:center}html[data-academy-shell] .cf-motif{max-height:180px}}
 @media(prefers-reduced-motion:reduce){html[data-academy-shell] .cf-orbit,html[data-academy-shell] .cf-nucleus{animation:none}}
+
+/* CF-R11 isolated enquiry form review; no form is included in public Hosting. */
+html[data-academy-shell] .cf-form-panel{padding:clamp(18px,3vw,30px);background:white;border:1px solid #c9dce3;border-radius:14px;color:#142e45}
+html[data-academy-shell] .cf-form-panel h2{margin:0 0 8px}
+html[data-academy-shell] .cf-form-panel fieldset{min-width:0;border:0;padding:0;margin:0}
+html[data-academy-shell] .cf-form-panel legend{font-weight:700;padding:0;margin:0 0 12px}
+html[data-academy-shell] .cf-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html[data-academy-shell] .cf-form-panel label{display:grid;gap:6px;font-weight:650;min-width:0}
+html[data-academy-shell] .cf-form-panel label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-weight:500}
+html[data-academy-shell] .cf-form-panel input:not([type=checkbox]),html[data-academy-shell] .cf-form-panel select{box-sizing:border-box;width:100%;min-height:46px;border:1px solid #a4bac8;border-radius:8px;padding:10px 12px;font:inherit;color:#142e45;background:white}
+html[data-academy-shell] .cf-form-panel input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#0c5b68}
+html[data-academy-shell] .cf-form-panel button{min-height:46px;padding:12px 20px;border:0;border-radius:9px;color:#fff;background:#0c5b68;font:inherit;font-weight:750;cursor:pointer}
+html[data-academy-shell] .cf-form-panel button:disabled{opacity:.55;cursor:not-allowed}
+html[data-academy-shell] .cf-form-panel :is(input,select,button):focus-visible{outline:3px solid #227fa2;outline-offset:2px}
+html[data-academy-shell] .cf-form-panel [role=status]{min-height:1.5em;font-weight:650;overflow-wrap:anywhere}
+@media(max-width:720px){html[data-academy-shell] .cf-form-fields{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-form-panel button{width:100%}}
