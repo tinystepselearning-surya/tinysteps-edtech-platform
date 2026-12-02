@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {programmeQuestions} from '../packages/academy/site/programme-question-priorities.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-full-learning-public'),origin='http://127.0.0.1:5097',manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
 assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);
 const response=await fetch(origin+'/learning-lab/');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy')??'',/connect-src 'none'/);
@@ -17,6 +18,13 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
   const errors=[],violations=[],unexpected=[];await ctx.exposeBinding('recordIlpCsp',(_source,d)=>violations.push(d));await ctx.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>void window.recordIlpCsp(e.effectiveDirective)));
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('data:'))unexpected.push(r.url());});
   try{
+   for(const group of programmeQuestions){
+    const res=await page.goto(origin+group.path);assert.equal(res.status(),200);
+    const section=page.locator('.academy-priority-questions');await section.getByRole('heading',{level:2}).waitFor();
+    assert.equal(await section.locator('[data-priority-question]').count(),10);
+    assert.ok(await section.isVisible(),'Programme question section hidden: '+group.path);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Programme priority section overflow: '+group.path);
+   }
    await page.goto(origin+'/');await page.locator('body > .academy-shell-fixed').getByRole('link',{name:'Learning Lab',exact:true}).click();await page.getByRole('heading',{name:'Interactive learning lab',exact:true}).waitFor();
    const conceptCases=[["math","Quadratic roots"],["physics","Projectile motion"],["friction","Forces and friction"],["energy","Work and energy"],["collision","Momentum and collisions"],["circuit","Series and parallel circuits"],["chemistry","Solution dilution"],["matrix-transform","Matrix transformations and determinants"],["membrane-transport","Membrane transport and diffusion"]];
    for(const [concept,title] of conceptCases){

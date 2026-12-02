@@ -9,6 +9,7 @@ import {build} from 'vite';
 import {verifyManifestFiles,validateArtifact} from './search-release.mjs';
 import {publishStudentPage,verifyIndexablePage,publicOrigin} from './academy-public-indexing.mjs';
 import {ilpPublicRoute,ilpNavLink} from '../packages/academy/site/ilp-public-route.mjs';
+import {programmeQuestions,attachProgrammeQuestions,priorityCss,priorityCssPath,resourceHref} from '../packages/academy/site/programme-question-priorities.mjs';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
 assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
@@ -30,6 +31,14 @@ for(const f of oldHtml){
  assert.equal(html.split(needle).length,2,'Shared navigation boundary missing: '+f.path);
  writeFileSync(file,html.replace(needle,ilpNavLink+needle));
 }
+// Keep the legacy 786-route artifact unchanged; enrich six canonical roots in this derived release only.
+for(const group of programmeQuestions){
+ const file=join(site,group.path.slice(1),'index.html');
+ assert.ok(existsSync(file),'Missing programme landing: '+group.path);
+ for(const row of group.rows){const href=resourceHref(group,row);if(href){const p=new URL(href,publicOrigin).pathname;assert.ok(existsSync(join(site,p.slice(1),'index.html')),'Missing study resource: '+href);}}
+ const enriched=attachProgrammeQuestions(read(file),group);verifyIndexablePage(enriched,group.path);writeFileSync(file,enriched);
+}
+writeFileSync(join(site,priorityCssPath.slice(1)),priorityCss);
 const sitemap=join(site,'sitemap.xml'),xml=read(sitemap),url=publicOrigin+ilpPublicRoute.path;
 assert.ok(!xml.includes(url)&&xml.includes('</urlset>'));writeFileSync(sitemap,xml.replace('</urlset>','  <url><loc>'+url+'</loc></url>\n</urlset>'));
 const files=[];function scan(dir){for(const name of readdirSync(dir).sort()){const p=join(dir,name),st=lstatSync(p);assert.ok(!st.isSymbolicLink());if(st.isDirectory())scan(p);else{assert.ok(st.isFile());files.push({path:relative(site,p).split(sep).join('/'),sha256:hash(readFileSync(p))});}}}scan(site);
