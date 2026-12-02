@@ -353,3 +353,16 @@ test('canonical Academy entries agree across public renderer, backend and secure
  for(const landingPath of canonicalEnquiryEntries){const input={version:2,requestId:randomUUID(),landingPath,programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',callbackRequested:true,noticeVersion:simplifiedNoticeVersion};assert.equal(validateEnquiry(input).landingPath,landingPath);}
  for(const r of coachingRoutes.filter(x=>x.id!=='bitsat-preparation'))assert.ok(renderOnlineEnquiryForm(r,{canonicalEntry:true}).includes('data-landing-path="'+r.entry+'"'));
 });
+
+import {familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+test('family v3 persists required student name, explicit consent, normalized contact and exact replay',async()=>{
+ const x={version:3,requestId:randomUUID(),landingPath:'/jee/',programme:'neet-ug',adultName:'  Synthetic   Guardian ',studentName:'  Synthetic   Learner ',mobile:'9999999999',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion};
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)});
+ const first=await submit(x,client);const writes=fake.writes();assert.deepEqual(await submit(x,client),first);assert.equal(fake.writes(),writes);
+ const row=fake.records.get(collection+'/'+x.requestId);assert.equal(row.adultName,'Synthetic Guardian');assert.equal(row.studentName,'Synthetic Learner');assert.equal(row.mobile,'+919999999999');assert.equal(row.consent.adultAttested,true);assert.equal(row.consent.noticeVersion,familyNoticeVersion);assert.equal(row.contactVerified,false);
+ await assert.rejects(()=>submit({...x,studentName:'Different Learner'},client),/REQUEST_CONFLICT/);
+ const summary=summarizeOnlineEnquiryReview([row],{now:policy.now()});assert.equal(summary.received,1);assert.doesNotMatch(JSON.stringify(summary),/Synthetic|9999999999/);
+ for(const bad of [{studentName:''},{studentName:'123'},{studentName:'<script>'},{studentName:'A'.repeat(81)},{adultAttested:false},{callbackRequested:false},{noticeVersion:simplifiedNoticeVersion},{landingPath:'/online-coaching/jee-main/'},{programme:'bitsat-preparation'},{marketingAuthorized:true}])assert.throws(()=>validateEnquiry({...x,...bad}),/INVALID_ENQUIRY/);
+ const missing={...x};delete missing.studentName;assert.throws(()=>validateEnquiry(missing),/INVALID_ENQUIRY/);
+ for(const landingPath of canonicalEnquiryPaths)assert.equal(validateEnquiry({...x,landingPath}).landingPath,landingPath);
+});

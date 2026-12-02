@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {build} from 'vite';
 import {enquiryWebConfig} from '../packages/academy/site/online-enquiry-firebase-config.mjs';
 const expected='13.4.0',pkg=JSON.parse(readFileSync('node_modules/firebase/package.json','utf8'));
@@ -16,5 +17,5 @@ const module=await import(new URL('../release-evidence/admissions-multibrand/onl
 assert.equal(typeof module.bindConfiguredEnquiryForm,'function');
 assert.equal(typeof module.createConfiguredEnquiryTokenProvider,'function');
 assert.deepEqual(module.enquiryRegistration,{projectId:enquiryWebConfig.projectId,appId:enquiryWebConfig.appId});
-writeFileSync(resolve(out,'manifest.json'),JSON.stringify({mode:'ISOLATED_BROWSER_SDK_CANDIDATE',firebaseVersion:expected,enquiryRegistration:module.enquiryRegistration,liveAppCheckVerified:false,productionAuthorized:false,publicHosting:false,files},null,2)+'\n');
+writeFileSync(resolve(out,'manifest.json'),JSON.stringify({mode:'ISOLATED_BROWSER_SDK_CANDIDATE',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),firebaseVersion:expected,enquiryRegistration:module.enquiryRegistration,liveAppCheckVerified:false,productionAuthorized:false,publicHosting:false,files},null,2)+'\n');
 console.log('Online enquiry Firebase SDK candidate compiled; no initialization, public publication or live token request.');
