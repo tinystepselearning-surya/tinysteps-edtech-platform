@@ -42,3 +42,12 @@ test('engagement is consent-gated, page-bound, deduplicated and never a conversi
  assert.deepEqual(events.find(x=>x.event==='ts_contact_click'),{event:'ts_contact_click',ts_target_key:'email',ts_page_location:home,ts_page_kind:'discovery',ts_content_key:'sri-raama',ts_funnel:'offline'});
  assert.doesNotMatch(JSON.stringify(events),/generate_lead|private|mailto:|@|\?body=/);
 });
+
+test('canonical Academy outbound links are commercial engagement only, not tracking on Academy',()=>{
+ for(const path of ['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']){
+  assert.deepEqual(classifyLink('admissions',home,a+path),{event:'ts_pathway_select',ts_target_key:'online-coaching'});
+  assert.equal(eligiblePage('academy',a+path),null);
+ }
+ assert.equal(classifyLink('admissions',home,a+'/jee/?name=private'),null);
+ assert.equal(classifyLink('admissions',home,a+'/jee/chapter/'),null);
+});

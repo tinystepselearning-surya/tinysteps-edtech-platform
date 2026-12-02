@@ -9,6 +9,8 @@ export const academyProgrammes=Object.freeze(['jee-main','jee-advanced','neet-ug
 export const admissionsProgrammes=Object.freeze(['mpc','bipc','jee','neet','eapcet','mec','cec']);
 export const campusKeys=Object.freeze(['kukatpally','nizampet','mehdipatnam','gudimalkapur','miyapur-ac','miyapur-girls']);
 const aHub='/online-coaching/',sHub='/sri-raama/';
+// Outbound destination classification only; these learning entries remain ineligible for tag loading.
+const canonicalAcademyDestinations=new Set(['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']);
 const academyRows=academyProgrammes.map(k=>[aHub+k+'/', ['programme',k]]);
 const admissionsRows=admissionsProgrammes.map(k=>[sHub+'programmes/'+k+'/', ['programme',k]]);
 const campusRows=campusKeys.map(k=>[sHub+'campuses/'+k+'/', ['campus',k]]);
@@ -58,7 +60,7 @@ export function classifyLink(platform,page,href){
  }
  if(u.hash)return null;
  if(platform==='academy'&&u.origin===platforms.admissions.origin&&marketing.admissions.has(u.pathname))return action('ts_pathway_select','offline-admissions');
- if(platform==='admissions'&&u.origin===platforms.academy.origin&&marketing.academy.has(u.pathname))return action('ts_pathway_select','online-coaching');
+ if(platform==='admissions'&&u.origin===platforms.academy.origin&&(marketing.academy.has(u.pathname)||canonicalAcademyDestinations.has(u.pathname)))return action('ts_pathway_select','online-coaching');
  return null;
 }
 export function createAnalytics({platform,href,referrer='',push,load}){
