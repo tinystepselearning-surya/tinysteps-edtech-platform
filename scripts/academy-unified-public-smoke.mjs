@@ -128,6 +128,7 @@ async function captureColdCommercialMetrics(browser,engine){
     assert.deepEqual(violations,[],engine+' cold CSP '+path);
     assert.deepEqual(faults,[],engine+' cold errors '+path);
     assert.deepEqual(outside,[],engine+' cold network '+path);
+    assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' cold persistent learner storage '+path);
     coldCommercialMetrics.push({engine,path,...metrics});
     if(path==='/neet/'&&width===390){
      const scriptPaths=()=>page.evaluate(()=>[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>/\.(?:m?js)$/.test(p)))].sort());
@@ -276,7 +277,19 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.locator('.ja-premium-hero').evaluate(el=>{const a=el.querySelector('.premium-hero-copy').getBoundingClientRect(),b=el.querySelector('.ja-hero-model').getBoundingClientRect();return a.bottom<=b.top+1;}),'Mobile hero order');
     await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);assert.equal(await page.locator('.ja-header-nav').getByRole('link',{name:'Physics',exact:true}).getAttribute('aria-current'),'page');await verifyAdvancedPublicCopy();
-    for(const [path,heading] of [['/jee-advanced/lab/','Advanced scientific and mathematical lab'],['/jee-advanced/practice/','Advanced test centre']]){await page.goto(origin+path);await page.getByRole('heading',{name:heading,exact:true}).last().waitFor();await verifyAdvancedPublicCopy();await verifyRenderedIndex();}}
+    for(const [path,heading] of [['/jee-advanced/lab/','Advanced scientific and mathematical lab'],['/jee-advanced/practice/','Advanced test centre']]){await page.goto(origin+path);await page.getByRole('heading',{name:heading,exact:true}).last().waitFor();await verifyAdvancedPublicCopy();await verifyRenderedIndex();}
+    const key='tinysteps-advanced-revision-preview-v1';
+    await page.evaluate(k=>localStorage.setItem(k,'legacy-test'),key);
+    await page.reload();
+    const remember=page.getByRole('checkbox',{name:'Remember practice summaries and card schedules in this tab'});
+    await remember.waitFor({state:'visible'});
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null,engine+' legacy Advanced progress remains');
+    await remember.check();
+    await page.waitForFunction(k=>sessionStorage.getItem(k)!==null,key);
+    assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' Advanced persisted beyond tab');
+    await page.reload();await remember.waitFor({state:'visible'});assert.ok(await remember.isChecked());
+    await remember.uncheck();await page.waitForFunction(k=>sessionStorage.getItem(k)===null,key);
+   }
    if(p.id==='neet'){await page.getByRole('heading',{name:'NEET Test Centre'}).waitFor();await page.locator('button[data-subject="physics"]').click();await page.getByRole('heading',{name:'Physics practice',exact:true}).waitFor();await page.locator('#shared-unit').waitFor();}
    if(p.id==='tg-eapcet'){await page.getByRole('button',{name:'Open Physics',exact:true}).click();await page.getByRole('heading',{name:'Understand every chapter'}).waitFor();assert.equal(await page.getByRole('combobox',{name:'Subject',exact:true}).inputValue(),'physics');await page.getByRole('navigation',{name:'Academy navigation'}).getByRole('button',{name:'Visual lab',exact:true}).click();await page.locator('.plot-legend-swatch').first().waitFor();assert.ok(await page.locator('.plot-legend-swatch rect').first().getAttribute('fill'));}
    if(p.id==='ap-eapcet'){await page.getByRole('link',{name:'Open free practice workspace'}).click();await page.getByRole('button',{name:/Question bank/}).click();await page.getByRole('button',{name:'Start practice',exact:true}).click();await page.locator('.options button').first().click();await page.locator('.feedback').waitFor();await page.getByRole('button',{name:/Mock examinations/}).click();await page.getByRole('button',{name:'Start practice mock'}).first().click();await page.locator('.options button').first().click();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Submit examination'}).click();await page.getByRole('heading',{name:'My performance',exact:true}).waitFor();await page.locator('.distribution svg').waitFor({state:'visible'});await page.locator('.distribution svg rect').first().waitFor({state:'attached'});assert.ok(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.every(e=>e.hasAttribute('width')&&Number.isFinite(Number(e.getAttribute('width')))&&Number(e.getAttribute('width'))>=0)));assert.equal(await page.locator('.distribution svg rect').count(),3);assert.equal(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.reduce((n,e)=>n+Number(e.getAttribute('width')),0)),160);}
@@ -304,6 +317,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   // Previously held interactive JEE pages plus a representative Advanced chapter and objective.
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
   await settle(page);
+  assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' persistent storage after functional journeys');
   assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');
   await context.close();await captureColdCommercialMetrics(browser,engine);await captureVisuals(browser,engine,expected);
  }finally{await browser.close();}

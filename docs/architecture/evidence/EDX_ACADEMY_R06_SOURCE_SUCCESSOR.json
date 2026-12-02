@@ -199,6 +199,8 @@
   "allowedCandidateChanges": [
     ".github/workflows/admissions-hosting-release.yml",
     "apps/academy-public/src/AcademyHome.tsx",
+    "apps/academy-public/src/AdvancedAssessment.tsx",
+    "apps/academy-public/src/AdvancedRevision.tsx",
     "apps/academy-public/src/InstitutionalAchievementsLink.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
     "apps/academy-public/src/premium.css",
@@ -221,6 +223,7 @@
     "scripts/build-admissions-smart-demo.mjs",
     "scripts/search-release.mjs",
     "scripts/sri-raama-approved-gallery.mjs",
+    "scripts/tg-eapcet-test-centre-smoke.mjs",
     "scripts/verify-admissions-academic-hosting.mjs",
     "scripts/verify-admissions-college-discovery.mjs",
     "scripts/verify-admissions-multibrand.mjs",

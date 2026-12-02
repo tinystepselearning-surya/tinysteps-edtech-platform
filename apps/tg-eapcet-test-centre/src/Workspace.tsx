@@ -3,7 +3,7 @@ import {buildTest,testCatalogue,startAttempt,advanceAttempt,remainingMs,question
 import type {Subject,Stream} from '../../../packages/academy/tg-eapcet/programme.ts';
 import type {PracticeFormat} from '../../../packages/academy/tg-eapcet/reconciled-bank.ts';
 import {emptyProgress,readProgress,archiveAttempt,toggleBookmark,progressReport,revisionTest,type Progress} from '../../../packages/academy/tg-eapcet/learning-progress.ts';
-import {progressKey,storageKey,readTestSession,type Session} from './session.ts';
+import {progressKey,storageKey,readTestSession,readSessionProgress,type Session} from './session.ts';
 export {progressKey,readTestSession} from './session.ts';
 const title=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1).replaceAll('-',' ');
 const clock=(ms:number)=>{const s=Math.max(0,Math.ceil(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');};
@@ -71,9 +71,9 @@ export function TestCentreWorkspace({embedded=false,initialConfig,streamScope,on
  const Root=embedded?'section':'main';
  const defaultForScope:TestConfig=initialConfig??{...defaultConfig,stream:streamScope??defaultConfig.stream};
  const [session,setSession]=useState<Session|null>(readTestSession),[initial,setInitial]=useState<TestConfig>(defaultForScope),[builderKey,setBuilderKey]=useState(0),[storageError,setStorageError]=useState(false);
- const [loaded]=useState(()=>{try{return readProgress(localStorage.getItem(progressKey));}catch{return {progress:emptyProgress(),discarded:1};}}),[progress,setProgress]=useState(loaded.progress),[progressError,setProgressError]=useState(loaded.discarded?'Some local records could not be restored.':'');
+ const [loaded]=useState(()=>{try{return readProgress(readSessionProgress());}catch{return {progress:emptyProgress(),discarded:1};}}),[progress,setProgress]=useState(loaded.progress),[progressError,setProgressError]=useState(loaded.discarded?'Some session records could not be restored.':'');
  const progressRef=useRef(progress);
- function persist(next:Progress){progressRef.current=next;setProgress(next);try{localStorage.setItem(progressKey,JSON.stringify(next));setProgressError('');onProgressChange?.();}catch{setProgressError('Local history storage unavailable or full. Current history is in memory only.');}}
+ function persist(next:Progress){progressRef.current=next;setProgress(next);try{sessionStorage.setItem(progressKey,JSON.stringify(next));setProgressError('');onProgressChange?.();}catch{setProgressError('Session storage unavailable or full. Current history is in memory only.');}}
  useEffect(()=>{if(session?.attempt.submittedAt!==null&&session){try{const next=archiveAttempt(progressRef.current,session.saved,session.plan,session.attempt);if(next!==progressRef.current)persist(next);}catch{setProgressError('Completed attempt could not be archived.');}}},[session]);
  const ref=useRef(session);
  useEffect(()=>{onActiveStreamChange?.(session&&session.attempt.submittedAt===null?session.plan.config.stream:null);},[session,onActiveStreamChange]);
@@ -88,6 +88,6 @@ export function TestCentreWorkspace({embedded=false,initialConfig,streamScope,on
  {!session?<Builder key={builderKey} initial={initial} onStart={start} progress={progress} streamScope={streamScope}/>:session.attempt.submittedAt===null?<Exam session={session} dispatch={dispatch}/>:<Results session={session} retryAllowed={!streamScope||streamScope===session.plan.config.stream} progress={progress} onBookmark={id=>persist(toggleBookmark(progressRef.current,id))} onNew={()=>fresh(initialConfig??{stream:streamScope??session.plan.config.stream,mode:'mixed',count:10})} onRetry={id=>fresh({stream:session.plan.config.stream,mode:'topic',clauseId:id,count:1,seed:1})}/>}
  {progressError&&<p role="alert" className="warning">{progressError}</p>}
  {(!session||session.attempt.submittedAt!==null)&&<LearningProgress key={streamScope??'all'} streamScope={streamScope} progress={progress} onPractice={fresh} onBookmark={id=>persist(toggleBookmark(progressRef.current,id))} onClear={()=>{persist(emptyProgress());if(session&&session.attempt.submittedAt!==null)fresh();}}/>}
- <footer>Single-tab draft review. Active attempts recover within the browser session; completed history and bookmarks remain on this device. No account or cloud sync. Client-side keys and clock are not secure for high-stakes examinations.</footer></Root>;
+ <footer>Single-tab draft review. Active attempts, completed history and bookmarks stay in this browser tab for the session, including refresh. No long-term history is retained. No account or cloud sync. Client-side keys and clock are not secure for high-stakes examinations.</footer></Root>;
 }
 
