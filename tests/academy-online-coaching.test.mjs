@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,enquiryHref,coachingContext,academyContact} from '../packages/academy/site/online-coaching-routes.mjs';
+import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,enquiryHref,coachingContext,academyContact,preparationNeeds,preparationOptions} from '../packages/academy/site/online-coaching-routes.mjs';
 import {publishStudentPage,verifyIndexablePage} from '../scripts/academy-public-indexing.mjs';
 test('CF01 distinct public preparation guidance, not invented course inventory',()=>{
  assert.equal(coachingPageCount,8);assert.equal(new Set(coachingRoutes.map(r=>r.path)).size,7);
@@ -21,4 +21,23 @@ test('CF01 distinct public preparation guidance, not invented course inventory',
  for(const r of coachingRoutes)assert.ok(hub.includes('href="'+r.path+'"'));
  assert.equal(coachingContext('/tg-eapcet/test-centre/'),'');assert.equal(coachingContext('/ap-eapcet/practice/'),'');
  assert.throws(()=>enquiryHref({name:'arbitrary'}),/Unknown/);
+});
+
+test('CF05 need-based guidance is distinct, anonymous and produces contextual email drafts',()=>{
+ for(const r of coachingRoutes){
+  const opts=preparationOptions(r),html=renderCoachingGuide(r);
+  assert.deepEqual(opts.map(o=>o.id),preparationNeeds);
+  assert.equal(new Set(opts.map(o=>o.title)).size,3);
+  assert.equal((html.match(/<details class="cf-choice">/g)||[]).length,3);
+  assert.match(html,/No answers or selections are recorded/);
+  for(const o of opts){
+   assert.ok(o.advice&&o.nextStep);
+   assert.ok(html.includes(o.title));
+   const email=new URL(enquiryHref(r,o.id));
+   assert.match(email.searchParams.get('body'),/Preparation preference:/);
+   assert.ok(email.searchParams.get('body').includes(o.title));
+   assert.ok(email.searchParams.get('subject').includes(r.name));
+  }
+  assert.throws(()=>enquiryHref(r,'unknown'),/Unknown preparation need/);
+ }
 });

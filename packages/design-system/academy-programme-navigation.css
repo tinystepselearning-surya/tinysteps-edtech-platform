@@ -181,3 +181,11 @@ html[data-academy-shell] .cf-hero .cf-primary{background:#bceae3;color:#10283f}
 html[data-academy-shell] .cf-main a:focus-visible,html[data-academy-shell] .academy-coaching-context a:focus-visible{outline:3px solid #227fa2;outline-offset:3px}
 html[data-academy-shell] .cf-main a:not(.cf-primary):not(.cf-secondary){color:#095a70}
 html[data-academy-shell] .cf-note{font-size:.88rem;color:#3e5669}
+
+/* CF05: native, keyboard-operable, no-JavaScript preparation selector. */
+html[data-academy-shell] .cf-choice-list{display:grid;gap:10px}
+html[data-academy-shell] .cf-choice{border:1px solid #c9dce3;border-radius:10px;background:#f7fafc}
+html[data-academy-shell] .cf-choice summary{box-sizing:border-box;min-height:44px;padding:12px 16px;font-weight:700;cursor:pointer;color:#17445b}
+html[data-academy-shell] .cf-choice summary:focus-visible{outline:3px solid #227fa2;outline-offset:3px;border-radius:9px}
+html[data-academy-shell] .cf-choice[open] summary{border-bottom:1px solid #c9dce3;background:#eaf4f7}
+html[data-academy-shell] .cf-choice>div{padding:4px 16px 16px}
