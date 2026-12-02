@@ -21,6 +21,7 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const op=(expectedRevision,extra)=>cmd({admissionCaseId:ac.admissionCaseId,expectedRevision,...extra});
  const leadDetail=await call('crm-detail',{...base,kind:'lead',recordId:lead.leadId});
  const caseDetail=await call('crm-detail',{...base,kind:'case',recordId:ac.admissionCaseId});
+ const linkedCase=await call('crm-detail',{...base,kind:'lead-case',recordId:lead.leadId});assert.deepEqual(linkedCase.record,caseDetail.record);await call('crm-detail',{...otherBase,kind:'lead-case',recordId:lead.leadId},403);
  const queue={...base,kind:'lead',leadId:null,limit:10,after:null};
  const readyQueue=await call('crm-list',{...queue,leadState:'review-ready'});
  assert.ok(readyQueue.records.some(x=>x.leadId===lead.leadId));assert.ok(readyQueue.records.every(x=>x.state==='review-ready'));
@@ -82,13 +83,14 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  assert.equal(app.applicationDraftId,draft.applicationDraftId);assert.equal(app.currentEligibilityVerified,false);assert.equal(app.sourceWorkflowChanged,false);assert.equal(app.snapshot.approved,false);
  for(const k of ['actualApplication','actualAdmission','seatReserved','identityCreated','enrollmentCreated','financialObligation','productionAuthorized'])assert.equal(app[k],false);
  await call('crm-application-detail',{...otherBase,admissionCaseId:ac.admissionCaseId},403);
- const revise=(expectedDraftRevision,action,data)=>op(ready.revision,{applicationDraftId:app.applicationDraftId,expectedDraftRevision,action,data});
+ const revise=(expectedDraftRevision,action,data)=>op(ready.revision,{applicationDraftId:app.applicationDraftId,expectedDraftRevision,action,data,...(action==='review-eligibility'?{expectedEligibilityRevision:1}:{})});
  const docs=['academic-record','identity-evidence','guardian-evidence'].map(kind=>({kind,scenario:'sample-present',reference:randomUUID()}));
  const information={entryLevel:'inter-first-year',previousBoard:'sample-state-board',completionYear:2027,documents:docs};
  const incomplete={...information,documents:docs.map((x,i)=>i===0?{kind:x.kind,scenario:'sample-missing',reference:null}:x)};
  const record=revise(1,'record-information',incomplete),recorded=await call('crm-application-revise',record);
  assert.equal(recorded.state,'information-reviewed');assert.deepEqual(await call('crm-application-revise',record),recorded);
  await call('crm-application-revise',revise(2,'review-eligibility',{decision:'sample-ready-for-decision'}),403);
+ await call('crm-application-revise',{...revise(2,'review-eligibility',{decision:'sample-correction-required'}),expectedEligibilityRevision:2},403);
  assert.equal((await call('crm-application-revise',revise(2,'review-eligibility',{decision:'sample-correction-required'}))).state,'correction-required');
  assert.equal((await call('crm-application-revise',revise(3,'record-information',information))).state,'information-reviewed');
  await call('crm-application-revise',revise(3,'record-information',information),403);

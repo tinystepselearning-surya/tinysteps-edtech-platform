@@ -103,7 +103,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   assert.equal(normalized.programme,'neet-ug','Programme mapping held');
   assert.equal(normalized.adultName,r.adultName);assert.equal(normalized.studentName,r.studentName);assert.equal(normalized.mobile,r.mobile);
   assert.match(r.receipt,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-  assert.match(r.fingerprint,/^[0-9a-f]{64}$/);
+  assert.match(r.fingerprint,/^[0-9a-f]{64}$/);for(const [k,v] of Object.entries(normalized))assert.equal(r[k],v,'Stored normalized source mismatch');assert.equal(r.fingerprint,key(JSON.stringify(normalized)),'Source fingerprint mismatch');
   // Stable request and submission references from existing source; synthetic
   // family/prospect references are deliberately per submission, NOT identity matching.
   // Existing CRM receipt is scoped to this exact actor, scope and grant revision.
@@ -113,6 +113,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   const accepted=await submit(request(ids[0],'neet-ug'),client);
   await submit(request(ids[1],'ap-eapcet'),client);
   const command=await commandFor(ids[0]);
+  await doc(ids[0]).update({studentName:'Altered Synthetic Learner'});await assert.rejects(()=>commandFor(ids[0]),/Source fingerprint mismatch/);await doc(ids[0]).update({studentName:'Synthetic Review Learner'});assert.deepEqual(await commandFor(ids[0]),command);
   assert.equal(command.submissionReference,accepted.receipt);
   assert.ok(!JSON.stringify(command).includes(mobile)&&!JSON.stringify(command).includes('Synthetic Review'));
   await assert.rejects(()=>commandFor(ids[1]),/Programme mapping held/);
@@ -134,7 +135,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   const profile=await profileResponse.json();assert.equal(profile.inquiryCount,1);assert.equal(profile.contactVerified,false);assert.equal(profile.consentVerified,false);assert.equal(profile.marketingAuthorized,false);
   assert.equal((await post('crm-profile',{...other,leadId:result.leadId},handle)).status,403);
   const retained=(await doc(ids[0]).get()).data();assert.equal(retained.receipt,accepted.receipt);assert.equal(retained.state,'new');assert.equal(retained.programme,'neet-ug');assert.equal(retained.landingPath,'/jee/');assert.equal(retained.studentName,'Synthetic Review Learner');
-  return {mode:'EMULATOR_ONLY',persistedSourceRead:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the two test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.

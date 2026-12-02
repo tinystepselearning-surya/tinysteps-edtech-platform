@@ -206,7 +206,7 @@ try{
    await page.locator('#opsReportRun').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
    assert.match(await page.locator('#opsReportNote').innerText(),/Report v1.*not an atomic snapshot/);
    assert.equal(await page.locator('#opsReport .ops-report-section').count(),4);
-   assert.match(await page.locator('#opsReport').innerText(),/Traversal exhausted/);
+   assert.match(await page.locator('#opsReport').innerText(),/Traversal ended — completeness unverified/);
    assert.match(await page.locator('#opsReport').innerText(),/All recorded enquiries on loaded leads/);
    assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline']);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations report overflow '+width);

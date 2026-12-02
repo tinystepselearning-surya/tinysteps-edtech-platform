@@ -105,6 +105,9 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
    assert.equal((await post('crm-detail',{...input,tenantId:a.tenantId})).status,403);
   }
   assert.equal((await post('crm-detail',{...leadInput,kind:'inquiry'})).status,403);
+  const relation={...leadInput,kind:'lead-case'},linked=await post('crm-detail',relation);assert.equal(linked.status,200);assert.equal((await linked.json()).record.admissionCaseId,admission.admissionCaseId);
+  const none=await post('crm-detail',{...relation,recordId:undecided.leadId});assert.equal(none.status,200);assert.equal((await none.json()).record,null);
+  assert.equal((await post('crm-detail',{...relation,...online})).status,403);
   assert.equal((await db.collection('reviewCrmInquiries').where('leadId','==',first.leadId).get()).size,2);
   assert.equal((await db.collection('reviewCrmCases').get()).size,1);
   await pg.update({status:'inactive',revision:2});
@@ -113,7 +116,7 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
   assert.equal((await post('crm-detail',leadInput)).status,403);
   assert.equal((await post('crm-detail',caseInput)).status,200);
   await caseGrant.update({status:'inactive',revision:2});await assert.rejects(()=>svc.openReviewAdmissionCase(idToken,command),/unavailable/);
-  assert.equal((await post('crm-detail',caseInput)).status,403);
+  assert.equal((await post('crm-detail',caseInput)).status,403);assert.equal((await post('crm-detail',relation)).status,403);
   assert.equal((await post('crm-case',command)).status,403);
   assert.equal((await db.collection('people').get()).size,beforePeople);
   for(const collection of ['leads','admissionCases','personContacts','learnerProfiles','consentRecords','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','outboxEvents'])assert.equal((await db.collection(collection).get()).size,0);

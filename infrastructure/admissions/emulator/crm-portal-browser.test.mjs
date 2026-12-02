@@ -65,7 +65,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await click('Ready for case review');
   await choose('leadState','received');await wait('rows','No records');
   await choose('leadState','review-ready');await wait('rows','Lead');await pick();
-  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');
+  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');await pick();await wait('actions','Open existing case');assert.equal(await p.getByRole('button',{name:'Open held admission case',exact:true}).count(),0);await click('Open existing case');await wait('heading','Admission cases');await wait('selected','Case');
   await nav('board','Admissions pipeline');await wait('allocationSummary','Unassigned: 1');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
   await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await wait('allocationSummary','Unassigned: 0');
@@ -116,7 +116,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await wait('opsActivity','Last recorded enquiry');await wait('opsSignals','Qualification backlog');await choose('opsActivityKind','tasks');await wait('opsActivity','Scheduled follow-ups');assert.equal(await p.getByText('Recorded enquiries',{exact:true}).count(),0);await choose('opsActivityKind','all');
   await choose('opsCompareScope',online.organisationId+':online');await p.locator('#opsCompare').click();await wait('opsCompareNote','Separate bounded snapshots');assert.equal(await p.locator('#opsComparison .ops-compare-card').count(),2);assert.match(await p.locator('#opsComparison .ops-compare-card').nth(1).innerText(),/Loaded leads \/ cases \/ tasks: 0 \/ 0 \/ 0/);
   await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');assert.equal(await p.locator('#opsComparison .ops-compare-card').count(),0);await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
-  await p.locator('#opsReportRun').click();await wait('opsReportNote','Report v1');assert.match(await p.locator('#opsReport').innerText(),/Traversal exhausted/);assert.match(await p.locator('#opsReport').innerText(),/All recorded enquiries on loaded leads/);assert.equal(await p.locator('#opsReport .ops-report-section').count(),4);
+  await p.locator('#opsReportRun').click();await wait('opsReportNote','Report v1');assert.match(await p.locator('#opsReport').innerText(),/Traversal ended — completeness unverified/);assert.match(await p.locator('#opsReport').innerText(),/All recorded enquiries on loaded leads/);assert.equal(await p.locator('#opsReport .ops-report-section').count(),4);
   await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');assert.equal(await p.locator('#opsReport .ops-report-section').count(),0);await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
   await nav('readiness','Application readiness');await wait('rows','Case');
   const a=(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data(),key=createHash('sha256').update(JSON.stringify([a.personId,a.tenantId,physical.organisationId,'crm-guidance-physical-review'])).digest('hex');
