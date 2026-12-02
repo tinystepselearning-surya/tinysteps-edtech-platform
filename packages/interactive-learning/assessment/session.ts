@@ -41,28 +41,37 @@ export function scoreItem(pathway:Pathway,q:PracticeItem,response:Response):{out
  return {outcome:'incorrect',points:rule.wrong,maximum:rule.full};
 }
 function learnerItem(q:BankItem){const {item,...metadata}=q;return {...metadata,kind:item.kind,prompt:item.prompt,level:item.level,...(item.kind==='numeric'?{}:{options:[...item.options]}),rule:practiceRule(q.pathway,item.kind)};}
-type ReviewRow=ReturnType<typeof learnerItem>&{response:Response;marked:boolean;key:PracticeItem['answer'];explanation:string;outcome:Outcome;points:number;maximum:number};
+type ReviewRow=ReturnType<typeof learnerItem>&{elapsedMs:number;visited:boolean;response:Response;marked:boolean;key:PracticeItem['answer'];explanation:string;outcome:Outcome;points:number;maximum:number};
 type Summary={correct:number;partial:number;incorrect:number;blank:number;score:number;maximum:number};
 function summarize(rows:readonly ReviewRow[]):Summary{return rows.reduce((s,q)=>({...s,[q.outcome]:s[q.outcome]+1,score:s.score+q.points,maximum:s.maximum+q.maximum}),{correct:0,partial:0,incorrect:0,blank:0,score:0,maximum:0});}
-type Result=Summary&{reason:'submitted'|'deadline';rows:ReviewRow[];subjects:(Summary&{subject:string})[];concepts:(Summary&{lab:string})[];masteryEstablished:false};
+type Result=Summary&{elapsedMs:number;attempted:number;attemptedAccuracy:number|null;completion:number;reason:'submitted'|'deadline';rows:ReviewRow[];subjects:(Summary&{subject:string})[];concepts:(Summary&{lab:string})[];masteryEstablished:false};
 export class AssessmentSession{
- #plan:ReturnType<typeof createAssessmentPlan>;#clock:()=>number;#last:number;#deadline:number;#index=0;#answers=new Map<string,Response>();#marked=new Set<string>();#result?:Result;
- constructor(config:Config,clock:()=>number=()=>Date.now()){this.#plan=createAssessmentPlan(config);this.#clock=clock;this.#last=this.#now();this.#deadline=this.#last+config.minutes*60000;}
+ #plan:ReturnType<typeof createAssessmentPlan>;#clock:()=>number;#last:number;#deadline:number;#index=0;#started:number;#entered:number;#durations=new Map<string,number>();#visited=new Set<string>();#answers=new Map<string,Response>();#marked=new Set<string>();#result?:Result;
+ constructor(config:Config,clock:()=>number=()=>Date.now()){this.#plan=createAssessmentPlan(config);this.#clock=clock;this.#last=this.#now();this.#started=this.#last;this.#entered=this.#last;this.#deadline=this.#last+config.minutes*60000;this.#visited.add(this.#plan.items[0].id);}
  #now(){const n=this.#clock();check(int(n,0,Number.MAX_SAFE_INTEGER-7200000),'Invalid clock');return n;}
  #time(){this.#last=Math.max(this.#last,this.#now());return this.#last;}
+ #accrue(now:number){const end=Math.min(now,this.#deadline),id=this.#plan.items[this.#index].id;this.#durations.set(id,(this.#durations.get(id)??0)+Math.max(0,end-this.#entered));this.#entered=end;}
  #finish(reason:Result['reason']){
   if(this.#result)return;
-  const rows=this.#plan.items.map(q=>{const response=this.#answers.get(q.id)??null;return {...learnerItem(q),response:copy(response),marked:this.#marked.has(q.id),key:copy(q.item.answer),explanation:q.item.explanation,...scoreItem(q.pathway,q.item,response)};});
-  this.#result={...summarize(rows),reason,rows,subjects:[...new Set(rows.map(q=>q.subject))].map(subject=>({subject,...summarize(rows.filter(q=>q.subject===subject))})),concepts:[...new Set(rows.map(q=>q.lab))].map(lab=>({lab,...summarize(rows.filter(q=>q.lab===lab))})),masteryEstablished:false};
+  this.#accrue(this.#last);
+  const rows=this.#plan.items.map(q=>{const response=this.#answers.get(q.id)??null;return {...learnerItem(q),elapsedMs:this.#durations.get(q.id)??0,visited:this.#visited.has(q.id),response:copy(response),marked:this.#marked.has(q.id),key:copy(q.item.answer),explanation:q.item.explanation,...scoreItem(q.pathway,q.item,response)};});
+  const summary=summarize(rows),attempted=rows.length-summary.blank;
+  this.#result={...summary,elapsedMs:Math.min(this.#last,this.#deadline)-this.#started,attempted,attemptedAccuracy:attempted?summary.correct/attempted:null,completion:attempted/rows.length,reason,rows,subjects:[...new Set(rows.map(q=>q.subject))].map(subject=>({subject,...summarize(rows.filter(q=>q.subject===subject))})),concepts:[...new Set(rows.map(q=>q.lab))].map(lab=>({lab,...summarize(rows.filter(q=>q.lab===lab))})),masteryEstablished:false};
  }
  #tick(){const now=this.#time();if(now>=this.#deadline)this.#finish('deadline');return now;}
  #active(){this.#tick();check(!this.#result,'Assessment already submitted');}
  view(){
   const now=this.#tick(),items=this.#plan.items.map(learnerItem);
-  return copy({version:this.#plan.version,config:this.#plan.config,index:this.#index,items,answers:items.map(q=>this.#answers.get(q.id)??null),marked:items.map(q=>this.#marked.has(q.id)),remainingSeconds:this.#result?0:Math.max(0,Math.ceil((this.#deadline-now)/1000)),maximum:this.#plan.maximum,result:this.#result});
+  return copy({version:this.#plan.version,config:this.#plan.config,index:this.#index,items,answers:items.map(q=>this.#answers.get(q.id)??null),marked:items.map(q=>this.#marked.has(q.id)),visited:items.map(q=>this.#visited.has(q.id)),remainingSeconds:this.#result?0:Math.max(0,Math.ceil((this.#deadline-now)/1000)),maximum:this.#plan.maximum,result:this.#result});
  }
  answer(response:Response){this.#active();const q=this.#plan.items[this.#index];validateResponse(q.item,response);if(response===null)this.#answers.delete(q.id);else this.#answers.set(q.id,copy(response));return this.view();}
- navigate(index:number){this.#active();check(int(index,0,this.#plan.items.length-1),'Invalid question index');this.#index=index;return this.view();}
+ navigate(index:number){this.#active();check(int(index,0,this.#plan.items.length-1),'Invalid question index');this.#accrue(this.#last);this.#index=index;this.#visited.add(this.#plan.items[index].id);return this.view();}
  toggleReview(){this.#active();const id=this.#plan.items[this.#index].id;if(this.#marked.has(id))this.#marked.delete(id);else this.#marked.add(id);return this.view();}
  submit(){this.#tick();this.#finish('submitted');return this.view();}
+}
+
+export type ReviewFilter='all'|'needs-review'|'correct'|'partial'|'incorrect'|'blank'|'marked';
+export function reviewRows(result:Result,filter:ReviewFilter,subject:string='all'){
+ check(['all','needs-review','correct','partial','incorrect','blank','marked'].includes(filter),'Invalid review filter');
+ return result.rows.map((row,index)=>({row,index})).filter(({row})=>(subject==='all'||row.subject===subject)&&(filter==='all'||(filter==='marked'?row.marked:filter==='needs-review'?row.outcome!=='correct':row.outcome===filter)));
 }
