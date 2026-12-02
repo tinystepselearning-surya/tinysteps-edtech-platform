@@ -3,8 +3,8 @@ on:
   pull_request:
     paths:
       - 'packages/analytics/**'
-      - 'scripts/ga01-analytics-candidate.mjs'
-      - 'tests/ga01-analytics.test.mjs'
+      - 'scripts/ga01-*.mjs'
+      - 'tests/ga01-*.test.mjs'
       - '.github/workflows/ga01-analytics.yml'
   workflow_dispatch:
 permissions:
@@ -17,4 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.1'
-      - run: node --test tests/ga01-analytics.test.mjs
+      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ga01-tools" --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          "$RUNNER_TEMP/ga01-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Rehearse consent in Chromium with intercepted requests
+        env:
+          GA01_TOOL_DIR: ${{ runner.temp }}/ga01-tools
+        run: node scripts/ga01-browser-rehearsal.mjs

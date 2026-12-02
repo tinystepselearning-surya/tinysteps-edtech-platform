@@ -1,20 +1,41 @@
-// Candidate only. Never add to production pages before the reviewed GA01 release.
-import {createAnalytics,platforms} from './ga01-policy.mjs';
+// Candidate only: this is not a production consent-management or age-verification solution.
+import {createAnalytics,eligiblePage,platforms} from './ga01-policy.mjs';
 const platform=Object.keys(platforms).find(k=>platforms[k].origin===location.origin);
 if(platform && !document.getElementById('ts-analytics-choice')){
+ const page=eligiblePage(platform,location.href),config=platforms[platform];
+ let tag;
  const model=createAnalytics({platform,href:location.href,referrer:document.referrer,
  push(value){window.dataLayer=window.dataLayer||[];if(Array.isArray(value)){(function(){window.dataLayer.push(arguments)})(...value);}else window.dataLayer.push(value);},
- load(src){const s=document.createElement('script');s.async=true;s.src=src;s.referrerPolicy='no-referrer';document.head.append(s);}
+ load(src){window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});tag=document.createElement('script');tag.async=true;tag.src=src;tag.referrerPolicy='no-referrer';document.head.append(tag);}
  });
  if(model.eligible){
-  const section=document.createElement('section');section.id='ts-analytics-choice';section.setAttribute('aria-label','Optional website analytics');
-  const note=document.createElement('p');note.textContent='Optional analytics: adults may allow Google Analytics to measure visits to this information page. No advertising or enquiry details. Declining does not affect access.';
+  const section=document.createElement('section');section.id='ts-analytics-choice';section.setAttribute('aria-labelledby','ts-analytics-heading');
+  const heading=document.createElement('h2');heading.id='ts-analytics-heading';heading.textContent='Optional website analytics';
+  const note=document.createElement('p');note.textContent='If you are an adult, you may choose to allow Google Analytics to measure visits to this information page. Advertising and enquiry information are not part of the intended measurement. Declining does not affect access. Your choice applies to this page only.';
+  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Analytics is off.';
+  const choices=document.createElement('div');choices.className='ts-analytics-actions';
   const yes=document.createElement('button');yes.type='button';yes.textContent='I am an adult — allow analytics';
   const no=document.createElement('button');no.type='button';no.textContent='Continue without analytics';
-  yes.addEventListener('click',()=>{if(model.accept(true)){yes.disabled=true;no.textContent='Withdraw analytics consent';note.textContent='Optional analytics allowed on this page. You can withdraw at any time.';}});
-  no.addEventListener('click',()=>{const active=model.decline();if(active){location.reload();return;}section.remove();});
-  section.append(note,yes,no);document.body.append(section);
-  // Do not carry analytics consent into a different document or learning workspace.
-  window.addEventListener('pagehide',()=>model.decline(),{once:true});
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/ga01-candidate/ga01.css';document.head.append(css);
+  function stop(){
+   const wasActive=model.decline();
+   if(wasActive){window['ga-disable-'+config.measurement]=true;tag?.remove();}
+   yes.disabled=true;status.textContent='Analytics is off.';
+   return wasActive;
+  }
+  yes.addEventListener('click',()=>{
+   if(eligiblePage(platform,location.href)!==page){stop();return;}
+   if(window.dataLayer!==undefined||document.querySelector('script[src*="googletagmanager.com"]')){stop();status.textContent='Analytics unavailable on this page.';return;}
+   if(model.accept(true)){yes.disabled=true;no.textContent='Withdraw analytics consent';status.textContent='You have allowed optional analytics on this page.';no.focus();}
+  });
+  no.addEventListener('click',()=>{const active=stop();if(active){location.reload();return;}choices.remove();status.focus?.();});
+  choices.append(yes,no);section.append(heading,note,status,choices);document.body.append(section);
+  window.addEventListener('pagehide',stop,{once:true});
+  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+  const check=()=>{if(location.href!==page)stop();};
+  window.addEventListener('hashchange',check);window.addEventListener('popstate',check);
+  // Navigation API is supplementary; unsupported browsers and history-based navigation
+  // must be reviewed before production integration. Removing a loaded tag is not an unload guarantee.
+  window.navigation?.addEventListener('navigate',event=>{if(event.destination.url!==page)stop();});
  }
 }

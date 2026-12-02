@@ -1,0 +1,63 @@
+// All HTTP requests are intercepted. No real Google tags, data collection or production website calls.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {join} from 'node:path';
+import {platforms} from '../packages/analytics/ga01-policy.mjs';
+import {proposedPolicy,readBaseline} from './ga01-csp-review.mjs';
+const toolDir=process.env.GA01_TOOL_DIR;assert.ok(toolDir,'Set GA01_TOOL_DIR to isolated Playwright installation');
+const {chromium}=createRequire(join(toolDir,'package.json'))('playwright');
+const browser=await chromium.launch({headless:true,args:['--disable-background-networking']});
+const assets=new Map(['ga01-browser.mjs','ga01-policy.mjs','ga01.css'].map(name=>[name,readFileSync(new URL('../packages/analytics/'+name,import.meta.url),'utf8')]));
+let cases=0;
+try{
+ for(const [platform,path] of [['academy','/online-coaching/'],['admissions','/'],['admissions','/sri-raama/']]){
+  const p=platforms[platform],url=p.origin+path,csp=proposedPolicy(platform,path,readBaseline(platform)).proposed;
+  for(const mode of ['accept','decline','query','private','duplicate','navigation']){
+   const context=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
+   const tags=[],unexpected=[],errors=[];
+   try{
+    await context.route('**/*',async route=>{
+     const u=new URL(route.request().url());
+     if(u.origin===p.origin){
+      if(u.pathname.startsWith('/ga01-candidate/')){
+       const name=u.pathname.split('/').at(-1);if(!assets.has(name)){unexpected.push(u.href);return route.abort();}
+       return route.fulfill({status:200,contentType:name.endsWith('.css')?'text/css':'text/javascript',body:assets.get(name)});
+      }
+      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rehearsal</title></head><body><main><h1>Information</h1></main><script type="module" src="/ga01-candidate/ga01-browser.mjs"></script></body></html>'});
+     }
+     if(u.href==='https://www.googletagmanager.com/gtm.js?id='+p.container){tags.push(u.href);return route.fulfill({status:200,contentType:'text/javascript',body:'window.__ga01MockLoaded=true;'});}
+     if(u.pathname==='/favicon.ico')return route.fulfill({status:204,body:''});
+     unexpected.push(u.href);return route.abort();
+    });
+    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+    const target=mode==='query'?url+'?email=synthetic%40example.test':mode==='private'?p.origin+(platform==='academy'?'/jee/':'/surya/'):url;
+    await page.goto(target,{waitUntil:'load'});
+    const yes=page.getByRole('button',{name:'I am an adult — allow analytics',exact:true});
+    if(['query','private'].includes(mode)){assert.equal(await yes.count(),0);assert.equal(tags.length,0);}
+    else{
+     await yes.waitFor();assert.equal(tags.length,0);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
+     if(mode==='decline'){
+      await page.getByRole('button',{name:'Continue without analytics'}).click();assert.equal(tags.length,0);assert.equal(await yes.count(),0);
+     }else if(mode==='duplicate'){
+      await page.evaluate(()=>{window.dataLayer=[];});await yes.click();assert.equal(tags.length,0);assert.equal(await yes.isDisabled(),true);
+     }else{
+      await yes.click();await page.waitForFunction(()=>window.__ga01MockLoaded===true);assert.equal(tags.length,1);
+      const data=await page.evaluate(()=>window.dataLayer.map(x=>x&&x[0]==='consent'?Array.from(x):x));
+      assert.equal(data.filter(x=>x.event==='ts_page_view').length,1);assert.equal(data.find(x=>x.event==='ts_page_view').ts_page_location,url);
+      assert.equal(data[0][2].analytics_storage,'denied');assert.equal(data[1][2].analytics_storage,'granted');assert.equal(data[1][2].ad_storage,'denied');assert.equal(await yes.isDisabled(),true);
+      if(mode==='navigation'){
+       await page.evaluate(()=>{location.hash='private';});await page.waitForFunction(id=>window['ga-disable-'+id]===true,p.measurement);assert.equal(tags.length,1);
+      }else{
+       await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.getByRole('button',{name:'Withdraw analytics consent'}).click()]);
+       await yes.waitFor();assert.equal(tags.length,1);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
+      }
+     }
+    }
+    assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);cases++;
+   }finally{await context.close();}
+  }
+ }
+ console.log('GA01 mocked browser rehearsal: '+cases+' cases passed; no real tag loaded.');
+}finally{await browser.close();}

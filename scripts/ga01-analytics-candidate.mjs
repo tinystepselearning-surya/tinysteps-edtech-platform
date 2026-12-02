@@ -20,7 +20,7 @@ export function buildCandidate(platform,source,dest){
  const changes=routes.map(route=>{const path=route.slice(1)+'index.html';const before=readFileSync(join(source,path),'utf8');return {route,path,before,after:insertCandidate(before)};});
  mkdirSync(dest,{recursive:true});const digest=s=>createHash('sha256').update(s).digest('hex');
  for(const item of changes){const path=join(dest,item.path);mkdirSync(resolve(path,'..'),{recursive:true});writeFileSync(path,item.after);}
- mkdirSync(join(dest,'ga01-candidate'));for(const file of ['ga01-policy.mjs','ga01-browser.mjs'])writeFileSync(join(dest,'ga01-candidate',file),readFileSync(join(root,'packages/analytics',file)));
+ mkdirSync(join(dest,'ga01-candidate'));for(const file of ['ga01-policy.mjs','ga01-browser.mjs','ga01.css'])writeFileSync(join(dest,'ga01-candidate',file),readFileSync(join(root,'packages/analytics',file)));
  const report={mode:'GA01_PARTIAL_NON_DEPLOYABLE_OVERLAY',platform,configuration:platforms[platform],routes:changes.map(x=>({route:x.route,originalSha256:digest(x.before),candidateSha256:digest(x.after)})),deployAuthorized:false,containerDestinationVerified:false,privacyApproved:false,liveVerified:false,productionConfigChanged:false};
  writeFileSync(join(dest,'candidate-report.json'),JSON.stringify(report,null,2)+'\n');return report;
 }
