@@ -92,7 +92,7 @@ try{
     await selectLab(/Forces and friction/);
     await dragHandle('Drag applied force',16,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Applied force"]').value==='24');await press('Push here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
-    await page.getByText('6 m',{exact:true}).waitFor();
+    await page.locator('.exam-metrics').getByText('6 m',{exact:true}).waitFor();
     await selectLab(/Work and energy/);await press('Release here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.exam-metrics strong')).filter(el=>el.textContent==='60 J').length===2);
