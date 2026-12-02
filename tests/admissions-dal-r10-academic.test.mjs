@@ -30,5 +30,5 @@ test('contextual preview resource links resolve to public-scope Academy routes a
   }
   if(!resources.length)assert.doesNotMatch(html,/Apply the concept with Academy resources/);
  }
- const weekly=drafts.find(d=>d.slug==='weekly-error-review');assert.equal(evidenceByArticle[weekly.slug].questions.length,2);
+ const weekly=drafts.find(d=>d.slug==='weekly-error-review');assert.equal(evidenceByArticle[weekly.slug].questions.length,10);
 });
