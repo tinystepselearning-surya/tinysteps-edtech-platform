@@ -353,9 +353,8 @@ const section=(title,content)=>'<section class="content-section"><div class="sec
 export function discoveryContact(route){
  assert.ok(discoveryRoutes.includes(route),'Unknown discovery route');
  const context=contactContext('/sri-rama/apply/');
- const draft=new URL(contactEmail(context));
- draft.searchParams.set('body',draft.searchParams.get('body')+'\r\nGuide viewed: '+route.h1);
- return {phone:'tel:'+context.phone,email:draft.toString()};
+ const draft=contactEmail(context);
+ return {phone:'tel:'+context.phone,email:draft+encodeURIComponent('\r\nGuide viewed: '+route.h1)};
 }
 export function renderDiscovery(route,header,footer){
  const url=origin+route.path, siteId=origin+'/#website',publisherId='https://tinystepslearning.com/#organization',institutionId=origin+base+'#institution',graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':publisherId,name:'Tiny Steps Learning',url:'https://tinystepslearning.com/'},{'@type':'WebSite','@id':siteId,name:'Tiny Steps Admissions',url:origin+'/',inLanguage:'en-IN',publisher:{'@id':publisherId}},{'@type':'EducationalOrganization','@id':institutionId,name:'Sri Raama Educational Institutions',url:origin+base},{'@type':'WebPage','@id':url+'#page',url,name:route.title,description:route.description,inLanguage:'en-IN',isPartOf:{'@id':siteId},about:{'@id':institutionId},publisher:{'@id':publisherId},breadcrumb:{'@id':url+'#breadcrumbs'}},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{ '@type':'ListItem',position:1,name:'Admissions',item:origin+'/'},{'@type':'ListItem',position:2,name:'Sri Raama',item:origin+base},{'@type':'ListItem',position:3,name:route.h1,item:url}]}]};
