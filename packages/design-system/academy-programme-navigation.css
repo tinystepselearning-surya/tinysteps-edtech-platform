@@ -189,3 +189,52 @@ html[data-academy-shell] .cf-choice summary{box-sizing:border-box;min-height:44p
 html[data-academy-shell] .cf-choice summary:focus-visible{outline:3px solid #227fa2;outline-offset:3px;border-radius:9px}
 html[data-academy-shell] .cf-choice[open] summary{border-bottom:1px solid #c9dce3;background:#eaf4f7}
 html[data-academy-shell] .cf-choice>div{padding:4px 16px 16px}
+
+/* CF-R11: commercial programme design, shared by all eight static coaching pages. */
+html[data-academy-shell] .cf-main{max-width:1600px;padding:clamp(16px,2.5vw,40px)}
+html[data-academy-shell] .cf-programme-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(18px,3vw,44px);padding:clamp(24px,3.2vw,48px);--cf-accent:#80e1ed;background:radial-gradient(ellipse at 90% 20%,#234d65,transparent 60%),#10283f}
+html[data-academy-shell] [data-visual="medical"]{--cf-accent:#94e7c1}
+html[data-academy-shell] [data-visual="advanced"]{--cf-accent:#c1b4ff}
+html[data-academy-shell] [data-visual="telangana"]{--cf-accent:#f4cf80}
+html[data-academy-shell] [data-visual="andhra"]{--cf-accent:#88d7fb}
+html[data-academy-shell] [data-visual="stem"]{--cf-accent:#a9e7ad}
+html[data-academy-shell] [data-visual="guidance"]{--cf-accent:#c4d6ed}
+html[data-academy-shell] .cf-programme-hero h1{font-size:clamp(1.85rem,3.4vw,3.3rem);letter-spacing:-.035em;max-width:20ch}
+html[data-academy-shell] .cf-programme-hero .cf-kicker{color:var(--cf-accent)}
+html[data-academy-shell] .cf-hero-note{font-size:.83rem;color:#d1e5ed}
+html[data-academy-shell] .cf-subjects{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+html[data-academy-shell] .cf-subjects span{font-size:.76rem;font-weight:650;border-radius:6px;padding:4px 9px;background:#eef4f8;color:#24435a}
+html[data-academy-shell] .cf-hero .cf-subjects span{background:#203e55;color:#e7f3f9;border:1px solid #466278}
+html[data-academy-shell] .cf-experience{min-width:0;background:#0d2135;border:1px solid #436176;border-radius:16px;padding:clamp(14px,2vw,24px);color:var(--cf-accent)}
+html[data-academy-shell] .cf-visual-label{font-size:.72rem;letter-spacing:.12em;font-weight:700;margin:0!important;color:var(--cf-accent)!important}
+html[data-academy-shell] .cf-motif{display:block;width:100%;max-height:230px;margin:auto;color:var(--cf-accent,#80e1ed)}
+html[data-academy-shell] .cf-orbit{transform-origin:160px 100px;animation:cf-orbit-spin 28s linear infinite}
+html[data-academy-shell] .cf-nucleus{transform-origin:center;transform-box:fill-box;animation:cf-pulse 4s ease-in-out infinite}
+@keyframes cf-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes cf-pulse{50%{opacity:.65;transform:scale(1.08)}}
+html[data-academy-shell] .cf-visual-title{color:var(--cf-accent)!important;font-weight:750;font-size:1.05rem;margin:0 0 10px}
+html[data-academy-shell] .cf-discovery{border:1px solid #4d7185;border-radius:8px;padding:10px 12px;color:#eef9ff}
+html[data-academy-shell] .cf-discovery summary{min-height:44px;cursor:pointer;font-weight:650}
+html[data-academy-shell] .cf-discovery p{font-size:.88rem;margin:8px 0}
+html[data-academy-shell] .cf-main .cf-visual-link{color:#a4e9ef!important;display:inline-flex;align-items:center;min-height:44px}
+html[data-academy-shell] .cf-main .cf-whatsapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:9px 15px;border-radius:9px;border:1px solid #9cd8ba;background:#176148;color:#fff!important;font-weight:750;text-decoration:none}
+html[data-academy-shell] .cf-enquiry{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.36fr);gap:20px;align-items:center;background:#e9f6f2;border-color:#c0dfd0}
+html[data-academy-shell] .cf-enquiry-action{display:grid;gap:10px;justify-items:stretch}
+html[data-academy-shell] .cf-section-label{font-size:.72rem;font-weight:750;letter-spacing:.12em;color:#126878;margin:0 0 8px}
+html[data-academy-shell] .cf-programme-grid,html[data-academy-shell] .cf-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html[data-academy-shell] .cf-step-grid{list-style:none;padding:0;margin:0}
+html[data-academy-shell] .cf-step-grid li{border:1px solid #d1e0e8;border-radius:12px;padding:18px}
+html[data-academy-shell] .cf-step-number{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#dff2f4;color:#135466;font-weight:750}
+html[data-academy-shell] .cf-programme-grid .cf-programme-card{display:flex;flex-direction:column;overflow:hidden;padding:0;min-width:0;background:#fff}
+html[data-academy-shell] .cf-card-visual{position:relative;background:#10283f;padding:10px 16px;color:var(--cf-accent,#80e1ed)}
+html[data-academy-shell] .cf-card-visual .cf-motif{height:106px}
+html[data-academy-shell] .cf-card-visual>span{font-size:.7rem;font-weight:700;letter-spacing:.08em}
+html[data-academy-shell] .cf-card-copy{padding:16px;display:flex;flex-direction:column;flex:1;align-items:flex-start;gap:6px}
+html[data-academy-shell] .cf-card-copy h3,html[data-academy-shell] .cf-card-copy p{margin:0}
+html[data-academy-shell] .cf-card-copy p{font-size:.91rem}
+html[data-academy-shell] .cf-card-copy .cf-secondary{margin-top:auto}
+html[data-academy-shell] .cf-cross-ref{margin-top:18px;border-radius:12px;background:#edf4f8;padding:18px}
+html[data-academy-shell] .cf-main summary:focus-visible{outline:3px solid #25a4b5;outline-offset:3px}
+@media(max-width:960px){html[data-academy-shell] .cf-programme-grid,html[data-academy-shell] .cf-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){html[data-academy-shell] .cf-programme-hero,html[data-academy-shell] .cf-enquiry,html[data-academy-shell] .cf-programme-grid,html[data-academy-shell] .cf-step-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-hero .cf-actions>a{width:100%;justify-content:center}html[data-academy-shell] .cf-motif{max-height:180px}}
+@media(prefers-reduced-motion:reduce){html[data-academy-shell] .cf-orbit,html[data-academy-shell] .cf-nucleus{animation:none}}
