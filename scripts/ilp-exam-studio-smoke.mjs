@@ -72,7 +72,7 @@ try{
     await programme('AP EAPCET');await page.getByText(/sum of the roots of x²/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient b"]').inputValue(),'-6');
     await programme('JEE Main');await browse();
     await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
-    await press('All subjects');await press('Browse labs');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Next laboratory');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Previous laboratory');await press('Open experiment');
+    await press('All subjects');await press('Browse labs');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Next laboratory');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button',{name:/Projectile motion/}).getAttribute('aria-pressed'),'true');await press('Previous laboratory');await press('Open experiment');
     assert.equal(await page.locator('.exam-controls').isVisible(),false);
     await precision();assert.equal(await page.locator('.exam-controls').isVisible(),true);await fitView();await browse();await fitView();await press('Experiment');
     const dragHandle=async(label,dx,dy)=>{

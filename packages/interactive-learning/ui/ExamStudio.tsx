@@ -57,7 +57,8 @@ export function ExamStudio(){
  const [subject,setSubject]=useState('All subjects');
  const [view,setView]=useState<WorkspaceView>('experiment');
  const selected=labs.find(l=>l.id===lab)!;
- const visible=labs.filter(l=>subject==='All subjects'||l.subject===subject);
+ const visible=['Mathematics','Physics','Chemistry'].flatMap(name=>labs.filter(l=>l.subject===name&&(subject==='All subjects'||l.subject===subject)));
+ useEffect(()=>{const previous=document.title;document.title='Tiny Steps Academy · Exam Concept Laboratories';return()=>{document.title=previous;};},[]);
  const index=visible.findIndex(l=>l.id===lab);
  const experimentButton=React.useRef<HTMLButtonElement>(null);
  function chooseLab(id:Lab){setLab(id);}
