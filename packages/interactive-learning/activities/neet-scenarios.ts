@@ -7,7 +7,15 @@ export const physiologyLabs=[
 {id:'excretion',title:'Nephron filtration and reabsorption',subject:'Biology',topic:'Excretory products and elimination'},
 {id:'neural-coordination',title:'Neural impulse and membrane potential',subject:'Biology',topic:'Neural control and coordination'}
 ] as const;
-export type BiologyLab=PhysiologyLab|'cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
+export type PlantEcologyLab='photosynthesis'|'transpiration'|'plant-transport'|'population-ecology'|'natural-selection';
+export const plantEcologyLabs=[
+{id:'photosynthesis',title:'Photosynthesis and limiting factors',subject:'Biology',topic:'Photosynthesis in higher plants'},
+{id:'transpiration',title:'Stomata and transpiration',subject:'Biology',topic:'Plant water relations'},
+{id:'plant-transport',title:'Xylem and phloem transport',subject:'Biology',topic:'Transport in plants'},
+{id:'population-ecology',title:'Population growth and carrying capacity',subject:'Biology',topic:'Organisms and populations'},
+{id:'natural-selection',title:'Natural selection and trait frequency',subject:'Biology',topic:'Evolution'}
+] as const;
+export type BiologyLab=PlantEcologyLab|PhysiologyLab|'cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
 export const biologyLabs=[
 {id:'cell-structure',title:'Plant and animal cell structure',subject:'Biology',topic:'Cell: the unit of life'},
 {id:'membrane-transport',title:'Membrane transport and diffusion',subject:'Biology',topic:'Cell membrane'},
@@ -55,6 +63,12 @@ export const neetScenarios={
 'digestion':q('Locate the principal site of nutrient absorption.','Most absorption of digested nutrients in humans occurs in the:',['Stomach','Large intestine','Small intestine'],2,'The small intestine has a large absorptive surface with villi and microvilli.','Distinguish digestion from absorption.'),
 'excretion':q('Distinguish glomerular filtration from tubular reabsorption.','Tubular reabsorption moves selected substances from:',['Tubular fluid back toward blood','Blood directly into urine','Ureter into the glomerulus'],0,'Useful filtered substances and water can be returned to the blood through tubular reabsorption.','Follow the direction from filtrate to surrounding capillaries.'),
 'neural-coordination':q('Identify ion movement during a neuronal action potential.','Rapid depolarization in a typical axonal action potential is mainly associated with:',['Potassium entry','Sodium entry','Chloride exit through sodium channels'],1,'Opening voltage-gated sodium channels permits inward sodium current, depolarizing the membrane.','Identify the ion entering during the rising phase.')
+,
+'photosynthesis':q('Compare light and carbon dioxide as limiting factors.','At a fixed low carbon dioxide supply, increasing light beyond the point where carbon dioxide limits photosynthesis generally causes:',['An unlimited rate increase','Little further increase in rate','Photosynthesis to become respiration'],1,'Once another factor limits the rate, increasing light alone has little further effect.','Identify which required factor is limiting.'),
+'transpiration':q('Relate stomatal opening and humidity to water loss.','Other conditions being equal, increasing air humidity around a leaf generally:',['Reduces transpiration','Increases transpiration','Eliminates all gas exchange'],0,'Higher humidity reduces the water-vapour gradient from leaf to air.','Compare the vapour gradient between leaf and surrounding air.'),
+'plant-transport':q('Distinguish xylem and phloem transport.','Which tissue primarily transports sucrose from a source to a sink?',['Xylem','Epidermis','Phloem'],2,'Phloem sieve tubes transport organic solutes from sources to sinks.','Distinguish water transport from photosynthate translocation.'),
+'population-ecology':q('Interpret density-dependent logistic growth.','In the ideal logistic model, net population growth at N=K is:',['Maximum','Zero','Equal to rK'],1,'dN/dt=rN(1−N/K); at N=K the density-dependent factor is zero.','Substitute N=K into the logistic growth equation.'),
+'natural-selection':q('Connect differential reproductive success with frequency change.','If a heritable type consistently leaves more surviving offspring than another type, its frequency tends to:',['Increase across generations','Change only within an individual','Remain unchanged in every population'],0,'In a simple selection model, higher relative reproductive success increases the type frequency across generations.','Compare relative contributions to the next generation.')
 } as const;
 export type NeetLab=keyof typeof neetScenarios;
 export const neetEntry=(id:string):Item|undefined=>Object.prototype.hasOwnProperty.call(neetScenarios,id)?neetScenarios[id as NeetLab]:undefined;
