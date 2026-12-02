@@ -4,6 +4,7 @@ import {createHmac,randomUUID} from 'node:crypto';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {validatePersistedCrmSource} from '../infrastructure/admissions/public-enquiry/functions/crm-source.mjs';
+import {bindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {createSyntheticIntakeQueue,noticeVersion,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 export async function verifyPublicIntakeReview({post,handle,physical}){
  const scope={organisationId:physical.organisationId,channel:'physical'},refs={familyReference:randomUUID(),prospectReference:randomUUID()};
@@ -82,7 +83,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
  const time=Date.now(),rateSecret=randomUUID()+randomUUID(),subject='persisted-crm-review-'+randomUUID(),mobile='+919999999998';
  const client={verified:true,appId:'synthetic-review-app',rateSubject:subject};
  const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(db),retentionDays:30,rateSecret,now:()=>time});
- const ids=[randomUUID(),randomUUID()];
+ const ids=[randomUUID(),randomUUID(),randomUUID()];
  const request=(requestId,programme)=>({version:3,requestId,landingPath:'/jee/',programme,adultName:'Synthetic Review Parent',studentName:'Synthetic Review Learner',mobile,level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion});
  const doc=id=>db.collection(collection).doc(id);
  const key=x=>createHmac('sha256',rateSecret).update(x).digest('hex');
@@ -124,10 +125,60 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   const profile=await profileResponse.json();assert.equal(profile.inquiryCount,1);assert.equal(profile.contactVerified,false);assert.equal(profile.consentVerified,false);assert.equal(profile.marketingAuthorized,false);
   assert.equal((await post('crm-profile',{...other,leadId:result.leadId},handle)).status,403);
   const retained=(await doc(ids[0]).get()).data();assert.equal(retained.receipt,accepted.receipt);assert.equal(retained.state,'new');assert.equal(retained.programme,'neet-ug');assert.equal(retained.landingPath,'/jee/');assert.equal(retained.studentName,'Synthetic Review Learner');
-  return {mode:'EMULATOR_ONLY',persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  // Exercise the production-shaped transaction against actual Firestore, with a
+  // fictional binding/authority only. Remove all exact test-owned paths afterwards.
+  await submit(request(ids[2],'neet-ug'),client);
+  await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
-  // Delete only the two test-owned submissions and their HMAC-derived counters;
+  // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
   const batch=db.batch();for(const id of ids)batch.delete(doc(id));for(const id of counterIds)batch.delete(db.collection(rateCollection).doc(id));await batch.commit();
+ }
+}
+
+async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}){
+ assert.equal(db.projectId,'demo-tiny-steps-admissions');
+ assert.equal(process.env.GCLOUD_PROJECT,'demo-tiny-steps-admissions');
+ assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');
+ const principal={personId:randomUUID(),authIdentityId:randomUUID(),tenantId:randomUUID(),organisationId:randomUUID(),grantId:randomUUID(),grantRevision:1};
+ const scope={tenantId:principal.tenantId,organisationId:randomUUID(),channel:'online',campusId:null};
+ const programmeId=randomUUID(),otherOrganisationId=randomUUID(),id=bindingPath.split('/')[1];
+ const marker={configurationEntryId:id,configurationKey:id,scopeType:'platform',tenantId:null,revision:1,value:{status:'approved',registryCommit:'a'.repeat(40),storageApproved:true,privacyApproved:true,retentionVerified:true,principal,scope,programmeBindings:{'neet-ug':programmeId}}};
+ const fixture=[
+  [bindingPath,marker],['organisations/'+scope.organisationId,{organisationId:scope.organisationId,tenantId:scope.tenantId,status:'active'}],
+  ['organisations/'+otherOrganisationId,{organisationId:otherOrganisationId,tenantId:scope.tenantId,status:'active'}],
+  ['programmes/'+programmeId,{programmeId,ownerTenantId:scope.tenantId,status:'active'}]
+ ];
+ const ids=Array.from({length:8},()=>randomUUID()),cleanup=[];
+ let allocated=0,active=true;
+ const sourceRef=db.doc(collection+'/'+sourceRequestId);
+ const create=async(path,value)=>{await db.doc(path).create(value);cleanup.push(path);};
+ try{
+  for(const [path,value] of fixture)await create(path,value);
+  const service=createProductionCrmIntake({db,enabled:true,rateSecret,authorize:async({token})=>{assert.equal(token,'fictional-test-authority');if(!active)throw Error('Held');return principal;},newId:()=>{const v=ids[allocated++];assert.ok(v);return v;}});
+  const input={sourceRequestId,expectedBindingRevision:1};
+  const [a,b]=await Promise.all([service.deliver('fictional-test-authority',input),service.deliver('fictional-test-authority',input)]);
+  assert.equal([a,b].filter(x=>x.replayed===false).length,1);
+  assert.deepEqual({...a,replayed:false},{...b,replayed:false});
+  const created=ids.includes(a.leadId)&&ids.includes(a.inquiryId);assert.ok(created);
+  const leadPath='leads/'+a.leadId,inquiryPath=leadPath+'/inquiries/'+a.inquiryId;
+  const [lead,inquiry,source]=await Promise.all([db.doc(leadPath).get(),db.doc(inquiryPath).get(),sourceRef.get()]);
+  assert.equal(lead.data().interestTrack,'neet-ug');assert.equal(inquiry.data().leadId,a.leadId);assert.equal(source.data().crmDelivery.leadId,a.leadId);
+  assert.equal(lead.data().expiresAt.toMillis(),source.data().expiresAt.toMillis());
+  for(const x of [lead.data(),inquiry.data(),source.data().crmDelivery])for(const k of ['adultName','studentName','mobile','fingerprint'])assert.equal(Object.hasOwn(x,k),false);
+  active=false;await assert.rejects(()=>service.deliver('fictional-test-authority',input));active=true;
+  await db.doc(bindingPath).update({'value.scope.organisationId':otherOrganisationId});
+  await assert.rejects(()=>service.deliver('fictional-test-authority',input));
+  assert.equal((await db.collection('leads').where('sourceRequestId','==',sourceRequestId).get()).size,1);
+ }finally{
+  // Only delete records reserved by this test's generated identifiers and source.
+  // Leave any unrelated or preexisting record untouched, even after a test failure.
+  const source=(await sourceRef.get()).data(),d=source?.crmDelivery;
+  if(d&&ids.includes(d.leadId)&&ids.includes(d.inquiryId)&&d.sourceRequestId===sourceRequestId){
+   await db.doc('leads/'+d.leadId+'/inquiries/'+d.inquiryId).delete();
+   await db.doc('leads/'+d.leadId).delete();
+  }
+  for(const path of cleanup.reverse())await db.doc(path).delete();
  }
 }
