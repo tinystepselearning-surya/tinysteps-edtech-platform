@@ -40,6 +40,10 @@ jobs:
           printf 'head=%s\nbase=%s\n' "$head" "$base" >> "$GITHUB_OUTPUT"
   edx:
     needs: preflight
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     uses: ./.github/workflows/verify.yml
   academy:
     needs: preflight

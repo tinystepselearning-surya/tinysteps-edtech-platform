@@ -2,6 +2,7 @@ name: EDX verification (no deployment)
 on:
   workflow_call:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, dev/edx-02-foundation, dev/edx-03-04-master-data]
   workflow_dispatch:
@@ -134,3 +135,40 @@ jobs:
             release-evidence/academy-public-seo-audit.json
             release-evidence/academy-public-visuals/
           if-no-files-found: ignore
+  merge-evidence:
+    name: EDX applicable CI merge gate
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' }}
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify merge gate contract
+        run: node --test .github/ci/merge-gate.test.mjs
+      - name: Require successful applicable exact-head PR workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_HEAD: ${{ github.event.pull_request.head.sha }}
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+          CI_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CI_VERIFY_RESULT: ${{ needs.verify.result }}
+        run: node .github/ci/merge-gate.mjs
+      - name: Preserve merge-check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-merge-gate-${{ github.run_attempt }}
+          path: ci-merge-gate.json
+          if-no-files-found: warn
+          retention-days: 7
