@@ -1,6 +1,9 @@
 // Actual isolated canonical CRM delivery test. All inputs fictional and no public endpoint.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
+import {createHmac,randomUUID} from 'node:crypto';
+import {createEnquiryService,validateEnquiry,familyNoticeVersion,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
+import {isEnquiryCurrent,expiryMillis} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
 import {createSyntheticIntakeQueue,noticeVersion,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 export async function verifyPublicIntakeReview({post,handle,physical}){
  const scope={organisationId:physical.organisationId,channel:'physical'},refs={familyReference:randomUUID(),prospectReference:randomUUID()};
@@ -64,4 +67,77 @@ export async function verifyCentralOnlineIntakeReview({post,handle,physical,onli
   const held=request(q,{landingPath:'/online-coaching/ap-eapcet/',programme:'ap-eapcet'});q.submit(held);await assert.rejects(()=>q.review(held.requestId,decision));assert.equal(writes,2);
   return {mode:'EMULATOR_ONLY',channel:'online',academyOriginFixture:true,centralAdmissionsCrmVerified:true,operatorAuthorityRequired:true,exactRetryVerified:true,physicalScopeDenied:true,unmappedPreferencesHeld:true,contactVerified:false,consentVerified:false,marketingAuthorized:false,publicIntakeEnabled:false,productionAuthorized:false};
  }finally{q.clear();p.clear();}
+}
+
+// CRM-01E: persisted source-to-review rehearsal. Never a public route or live delivery
+// worker. The operator scope and all identity references below are fictional fixtures.
+// No new collection, no PII copy, no claim of cross-scope delivery reservation.
+export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical,online}){
+ const project='demo-tiny-steps-admissions';
+ assert.equal(db.projectId,project);assert.equal(process.env.GCLOUD_PROJECT,project);
+ assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');
+ assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
+ for(const k of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_TOKEN'])assert.ok(!process.env[k]);
+ const scope=Object.freeze({organisationId:online.organisationId,channel:'online'}),other={organisationId:physical.organisationId,channel:'physical'};
+ const time=Date.now(),rateSecret=randomUUID()+randomUUID(),subject='persisted-crm-review-'+randomUUID(),mobile='+919999999998';
+ const client={verified:true,appId:'synthetic-review-app',rateSubject:subject};
+ const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(db),retentionDays:30,rateSecret,now:()=>time});
+ const ids=[randomUUID(),randomUUID()];
+ const request=(requestId,programme)=>({version:3,requestId,landingPath:'/jee/',programme,adultName:'Synthetic Review Parent',studentName:'Synthetic Review Learner',mobile,level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion});
+ const doc=id=>db.collection(collection).doc(id);
+ const key=x=>createHmac('sha256',rateSecret).update(x).digest('hex');
+ const window=Math.floor(time/3600000),counterIds=[key('contact:'+mobile+':'+window),key('client:'+subject+':'+window)];
+ // Exact point read of an accepted v3 source. Validate the selected programme,
+ // never infer it from the landing path. Only the NEET review mapping is exercised;
+ // unsupported or ambiguous mappings remain held. No raw contact leaves this read.
+ async function commandFor(id,asOf=Date.now()){
+  const snap=await doc(id).get(),r=snap.data();
+  assert.ok(snap.exists&&r&&r.requestId===id&&r.version===3&&r.state==='new'&&isEnquiryCurrent(r,asOf),'Source unavailable');
+  assert.equal(r.origin,academyOrigin);assert.equal(r.source,'academy-website');
+  assert.equal(r.channel,'online');assert.equal(r.funnel,'online');assert.equal(r.contactVerified,false);assert.equal(r.marketingAuthorized,false);
+  assert.deepEqual(r.scope,{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null});
+  assert.equal(r.consent?.adultAttested,true);assert.equal(r.consent?.callbackRequested,true);
+  assert.equal(r.consent?.noticeVersion,familyNoticeVersion);assert.equal(r.consent?.marketingAuthorized,false);
+  assert.equal(expiryMillis(r.consent.recordedAt),expiryMillis(r.receivedAt));
+  const normalized=validateEnquiry({version:r.version,requestId:r.requestId,landingPath:r.landingPath,programme:r.programme,adultName:r.adultName,studentName:r.studentName,mobile:r.mobile,level:r.level,adultAttested:r.adultAttested,callbackRequested:r.callbackRequested,noticeVersion:r.noticeVersion});
+  assert.equal(normalized.programme,'neet-ug','Programme mapping held');
+  assert.equal(normalized.adultName,r.adultName);assert.equal(normalized.studentName,r.studentName);assert.equal(normalized.mobile,r.mobile);
+  assert.match(r.receipt,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.match(r.fingerprint,/^[0-9a-f]{64}$/);
+  // Stable request and submission references from existing source; synthetic
+  // family/prospect references are deliberately per submission, NOT identity matching.
+  // Existing CRM receipt is scoped to this exact actor, scope and grant revision.
+  return Object.freeze({version:2,requestId:id,...scope,expectedGrantRevision:1,submissionReference:r.receipt,source:'website',interestTrack:'neet',familyReference:id,prospectReference:r.receipt,campusPreference:null,campaignReference:null,consentScenario:'sample-affirmed',leadId:null,expectedRevision:null,separateReason:null});
+ }
+ try{
+  const accepted=await submit(request(ids[0],'neet-ug'),client);
+  await submit(request(ids[1],'ap-eapcet'),client);
+  const command=await commandFor(ids[0]);
+  assert.equal(command.submissionReference,accepted.receipt);
+  assert.ok(!JSON.stringify(command).includes(mobile)&&!JSON.stringify(command).includes('Synthetic Review'));
+  await assert.rejects(()=>commandFor(ids[1]),/Programme mapping held/);
+  await assert.rejects(()=>commandFor(randomUUID()),/Source unavailable/);
+  await assert.rejects(()=>commandFor(ids[0],time+30*86400000),/Source unavailable/);
+  assert.equal((await post('crm-intake',command)).status,401);
+  const before=await (await post('crm-duplicates',{...scope,familyReference:command.familyReference,prospectReference:command.prospectReference,limit:10,after:null},handle)).json();
+  assert.equal(before.productionAuthorized,false);assert.equal(before.grantRevision,1);assert.equal(before.nextCursor,null);assert.equal(before.candidates.length,0);
+  const response=await post('crm-intake',command,handle);assert.equal(response.status,200);
+  // Simulate the caller losing the response. Re-read the persisted source rather
+  // than recover an in-memory queue object. Existing Firestore CRM receipt resolves retry.
+  const rebuilt=await commandFor(ids[0]);assert.deepEqual(rebuilt,command);
+  const replay=await post('crm-intake',rebuilt,handle);assert.equal(replay.status,200);
+  const result=await replay.json();assert.equal(result.productionAuthorized,false);assert.equal(result.revision,1);
+  assert.deepEqual(await response.json(),result);
+  assert.equal((await post('crm-intake',{...rebuilt,requestId:randomUUID()},handle)).status,403);
+  assert.equal((await post('crm-intake',{...rebuilt,interestTrack:'jee'},handle)).status,403);
+  const profileResponse=await post('crm-profile',{...scope,leadId:result.leadId},handle);assert.equal(profileResponse.status,200);
+  const profile=await profileResponse.json();assert.equal(profile.inquiryCount,1);assert.equal(profile.contactVerified,false);assert.equal(profile.consentVerified,false);assert.equal(profile.marketingAuthorized,false);
+  assert.equal((await post('crm-profile',{...other,leadId:result.leadId},handle)).status,403);
+  const retained=(await doc(ids[0]).get()).data();assert.equal(retained.receipt,accepted.receipt);assert.equal(retained.state,'new');assert.equal(retained.programme,'neet-ug');assert.equal(retained.landingPath,'/jee/');assert.equal(retained.studentName,'Synthetic Review Learner');
+  return {mode:'EMULATOR_ONLY',persistedSourceRead:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+ }finally{
+  // Delete only the two test-owned submissions and their HMAC-derived counters;
+  // subsequent browser fixture starts with the original empty public source store.
+  const batch=db.batch();for(const id of ids)batch.delete(doc(id));for(const id of counterIds)batch.delete(db.collection(rateCollection).doc(id));await batch.commit();
+ }
 }
