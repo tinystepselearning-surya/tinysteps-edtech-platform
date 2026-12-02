@@ -191,13 +191,25 @@ try{
    assert.match(await page.locator('.ops-map .note').innerText(),/Illustrative movement only/);assert.equal(await page.locator('#opsMotion').isDisabled(),true);
    assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline']);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations centre overflow '+width);
-   assert.match(await page.locator('.ops-channel').first().innerText(),/Not connected/);page.off('request',observeOverview);
+   assert.match(await page.locator('.ops-channel').first().innerText(),/Not connected/);
+   assert.equal(await page.locator('#opsCanvas').getAttribute('height'),'400');assert.match(await page.locator('#opsSignals').innerText(),/Qualification backlog/);
+   assert.match(await page.locator('#opsActivity').innerText(),/Recorded enquiries/);
+   await page.locator('#opsActivityKind').selectOption('tasks');await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.match(await page.locator('#opsActivity').innerText(),/Scheduled follow-ups/);assert.doesNotMatch(await page.locator('#opsActivity').innerText(),/Recorded enquiries/);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline']);
+   assert.equal(await page.locator('#opsCompare').isDisabled(),true);
+   const compareValue=await page.locator('#opsCompareScope option').nth(1).getAttribute('value');assert.ok(compareValue);
+   await page.locator('#opsCompareScope').selectOption(compareValue);assert.equal(await page.locator('#opsCompare').isEnabled(),true);
+   await page.locator('#opsCompare').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
+   assert.equal(await page.locator('#opsComparison .ops-compare-card').count(),2);assert.match(await page.locator('#opsCompareNote').innerText(),/Separate bounded snapshots/);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline']);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations comparison overflow '+width);
+   page.off('request',observeOverview);
    await page.locator('#opsTasks').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.equal(await page.locator('#operationsCentre').isVisible(),false);assert.match(await page.locator('#heading').innerText(),/Counsellor & tasks/);
    for(const tab of ['intake','leads','cases','board','tasks','guidance','visits','readiness']){await page.locator('[data-tab="'+tab+'"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CRM '+tab+' overflow '+width);if(['leads','board','tasks'].includes(tab)){assert.match(await page.locator('#opsPageInsights').innerText(),/Only the loaded page/);if(tab==='tasks'){await page.locator('#rows button').first().click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.match(await page.locator('[data-task-insights="true"]').innerText(),/Completed: 1/);}}else assert.equal(await page.locator('#opsPageInsights').count(),0);}
    await page.locator('#logout').click();await page.locator('#login').waitFor({state:'visible'});
    await page.goto(origin+pin.adminPages[0]);await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.locator('#login').isVisible());assert.ok(!(await page.locator('#workspace').isVisible()));
    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
-   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:9,operationsCentre:true,operationsInsights:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
+   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:9,operationsCentre:true,operationsFloor:true,recordActivity:true,founderComparison:true,operationsInsights:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
    await ctx.close();
   }
   // Fresh synthetic fixture only: revoke canonical actor grant and prove current authority wins over an existing session.
@@ -230,7 +242,7 @@ try{
   check('session valid after scoped revocations',(await post('review-session-status',{},active)).status,200);
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,centralOnlineIntakeReview,persistedOnlineIntakeReview,operationsCentre:{pageOnly:true,boundedSnapshotReads:3,backgroundPolling:false,illustrativeMotion:true,communicationFeedConnected:false},operationsInsights:{pageOnly:true,additionalUiApiRequests:0,leadAgeOrdering:true,caseWorkload:true,taskDueBuckets:true,realCounsellorDelegation:false},browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
+  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,centralOnlineIntakeReview,persistedOnlineIntakeReview,operationsCentre:{pageOnly:true,boundedSnapshotReads:3,backgroundPolling:false,illustrativeMotion:true,communicationFeedConnected:false,operationsFloor:true,recordActivity:true,activityFilterAdditionalRequests:0,onDemandComparisonReads:3,founderSignalsPageOnly:true,autonomousAgentsConnected:false,confirmedAdmissionMetrics:false},operationsInsights:{pageOnly:true,additionalUiApiRequests:0,leadAgeOrdering:true,caseWorkload:true,taskDueBuckets:true,realCounsellorDelegation:false},browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
   writeFileSync(new URL('crm-integration.json',evidence),JSON.stringify(crmEvidence,null,2)+'\n');
   console.log('W07.9D CRM '+JSON.stringify(crmEvidence));
   const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
