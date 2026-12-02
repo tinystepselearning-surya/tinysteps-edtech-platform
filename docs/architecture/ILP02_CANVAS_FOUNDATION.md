@@ -1,0 +1,18 @@
+# ILP02-A — Dependency-free Canvas workspace foundation
+
+2026-12-02 | [Master ledger](ILP_MASTER_EXECUTION_PLAN.md)
+Status: isolated foundation implemented; exact candidate tests pending. ILP00 and ILP01 acceptance remain open. No product route, deployment or new dependency.
+
+## Previous verification
+PR #189 head a0d76dc4fbc28f1b83a8e407dde5474660f38187: EDX run 46823214761 showed npm test, npm run build, dependency advisory and release plans success when observed; full EDX, unified 46823214760 and Admissions 46823214775 still running. Main remained 192b0cf0e4b6674bf31d50b8321176f3dcd5ca2c. Do not transfer these statuses to a new SHA.
+
+## New implementation
+- renderers/viewport.ts: pure aspect-fit world/CSS/backing coordinate separation, forward/inverse mapping with letterbox rejection; DPR capped at 2, side at 4096, total 4194304 pixels; finite positive inputs, no browser globals. Budget is initial engineering guardrail, not measured mobile performance.
+- renderers/frame-loop.ts: injectable asynchronous scheduler, coalesced invalidations, explicit start/pause/reset, bounded 50 ms simulation delta, no elapsed-time jump on resume, hidden/offscreen/reduced-motion suspension, cancellation generation token, idempotent disposal, fail-stop on draw error. Reset pauses and resets clock; caller owns educational state. Reduced motion permits static redraw but not continuous play. Real time is deliberately not an exam timer.
+- renderers/canvas-surface.ts: browser-only mounting after CSS layout; native 2D context, DPR and resize handling, world clipping/transform and scoped context state, document visibility and intersection observer, reduced-motion listener, context loss/restoration, client-to-world conversion, observer/listener/frame teardown and backing-store release. No React, Firebase, inline styles, arbitrary code execution, remote assets or new libraries. Host must supply explicit CSS dimensions, semantic HTML controls, textual state and a non-Canvas alternative when context is unavailable. No product UI is integrated yet.
+- tests/ilp-canvas-foundation.test.mjs: actual geometry, pixel budget, lifecycle, invalidation, hidden/reduced-motion, disposal and failure tests.
+- tests/fixtures/ilp-canvas: minimal temporary visual fixture, not a curriculum activity. DOM controls, pointer mapping and deterministic rectangle; no external assets.
+- scripts/ilp-canvas-browser-smoke.mjs: builds fixture into OS temp directory using existing Vite, intercepts a test-only path in isolated Playwright contexts with the emulator's existing CSP, checks rendered pixels, capped backing size, keyboard, pointer, resize, motion preferences, pause/reset/dispose, no application errors, CSP violations or unexpected network. Chromium/WebKit × two motion settings. Report outside public site; fixture never deployed or added to route registries. Browser fixture uses Playwright fulfillment, not actual Hosting publication. Existing complete Hosting smoke and ILP baseline remain mandatory and run first. No claim of real-device or screen-reader acceptance.
+
+## Scope and next
+ILP02-A is the first renderer slice; not full ILP02 (DOM/SVG shared shell and accessible application integration still pending). ILP03 pointer capture/drag/snap/cancel/keyboard semantics and ILP04 history/state contracts remain future increments; coordinate mapping is groundwork only. Next: review exact candidate CI and fix failures, then bounded construction state/commands and an isolated Block Builder preview. Preserve academic, English, live provenance and manual device/accessibility gates; no production merge/deploy without owner approval. All formal implementation/verification/acceptance counts remain 0/29 until corresponding full increments meet scope and gates.
