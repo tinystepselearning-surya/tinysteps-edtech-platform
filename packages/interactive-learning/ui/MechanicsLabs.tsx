@@ -5,7 +5,7 @@ import {frictionExperiment,rampEnergy,collisionExperiment,circuitExperiment} fro
 import {fmt,Slider,Metrics,Predict,ExamContext} from './ExamControls.tsx';
 import {DragHandle,SceneAction,snap} from './ExamInteraction.tsx';
 import {examScenarios} from '../activities/exam-scenarios.ts';
-function useExperiment(duration:number){
+export function useExperiment(duration:number){
  const [fraction,setFraction]=useState(0),[playing,setPlaying]=useState(false);
  useEffect(()=>{
   if(!playing)return;
