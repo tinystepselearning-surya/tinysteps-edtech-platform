@@ -1,0 +1,44 @@
+name: CI development impact preview (advisory, no deployment)
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-development-impact-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  impact-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Validate conservative classifier
+        run: node --test .github/ci/change-impact.test.mjs
+      - name: Report exact-head impact without altering release checks
+        id: impact
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node .github/ci/change-impact.mjs | tee "$RUNNER_TEMP/ci-impact.json"
+      - name: Install existing locked dependencies for fast enquiry checks
+        if: steps.impact.outputs.profile == 'enquiry-boundary'
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Run focused enquiry contract and boundary tests
+        if: steps.impact.outputs.profile == 'enquiry-boundary'
+        run: node --test tests/admissions-public-online-enquiry.test.mjs
+      - name: Preserve impact evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-impact-preview
+          path: ${{ runner.temp }}/ci-impact.json
+          if-no-files-found: ignore
