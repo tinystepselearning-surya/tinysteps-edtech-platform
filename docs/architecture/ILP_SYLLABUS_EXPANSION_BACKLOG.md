@@ -50,3 +50,6 @@ Five proposed Physics lab IDs are now implemented in the preview candidate: `ind
 
 ## 08F implementation update
 Five Mathematics candidate IDs implemented in the preview: `matrix-transform`, `probability-tree`, `counting-arrangements`, `space-lines`, `binomial-coefficients`. Binomial coefficient explorer is interactive rather than guided-only; remaining 14 candidates in original backlog. Pending verification, no release completion claim.
+
+## 08G implementation update
+Five Chemistry candidate IDs now implemented in the preview: `stoichiometry`, `colligative`, `redox`, `stereochemistry`, `coordination`. Redox is an interactive symbolic model rather than guided-only. Nine original candidates remain (seven Biology and two Physics); academic/release acceptance pending.

@@ -129,3 +129,7 @@ Primary Main/NEET represented units now 29/54 and 28/50; no full syllabus claim.
 - 08F (2026-12-02): implemented five Mathematics labs (matrix transformations, Bayes tree, counting, restricted 3D lines and binomial coefficients). 62 total labs, 702 practice slots, 234 associations including 47 provisional TG. Binomial upgraded from proposed guided practice to interactive coefficient explorer. NEET inventory unchanged. Source pages checked Main 2027, Advanced/AP 2026 and TG mirror 2026. Models, guides, pathway-specific predictions/format extensions, browser and unit tests added. Main primary represented units 34/54. Exact CI/academic/device review pending; no deployment.
 
 08F refinement: coefficient explorer includes a toggle between bars and Pascal's triangle, highlighting the chosen coefficient and its two parent positions. Browser regression verifies the toggle. Exact latest CI required.
+
+## 08G — Chemistry expansion
+
+- 08G (2026-12-02): five Chemistry laboratories (limiting reagent, colligative shifts, symbolic redox balance, curated organic stereochemistry and coordination compounds). 67 labs, 777 eligible question slots and 259 associations (52 provisional TG, 3 supplementary). Redox upgraded from guided-only proposal; bounded symbolic/model cases, no reaction-condition or general structure prediction. Versioned source evidence rechecked, TG PDF page 17 coordination verified in reviewed 24-page copy. Main/NEET represented primary units 36/54 and 30/50. Tests added; CI, independent academic/device acceptance pending. No main merge/deployment.
