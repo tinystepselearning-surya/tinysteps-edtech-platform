@@ -1,8 +1,0 @@
-#ts-analytics-choice{box-sizing:border-box;max-width:48rem;margin:1.5rem auto;padding:1.25rem;border:1px solid #64748b;border-radius:.75rem;background:#fff;color:#172033;font:normal 1rem/1.5 system-ui,sans-serif}
-#ts-analytics-choice h2{font-size:1.125rem;margin:0 0 .5rem;color:inherit}
-#ts-analytics-choice p{margin:.5rem 0;color:inherit}
-#ts-analytics-choice .ts-analytics-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
-#ts-analytics-choice button{flex:1 1 12rem;min-height:44px;padding:.65rem 1rem;border:1px solid #475569;border-radius:.375rem;background:#fff;color:#172033;font:inherit;cursor:pointer}
-#ts-analytics-choice button:focus-visible{outline:3px solid #1558a3;outline-offset:2px}
-#ts-analytics-choice button:disabled{opacity:.65;cursor:default}
-@media(max-width:52rem){#ts-analytics-choice{margin:1rem}}
