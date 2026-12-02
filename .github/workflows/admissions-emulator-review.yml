@@ -6,12 +6,15 @@ on:
       - 'scripts/admissions-review/staff-role-policy.mjs'
       - 'firebase.admissions-emulator-review.json'
       - '.github/workflows/admissions-emulator-review.yml'
+      - '.github/ci/prepare-firestore-emulator*.mjs'
 permissions:
   contents: read
 jobs:
   emulator:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      FIREBASE_EMULATORS_PATH: ${{ runner.temp }}/edx-firebase-emulators-14.22.0
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +37,13 @@ jobs:
           done
       - name: Install isolated pinned emulator tooling
         run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Restore exact Firestore emulator binary
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/edx-firebase-emulators-14.22.0/cloud-firestore-emulator-v1.19.8.jar
+          key: ${{ runner.os }}-${{ runner.arch }}-firebase-14.22.0-firestore-1.19.8-sha256-9d43599ed6151199e8d604dc87fac51218e49e5f3a48519b1ae560bbe5e3382d
+      - name: Verify or download checksum-pinned Firestore emulator
+        run: node .github/ci/prepare-firestore-emulator.mjs infrastructure/admissions/emulator/node_modules/firebase-tools
       - name: Run isolated Firebase integration tests
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
