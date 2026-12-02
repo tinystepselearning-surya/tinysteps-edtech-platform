@@ -74,6 +74,11 @@ jobs:
         with:
           name: ci-verified-academy-hosting-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-verified-academy
+      - name: Download full-learning Academy bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy-full-learning
       - name: Download Admissions bundle from this workflow run
         uses: actions/download-artifact@v4
         with:
@@ -89,6 +94,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ci-reuse-evidence"
           node .github/ci/hosting-bundle.mjs verify academy "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/academy-provenance.json"
           node scripts/search-release.mjs validate academy "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/academy-search.json"
+      - name: Validate full-learning Academy provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.academy.outputs.full_learning_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-academy-full-learning"
+          node .github/ci/hosting-bundle.mjs verify academy-full-learning "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/academy-full-learning-provenance.json"
+          node scripts/search-release.mjs validate academy "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/academy-full-learning-search.json"
       - name: Validate Admissions provenance, file hashes and search acceptance without rebuilding
         env:
           CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}

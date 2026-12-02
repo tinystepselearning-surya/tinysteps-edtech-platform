@@ -5,6 +5,9 @@ on:
       bundle_digest:
         description: SHA-256 of the verified Hosting provenance descriptor
         value: ${{ jobs.student.outputs.bundle_digest }}
+      full_learning_digest:
+        description: SHA-256 of the full-learning Hosting provenance descriptor
+        value: ${{ jobs.student.outputs.full_learning_digest }}
   pull_request:
     paths:
       - 'apps/**'
@@ -28,6 +31,7 @@ jobs:
   student:
     outputs:
       bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
+      full_learning_digest: ${{ steps.bundle_full_learning.outputs.bundle_digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -97,6 +101,37 @@ jobs:
             release-evidence/ilp-academy-baseline.json
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
+      - name: Student question coverage and selection evidence
+        run: node --test tests/student-question-standard.test.mjs
+      - name: Compose and validate full-learning public candidate
+        run: node scripts/build-academy-full-learning-public.mjs
+      - name: Verify full-learning public Hosting (no deployment)
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-full-learning-public/firebase.unified-emulator.json "node scripts/academy-full-learning-public-smoke.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-full-learning-public-verification
+          path: |
+            release-evidence/academy-full-learning-public/manifest.json
+            release-evidence/academy-full-learning-public/search-report.json
+            release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
+          if-no-files-found: ignore
+      - name: Package full-learning public candidate
+        if: success()
+        run: tar -czf release-evidence/academy-full-learning-public.tar.gz -C release-evidence/academy-full-learning-public site firebase.unified-public.json manifest.json full-learning-hosting-verification.json search-report.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: academy-full-learning-public-candidate
+          path: release-evidence/academy-full-learning-public.tar.gz
+          if-no-files-found: error
+          retention-days: 7
       - name: Package verified student candidate
         if: success()
         run: tar -czf release-evidence/academy-unified-public.tar.gz -C release-evidence/academy-unified-public site firebase.unified-public.json manifest.json hosting-verification.json
@@ -119,6 +154,19 @@ jobs:
         with:
           name: ci-verified-academy-hosting-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-verified-academy/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare exact-source verified full-learning Hosting bundle
+        id: bundle_full_learning
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node .github/ci/hosting-bundle.mjs pack academy-full-learning release-evidence/academy-full-learning-public release-evidence/academy-full-learning-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy-full-learning"
+      - name: Upload reusable full-learning Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy-full-learning/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

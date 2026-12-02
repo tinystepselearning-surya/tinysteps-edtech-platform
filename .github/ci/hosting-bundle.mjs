@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 
 const modes = Object.freeze({
   academy: { mode: 'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT', site: 'tiny-steps-academy-7a886', workflow: '.github/workflows/academy-unified-public.yml' },
+  'academy-full-learning': { mode: 'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT', site: 'tiny-steps-academy-7a886', workflow: '.github/workflows/academy-unified-public.yml' },
   admissions: { mode: 'INFORMATIONAL_HOSTING_CANDIDATE_ONLY', site: 'tiny-steps-admissions', workflow: '.github/workflows/admissions-hosting-release.yml' },
 });
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -57,10 +58,10 @@ function validateContents({ site, head }, root) {
   assert.equal(manifest.deployAuthorized, false, 'Unexpected deployment authority');
   assert.deepEqual(Object.keys(config), ['hosting'], 'Unexpected configuration scope');
   assert.equal(config.hosting.site, modes[site].site, 'Incorrect Hosting target');
-  assert.equal(config.hosting.public, site === 'academy' ? 'site' : 'release-evidence/admissions-hosting-release/site', 'Unexpected Hosting root');
+  assert.equal(config.hosting.public, site === 'admissions' ? 'release-evidence/admissions-hosting-release/site' : 'site', 'Unexpected Hosting root');
   const count = verifyFiles(join(root, 'site'), manifest.files);
   assert.equal(search.sourceHead, head, 'Stale search evidence');
-  assert.equal(search.site, site, 'Wrong search evidence');
+  assert.equal(search.site, site === 'admissions' ? 'admissions' : 'academy', 'Wrong search evidence');
   assert.equal(search.manifestFilesVerified, count, 'Search verification count mismatch');
   assert.equal(search.sitemapHash, digest(read(join(root, 'site', 'sitemap.xml'))), 'Sitemap evidence mismatch');
   assert.equal(search.robotsHash, digest(read(join(root, 'site', 'robots.txt'))), 'Robots evidence mismatch');
