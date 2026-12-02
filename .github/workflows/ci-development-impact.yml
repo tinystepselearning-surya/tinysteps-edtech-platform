@@ -25,10 +25,13 @@ jobs:
         run: node --test .github/ci/change-impact.test.mjs
       - name: Report exact-head impact without altering release checks
         id: impact
+        shell: bash
         env:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node .github/ci/change-impact.mjs | tee "$RUNNER_TEMP/ci-impact.json"
+        run: |
+          set -o pipefail
+          node .github/ci/change-impact.mjs | tee "$RUNNER_TEMP/ci-impact.json"
       - name: Install existing locked dependencies for fast enquiry checks
         if: steps.impact.outputs.profile == 'enquiry-boundary'
         run: npm ci --ignore-scripts --no-fund --no-audit
