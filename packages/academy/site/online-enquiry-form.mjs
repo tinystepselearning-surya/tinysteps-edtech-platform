@@ -8,14 +8,14 @@ const radios=(name,choices,selected=null)=>choices.map(([value,label])=>'<label 
 function selectionMarkup(r){
  return '<fieldset class="cf-choice-group"><legend>Choose programme</legend><div class="cf-button-grid">'+radios('programme',onlineChoices.map(x=>[x.id,programmeLabels[x.id]]),r?.id??null)+'</div></fieldset><fieldset class="cf-choice-group cf-class-choices"><legend>Choose current class</legend><div class="cf-button-grid">'+radios('level',levelOptions)+'</div></fieldset>';
 }
-const contactFields=disabled=>'<div class="cf-form-fields"><label>Parent name / adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"'+(disabled?' disabled':'')+'></label><label>Parent mobile / WhatsApp number<input name="mobile" type="tel" autocomplete="tel" required maxlength="32"'+(disabled?' disabled':'')+'></label></div>';
+const contactFields=disabled=>'<div class="cf-form-fields"><label>Parent name / adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"'+(disabled?' disabled':'')+'></label><label>Parent mobile / WhatsApp number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32"'+(disabled?' disabled':'')+'></label></div>';
 const consentFields=disabled=>'<p class="cf-note">Please provide adult contact details only. We use them to respond to this enquiry, not for marketing.</p><label><input type="checkbox" name="callbackRequested" required'+(disabled?' disabled':'')+'> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button>';
-export function renderOnlineEnquiryForm(r,{mode='isolated-review',canonicalEntry=false}={}){
- if(mode!=='isolated-review'||!coachingRoutes.includes(r))throw Error('Public form activation requires a separately approved intake release');
+export function renderOnlineEnquiryForm(r,{mode='isolated-review',canonicalEntry=false,compact=false}={}){
+ if(mode!=='isolated-review'||!coachingRoutes.includes(r)&&!(r===null&&canonicalEntry)||compact&&!canonicalEntry)throw Error('Public form activation requires a separately approved intake release');
  // Legacy BITSAT guidance is never a public contact form. Test fixtures may render the generic six-choice form with no BITSAT option.
  const selected=onlineChoices.includes(r)?r:null;
  const landingPath=canonicalEntry?(selected?.entry??'/'):(selected?.path??'/online-coaching/');
- return '<section class="cf-form-panel"><h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p><form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'" method="post"><fieldset disabled><legend>Online enquiry</legend>'+contactFields(false)+selectionMarkup(selected)+consentFields(false)+'</fieldset><p role="status" aria-live="polite"></p></form></section>';
+ return '<section class="cf-form-panel'+(compact?' academy-compact-form':'')+'">'+(compact?'':'<h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p>')+'<form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'" method="post"><fieldset disabled>'+ (compact?'<legend class="academy-sr-only">Online enquiry</legend>':'<legend>Online enquiry</legend>')+contactFields(false)+selectionMarkup(selected)+consentFields(false)+'</fieldset><p role="status" aria-live="polite"></p></form></section>';
 }
 // Public CTA-only review: native selectable radio buttons, no form element,
 // no contact collection, no request, no new script or CSP exception.

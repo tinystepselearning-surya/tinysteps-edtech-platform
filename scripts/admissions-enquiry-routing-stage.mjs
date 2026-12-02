@@ -6,8 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {validateArtifact} from './search-release.mjs';
 import {stageDisabledEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
-import {renderOnlineEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
-import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
+import {renderCanonicalEnquiryReview,canonicalEnquiryEntries} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 const project='tiny-steps-admissions',region='asia-south1',host='https://admissions.tinystepslearning.com',origin='https://academy.tinystepslearning.com',endpoint=host+'/api/public-enquiry';
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const gcloud=args=>JSON.parse(execFileSync('gcloud',[...args,'--project='+project,'--billing-project='+project,'--format=json'],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000}));
@@ -53,13 +52,13 @@ function stage(){
  const config='firebase.admissions-enquiry-routing.stage.json',out='release-evidence/academy-enquiry-held-review';
  assert.ok(!existsSync(config)&&!existsSync(out),'Fresh staging output required');
  mkdirSync(out,{recursive:true});
- for(const r of coachingRoutes.filter(r=>r.id!=='bitsat-preparation')){
-  const source=join(a,'site',r.entry.slice(1),'index.html');assert.ok(readFileSync(source,'utf8').includes('id="academy-enquiry-dialog"'),'Missing canonical entry enquiry');
-  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Held enquiry review</title></head><body>'+renderOnlineEnquiryForm(r,{canonicalEntry:true})+'</body></html>';
-  const target=join(out,r.id+'.html');writeFileSync(target,html.replace(/(<meta\s+name="robots"\s+content=")[^"]+(")/i,'$1noindex,nofollow$2'));
+ writeFileSync(join(out,'review.css'),readFileSync('packages/design-system/academy-programme-navigation.css','utf8'));
+ for(const path of canonicalEnquiryEntries){
+  const source=join(a,'site',path.slice(1),'index.html');assert.ok(readFileSync(source,'utf8').includes('id="academy-enquiry-dialog"'),'Missing canonical entry enquiry');
+  const target=join(out,(path==='/'?'home':path.slice(1,-1))+'.html');writeFileSync(target,renderCanonicalEnquiryReview(path));
  }
  writeFileSync(config,JSON.stringify(result.config,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({mode:result.mode,sourceHead:head,config,academyReviewDirectory:out,academyForms:coachingRoutes.filter(r=>r.id!=='bitsat-preparation').length,publicIntakeEnabled:false,productionAuthorized:false,deployAuthorized:false,staticCollisionCheck:true,formBindingEnabled:false}));
+ console.log(JSON.stringify({mode:result.mode,sourceHead:head,config,academyReviewDirectory:out,academyForms:canonicalEnquiryEntries.length,publicIntakeEnabled:false,productionAuthorized:false,deployAuthorized:false,staticCollisionCheck:true,formBindingEnabled:false}));
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  try{if(process.argv.length!==3)throw Error('Specify --stage or --verify-disabled-live');if(process.argv[2]==='--stage')stage();else if(process.argv[2]==='--verify-disabled-live'){if(process.env.CI||process.env.GITHUB_ACTIONS)throw Error('Owner workstation only');await live();}else throw Error('Unknown mode');}catch(e){console.error('Routing stage stopped:',e.message);process.exitCode=1;}

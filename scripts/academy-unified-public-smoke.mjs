@@ -15,7 +15,7 @@ assert.equal(manifest.mode,'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT');
 assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.routes,786);assert.equal(manifest.indexable,786);assert.deepEqual(manifest.coachingGuidanceRoutes,[]);assert.deepEqual(manifest.coachingRedirects,coachingRedirects);assert.equal(manifest.held,0);assert.equal(manifest.ownerRequestedAllPublicRoutesIndexable,true);
 const ctaProgrammes=coachingRoutes.filter(r=>r.id!=='bitsat-preparation').map(r=>r.id);
 const ctaLevels=['completed-class-12','class-11','class-12','class-8-10','class-6-7'];
-assert.deepEqual(manifest.onlineEnquiryCta,{mode:'CANONICAL_WHATSAPP_GUIDED_PREVIEW',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false});
+assert.deepEqual(manifest.onlineEnquiryCta,{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false});
 const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
 for(const f of manifest.files){
  const res=await fetch(origin+route(f.path),{redirect:'manual'});assert.equal(res.status,f.path==='404.html'?404:200,f.path);
@@ -357,21 +357,18 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    const visible=step=>d.locator('[data-enquiry-step="'+step+'"]').isVisible();
    if(path==='/'){assert.equal(await visible('mode'),true);assert.equal(await d.getByRole('link',{name:/Campus admissions/}).getAttribute('href'),'https://admissions.tinystepslearning.com/sri-raama/');await d.locator('[data-enquiry-online]').click();}
    else assert.equal(await visible('mode'),false);
-   assert.equal(await visible('contact'),true);assert.equal(await d.locator('input[name=adultName]:disabled').count(),1);assert.equal(await d.locator('input[name=mobile]:disabled').count(),1);
+   assert.equal(await visible('online'),true);assert.equal(await d.locator('input[name=adultName],input[name=mobile],[data-enquiry-next],.academy-enquiry-progress').count(),0);assert.equal(await d.locator('[data-enquiry-programme]:visible').count(),6);assert.equal(await d.locator('[data-enquiry-class]:visible').count(),5);
    const calls=[],record=req=>{if(req.method()!=='GET'||['xhr','fetch','websocket','eventsource'].includes(req.resourceType())||new URL(req.url()).origin!==origin)calls.push(req.url());};
    const before=await page.evaluate(()=>[localStorage.length,sessionStorage.length]);page.on('request',record);
    try{
-    await d.locator('[data-enquiry-next="programme"]').first().click();assert.equal(await visible('programme'),true);
     assert.equal(await d.locator('[data-enquiry-programme][aria-pressed=true]').count(),r?1:0);
     if(r)assert.equal(await d.locator('[data-enquiry-programme][aria-pressed=true]').getAttribute('data-enquiry-programme'),r.id);
-    else assert.ok(await d.locator('[data-enquiry-next="class"]').isDisabled());
-    const selected=r?.id??'neet-ug';await d.locator('[data-enquiry-programme="'+selected+'"]').click();await d.locator('[data-enquiry-next="class"]').click();assert.equal(await visible('class'),true);
+    const selected=r?.id??'neet-ug';await d.locator('[data-enquiry-programme="'+selected+'"]').click();assert.equal(await visible('online'),true);
     const send=d.locator('[data-enquiry-send]');assert.equal(await send.getAttribute('aria-disabled'),'true');
     await d.locator('[data-enquiry-class="class-12"]').click();assert.equal(await send.getAttribute('aria-disabled'),'false');
     const expected=new URL(enquiryHref(coachingRoutes.find(r=>r.id===selected))),actual=new URL(await send.getAttribute('href'));assert.equal(actual.origin,expected.origin);assert.equal(actual.pathname,expected.pathname);assert.equal(actual.searchParams.get('text'),expected.searchParams.get('text')+'\nCurrent class: Class 12.');
     for(const width of [320,390,1440]){await page.setViewportSize({width,height:width===320?568:900});await settle(page);assert.ok(await d.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().width<=innerWidth&&e.getBoundingClientRect().height<=innerHeight),engine+' enquiry dialog fit '+width);}
-    await d.locator('[data-enquiry-next="programme"]').last().click();assert.equal(await visible('programme'),true);
-    const alternate=ctaProgrammes.find(id=>id!==selected);await d.locator('[data-enquiry-programme="'+alternate+'"]').click();await d.locator('[data-enquiry-next="class"]').click();assert.equal(await send.getAttribute('aria-disabled'),'true');
+    const alternate=ctaProgrammes.find(id=>id!==selected);await d.locator('[data-enquiry-programme="'+alternate+'"]').click();assert.equal(await send.getAttribute('aria-disabled'),'true');assert.equal(await send.getAttribute('href'),null);
     await settle(page);assert.deepEqual(calls,[]);assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),before);
    }finally{page.off('request',record);}
    await d.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await d.isVisible(),false);await opener.click();await page.keyboard.press('Escape');assert.equal(await d.isVisible(),false);
@@ -389,7 +386,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    for(const card of await visibleCards.all())assert.ok(await card.getByText('Fees on request',{exact:true}).isVisible());
    const opener=visibleCards.first().getByRole('button',{name:/Ask about this course/}),title=await visibleCards.first().locator('h3').innerText();
    await opener.click();const d=page.locator('#academy-enquiry-dialog');assert.equal(await d.locator('[data-enquiry-course]').innerText(),'Interested in: '+title);
-   await d.locator('[data-enquiry-next="programme"]').first().click();await d.locator('[data-enquiry-next="class"]').click();await d.locator('[data-enquiry-class="class-12"]').click();
+   await d.locator('[data-enquiry-class="class-12"]').click();
    assert.match(new URL(await d.locator('[data-enquiry-send]').getAttribute('href')).searchParams.get('text'),/Interested in course:/);
    assert.ok(new URL(await d.locator('[data-enquiry-send]').getAttribute('href')).searchParams.get('text').includes(title));
    await d.getByRole('button',{name:'Close enquiry'}).click();

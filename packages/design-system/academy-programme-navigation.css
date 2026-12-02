@@ -363,3 +363,28 @@ html[data-academy-shell] .academy-course-card .academy-enquire-cta{justify-self:
 html[data-academy-shell] .academy-course-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.82rem;margin:0}
 html[data-academy-shell] .academy-course-card dd{margin:0;overflow-wrap:anywhere}
 html[data-academy-shell] .academy-hero-course-link{display:inline-block;margin-top:10px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* CF-R22: compact single-screen enquiry; no progress indicators or next buttons. */
+html[data-academy-shell] .academy-enquiry-dialog{width:min(560px,calc(100% - 24px));}
+html[data-academy-shell] .academy-enquiry-single{display:grid;gap:12px}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-step-heading{margin:0 0 7px;font-size:.86rem}
+html[data-academy-shell] .academy-enquiry-single :is(.academy-enquiry-choice-grid,.academy-enquiry-class-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-class{min-height:42px;padding:6px;font-size:.82rem}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-helper{margin:0}
+html[data-academy-shell] .academy-enquiry-single .academy-enquiry-send{width:100%}
+html[data-academy-shell] .academy-enquiry-dialog .academy-compact-form{padding:0;border:0;border-radius:0;background:transparent}
+html[data-academy-shell] .academy-compact-form fieldset{min-width:0}
+html[data-academy-shell] .academy-compact-form .cf-form-fields{gap:8px;margin-bottom:12px;font-size:.78rem}
+html[data-academy-shell] .academy-compact-form .cf-form-fields input{min-height:42px;padding:8px 10px}
+html[data-academy-shell] .academy-compact-form .cf-choice-group{margin-bottom:10px}
+html[data-academy-shell] .academy-compact-form .cf-choice-group legend{margin-bottom:7px;font-size:.84rem}
+html[data-academy-shell] .academy-compact-form .cf-class-choices{display:block!important}
+html[data-academy-shell] .academy-compact-form .cf-button-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html[data-academy-shell] .academy-compact-form .cf-choice-button span{min-height:42px;padding:6px;font-size:.79rem}
+html[data-academy-shell] .academy-compact-form .cf-note{font-size:.76rem;margin:6px 0}
+html[data-academy-shell] .academy-compact-form label:has(input[type=checkbox]){font-size:.8rem;line-height:1.4;margin:9px 0}
+html[data-academy-shell] .academy-compact-form button[type=submit]{width:100%;min-height:44px;padding:9px;background:linear-gradient(115deg,#0d675f,#145b84)}
+html[data-academy-shell] .academy-compact-form [role=status]:empty{display:none}
+html[data-academy-shell] .academy-compact-form .academy-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-academy-shell] .academy-enquiry-review{position:relative;margin:12px auto;max-height:calc(100dvh - 24px)}
+@media(max-width:360px){html[data-academy-shell] .academy-enquiry-single :is(.academy-enquiry-choice-grid,.academy-enquiry-class-grid),html[data-academy-shell] .academy-compact-form .cf-button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
