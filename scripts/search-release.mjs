@@ -64,15 +64,26 @@ export function summarizeContent(rows){
 // a dynamic anchor, deliberate redirect or external URL is not a proven live failure.
 export function auditPublicLinks(htmlByUrl,artifactPaths,origin){
  const urls=Object.keys(htmlByUrl).sort(),canonical=new Set(urls),files=new Set(artifactPaths);
- const edges=new Map(),mainEdges=new Map(),missing=[],noncanonical=[],crossSite=new Map(),held=[],privateLinks=[],missingAnchors=[];
+ const edges=new Map(),mainEdges=new Map(),missing=[],noncanonical=[],crossSite=new Map(),held=[],privateLinks=[],missingAnchors=[],uncrawlableAnchors=[];
  const clean=html=>html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
  const body=Object.fromEntries(urls.map(url=>[url,clean(htmlByUrl[url])]));
  const ids=new Map(urls.map(url=>[url,new Set([...body[url].matchAll(/<[a-z][^>]*>/gi)].map(m=>attrs(m[0]).id).filter(Boolean))]));
- const hrefs=html=>[...html.matchAll(/<a\b[^>]*>/gi)].map(m=>attrs(m[0]).href).filter(Boolean);
+ // Generated HTML uses quoted attributes; also recognize valid unquoted hrefs.
+ const anchorTags=html=>[...html.matchAll(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)].map(m=>m[0]);
+ const href=tag=>attrs(tag).href??tag.match(/\shref\s*=\s*([^\s"'=<>\x60]+)/i)?.[1];
+ const hrefs=html=>anchorTags(html).map(href).filter(Boolean);
  const decode=s=>s.replace(/&amp;|&#38;|&#x26;/gi,'&');
  const push=(arr,source,target)=>{if(!arr.some(x=>x.source===source&&x.target===target))arr.push({source,target});};
  for(const source of urls){
   const links=new Set(),contextual=new Set();edges.set(source,links);mainEdges.set(source,contextual);
+  for(const tag of anchorTags(body[source])){
+   const a=attrs(tag),raw=href(tag);
+   // Legacy named anchors may be fragment destinations rather than links.
+   if(raw===undefined&&a.name&&!a.role&&!a['aria-label'])continue;
+   if(raw===undefined||!raw.trim()||/^javascript\s*:/i.test(raw.trim())){
+    uncrawlableAnchors.push({source,reason:raw===undefined?'missing-href':!raw.trim()?'empty-href':'javascript-href',markup:tag.slice(0,240)});
+   }
+  }
   const mainHrefs=new Set(hrefs(body[source].match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]??''));
   for(const raw of new Set(hrefs(body[source]))){
    let u;try{u=new URL(decode(raw),source);}catch{continue;}
@@ -101,7 +112,7 @@ export function auditPublicLinks(htmlByUrl,artifactPaths,origin){
  const incoming=new Map(urls.map(u=>[u,0])),contextualIncoming=new Map(urls.map(u=>[u,0]));
  for(const targets of edges.values())for(const t of targets)incoming.set(t,incoming.get(t)+1);
  for(const targets of mainEdges.values())for(const t of targets)contextualIncoming.set(t,contextualIncoming.get(t)+1);
- return {mode:'STATIC_LINK_REVIEW',checked:urls.length,reachableFromHomepage:reached.size,unreachable:urls.filter(u=>!reached.has(u)),noIncomingLinks:urls.filter(u=>u!==origin+'/'&&!incoming.get(u)),noContextualIncomingLinks:urls.filter(u=>u!==origin+'/'&&!contextualIncoming.get(u)),missingArtifactTargets:missing,noncanonicalTargets:noncanonical,heldTargets:held,privateTargets:privateLinks,unresolvedStaticFragments:missingAnchors,crossSiteTargets:[...crossSite].sort(([a],[b])=>a.localeCompare(b)).map(([target,sources])=>({target,sources:[...sources].sort()})),reviewRequired:true,liveReachabilityVerified:false};
+ return {mode:'STATIC_LINK_REVIEW',checked:urls.length,reachableFromHomepage:reached.size,unreachable:urls.filter(u=>!reached.has(u)),noIncomingLinks:urls.filter(u=>u!==origin+'/'&&!incoming.get(u)),noContextualIncomingLinks:urls.filter(u=>u!==origin+'/'&&!contextualIncoming.get(u)),missingArtifactTargets:missing,noncanonicalTargets:noncanonical,heldTargets:held,privateTargets:privateLinks,unresolvedStaticFragments:missingAnchors,uncrawlableAnchors,crossSiteTargets:[...crossSite].sort(([a],[b])=>a.localeCompare(b)).map(([target,sources])=>({target,sources:[...sources].sort()})),reviewRequired:true,liveReachabilityVerified:false};
 }
 
 export function checkHeldHtml(html,path){
@@ -191,7 +202,9 @@ export function validateArtifact(site,dir,manifest,config){
   assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
   const html=bytes.toString();checkHtml(html,url);contentRows[url]=checkPublicContent(html,url);htmlByUrl[url]=html;return [url,hash];
  }));
- return {site,origin,sourceHead:manifest.sourceHead,manifestFilesVerified:hashes.size,keyFileVerified:!!manifest.indexNowKeyFile,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows),linkQuality:auditPublicLinks(htmlByUrl,[...hashes.keys()],origin)};
+ const linkQuality=auditPublicLinks(htmlByUrl,[...hashes.keys()],origin);
+ assert.deepEqual(linkQuality.uncrawlableAnchors,[],'Indexable artifact contains uncrawlable anchors');
+ return {site,origin,sourceHead:manifest.sourceHead,manifestFilesVerified:hashes.size,keyFileVerified:!!manifest.indexNowKeyFile,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows),linkQuality};
 }
 export function delta(current,previous){
  assert.equal(previous.site,current.site,'Previous report site mismatch');assert.equal(previous.origin,current.origin,'Previous report origin mismatch');
@@ -230,7 +243,7 @@ async function cli(){
   console.log(site+': '+Object.keys(report.urls).length+' sitemap URLs');
   // Surface exact-source, advisory search findings in CI without requiring ZIP extraction.
   const {contentQuality:c,linkQuality:l}=report;
-  console.log('R07 static search acceptance '+JSON.stringify({site,sourceHead:report.sourceHead,checked:c.checked,reachableFromHomepage:l.reachableFromHomepage,duplicateTitleGroups:c.duplicateTitles.length,duplicateDescriptionGroups:c.duplicateDescriptions.length,missingStructuredData:c.missingStructuredData.length,unreachable:l.unreachable.length,noIncomingLinks:l.noIncomingLinks.length,noContextualIncomingLinks:l.noContextualIncomingLinks.length,missingArtifactTargets:l.missingArtifactTargets.length,noncanonicalTargets:l.noncanonicalTargets.length,heldTargets:l.heldTargets.length,privateTargets:l.privateTargets.length,unresolvedStaticFragments:l.unresolvedStaticFragments.length,actualBotReachabilityVerified:false,liveReachabilityVerified:false}));
+  console.log('R07 static search acceptance '+JSON.stringify({site,sourceHead:report.sourceHead,checked:c.checked,reachableFromHomepage:l.reachableFromHomepage,duplicateTitleGroups:c.duplicateTitles.length,duplicateDescriptionGroups:c.duplicateDescriptions.length,missingStructuredData:c.missingStructuredData.length,unreachable:l.unreachable.length,noIncomingLinks:l.noIncomingLinks.length,noContextualIncomingLinks:l.noContextualIncomingLinks.length,missingArtifactTargets:l.missingArtifactTargets.length,noncanonicalTargets:l.noncanonicalTargets.length,heldTargets:l.heldTargets.length,privateTargets:l.privateTargets.length,unresolvedStaticFragments:l.unresolvedStaticFragments.length,uncrawlableAnchors:l.uncrawlableAnchors.length,actualBotReachabilityVerified:false,liveReachabilityVerified:false}));
   return;
  }
  if(mode==='live'){await verifyLive(report,dir);writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log('Verified live '+site);return;}

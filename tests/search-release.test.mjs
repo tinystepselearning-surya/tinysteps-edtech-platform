@@ -157,3 +157,13 @@ test('R06 link graph distinguishes canonical pages, contextual paths and review 
  assert.deepEqual(r.crossSiteTargets,[{target:origins.admissions+'/sri-raama/',sources:[home]}]);
  assert.equal(r.liveReachabilityVerified,false);
 });
+
+test('R10 detects missing, blank and script-only anchor destinations without flagging valid links or named targets',()=>{
+ const docs={[home]:'<main><dialog><a data-original target="_blank">Open original</a></dialog><a href="">Blank</a><a href="   ">Whitespace</a><a href="javascript:void(0)">Action</a><a href=/ >Home</a><a href="#topic">Topic</a><a name="legacy"></a><h2 id="topic">Topic</h2><!-- <a>Ignored</a> --><script>const example="<a>Ignored</a>";</script></main>'};
+ const r=auditPublicLinks(docs,[],origin);
+ assert.deepEqual(r.uncrawlableAnchors.map(x=>x.reason),['missing-href','empty-href','empty-href','javascript-href']);
+ assert.equal(r.uncrawlableAnchors[0].source,home);
+ assert.match(r.uncrawlableAnchors[0].markup,/data-original/);
+ assert.deepEqual(r.unresolvedStaticFragments,[]);
+ assert.deepEqual(r.missingArtifactTargets,[]);
+});

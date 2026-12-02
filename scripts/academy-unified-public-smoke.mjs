@@ -122,7 +122,10 @@ async function captureColdCommercialMetrics(browser,engine){
      const ids=new Map();
      for(const e of document.querySelectorAll('[id]'))ids.set(e.id,(ids.get(e.id)??0)+1);
      const bytes=entries=>({transferBytes:entries.reduce((s,r)=>s+r.transferSize,0),encodedBodyBytes:entries.reduce((s,r)=>s+r.encodedBodySize,0),decodedBodyBytes:entries.reduce((s,r)=>s+r.decodedBodySize,0),zeroBodyEntries:entries.filter(r=>r.decodedBodySize===0).length});
-     return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,language:document.documentElement.lang,mainCount:document.querySelectorAll('main').length,headings:document.querySelectorAll('h1').length,duplicateIds:[...ids].filter(([,count])=>count>1).map(([id])=>id),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length,resourceCount:resources.length,document:n?bytes([n]):null,resources:bytes(resources),scripts:bytes(scripts),scriptCount:scripts.length,largestScripts:scripts.map(r=>({path:new URL(r.name).pathname,decodedBodyBytes:r.decodedBodySize,encodedBodyBytes:r.encodedBodySize})).sort((a,b)=>b.decodedBodyBytes-a.decodedBodyBytes).slice(0,5),loadMs:n?Math.round(n.loadEventEnd):null,fcpMs:fcp?Math.round(fcp.startTime):null};
+     const resourceDetails=r=>({path:new URL(r.name).pathname,type:r.initiatorType,encodedBodyBytes:r.encodedBodySize,decodedBodyBytes:r.decodedBodySize,startMs:Math.round(r.startTime),durationMs:Math.round(r.duration),renderBlockingStatus:r.renderBlockingStatus??'unavailable'});
+     const imageDetails=[...document.images].filter(i=>i.currentSrc&&i.naturalWidth&&i.getBoundingClientRect().width>0).map(i=>({path:new URL(i.currentSrc).pathname,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,displayWidth:Math.round(i.getBoundingClientRect().width),displayHeight:Math.round(i.getBoundingClientRect().height),loading:i.loading,fetchPriority:i.fetchPriority??'unavailable'}));
+     const uncrawlableAnchors=[...document.querySelectorAll('a')].filter(a=>{const h=a.getAttribute('href');if(h===null&&a.hasAttribute('name')&&!a.hasAttribute('role')&&!a.hasAttribute('aria-label'))return false;return h===null||!h.trim()||/^javascript\s*:/i.test(h.trim())}).map(a=>({text:(a.textContent??'').trim().slice(0,120),href:a.getAttribute('href')}));
+     return {uncrawlableAnchors,resourceDetails:resources.map(resourceDetails),imageDetails,devicePixelRatio:devicePixelRatio,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,language:document.documentElement.lang,mainCount:document.querySelectorAll('main').length,headings:document.querySelectorAll('h1').length,duplicateIds:[...ids].filter(([,count])=>count>1).map(([id])=>id),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length,resourceCount:resources.length,document:n?bytes([n]):null,resources:bytes(resources),scripts:bytes(scripts),scriptCount:scripts.length,largestScripts:scripts.map(r=>({path:new URL(r.name).pathname,decodedBodyBytes:r.decodedBodySize,encodedBodyBytes:r.encodedBodySize})).sort((a,b)=>b.decodedBodyBytes-a.decodedBodyBytes).slice(0,5),loadMs:n?Math.round(n.loadEventEnd):null,fcpMs:fcp?Math.round(fcp.startTime):null};
     });
     assert.ok(metrics.documentWidth<=width+1,engine+' cold overflow '+path);
     // These structural properties were zero-defect across the previous 32 cold loads.
@@ -132,6 +135,7 @@ async function captureColdCommercialMetrics(browser,engine){
     assert.deepEqual(metrics.duplicateIds,[],engine+' duplicate ids '+path);
     assert.deepEqual(metrics.missingAlt,[],engine+' missing image alt '+path);
     assert.ok(metrics.structuredData>0,engine+' missing rendered structured data '+path);
+    assert.deepEqual(metrics.uncrawlableAnchors,[],engine+' rendered uncrawlable anchors '+path);
     const skip=page.locator('.academy-shell-fixed .academy-global-skip');
     await skip.focus();
     assert.ok(await skip.evaluate(e=>{const b=e.getBoundingClientRect();return document.activeElement===e&&b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth;}),engine+' visible keyboard skip '+path);
@@ -199,6 +203,7 @@ async function captureColdCommercialMetrics(browser,engine){
      console.log('R08 deferred TG workspace evidence '+JSON.stringify({engine,labAssets,testAssets}));
     }
 
+    if(path==='/')console.log('R10 Academy resource evidence '+JSON.stringify({engine,path,width,devicePixelRatio:metrics.devicePixelRatio,resources:metrics.resourceDetails.sort((a,b)=>b.encodedBodyBytes-a.encodedBodyBytes).slice(0,12),renderBlocking:metrics.resourceDetails.filter(r=>r.renderBlockingStatus==='blocking'),images:metrics.imageDetails.slice(0,15),uncrawlableAnchors:metrics.uncrawlableAnchors}));
     console.log('R08 cold diagnostic '+JSON.stringify({engine,path,width,scriptCount:metrics.scriptCount,scripts:metrics.scripts,largestScripts:metrics.largestScripts,mainCount:metrics.mainCount,headings:metrics.headings,duplicateIds:metrics.duplicateIds,missingAltCount:metrics.missingAlt.length,structuredData:metrics.structuredData,loadMs:metrics.loadMs,fcpMs:metrics.fcpMs}));
    }finally{await context.close();}
   }
