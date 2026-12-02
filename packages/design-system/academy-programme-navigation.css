@@ -345,3 +345,21 @@ html[data-academy-shell] .academy-enquiry-bottom{display:flex;justify-content:sp
 html[data-academy-shell] .academy-enquiry-back{border:0;background:none;color:#315873;font:inherit;font-weight:700;cursor:pointer;padding:8px}
 html[data-academy-shell] .academy-enquiry-selected{margin:0 0 12px;color:#146c70;font-size:.85rem;font-weight:700}
 @media(max-width:560px){html[data-academy-shell] .academy-enquire-band{align-items:flex-start;flex-direction:column;padding:12px 15px}html[data-academy-shell] .academy-enquiry-inner{padding:16px;gap:10px}html[data-academy-shell] .academy-enquiry-option{padding:10px}html[data-academy-shell] .academy-enquiry-contact-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .academy-enquiry-bottom .academy-enquire-cta{padding:10px 12px;font-size:.83rem}}
+
+/* R21: one catalogue, existing entry pages only. */
+html[data-academy-shell] .academy-course-catalogue{max-width:1440px;width:calc(100% - 32px);box-sizing:border-box;margin:24px auto;padding:clamp(16px,3vw,30px);border:1px solid #c7dce4;border-radius:20px;background:#f5fafc;color:#15334d;scroll-margin-top:100px}
+html[data-academy-shell] .academy-course-catalogue[hidden],html[data-academy-shell] .academy-course-catalogue [hidden]{display:none!important}
+html[data-academy-shell] .academy-course-heading{max-width:720px;margin-bottom:18px}
+html[data-academy-shell] .academy-course-heading h2{margin:5px 0;font-size:clamp(1.35rem,3vw,1.9rem)}
+html[data-academy-shell] .academy-course-heading p:last-child{font-size:.9rem;line-height:1.5}
+html[data-academy-shell] .academy-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+html[data-academy-shell] .academy-course-card{display:grid;align-content:start;gap:9px;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #cbdde6;border-radius:15px;padding:17px;box-shadow:0 4px 18px #12324e08}
+html[data-academy-shell] .academy-course-card h3{font-size:1.1rem;margin:0;line-height:1.3}
+html[data-academy-shell] .academy-course-card p{margin:0;line-height:1.45}
+html[data-academy-shell] .academy-course-fee{display:grid;gap:4px;border-top:1px solid #dce7ed;padding-top:11px;margin-top:4px}
+html[data-academy-shell] .academy-course-fee strong{color:#126b72;font-size:1.1rem}
+html[data-academy-shell] .academy-course-fee span{font-size:.78rem;color:#506677}
+html[data-academy-shell] .academy-course-card .academy-enquire-cta{justify-self:start;font-size:.88rem}
+html[data-academy-shell] .academy-course-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.82rem;margin:0}
+html[data-academy-shell] .academy-course-card dd{margin:0;overflow-wrap:anywhere}
+html[data-academy-shell] .academy-hero-course-link{display:inline-block;margin-top:10px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}

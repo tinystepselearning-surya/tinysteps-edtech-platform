@@ -377,6 +377,23 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    await d.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await d.isVisible(),false);await opener.click();await page.keyboard.press('Escape');assert.equal(await d.isVisible(),false);
   }
   for(const path of canonicalEnquiryEntries)await verifyCanonicalEnquiry(path);
+  // Course discovery stays inside existing entry pages, uses the same popup,
+  // and never treats a proposed pathway as a confirmed fee or available batch.
+  for(const path of canonicalEnquiryEntries){
+   await page.goto(origin+path);await page.waitForFunction(()=>window.__academyShell?.ready===true);
+   const catalogue=page.locator('#online-courses');assert.equal(await catalogue.count(),1);
+   const visibleCards=catalogue.locator('.academy-course-card:visible');
+   if(path==='/'){assert.equal(await visibleCards.count(),6);assert.equal(await visibleCards.first().getByRole('link').getAttribute('href'),'/jee/#online-courses');continue;}
+   const r=coachingRoutes.find(x=>x.entry===path&&x.id!=='bitsat-preparation');
+   assert.equal(await visibleCards.count(),r.id==='school-stem'?1:2);
+   for(const card of await visibleCards.all())assert.ok(await card.getByText('Fees on request',{exact:true}).isVisible());
+   const opener=visibleCards.first().getByRole('button',{name:/Ask about this course/}),title=await visibleCards.first().locator('h3').innerText();
+   await opener.click();const d=page.locator('#academy-enquiry-dialog');assert.equal(await d.locator('[data-enquiry-course]').innerText(),'Interested in: '+title);
+   await d.locator('[data-enquiry-next="programme"]').first().click();await d.locator('[data-enquiry-next="class"]').click();await d.locator('[data-enquiry-class="class-12"]').click();
+   assert.match(new URL(await d.locator('[data-enquiry-send]').getAttribute('href')).searchParams.get('text'),/Interested in course:/);
+   assert.ok(new URL(await d.locator('[data-enquiry-send]').getAttribute('href')).searchParams.get('text').includes(title));
+   await d.getByRole('button',{name:'Close enquiry'}).click();
+  }
   await settle(page);
   assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' persistent storage after functional journeys');
   assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');

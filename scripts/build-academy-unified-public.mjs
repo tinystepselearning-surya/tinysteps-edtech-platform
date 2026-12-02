@@ -13,7 +13,7 @@ import {programmeRegistry} from '../packages/academy/site/programme-registry.ts'
 import {candidateRoutes,routeById,children} from '../packages/academy/advanced/programme-routes.ts';
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
-import {canonicalEnquiryEntries,coachingRedirects,retiredCoachingRoutes,retiredBitsatPath,renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+import {canonicalEnquiryEntries,coachingRedirects,retiredCoachingRoutes,retiredBitsatPath,renderCanonicalEnquiry,renderCanonicalCourses} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
@@ -119,7 +119,7 @@ try{
   result.html=result.html.replace(/<head\b[^>]*>/i,m=>m+'<script src="/academy-shell-router.js"></script>');
   if(entryPaths.has(path)){
    const {band,dialog}=renderCanonicalEnquiry(path);
-   result.html=result.html.replace('<div id="academy-content-start" tabindex="-1"></div>','<div id="academy-content-start" tabindex="-1"></div>'+band).replace('</body>',dialog+'</body>');
+   result.html=result.html.replace('<div id="academy-content-start" tabindex="-1"></div>','<div id="academy-content-start" tabindex="-1"></div>'+band).replace('</body>',renderCanonicalCourses(path)+dialog+'</body>');
   }
   if(entryPaths.has(path)){
    const h=result.html,head=h.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1],body=h.match(/<!--academy-shell-end-->([\s\S]*?)<\/body>/i)[1];
