@@ -39,6 +39,9 @@ try{
     assert.ok(await im.evaluate(el=>el.naturalWidth>0&&Math.abs(el.naturalWidth/el.naturalHeight-16/9)<.01));
    }
    assert.equal(await section.locator('.srvg-image').count(),await imgs.count());
+   const original=await section.locator('[data-original]').getAttribute('href');
+   assert.equal(original,await section.locator('.srvg-image').first().getAttribute('href'),path+' static original link');
+   assert.equal(await section.locator('a:not([href]),a[href=""]').count(),0,path+' uncrawlable gallery anchors');
    console.log('PASS',width,path);
   }
   await context.close();
@@ -62,7 +65,9 @@ try{
  assert.notEqual(await stage.locator('[data-active]').getAttribute('data-index'),paused);
  const image=stage.locator('[data-active] .srvg-image');await image.click();
  const dialog=page.locator('.srvg-dialog');assert.ok(await dialog.isVisible());await dialog.locator('[data-full]').evaluate(el=>el.decode());
- assert.ok((await dialog.locator('[data-original]').getAttribute('href')).endsWith('.webp'));
+ assert.equal(await dialog.locator('[data-original]').evaluate(e=>e.href),await image.evaluate(e=>e.href),'Viewer must link to selected original, not the initial fallback');
+ assert.equal(await dialog.locator('[data-full]').evaluate(e=>e.src),await image.evaluate(e=>e.href));
+ assert.equal(await dialog.locator('a:not([href]),a[href=""]').count(),0);
  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.ok(await image.evaluate(el=>document.activeElement===el));
  // Seamless belt fills its viewport even at the cycle boundary.
  await rail.scrollIntoViewIfNeeded();await page.mouse.move(0,0);

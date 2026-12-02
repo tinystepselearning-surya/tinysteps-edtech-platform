@@ -10,3 +10,5 @@
 .distribution>svg>.good{fill:#14725d}
 .distribution>svg>.bad{fill:#b95044}
 .distribution>svg>.neutral{fill:#a4b5c1}
+
+.ap-stream-toggle{display:inline-flex;width:auto;flex-shrink:0;gap:4px;padding:3px;border:1px solid #4f7894;border-radius:10px;background:#10283f}.ap-stream-toggle button{min-height:44px;min-width:65px;padding:7px 12px;border:1px solid transparent;border-radius:7px;background:transparent;color:#d8e9f9;font-weight:750}.ap-stream-toggle button[aria-pressed=true]{background:#7ce5f5;color:#10283f;border-color:#7ce5f5}.ap-stream-toggle button:focus-visible{outline:3px solid #a3efff;outline-offset:2px}

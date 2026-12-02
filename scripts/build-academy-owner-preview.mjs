@@ -33,7 +33,7 @@ function studentCopyPlugin(){
  ['Unknown development preview route.','Unknown learning resource.']],
  'apps/tg-eapcet-academy/src/main.tsx':[
  ['>Internal review<','>Self-study<'],
- ['Draft academic resources · Not for public release · No payment or account required','Original provisional learning resources · Faculty review pending · No payment or account required'],
+ ['Draft academic resources · Not for public release · No payment or account required','Free self-study · No account required'],
  ['Internal development preview','Independent self-study']],
  'apps/tg-eapcet-test-centre/src/Workspace.tsx':[
  ['TG EAPCET · Internal review','TG EAPCET · Free practice'],
