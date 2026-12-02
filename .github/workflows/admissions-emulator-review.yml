@@ -14,6 +14,12 @@ on:
       - 'firebase.admissions-emulator-review.json'
       - '.github/workflows/admissions-emulator-review.yml'
       - '.github/ci/prepare-firestore-emulator*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,7 +29,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

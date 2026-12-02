@@ -18,6 +18,10 @@ on:
       - 'packages/academy/site/online-enquiry-firebase-*.mjs'
       - 'scripts/build-academy-enquiry-browser-candidate.mjs'
       - 'scripts/build-academy-unified-public.mjs'
+      - 'scripts/ga01-academy-isolation.mjs'
+      - 'scripts/ga01-release-acceptance.mjs'
+      - 'packages/analytics/**'
+      - 'tests/ga01-academy-isolation.test.mjs'
       - 'scripts/academy-shell-router.js'
       - 'packages/academy/site/canonical-enquiry-experience.mjs'
       - 'scripts/verify-admissions-online-enquiry-emulator.mjs'
@@ -30,6 +34,12 @@ on:
       - 'infrastructure/admissions/w079c-integration-pin.json'
       - '.github/workflows/admissions-integrated-emulator.yml'
       - '.github/ci/prepare-firestore-emulator*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -39,8 +49,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: public
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: public
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/checkout@v4
         with:
           ref: 0aa806ba4ffd28df95cb23853d41e49ac6a3e34f
@@ -80,6 +103,7 @@ jobs:
           node scripts/build-academy-enquiry-browser-candidate.mjs
           node scripts/build-academy-unified-public.mjs release-evidence/academy-family-intake-candidate --family-intake-candidate
           test ! -e release-evidence/academy-family-intake-candidate/firebase.unified-public.json
+          node scripts/ga01-academy-isolation.mjs release-evidence/academy-family-intake-candidate family
           node_modules/.bin/playwright install --with-deps chromium
           node scripts/verify-admissions-multibrand.mjs
           node scripts/prepare-admissions-permanent-review.mjs
@@ -104,6 +128,11 @@ jobs:
         run: |
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT ADMISSIONS_DEMO_ACTIVATION ADMISSIONS_DEMO_MAILBOX_KEY
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node ../public/scripts/verify-admissions-enterprise-local.mjs --verify . && node ../public/scripts/verify-admissions-online-enquiry-emulator.mjs ."
+      - name: Independent family analytics isolation acceptance
+        working-directory: public
+        env:
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/ga01-release-acceptance.mjs family
       - name: Offline release preflight (no cloud access)
         working-directory: public
         run: node scripts/admissions-enterprise-release-preflight.mjs
@@ -121,4 +150,6 @@ jobs:
             public/release-evidence/admissions-multibrand/online-enquiry-emulator.json
             public/release-evidence/admissions-multibrand/online-enquiry-browser-candidate/
             public/release-evidence/academy-family-intake-candidate/manifest.json
+            public/release-evidence/academy-family-intake-candidate/ga01-academy-isolation.json
+            public/release-evidence/academy-family-intake-candidate/ga01-release-acceptance.json
           retention-days: 7

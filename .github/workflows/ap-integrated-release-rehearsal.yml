@@ -11,6 +11,12 @@ on:
       - 'scripts/*ap-integrated*.mjs'
       - '.github/workflows/ap-integrated-release-rehearsal.yml'
       - 'docs/architecture/EDX_22B_11_AP_INTEGRATED_RELEASE.md'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -19,15 +25,26 @@ jobs:
     timeout-minutes: 25
     env:
       JEE_SHA: 3a553b77aa4f3ea863baf216defaf24527be4a39
-      AP_SHA: ${{ github.event.pull_request.head.sha }}
+      AP_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       CI: "true"
       FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
