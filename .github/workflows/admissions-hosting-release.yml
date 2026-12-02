@@ -15,6 +15,7 @@ on:
       - 'AGENTS.md'
       - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
       - '.github/workflows/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -24,14 +25,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-admissions-multibrand.mjs
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs

@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main, dev/edx-02-foundation, dev/edx-03-04-master-data]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -15,6 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - name: Academic inventory and quality gap audit
         run: npm run audit:academy-academic

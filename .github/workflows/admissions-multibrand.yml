@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
       - run: node --test tests/admissions-local-discovery.test.mjs tests/admissions-geographic-keywords.test.mjs tests/admissions-parent-search-guidance.test.mjs tests/admissions-search-intelligence.test.mjs tests/search-intelligence-collector.test.mjs tests/search-visibility-observation.test.mjs tests/admissions-search-attribution.test.mjs

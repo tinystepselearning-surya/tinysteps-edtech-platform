@@ -72,6 +72,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            infrastructure/admissions/owner-portal/functions/package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
       - run: node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck scripts/admissions-review/typed-contracts.ts scripts/admissions-review/relationship-fixtures.ts scripts/admissions-review/intake-experiment.ts scripts/admissions-review/case-experiment.ts scripts/admissions-review/inquiry-boundary.ts scripts/admissions-review/prospect-privacy.ts --allowImportingTsExtensions
@@ -147,6 +151,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            infrastructure/admissions/owner-portal/functions/package-lock.json
       - name: Install exact committed owner session dependencies
         working-directory: infrastructure/admissions/owner-portal/functions
         run: npm ci --ignore-scripts --no-audit --no-fund
