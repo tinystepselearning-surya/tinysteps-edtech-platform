@@ -156,7 +156,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
  const create=async(path,value)=>{await db.doc(path).create(value);cleanup.push(path);};
  try{
   for(const [path,value] of fixture)await create(path,value);
-  const service=createProductionCrmIntake({db,enabled:true,rateSecret,authorize:async({token})=>{assert.equal(token,'fictional-test-authority');if(!active)throw Error('Held');return principal;},newId:()=>{const v=ids[allocated++];assert.ok(v);return v;}});
+  const service=createProductionCrmIntake({db,enabled:true,rateSecret,registryCommit:'a'.repeat(40),authorize:async({token})=>{assert.equal(token,'fictional-test-authority');if(!active)throw Error('Held');return principal;},newId:()=>{const v=ids[allocated++];assert.ok(v);return v;}});
   const input={sourceRequestId,expectedBindingRevision:1};
   const [a,b]=await Promise.all([service.deliver('fictional-test-authority',input),service.deliver('fictional-test-authority',input)]);
   assert.equal([a,b].filter(x=>x.replayed===false).length,1);
