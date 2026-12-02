@@ -225,7 +225,14 @@ async function cli(){
  const json=p=>JSON.parse(readFileSync(p,'utf8'));
  const manifest=json(manifestPath);
  const report=validateArtifact(site,dir,manifest,json(configPath));
- if(mode==='validate'){writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log(site+': '+Object.keys(report.urls).length+' sitemap URLs');return;}
+ if(mode==='validate'){
+  writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
+  console.log(site+': '+Object.keys(report.urls).length+' sitemap URLs');
+  // Surface exact-source, advisory search findings in CI without requiring ZIP extraction.
+  const {contentQuality:c,linkQuality:l}=report;
+  console.log('R07 static search acceptance '+JSON.stringify({site,sourceHead:report.sourceHead,checked:c.checked,reachableFromHomepage:l.reachableFromHomepage,duplicateTitleGroups:c.duplicateTitles.length,duplicateDescriptionGroups:c.duplicateDescriptions.length,missingStructuredData:c.missingStructuredData.length,unreachable:l.unreachable.length,noIncomingLinks:l.noIncomingLinks.length,noContextualIncomingLinks:l.noContextualIncomingLinks.length,missingArtifactTargets:l.missingArtifactTargets.length,noncanonicalTargets:l.noncanonicalTargets.length,heldTargets:l.heldTargets.length,privateTargets:l.privateTargets.length,unresolvedStaticFragments:l.unresolvedStaticFragments.length,actualBotReachabilityVerified:false,liveReachabilityVerified:false}));
+  return;
+ }
  if(mode==='live'){await verifyLive(report,dir);writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log('Verified live '+site);return;}
  assert.ok(baseline,'Provide previous accepted report or --bootstrap explicitly');
  const changes=delta(report,baseline==='--bootstrap'?{site,origin:report.origin,urls:{}}:json(baseline));
