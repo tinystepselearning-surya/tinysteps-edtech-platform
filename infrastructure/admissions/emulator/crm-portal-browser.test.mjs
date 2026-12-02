@@ -47,12 +47,19 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   assert.equal((await svc.crmOverview(fixture.idToken,{...s,kind:'lead',leadId:null,limit:10,after:null})).records[0].inquiryCount,1);
   await choose('source','whatsapp');await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await p.getByRole('button',{name:'New prospect in this family',exact:true}).click();assert.equal(await p.getByRole('button',{name:/same synthetic prospect/}).count(),0);await fill('prospect',prospect);await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await click('Save fictional enquiry');
   await nav('leads','Lead directory');
+  await choose('leadState','review-closed');await wait('rows','No records');
+  await choose('leadState','received');await wait('rows','Lead');
+  assert.equal(await p.locator('#rows button').count(),1);
+  await choose('leadState','');await wait('rows','Lead');
   // Stale queue row must not drive the selected record's actions or revision.
   let detailReads=0;const observeDetail=route=>{detailReads++;return route.continue();};
   await p.route('**/surya/api/crm-detail',observeDetail);
   await pick();assert.equal(detailReads,1);await wait('history','whatsapp');
   await p.unroute('**/surya/api/crm-detail',observeDetail);
-  await click('Ready for case review');await click('Open held admission case');
+  await click('Ready for case review');
+  await choose('leadState','received');await wait('rows','No records');
+  await choose('leadState','review-ready');await wait('rows','Lead');await pick();
+  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');
   await nav('board','Admissions pipeline');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
   await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await click('Begin counselling');

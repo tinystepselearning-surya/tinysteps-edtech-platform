@@ -69,6 +69,17 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4178,'127.0.0.1',resolve);});
   const origin='http://127.0.0.1:4178';
   const post=(path,input,token=idToken,requestOrigin=origin)=>fetch(origin+'/surya/api/'+path,{method:'POST',headers:{origin:requestOrigin,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input)});
+  const queue={...physical,kind:'lead',leadId:null,limit:1,after:null};
+  const filter=async(state,extra={})=>{const r=await post('crm-list',{...queue,leadState:state,...extra});assert.equal(r.status,200);return r.json();};
+  assert.deepEqual((await filter('review-ready')).records.map(x=>x.leadId),[first.leadId]);
+  assert.deepEqual((await filter('review-closed')).records.map(x=>x.leadId),[undecided.leadId]);
+  const extraLead=await svc.receiveReviewInquiry(idToken,receive(physical));
+  const received=await filter('received');assert.ok(received.nextCursor);
+  const next=await filter('received',{after:received.nextCursor});assert.equal(next.records.length,1);
+  assert.notEqual(received.records[0].leadId,next.records[0].leadId);assert.equal(next.nextCursor,null);
+  assert.ok([...received.records,...next.records].some(x=>x.leadId===extraLead.leadId));
+  for(const extra of [{leadState:'unknown'},{after:first.leadId},{after:onlineLead.leadId},{kind:'case'},{kind:'inquiry',leadId:first.leadId},{limit:11}])assert.equal((await post('crm-list',{...queue,leadState:'received',...extra})).status,403);
+  assert.equal((await post('crm-list',{...queue,leadState:'received'},null)).status,403);
   const leadInput={...physical,kind:'lead',recordId:first.leadId},caseInput={...physical,kind:'case',recordId:admission.admissionCaseId};
   const replay=await post('crm-intake',initial); // HTTP crm-intake is v2 only; existing v1 remains service-only.
   assert.equal(replay.status,403);
