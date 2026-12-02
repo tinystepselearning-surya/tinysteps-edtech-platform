@@ -10,7 +10,7 @@ export function CurriculumPreview({pathway,initialUnit,onPathway,onBack,onLab,on
  const units=curriculum.units.filter(u=>u.subject===subject),unit=units.find(u=>u.id===id)??units[0],eligible=unit.labs.filter(l=>supplementary||l.mapping==='topic-linked'),slots=eligible.reduce((n,l)=>n+l.slots,0);
  return <section className="ilp-assessment ilp-curriculum" aria-label="Curriculum explorer">
  <header className="ilp-assessment-heading"><div><p className="exam-kicker">TINY STEPS ACADEMY · CURRICULUM REVIEW</p><h1>Curriculum explorer</h1></div><button onClick={onBack}>Return to laboratories</button></header>
- <p className="ilp-assessment-note">Isolated learning preview · academic review pending. Existing syllabus registry associations are not full curriculum coverage. No public route or student record changes.</p>
+ <p className="ilp-assessment-note">Isolated learning preview · academic review pending. Existing syllabus registry associations await independent source verification and are not full curriculum coverage. No public route or student record changes.</p>
  <div className="ilp-assessment-card"><div className="ilp-assessment-form">
  <label>Curriculum programme<select aria-label="Curriculum programme" value={pathway} onChange={e=>onPathway(e.target.value as Pathway)}>{assessmentPathways.map(p=><option key={p}>{p}</option>)}</select></label>
  <label>Curriculum subject<select aria-label="Curriculum subject" value={subject} onChange={e=>{const u=curriculum.units.find(u=>u.subject===e.target.value)!;S(u.subject);I(u.id);}}>{[...new Set(curriculum.units.map(u=>u.subject))].map(s=><option key={s}>{s}</option>)}</select></label>

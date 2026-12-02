@@ -5,6 +5,7 @@ import {resolve,dirname,relative,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {build} from 'vite';
+import {ilpPublicBundleGuard} from './ilp-public-bundle-guard.mjs';
 import {apSearchRoutes,breadcrumbIds,plannedSchema,auditApSearchRoutes} from '../packages/academy/site/ap-eapcet-search.mjs';
 import {provisionalPracticeInventory} from '../packages/academy/assessment/ap-eapcet-governance.mjs';
 import {inventory,learning,units,sources,subjects,streams,references,cards,lessons} from '../apps/ap-eapcet-review/src/data.mjs';
@@ -64,7 +65,7 @@ export async function buildApProvisional(out=outputRoot){
  const subtree=resolve(out,'ap-eapcet'),practice=resolve(subtree,'practice');mkdirSync(subtree,{recursive:true});
  const virtual='\0ap-provisional-student-data';
  let intercepted=false;
- await build({root:reviewRoot,configFile:false,mode:'ap-public-practice',base:'/ap-eapcet/practice/',publicDir:false,logLevel:'warn',plugins:[{
+ await build({root:reviewRoot,configFile:false,mode:'ap-public-practice',base:'/ap-eapcet/practice/',publicDir:false,logLevel:'warn',plugins:[ilpPublicBundleGuard(),{
   name:'ap-public-student-data',enforce:'pre',
   resolveId(id,importer){if(id==='./data.mjs'&&importer?.endsWith('/src/main.jsx')){intercepted=true;return virtual;}},
   load(id){if(id===virtual)return studentModule(snapshot);},
