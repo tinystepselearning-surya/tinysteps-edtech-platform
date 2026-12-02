@@ -2,7 +2,7 @@
 // No public page is published, no contact is collected, no token is printed.
 // The real provider and disabled Admissions endpoint are contacted.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -44,7 +44,8 @@ async function main(){
   timer=setTimeout(()=>fail(Error('Probe not completed')),180000);
   let evidence;try{evidence=await result;}finally{clearTimeout(timer);}
   assert.deepEqual(evidence,{tokenAcquired:true,status:503,error:'INTAKE_UNAVAILABLE',noStore:true,blocked:0});disabledProduction();
-  console.log(JSON.stringify({mode:'OWNER_LOCAL_PROVIDER_CSP_PROBE',sourceHead:manifest.sourceHead,providerCspSha256:createHash('sha256').update(providerCsp).digest('hex'),realLimitedUseTokenAcquired:true,browserCorsVerified:true,localEnforcedCspVerified:true,liveHostingCspVerified:false,publicIntakeEnabled:false,customerRecordsCreated:0,trustedIngressVerified:false}));
+  const report={mode:'OWNER_LOCAL_PROVIDER_CSP_PROBE',sourceHead:manifest.sourceHead,verifiedAt:new Date().toISOString(),providerCspSha256:createHash('sha256').update(providerCsp).digest('hex'),realLimitedUseTokenAcquired:true,browserCorsVerified:true,localEnforcedCspVerified:true,liveHostingCspVerified:false,publicIntakeEnabled:false,customerRecordsCreated:0,trustedIngressVerified:false};
+  writeFileSync(resolve('release-evidence/academy-family-intake-release-review/local-provider-csp.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));
  }finally{await browser.close();}
 }
 try{await main();}catch{console.error('CSP probe stopped: check exact build, disabled function, provider and enforced CSP. No production activation.');process.exitCode=1;}

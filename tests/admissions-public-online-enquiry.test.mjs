@@ -398,3 +398,28 @@ test('family release inventory refuses unrelated changes, missing files and mixe
  assert.deepEqual(compareFamilyIntakeInventory(normal,family,sdk),{canonicalDocuments:7,canonicalPayloads:7,sdkFiles:2,unchangedPublicInventory:true,indexNowKeyRestored:true});
  for(const mutate of [f=>f.sourceHead='wrong',f=>f.files.find(x=>x.path==='sitemap.xml').sha256=updated,f=>f.files.find(x=>x.path==='jee/physics/index.html').sha256=updated,f=>f.files.pop(),f=>f.files.push(file('extra.mjs')),f=>f.files.find(x=>x.path==='index.html').sha256=hash]){const x=structuredClone(family);mutate(x);assert.throws(()=>compareFamilyIntakeInventory(normal,x,sdk));}
 });
+
+import {registeredAcademyEnquiryAppId,familyIntakeActivationApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {validateFamilyReleaseApprovals,verifyFamilyTtlPolicies,validateProviderProbe,assertDisabledFamilyFunction,planFamilyActivation} from '../scripts/admissions-family-intake-activation-review.mjs';
+test('family activation fails closed on every missing gate and wrong registered App Check app',()=>{
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'true',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:registeredAcademyEnquiryAppId,ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:familyNoticeVersion};
+ const policy={noticeVersion:familyNoticeVersion,retentionDays:30,production:true};
+ assert.equal(familyIntakeActivationApproved(env,policy),true);
+ for(const k of Object.keys(env))assert.equal(familyIntakeActivationApproved({...env,[k]:undefined},policy),false,k);
+ assert.equal(familyIntakeActivationApproved({...env,ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:'1:123:web:abcd'},policy),false);
+ assert.equal(familyIntakeActivationApproved(env,{...policy,production:false}),false);
+ assert.equal(familyIntakeActivationApproved(env,{...policy,retentionDays:366}),false);
+});
+test('owner activation preflight preserves disabled staging; denies stale, mismatched, incomplete and unsafe release evidence',()=>{
+ const sourceHead='a'.repeat(40),now=Date.parse('2027-02-01T12:00:00Z'),providerCsp='candidate policy';
+ const approval={sourceHead,noticeVersion:familyNoticeVersion,retentionDays:30,privacyApprovalReference:'review-privacy-01',familyConsentVerificationReference:'review-consent-02',trustedIngressReviewReference:'review-ingress-03',operatorAccessReviewReference:'review-access-04',rollbackReviewReference:'review-rollback-05'};
+ const probe={mode:'OWNER_LOCAL_PROVIDER_CSP_PROBE',sourceHead,verifiedAt:new Date(now-1000).toISOString(),providerCspSha256:createHash('sha256').update(providerCsp).digest('hex'),realLimitedUseTokenAcquired:true,browserCorsVerified:true,localEnforcedCspVerified:true,liveHostingCspVerified:false,publicIntakeEnabled:false,customerRecordsCreated:0,trustedIngressVerified:false};
+ const fields=['publicEnquiryRateLimits','publicEnquiries'].map(group=>({name:'projects/tiny-steps-admissions/databases/(default)/collectionGroups/'+group+'/fields/expiresAt',ttlConfig:{state:'ACTIVE'}}));
+ const functionDescription={name:'projects/tiny-steps-admissions/locations/asia-south1/functions/admissionsPublicEnquiry',state:'ACTIVE',environment:'GEN_2',serviceConfig:{serviceAccountEmail:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',revision:'revision-1',uri:'https://example.run.app',environmentVariables:{ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:registeredAcademyEnquiryAppId},secretEnvironmentVariables:[{key:'ADMISSIONS_PUBLIC_ENQUIRY_RATE_SECRET',secret:'ADMISSIONS_PUBLIC_ENQUIRY_RATE_SECRET'}]}};
+ const routing={mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,queryTargetDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0};
+ const args={approval,sourceHead,providerCsp,probe,fields,functionDescription,routing,now};const result=planFamilyActivation(args);
+ assert.equal(result.activationAuthorized,false);assert.equal(result.deployAuthorized,false);assert.equal(result.liveHostingCspVerified,false);assert.equal(result.trustedIngressIndependentlyVerified,false);assert.equal(result.stagingEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(result.rollbackEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(result.expectedActivationEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'true');
+ for(const mutate of [x=>x.approval.sourceHead='wrong',x=>x.approval.familyConsentVerificationReference='pending',x=>x.approval.retentionDays=0,x=>x.probe.verifiedAt=new Date(now-86400001).toISOString(),x=>x.probe.providerCspSha256='bad',x=>x.fields.pop(),x=>x.fields[0].ttlConfig.state='CREATING',x=>x.functionDescription.serviceConfig.environmentVariables.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED='true',x=>x.functionDescription.serviceConfig.secretEnvironmentVariables=[],x=>x.routing.slashAliasDenied=false,x=>x.routing.customerRecordsCreated=1]){const input=structuredClone(args);mutate(input);assert.throws(()=>planFamilyActivation(input));}
+});
+
+import {createHash} from 'node:crypto';
