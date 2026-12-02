@@ -239,3 +239,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 02B: owner requested graph/scene direct manipulation and real programme differences. Seven existing labs upgraded with SVG handles/actions, subject filtering and 21 distinct draft programme questions. Native precision controls retained. Previous EDX green; latest CI, syllabus mapping, touch and academic review pending. See exam priority ledger. No merge/deploy.
 
 - Exam 02B follow-up: optional precision panel defaults collapsed, named SVG groups expose scene action buttons; toggle regression coverage. Exact candidate CI pending.
+
+- Exam-first 02C: compact viewport-fit workspace with dedicated lab browser, experiment/practice/precision views, previous/next navigation, portrait/landscape responsive scene and metrics. Added eight-size seven-lab browser layout assertions; exact CI and hands-on review pending. Very short/zoomed views use accessible internal scrolling; no deployment.

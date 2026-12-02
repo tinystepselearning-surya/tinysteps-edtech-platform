@@ -6,3 +6,84 @@
 .exam-studio{max-width:1520px;padding:12px 20px}.exam-header h1{font-size:clamp(26px,2.8vw,37px)}.exam-tabs{margin:8px 0}.exam-subjects button{min-height:36px;font-size:13px;padding:5px 12px}.exam-stage svg{max-height:clamp(270px,calc(100dvh - 390px),410px)}.exam-grid{grid-template-columns:minmax(0,1fr) minmax(240px,285px)}.exam-interaction-note{font-size:13px;color:#526a87;margin:0 0 8px}.exam-handle{cursor:grab;touch-action:none;user-select:none}.exam-handle:active{cursor:grabbing}.exam-handle[data-disabled=true]{opacity:.45;cursor:default}.exam-scene-action{cursor:pointer}.exam-scene-action[aria-disabled=true]{opacity:.45;cursor:default}.exam-scene-action:focus-visible{outline:3px solid #7453ad;outline-offset:2px}.exam-stage svg:has(.exam-handle){touch-action:none}.exam-controls .exam-slider{margin:9px 0}.exam-controls{font-size:13px}.exam-stage{padding:12px}.exam-studio .exam-predict{margin-top:10px}@media(max-width:700px){.exam-studio{padding:10px}.exam-grid{grid-template-columns:1fr}.exam-stage svg{max-height:320px}}
 
 .exam-workspace-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px;font-size:12px;color:#526a87}.exam-workspace-tools button{font-size:13px;min-height:38px}.exam-hide-precision .exam-grid{grid-template-columns:minmax(0,1fr)}.exam-hide-precision .exam-controls{display:none}.exam-hide-precision .exam-stage svg{max-height:clamp(290px,calc(100dvh - 365px),460px)}
+
+/* Exam 02C: viewport-driven workspace, not a tall document.
+   All alternate views preserve the mounted scientific model. Content can scroll
+   inside its own panel when zoom, short landscape or long explanations require it. */
+.exam-viewport{height:100vh;height:100dvh;width:100%;max-width:none;display:flex;flex-direction:column;gap:6px;padding:clamp(6px,1vw,14px);padding-top:max(clamp(6px,1vw,14px),env(safe-area-inset-top));padding-bottom:max(clamp(6px,1vw,14px),env(safe-area-inset-bottom));overflow:hidden}
+.exam-viewport [hidden]{display:none!important}
+.exam-viewport .exam-header{align-items:center;flex-wrap:nowrap;gap:8px;flex:none}
+.exam-viewport .exam-header h1{font-size:clamp(19px,2.2vw,31px);margin:0;letter-spacing:-.025em}
+.exam-viewport .exam-header .exam-kicker{font-size:10px;margin:0 0 3px}
+.exam-viewport .exam-back{font-size:12px;min-height:36px;padding:7px 10px;white-space:nowrap}
+.exam-location{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.exam-current{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.exam-current span{font-size:11px;color:#526a87}.exam-current strong{font-size:clamp(15px,1.5vw,20px);overflow-wrap:anywhere}
+.exam-stepper{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:#526a87}
+.exam-viewport .exam-stepper button{min-width:40px;min-height:38px;padding:4px 9px}
+.exam-view-nav{display:flex;gap:6px;align-items:stretch;flex:none}
+.exam-viewport .exam-view-nav button{min-width:0;min-height:42px;padding:5px 10px;font-size:clamp(11px,1.15vw,14px);line-height:1.2;flex:1;overflow-wrap:normal}
+.exam-viewport .exam-view-nav button:last-child{flex:1.5}
+.exam-browser,.exam-lab-content{flex:1;min-height:0;min-width:0}
+.exam-browser{overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #c9d8e7;border-radius:12px;padding:12px}
+.exam-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.exam-library button{text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px;min-width:0}
+.exam-library small,.exam-library span{font-size:12px;font-weight:500}.exam-library strong{font-size:15px}
+.exam-lab-content{display:flex;flex-direction:column;overflow:hidden}
+.exam-viewport .exam-grid{flex:1;min-height:0;gap:8px;grid-template-columns:minmax(0,1fr)}
+.exam-viewport .exam-stage{display:flex;flex-direction:column;min-height:0;padding:10px;gap:5px;overflow:auto;overscroll-behavior:contain}
+.exam-viewport .exam-stage h2{font-size:clamp(14px,1.4vw,19px);margin:0;line-height:1.25;flex:none}
+.exam-viewport .exam-interaction-note{font-size:12px;line-height:1.3;margin:0;flex:none}
+.exam-viewport .exam-stage svg{flex:1 1 0;min-height:120px;height:0;width:100%;max-height:none;max-width:none;display:block}
+.exam-viewport .exam-stage svg:has(.exam-handle){touch-action:auto}
+.exam-viewport .exam-handle{touch-action:none}
+.exam-viewport .exam-metrics{flex:none;gap:5px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.exam-viewport .exam-metrics>div{padding:6px 8px;line-height:1.25;min-width:0}
+.exam-viewport .exam-metrics small{font-size:11px}.exam-viewport .exam-metrics strong{font-size:clamp(12px,1.35vw,17px)}
+.exam-viewport .exam-legend{flex:none;gap:8px;margin:0;font-size:11px}
+.exam-viewport .exam-controls{min-height:0;overflow:auto;overscroll-behavior:contain}
+.exam-viewport .exam-predict{flex:1;min-height:0;overflow:auto;margin:0;overscroll-behavior:contain}
+.exam-viewport .exam-controls,.exam-viewport .exam-predict{display:none}
+.exam-view-practice .exam-grid{display:none}
+.exam-view-practice .exam-predict{display:block}
+.exam-view-precision .exam-controls{display:block}
+.exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr) minmax(250px,310px)}
+.exam-viewport .exam-preview-note{font-size:10px;line-height:1.2;margin:0;flex:none;color:#526a87}
+@media(max-width:760px){
+ .exam-viewport{gap:5px}
+ .exam-viewport .exam-header .exam-kicker{font-size:9px;letter-spacing:.06em}
+ .exam-viewport .exam-header h1{font-size:19px}
+ .exam-viewport .exam-back{font-size:11px;min-height:36px;padding:6px}
+ .exam-viewport .exam-view-nav button{min-height:44px;padding:4px}
+ .exam-viewport .exam-stage{padding:8px}
+ .exam-viewport .exam-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exam-viewport .exam-metrics strong{font-size:13px}
+ .exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr)}
+ .exam-view-precision .exam-stage{display:none}
+}
+@media(max-height:540px) and (min-width:560px){
+ .exam-viewport{gap:4px;padding:6px}
+ .exam-viewport .exam-header h1{font-size:19px}
+ .exam-viewport .exam-header .exam-kicker,.exam-viewport .exam-preview-note{display:none}
+ .exam-current{flex-direction:row;align-items:center;gap:8px}
+ .exam-viewport .exam-stepper button,.exam-viewport .exam-view-nav button{min-height:34px}
+ .exam-viewport .exam-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,155px);grid-template-rows:auto auto minmax(120px,1fr) auto;grid-template-areas:"title title" "note note" "scene readings" "legend readings";padding:6px;gap:4px}
+ .exam-viewport .exam-stage h2{grid-area:title}
+ .exam-viewport .exam-interaction-note{grid-area:note;font-size:11px}
+ .exam-viewport .exam-stage svg{grid-area:scene;height:100%;min-height:120px}
+ .exam-viewport .exam-metrics{grid-area:readings;align-content:start;grid-template-columns:minmax(0,1fr)}
+ .exam-viewport .exam-metrics>div{padding:4px 6px}
+ .exam-viewport .exam-metrics small{font-size:10px}.exam-viewport .exam-metrics strong{font-size:12px}
+ .exam-viewport .exam-legend{grid-area:legend;font-size:10px}
+ .exam-view-precision .exam-grid{grid-template-columns:minmax(0,1fr)}
+ .exam-view-precision .exam-stage{display:none}
+}
+@media(max-width:340px){
+ .exam-viewport .exam-header h1{font-size:16px}
+ .exam-viewport .exam-header .exam-kicker{display:none}
+ .exam-viewport .exam-view-nav button{font-size:10px}
+ .exam-viewport .exam-stepper button{min-width:34px}
+}
+/* Extremely short or enlarged-text layouts may scroll; do not clip content
+   or make the accessible controls too small just to force one screen. */
+@media(max-height:300px){.exam-viewport{height:auto;min-height:100dvh;overflow:visible}.exam-viewport .exam-lab-content,.exam-viewport .exam-stage,.exam-viewport .exam-browser{overflow:visible}.exam-viewport .exam-stage svg{height:180px;min-height:180px}}
