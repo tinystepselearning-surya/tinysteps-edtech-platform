@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "status": "architecture-proposal",
+  "baseline": "14d04908e5a1b4b8a9a1964abc27ea0d899b2d2f",
+  "productionAuthorized": false,
+  "registryAllocationAuthorized": false,
+  "project": "tiny-steps-admissions",
+  "ownerRoute": "/surya/",
+  "ownerSessionPath": "/surya/api/session",
+  "expectedWebAppId": "1:528333125571:web:ab049091470bbdf383ef76",
+  "directClientFirestoreAccess": false,
+  "operationalDependencyOnMac": false,
+  "llmRuntimeRequired": false,
+  "modules": [
+    {
+      "id": "identity",
+      "purpose": "Existing owner authentication and current scoped authority",
+      "dependsOn": [],
+      "reuse": [
+        "P03",
+        "P05"
+      ],
+      "status": "production-owner-only"
+    },
+    {
+      "id": "registry",
+      "purpose": "Institution, campus, programme, intake, fee and academic cycle",
+      "dependsOn": [
+        "identity"
+      ],
+      "reuse": [
+        "P06",
+        "P07"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "intake",
+      "purpose": "Durable public receipt and controlled CRM handoff",
+      "dependsOn": [
+        "identity",
+        "registry"
+      ],
+      "reuse": [
+        "CF",
+        "W07.9D.3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "prospect",
+      "purpose": "Adult contact, consent, identity resolution and lead qualification",
+      "dependsOn": [
+        "intake"
+      ],
+      "reuse": [
+        "P08A",
+        "P08B"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "case",
+      "purpose": "Distinct campus and crash course cases, transitions and closure",
+      "dependsOn": [
+        "prospect",
+        "registry"
+      ],
+      "reuse": [
+        "P08C"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "operations",
+      "purpose": "Assignment, tasks, counselling, visits and recommendations",
+      "dependsOn": [
+        "case"
+      ],
+      "reuse": [
+        "P08C",
+        "P08D",
+        "P08E"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "application",
+      "purpose": "Application, decision, enrollment and commercial references",
+      "dependsOn": [
+        "operations"
+      ],
+      "reuse": [
+        "P09A",
+        "P09B"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "reporting",
+      "purpose": "Scoped operational projections, attribution and reconciliation",
+      "dependsOn": [
+        "case",
+        "operations",
+        "application"
+      ],
+      "reuse": [
+        "W07.9D.4",
+        "GA01"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "workspace",
+      "purpose": "Role-scoped admin shell and operational dashboards",
+      "dependsOn": [
+        "identity",
+        "registry",
+        "case",
+        "operations",
+        "reporting"
+      ],
+      "reuse": [
+        "P08E",
+        "W07.9D.1–2"
+      ],
+      "status": "review-only"
+    },
+    {
+      "id": "batch-intelligence",
+      "purpose": "Minimised extract, local Python and validated insights",
+      "dependsOn": [
+        "reporting",
+        "workspace"
+      ],
+      "reuse": [],
+      "status": "deferred-phase-2"
+    }
+  ],
+  "existingFamilies": [
+    "TEN",
+    "ORG",
+    "CAM",
+    "PER",
+    "CNT",
+    "LED",
+    "INQ",
+    "CMP",
+    "ADC",
+    "ARQ",
+    "CNS",
+    "LRN",
+    "ENR",
+    "AUD",
+    "OUT"
+  ],
+  "unallocated": [
+    "prospect-contact",
+    "prospect-consent",
+    "qualification-evidence",
+    "closure-evidence",
+    "assignment",
+    "admissions-task",
+    "visit",
+    "application",
+    "transfer-reconciliation",
+    "reporting-projections"
+  ],
+  "gates": [
+    "canonical-registry-and-domain-owner-approval",
+    "verified-owner-login-and-hosting-app-association",
+    "scope-and-iam-review",
+    "approved-contact-consent-retention-and-deletion",
+    "exact-programme-campus-cycle-mapping",
+    "transactional-intake-and-crm-reconciliation",
+    "isolated-runtime-and-negative-security-tests",
+    "bounded-query-and-index-cost-validation",
+    "owner-business-acceptance",
+    "exact-head-ci-and-release-artifact-validation",
+    "rollback-and-explicit-production-approval"
+  ]
+}
