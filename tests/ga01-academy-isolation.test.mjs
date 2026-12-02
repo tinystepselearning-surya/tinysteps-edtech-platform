@@ -4,7 +4,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
-import {verifyAcademyIsolation,canonicalEntries} from '../scripts/ga01-academy-isolation.mjs';
+import {verifyAcademyIsolation,canonicalEntries,reviewTextForAnalytics} from '../scripts/ga01-academy-isolation.mjs';
 import {readBaseline} from '../scripts/ga01-csp-review.mjs';
 const origin='https://academy.tinystepslearning.com';
 function fixture(fn,family=false){
@@ -31,4 +31,13 @@ test('even hashed shell payloads and held family adapters cannot introduce Googl
 test('reject widened CSP, a missing canonical entry, and a family deploy configuration',()=>{
  fixture((root,m,c)=>{const original=structuredClone(c);c.hosting.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value+="; script-src-elem https:";assert.throws(()=>verifyAcademyIsolation(root,m,c));m.onlineEnquiryCta.routes.pop();assert.throws(()=>verifyAcademyIsolation(root,m,original));});
  fixture((root,m)=>assert.throws(()=>verifyAcademyIsolation(root,m,readBaseline('academy'))),true);
+});
+
+test('the reviewed SDK exception cannot be reused by another chunk, wrong digest or altered content',()=>{
+ const text='const H = "firebase-js-sdk-policy", Kt = [\n  "https://www.googletagmanager.com/gtag/js",\n  "https://apis.google.com/js/api.js",\n  "https://www.google.com/recaptcha/api.js",\n  "https://www.google.com/recaptcha/enterprise.js"\n];';
+ const path='academy-enquiry/sdk-PK64E0uq.mjs',sha='02cf43917cc4e65bbfca5857213226bf10640ba6c5cd578301f61f8b4f1158a1';
+ assert.throws(()=>reviewTextForAnalytics(path,text,true,sha),/Analytics reference/);
+ assert.throws(()=>reviewTextForAnalytics(path,text,false,sha),/Analytics reference/);
+ assert.throws(()=>reviewTextForAnalytics('academy-shell-routes/home.js',text,true,sha),/Analytics reference/);
+ assert.equal(reviewTextForAnalytics(path,'export const app=1;',true,sha),false);
 });

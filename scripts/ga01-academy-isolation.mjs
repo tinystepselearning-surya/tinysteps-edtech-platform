@@ -4,10 +4,29 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const digest=b=>createHash('sha256').update(b).digest('hex');
 import {verifyManifestFiles,sitemapUrls} from './search-release.mjs';
 import {platforms} from '../packages/analytics/ga01-policy.mjs';
 export const canonicalEntries=Object.freeze(['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']);
 const forbidden=/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|googlesyndication\.com|GTM-[A-Z0-9]{5,}|G-9PG73LDPK7|G-1R562HNRC8|ga01-candidate|ga01-browser\.mjs/i;
+// Exact reviewed Firebase 13.4.0 shared utility chunk from failing run 46931089054.
+ // Its only GA reference is a literal in the generic Trusted Types script URL allowlist.
+ // All other chunks and all non-family artifacts remain subject to the unmodified ban.
+const reviewedSdkChunk={path:'academy-enquiry/sdk-PK64E0uq.mjs',sha256:'02cf43917cc4e65bbfca5857213226bf10640ba6c5cd578301f61f8b4f1158a1'};
+const allowlist='const H = "firebase-js-sdk-policy", Kt = [\n  "https://www.googletagmanager.com/gtag/js",\n  "https://apis.google.com/js/api.js",\n  "https://www.google.com/recaptcha/api.js",\n  "https://www.google.com/recaptcha/enterprise.js"\n];';
+export function reviewTextForAnalytics(path,content,family,sha256){
+ let text=content;
+ const reviewed=family&&path===reviewedSdkChunk.path&&sha256===reviewedSdkChunk.sha256&&digest(content)===reviewedSdkChunk.sha256;
+ if(reviewed){
+  assert.equal(text.split(allowlist).length,2,'Reviewed SDK allowlist changed');
+  text=text.replace(allowlist,allowlist.replace('  "https://www.googletagmanager.com/gtag/js",\n',''));
+ }
+ // Never dump an entire SDK or application asset into logs on failure.
+ assert.ok(!forbidden.test(text),'Analytics reference in '+path);
+ assert.ok(!/\bgtag\s*\(|\bdataLayer\s*(?:=|\.\s*push\s*\()/.test(text),'Analytics invocation in '+path);
+ return reviewed;
+}
 const forbiddenPath=/(?:^|\/)(?:ga01-candidate|google-analytics|gtag|gtm)(?:\/|\.|$)/i;
 export function verifyAcademyIsolation(root,manifest,config=null){
  assert.equal(manifest.deployAuthorized,false);
@@ -25,14 +44,13 @@ export function verifyAcademyIsolation(root,manifest,config=null){
  assert.ok(urls.every(u=>!new URL(u).pathname.startsWith('/online-coaching/')));
  for(const path of canonicalEntries)assert.ok(urls.includes(platforms.academy.origin+path),'Missing canonical entry '+path);
  assert.equal([...files.keys()].filter(path=>path.endsWith('index.html')).length,manifest.routes);
- let inspected=0;
+ let inspected=0,reviewedSdkAllowlistExceptions=0;
  for(const path of files.keys()){
   assert.doesNotMatch(path,forbiddenPath,'Analytics asset path '+path);
   if(!/\.(?:html?|[cm]?js|css|json|svg|xml)$/i.test(path))continue;
   const content=readFileSync(join(root,path),'utf8');
   // No literal vendor loaders/destinations, inline gtag invocation or analytics module.
-  assert.doesNotMatch(content,forbidden,'Analytics reference in '+path);
-  assert.doesNotMatch(content,/\bgtag\s*\(|\bdataLayer\s*(?:=|\.\s*push\s*\()/,'Analytics invocation in '+path);
+  if(reviewTextForAnalytics(path,content,family,files.get(path)))reviewedSdkAllowlistExceptions++;
   inspected++;
  }
  if(family){
@@ -57,7 +75,7 @@ export function verifyAcademyIsolation(root,manifest,config=null){
   assert.deepEqual(hosting.redirects,manifest.coachingRedirects);
   assert.ok(hosting.redirects.every(x=>x.type===301&&canonicalEntries.includes(x.destination)));
  }
- return {mode:'ACADEMY_NO_GOOGLE_ANALYTICS_RELEASE_BOUNDARY',artifactMode:manifest.mode,sourceHead:manifest.sourceHead,indexableRoutes:urls.length,canonicalMixedEntries:canonicalEntries,eligibleGoogleAnalyticsRoutes:0,filesVerified:files.size,textFilesInspected:inspected,allRoutesExcluded:true,familyIntakeCandidate:family,thirdPartyAnalyticsPermitted:false,searchConsoleAvailableIndependently:true,actualLiveVerified:false,deployAuthorized:false};
+ return {mode:'ACADEMY_NO_GOOGLE_ANALYTICS_RELEASE_BOUNDARY',artifactMode:manifest.mode,sourceHead:manifest.sourceHead,indexableRoutes:urls.length,canonicalMixedEntries:canonicalEntries,eligibleGoogleAnalyticsRoutes:0,filesVerified:files.size,textFilesInspected:inspected,reviewedSdkAllowlistExceptions,allRoutesExcluded:true,familyIntakeCandidate:family,thirdPartyAnalyticsPermitted:false,searchConsoleAvailableIndependently:true,actualLiveVerified:false,deployAuthorized:false};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const [directory,kind]=process.argv.slice(2);assert.ok(directory&&['student','family'].includes(kind));
