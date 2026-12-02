@@ -218,3 +218,6 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Prior 4cfc521 EDX green, unified running; Admissions failed on missing verify-r06-admissions-commercial.mjs (parallel development reconciliation required). Latest CI pending, no merge/deployment or formal phase acceptance.
 
 - Added desktop normal-motion and compact reduced-motion test cases for actual bank obstruction and obstacle removal/retry, with stale-frame-resistant coordinate assertions. Latest exact candidate CI still required.
+
+### ILP06-E — Continuous interactive play (2026-12-02)
+- Default automatic movement after committed block changes, actual gap/obstacle wait, resume, automatic successful mission assessment, 2.5-second contextual rover coaching, optional auto drive/hints, previous/next navigation and compact controls. Existing assessment and manual controls preserved. Browser/unit tests updated; no new published activity. Prior EDX green, unified pending, Admissions R06 verifier blocker remains. See gameplay quality ledger. No merge/deploy or formal acceptance.

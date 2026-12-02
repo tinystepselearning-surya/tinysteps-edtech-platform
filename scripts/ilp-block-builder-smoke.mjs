@@ -43,27 +43,39 @@ try{
     const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
     await press('Need a hint?');await feedback.getByText('A beam covers two spaces. How many beams cover six spaces?',{exact:true}).waitFor();
     await press('Next hint');await feedback.getByText('Look at the purple outlines on the board.',{exact:true}).waitFor();
-    await press('Test drive');await feedback.getByText('The rover stopped at a gap. Add a piece across the missing space, then continue.',{exact:true}).waitFor();
-    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
-    const stopped=Number(await canvas.getAttribute('data-rover-x'));assert.ok(stopped<2);
-    await tapCell(2.5,3.5);await press('Continue drive');await page.waitForFunction(previous=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&Number(c.dataset.roverX)>previous;},stopped);
-    const next=Number(await canvas.getAttribute('data-rover-x'));assert.ok(next>stopped&&next<4);
-    await tapCell(4.5,3.5);await tapCell(6.5,3.5);
-    await press('Continue drive');await feedback.getByText('The rover reached the other side!',{exact:true}).waitFor();
+    // Default auto-drive: place first beam without pressing Drive; stop at next gap.
+    await tapCell(2.5,3.5);
+    await page.waitForFunction(()=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&Number(c.dataset.roverX)>2;});
+    const first=Number(await canvas.getAttribute('data-rover-x'));assert.ok(first<4);
+    const coach=page.locator('.ilp-rover-chat');
+    await coach.getByText('Can you place a piece in the highlighted gap? I can drive farther when it is covered.',{exact:true}).waitFor({timeout:10000});
+    await tapCell(4.5,3.5);
+    await page.waitForFunction(previous=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&Number(c.dataset.roverX)>previous;},first);
+    const second=Number(await canvas.getAttribute('data-rover-x'));assert.ok(second<6);
+    await tapCell(6.5,3.5);
     await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
     assert.equal(Number(await canvas.getAttribute('data-rover-x')),9.5);
     assert.equal(await feedback.locator('.ilp-checklist .ilp-met').count(),3);
-    await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
-    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
+    await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
     await button('Small square').click();await tapCell(8.5,3.5);
-    await press('Continue drive');await feedback.getByText('The rover bumped into a block on the riverbank. Move that block out of its way, then continue.',{exact:true}).waitFor();
     await page.waitForFunction(()=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&c.dataset.driveReason==='obstacle';});
     assert.ok(Number(await canvas.getAttribute('data-rover-x'))<8);
-    await press('Remove');await press('Continue drive');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
+    await press('Remove');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
     assert.equal(Number(await canvas.getAttribute('data-rover-x')),9.5);
+    // Manual toggle: board changes do not start the rover until the learner asks.
+    await page.getByLabel('Auto drive',{exact:true}).uncheck();
+    await press('Reset');await button('Beam').click();await tapCell(2.5,3.5);
+    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='ready');
+    assert.equal(Number(await canvas.getAttribute('data-rover-x')),.5);
+    await press('Continue drive');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
+    await page.getByLabel('Auto hints',{exact:true}).uncheck();
+    await page.waitForTimeout(2700);
+    assert.equal(await coach.getByText('Can you place a piece in the highlighted gap? I can drive farther when it is covered.',{exact:true}).count(),0);
+    await page.getByLabel('Auto hints',{exact:true}).check();
+    await page.getByLabel('Auto drive',{exact:true}).check();
     await press('Reset');await button('Beam').click();
     if(width!==390){const piece=button('Beam');const box=await piece.boundingBox();const dest=await cell(2.5,3.5);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(dest.x,dest.y,{steps:8});await page.mouse.up();await page.getByText('1 piece',{exact:true}).waitFor();}
-    await page.getByRole('button',{name:/Make a row/}).click();
+    await button('Next mission').click();await page.getByRole('button',{name:/Free building/}).getAttribute('aria-pressed').then(v=>assert.equal(v,'true'));await button('Next mission').click();
     await page.getByText('Keyboard and accessible board controls',{exact:true}).click();
     const place=async(x,y,shape='square')=>{
      await page.getByLabel('Shape',{exact:true}).selectOption(shape);

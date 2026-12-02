@@ -28,3 +28,10 @@ export function driveFeedback(plan:DrivePlan):string{
  plan.kind==='gap'?'The rover stopped at a gap. Add a piece across the missing space, then continue.':
  plan.cell?.x===0?'A block is covering the starting space. Move it away before driving.':'The rover bumped into a block on the riverbank. Move that block out of its way, then continue.';
 }
+
+export const roverHintDelayMs=2500;
+export function roverHelp(plan:DrivePlan):string|null{
+ if(plan.kind==='gap')return 'Can you place a piece in the highlighted gap? I can drive farther when it is covered.';
+ if(plan.kind==='obstacle')return 'A block is in my way! Move it off the road or remove it.';
+ return null;
+}

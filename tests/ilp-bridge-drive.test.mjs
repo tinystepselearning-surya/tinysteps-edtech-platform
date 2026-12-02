@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createBoard} from '../packages/interactive-learning/workspace/board.ts';
 import {replay} from '../packages/interactive-learning/workspace/history.ts';
-import {planRoverDrive,drivePosition,resumablePosition,driveFeedback,roverStartX,roverFinishX} from '../packages/interactive-learning/activities/bridge-drive.ts';
+import {planRoverDrive,drivePosition,resumablePosition,driveFeedback,roverHelp,roverHintDelayMs,roverStartX,roverFinishX} from '../packages/interactive-learning/activities/bridge-drive.ts';
 import {checkConstruction} from '../packages/interactive-learning/activities/construction.ts';
 const add=(x,y,shape='beam',rotation=0)=>({type:'add',shape,rotation,colour:'amber',at:{x,y}});
 const board=(...commands)=>replay(createBoard(),commands).present;
@@ -30,4 +30,11 @@ test('route experiment and exact three-beam objective are independent',()=>{
  assert.equal(planRoverDrive(squares).kind,'complete');assert.equal(checkConstruction('bridge-path',squares).kind,'retry');
  const solution=board(add(2,3),add(4,3),add(6,3));assert.equal(planRoverDrive(solution).kind,'complete');assert.equal(checkConstruction('bridge-path',solution).kind,'success');
  assert.throws(()=>planRoverDrive(createBoard(5,5)),RangeError);
+});
+
+test('delayed rover guidance reflects the actual obstruction rather than a generic answer',()=>{
+ assert.equal(roverHintDelayMs,2500);
+ assert.match(roverHelp(planRoverDrive(createBoard())),/highlighted gap/);
+ assert.match(roverHelp(planRoverDrive(board(add(1,3,'square')))),/block is in my way/);
+ assert.equal(roverHelp(planRoverDrive(board(add(2,3),add(4,3),add(6,3)))),null);
 });
