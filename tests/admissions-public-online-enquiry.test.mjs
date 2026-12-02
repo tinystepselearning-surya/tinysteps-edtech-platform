@@ -51,9 +51,9 @@ test('default-disabled intake, transaction receipt, exact replay and scope isola
  await assert.rejects(()=>submit(request(),client),/TRY_LATER/);
  assert.equal([...fake.records.keys()].filter(k=>k.startsWith(collection+'/')).length,4);
 });
-function httpReq({origin=academyOrigin,method='POST',token='synthetic-token',body=request(),type='application/json'}={}){
+function httpReq({origin=academyOrigin,method='POST',token='synthetic-token',body=request(),type='application/json',originalUrl='/api/public-enquiry'}={}){
  const headers={'Origin':origin,'Content-Type':type,'X-Firebase-AppCheck':token};
- return {method,get:k=>headers[k],rawBody:Buffer.from(JSON.stringify(body)),ip:'fixture-ip'};
+ return {method,originalUrl,get:k=>headers[k],rawBody:Buffer.from(JSON.stringify(body)),ip:'fixture-ip'};
 }
 async function call(handler,req){const result={headers:{}};const res={set:(k,v)=>{result.headers[k]=v;return res;},status:s=>{result.status=s;return res;},json:v=>{result.body=v;return res;},end:()=>res};await handler(req,res);return result;}
 test('HTTP boundary rejects foreign origin, wrong content type, missing verification and oversized body; no false receipt',async()=>{
@@ -366,3 +366,62 @@ test('family v3 persists required student name, explicit consent, normalized con
  const missing={...x};delete missing.studentName;assert.throws(()=>validateEnquiry(missing),/INVALID_ENQUIRY/);
  for(const landingPath of canonicalEnquiryPaths)assert.equal(validateEnquiry({...x,landingPath}).landingPath,landingPath);
 });
+
+test('exact original enquiry request target enforced even while disabled; no CORS, token or database access on aliases',async()=>{
+ let verifies=0,writes=0;const enabled=createEnquiryHandler({enabled:true,verifyClient:async()=>{verifies++;return client;},submit:async()=>{writes++;return {state:'received',receipt:randomUUID()};}});
+ for(const originalUrl of ['/api/public-enquiry/','/api/public-enquiry-other','/api/public-enquiry?x=1','/api/public-enquiry?','/api//public-enquiry','/api/%70ublic-enquiry','/api/public-enquiry%2F','/API/public-enquiry','/','',null])for(const method of ['POST','OPTIONS','GET'])for(const handler of [enabled,createEnquiryHandler()]){const response=await call(handler,httpReq({originalUrl,method}));assert.equal(response.status,404);assert.deepEqual(response.body,{error:'PATH_DENIED'});assert.equal(response.headers['Cache-Control'],'no-store');assert.equal(response.headers['Access-Control-Allow-Origin'],undefined);}
+ const missing=httpReq();delete missing.originalUrl;assert.equal((await call(enabled,missing)).status,404);
+ const forged={...httpReq({originalUrl:'/'}),get:k=>k==='X-Original-URL'?'/api/public-enquiry':httpReq().get(k)};assert.equal((await call(enabled,forged)).status,404);
+ assert.equal(verifies,0);assert.equal(writes,0);assert.equal((await call(createEnquiryHandler(),httpReq())).status,503);assert.equal((await call(enabled,httpReq({method:'OPTIONS'}))).status,204);assert.equal((await call(enabled,httpReq())).status,201);assert.equal(verifies,1);assert.equal(writes,1);
+});
+
+import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+test('family provider policy is explicit, candidate-only, and retains strict baseline controls',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ academy.hosting.public='site';academy.hosting.redirects=coachingRedirects.map(x=>({...x}));
+ const before=JSON.stringify(academy),p=planFamilyIntakeBrowserPolicy(academy,admissions);
+ assert.equal(JSON.stringify(academy),before);assert.equal(p.deployAuthorized,false);assert.equal(p.providerCspVerified,false);
+ assert.match(p.providerCsp,/script-src 'self' https:\/\/www.google.com\/recaptcha\/ https:\/\/www.gstatic.com\/recaptcha\//);
+ assert.match(p.providerCsp,/connect-src https:\/\/admissions.tinystepslearning.com\/api\/public-enquiry https:\/\/www.google.com\/recaptcha\/ https:\/\/firebaseappcheck.googleapis.com\//);
+ assert.match(p.providerCsp,/frame-src https:\/\/www.google.com\/recaptcha\/ https:\/\/recaptcha.google.com\/recaptcha\//);
+ for(const directive of ["object-src 'none'","form-action 'none'","frame-ancestors 'none'","base-uri 'none'","style-src 'self'"])assert.ok(p.providerCsp.includes(directive));
+ assert.doesNotMatch(p.providerCsp,/unsafe-inline|unsafe-eval|\*/);
+ const restored=structuredClone(p.config);restored.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value=p.baselineCsp;assert.deepEqual(restored,academy);
+ for(const change of [a=>a.hosting.public='wrong',a=>a.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; img-src *",a=>a.hosting.redirects.pop()]){const x=structuredClone(academy);change(x);assert.throws(()=>planFamilyIntakeBrowserPolicy(x,admissions));}
+});
+test('family release inventory refuses unrelated changes, missing files and mixed source',()=>{
+ const hash='a'.repeat(64),updated='b'.repeat(64),sourceHead='c'.repeat(40),file=(path,sha256=hash)=>({path,sha256});
+ const entries=canonicalEnquiryPaths.flatMap(p=>[p==='/'?'index.html':p.slice(1)+'index.html','academy-shell-routes/'+(p==='/'?'home':p.slice(1,-1))+'.js']);
+ const normal={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead,deployAuthorized:false,routes:786,indexable:786,held:0,onlineEnquiryCta:{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN'},indexNowKeyFile:file(hash+'.txt'),files:[...entries.map(p=>file(p)),file('sitemap.xml'),file('robots.txt'),file('jee/physics/index.html'),file(hash+'.txt')]};
+ const sdk={mode:'ISOLATED_BROWSER_SDK_CANDIDATE',sourceHead,productionAuthorized:false,liveAppCheckVerified:false,firebaseVersion:'13.4.0',files:[file('online-enquiry-firebase.mjs'),file('sdk-example.mjs')]};
+ const family={...normal,mode:'FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT',onlineEnquiryCta:{mode:'CANONICAL_FAMILY_FORM_REHEARSAL',secureAdapterIncluded:true,productionAuthorized:false},indexNowKeyFile:null,files:[...normal.files.filter(f=>f.path!==normal.indexNowKeyFile.path).map(f=>entries.includes(f.path)?file(f.path,updated):f),...sdk.files.map(f=>file('academy-enquiry/'+f.path,f.sha256))]};
+ assert.deepEqual(compareFamilyIntakeInventory(normal,family,sdk),{canonicalDocuments:7,canonicalPayloads:7,sdkFiles:2,unchangedPublicInventory:true,indexNowKeyRestored:true});
+ for(const mutate of [f=>f.sourceHead='wrong',f=>f.files.find(x=>x.path==='sitemap.xml').sha256=updated,f=>f.files.find(x=>x.path==='jee/physics/index.html').sha256=updated,f=>f.files.pop(),f=>f.files.push(file('extra.mjs')),f=>f.files.find(x=>x.path==='index.html').sha256=hash]){const x=structuredClone(family);mutate(x);assert.throws(()=>compareFamilyIntakeInventory(normal,x,sdk));}
+});
+
+import {registeredAcademyEnquiryAppId,familyIntakeActivationApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {validateFamilyReleaseApprovals,verifyFamilyTtlPolicies,validateProviderProbe,assertDisabledFamilyFunction,planFamilyActivation} from '../scripts/admissions-family-intake-activation-review.mjs';
+test('family activation fails closed on every missing gate and wrong registered App Check app',()=>{
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'true',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:registeredAcademyEnquiryAppId,ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:familyNoticeVersion};
+ const policy={noticeVersion:familyNoticeVersion,retentionDays:30,production:true};
+ assert.equal(familyIntakeActivationApproved(env,policy),true);
+ for(const k of Object.keys(env))assert.equal(familyIntakeActivationApproved({...env,[k]:undefined},policy),false,k);
+ assert.equal(familyIntakeActivationApproved({...env,ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:'1:123:web:abcd'},policy),false);
+ assert.equal(familyIntakeActivationApproved(env,{...policy,production:false}),false);
+ assert.equal(familyIntakeActivationApproved(env,{...policy,retentionDays:366}),false);
+});
+test('owner activation preflight preserves disabled staging; denies stale, mismatched, incomplete and unsafe release evidence',()=>{
+ const sourceHead='a'.repeat(40),now=Date.parse('2027-02-01T12:00:00Z'),providerCsp='candidate policy';
+ const approval={sourceHead,noticeVersion:familyNoticeVersion,retentionDays:30,privacyApprovalReference:'review-privacy-01',familyConsentVerificationReference:'review-consent-02',trustedIngressReviewReference:'review-ingress-03',operatorAccessReviewReference:'review-access-04',rollbackReviewReference:'review-rollback-05'};
+ const probe={mode:'OWNER_LOCAL_PROVIDER_CSP_PROBE',sourceHead,verifiedAt:new Date(now-1000).toISOString(),providerCspSha256:createHash('sha256').update(providerCsp).digest('hex'),realLimitedUseTokenAcquired:true,browserCorsVerified:true,localEnforcedCspVerified:true,liveHostingCspVerified:false,publicIntakeEnabled:false,customerRecordsCreated:0,trustedIngressVerified:false};
+ const fields=['publicEnquiryRateLimits','publicEnquiries'].map(group=>({name:'projects/tiny-steps-admissions/databases/(default)/collectionGroups/'+group+'/fields/expiresAt',ttlConfig:{state:'ACTIVE'}}));
+ const functionDescription={name:'projects/tiny-steps-admissions/locations/asia-south1/functions/admissionsPublicEnquiry',state:'ACTIVE',environment:'GEN_2',serviceConfig:{serviceAccountEmail:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',revision:'revision-1',uri:'https://example.run.app',environmentVariables:{ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:registeredAcademyEnquiryAppId},secretEnvironmentVariables:[{key:'ADMISSIONS_PUBLIC_ENQUIRY_RATE_SECRET',secret:'ADMISSIONS_PUBLIC_ENQUIRY_RATE_SECRET'}]}};
+ const routing={mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,queryTargetDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0};
+ const args={approval,sourceHead,providerCsp,probe,fields,functionDescription,routing,now};const result=planFamilyActivation(args);
+ assert.equal(result.activationAuthorized,false);assert.equal(result.deployAuthorized,false);assert.equal(result.liveHostingCspVerified,false);assert.equal(result.trustedIngressIndependentlyVerified,false);assert.equal(result.stagingEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(result.rollbackEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(result.expectedActivationEnvironment.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'true');
+ for(const mutate of [x=>x.approval.sourceHead='wrong',x=>x.approval.familyConsentVerificationReference='pending',x=>x.approval.retentionDays=0,x=>x.probe.verifiedAt=new Date(now-86400001).toISOString(),x=>x.probe.providerCspSha256='bad',x=>x.fields.pop(),x=>x.fields[0].ttlConfig.state='CREATING',x=>x.functionDescription.serviceConfig.environmentVariables.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED='true',x=>x.functionDescription.serviceConfig.secretEnvironmentVariables=[],x=>x.routing.slashAliasDenied=false,x=>x.routing.customerRecordsCreated=1]){const input=structuredClone(args);mutate(input);assert.throws(()=>planFamilyActivation(input));}
+});
+
+import {createHash} from 'node:crypto';
+
+// CF-R24: retain exact request-target regression coverage.

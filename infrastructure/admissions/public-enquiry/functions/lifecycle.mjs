@@ -18,3 +18,10 @@ export function isEnquiryReplayable(record,now){return validLifetime(record,now,
 export function privacyReleaseApproved(env,noticeVersion,retentionDays){
  return validRetentionDays(retentionDays)&&env?.ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION===noticeVersion;
 }
+
+// Exact registered Academy application and independently approved family consent.
+// A syntactically valid different App Check app must not activate public intake.
+export const registeredAcademyEnquiryAppId='1:528333125571:web:67e757ca3889b49683ef76';
+export function familyIntakeActivationApproved(env,{noticeVersion,retentionDays,production}={}){
+ return production===true&&env?.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='true'&&env?.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID===registeredAcademyEnquiryAppId&&env?.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true'&&privacyReleaseApproved(env,noticeVersion,retentionDays);
+}
