@@ -43,8 +43,9 @@ try{
     const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
     await tapCell(2.5,3.5);await tapCell(4.5,3.5);await tapCell(6.5,3.5);
     await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
     await press('Reset');
-    if(width!==390){const piece=button('Beam');const box=await piece.boundingBox();const dest=await cell(2.5,3.5);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(dest.x,dest.y,{steps:8});await page.mouse.up();await page.getByText('1 pieces',{exact:true}).waitFor();}
+    if(width!==390){const piece=button('Beam');const box=await piece.boundingBox();const dest=await cell(2.5,3.5);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(dest.x,dest.y,{steps:8});await page.mouse.up();await page.getByText('1 piece',{exact:true}).waitFor();}
     await page.getByRole('button',{name:/Make a row/}).click();
     await page.getByText('Keyboard and accessible board controls',{exact:true}).click();
     const place=async(x,y,shape='square')=>{

@@ -207,3 +207,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Owner rejected form-heavy preview after local hands-on use; do not expand catalogue until revised pilot reviewed. [Game quality correction](ILP06_GAMEPLAY_QUALITY.md).
 - Implemented visual palette, direct drag and tap placement, compact game-first layout, river-path composition mission, progress and feedback; accessible control fallback retained. Four draft activities, not published. Preview only.
 - Prior unified CI failed exact Canvas pixel assertion; bounded frame-readiness wait retains exact assertion, root cause not yet proven. Added direct manipulation checks; latest CI pending. No formal phase acceptance or deployment.
+
+- ILP06-B refinement: validated bridge completion triggers a short illustrative rover crossing, with static destination in reduced-motion mode; no physics claim. Updated browser acceptance for completion state and preserved keyboard tool labels. Owner visual/gameplay approval pending.
