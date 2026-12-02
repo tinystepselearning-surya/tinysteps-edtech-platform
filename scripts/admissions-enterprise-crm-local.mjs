@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {boardPageInsights,taskPageInsights} from './admissions-crm-operations-insights.mjs';
-export const crmOperations=Object.freeze(['crm-campus-preferences','crm-context','crm-board','crm-list','crm-intake','crm-duplicates','crm-profile','crm-qualify','crm-reopen','crm-case','crm-pipeline','crm-assign','crm-schedule','crm-reschedule','crm-complete','crm-transition','crm-guidance','crm-recommend','crm-visit','crm-resolve-visit','crm-readiness']);
+export const crmOperations=Object.freeze(['crm-campus-preferences','crm-context','crm-board','crm-list','crm-detail','crm-intake','crm-duplicates','crm-profile','crm-qualify','crm-reopen','crm-case','crm-pipeline','crm-assign','crm-schedule','crm-reschedule','crm-complete','crm-transition','crm-guidance','crm-recommend','crm-visit','crm-resolve-visit','crm-readiness']);
 export async function verifyCrmLifecycle({post,handle,scope,other,config,campusId}){
  const base={organisationId:scope.organisationId,channel:scope.channel},otherBase={organisationId:other.organisationId,channel:other.channel};
  const call=async(path,input,expected=200)=>{const r=await post(path,input,handle);assert.equal(r.status,expected,path);return r.json();};
@@ -19,6 +19,16 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  await call('crm-profile',{...otherBase,leadId:lead.leadId},403);
  const q=await call('crm-qualify',cmd({leadId:lead.leadId,expectedRevision:repeat.revision,decision:'ready-for-case-review'})),ac=await call('crm-case',cmd({leadId:lead.leadId,expectedRevision:q.revision}));
  const op=(expectedRevision,extra)=>cmd({admissionCaseId:ac.admissionCaseId,expectedRevision,...extra});
+ const leadDetail=await call('crm-detail',{...base,kind:'lead',recordId:lead.leadId});
+ const caseDetail=await call('crm-detail',{...base,kind:'case',recordId:ac.admissionCaseId});
+ assert.equal(leadDetail.record.leadId,lead.leadId);assert.equal(leadDetail.record.revision,q.revision);
+ assert.equal(caseDetail.record.admissionCaseId,ac.admissionCaseId);assert.equal(caseDetail.record.actualAdmission,false);
+ for(const [kind,detail,recordId] of [['lead',leadDetail,lead.leadId],['case',caseDetail,ac.admissionCaseId]]){
+  assert.equal(detail.productionAuthorized,false);assert.equal(detail.grantRevision,1);
+  for(const key of ['familyKey','prospectKey','scopeKey','tenantId','phone','email'])assert.equal(Object.hasOwn(detail.record,key),false);
+  await call('crm-detail',{...otherBase,kind,recordId},403);
+  await call('crm-detail',{...base,kind,recordId:randomUUID()},403);
+ }
  const roster=await call('crm-pipeline',{...base,kind:'roster',admissionCaseId:null,...page}),counsellor=roster.records.find(x=>x.campusId===campusId);assert.ok(counsellor);
  await call('crm-assign',op(0,{counsellorId:counsellor.counsellorId}));await call('crm-transition',op(1,{destination:'counselling-review',reason:'begin-review'}));
  const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString(),task=await call('crm-schedule',op(2,{taskType:'counselling-review',dueAt}));
@@ -39,5 +49,5 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }

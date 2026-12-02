@@ -198,6 +198,7 @@ try{
   // automatically regrant; this is a disposable CI fixture.
   await revokeDomain('reviewCrmGrants','crm-acquisition-physical-review');
   check('revoked physical CRM acquisition',(await post('crm-list',{...physicalBase,kind:'lead',leadId:null},active)).status,403);
+  check('revoked physical CRM detail',(await post('crm-detail',{...physicalBase,kind:'lead',recordId:randomUUID()},active)).status,403);
   check('online CRM acquisition retained',(await post('crm-list',{...onlineBase,kind:'lead',leadId:null},active)).status,200);
   await revokeDomain('reviewCommercialConfigurationGrants','commercial-configuration-physical-review');
   check('revoked physical commercial',(await post('commercial-list',{...physicalBase,kind:'offer'},active)).status,403);
