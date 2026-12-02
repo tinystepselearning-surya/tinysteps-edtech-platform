@@ -3,7 +3,7 @@ export const expansion=Object.freeze({
   "weekly-error-review": {
     "example": [
       "Worked review: distinguish a model error from a calculation error",
-      "A 2 kg block has a net horizontal force of 6 N. A learner writes a = F × m = 12 m/s². The model is Newton's second law, F = ma; the error is rearrangement, not the choice of law. Correcting gives a = F/m = 3 m/s². For a 4 kg block under 8 N net force, attempt the same reasoning independently: a = 2 m/s². Next week explain why doubling mass at fixed net force halves acceleration."
+      "A 2 kg block has a net horizontal force of 6 N. A learner chooses Newton's second law F = ma but incorrectly rearranges it as a = F × m and reports 12 m/s². Multiplying force by mass gives N·kg, not units of acceleration. The first error is rearrangement, not the choice of law. Correcting gives a = F/m = 3 m/s². For a 4 kg block under 8 N net force, attempt the same reasoning independently: a = 2 m/s². Next week explain why doubling mass at fixed net force halves acceleration."
     ],
     "questions": [
       [
@@ -83,7 +83,7 @@ export const expansion=Object.freeze({
   "biology-active-recall": {
     "example": [
       "Worked recall: blood flow through the heart",
-      "Without notes, trace blood from the body into the right atrium, through the right ventricle to the lungs, then from the lungs into the left atrium and through the left ventricle to the body. Check the sequence against the prescribed textbook, including valves and vessels. Explain why the pulmonary artery carries relatively deoxygenated blood: arteries are defined by flow away from the heart, not oxygen content. Try independently: which vessels carry oxygenated blood from the lungs to the heart? Pulmonary veins."
+      "Without notes, trace blood from the body through the venae cavae to the right atrium, through the tricuspid valve to the right ventricle, then through the pulmonary valve and pulmonary arteries to the lungs. Blood returns through pulmonary veins to the left atrium, passes through the mitral valve into the left ventricle and leaves through the aortic valve and aorta to the body. Check the sequence, labels and flow direction against the prescribed textbook. Explain why the pulmonary artery carries relatively deoxygenated blood: arteries are defined by flow away from the heart, not oxygen content. Try independently: which vessels carry oxygenated blood from the lungs to the heart? Pulmonary veins."
     ],
     "questions": [
       [
@@ -123,7 +123,7 @@ export const expansion=Object.freeze({
   "board-and-entrance-study-plan": {
     "example": [
       "Worked planning example: one concept, two response formats",
-      "Study x² − 5x + 6 = 0 once as a quadratic equation. For written practice, show factorisation (x − 2)(x − 3) = 0, state both roots and check them. For objective practice, select the correct root pair from alternatives and explain why the others fail. Independently solve x² − 9x + 20 = 0; the roots are 4 and 5. Record whether the difficulty was concept, written reasoning or method selection. Check the actual board and entrance requirements separately."
+      "Study x² − 5x + 6 = 0 once as a quadratic equation. For written practice, show factorisation (x − 2)(x − 3) = 0, state both roots and check them. For objective practice, select the correct root pair from (2, 3), (−2, −3) and (1, 6). Only (2, 3) has the required sum 5 and product 6. Verify by substitution; these are illustrative alternatives, not an official question. Independently solve x² − 9x + 20 = 0; the roots are 4 and 5. Record whether the difficulty was concept, written reasoning or method selection. Check the actual board and entrance requirements separately."
     ],
     "questions": [
       [
@@ -255,7 +255,7 @@ export const expansion=Object.freeze({
   "two-year-jee-learning-roadmap": {
     "example": [
       "Worked learning progression: linear motion",
-      "Begin with interpreting a velocity-time graph. For constant velocity 4 m/s over 5 s, the area under the graph gives displacement 20 m. Next model constant acceleration from rest to 6 m/s over 4 s; the triangular area gives 12 m. Try independently from rest to 8 m/s over 3 s: displacement is 12 m. Later mix a non-zero initial velocity example and justify the graph area. Advance by demonstrated understanding rather than a fixed calendar date."
+      "Begin with interpreting a velocity-time graph. For constant velocity 4 m/s over 5 s, the area under the graph gives displacement 20 m. Next model constant acceleration from rest to 6 m/s over 4 s; the triangular area gives ½ × 4 × 6 = 12 m. Try independently from rest to 8 m/s over 3 s: displacement is 12 m. Later mix a non-zero initial velocity example and justify the graph area. Advance by demonstrated understanding rather than a fixed calendar date."
     ],
     "questions": [
       [
@@ -431,7 +431,7 @@ export const expansion=Object.freeze({
   "accuracy-before-speed": {
     "example": [
       "Worked accuracy check: percentages",
-      "Find 15% of 240. Interpret percentage as per hundred: 15/100 × 240 = 36. Check using 10% = 24 and 5% = 12, which sum to 36. Now calculate 15% of 360 independently: 54. Compare the two methods and choose one that is both reliable and efficient. Only after consistent reasoning, introduce a realistic time constraint. Avoid treating an arbitrary speed target as evidence of understanding."
+      "Find 15% of 240. Interpret percentage as per hundred: 15/100 × 240 = 36. Check using 10% = 24 and 5% = 12, which sum to 36. Now calculate 15% of 360 independently: 54. Compare the two methods and choose one that is both reliable and efficient. This is a foundational arithmetic check, not a representative EAPCET difficulty or timing benchmark. Only after consistent reasoning, introduce a realistic time constraint. Avoid treating an arbitrary speed target as evidence of understanding."
     ],
     "questions": [
       [
@@ -695,7 +695,7 @@ export const expansion=Object.freeze({
   "choosing-study-support": {
     "example": [
       "Worked evaluation: inspect a teaching sequence",
-      "A fictional family asks a prospective educator to describe a lesson on a simple equation such as 2x + 3 = 11. They look for an explanation of inverse operations, a model solution x = 4, a guided variation and a new independent task such as 3x + 2 = 14, also x = 4. Ask how the teacher would respond if a learner subtracts incorrectly. Confirm the actual teaching arrangements, feedback and cost rather than treating this illustrative sequence as proof of a provider's quality."
+      "A fictional family asks a prospective educator to describe a lesson on a simple equation such as 2x + 3 = 11. They look for an explanation of inverse operations, a model solution x = 4, a guided variation and a new independent task such as 3x + 2 = 17, giving x = 5. The changed answer checks whether the student can apply the method rather than remember the original result. Ask how the teacher would respond if a learner subtracts incorrectly. Confirm the actual teaching arrangements, feedback and cost rather than treating this illustrative sequence as proof of a provider's quality."
     ],
     "questions": [
       [

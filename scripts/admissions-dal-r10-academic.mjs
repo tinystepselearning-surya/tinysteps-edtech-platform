@@ -17,7 +17,7 @@ const pilot={
   ],
  },
  'mixed-mathematics-practice':{
-  example:['Worked comparison: quadratic equation or geometric sequence?','For x² − 5x + 6 = 0, seek two numbers with product 6 and sum 5. Factor as (x − 2)(x − 3) = 0, giving x = 2 or x = 3. For the sequence 3, 6, 12, 24, the ratio of consecutive terms is 2, so the fifth term is 48. These tasks require different decisions: an equation asks for values satisfying an equality; a sequence asks for a pattern across indexed terms. Try x² − 7x + 12 = 0 and the sequence 5, 15, 45 independently. Answers: x = 3 or 4; next term 135.'],
+  example:['Worked comparison: quadratic equation or geometric sequence?','For x² − 5x + 6 = 0, seek two numbers with product 6 and sum 5. Factor as (x − 2)(x − 3) = 0, giving x = 2 or x = 3. Assuming the sequence 3, 6, 12, 24 is geometric, its common ratio is 2, so the fifth term is 48. These tasks require different decisions: an equation asks for values satisfying an equality; a sequence asks for a pattern across indexed terms. Try x² − 7x + 12 = 0 and the geometric sequence 5, 15, 45 independently. Answers: x = 3 or 4; next term 135.'],
   questions:[
    ['How do I distinguish a quadratic equation from a geometric sequence?','An equation seeks values satisfying an equality; a geometric sequence has a constant multiplier between successive terms.'],
    ['When is factoring a useful first method?','When a quadratic can be readily expressed as a product of linear factors; otherwise consider a general method.'],
@@ -31,11 +31,11 @@ const pilot={
   ],
  },
  'physics-concept-to-calculation':{
-  example:['Worked example: what changes when resistance changes?','Consider a single ohmic resistor at constant temperature connected to an ideal 12 V source. With R = 6 Ω, Ohm’s law gives I = V/R = 12/6 = 2 A. If R changes to 3 Ω while the source voltage remains 12 V, I = 4 A. The smaller resistance permits greater current under these assumptions. Try a new case: a 9 V source and a 3 Ω ohmic resistor give 3 A. Do not apply this single-resistor calculation to an arbitrary network without first finding the appropriate voltage and equivalent resistance.'],
+  example:['Worked example: convert units and find resistance','A single ohmic resistor at constant temperature has a potential difference of 6 V across it and carries 250 mA. Convert current to 0.250 A before using R = V/I, so R = 6/0.250 = 24 Ω. Check that 0.250 A × 24 Ω = 6 V. For this same resistor, a higher voltage of 12 V would give 0.500 A if temperature and resistance remain unchanged. Try independently: a different ohmic resistor carries 400 mA at 12 V; its resistance is 30 Ω. In a multi-resistor network, first identify the potential difference and current for the particular resistor.'],
   questions:[
    ['What should I draw before solving a circuit problem?','Sketch the components and connections, then mark the source and unknown quantities.'],
    ['When does Ohm’s law describe a resistor?','For an ohmic resistor under constant physical conditions, voltage is proportional to current.'],
-   ['What is the difference between voltage and current?','Voltage is energy transferred per unit charge; current is the rate of flow of charge.'],
+   ['What is the difference between voltage and current?','Potential difference is the change in electric potential energy per unit charge between two points; current is the rate at which charge flows through a cross-section.'],
    ['What happens to current if resistance doubles at fixed voltage?','For an ohmic resistor, current halves because I = V/R.'],
    ['Why should I convert milliamperes to amperes?','Using consistent SI units prevents a factor-of-1000 error when combining volts, amperes and ohms.'],
    ['Can I use the source voltage for every resistor?','Not always. Determine the connections and potential difference across the individual resistor.'],
