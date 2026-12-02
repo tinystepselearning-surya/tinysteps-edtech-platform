@@ -279,3 +279,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 06A follow-up: 05B verified 3/3 green; corrected discrete diffusion equilibrium status and added regression. NEET candidate CI pending.
 
 - Exam-first 06B: five human physiology labs, five additional NEET questions, 47 distinct labs / 184 pairs. Staged on isolated branch while 06A browser CI runs. Scientific scope disclosed; exact candidate CI and academic acceptance pending. No deployment.
+
+- 06B follow-up: 06A exact CI 3/3 verified green; refined diagram spacing and stage explanations. 06B candidate verification pending.
