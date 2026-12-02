@@ -3,7 +3,7 @@ import {boundedNumber as bound} from '../core/model-contract.ts';
 export function induction(turns:number,start:number,end:number,seconds:number){
  bound(turns,10,100,'Turns');if(!Number.isInteger(turns))throw new RangeError('Turns must be integer');
  bound(start,-.04,.04,'Initial flux');bound(end,-.04,.04,'Final flux');bound(seconds,.1,2,'Time');
- const change=end-start,emf=-turns*change/seconds;
+ const change=end-start,emf=change===0?0:-turns*change/seconds;
  return {change,emf,direction:change>0?'Opposes positive flux increase':change<0?'Opposes negative flux change':'No induced emf'};
 }
 // Series steady-state sinusoidal RLC with RMS voltage and ideal L/C.
