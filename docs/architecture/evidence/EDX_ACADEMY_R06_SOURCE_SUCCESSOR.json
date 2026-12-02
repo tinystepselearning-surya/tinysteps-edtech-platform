@@ -250,6 +250,7 @@
     "packages/academy/site/online-enquiry-release-plan.mjs",
     "scripts/admissions-enquiry-roadmap-review.mjs",
     "scripts/admissions-enquiry-routing-stage.mjs",
+    "scripts/admissions-family-inbox-review.mjs",
     "scripts/admissions-family-intake-activation-review.mjs",
     "scripts/build-academy-enquiry-browser-candidate.mjs",
     "scripts/prepare-academy-family-intake-release.mjs",
