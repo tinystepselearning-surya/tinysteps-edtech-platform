@@ -16,6 +16,7 @@ function fixture(){
  const idTokenService={async context(t,v){assert.equal(t,idToken);assert.deepEqual(v,{});return context;}};
  const sessionService={
   async context(t,v){await auth.verifySessionCookie(t,true);assert.deepEqual(v,{});return context;},
+  async listLeads(t,v){await auth.verifySessionCookie(t,true);return {records:[],status:v.status,pageOnly:true};},
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
   async deliver(t,v){await auth.verifySessionCookie(t,true);deliveries++;if(uncertain)throw Error('Uncertain');return {leadId:'fictional-lead',replayed:false};}
  };
@@ -38,6 +39,7 @@ test('production session uses fresh verified Firebase identity, secure forwarded
  assert.equal(r.headers['Cache-Control'],'private, no-store');
  const headers={cookie:'__session='+sessionCookie,'x-crm-csrf':r.body.csrf};
  const status=await call(f.handler,'session',{}, {headers});assert.equal(status.status,200);assert.deepEqual(status.body,r.body);
+ const list=await call(f.handler,'list-online-leads',{status:'received'},{headers});assert.equal(list.status,200);assert.equal(list.body.pageOnly,true);
  const inspected=await call(f.handler,'inspect-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(inspected.status,200);
  const delivered=await call(f.handler,'deliver-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(delivered.status,200);
  const logout=await call(f.handler,'logout',{}, {headers});assert.equal(logout.status,200);assert.equal(logout.body.allAdmissionsSessionsRevoked,true);assert.match(logout.headers['Set-Cookie'],/Max-Age=0$/);
@@ -45,7 +47,7 @@ test('production session uses fresh verified Firebase identity, secure forwarded
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,5);
+ assert.equal(productionCrmRoutes.length,6);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
