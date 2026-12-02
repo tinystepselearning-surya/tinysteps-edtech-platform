@@ -44,6 +44,12 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  await call('crm-assign',op(0,{counsellorId:counsellor.counsellorId}));await call('crm-transition',op(1,{destination:'counselling-review',reason:'begin-review'}));
  const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString(),task=await call('crm-schedule',op(2,{taskType:'counselling-review',dueAt}));
  const pending=await call('crm-board',{...base,...page});assert.equal(boardPageInsights(pending.records).tasks,1);
+ const taskQueue={kind:'task-queue',admissionCaseId:null,taskState:'scheduled',...page};
+ const scheduledQueue=await call('crm-pipeline',{...base,...taskQueue});
+ assert.equal(scheduledQueue.countsArePageOnly,true);assert.equal(scheduledQueue.productionAuthorized,false);assert.equal(scheduledQueue.grantRevision,1);
+ assert.ok(scheduledQueue.records.some(x=>x.taskId===task.taskId&&x.admissionCaseId===ac.admissionCaseId&&x.counsellorId===counsellor.counsellorId&&x.communicationSent===false));
+ await call('crm-pipeline',{...otherBase,...taskQueue,after:task.taskId},403);
+ await call('crm-pipeline',{...base,...taskQueue,taskState:'completed',after:task.taskId},403);
  await call('crm-transition',op(3,{destination:'closed-review',reason:'sample-withdrawn'}),403);
  await call('crm-transition',op(3,{destination:'recommendation-review',reason:'counselling-reviewed'}),403);
  const later=new Date(Date.parse(dueAt)+86400000).toISOString(),reschedule=op(3,{taskId:task.taskId,expectedTaskRevision:1,dueAt:later});
@@ -52,6 +58,9 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  await call('crm-complete',op(4,{taskId:task.taskId,expectedTaskRevision:1,outcome:'sample-completed'}),403);
  await call('crm-complete',op(4,{taskId:task.taskId,expectedTaskRevision:2,outcome:'sample-completed'}));
  const after=await call('crm-pipeline',{...base,kind:'tasks',admissionCaseId:ac.admissionCaseId,...page});assert.equal(taskPageInsights(after.records,Date.parse(later)+1).counts.completed,1);
+ assert.ok(!(await call('crm-pipeline',{...base,...taskQueue})).records.some(x=>x.taskId===task.taskId));
+ const completedQueue=await call('crm-pipeline',{...base,...taskQueue,taskState:'completed'});
+ assert.ok(completedQueue.records.some(x=>x.taskId===task.taskId&&x.dueAt===later&&x.state==='completed'));
  await call('crm-transition',op(5,{destination:'recommendation-review',reason:'counselling-reviewed'}));
  const rec=await call('crm-recommend',op(6,{offeringDraftId:config.offering,offeringRevision:1,intakeDraftId:config.intake,intakeRevision:1,feeDraftId:config.fee,feeRevision:1,referenceDay:'2027-02-01',reason:'sample-interest-aligned'}));assert.equal(rec.revision,7);
  let revision=7,visitDisposition='online-not-applicable';
@@ -60,5 +69,5 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,scopedFollowupQueueVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }
