@@ -209,3 +209,6 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Prior unified CI failed exact Canvas pixel assertion; bounded frame-readiness wait retains exact assertion, root cause not yet proven. Added direct manipulation checks; latest CI pending. No formal phase acceptance or deployment.
 
 - ILP06-B refinement: validated bridge completion triggers a short illustrative rover crossing, with static destination in reduced-motion mode; no physics claim. Updated browser acceptance for completion state and preserved keyboard tool labels. Owner visual/gameplay approval pending.
+
+### ILP06-C — Gameplay detailing and contextual hints (2026-12-02)
+- Owner hands-on review positive on revised game; requested detailing and hints. Added contextual guidance, visual targets, independent mission requirements, board highlights, scene detail and height-aware layout. Coverage is not equivalent to success; wrong piece/count checks retained. Tests added. No new published activity or formal phase acceptance. See [game quality ledger](ILP06_GAMEPLAY_QUALITY.md). Previous candidate EDX and Admissions green, unified running; new exact CI pending.

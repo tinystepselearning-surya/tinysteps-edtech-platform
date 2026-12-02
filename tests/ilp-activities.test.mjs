@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defineActivities,publicActivities} from '../packages/interactive-learning/activities/registry.ts';
 import {constructionActivities,checkConstruction} from '../packages/interactive-learning/activities/construction.ts';
+import {constructionGuidance} from '../packages/interactive-learning/activities/construction-guidance.ts';
 import {createBoard} from '../packages/interactive-learning/workspace/board.ts';
 import {replay} from '../packages/interactive-learning/workspace/history.ts';
 const add=(x,y,shape='square',rotation=0)=>({type:'add',shape,rotation,colour:'blue',at:{x,y}});
@@ -31,4 +32,17 @@ test('bridge mission requires exactly three beams covering the marked river path
  assert.equal(checkConstruction('bridge-path',board([add(2,3,'beam'),add(4,3,'beam'),add(6,3,'beam')])).kind,'success');
  assert.equal(checkConstruction('bridge-path',board([add(1,3,'beam'),add(3,3,'beam'),add(5,3,'beam')])).kind,'retry');
  assert.equal(checkConstruction('bridge-path',board([add(2,3,'beam',90),add(4,3,'beam'),add(6,3,'beam')])).kind,'retry');
+});
+
+test('bridge hints distinguish full coverage from valid composition and highlight next empty pair',()=>{
+ const empty=constructionGuidance('bridge-path',createBoard(),2);assert.deepEqual(empty.highlight,[{x:2,y:3},{x:3,y:3}]);
+ const partial=constructionGuidance('bridge-path',board([add(2,3,'beam')]),3);assert.deepEqual(partial.highlight,[{x:4,y:3},{x:5,y:3}]);
+ const wrong=constructionGuidance('bridge-path',board([add(2,3,'plate'),add(4,3,'beam'),add(6,3,'beam')]),2);
+ assert.equal(wrong.goals[1].met,true);assert.equal(wrong.goals[2].met,false);assert.match(wrong.hint,/remove the extra square/);
+ const valid=constructionGuidance('bridge-path',board([add(2,3,'beam'),add(4,3,'beam'),add(6,3,'beam')]),3);assert.ok(valid.goals.every(g=>g.met));assert.deepEqual(valid.highlight,[]);
+});
+test('other missions expose accurate piece and shape goals without fixed-position requirements',()=>{
+ const row=constructionGuidance('three-square-row',board([add(4,2),add(5,2),add(6,2)]),3);assert.ok(row.goals.every(g=>g.met));
+ const square=constructionGuidance('build-a-big-square',board([add(5,3,'beam',90),add(6,3),add(6,4)]),3);assert.ok(square.goals.every(g=>g.met));
+ assert.equal(constructionGuidance('block-builder-free',createBoard(),1).goals.length,0);
 });

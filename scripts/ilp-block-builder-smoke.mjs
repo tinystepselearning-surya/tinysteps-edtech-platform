@@ -41,7 +41,10 @@ try{
     await page.waitForFunction(()=>document.querySelector('canvas').width>300);
     const cell=async(x,y)=>{await canvas.scrollIntoViewIfNeeded();const b=await canvas.boundingBox();const s=Math.min(b.width/10,b.height/7);return {x:b.x+(b.width-10*s)/2+x*s,y:b.y+(b.height-7*s)/2+y*s};};
     const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
+    await press('Need a hint?');await feedback.getByText('A beam covers two spaces. How many beams cover six spaces?',{exact:true}).waitFor();
+    await press('Next hint');await feedback.getByText('Look at the purple outlines on the board.',{exact:true}).waitFor();
     await tapCell(2.5,3.5);await tapCell(4.5,3.5);await tapCell(6.5,3.5);
+    assert.equal(await feedback.locator('.ilp-checklist .ilp-met').count(),3);
     await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
     await press('Reset');
