@@ -1,0 +1,700 @@
+[
+  {
+    "path": "/jee/",
+    "programme": "JEE Main",
+    "pathway": "JEE Main",
+    "sources": [
+      "https://jeemain.nta.nic.in/documents/",
+      "https://jeemain.nta.nic.in/document/syllabus-2027/"
+    ],
+    "queries": [
+      "jee main important chapters",
+      "jee main chapter wise pyq",
+      "jee main mock test",
+      "jee main maths formulas",
+      "jee main physics formulas",
+      "jee main chemistry important topics",
+      "jee main electrostatics questions",
+      "jee main current electricity questions",
+      "jee main coordinate geometry questions",
+      "jee main organic chemistry questions"
+    ],
+    "rows": [
+      {
+        "id": "conic-sections",
+        "subject": "Mathematics",
+        "keyword": "jee main conic sections questions",
+        "question": "How do you identify an ellipse, parabola or hyperbola from its equation?",
+        "answer": "For a nondegenerate conic in axes aligned with its principal directions, an ellipse has two squared terms with the same sign, a hyperbola has opposite signs, and a parabola has one squared variable and a nonzero linear term in the other. Complete the squares and check the resulting equation; x²/9 + y²/4 = 1 is an ellipse.",
+        "resource": "conics",
+        "resourceTitle": "Conic sections"
+      },
+      {
+        "id": "derivatives",
+        "subject": "Mathematics",
+        "keyword": "jee main application of derivatives",
+        "question": "How do derivatives help find maximum and minimum values?",
+        "answer": "Find critical points where f′ is zero or undefined in the domain, then compare the function values at candidates and endpoints of a closed interval. For f(x)=x²−4x, f′=2x−4 and the minimum occurs at x=2.",
+        "resource": "differentiation",
+        "resourceTitle": "Tangents and differentiation"
+      },
+      {
+        "id": "integration",
+        "subject": "Mathematics",
+        "keyword": "jee main definite integration questions",
+        "question": "Why can a definite integral be negative even when area is positive?",
+        "answer": "A definite integral gives signed area: regions below the x-axis subtract. For f(x)=x over −1 to 1, the two signed areas cancel, while their geometric areas add to 1.",
+        "resource": "integration",
+        "resourceTitle": "Definite integration"
+      },
+      {
+        "id": "matrix",
+        "subject": "Mathematics",
+        "keyword": "jee main matrices determinants questions",
+        "question": "When is a square matrix invertible?",
+        "answer": "A square matrix is invertible exactly when its determinant is nonzero. For [[2,1],[0,2]], the determinant is 4; the linear transformation does not collapse the plane.",
+        "resource": "matrix-transform",
+        "resourceTitle": "Matrix transformations and determinants"
+      },
+      {
+        "id": "electric-field",
+        "subject": "Physics",
+        "keyword": "jee main electrostatics electric field questions",
+        "question": "Why can electric field be zero while electric potential is nonzero?",
+        "answer": "Electric field is a vector and potential is a scalar. At the midpoint of two identical positive point charges, the fields cancel while both positive potential contributions add.",
+        "resource": "electrostatics",
+        "resourceTitle": "Coulomb force and electric field"
+      },
+      {
+        "id": "circuits",
+        "subject": "Physics",
+        "keyword": "jee main current electricity numericals",
+        "question": "How do you calculate equivalent resistance in mixed circuits?",
+        "answer": "Reduce identifiable series groups by addition and parallel groups by reciprocal addition. Two 6 Ω resistors in parallel give 3 Ω; adding a 2 Ω series resistor gives 5 Ω.",
+        "resource": "circuit",
+        "resourceTitle": "Series and parallel circuits"
+      },
+      {
+        "id": "optics",
+        "subject": "Physics",
+        "keyword": "jee main ray optics lens formula questions",
+        "question": "When does a convex lens form a virtual image?",
+        "answer": "In the ideal thin-lens model, a real object closer to a converging lens than its focal length produces an upright, enlarged virtual image on the object side. Compare object positions across the focal point.",
+        "resource": "ray-optics",
+        "resourceTitle": "Thin lens and image formation"
+      },
+      {
+        "id": "isomerism",
+        "subject": "Chemistry",
+        "keyword": "jee main organic chemistry isomerism questions",
+        "question": "What makes two molecules stereoisomers rather than structural isomers?",
+        "answer": "Stereoisomers have the same atom connectivity but different spatial arrangements; structural isomers have different connectivity. For instance cis- and trans-but-2-ene differ in spatial arrangement around the double bond.",
+        "resource": "stereochemistry",
+        "resourceTitle": "Organic stereochemistry explorer"
+      },
+      {
+        "id": "coordination",
+        "subject": "Chemistry",
+        "keyword": "jee main coordination compounds questions",
+        "question": "How do you distinguish oxidation state from coordination number?",
+        "answer": "Oxidation state follows charge accounting, whereas coordination number counts directly bonded donor atoms. In [Co(NH₃)₆]³⁺, cobalt is +3 and its coordination number is 6.",
+        "resource": "coordination",
+        "resourceTitle": "Coordination compounds and ligands"
+      },
+      {
+        "id": "bonding",
+        "subject": "Chemistry",
+        "keyword": "jee main chemical bonding molecular geometry",
+        "question": "Why is NH₃ pyramidal rather than tetrahedral in shape?",
+        "answer": "The nitrogen has three bonding pairs and one lone pair. Its electron-domain arrangement is tetrahedral, but the arrangement of the atoms is trigonal pyramidal.",
+        "resource": "molecular-geometry",
+        "resourceTitle": "Molecular geometry and VSEPR"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  },
+  {
+    "path": "/jee-advanced/",
+    "programme": "JEE Advanced",
+    "pathway": "JEE Advanced",
+    "sources": [
+      "https://jeeadv.ac.in/archive.html",
+      "https://jeeadv.ac.in/resources.html"
+    ],
+    "queries": [
+      "jee advanced important chapters",
+      "jee advanced previous year questions",
+      "jee advanced mock test",
+      "jee advanced maths questions",
+      "jee advanced physics questions",
+      "jee advanced chemistry questions",
+      "jee advanced rotation questions",
+      "jee advanced probability questions",
+      "jee advanced integration questions",
+      "jee advanced ionic equilibrium questions"
+    ],
+    "rows": [
+      {
+        "id": "root-conditions",
+        "subject": "Mathematics",
+        "keyword": "jee advanced quadratic positive roots",
+        "question": "What conditions guarantee two distinct positive roots of a quadratic?",
+        "answer": "For real coefficients with a nonzero, require discriminant greater than zero, sum −b/a positive and product c/a positive. For x²−4x+c=0 these conditions combine to 0<c<4.",
+        "resource": "math",
+        "resourceTitle": "Quadratic roots"
+      },
+      {
+        "id": "conditional-probability",
+        "subject": "Mathematics",
+        "keyword": "jee advanced conditional probability bayes questions",
+        "question": "How do you reverse a conditional probability using Bayes' theorem?",
+        "answer": "Multiply prior probability by likelihood and divide by the total probability of the observation. If P(A)=0.4, P(B|A)=0.75 and P(B|not A)=0.25, P(A|B)=0.30/0.45=2/3.",
+        "resource": "probability-tree",
+        "resourceTitle": "Conditional probability and Bayes tree"
+      },
+      {
+        "id": "limits",
+        "subject": "Mathematics",
+        "keyword": "jee advanced limits continuity differentiability",
+        "question": "Can a function have a limit but be discontinuous at a point?",
+        "answer": "Yes. For f(x)=x+1 when x≠1 and f(1)=0, both one-sided limits at 1 equal 2 but the value is 0. Continuity additionally requires the value to equal the limit.",
+        "resource": "limits",
+        "resourceTitle": "Limits and continuity"
+      },
+      {
+        "id": "spatial-lines",
+        "subject": "Mathematics",
+        "keyword": "jee advanced shortest distance between skew lines",
+        "question": "Why is the shortest segment between skew lines perpendicular to both?",
+        "answer": "If the connecting segment had a nonzero component along either line, moving its endpoint along that line could shorten it. For nonparallel lines the common perpendicular is parallel to the cross product of their directions.",
+        "resource": "space-lines",
+        "resourceTitle": "Three-dimensional lines and shortest distance"
+      },
+      {
+        "id": "rotational-dynamics",
+        "subject": "Physics",
+        "keyword": "jee advanced rotational motion torque problems",
+        "question": "Why can equal torques produce different angular accelerations?",
+        "answer": "For rotation about a fixed axis with constant moment of inertia, net torque equals Iα. Mass distributed farther from the axis increases I, so equal torque produces smaller angular acceleration.",
+        "resource": "rotation",
+        "resourceTitle": "Torque and rotational motion"
+      },
+      {
+        "id": "restitution",
+        "subject": "Physics",
+        "keyword": "jee advanced collision coefficient of restitution",
+        "question": "How do momentum and restitution determine final velocities?",
+        "answer": "Use signed momentum conservation when external impulse is negligible, together with relative separation speed divided by relative approach speed along the collision line. These two equations determine the two final velocities in a one-dimensional collision.",
+        "resource": "collision",
+        "resourceTitle": "Momentum and collisions"
+      },
+      {
+        "id": "capacitance",
+        "subject": "Physics",
+        "keyword": "jee advanced capacitor energy dielectric questions",
+        "question": "How does inserting a dielectric affect an isolated capacitor?",
+        "answer": "For complete insertion of a linear dielectric into an ideal isolated parallel-plate capacitor, capacitance increases by the dielectric constant, charge stays fixed and voltage and stored energy Q²/(2C) decrease.",
+        "resource": "capacitors",
+        "resourceTitle": "Parallel plate capacitors"
+      },
+      {
+        "id": "equilibrium",
+        "subject": "Chemistry",
+        "keyword": "jee advanced ionic equilibrium ph problems",
+        "question": "Why must excess acid or base be found before calculating pH?",
+        "answer": "Neutralisation changes the quantities of acid and base. Mix 20 mL of 0.1 M HCl with 60 mL of 0.1 M NaOH: excess OH⁻ is 4 mmol in 80 mL, or 0.05 M. At 25°C the ideal pH is about 12.70.",
+        "resource": "acid-base",
+        "resourceTitle": "Acid-base titration"
+      },
+      {
+        "id": "kinetics",
+        "subject": "Chemistry",
+        "keyword": "jee advanced first order kinetics questions",
+        "question": "Why is first-order half-life independent of initial concentration?",
+        "answer": "The integrated first-order law gives [A]=[A]₀e^(−kt). Setting [A] to half its starting value cancels [A]₀, leaving t½=ln(2)/k at fixed rate constant.",
+        "resource": "chemical-kinetics",
+        "resourceTitle": "First-order reaction kinetics"
+      },
+      {
+        "id": "electrochemistry",
+        "subject": "Chemistry",
+        "keyword": "jee advanced nernst equation questions",
+        "question": "How does the reaction quotient change galvanic cell potential?",
+        "answer": "At fixed temperature, E=E°−(RT/nF)ln Q. Increasing the reaction quotient lowers the cell potential for the reaction as written. When Q=K the cell potential is zero.",
+        "resource": "electrochemistry",
+        "resourceTitle": "Galvanic cell and Nernst equation"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  },
+  {
+    "path": "/neet/",
+    "programme": "NEET UG",
+    "pathway": "NEET UG",
+    "sources": [
+      "https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/",
+      "https://neet.nta.nic.in/2026/"
+    ],
+    "queries": [
+      "neet important chapters",
+      "neet biology mcq",
+      "neet previous year questions",
+      "neet mock test",
+      "neet genetics questions",
+      "neet human physiology questions",
+      "neet molecular basis of inheritance questions",
+      "neet chemical bonding questions",
+      "neet current electricity questions",
+      "neet ecology questions"
+    ],
+    "rows": [
+      {
+        "id": "mendel",
+        "subject": "Biology",
+        "keyword": "neet mendelian genetics questions",
+        "question": "Why is a monohybrid cross often 3:1 in phenotype but 1:2:1 in genotype?",
+        "answer": "For Aa × Aa with complete dominance and ordinary Mendelian segregation, AA, Aa, Aa and aa occur in equal expected proportions. Three show the dominant phenotype but AA, Aa and aa occur in a 1:2:1 genotype ratio.",
+        "resource": "mendelian-genetics",
+        "resourceTitle": "Mendelian monohybrid inheritance"
+      },
+      {
+        "id": "gene-expression",
+        "subject": "Biology",
+        "keyword": "neet transcription translation difference",
+        "question": "What is the difference between transcription and translation?",
+        "answer": "Transcription uses a DNA template to make RNA. Translation uses the sequence of an mRNA to assemble a polypeptide at a ribosome, with tRNAs bringing amino acids.",
+        "resource": "gene-expression",
+        "resourceTitle": "DNA to RNA to protein"
+      },
+      {
+        "id": "meiosis",
+        "subject": "Biology",
+        "keyword": "neet mitosis meiosis differences",
+        "question": "Why does meiosis halve chromosome number?",
+        "answer": "After one round of DNA replication, homologous chromosomes separate in meiosis I, reducing chromosome-set number. Sister chromatids separate in meiosis II. In a diploid organism this produces haploid nuclei, with no intervening DNA replication.",
+        "resource": "meiosis",
+        "resourceTitle": "Meiosis and chromosome number"
+      },
+      {
+        "id": "circulation",
+        "subject": "Biology",
+        "keyword": "neet double circulation human heart questions",
+        "question": "Why is human circulation called double circulation?",
+        "answer": "Blood passes through the heart twice during a complete circuit: the pulmonary circuit connects heart and lungs, and the systemic circuit connects heart and the rest of the body.",
+        "resource": "circulation",
+        "resourceTitle": "Heart and double circulation"
+      },
+      {
+        "id": "photosynthesis",
+        "subject": "Biology",
+        "keyword": "neet photosynthesis limiting factors",
+        "question": "Why does increasing light not always increase photosynthesis?",
+        "answer": "Once another factor such as carbon dioxide, temperature or biochemical capacity limits the rate, additional light may produce little improvement. At excessive light, photosynthesis can be inhibited.",
+        "resource": "photosynthesis",
+        "resourceTitle": "Photosynthesis and limiting factors"
+      },
+      {
+        "id": "immunity",
+        "subject": "Biology",
+        "keyword": "neet primary secondary immune response",
+        "question": "Why is a secondary immune response usually faster?",
+        "answer": "After a first exposure, antigen-specific memory lymphocytes can persist. On later exposure to the same antigen they enable a faster and often stronger adaptive response.",
+        "resource": "immune-response",
+        "resourceTitle": "Primary and recall immune response"
+      },
+      {
+        "id": "ecosystem",
+        "subject": "Biology",
+        "keyword": "neet ecosystem energy flow questions",
+        "question": "Why is less energy available at higher trophic levels?",
+        "answer": "Organisms use energy in respiration and other life processes, and not all biomass is eaten or assimilated. Consequently only a fraction of production becomes biomass available to the next trophic level.",
+        "resource": "ecosystem-energy",
+        "resourceTitle": "Ecosystem energy transfer"
+      },
+      {
+        "id": "biotechnology",
+        "subject": "Biology",
+        "keyword": "neet recombinant dna technology steps",
+        "question": "What is the purpose of restriction enzymes and DNA ligase?",
+        "answer": "Restriction enzymes cut DNA at particular recognition sequences. DNA ligase joins compatible DNA fragments by forming phosphodiester bonds, enabling construction of recombinant DNA.",
+        "resource": "recombinant-dna",
+        "resourceTitle": "Recombinant DNA concepts"
+      },
+      {
+        "id": "kinetics",
+        "subject": "Chemistry",
+        "keyword": "neet chemical kinetics half life questions",
+        "question": "How much reactant remains after two first-order half-lives?",
+        "answer": "Each half-life halves the amount remaining. Starting with 100 units, after one half-life 50 remain and after two 25 remain, assuming a constant first-order rate constant.",
+        "resource": "chemical-kinetics",
+        "resourceTitle": "First-order reaction kinetics"
+      },
+      {
+        "id": "photoelectric",
+        "subject": "Physics",
+        "keyword": "neet photoelectric effect threshold frequency",
+        "question": "Why can bright light fail to eject photoelectrons?",
+        "answer": "In the ordinary single-photon model, each photon must have energy hf at least equal to the work function. Below threshold frequency, greater intensity does not overcome that energy requirement.",
+        "resource": "photoelectric",
+        "resourceTitle": "Photoelectric effect"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  },
+  {
+    "path": "/tg-eapcet/",
+    "programme": "TG EAPCET",
+    "pathway": "TG EAPCET",
+    "sources": [
+      "https://eapcet.tgche.ac.in/",
+      "https://admission.aglasem.com/tg-eamcet-syllabus/"
+    ],
+    "queries": [
+      "tg eapcet mock test",
+      "ts eamcet previous year papers",
+      "ts eamcet important chapters",
+      "ts eamcet maths important questions",
+      "ts eamcet physics important questions",
+      "ts eamcet chemistry important questions",
+      "ts eamcet bipc questions",
+      "ts eamcet trigonometry questions",
+      "ts eamcet matrices questions",
+      "ts eamcet botany zoology questions"
+    ],
+    "rows": [
+      {
+        "id": "trigonometry",
+        "subject": "Mathematics",
+        "keyword": "ts eamcet trigonometry important questions",
+        "question": "How do you find sine and cosine using the unit circle?",
+        "answer": "For angle θ measured from the positive x-axis, the point on the unit circle is (cos θ, sin θ). At 120°, the coordinates are (−1/2, √3/2); the quadrant determines the signs.",
+        "resource": "trigonometry",
+        "resourceTitle": "Unit circle and trigonometry"
+      },
+      {
+        "id": "circle",
+        "subject": "Mathematics",
+        "keyword": "tg eapcet circle equation questions",
+        "question": "How do you find a circle's centre and radius from its equation?",
+        "answer": "Complete the square to obtain (x−h)²+(y−k)²=r². For x²+y²−4x+6y−3=0, the centre is (2,−3) and radius is 4.",
+        "resource": "circles",
+        "resourceTitle": "Circle geometry"
+      },
+      {
+        "id": "determinant",
+        "subject": "Mathematics",
+        "keyword": "ts eamcet matrices determinants questions",
+        "question": "How do you calculate a 2×2 determinant quickly?",
+        "answer": "Multiply the main-diagonal entries and subtract the other diagonal product: ad−bc. For [[3,2],[1,4]], the determinant is 12−2=10.",
+        "resource": "matrix-transform",
+        "resourceTitle": "Matrix transformations and determinants"
+      },
+      {
+        "id": "vectors",
+        "subject": "Mathematics",
+        "keyword": "ts eamcet vectors questions",
+        "question": "How do you add two perpendicular vectors?",
+        "answer": "Resolve vectors into components and add components. Perpendicular vectors of magnitude 3 and 4 give a resultant of magnitude √(9+16)=5.",
+        "resource": "vectors",
+        "resourceTitle": "Vector addition"
+      },
+      {
+        "id": "projectile",
+        "subject": "Physics",
+        "keyword": "tg eapcet projectile motion formulas",
+        "question": "How do you find the time of flight for a projectile?",
+        "answer": "For a projectile returning to the same height in uniform gravity with negligible air resistance, T=2u sinθ/g. At 20 m/s, 30° and g=10 m/s², T=2 s.",
+        "resource": "physics",
+        "resourceTitle": "Projectile motion"
+      },
+      {
+        "id": "resistors",
+        "subject": "Physics",
+        "keyword": "ts eamcet current electricity numericals",
+        "question": "When do resistances add directly?",
+        "answer": "Resistances add directly when connected in series, because the same current passes through each. A 6 Ω and 2 Ω resistor in series give 8 Ω.",
+        "resource": "circuit",
+        "resourceTitle": "Series and parallel circuits"
+      },
+      {
+        "id": "atomic",
+        "subject": "Chemistry",
+        "keyword": "ts eamcet atomic structure questions",
+        "question": "How do atomic number and mass number differ?",
+        "answer": "Atomic number Z counts protons; mass number A counts protons plus neutrons. An atom with Z=17 and A=35 therefore contains 18 neutrons.",
+        "resource": "atom-builder",
+        "resourceTitle": "Atom and isotope builder"
+      },
+      {
+        "id": "equilibrium",
+        "subject": "Chemistry",
+        "keyword": "ts eamcet chemical equilibrium questions",
+        "question": "How can you predict whether a reaction proceeds forward or backward?",
+        "answer": "Compare the reaction quotient Q with equilibrium constant K at the same temperature. Q<K favours forward net reaction, Q>K favours reverse, and Q=K means equilibrium.",
+        "resource": "chemical-equilibrium",
+        "resourceTitle": "Chemical equilibrium"
+      },
+      {
+        "id": "protozoa",
+        "subject": "Biology · Agriculture/Pharmacy",
+        "keyword": "ts eamcet zoology protozoa questions",
+        "question": "How do amoebae and paramecia move differently?",
+        "answer": "Amoebae extend temporary cytoplasmic projections called pseudopodia; paramecia use coordinated beating of many cilia. Both mechanisms suit locomotion in aqueous environments.",
+        "resource": "/tg-eapcet/zoology/protozoan-locomotion-and-reproduction/"
+      },
+      {
+        "id": "protozoa-reproduction",
+        "subject": "Biology · Agriculture/Pharmacy",
+        "keyword": "tg eapcet protozoan reproduction questions",
+        "question": "How does binary fission differ from conjugation in Paramecium?",
+        "answer": "Binary fission increases the number of individuals through division. Conjugation exchanges genetic material between two cells and does not immediately increase their number.",
+        "resource": "/tg-eapcet/zoology/protozoan-locomotion-and-reproduction/"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  },
+  {
+    "path": "/ap-eapcet/",
+    "programme": "AP EAPCET",
+    "pathway": "AP EAPCET",
+    "sources": [
+      "https://cets.apsche.ap.gov.in/EAPCET/",
+      "https://cets.apsche.ap.gov.in/EAPCET/EapcetHomePages/AboutUS.aspx"
+    ],
+    "queries": [
+      "ap eapcet mock test",
+      "ap eamcet previous year papers",
+      "ap eamcet important chapters",
+      "ap eamcet maths important questions",
+      "ap eamcet physics important questions",
+      "ap eamcet chemistry important questions",
+      "ap eamcet bipc questions",
+      "ap eamcet application of derivatives",
+      "ap eamcet matrices questions",
+      "ap eamcet botany zoology questions"
+    ],
+    "rows": [
+      {
+        "id": "function",
+        "subject": "Mathematics",
+        "keyword": "ap eamcet functions questions",
+        "question": "How does y=f(x−2)+3 change a graph?",
+        "answer": "It translates the graph of y=f(x) two units right and three units up. For f(x)=x², the vertex moves from (0,0) to (2,3).",
+        "resource": "functions",
+        "resourceTitle": "Function transformations"
+      },
+      {
+        "id": "derivative",
+        "subject": "Mathematics",
+        "keyword": "ap eamcet application of derivatives questions",
+        "question": "How can you determine where a function is increasing?",
+        "answer": "On an interval where a differentiable function has positive derivative, it is increasing. For f(x)=x², f′(x)=2x is positive for x>0.",
+        "resource": "differentiation",
+        "resourceTitle": "Tangents and differentiation"
+      },
+      {
+        "id": "binomial",
+        "subject": "Mathematics",
+        "keyword": "ap eamcet binomial theorem questions",
+        "question": "How do you find a coefficient in a binomial expansion?",
+        "answer": "Use the term C(n,r)a^(n−r)b^r in (a+b)^n for nonnegative integer n. In (1+x)^5, the coefficient of x² is C(5,2)=10.",
+        "resource": "binomial-coefficients",
+        "resourceTitle": "Binomial coefficients and Pascal triangle"
+      },
+      {
+        "id": "complex",
+        "subject": "Mathematics",
+        "keyword": "ap eamcet complex numbers modulus questions",
+        "question": "How do you calculate the modulus of a complex number?",
+        "answer": "For z=a+ib, |z|=√(a²+b²), the distance from the origin in the complex plane. Thus |3+4i|=5.",
+        "resource": "complex",
+        "resourceTitle": "Complex number plane"
+      },
+      {
+        "id": "magnetism",
+        "subject": "Physics",
+        "keyword": "ap eamcet moving charges magnetic field numericals",
+        "question": "Why does a magnetic field bend a moving charged particle's path?",
+        "answer": "The magnetic force q(v×B) acts perpendicular to velocity and field. For motion perpendicular to a uniform field with no other force, it supplies centripetal acceleration without changing speed.",
+        "resource": "magnetic-motion",
+        "resourceTitle": "Magnetic force and charge motion"
+      },
+      {
+        "id": "parallel",
+        "subject": "Physics",
+        "keyword": "ap eamcet parallel circuit current questions",
+        "question": "How is current shared between parallel resistors?",
+        "answer": "All parallel branches have the same voltage; each branch current is V/R. Across 12 V, 6 Ω and 12 Ω branches carry 2 A and 1 A, so the source supplies 3 A.",
+        "resource": "circuit",
+        "resourceTitle": "Series and parallel circuits"
+      },
+      {
+        "id": "moles",
+        "subject": "Chemistry",
+        "keyword": "ap eamcet mole concept questions",
+        "question": "How do you convert molarity and volume into moles?",
+        "answer": "Multiply molarity in mol/L by solution volume in litres. In 200 mL of a 1.5 M solution, the amount of solute is 1.5×0.2=0.3 mol.",
+        "resource": "chemistry",
+        "resourceTitle": "Solution dilution"
+      },
+      {
+        "id": "electrochemistry",
+        "subject": "Chemistry",
+        "keyword": "ap eamcet electrochemistry anode cathode questions",
+        "question": "Where do oxidation and reduction occur in a galvanic cell?",
+        "answer": "Oxidation occurs at the anode and reduction at the cathode. Electrons travel through the external circuit from anode to cathode in a spontaneous galvanic cell.",
+        "resource": "electrochemistry",
+        "resourceTitle": "Galvanic cell and Nernst equation"
+      },
+      {
+        "id": "digestion",
+        "subject": "Biology · Agriculture/Pharmacy",
+        "keyword": "ap eamcet human digestion questions",
+        "question": "Why is the small intestine important for digestion and absorption?",
+        "answer": "Most chemical digestion and nutrient absorption occur there. Villi and microvilli increase the absorptive surface area, while digestive secretions help break food into absorbable molecules.",
+        "resource": "/ap-eapcet/zoology/physiology-1/"
+      },
+      {
+        "id": "respiration",
+        "subject": "Biology · Agriculture/Pharmacy",
+        "keyword": "ap eamcet breathing exchange gases questions",
+        "question": "Why does air enter the lungs during normal inspiration?",
+        "answer": "Contraction of the diaphragm increases thoracic volume, lowering pressure in the lungs below atmospheric pressure. Air flows in down that pressure gradient.",
+        "resource": "/ap-eapcet/zoology/physiology-1/"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  },
+  {
+    "path": "/classes-6-10/",
+    "programme": "School STEM · Classes 6–7",
+    "pathway": null,
+    "sources": [
+      "https://ncert.nic.in/textbook.php?fegp1=4-10",
+      "https://ncert.nic.in/textbook.php?gegp1=0-11",
+      "https://ncert.nic.in/textbook.php?fecu1=0-12"
+    ],
+    "queries": [
+      "class 6 fractions questions",
+      "class 6 integer number line",
+      "class 6 perimeter area questions",
+      "class 6 magnets science",
+      "class 6 separation of substances examples",
+      "class 7 rational numbers questions",
+      "class 7 simple equations questions",
+      "class 7 speed distance time questions",
+      "class 7 heat transfer examples",
+      "class 7 nutrition in plants questions"
+    ],
+    "rows": [
+      {
+        "id": "g6-fractions",
+        "subject": "Class 6 · Mathematics",
+        "keyword": "class 6 fractions equivalent fractions",
+        "question": "Why are 1/2 and 2/4 equal?",
+        "answer": "Both describe the same amount of an equal-sized whole. Fold two equal strips into two and four parts. One half covers exactly as much as two quarters.",
+        "resource": null,
+        "stemLesson": "Fractions of the same whole"
+      },
+      {
+        "id": "g6-integers",
+        "subject": "Class 6 · Mathematics",
+        "keyword": "class 6 integers number line",
+        "question": "Why is −5 smaller than −2?",
+        "answer": "On a number line, −5 lies to the left of −2. Imagine temperatures of −5°C and −2°C; −5°C is colder. Draw the numbers and compare their positions.",
+        "resource": null,
+        "stemLesson": "Move along a signed number line"
+      },
+      {
+        "id": "g6-area",
+        "subject": "Class 6 · Mathematics",
+        "keyword": "class 6 area perimeter difference",
+        "question": "Can two rectangles have equal area but different perimeters?",
+        "answer": "Yes. Six unit squares can form a 1×6 rectangle or a 2×3 rectangle. Their areas are both 6 square units, but their perimeters are 14 and 10 units.",
+        "resource": "builder"
+      },
+      {
+        "id": "g6-magnets",
+        "subject": "Class 6 · Science",
+        "keyword": "class 6 magnets like unlike poles",
+        "question": "Why do some magnet poles attract and others repel?",
+        "answer": "North and south poles attract; two north poles or two south poles repel. Predict what happens, then carefully turn one magnet around and test your prediction.",
+        "resource": null,
+        "stemLesson": "Predict how magnets interact"
+      },
+      {
+        "id": "g6-mixtures",
+        "subject": "Class 6 · Science",
+        "keyword": "class 6 separation of substances examples",
+        "question": "How can you separate sand from salty water?",
+        "answer": "Filter the mixture to remove insoluble sand. Then evaporate water from the clear salt solution to obtain salt. Different methods work because the substances have different properties.",
+        "resource": null,
+        "stemLesson": "Choosing a way to separate a mixture"
+      },
+      {
+        "id": "g7-equations",
+        "subject": "Class 7 · Mathematics",
+        "keyword": "class 7 simple equations balance method",
+        "question": "Why must you do the same operation on both sides of an equation?",
+        "answer": "An equation states that two expressions have equal value. Subtracting the same quantity from both preserves equality. For x+3=8, subtract 3 on both sides to get x=5.",
+        "resource": null,
+        "stemLesson": "Keep an equation balanced"
+      },
+      {
+        "id": "g7-rational",
+        "subject": "Class 7 · Mathematics",
+        "keyword": "class 7 rational numbers multiplication",
+        "question": "Why does multiplying by a fraction less than one make a positive number smaller?",
+        "answer": "A fraction such as 1/2 selects part of a positive amount. Half of 8 is 4. This rule is about a positive number multiplied by a positive fraction below 1; signs matter in other cases.",
+        "resource": null,
+        "stemLesson": "Compare fraction products and quotients using bounds"
+      },
+      {
+        "id": "g7-motion",
+        "subject": "Class 7 · Science",
+        "keyword": "class 7 speed distance time numericals",
+        "question": "How do you calculate average speed?",
+        "answer": "Divide total distance by total elapsed time. A student who travels 120 m in 60 s has average speed 2 m/s. Include any stops in the elapsed time when measuring the whole journey.",
+        "resource": null,
+        "stemLesson": "Compare average speeds using distance and time"
+      },
+      {
+        "id": "g7-heat",
+        "subject": "Class 7 · Science",
+        "keyword": "class 7 conduction convection radiation examples",
+        "question": "Why does a metal spoon feel colder than a wooden spoon at the same temperature?",
+        "answer": "If the objects are cooler than your hand, metal transfers heat away from your hand more quickly than wood. The sensation depends on heat transfer, not necessarily on the object's temperature.",
+        "resource": null,
+        "stemLesson": "How thermal energy moves"
+      },
+      {
+        "id": "g7-plants",
+        "subject": "Class 7 · Science",
+        "keyword": "class 7 photosynthesis nutrition in plants",
+        "question": "Where does the material for plant growth come from?",
+        "answer": "Plants make sugars using carbon dioxide and water with light energy during photosynthesis. They also absorb minerals and water through roots. Much of the carbon in plant dry mass comes from carbon dioxide in the air.",
+        "resource": null,
+        "stemLesson": "How green plants make sugars"
+      }
+    ],
+    "selectionBasis": "academic-priority hypothesis from existing resources and reference entry pages; not ranked demand",
+    "measuredVolume": null,
+    "sourceChecked": "2026-12-03",
+    "evidenceStatus": "official reference entry checked where available; no question-frequency or search-volume ranking verified"
+  }
+]
