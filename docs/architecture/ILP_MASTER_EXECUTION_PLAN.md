@@ -261,3 +261,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 03B follow-up: bounded calculus handles fit their diagrams and complex argument/axis presentation corrected; exact CI pending.
 
 - Exam-first 04A: five mechanics/oscillation labs, 20 draft programme questions, ten direct drag handles and time-scaled motion, 22 labs / 88 questions total. Staged on feature/ilp-physics-04a while 03B exact CI runs; integrate only after base/candidate acceptance. No deployment.
+
+- 04A follow-up: 03B baseline CI verified 3/3 green. Period-proportional animations and separated torque handles; advancing 04A to existing PR #189 branch, exact CI pending.
