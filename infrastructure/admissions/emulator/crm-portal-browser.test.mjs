@@ -20,7 +20,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   assert.equal((await post('crm-context',{},initial.idToken,'https://example.invalid')).status,403);
   const tooling=process.env.EDX_BROWSER_TOOL_DIR;assert.ok(tooling);
   const {chromium}=await import(pathToFileURL(resolve(tooling,'node_modules/playwright/index.mjs')).href);
-  browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'Asia/Kolkata'});
+  browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'UTC'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   const wait=async(id,part)=>{try{await p.waitForFunction(({id,part})=>document.querySelector('main').getAttribute('aria-busy')!=='true'&&document.getElementById(id)?.textContent.includes(part),{id,part});}catch(e){throw Error('Expected '+id+': '+part+'; status '+await p.locator('#status').textContent(),{cause:e});}};
@@ -86,12 +86,21 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await wait('allocationSummary','Unassigned: 0');
   await choose('boardCounsellor',roster.counsellorId);await wait('rows','Case');await pick();await click('Begin counselling');
   await choose('boardCounsellor','');await wait('rows','Case');await pick();
+  // The browser is UTC, but the operator enters an IST wall-clock value.
+  assert.equal(await p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone),'UTC');
   const local=new Date(Date.now()+86400000+19800000).toISOString().slice(0,16);
+  const expectedDue=new Date(local+':00+05:30').toISOString();
+  const istLabel=iso=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso))+' IST';
   await choose('taskType','counselling-review');await fill('dueAt',local);await click('Schedule task');
   const ac=(await svc.crmBoardPage(fixture.idToken,{...s,limit:10,after:null})).records[0];
   const t=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'tasks',admissionCaseId:ac.admissionCaseId,limit:10,after:null})).records[0];
+  assert.equal(t.dueAt,expectedDue);await wait('history',istLabel(expectedDue));
   await nav('tasks','Counsellor & tasks');await wait('followupRows','counselling review');await wait('followupNote','1 tasks on this page');
   await p.locator('#followupRows button').first().click();await wait('history','Task history');
+  const revisedLocal=new Date(Date.now()+2*86400000+19800000).toISOString().slice(0,16),revisedDue=new Date(revisedLocal+':00+05:30').toISOString();
+  await fill('due-'+t.taskId,revisedLocal);await click('Reschedule task');
+  const revisedTask=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'tasks',admissionCaseId:ac.admissionCaseId,limit:10,after:null})).records[0];
+  assert.equal(revisedTask.taskId,t.taskId);assert.equal(revisedTask.revision,t.revision+1);assert.equal(revisedTask.dueAt,revisedDue);await wait('history',istLabel(revisedDue));
   await choose('outcome-'+t.taskId,'sample-completed');await click('Complete review task');await wait('followupRows','No tasks');
   await choose('taskQueueState','completed');await wait('followupRows','Completed');await wait('followupNote','1 completed tasks');
   await p.locator('#followupRows button').first().click();await wait('history','Task history');await click('Move to recommendation review');
@@ -107,6 +116,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await nav('guidance','Recommendations');await choose('offering',offering.draftId);await choose('intakeRef',intake.draftId);await choose('fee',fee.draftId);await fill('referenceDay','2027-02-01');await choose('reason','sample-interest-aligned');await click('Record recommendation');await wait('history','9,000');
   await nav('visits','Campus visits');await fill('visitDue',local);await click('Request review visit');
   const visit=(await svc.guidanceOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId,kind:'visits',limit:10,after:null})).records[0];
+  assert.equal(visit.dueAt,expectedDue);await wait('history',istLabel(expectedDue));
   await choose('visitOutcome-'+visit.visitId,'sample-completed');await click('Resolve review visit');
   await nav('readiness','Application readiness');for(const id of ['academicPathReviewed','feeTermsReviewed','informationRequirementsReviewed'])await p.locator('#'+id).check();await choose('disposition','sample-visit-completed');await click('Record held readiness');await wait('history','Held readiness');
   await wait('applicationCap','Review');await click('Create held application draft');await wait('history','Held application draft');
