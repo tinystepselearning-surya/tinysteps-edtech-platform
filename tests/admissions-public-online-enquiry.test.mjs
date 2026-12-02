@@ -230,7 +230,7 @@ test('R13 routing proposal preserves production configs and owner route; refuses
  const changed=structuredClone(academy);changed.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; connect-src *";assert.throws(()=>planOnlineEnquiryRouting(changed,admissions));
 });
 
-import {isEnquiryCurrent,privacyReleaseApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {isEnquiryCurrent,isEnquiryReplayable,privacyReleaseApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
 import {planEnquiryHandoff,offlineEnquiryInventory,summarizeOnlineEnquiryReview} from '../scripts/admissions-enquiry-roadmap-review.mjs';
 test('R14 production privacy gate requires explicit approved notice and customer TTL',()=>{
  const env={ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:noticeVersion};
@@ -273,4 +273,28 @@ test('R17 aggregation accepts every registered programme and undecided preparati
  for(const [i,programme] of programmes.entries())await submit(request({programme,landingPath:'/online-coaching/'+programme+'/',stream:programme.endsWith('eapcet')?'undecided':null,preparationNeed:'undecided',mobile:'99999999'+String(i).padStart(2,'0')}),client);
  const records=[...fake.records.entries()].filter(([key])=>key.startsWith(collection+'/')).map(([,row])=>row);
  const result=summarizeOnlineEnquiryReview(records,{now:policy.now()});assert.equal(result.received,programmes.length);assert.equal(result.excluded,0);assert.equal(result.byProgramme.length,programmes.length);assert.ok(result.byProgramme.every(x=>x.received===1));
+});
+
+test('R14 exact concurrent replay survives reverse commit order without weakening expiry',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request(),base=policy.now();
+ let release,arrived;const gate=new Promise(ok=>{release=ok;}),waiting=new Promise(ok=>{arrived=ok;});
+ const earlier=createEnquiryService({...policy,now:()=>base,store:{async accept(args){arrived();await gate;return store.accept(args);}}});
+ const later=createEnquiryService({...policy,now:()=>base+1,store});
+ const pending=earlier(x,client);await waiting;
+ const winner=await later(x,client),writes=fake.writes();release();
+ assert.deepEqual(await pending,winner);assert.equal(fake.writes(),writes);
+ const record=fake.records.get(collection+'/'+x.requestId);
+ assert.equal(isEnquiryCurrent(record,base),false);
+ assert.equal(isEnquiryReplayable(record,base),true);
+ assert.equal(isEnquiryReplayable({...record,receivedAt:new Date(base+5001)},base),false);
+ assert.equal(isEnquiryReplayable({...record,receivedAt:record.expiresAt},base),false);
+ assert.equal(isEnquiryReplayable(record,record.expiresAt.getTime()),false);
+ await assert.rejects(()=>earlier({...x,adultName:'Other Fixture'},client),/REQUEST_CONFLICT/);
+});
+test('R14 delayed replay rechecks expiry at transaction time',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request(),base=policy.now();
+ const submit=createEnquiryService({...policy,store,retentionDays:1,now:()=>base});await submit(x,client);
+ let calls=0;const delayed=createEnquiryService({...policy,store,retentionDays:1,now:()=>++calls===1?base+1:base+86400000});
+ const writes=fake.writes();await assert.rejects(()=>delayed(x,client),e=>e.status===410&&e.code==='REQUEST_EXPIRED');
+ assert.equal(fake.writes(),writes);
 });

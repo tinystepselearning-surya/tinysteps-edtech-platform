@@ -160,7 +160,12 @@ try{
  const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
  await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
  assert.equal((await env.db.collection(collection).doc(x.requestId).get()).exists,false);
- const [a,b]=await Promise.all([submit(x,client),submit(x,client)]);assert.deepEqual(a,b);
+ // Force reverse acceptance order on real Firestore, then exercise simultaneous retries.
+ const start=Date.now();let release,arrived;const gate=new Promise(ok=>{release=ok;}),waiting=new Promise(ok=>{arrived=ok;});
+ const early=createEnquiryService({enabled:true,store:{async accept(args){arrived();await gate;return store.accept(args);}},retentionDays:30,rateSecret,now:()=>start});
+ const late=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret,now:()=>start+1});
+ const earlier=early(x,client);await waiting;const a=await late(x,client);release();assert.deepEqual(await earlier,a);
+ const retries=await Promise.all([submit(x,client),submit(x,client)]);assert.deepEqual(retries,[a,a]);
  assert.equal((await env.db.collection(collection).doc(x.requestId).get()).data().receipt,a.receipt);
  await assert.rejects(()=>submit({...x,programme:'jee-main',landingPath:'/online-coaching/jee-main/'},client),/REQUEST_CONFLICT/);
  const concurrent=await Promise.allSettled(Array.from({length:4},()=>submit({...x,requestId:randomUUID()},client)));
@@ -184,7 +189,7 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={nativePreflightVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

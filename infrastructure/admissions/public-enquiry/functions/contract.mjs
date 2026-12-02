@@ -47,7 +47,7 @@ export function createEnquiryService({enabled=false,store,retentionDays,rateSecr
   const receipt=receiptId();
   if(!uuid(receipt))throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:true,callbackRequested:true,noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};
-  const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,acceptedAtMs:time,rateExpiry:new Date((window+2)*3600000)});
+  const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,acceptedAtMs:time,clock:now,rateExpiry:new Date((window+2)*3600000)});
   return {receipt:result.receipt,state:'received'};
  };
 }
