@@ -3,13 +3,30 @@
 import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {contactContext} from './admissions-enquiry-handoff.mjs';
+import {resolvePublicEnquiryContext} from './admissions-public-enquiry-context.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
-const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
 const need=(ok)=>{if(!ok)throw Error('Review intake unavailable');};
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const supported=new Set(['mpc','bipc','jee','neet','tg-eapcet','undecided']);
 export const noticeVersion='synthetic-contact-review-v1';
+export const centralNoticeVersion='synthetic-central-enquiry-review-v2';
+// This is a fixture envelope, not a public HTTP request. Origin is an untrusted
+// editorial claim; the trusted operator's queue and current CRM grant are independent.
+export function validateCentralReviewEnquiry(input){
+ need(exact(input,['version','requestId','fixtureTicket','origin','landingPath','programme','preparationNeed','adultAttested','noticeVersion','callbackRequested','marketingOptIn']));
+ need(input.version===2&&uuid(input.requestId)&&uuid(input.fixtureTicket)&&typeof input.landingPath==='string'&&input.landingPath.length<=150);
+ need(input.programme===null||typeof input.programme==='string'&&input.programme.length<=40);
+ need(input.preparationNeed===null||typeof input.preparationNeed==='string'&&input.preparationNeed.length<=40);
+ need(input.adultAttested===true&&input.noticeVersion===centralNoticeVersion&&input.callbackRequested===true&&input.marketingOptIn===false);
+ const c=resolvePublicEnquiryContext({origin:input.origin,path:input.landingPath,programme:input.programme,preparationNeed:input.preparationNeed});
+ // The existing CRM review vocabulary is intentionally narrower than public interests.
+ // Exact programme identity and preparation need remain in the queue context, not
+ // represented as approved canonical CRM fields or silently mapped to another exam.
+ return Object.freeze({...c,programme:c.reviewInterest,intent:'counselling',routeState:c.campusSourceKey!==null?'CAMPUS_MAPPING_HELD':c.reviewInterest===null?'PROGRAMME_MAPPING_HELD':'CENTRAL_REVIEW_ONLY'});
+}
 export function validateReviewEnquiry(input){
+ if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===2)return validateCentralReviewEnquiry(input);
  need(exact(input,['version','requestId','fixtureTicket','landingPath','campus','programme','intent','adultAttested','noticeVersion','callbackRequested','marketingOptIn']));
  need(input.version===1&&uuid(input.requestId)&&uuid(input.fixtureTicket)&&typeof input.landingPath==='string'&&input.landingPath.length<=150);
  need(input.campus===null||typeof input.campus==='string'&&input.campus.length<=80);
@@ -20,7 +37,7 @@ export function validateReviewEnquiry(input){
  return Object.freeze({landingPath:c.landingPath,campusSourceKey:c.campusId,programme:c.programmeSlug,intent:c.intent,routeState:c.campusId!==null?'CAMPUS_MAPPING_HELD':supported.has(c.programmeSlug)?'CENTRAL_REVIEW_ONLY':'PROGRAMME_MAPPING_HELD'});
 }
 export function createSyntheticIntakeQueue({scope,call,now=Date.now,max=32,ttlMs=30*60*1000}){
- need(exact(scope,['organisationId','channel'])&&uuid(scope.organisationId)&&scope.channel==='physical'&&typeof call==='function');
+ need(exact(scope,['organisationId','channel'])&&uuid(scope.organisationId)&&['physical','online'].includes(scope.channel)&&typeof call==='function');
  need(Number.isSafeInteger(max)&&max>=1&&max<=128&&Number.isSafeInteger(ttlMs)&&ttlMs>=1000&&ttlMs<=3600000);
  const trustedScope=Object.freeze({...scope}),tickets=new Map(),records=new Map();
  const sweep=()=>{const t=now();for(const [id,x] of tickets)if(x.expiresAt<=t)tickets.delete(id);for(const [id,x] of records)if(x.expiresAt<=t&&!x.busy)records.delete(id);};
@@ -31,7 +48,8 @@ export function createSyntheticIntakeQueue({scope,call,now=Date.now,max=32,ttlMs
   const id=randomUUID();tickets.set(id,{familyReference,prospectReference,expiresAt:now()+ttlMs,usedBy:null});return id;
  }
  function submit(input){
-  sweep();const context=validateReviewEnquiry(input),fingerprint=hash([input.version,input.requestId,input.fixtureTicket,context,input.adultAttested,input.noticeVersion,input.callbackRequested,input.marketingOptIn]);
+  sweep();const context=validateReviewEnquiry(input);need((context.channel??'physical')===trustedScope.channel);
+  const fingerprint=hash([input.version,input.requestId,input.fixtureTicket,context,input.adultAttested,input.noticeVersion,input.callbackRequested,input.marketingOptIn]);
   const t=tickets.get(input.fixtureTicket);need(t&&t.expiresAt>now());
   const old=records.get(input.requestId);
   if(old){need(old.fingerprint===fingerprint&&t.usedBy===input.requestId);return old.receipt;}

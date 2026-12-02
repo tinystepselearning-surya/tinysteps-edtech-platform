@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {createSyntheticIntakeQueue,validateReviewEnquiry,noticeVersion,enableLiveEnquiry} from './admissions-public-intake-review.mjs';
+import {createSyntheticIntakeQueue,validateReviewEnquiry,noticeVersion,enableLiveEnquiry,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 const request=(ticket,extra={})=>({version:1,requestId:randomUUID(),fixtureTicket:ticket,landingPath:'/sri-rama/apply/',campus:null,programme:'mpc',intent:'counselling',adultAttested:true,noticeVersion,callbackRequested:true,marketingOptIn:false,...extra});
 const fresh=()=>({familyReference:randomUUID(),prospectReference:randomUUID()});
 const decision={action:'new',leadId:null,expectedRevision:null};
@@ -25,4 +25,37 @@ test('operator decision, held mapping and exact retry after uncertain delivery',
  await assert.rejects(()=>q.review(x.requestId,{action:'link',leadId:result.leadId,expectedRevision:1}));
  for(const extra of [{campus:'kukatpally'},{programme:'mec'}]){const held=request(q.issueFixtureTicket(fresh()),extra);q.submit(held);await assert.rejects(()=>q.review(held.requestId,decision));}
  assert.equal(commands.length,2);q.clear();
+});
+
+const centralRequest=(ticket,extra={})=>({version:2,requestId:randomUUID(),fixtureTicket:ticket,origin:'https://academy.tinystepslearning.com',landingPath:'/online-coaching/jee-main/',programme:'jee-main',preparationNeed:'strengthen-topics',adultAttested:true,noticeVersion:centralNoticeVersion,callbackRequested:true,marketingOptIn:false,...extra});
+test('CF08 central fixture validation preserves precise interest and denies contact, authority and route spoofing',()=>{
+ const x=centralRequest(randomUUID()),c=validateReviewEnquiry(x);
+ assert.equal(c.channel,'online');assert.equal(c.funnel,'online');assert.equal(c.interestKey,'jee-main');assert.equal(c.programme,'jee');assert.equal(c.preparationNeed,'strengthen-topics');assert.equal(c.deliveryEnabled,false);assert.equal(c.targetProject,'tiny-steps-admissions');
+ const advanced=validateReviewEnquiry({...x,landingPath:'/online-coaching/jee-advanced/',programme:'jee-advanced'});
+ assert.equal(advanced.programme,'jee');assert.notEqual(advanced.interestKey,c.interestKey);
+ for(const extra of [{phone:'sample'},{email:'sample@example.invalid'},{name:'Sample'},{organisationId:randomUUID()},{channel:'physical'},{funnel:'campus'},{campus:'kukatpally'},{marketingOptIn:true},{adultAttested:false},{callbackRequested:false},{noticeVersion:noticeVersion},{origin:'https://example.invalid'},{landingPath:'/surya/crm/'},{programme:'neet-ug'},{preparationNeed:'confirmed-course'}])assert.throws(()=>validateReviewEnquiry({...x,...extra}));
+ for(const programme of ['ap-eapcet','school-stem','bitsat-preparation'])assert.equal(validateReviewEnquiry({...x,landingPath:'/online-coaching/'+programme+'/',programme}).routeState,'PROGRAMME_MAPPING_HELD');
+ const y=validateReviewEnquiry({...x,origin:'https://admissions.tinystepslearning.com',landingPath:'/sri-raama/programmes/neet/',programme:'neet',preparationNeed:null});
+ assert.equal(y.channel,'physical');assert.equal(y.funnel,'campus');assert.equal(y.programme,'neet');
+ assert.throws(()=>validateReviewEnquiry({...x,origin:'https://admissions.tinystepslearning.com',landingPath:'/sri-raama/programmes/neet/',programme:'neet'}));
+});
+test('CF08 scoped online queue, conflict-safe exact replay and held mappings',async()=>{
+ const commands=[],onlineScope={organisationId:randomUUID(),channel:'online'};
+ const result={leadId:randomUUID(),inquiryId:randomUUID(),revision:1,productionAuthorized:false};
+ let lost=true;
+ const call=async(op,input)=>{assert.equal(input.channel,'online');assert.equal(input.organisationId,onlineScope.organisationId);if(op==='crm-duplicates')return {productionAuthorized:false,automaticMerge:false,nextCursor:null,grantRevision:1,candidates:[]};commands.push(input);if(lost){lost=false;throw Error('Response lost');}return result;};
+ const q=createSyntheticIntakeQueue({scope:onlineScope,call}),x=centralRequest(q.issueFixtureTicket(fresh()));
+ const p=createSyntheticIntakeQueue({scope:{organisationId:randomUUID(),channel:'physical'},call:async()=>{throw Error('must not deliver');}});
+ try{
+  const receipt=q.submit(x);assert.deepEqual(q.submit(x),receipt);
+  assert.throws(()=>q.submit({...x,landingPath:'/online-coaching/jee-advanced/',programme:'jee-advanced'}));
+  assert.throws(()=>q.submit({...x,preparationNeed:'revision-practice'}));
+  assert.throws(()=>p.submit({...x,fixtureTicket:p.issueFixtureTicket(fresh())}));
+  assert.throws(()=>q.submit(request(q.issueFixtureTicket(fresh()))));
+  await assert.rejects(()=>q.review(x.requestId,decision),/Response lost/);
+  const delivered=await q.review(x.requestId,decision);assert.equal(delivered.state,'DELIVERED_FOR_SYNTHETIC_REVIEW');
+  assert.deepEqual(commands[0],commands[1]);assert.equal(commands[0].interestTrack,'jee');assert.equal(commands[0].campusPreference,null);
+  const held=centralRequest(q.issueFixtureTicket(fresh()),{landingPath:'/online-coaching/ap-eapcet/',programme:'ap-eapcet'});
+  q.submit(held);await assert.rejects(()=>q.review(held.requestId,decision));assert.equal(commands.length,2);
+ }finally{q.clear();p.clear();}
 });
