@@ -18,6 +18,8 @@ const validationMessages=Object.freeze({
  'Incomplete article':'Complete the title, summary and article sections before approval.',
  'Unresolved research evidence':'Add valid research references, a direct answer, practical application and limitations.',
  'Invalid article questions':'Complete each question and answer or remove the unfinished entry.',
+ 'Invalid Academy resource selections':'Choose up to eight distinct Academy resources and complete their learning explanations before approval.',
+ 'Unresolved Academy resource selection':'A selected Academy resource is no longer in the current catalogue. Remove it or select its current version, then save and review again.',
  'Exam facts missing, stale, unverified or wrong examination year':'Select current official evidence for the stated examination year.',
  'Invalid draft evidence scope':'Select a valid year and registered official evidence, or choose evergreen.',
  'Evergreen scope cannot carry exam facts':'Remove examination-year facts from evergreen articles.'

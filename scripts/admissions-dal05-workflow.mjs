@@ -3,6 +3,7 @@
 import {createHash} from 'node:crypto';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
 import {validateFactReferences,facts} from './admissions-dal04-authorities.mjs';
+import {validateEditorialResources} from './admissions-dal-r10d-editorial-resources.mjs';
 const clone=structuredClone;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
@@ -16,6 +17,7 @@ function validateContent(r,asOf){
  requireThat(slug(a.slug)&&categories.includes(a.topic)&&text(a.title)&&a.title.length<=180&&text(a.summary)&&a.summary.length<=500&&Array.isArray(a.sections)&&a.sections.length>0&&a.sections.length<=30&&a.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>text(v)&&v.length<=8000)),'Incomplete article');
  requireThat(e&&text(e.answer)&&text(e.application)&&text(e.limitations)&&Array.isArray(e.sourceIds)&&e.sourceIds.length&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)&&sources[id].checkedOn<=asOf),'Unresolved research evidence');
  requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&text(q.q)&&q.q.length<=500&&text(q.a)&&q.a.length<=8000),'Invalid article questions');
+ validateEditorialResources(e.resources);
  requireThat(r.examScope&&['evergreen','year-specific'].includes(r.examScope.mode),'Explicit evidence scope required');
  if(r.examScope.mode==='year-specific')validateFactReferences(r.examScope.factIds,r.examScope.year,asOf);
  else requireThat(r.examScope.year===null&&Array.isArray(r.examScope.factIds)&&r.examScope.factIds.length===0,'Evergreen scope cannot carry exam facts');
@@ -27,6 +29,7 @@ function validateDraftContent(r){
  requireThat(slug(a.slug)&&categories.includes(a.topic)&&str(a.title,180)&&str(a.summary,500)&&Array.isArray(a.sections)&&a.sections.length<=30&&a.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>str(v,8000))),'Invalid draft article');
  requireThat(e&&str(e.answer,8000)&&str(e.application,8000)&&str(e.limitations,8000)&&Array.isArray(e.sourceIds)&&e.sourceIds.length<=30&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)),'Unresolved research evidence');
  requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&str(q.q,500)&&str(q.a,8000)),'Invalid article questions');
+ validateEditorialResources(e.resources,{draft:true});
  const scope=r.examScope;
  requireThat(scope&&Object.keys(scope).length===3&&Array.isArray(scope.factIds)&&scope.factIds.length<=20&&new Set(scope.factIds).size===scope.factIds.length&&scope.factIds.every(v=>str(v,100)&&Object.hasOwn(facts,v)), 'Invalid draft evidence scope');
  requireThat((scope.mode==='evergreen'&&scope.year===null&&scope.factIds.length===0)||(scope.mode==='year-specific'&&Number.isInteger(scope.year)&&scope.year>=2000&&scope.year<=2100),'Invalid draft evidence scope');
@@ -58,7 +61,12 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   const patch=command.patch||{};
   requireThat(Object.keys(patch).every(k=>['title','summary','sections'].includes(k)),'Unsupported article edit');
   Object.assign(r.article,clone(patch));
-  if(command.evidence!==undefined)r.evidence=clone(command.evidence);
+  if(command.evidence!==undefined){
+   const next=clone(command.evidence);
+   // Older clients may omit resources; only an explicit [] removes saved selections.
+   if(next&& !Object.hasOwn(next,'resources')&&Object.hasOwn(r.evidence,'resources'))next.resources=clone(r.evidence.resources);
+   r.evidence=next;
+  }
   if(command.examScope!==undefined)r.examScope=clone(command.examScope);
   if(action==='save-draft')validateDraftContent(r);else validateContent(r,asOf);
   r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';

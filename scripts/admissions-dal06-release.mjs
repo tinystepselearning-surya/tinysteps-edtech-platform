@@ -9,6 +9,7 @@ import {usableFact} from './admissions-dal04-authorities.mjs';
 import {checkedLeadershipProfile,checkedLeadershipMedia} from './admissions-dal09-leadership.mjs';
 import {checkedTranslation,articleLanguagePaths,languageAlternates,sharingLinks,regionalRoot} from './admissions-dal10-regional.mjs';
 import {editorialShell,editorialCards} from './admissions-dal-r03-design.mjs';
+import {validateEditorialResources,resourceStageLabels} from './admissions-dal-r10d-editorial-resources.mjs';
 export const origin='https://admissions.tinystepslearning.com';
 export const hub='/sri-raama/insights/';
 const profileRoot='/sri-raama/leadership/';
@@ -99,9 +100,11 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   const refs='<ul>'+e.sourceIds.map(id=>{const s=sources[id];return '<li><a href="'+esc(s.url)+'" data-dal-source="'+esc(id)+'">'+esc(s.title)+'</a>'+p(s.publisher+' · '+s.year+' · source checked '+s.checkedOn)+p(s.finding)+'</li>';}).join('')+'</ul>';
   const factBlock=facts.length?'<h2>Official examination evidence</h2>'+facts.map(f=>p(f.statement)+'<p>'+link(f.sourceUrl,f.sourceTitle)+'</p>'+p('Exam year '+f.year+' · verified '+f.verifiedAt+' · recheck by '+f.recheckBy)).join(''):'';
   const questions=Array.isArray(e.questions)?e.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'';
+  const resources=validateEditorialResources(e.resources);
+  const resourceBlock=resources.length?'<h2>Continue learning with Academy resources</h2><ul>'+resources.map(x=>'<li><strong>'+esc(resourceStageLabels[x.stage])+'</strong> · '+link(x.url,x.label)+p(x.reason)+'</li>').join('')+'</ul>':'';
   article.inLanguage='en-IN';
   const tr=translated.get(path),paths=articleLanguagePaths(a.topic,a.slug),alternates=tr?languageAlternates(paths):[];
-  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,alternates,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(reviewedAt)+' · Publication date '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')+'<h2>Further guidance</h2><p>Explore the relevant academic and admission pathways.</p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">Explore admission guidance</a>'+ (tr?'<p>'+link(paths.te,'తెలుగు')+'</p>':'')+shareBlock(path,a.title)+(articles.some(x=>x.path!==path&&x.a.topic===a.topic)?'<h2>Related academic articles</h2>'+cards(articles.filter(x=>x.path!==path&&x.a.topic===a.topic).slice(0,3).map(x=>({path:x.path,title:x.a.title,description:x.a.summary}))):'')});
+  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,alternates,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(reviewedAt)+' · Publication date '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations) +factBlock+(questions?'<h2>Common questions</h2>'+questions:'')+resourceBlock+'<h2>Further guidance</h2><p>Explore the relevant academic and admission pathways.</p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">Explore admission guidance</a>'+ (tr?'<p>'+link(paths.te,'తెలుగు')+'</p>':'')+shareBlock(path,a.title)+(articles.some(x=>x.path!==path&&x.a.topic===a.topic)?'<h2>Related academic articles</h2>'+cards(articles.filter(x=>x.path!==path&&x.a.topic===a.topic).slice(0,3).map(x=>({path:x.path,title:x.a.title,description:x.a.summary}))):'')});
   if(tr){
    const c=tr.content,tePath=paths.te,teCrumbs=[['/','Admissions'],['/sri-raama/','Sri Raama'],[hub,'Academic Insights'],[tePath,c.title]];
    const teGraph=structuredClone(graph),teArticle=teGraph['@graph'].find(x=>x['@type']==='BlogPosting');

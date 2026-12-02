@@ -7,6 +7,7 @@ import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.mjs';
 import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mjs';
 import {editorialFactCatalogue} from '../../../scripts/admissions-dal04-authorities.mjs';
+import {editorialResourceCatalogue,suggestedEditorialResources,validateEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
@@ -66,7 +67,9 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   return structuredClone(a);
  }
  function boundedEdit(input){
-  need(exact(input.patch,['title','summary','sections'])&&exact(input.evidence,['answer','application','limitations','sourceIds','questions']));
+  const evidenceKeys=['answer','application','limitations','sourceIds','questions'];
+  need(exact(input.patch,['title','summary','sections'])&&(exact(input.evidence,evidenceKeys)||exact(input.evidence,[...evidenceKeys,'resources'])));
+  validateEditorialResources(input.evidence.resources,{draft:true});
   const str=(x,n)=>typeof x==='string'&&x.length<=n;
   need(str(input.patch.title,180)&&str(input.patch.summary,500)&&Array.isArray(input.patch.sections)&&input.patch.sections.length<=30&&input.patch.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(x=>str(x,8000))));
   const e=input.evidence;need(str(e.answer,8000)&&str(e.application,8000)&&str(e.limitations,8000)&&Array.isArray(e.sourceIds)&&e.sourceIds.length<=30&&e.sourceIds.every(x=>str(x,40))&&Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>exact(q,['q','a'])&&str(q.q,500)&&str(q.a,8000)));
@@ -89,7 +92,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
  return {
   async session(token){
    return run(token,async(tx,g,now,asOf,identity)=>{
-    const result={role:g.role,...identity,productionAuthorized:false,references:Object.entries(sources).map(([id,s])=>({id,title:s.title,url:s.url})),examFacts:editorialFactCatalogue(asOf)};
+    const result={role:g.role,...identity,productionAuthorized:false,references:Object.entries(sources).map(([id,s])=>({id,title:s.title,url:s.url})),examFacts:editorialFactCatalogue(asOf),academyResources:editorialResourceCatalogue()};
     if(g.role==='platform-admin'){
      const profiles=await tx.profiles(g.tenantId,g.organisationId,26);need(Array.isArray(profiles)&&profiles.length<=26);
      const founders=[];
@@ -112,7 +115,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
      if(existing){skipped++;continue;}
      let r=createAdminDraft({title:d.title,slug:d.slug,topic:d.topic},actor,{asOf});
      r=transition(r,{action:'assign-author',author},actor,{expectedVersion:r.version,asOf});
-     r=transition(r,{action:'edit',patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:evidenceByArticle[d.slug]},actor,{expectedVersion:r.version,asOf});
+     r=transition(r,{action:'edit',patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:{...evidenceByArticle[d.slug],resources:suggestedEditorialResources(d.slug)}},actor,{expectedVersion:r.version,asOf});
      const articleId=ids[i];
      await tx.create(path,{articleId,tenantId:g.tenantId,organisationId:g.organisationId,topic:d.topic,slug:d.slug,createdAt:now});
      await persist(tx,g,{articleId,tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:input.founderId,createdAt:now},r,now,{creating:true});
