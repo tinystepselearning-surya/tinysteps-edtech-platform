@@ -1,11 +1,12 @@
 // DAL02/DAL07: education and career research, not institution-specific outcomes.
 import {foundationalEvidence,foundationalSources} from './admissions-dal07-foundational.mjs';
+import {refineEvidence} from './admissions-dal-r04-refinements.mjs';
 export const sources=Object.freeze({
  ...foundationalSources,
  ies:Object.freeze({title:'Organizing Instruction and Study to Improve Student Learning',publisher:'Institute of Education Sciences / What Works Clearinghouse',year:2007,url:'https://ies.ed.gov/ncee/wwc/PracticeGuide/1',checkedOn:'2026-12-02',finding:'Quizzing supports learning and helps students identify material requiring further study.'}),
  review:Object.freeze({title:'Improving Students’ Learning With Effective Learning Techniques',publisher:'Dunlosky et al. · Psychological Science in the Public Interest',year:2013,url:'https://doi.org/10.1177/1529100612453266',checkedOn:'2026-12-02',finding:'The review rated practice testing and distributed practice as high utility; interleaved practice was rated moderate and recommended in appropriate contexts.'})
 });
-export const evidenceByArticle=Object.freeze({...foundationalEvidence,'weekly-error-review':Object.freeze({
+export const evidenceByArticle=Object.freeze(refineEvidence({...foundationalEvidence,'weekly-error-review':Object.freeze({
  answer:'Identify gaps after practice, revisit the underlying concepts and use spaced self-testing to check progress.',
  sourceIds:Object.freeze(['ies','review']),
  application:'The weekly error review and classification workflow is a suggested practical application of general learning research, not a separately tested JEE intervention.',
@@ -26,7 +27,7 @@ export const evidenceByArticle=Object.freeze({...foundationalEvidence,'weekly-er
  limitations:'General learning evidence does not predict NEET marks or a particular medical admission outcome.',
  questions:Object.freeze([{q:'Is rereading always useless?',a:'No. Use reading to clarify a gap, then retrieve and check your understanding.'},{q:'How should I check a diagram?',a:'Compare its labels and relationships with the relevant prescribed textbook.'}])
  })
-});
+}));
 const origin='https://admissions.tinystepslearning.com';
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
 const slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);

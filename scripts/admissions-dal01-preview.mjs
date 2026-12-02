@@ -1,6 +1,7 @@
 // DAL01/DAL02: local-only editorial prototype.
 import {sources,evidenceByArticle} from './admissions-dal02-evidence.mjs';
 import {foundationalDrafts} from './admissions-dal07-foundational.mjs';
+import {refineDraft} from './admissions-dal-r04-refinements.mjs';
 import {founderSnapshot,mediaBriefs} from './admissions-dal09-leadership.mjs';
 import {regionalRoot,sampleTranslation} from './admissions-dal10-regional.mjs';
 import {authorities,checkedOn,usableFact} from './admissions-dal04-authorities.mjs';
@@ -50,7 +51,7 @@ export const drafts=Object.freeze([{
  ['Use feedback','Check the accuracy of each response against reliable course material. Record one specific gap and practise a fresh question that addresses it.'],
  ['Return to the concept','Include that concept in later practice alongside other topics. Adapt the session to your actual understanding instead of counting pages read.']
  ]
-},...foundationalDrafts]);
+},...foundationalDrafts].map(refineDraft));
 export const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const link=(path,label,cls='')=>'<a href="'+esc(path)+'"'+(cls?' class="'+esc(cls)+'"':'')+'>'+esc(label)+'</a>';
 const para=value=>'<p>'+esc(value)+'</p>';
