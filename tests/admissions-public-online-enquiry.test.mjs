@@ -423,3 +423,5 @@ test('owner activation preflight preserves disabled staging; denies stale, misma
 });
 
 import {createHash} from 'node:crypto';
+
+// CF-R24: retain exact request-target regression coverage.
