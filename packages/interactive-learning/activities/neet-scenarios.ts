@@ -1,5 +1,13 @@
 import type {Question} from './exam-practice.ts';
-export type BiologyLab='cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
+export type PhysiologyLab='circulation'|'respiration'|'digestion'|'excretion'|'neural-coordination';
+export const physiologyLabs=[
+{id:'circulation',title:'Heart and double circulation',subject:'Biology',topic:'Body fluids and circulation'},
+{id:'respiration',title:'Breathing mechanics and pressure',subject:'Biology',topic:'Breathing and exchange of gases'},
+{id:'digestion',title:'Digestive tract and nutrient processing',subject:'Biology',topic:'Digestion and absorption'},
+{id:'excretion',title:'Nephron filtration and reabsorption',subject:'Biology',topic:'Excretory products and elimination'},
+{id:'neural-coordination',title:'Neural impulse and membrane potential',subject:'Biology',topic:'Neural control and coordination'}
+] as const;
+export type BiologyLab=PhysiologyLab|'cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
 export const biologyLabs=[
 {id:'cell-structure',title:'Plant and animal cell structure',subject:'Biology',topic:'Cell: the unit of life'},
 {id:'membrane-transport',title:'Membrane transport and diffusion',subject:'Biology',topic:'Cell membrane'},
@@ -41,6 +49,12 @@ export const neetScenarios={
 'mitosis':q('Distinguish chromosome count from DNA replication.','A diploid cell has 2n=4. At mitotic metaphase it has:',['8 chromosomes, 8 chromatids','4 chromosomes, 8 chromatids','4 chromosomes, 4 chromatids'],1,'Each of four chromosomes consists of two sister chromatids after S phase.','Count centromeres before sister separation.'),
 'meiosis':q('Identify reduction division and its products.','A 2n=4 cell has completed meiosis I. Each daughter has:',['4 unreplicated chromosomes','2 duplicated chromosomes','4 duplicated chromosomes'],1,'Homologues separate at meiosis I; sister chromatids remain together.','Meiosis I separates homologues, not sisters.'),
 'mendelian-genetics':q('Predict the monohybrid genotype and phenotype ratios.','In Aa × Aa, assuming complete dominance, the probability of recessive phenotype is:',['1/4','1/2','3/4'],0,'Only aa is recessive, one of four equally likely allele combinations.','Make a 2×2 Punnett square.')
+,
+'circulation':q('Trace pulmonary and systemic circulation and calculate cardiac output.','At a heart rate of 75 beats/min and stroke volume of 80 mL, cardiac output is:',['6 L/min','0.6 L/min','60 L/min'],0,'Cardiac output = heart rate × stroke volume = 6000 mL/min = 6 L/min.','Multiply and convert mL to L.'),
+'respiration':q('Relate thoracic expansion to pressure changes.','During normal inspiration, contraction of the diaphragm generally causes:',['Thoracic volume to decrease','Thoracic volume to increase and alveolar pressure to fall transiently','Alveolar pressure to remain permanently above atmospheric pressure'],1,'Diaphragm contraction enlarges the thoracic cavity; alveolar pressure transiently drops below atmospheric pressure and air enters.','Connect diaphragm motion, volume and airflow.'),
+'digestion':q('Locate the principal site of nutrient absorption.','Most absorption of digested nutrients in humans occurs in the:',['Stomach','Large intestine','Small intestine'],2,'The small intestine has a large absorptive surface with villi and microvilli.','Distinguish digestion from absorption.'),
+'excretion':q('Distinguish glomerular filtration from tubular reabsorption.','Tubular reabsorption moves selected substances from:',['Tubular fluid back toward blood','Blood directly into urine','Ureter into the glomerulus'],0,'Useful filtered substances and water can be returned to the blood through tubular reabsorption.','Follow the direction from filtrate to surrounding capillaries.'),
+'neural-coordination':q('Identify ion movement during a neuronal action potential.','Rapid depolarization in a typical axonal action potential is mainly associated with:',['Potassium entry','Sodium entry','Chloride exit through sodium channels'],1,'Opening voltage-gated sodium channels permits inward sodium current, depolarizing the membrane.','Identify the ion entering during the rising phase.')
 } as const;
 export type NeetLab=keyof typeof neetScenarios;
 export const neetEntry=(id:string):Item|undefined=>Object.prototype.hasOwnProperty.call(neetScenarios,id)?neetScenarios[id as NeetLab]:undefined;
