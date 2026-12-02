@@ -123,3 +123,7 @@ Rechecked official Main 2027, Advanced/AP/NEET 2026 references and provisional T
 Primary Main/NEET represented units now 29/54 and 28/50; no full syllabus claim. Reviewed Main 2027 and Advanced/AP/NEET 2026 official PDFs, TG 2026 third-party copy remains provisional. All new labs have one primary association per pathway. Model assumptions are stated in the controls; photoelectric signal is qualitative, induction mean emf only, ideal RLC and fluid/gas conditions. Tests added in existing registered suite; exact CI pending.
 
 08E interaction refinement: direct drag handles with native slider keyboard alternatives; four-metric compact views; model-specific browser assertions and all representative viewport checks added. Exact resonance mode and rounded slider explicitly distinguished. Historical 08B failure confirmed same selector timeout as 08A; 08C/08D all three workflows passed. New head CI required.
+
+## 08F — Mathematics expansion
+
+- 08F (2026-12-02): implemented five Mathematics labs (matrix transformations, Bayes tree, counting, restricted 3D lines and binomial coefficients). 62 total labs, 702 practice slots, 234 associations including 47 provisional TG. Binomial upgraded from proposed guided practice to interactive coefficient explorer. NEET inventory unchanged. Source pages checked Main 2027, Advanced/AP 2026 and TG mirror 2026. Models, guides, pathway-specific predictions/format extensions, browser and unit tests added. Main primary represented units 34/54. Exact CI/academic/device review pending; no deployment.
