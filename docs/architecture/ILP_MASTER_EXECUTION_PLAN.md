@@ -271,3 +271,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 05A follow-up: scene-adjacent molecule and bond example controls, improved projection depth ordering and orbital equivalent-slot tests; CI pending.
 
 - 05A correction: commit discrete token drops only on pointer release, preserving continuous drag behavior. Previous physics candidates green. Exact corrective CI pending.
+
+- Exam-first 05B: physical chemistry equilibrium, neutralization, kinetics, galvanic cell and heat exchange models, 20 draft questions; 37 labs / 148 pairs cumulative. Stacked on 05A release-only drag correction. Exact CI pending, no public deployment.
