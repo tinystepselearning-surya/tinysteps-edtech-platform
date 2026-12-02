@@ -1,0 +1,119 @@
+{
+  "version": "R04",
+  "selectionDate": "2026-12-03",
+  "measuredSearchDemand": false,
+  "independentFacultyApproved": false,
+  "selectionBasis": "Selected existing application questions in available Class 6 and Class 7 Academy lessons; search hypotheses, not measured rankings or a complete syllabus",
+  "groups": [
+    {
+      "grade": 6,
+      "rows": [
+        {
+          "lessonId": "stem-fractions",
+          "level": "apply",
+          "query": "class 6 equivalent fractions questions"
+        },
+        {
+          "lessonId": "stem-motion",
+          "level": "apply",
+          "query": "class 6 compare distance and time questions"
+        },
+        {
+          "lessonId": "stem-mixtures",
+          "level": "apply",
+          "query": "class 6 separation of mixtures questions"
+        },
+        {
+          "lessonId": "stem-habitats",
+          "level": "apply",
+          "query": "class 6 habitats and adaptations questions"
+        },
+        {
+          "lessonId": "stem-fair-tests",
+          "level": "apply",
+          "query": "class 6 fair scientific tests questions"
+        },
+        {
+          "lessonId": "stem-patterns",
+          "level": "apply",
+          "query": "class 6 number patterns questions"
+        },
+        {
+          "lessonId": "stem-area",
+          "level": "apply",
+          "query": "class 6 area and perimeter questions"
+        },
+        {
+          "lessonId": "stem-magnets",
+          "level": "apply",
+          "query": "class 6 magnetic materials questions"
+        },
+        {
+          "lessonId": "stem-water",
+          "level": "apply",
+          "query": "class 6 condensation and changes of state questions"
+        },
+        {
+          "lessonId": "stem-germination",
+          "level": "apply",
+          "query": "class 6 seed germination and fair comparison questions"
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "rows": [
+        {
+          "lessonId": "stem-decimals",
+          "level": "apply",
+          "query": "class 7 multiplying decimals questions"
+        },
+        {
+          "lessonId": "stem-circuit",
+          "level": "apply",
+          "query": "class 7 complete electric circuits questions"
+        },
+        {
+          "lessonId": "stem-indicators",
+          "level": "apply",
+          "query": "class 7 litmus acids bases questions"
+        },
+        {
+          "lessonId": "stem-plant-food",
+          "level": "apply",
+          "query": "class 7 photosynthesis raw materials questions"
+        },
+        {
+          "lessonId": "stem-repeat-measurements",
+          "level": "apply",
+          "query": "class 7 repeated measurements and unusual results questions"
+        },
+        {
+          "lessonId": "stem-triangle-reasoning",
+          "level": "apply",
+          "query": "class 7 triangle inequality questions"
+        },
+        {
+          "lessonId": "stem-expression",
+          "level": "apply",
+          "query": "class 7 evaluate algebraic expressions questions"
+        },
+        {
+          "lessonId": "stem-heat",
+          "level": "apply",
+          "query": "class 7 heat transfer conduction questions"
+        },
+        {
+          "lessonId": "stem-breathing",
+          "level": "apply",
+          "query": "class 7 breathing and respiration questions"
+        },
+        {
+          "lessonId": "stem-gap-balance-equation",
+          "level": "apply",
+          "query": "class 7 solve simple linear equations questions"
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import {ilpPublicRoute,ilpNavLink} from '../packages/academy/site/ilp-public-rou
 import {programmeQuestions,attachProgrammeQuestions,priorityCss,priorityCssPath,resourceHref,withPriorityStyles,enrichProgrammePayload,enrichPriorityRouter} from '../packages/academy/site/programme-question-priorities.mjs';
 import {subjectMarkupPaths,subjectRoots,attachSubjectPriorities,enrichSubjectPayload,subjectCss,subjectFragmentPath,subjectFragmentModule,enrichSubjectRouter,subjectPrioritySummary} from '../packages/academy/site/subject-question-priorities.mjs';
 import {agricultureGroups,agricultureRoots,agriculturePaths,attachAgriculturePriorities,enrichAgriculturePayload,agricultureSummary} from '../packages/academy/site/agriculture-question-priorities.mjs';
+import {stemPath,attachStemPriorities,enrichStemPayload,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
 assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
@@ -61,6 +62,10 @@ for(const path of agriculturePaths){
   writeFileSync(payload,enrichAgriculturePayload(read(payload),path));
  }
 }
+// R04: reuse the existing STEM hub, lesson catalogue and exact local lesson fragments.
+const stemFile=join(site,stemPath.slice(1),'index.html'),stemPayload=join(site,'academy-shell-routes',stemPath.slice(1,-1)+'.js');
+const stemHtml=attachStemPriorities(read(stemFile));verifyIndexablePage(stemHtml,stemPath);writeFileSync(stemFile,stemHtml);
+writeFileSync(stemPayload,enrichStemPayload(read(stemPayload)));
 writeFileSync(join(site,priorityCssPath.slice(1)),priorityCss+'\n'+subjectCss);
 writeFileSync(join(site,subjectFragmentPath.slice(1)),subjectFragmentModule());
 const router=join(site,'academy-shell-router.js');writeFileSync(router,enrichSubjectRouter(enrichPriorityRouter(read(router))));
@@ -71,7 +76,7 @@ const changed=new Set([...oldHtml.map(f=>f.path),'sitemap.xml','academy-shell-ro
 for(const f of old.files){assert.ok(byPath.has(f.path));if(!changed.has(f.path))assert.equal(byPath.get(f.path),f.sha256,'Baseline artifact changed: '+f.path);}
 for(const f of files.filter(f=>!old.files.some(x=>x.path===f.path))){assert.match(f.path,/^learning-lab\/(?:index\.html|assets\/[A-Za-z0-9_.-]+\.(?:js|css))$/,'Unexpected learning output');}
 assert.equal(files.filter(f=>f.path.endsWith('index.html')).length,787);
-const manifest={...old,mode:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT',routes:787,indexable:787,newlyIndexable:old.newlyIndexable+1,files,ilpPublicRelease:{ownerRequested:true,path:ilpPublicRoute.path,disposition:'indexable-provisional-self-study',modules:inventory.distinctModules,questionSlots:inventory.slots,facultyApproved:0,officialMock:false,sourceClaimsIndependentlyReverified:false,persistentStudentRecords:false},subjectPriorityRelease:subjectPrioritySummary,agriculturePriorityRelease:agricultureSummary,deployAuthorized:false};
+const manifest={...old,mode:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT',routes:787,indexable:787,newlyIndexable:old.newlyIndexable+1,files,ilpPublicRelease:{ownerRequested:true,path:ilpPublicRoute.path,disposition:'indexable-provisional-self-study',modules:inventory.distinctModules,questionSlots:inventory.slots,facultyApproved:0,officialMock:false,sourceClaimsIndependentlyReverified:false,persistentStudentRecords:false},subjectPriorityRelease:subjectPrioritySummary,agriculturePriorityRelease:agricultureSummary,stemPriorityRelease:stemPrioritySummary,deployAuthorized:false};
 const config=json(join(out,'firebase.unified-public.json')),report=validateArtifact('academy',site,manifest,config);
 assert.equal(report.manifestFilesVerified,files.length);
 writeFileSync(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');

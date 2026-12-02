@@ -3,7 +3,7 @@ import {StemConceptIllustration} from './StemConceptIllustration';
 import {StemVisualWorkedExample} from './StemVisualWorkedExample';
 import {StemConceptFigure} from './StemConceptFigure';
 import './school-stem-workspace.css';
-import {searchStemLessons} from '../../../packages/academy/content/school-stem-student-navigation';
+import {searchStemLessons,stemLessonFromHash} from '../../../packages/academy/content/school-stem-student-navigation';
 import {grades,pathways,lessonsFor,fractionStrip,curriculumSources,type Grade,type Lesson} from '../../../packages/academy/content/school-stem';
 import {simpleCircuit,chapterSources,chapterChecks} from '../../../packages/academy/content/school-stem-expansion';
 import {books,chapters,links,prerequisites,chapterInventory,angleTurn} from '../../../packages/academy/content/school-stem-curriculum';
@@ -101,6 +101,25 @@ export function SchoolStemReview(){
  const [grade,setGrade]=useState<Grade>(6),[strand,setStrand]=useState('all'),[chapter,setChapter]=useState(initialChapter(6)),[recommended,setRecommended]=useState<readonly string[]>([]);
  const [query,setQuery]=useState(''),[focusId,setFocusId]=useState(''),[catalogue,setCatalogue]=useState(false);
  const [area,setArea]=useState<WorkspaceArea>('stem-learning'),[pendingJump,setPendingJump]=useState<WorkspaceArea|null>(null);
+ // A local fragment selects a real lesson without changing the canonical URL or retaining learner data.
+ useEffect(()=>{
+  function openLinkedLesson(){
+   const linked=stemLessonFromHash(window.location.hash);if(!linked)return;
+   setGrade(linked.grade);setStrand('all');setChapter('all');setRecommended([]);
+   setQuery('');setFocusId(linked.lessonId);setCatalogue(false);setArea('stem-learning');setPendingJump('stem-learning');
+  }
+  openLinkedLesson();
+  window.addEventListener('hashchange',openLinkedLesson);
+  // Re-select a lesson when the same fragment is clicked after manually changing the workspace.
+  function repeatLink(event:MouseEvent){
+   const target=event.target instanceof Element?event.target.closest('a[href]'):null;
+   if(!(target instanceof HTMLAnchorElement)||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const url=new URL(target.href,window.location.href);
+   if(url.origin===window.location.origin&&url.pathname===window.location.pathname&&url.search===window.location.search&&url.hash===window.location.hash&&stemLessonFromHash(url.hash))openLinkedLesson();
+  }
+  document.addEventListener('click',repeatLink);
+  return ()=>{window.removeEventListener('hashchange',openLinkedLesson);document.removeEventListener('click',repeatLink);};
+ },[]);
  const available=grade===6||grade===7;
  const allItems=lessonsFor(grade),matches=searchStemLessons(grade,{strand,chapter,query});
  const selected=matches.find(l=>l.id===focusId)??matches[0];
