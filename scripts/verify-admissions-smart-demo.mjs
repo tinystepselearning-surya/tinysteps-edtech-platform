@@ -30,13 +30,24 @@ try{
    const response=await page.goto(origin+routePath(p));assert.equal(response.status(),200,p.path);
    if(hosting){const csp=response.headers()['content-security-policy'];assert.ok(csp.includes("'"+demoScriptIntegrity+"'"),p.path);assert.match(csp,/connect-src 'none'/);assert.match(csp,/form-action 'none'/);}
    const dialog=page.locator('#sr-smart-admission-demo');
-   await page.locator('.sr-enquiry-actions [data-sr-demo-open]').click();
+   const trigger=page.locator('.sr-enquiry-actions [data-sr-demo-open]');
+   assert.ok(await trigger.isVisible(),p.path+' enquiry CTA');await trigger.focus();await trigger.press('Enter');
    assert.ok(await dialog.isVisible(),p.path);
-   assert.equal(await dialog.locator('input[name="demo-programme"]:checked').inputValue(),p.programme?.slug??'jee');
-   assert.equal(await dialog.locator('#sr-demo-campus').inputValue(),p.campus?.slug??'');
+   assert.deepEqual(await dialog.locator('#sr-demo-form input').evaluateAll(nodes=>nodes.map(n=>n.id)),['sr-demo-parent','sr-demo-student','sr-demo-mobile']);
+   assert.equal(await dialog.locator('#sr-demo-form select,#sr-demo-form textarea,#sr-demo-form fieldset').count(),0);
+   assert.equal(await dialog.locator('.sr-demo-context').count(),p.programme||p.campus?1:0);
+   if(p.campus){
+    // Hosting normalizes the two distinct Miyapur campus names after demo enrichment.
+    const publishedNames={'miyapur-ac':'Miyapur Boys A/C Residential Campus','miyapur-girls':'Miyapur Girls Residential Campus'};
+    const expected=hosting?(publishedNames[p.campus.slug]??p.campus.name):p.campus.name;
+    assert.equal(await dialog.locator('.sr-demo-context').innerText(),'You are exploring '+expected+'.',p.path+' campus context');
+   }
+   assert.equal(await dialog.locator('#sr-demo-form button').count(),1);
    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1),p.path+' modal horizontal overflow');
    assert.ok(await dialog.locator('.sr-demo-name-row').evaluate(row=>{const [a,b]=row.querySelectorAll('input');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)<2&&x.right<=y.left;}),p.path+' name inputs must share a row');
-   await dialog.locator('[data-sr-demo-close]').first().click();
+   assert.equal(await dialog.locator('#sr-demo-parent').evaluate(e=>document.activeElement===e),true,p.path+' initial focus');
+   await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+   await page.waitForFunction(()=>document.activeElement?.matches('.sr-enquiry-actions [data-sr-demo-open]'));
    assert.equal(await dialog.isVisible(),false);
   }
   const programme=demoPages.find(p=>p.programme?.slug==='jee');
@@ -52,8 +63,7 @@ try{
   assert.ok(await form.isVisible());
   assert.equal(await form.locator('#sr-demo-mobile').evaluate(e=>e.validity.valid),false);
   await form.locator('#sr-demo-mobile').fill('9876543210');
-  await form.locator('.sr-demo-choice').filter({hasText:'NEET UG'}).click();
-  assert.equal(await form.locator('input[name="demo-programme"]:checked').inputValue(),'neet');
+  assert.equal(await form.locator('input').count(),3);
   const requests=[];const onRequest=r=>requests.push(r.url());
   page.on('request',onRequest);
   await form.locator('button[type=submit]').click();

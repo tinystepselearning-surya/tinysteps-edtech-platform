@@ -166,3 +166,8 @@ body.academy-public{--ac-navy:#142b50;--ac-navy-deep:#081629;--ac-ink:#162b43;--
 /* Use the same fluid canvas as the Academy landing; focus mode stays intentionally compact. */
 .academy-public .workspace-main:not(.academy-focus-mode){width:100%;max-width:1800px;padding-inline:clamp(12px,2.5vw,40px);padding-block-start:clamp(12px,2.2vw,30px)}
 .academy-public .programme-hero{padding:clamp(24px,3.2vw,52px);gap:clamp(18px,3vw,48px)}
+
+/* R06: neutral global footer retains all programme links without empty JEE-specific columns. */
+.academy-public .premium-footer .academy-global-footer-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+@media(max-width:680px){.academy-public .premium-footer .academy-global-footer-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+.academy-public .academy-public-home .premium-scope>p{margin:8px 0 0;line-height:1.6}

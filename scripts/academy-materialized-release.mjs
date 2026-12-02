@@ -29,18 +29,19 @@ try{
  }
  // Do not silently claim main reconciliation from a stale source checkout.
  const main=git(['rev-parse','refs/remotes/origin/main']);
- const successorPath='docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json';
+ const r06Path='docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json';
+ const successorPath=existsSync(r06Path)?r06Path:'docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json';
  const successor=existsSync(successorPath)?json(successorPath):null;
  assert.equal(main,successor?.baselineMain??manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
  if(successor){
-  assert.equal(successor.scope,'ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT');
+  assert.equal(successor.scope,successorPath===r06Path?'ACADEMY_R06_SOURCE_SUCCESSOR_NO_DEPLOYMENT':'ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT');
   assert.equal(successor.publicationAuthorized,false);assert.equal(successor.deployAuthorized,false);
   for(const sha of [successor.priorAcceptedSource,successor.baselineMain]){assert.match(sha,/^[0-9a-f]{40}$/);git(['merge-base','--is-ancestor',sha,head]);}
   git(['merge-base','--is-ancestor',successor.priorAcceptedSource,successor.baselineMain]);
   assert.equal(git(['rev-parse',successor.baselineMain+'^{tree}']),successor.baselineTree);
   const changedBetween=(a,b)=>git(['diff','--name-only','--no-renames','-z',a,b]).split('\0').filter(Boolean).sort();
   assert.deepEqual(changedBetween(successor.priorAcceptedSource,successor.baselineMain),[...successor.priorAcceptedChanges].sort(),'Unexpected accepted baseline delta');
-  assert.deepEqual(changedBetween(successor.baselineMain,head),[...successor.allowedCandidateChanges].sort(),'Unexpected R04 delta');
+  assert.deepEqual(changedBetween(successor.baselineMain,head),[...successor.allowedCandidateChanges].sort(),'Unexpected successor candidate delta');
   report.successorSource={baselineMain:main,baselineTree:successor.baselineTree,priorAcceptedSource:successor.priorAcceptedSource,changedPaths:successor.allowedCandidateChanges};save();
  }
  assert.equal(git(['rev-parse','HEAD']),head);

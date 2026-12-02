@@ -9,7 +9,7 @@ const headOf=h=>h.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
 const tagList=(s,name)=>[...s.matchAll(new RegExp('<'+name+'\\b[^>]*>','gi'))].map(m=>m[0]);
 const special={
  '/neet/':{title:'NEET UG Biology, Physics and Chemistry | Tiny Steps Academy',heading:'NEET UG learning and practice',description:'Explore Biology, scientific models and original Physics and Chemistry practice. Historical 2026 reference; faculty approval pending.'},
- '/tg-eapcet/':{title:'TG EAPCET Learning and Practice | Tiny Steps Academy',heading:'TG EAPCET learning workspace',description:'Explore Mathematics, Physics, Chemistry, Botany and Zoology learning, models, revision and practice. Historical 2026 reference; current-cycle verification pending.'},
+ '/tg-eapcet/':{title:'TG EAPCET Learning and Practice | Tiny Steps Academy',heading:'TG EAPCET learning workspace',description:'Explore Mathematics, Physics, Chemistry, Botany and Zoology learning, models, revision and practice. Historical 2026 reference; current-cycle verification pending.',links:[{path:'/tg-eapcet/study-guides/',title:'TG EAPCET study guides'},{path:'/tg-eapcet/test-centre/',title:'TG EAPCET free test centre'}]},
  '/tg-eapcet/test-centre/':{title:'TG EAPCET Free Test Centre | Tiny Steps Academy',heading:'TG EAPCET free test centre',description:'Configure local TG EAPCET practice and historical-format mock tests, then inspect your performance and worked feedback. Faculty review pending.'},
  '/tg-eapcet/study-guides/':{title:'TG EAPCET Study Guides | Tiny Steps Academy',heading:'TG EAPCET study guides',description:'Explore chapter and subject study guides for TG EAPCET. Original provisional educational content based on historical 2026 references; current-cycle verification pending.'},
  '/classes-6-10/':{title:'School STEM Foundations | Classes 6–7 | Tiny Steps Academy',heading:'School STEM foundations',description:'Explore concept learning, visual mathematics and science, and original practice for Classes 6–7. Classes 8–10 are planned; curriculum and faculty review varies.'},
@@ -28,6 +28,14 @@ export function publishStudentPage(html,path,routeDetails){
  assert.ok(title.trim()&&description.trim(),'Missing page-specific metadata '+path);
  const nextHead=head.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi,'').replace(/<meta\b[^>]*>/gi,t=>['robots','googlebot','bingbot','description','academy-public-indexing'].includes((attr(t,'name')??'').toLowerCase())?'':t).replace(/<link\b[^>]*>/gi,t=>(attr(t,'rel')??'').toLowerCase().split(/\s+/).includes('canonical')?'':t);
  let result=html.replace(head,()=>nextHead+'<title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+publicOrigin+path+'">'+marker);
+ // Keep existing programme-specific JSON-LD intact. For pages without it, describe
+ // only the published page and its existing site/publisher, not course approval.
+ if(!tagList(head,'script').some(t=>attr(t,'type')==='application/ld+json')){
+  const url=publicOrigin+path,siteId=publicOrigin+'/#website',publisherId=publicOrigin+'/#publisher';
+  const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage',url,name:detail?.heading??title,description,inLanguage:'en',isPartOf:{'@id':siteId},publisher:{'@id':publisherId}}]};
+  const json=JSON.stringify(graph).replaceAll('<','\\u003c');
+  result=result.replace('</head>',()=>'<script type="application/ld+json" data-academy-schema="true">'+json+'</script></head>');
+ }
  let fallback=false;
  if(result.includes('<div id="root"></div>')){
   const heading=detail?.heading??title.replace(/\s*\|\s*Tiny Steps Academy.*$/,'');
@@ -47,6 +55,8 @@ export function verifyIndexablePage(html,path){
  assert.deepEqual(links.filter(t=>(attr(t,'rel')??'').toLowerCase().split(/\s+/).includes('canonical')).map(t=>attr(t,'href')),[publicOrigin+path],path+' canonical');
  assert.equal([...head.matchAll(/<title\b[^>]*>[^<]+<\/title>/gi)].length,1,path+' document title');
  assert.equal(meta.filter(t=>attr(t,'name')==='description'&&attr(t,'content')?.trim()).length,1,path+' description');
+ const schemas=[...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>attr(m[1],'type')==='application/ld+json').map(m=>JSON.parse(m[2]));
+ assert.ok(schemas.length,path+' missing page structured data');
  assert.ok(head.includes(marker),path+' missing public release marker');
  assert.match(html,/<h1(?:\s|>)/i,path+' missing initial heading');
 }

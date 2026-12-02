@@ -34,7 +34,7 @@ try{
  assert.equal(await programmeDirectory.locator('[data-programme]').count(),6);
  assert.equal(await programmeDirectory.locator('[data-availability="under-review"]').count(),5);
  assert.equal(await programmeDirectory.locator('[data-availability="under-review"] a').count(),0);
- for(const name of ['JEE Main','JEE Advanced','NEET UG','TG EAPCET','AP EAPCET','School STEM · Classes 6–10'])await programmeDirectory.getByRole('heading',{name,exact:true}).waitFor();
+ for(const name of ['JEE Main','JEE Advanced','NEET UG','TG EAPCET','AP EAPCET','School STEM · Classes 6–7'])await programmeDirectory.getByRole('heading',{name,exact:true}).waitFor();
  assert.equal(await programmeDirectory.locator('[data-programme="jee-main"] a').getAttribute('href'),'/jee/');
  await programmeDirectory.locator('[data-programme="jee-main"] a').click();
  await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();

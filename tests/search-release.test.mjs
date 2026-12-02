@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {planPostDeploy} from '../scripts/search-postdeploy.mjs';
 import {provision,writeIndexNowKey} from '../scripts/indexnow-key.mjs';
-import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta,checkPublicContent,summarizeContent,checkHeldHtml,publicationPolicy,verifyManifestFiles} from '../scripts/search-release.mjs';
+import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta,checkPublicContent,summarizeContent,checkHeldHtml,publicationPolicy,verifyManifestFiles,auditPublicLinks} from '../scripts/search-release.mjs';
 const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
 const xml=urls=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n';
 const html=url=>'<html><head><title>Public topic</title><meta name="description" content="Useful explanation"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"></head><body><h1>Public topic</h1><p>Useful explanation</p></body></html>';
@@ -135,4 +135,25 @@ test('R13 key-bearing artifact validates real file bytes and declared manifest b
   writeFileSync(join(dir,indexNowKeyFile.path),'invalid');
   assert.throws(()=>validateArtifact('academy',dir,manifest,config));
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('R06 link graph distinguishes canonical pages, contextual paths and review findings',()=>{
+ const third=origin+'/third/',orphan=origin+'/orphan/';
+ const docs={
+  [home]:'<header><a href="/jee-main">JEE</a></header><main><a href="/third/#topic">Topic</a><a href="/missing/">Missing</a><a href="/guide/">Held</a><a href="/surya/">Private</a><a href="/assets/a.pdf">PDF</a><a href="https://admissions.tinystepslearning.com/sri-raama/">Admissions</a><!-- <a href="/ignored/">Ignored</a> --></main>',
+  [other]:'<main><a href="/third/#dynamic">Dynamic</a><a href="/">Home</a></main>',
+  [third]:'<main id="topic"><a href="/">Home</a></main>',
+  [orphan]:'<main>Unlinked</main>'
+ };
+ const r=auditPublicLinks(docs,['guide/index.html','assets/a.pdf'],origin);
+ assert.equal(r.checked,4);assert.equal(r.reachableFromHomepage,3);
+ assert.deepEqual(r.unreachable,[orphan]);assert.deepEqual(r.noIncomingLinks,[orphan]);
+ assert.deepEqual(r.noContextualIncomingLinks,[other,orphan]);
+ assert.deepEqual(r.noncanonicalTargets,[{source:home,target:origin+'/jee-main'}]);
+ assert.deepEqual(r.missingArtifactTargets,[{source:home,target:origin+'/missing/'}]);
+ assert.deepEqual(r.heldTargets,[{source:home,target:origin+'/guide/'}]);
+ assert.deepEqual(r.privateTargets,[{source:home,target:origin+'/surya/'}]);
+ assert.deepEqual(r.unresolvedStaticFragments,[{source:other,target:third+'#dynamic'}]);
+ assert.deepEqual(r.crossSiteTargets,[{target:origins.admissions+'/sri-raama/',sources:[home]}]);
+ assert.equal(r.liveReachabilityVerified,false);
 });

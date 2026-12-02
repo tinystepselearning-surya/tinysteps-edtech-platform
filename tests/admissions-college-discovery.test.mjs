@@ -16,6 +16,10 @@ test('eight unique search intents and self-canonical static pages',()=>{
   assert.ok(row.structuredData);assert.doesNotMatch(html,/<(?:form|input|iframe)\b|<script\b(?! type="application\/ld\+json")/i);
   assert.ok(html.includes('href="'+base+'apply/"'));
   assert.ok(html.includes('href="'+base+'campuses/"'));
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page=graph.find(x=>x['@type']==='WebPage');
+  assert.equal(page.about['@id'],origin+base+'#institution');assert.equal(page.isPartOf['@id'],origin+'/#website');
+  for(const key of ['about','publisher','isPartOf','breadcrumb'])assert.ok(graph.some(x=>x['@id']===page[key]['@id']),key);
  }
 });
 test('integrated publication links all new pages and refuses collisions',()=>{
@@ -30,6 +34,8 @@ test('integrated publication links all new pages and refuses collisions',()=>{
   const result=publishDiscovery(out,routes,xml);
   assert.equal(result.files.length,8);assert.equal(sitemapUrls(result.sitemap,origin).length,paths.size+8);
   for(const r of discoveryRoutes){assert.ok([...paths].some(p=>readFileSync(resolve(out,p.slice(1)+'index.html'),'utf8').includes('href="'+r.path+'"')),r.path);}
+  for(const slug of ['miyapur-ac','miyapur-girls']){const campus=base+'campuses/'+slug+'/';assert.ok(readFileSync(resolve(out,campus.slice(1)+'index.html'),'utf8').includes('href="'+base+'residential-junior-colleges-in-hyderabad/"'));}
+  for(const slug of ['jee','neet','eapcet'])assert.ok(readFileSync(resolve(out,base.slice(1)+'programmes/'+slug+'/index.html'),'utf8').includes('href="'+base+'integrated-junior-colleges-in-hyderabad/"'));
   assert.throws(()=>publishDiscovery(out,routes,xml));
  }finally{rmSync(out,{recursive:true,force:true});}
 });

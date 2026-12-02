@@ -22,7 +22,7 @@ for(const f of manifest.files){
 }
 for(const p of ['/owner-review/','/review/academic/','/ap-eapcet/faculty/','/bitsat/','/unknown-academy-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[];
+const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[],commercialMetrics=[],coldCommercialMetrics=[];
 mkdirSync(join(dir,'screenshots'),{recursive:true});
 const policy=(await fetch(origin+'/')).headers.get('content-security-policy');
 assert.ok(policy&&/(?:^|;\s*)style-src 'self'(?:;|$)/.test(policy),'Expected exact strict stylesheet CSP');
@@ -98,6 +98,113 @@ async function captureVisuals(browser,engine,expected){
   }
  }finally{await context.close();}
 }
+
+ // R07/R08: independent cold document measurements, not cumulative tab journeys.
+ // Fresh contexts isolate cache and storage; interception also disables HTTP cache.
+ // Resource Timing measures local emulator delivery only, not production CWV.
+async function captureColdCommercialMetrics(browser,engine){
+ const paths=['/',...manifest.programmes.map(p=>p.path),'/tg-eapcet/test-centre/'];
+ for(const width of [390,1440]){
+  for(const path of paths){
+   const context=await browser.newContext({...settings,viewport:{width,height:900}});
+   try{
+    const {page,violations,faults,outside}=await observe(context);
+    const response=await page.goto(origin+path,{waitUntil:'load'});
+    assert.equal(response.status(),200,engine+' cold '+path);
+    await page.getByRole('heading',{level:1}).first().waitFor({state:'visible'});
+    await page.locator('.academy-static-fallback').waitFor({state:'detached'});
+    await page.waitForLoadState('networkidle');
+    await settle(page);
+    const metrics=await page.evaluate(()=>{
+     const n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource');
+     const fcp=performance.getEntriesByName('first-contentful-paint')[0];
+     const scripts=resources.filter(r=>r.initiatorType==='script'||/\.(?:m?js)$/.test(new URL(r.name).pathname));
+     const ids=new Map();
+     for(const e of document.querySelectorAll('[id]'))ids.set(e.id,(ids.get(e.id)??0)+1);
+     const bytes=entries=>({transferBytes:entries.reduce((s,r)=>s+r.transferSize,0),encodedBodyBytes:entries.reduce((s,r)=>s+r.encodedBodySize,0),decodedBodyBytes:entries.reduce((s,r)=>s+r.decodedBodySize,0),zeroBodyEntries:entries.filter(r=>r.decodedBodySize===0).length});
+     return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,language:document.documentElement.lang,mainCount:document.querySelectorAll('main').length,headings:document.querySelectorAll('h1').length,duplicateIds:[...ids].filter(([,count])=>count>1).map(([id])=>id),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length,resourceCount:resources.length,document:n?bytes([n]):null,resources:bytes(resources),scripts:bytes(scripts),scriptCount:scripts.length,largestScripts:scripts.map(r=>({path:new URL(r.name).pathname,decodedBodyBytes:r.decodedBodySize,encodedBodyBytes:r.encodedBodySize})).sort((a,b)=>b.decodedBodyBytes-a.decodedBodyBytes).slice(0,5),loadMs:n?Math.round(n.loadEventEnd):null,fcpMs:fcp?Math.round(fcp.startTime):null};
+    });
+    assert.ok(metrics.documentWidth<=width+1,engine+' cold overflow '+path);
+    // These structural properties were zero-defect across the previous 32 cold loads.
+    assert.equal(metrics.mainCount,1,engine+' main landmark '+path);
+    assert.equal(metrics.headings,1,engine+' primary heading '+path);
+    assert.match(metrics.language,/^[a-z]{2,3}(?:-[a-z0-9]+)*$/i,engine+' language '+path);
+    assert.deepEqual(metrics.duplicateIds,[],engine+' duplicate ids '+path);
+    assert.deepEqual(metrics.missingAlt,[],engine+' missing image alt '+path);
+    assert.ok(metrics.structuredData>0,engine+' missing rendered structured data '+path);
+    const skip=page.locator('.academy-shell-fixed .academy-global-skip');
+    await skip.focus();
+    assert.ok(await skip.evaluate(e=>{const b=e.getBoundingClientRect();return document.activeElement===e&&b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth;}),engine+' visible keyboard skip '+path);
+    const priorHash=new URL(page.url()).hash;
+    await skip.press('Enter');
+    assert.ok(await page.evaluate(()=>document.activeElement?.matches('main,[role="main"]')),engine+' skip focus main '+path);
+    assert.equal(new URL(page.url()).hash,priorHash,engine+' skip altered workspace hash '+path);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    assert.deepEqual(violations,[],engine+' cold CSP '+path);
+    assert.deepEqual(faults,[],engine+' cold errors '+path);
+    assert.deepEqual(outside,[],engine+' cold network '+path);
+    assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' cold persistent learner storage '+path);
+    coldCommercialMetrics.push({engine,path,...metrics});
+    if(path==='/neet/'&&width===390){
+     const scriptPaths=()=>page.evaluate(()=>[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>/\.(?:m?js)$/.test(p)))].sort());
+     const before=await scriptPaths();
+     assert.equal(await page.locator('#chapter-select,#test-mode').count(),0,engine+' NEET learning data eagerly mounted');
+     await page.getByRole('button',{name:'Open Biology learning library',exact:true}).click();
+     await page.locator('#chapter-select').waitFor({state:'visible'});
+     await page.locator('#lesson-select').waitFor({state:'visible'});
+     await settle(page);
+     const afterLibrary=await scriptPaths(),libraryAssets=afterLibrary.filter(p=>!before.includes(p));
+     assert.ok(libraryAssets.length>0,engine+' NEET library did not defer scripts');
+     await page.getByRole('navigation',{name:'NEET programme'}).getByRole('link',{name:'Test centre',exact:true}).click();
+     await page.locator('#test-mode').waitFor({state:'visible'});
+     await page.locator('#test-count').fill('2');
+     await page.getByRole('button',{name:'Start free test',exact:true}).click();
+     await page.getByRole('button',{name:'Submit test',exact:true}).waitFor({state:'visible'});
+     await settle(page);
+     const afterTest=await scriptPaths(),testAssets=afterTest.filter(p=>!afterLibrary.includes(p));
+     assert.ok(testAssets.length>0,engine+' NEET test did not defer scripts');
+     page.once('dialog',d=>d.accept());
+     await page.getByRole('button',{name:'Submit test',exact:true}).click();
+     await page.getByRole('heading',{name:'Your result',exact:true}).waitFor({state:'visible'});
+     await page.goto(origin+'/');
+     await page.goto(origin+'/neet/#neet-test-centre');
+     await page.locator('#test-mode').waitFor({state:'visible'});
+     assert.equal(await page.locator('#chapter-select').count(),0,engine+' NEET direct test link also opened library');
+     assert.deepEqual(violations,[],engine+' deferred NEET CSP');
+     assert.deepEqual(faults,[],engine+' deferred NEET errors');
+     assert.deepEqual(outside,[],engine+' deferred NEET network');
+     console.log('R08 deferred NEET workspace evidence '+JSON.stringify({engine,libraryAssets,testAssets}));
+    }
+
+    // Verify the cold TG dashboard does not request its two deferred UI chunks.
+    // Exercise actual entry via both workspace controls in the same fresh context.
+    if(path==='/tg-eapcet/'&&width===390){
+     const scriptPaths=()=>page.evaluate(()=>[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>/\.(?:m?js)$/.test(p)))].sort());
+     const before=await scriptPaths(),nav=page.getByRole('navigation',{name:'Academy navigation'});
+     await nav.getByRole('button',{name:'Visual lab',exact:true}).click();
+     await page.locator('.plot-legend-swatch').first().waitFor({state:'visible'});
+     await settle(page);
+     const afterLab=await scriptPaths(),labAssets=afterLab.filter(p=>!before.includes(p));
+     assert.ok(labAssets.length>0,engine+' Visual Lab did not load a deferred script');
+     await nav.getByRole('button',{name:'Free test centre',exact:true}).click();
+     await page.getByRole('button',{name:'Start test',exact:true}).waitFor({state:'visible'});
+     await settle(page);
+     const afterTests=await scriptPaths(),testAssets=afterTests.filter(p=>!afterLab.includes(p));
+     assert.ok(testAssets.length>0,engine+' Test Centre did not load a deferred script');
+     await nav.getByRole('button',{name:'Overview',exact:true}).click();
+     await page.getByRole('heading',{name:/Build understanding/}).waitFor({state:'visible'});
+     assert.deepEqual(violations,[],engine+' deferred TG workspace CSP');
+     assert.deepEqual(faults,[],engine+' deferred TG workspace errors');
+     assert.deepEqual(outside,[],engine+' deferred TG workspace network');
+     console.log('R08 deferred TG workspace evidence '+JSON.stringify({engine,labAssets,testAssets}));
+    }
+
+    console.log('R08 cold diagnostic '+JSON.stringify({engine,path,width,scriptCount:metrics.scriptCount,scripts:metrics.scripts,largestScripts:metrics.largestScripts,mainCount:metrics.mainCount,headings:metrics.headings,duplicateIds:metrics.duplicateIds,missingAltCount:metrics.missingAlt.length,structuredData:metrics.structuredData,loadMs:metrics.loadMs,fcpMs:metrics.fcpMs}));
+   }finally{await context.close();}
+  }
+ }
+}
+
 for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await type.launch({headless:true});
  try{
@@ -118,6 +225,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(await initial.getByRole('navigation',{name:'All Academy programmes',exact:true}).count(),1,engine+' first-paint navigation '+path);
     assert.equal(await initial.locator('.academy-shared-header .academy-brand-mark:visible').count(),1,engine+' initial Academy brand '+path);
     for(const width of [390,1440]){await initial.setViewportSize({width,height:900});assert.ok(await initial.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' first-paint overflow '+path);}
+    const staticSkip=initial.locator('.academy-shell-fixed .academy-global-skip');assert.equal(await staticSkip.getAttribute('href'),'#academy-content-start');assert.equal(await initial.locator('#academy-content-start').count(),1);await staticSkip.focus();await staticSkip.press('Enter');await initial.waitForURL(origin+path+'#academy-content-start');
    }
   }finally{await firstPaint.close();}
   await page.goto(origin+'/');await page.locator('#academy-programmes [data-availability="available"]').first().waitFor();
@@ -136,6 +244,11 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   assert.ok(Math.abs(heroLayout.ratio-.6)<.015&&heroLayout.topDifference<=2&&heroLayout.bottom<=heroLayout.viewport+1,engine+' unified desktop hero '+JSON.stringify(heroLayout));
   assert.equal(await page.locator('.academy-public-home .academy-programme-symbol,.academy-public-home .ecosystem-icon,.academy-public-home .tool-symbol,#available-jee-title,.academy-public-home .interactive-lab').count(),0);
   assert.equal(await page.locator('.home-learning-steps li').count(),4);
+  assert.equal(await page.locator('.premium-edition:visible,.academy-shared-edition:visible').count(),0,engine+' redundant edition strip');
+  assert.equal(await page.locator('[data-programme="school-stem"] h3').innerText(),'School STEM · Classes 6–7');
+  const scope=page.getByRole('complementary',{name:'Academic scope and validation'});assert.match(await scope.innerText(),/faculty validation vary/);assert.match(await scope.innerText(),/Classes 8–10 are planned/);
+  assert.equal(await page.locator('.academy-global-footer-grid .academy-footer-programmes a').count(),6);assert.equal(await page.locator('.academy-global-footer-grid h3').count(),1);
+  assert.equal(await page.locator('.academy-public-home aside[aria-label="Historical institutional achievements"] a').getAttribute('href'),'https://admissions.tinystepslearning.com/sri-raama/achievements/');
   await verifyDiscoveryLab(page);
   await page.setViewportSize({width:390,height:844});await verifyDiscoveryLab(page);
 
@@ -149,7 +262,9 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
-   await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
+   await verifyNav(p.id);await verifyRenderedIndex();
+   commercialMetrics.push(await page.evaluate(({engine,path})=>{const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource');return {engine,path,viewport:innerWidth,source:'same-document programme journey; timing diagnostic only',resourceCount:r.length,transferBytes:(n?.transferSize??0)+r.reduce((s,x)=>s+x.transferSize,0),mainCount:document.querySelectorAll('main').length,missingAlt:[...document.images].filter(e=>!e.hasAttribute('alt')).length,structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length};},{engine,path:p.path}));
+   await overflow(p.name);await page.setViewportSize({width:390,height:844});
    await verifyStickyHeader(page,'body > .academy-shell-fixed',engine+' '+p.id+' mobile');
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){
@@ -178,7 +293,19 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.locator('.ja-premium-hero').evaluate(el=>{const a=el.querySelector('.premium-hero-copy').getBoundingClientRect(),b=el.querySelector('.ja-hero-model').getBoundingClientRect();return a.bottom<=b.top+1;}),'Mobile hero order');
     await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);assert.equal(await page.locator('.ja-header-nav').getByRole('link',{name:'Physics',exact:true}).getAttribute('aria-current'),'page');await verifyAdvancedPublicCopy();
-    for(const [path,heading] of [['/jee-advanced/lab/','Advanced scientific and mathematical lab'],['/jee-advanced/practice/','Advanced test centre']]){await page.goto(origin+path);await page.getByRole('heading',{name:heading,exact:true}).last().waitFor();await verifyAdvancedPublicCopy();await verifyRenderedIndex();}}
+    for(const [path,heading] of [['/jee-advanced/lab/','Advanced scientific and mathematical lab'],['/jee-advanced/practice/','Advanced test centre']]){await page.goto(origin+path);await page.getByRole('heading',{name:heading,exact:true}).last().waitFor();await verifyAdvancedPublicCopy();await verifyRenderedIndex();}
+    const key='tinysteps-advanced-revision-preview-v1';
+    await page.evaluate(k=>localStorage.setItem(k,'legacy-test'),key);
+    await page.reload();
+    const remember=page.getByRole('checkbox',{name:'Remember practice summaries and card schedules in this tab'});
+    await remember.waitFor({state:'visible'});
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null,engine+' legacy Advanced progress remains');
+    await remember.check();
+    await page.waitForFunction(k=>sessionStorage.getItem(k)!==null,key);
+    assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' Advanced persisted beyond tab');
+    await page.reload();await remember.waitFor({state:'visible'});assert.ok(await remember.isChecked());
+    await remember.uncheck();await page.waitForFunction(k=>sessionStorage.getItem(k)===null,key);
+   }
    if(p.id==='neet'){await page.getByRole('heading',{name:'NEET Test Centre'}).waitFor();await page.locator('button[data-subject="physics"]').click();await page.getByRole('heading',{name:'Physics practice',exact:true}).waitFor();await page.locator('#shared-unit').waitFor();}
    if(p.id==='tg-eapcet'){await page.getByRole('button',{name:'Open Physics',exact:true}).click();await page.getByRole('heading',{name:'Understand every chapter'}).waitFor();assert.equal(await page.getByRole('combobox',{name:'Subject',exact:true}).inputValue(),'physics');await page.getByRole('navigation',{name:'Academy navigation'}).getByRole('button',{name:'Visual lab',exact:true}).click();await page.locator('.plot-legend-swatch').first().waitFor();assert.ok(await page.locator('.plot-legend-swatch rect').first().getAttribute('fill'));}
    if(p.id==='ap-eapcet'){await page.getByRole('link',{name:'Open free practice workspace'}).click();await page.getByRole('button',{name:/Question bank/}).click();await page.getByRole('button',{name:'Start practice',exact:true}).click();await page.locator('.options button').first().click();await page.locator('.feedback').waitFor();await page.getByRole('button',{name:/Mock examinations/}).click();await page.getByRole('button',{name:'Start practice mock'}).first().click();await page.locator('.options button').first().click();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Submit examination'}).click();await page.getByRole('heading',{name:'My performance',exact:true}).waitFor();await page.locator('.distribution svg').waitFor({state:'visible'});await page.locator('.distribution svg rect').first().waitFor({state:'attached'});assert.ok(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.every(e=>e.hasAttribute('width')&&Number.isFinite(Number(e.getAttribute('width')))&&Number(e.getAttribute('width'))>=0)));assert.equal(await page.locator('.distribution svg rect').count(),3);assert.equal(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.reduce((n,e)=>n+Number(e.getAttribute('width')),0)),160);}
@@ -206,9 +333,11 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   // Previously held interactive JEE pages plus a representative Advanced chapter and objective.
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
   await settle(page);
+  assert.equal(await page.evaluate(()=>localStorage.length),0,engine+' persistent storage after functional journeys');
   assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');
-  await context.close();await captureVisuals(browser,engine,expected);
+  await context.close();await captureColdCommercialMetrics(browser,engine);await captureVisuals(browser,engine,expected);
  }finally{await browser.close();}
 }
-writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
+assert.equal(coldCommercialMetrics.length,2*2*(manifest.programmes.length+2));
+writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,coldCommercialMetrics,coldMetricsMode:'FRESH_CONTEXT_LOCAL_EMULATOR_ONLY',fieldCoreWebVitalsVerified:false,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,structuralAccessibilityGatePassed:true,keyboardBypassVerified:true,wcagConformanceVerified:false,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
 console.log('Unified public Hosting candidate: '+manifest.files.length+' hashes, '+rows.length+' viewport checks and '+journeys.length+' programme journeys passed.');
