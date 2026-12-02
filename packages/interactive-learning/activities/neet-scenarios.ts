@@ -1,3 +1,4 @@
+import {expansionBiologyScenarios,type ExpansionBiologyLab} from './biology-expansion-scenarios.ts';
 import {expansionChemistryScenarios} from './chemistry-expansion-scenarios.ts';
 import {expansionPhysicsScenarios} from './physics-expansion-scenarios.ts';
 import type {Question} from './exam-practice.ts';
@@ -17,7 +18,7 @@ export const plantEcologyLabs=[
 {id:'population-ecology',title:'Population growth and carrying capacity',subject:'Biology',topic:'Organisms and populations'},
 {id:'natural-selection',title:'Natural selection and trait frequency',subject:'Biology',topic:'Evolution'}
 ] as const;
-export type BiologyLab=PlantEcologyLab|PhysiologyLab|'cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
+export type BiologyLab=ExpansionBiologyLab|PlantEcologyLab|PhysiologyLab|'cell-structure'|'membrane-transport'|'mitosis'|'meiosis'|'mendelian-genetics';
 export const biologyLabs=[
 {id:'cell-structure',title:'Plant and animal cell structure',subject:'Biology',topic:'Cell: the unit of life'},
 {id:'membrane-transport',title:'Membrane transport and diffusion',subject:'Biology',topic:'Cell membrane'},
@@ -28,7 +29,7 @@ export const biologyLabs=[
 type Item={focus:string;question:Question;hint:string};
 const q=(focus:string,question:string,options:string[],answer:number,explanation:string,hint:string):Item=>({focus,question:{question,options,answer,explanation},hint});
 export const neetScenarios={
- ...expansionPhysicsScenarios['NEET UG'],...expansionChemistryScenarios['NEET UG'],
+ ...expansionPhysicsScenarios['NEET UG'],...expansionChemistryScenarios['NEET UG'],...expansionBiologyScenarios,
 'physics':q('Resolve velocity at the highest point of a projectile.','Ignoring air resistance, which component of projectile velocity is zero at maximum height?',['Horizontal','Vertical','Both'],1,'Vertical velocity becomes zero at the turning point; horizontal velocity stays constant.','Separate horizontal and vertical components.'),
 'chemistry':q('Conserve solute amount during dilution.','50 mL of 2 M solution is diluted to 200 mL. Final molarity?',['0.5 M','1 M','4 M'],0,'M₁V₁=M₂V₂ gives 2×50/200=0.5 M.','Use the initial and final volumes in the same units.'),
 'friction':q('Distinguish maximum static friction from actual static friction.','A block remains at rest under a 10 N horizontal force. Its static friction magnitude is:',['0 N','10 N','Always the maximum'],1,'Static friction balances the applied force until the limiting value is exceeded.','At rest the net horizontal force is zero.'),

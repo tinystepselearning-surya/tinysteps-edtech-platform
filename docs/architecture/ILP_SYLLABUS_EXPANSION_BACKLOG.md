@@ -53,3 +53,6 @@ Five Mathematics candidate IDs implemented in the preview: `matrix-transform`, `
 
 ## 08G implementation update
 Five Chemistry candidate IDs now implemented in the preview: `stoichiometry`, `colligative`, `redox`, `stereochemistry`, `coordination`. Redox is an interactive symbolic model rather than guided-only. Nine original candidates remain (seven Biology and two Physics); academic/release acceptance pending.
+
+## 08H implementation update
+Seven NEET Biology candidate IDs are now implemented in the preview: `enzyme-rate`, `gene-expression`, `plant-reproduction`, `immune-response`, `recombinant-dna`, `ecosystem-energy`, `endocrine-feedback`. 22 of 24 initial expansion candidates implemented. Two shared Physics candidates remain: wave interference and diode characteristic/rectification. Pending acceptance, not released. Full assessment, adaptive, production, and broader master-plan work remain separate.
