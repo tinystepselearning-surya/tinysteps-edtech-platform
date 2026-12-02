@@ -10,6 +10,7 @@ import {checkedLeadershipProfile,checkedLeadershipMedia} from './admissions-dal0
 import {checkedTranslation,articleLanguagePaths,languageAlternates,sharingLinks,regionalRoot} from './admissions-dal10-regional.mjs';
 import {editorialShell,editorialCards} from './admissions-dal-r03-design.mjs';
 import {validateEditorialResources,resourceStageLabels} from './admissions-dal-r10d-editorial-resources.mjs';
+import {reconcileApprovedResources} from './admissions-dal-l1-resource-acceptance.mjs';
 export const origin='https://admissions.tinystepslearning.com';
 export const hub='/sri-raama/insights/';
 const profileRoot='/sri-raama/leadership/';
@@ -28,11 +29,11 @@ function render({path,title,description,graph,body,crumbItems,type='website',lan
  const url=origin+path;
  return '<!doctype html><html lang="'+esc(language)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title+' | Sri Raama Academic Insights')+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'">'+alternates.map(x=>'<link rel="alternate" hreflang="'+esc(x.lang)+'" href="'+esc(x.url)+'">').join('')+'<meta property="og:locale" content="'+language.replace('-','_')+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+type+'"><script type="application/ld+json">'+json(graph)+'</script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/dal-editorial.css"></head>'+editorialShell({path,title,description,body,crumbItems,type,language})+'</html>';
 }
-export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leadershipMedia=[],translations=[]}={}){
+export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leadershipMedia=[],translations=[],academyCandidate,requireAcademyEvidence=false}={}){
  assert.ok(Array.isArray(records),'Records required');
  assert.ok(typeof asOf==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&!Number.isNaN(Date.parse(asOf))&&new Date(asOf).toISOString().slice(0,10)===asOf,'Valid release date required');
  assert.ok(Array.isArray(leadershipProfiles)&&Array.isArray(leadershipMedia)&&Array.isArray(translations),'Invalid leadership or translation registry');
- if(!records.length){assert.ok(!leadershipProfiles.length&&!leadershipMedia.length&&!translations.length,'Leadership candidates require an approved author article');return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[]};}
+ if(!records.length){assert.ok(!leadershipProfiles.length&&!leadershipMedia.length&&!translations.length,'Leadership candidates require an approved author article');return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[],resourceAcceptance:reconcileApprovedResources([],{academyCandidate,requireAcademyEvidence})};}
  const paths=new Set(),authors=new Map(),topics=new Map(),articles=[];
  for(const r of records){
   const release=releaseCandidate(r,asOf);
@@ -50,6 +51,7 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   const facts=r.examScope.mode==='year-specific'?r.examScope.factIds.map(id=>{const f=usableFact(id,{year:r.examScope.year,asOf});assert.ok(f,'Expired exam fact');return f;}):[];
   articles.push({path,authorPath,a,author,e,m,facts,record:r,reviewedAt:r.review.date});
  }
+ const resourceAcceptance=reconcileApprovedResources(records,{academyCandidate,requireAcademyEvidence});
  const profileRecords=new Map(),mediaRecords=new Map();
  for(const c of leadershipProfiles){
   const path=profileRoot+c?.record?.slug+'/',author=authors.get(path);
@@ -121,7 +123,7 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   assert.doesNotMatch(x.html,/<form\b|<script\b(?! type="application\/ld\+json">)/i);
   for(const [,href] of x.html.matchAll(/href="([^"]+)"/g))if(href.startsWith('/sri-raama/insights/')||href.startsWith(profileRoot))assert.ok(known.has(href),'Unresolved editorial link '+href);
  }
- return {mode:'LOCAL_CANDIDATE_ONLY',routes:pages.map(({path})=>({path,indexable:true,hold:null})),files:pages.map(({path,html})=>({path:file(path),html})),sitemapUrls:pages.map(x=>origin+x.path),measurementCatalogue:articles.flatMap(x=>[x.path,...(translated.has(x.path)?[articleLanguagePaths(x.a.topic,x.a.slug).te]:[])].map(path=>({path,sourceIds:[...new Set(x.e.sourceIds)]})))};
+ return {mode:'LOCAL_CANDIDATE_ONLY',resourceAcceptance,routes:pages.map(({path})=>({path,indexable:true,hold:null})),files:pages.map(({path,html})=>({path:file(path),html})),sitemapUrls:pages.map(x=>origin+x.path),measurementCatalogue:articles.flatMap(x=>[x.path,...(translated.has(x.path)?[articleLanguagePaths(x.a.topic,x.a.slug).te]:[])].map(path=>({path,sourceIds:[...new Set(x.e.sourceIds)]})))};
 }
 // The production release builder calls this guard. No editorial material can be included until
 // a future authenticated approval registry, route manifest and full release review are implemented.

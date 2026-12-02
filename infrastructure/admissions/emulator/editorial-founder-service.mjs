@@ -8,6 +8,7 @@ import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.
 import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mjs';
 import {editorialFactCatalogue} from '../../../scripts/admissions-dal04-authorities.mjs';
 import {editorialResourceCatalogue,suggestedEditorialResources,validateEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
+import {editorialQuestionStandard} from '../../../scripts/admissions-dal-l1-question-standard.mjs';
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
@@ -26,7 +27,7 @@ const need=ok=>{if(!ok)throw Error('Founder workspace unavailable');};
 const instant=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
 const version=x=>Number.isSafeInteger(x)&&x>=1;
 const current=(x,now)=>instant(x)&&x<=now;
-const recordView=x=>({articleId:x.articleId,version:x.record.version,revision:x.record.revision,title:x.record.article.title,summary:x.record.article.summary,topic:x.record.article.topic,status:x.record.status,sections:structuredClone(x.record.article.sections),evidence:structuredClone(x.record.evidence),examScope:structuredClone(x.record.examScope),review:x.record.review?{date:x.record.review.date,note:x.record.review.note}:null});
+const recordView=x=>({articleId:x.articleId,version:x.record.version,revision:x.record.revision,title:x.record.article.title,summary:x.record.article.summary,topic:x.record.article.topic,questionStandard:editorialQuestionStandard(x.record.article.slug),status:x.record.status,sections:structuredClone(x.record.article.sections),evidence:structuredClone(x.record.evidence),examScope:structuredClone(x.record.examScope),review:x.record.review?{date:x.record.review.date,note:x.record.review.note}:null});
 // Repository adapter: transaction(read/write callback), read(path), queue(scope, founderId, limit),
 // replace(path, record), create(path, record). The trusted server injects verified identity and time.
 export function createFounderQueueService({verifyToken,transaction,clock=()=>new Date(),projectId}){
@@ -138,7 +139,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     }
     const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
-    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
+    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
    },true,'platform-admin');
   },
   async readershipRehearsal(token){

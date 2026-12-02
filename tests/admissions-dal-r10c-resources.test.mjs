@@ -4,6 +4,10 @@ import {createHash} from 'node:crypto';
 import {drafts,base,renderPreview,previewRoutes} from '../scripts/admissions-dal01-preview.mjs';
 import {academyOrigin,mappedArticleSlugs,resourcesForArticle} from '../scripts/admissions-dal-r10c-resources.mjs';
 import {auditAcademicResources} from '../scripts/admissions-dal-r10c-resource-audit.mjs';
+import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
+import {createEditorialRecord,transition} from '../scripts/admissions-dal05-workflow.mjs';
+import {suggestedEditorialResources} from '../scripts/admissions-dal-r10d-editorial-resources.mjs';
+import {planEditorialCandidate} from '../scripts/admissions-dal06-release.mjs';
 import {publishStudentPage} from '../scripts/academy-public-indexing.mjs';
 import {programmeQuestions,renderProgrammeQuestions} from '../packages/academy/site/programme-question-priorities.mjs';
 const head='a'.repeat(40),all=drafts.flatMap(d=>resourcesForArticle(d.slug));
@@ -46,4 +50,24 @@ test('candidate audit fails closed on stale source, missing or modified content,
  f=fixture();f.set(path,'changed');assert.throws(()=>auditAcademicResources(f),/digest mismatch/);
  f=fixture();f.set(path,f.files.get(path).toString().replace('content="index,follow"','content="noindex,follow"'));f.rehash();assert.throws(()=>auditAcademicResources(f),/index,follow/);
  f=fixture();const lab=all.find(x=>x.kind==='priority-lab'),priority=lab.priorityPath.slice(1)+'index.html';f.set(priority,f.files.get(priority).toString().replace('href="'+new URL(lab.url).pathname+new URL(lab.url).search.replaceAll('&','&amp;')+'"','href="/learning-lab/"'));f.rehash();assert.throws(()=>auditAcademicResources(f),/Priority deep link not present/);
+});
+
+test('approved candidate requires actual same-source artifact bytes in strict resource acceptance; local review remains possible',()=>{
+ const asOf='2026-12-03',admin={id:'test-admin',role:'platform-admin'},founder={id:'test-founder',role:'founder'};
+ const author={id:founder.id,name:'Synthetic Author',designation:'Test',bio:'Fixture only',slug:'test-founder',approved:true,approvedAt:asOf};
+ // Deliberately select a resource mapped to a different article: check saved selection, not static slug suggestion.
+ const d=drafts[0],rows=suggestedEditorialResources('biology-active-recall');
+ let r=createEditorialRecord(d,{...evidenceByArticle[d.slug],resources:rows});
+ for(const [command,actor] of [[{action:'assign-author',author},admin],[{action:'submit',note:'Fixture',confirmEvidence:true},admin],[{action:'approve',confirmAttribution:true},founder],[{action:'prepare-release'},admin]])r=transition(r,command,actor,{expectedVersion:r.version,asOf});
+ assert.equal(planEditorialCandidate([r],{asOf}).resourceAcceptance.status,'ACADEMY_CANDIDATE_EVIDENCE_PENDING');
+ assert.throws(()=>planEditorialCandidate([r],{asOf,requireAcademyEvidence:true}),/artifact required/);
+ const f=fixture(),p=planEditorialCandidate([r],{asOf,academyCandidate:f,requireAcademyEvidence:true});
+ assert.equal(p.resourceAcceptance.status,'LOCAL_ACADEMY_CANDIDATE_VERIFIED');
+ assert.deepEqual(p.resourceAcceptance.articles[0].resources,rows);
+ assert.equal(p.resourceAcceptance.articles[0].revisionDigest,r.release.digest);
+ assert.match(p.resourceAcceptance.candidateManifestDigest,/^[a-f0-9]{64}$/);
+ assert.equal(p.resourceAcceptance.actualLiveReachabilityVerified,false);assert.equal(p.resourceAcceptance.productionAuthorized,false);
+ assert.throws(()=>planEditorialCandidate([r],{asOf,academyCandidate:{...f,expectedHead:'b'.repeat(40)},requireAcademyEvidence:true}),/source mismatch/);
+ const priority=all.find(x=>x.id===rows[0].id).priorityPath.slice(1)+'index.html';f.set(priority,'tampered');
+ assert.throws(()=>planEditorialCandidate([r],{asOf,academyCandidate:f,requireAcademyEvidence:true}),/digest mismatch/);
 });

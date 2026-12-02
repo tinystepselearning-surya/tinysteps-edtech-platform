@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
 import {validateFactReferences,facts} from './admissions-dal04-authorities.mjs';
 import {validateEditorialResources} from './admissions-dal-r10d-editorial-resources.mjs';
+import {validateEditorialQuestionStandard} from './admissions-dal-l1-question-standard.mjs';
 const clone=structuredClone;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
@@ -17,6 +18,7 @@ function validateContent(r,asOf){
  requireThat(slug(a.slug)&&categories.includes(a.topic)&&text(a.title)&&a.title.length<=180&&text(a.summary)&&a.summary.length<=500&&Array.isArray(a.sections)&&a.sections.length>0&&a.sections.length<=30&&a.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>text(v)&&v.length<=8000)),'Incomplete article');
  requireThat(e&&text(e.answer)&&text(e.application)&&text(e.limitations)&&Array.isArray(e.sourceIds)&&e.sourceIds.length&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)&&sources[id].checkedOn<=asOf),'Unresolved research evidence');
  requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&text(q.q)&&q.q.length<=500&&text(q.a)&&q.a.length<=8000),'Invalid article questions');
+ validateEditorialQuestionStandard(a.slug,e.questions);
  validateEditorialResources(e.resources);
  requireThat(r.examScope&&['evergreen','year-specific'].includes(r.examScope.mode),'Explicit evidence scope required');
  if(r.examScope.mode==='year-specific')validateFactReferences(r.examScope.factIds,r.examScope.year,asOf);
