@@ -235,6 +235,7 @@
     "scripts/search-release.mjs",
     "scripts/sri-raama-approved-gallery.mjs",
     "scripts/tg-eapcet-academy-smoke.mjs",
+    "scripts/verify-admissions-campus-publication.mjs",
     "scripts/verify-admissions-college-discovery.mjs",
     "scripts/verify-admissions-enterprise-local.mjs",
     "scripts/verify-admissions-multibrand.mjs",
