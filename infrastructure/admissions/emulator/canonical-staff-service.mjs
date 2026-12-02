@@ -1410,7 +1410,27 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    tx.set(ref(crmWorkflows,w.admissionCaseId),next);tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,w.admissionCaseId,'crm-review-case-transition',auditId);return result;
   });
  }
+ // Scoped follow-up queue. Reuses the existing task records and pipeline grant.
+ async function reviewTaskQueue(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['organisationId','channel','admissionCaseId','kind','limit','after','taskState'])&&input.kind==='task-queue'&&input.admissionCaseId===null&&uuid(input.organisationId)&&channelOk(input.channel)&&['scheduled','completed'].includes(input.taskState)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await pipelineContext(tx,t,input);
+   const validTask=(v,id)=>v?.taskId===id&&crmScope(v,a,input)&&v.state===input.taskState&&uuid(v.admissionCaseId)&&uuid(v.assignmentId)&&uuid(v.counsellorId)&&revision(v.revision)&&v.communicationSent===false&&taskTypes.includes(v.taskType)&&Number.isFinite(v.dueAt?.toMillis?.())&&(v.state==='scheduled'?v.outcome===null&&v.completedAt===null:taskOutcomes.includes(v.outcome)&&Number.isFinite(v.completedAt?.toMillis?.()));
+   let q=db.collection(crmTasks).where('scopeKey','==',scopeKey).where('state','==',input.taskState).orderBy('dueAt').orderBy('__name__');
+   if(input.after){const v=await get(tx,crmTasks,input.after);need(validTask(v,input.after));await pipelineCase(tx,a,input,v.admissionCaseId);q=q.startAfter(v.dueAt,ref(crmTasks,input.after));}
+   const page=await tx.get(q.limit(input.limit+1)),records=[];
+   for(const row of page.docs.slice(0,input.limit)){
+    const v=row.data();need(validTask(v,row.id));
+    const w=await pipelineWorkflow(tx,a,input,v.admissionCaseId);
+    if(v.state==='scheduled')need(w.assignmentId===v.assignmentId&&w.counsellorId===v.counsellorId&&w.openTaskCount>0&&['assigned','counselling-review','follow-up-review'].includes(w.stage));
+    records.push({taskId:v.taskId,admissionCaseId:v.admissionCaseId,counsellorId:v.counsellorId,taskType:v.taskType,state:v.state,revision:v.revision,dueAt:v.dueAt.toDate().toISOString(),completedAt:v.completedAt?.toDate().toISOString()??null,outcome:v.outcome,communicationSent:false});
+   }
+   return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,countsArePageOnly:true,productionAuthorized:false};
+  },{readOnly:true});
+ }
  async function pipelineOverview(token,input){
+  if(Object.getOwnPropertyDescriptor(input??{},'kind')?.value==='task-queue')return reviewTaskQueue(token,input);
   const t=await tokenClaims(token);need(exact(input,['organisationId','channel','admissionCaseId','kind','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&['roster','tasks','assignments','transitions'].includes(input.kind)&&(input.kind==='roster'?input.admissionCaseId===null:uuid(input.admissionCaseId))&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
    const {a,p,scopeKey}=await pipelineContext(tx,t,input),w=input.kind==='roster'?null:await pipelineWorkflow(tx,a,input,input.admissionCaseId);

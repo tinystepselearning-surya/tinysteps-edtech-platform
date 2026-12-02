@@ -70,7 +70,11 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await choose('taskType','counselling-review');await fill('dueAt',local);await click('Schedule task');
   const ac=(await svc.crmBoardPage(fixture.idToken,{...s,limit:10,after:null})).records[0];
   const t=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'tasks',admissionCaseId:ac.admissionCaseId,limit:10,after:null})).records[0];
-  await choose('outcome-'+t.taskId,'sample-completed');await click('Complete review task');await click('Move to recommendation review');
+  await nav('tasks','Counsellor & tasks');await wait('followupRows','counselling review');await wait('followupNote','1 tasks on this page');
+  await p.locator('#followupRows button').first().click();await wait('history','Task history');
+  await choose('outcome-'+t.taskId,'sample-completed');await click('Complete review task');await wait('followupRows','No tasks');
+  await choose('taskQueueState','completed');await wait('followupRows','Completed');await wait('followupNote','1 completed tasks');
+  await p.locator('#followupRows button').first().click();await wait('history','Task history');await click('Move to recommendation review');
   const pr=await svc.createAcademicDraft(fixture.idToken,cmd({kind:'programme',name:'Sample Programme CRM',programmeDraftId:null}));
   const co=await svc.createAcademicDraft(fixture.idToken,cmd({kind:'course',name:'Sample Course CRM',programmeDraftId:pr.draftId}));
   const plan=(kind,data)=>svc.createPlanningDraft(fixture.idToken,cmd({kind,data}));
