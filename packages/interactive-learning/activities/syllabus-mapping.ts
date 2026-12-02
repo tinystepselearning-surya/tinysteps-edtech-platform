@@ -2,11 +2,11 @@ import type {ExamLab,Programme} from './exam-practice.ts';
 import {biologyMapping,neetBiologySource} from './neet-biology-mapping.ts';
 export type SyllabusPathway=Programme|'NEET UG';
 export type SyllabusSubject='Mathematics'|'Physics'|'Chemistry'|'Biology';
-type Source={year:number;authority:string;url:string;status:'mapped'|'review-pending'|'source-unverified';note:string};
+type Source={year:number;authority:string;url:string;status:'mapped'|'review-pending'|'source-unverified'|'mirror-reviewed';note:string;portal?:string};
 export const syllabusSources:Record<SyllabusPathway,Source>={
  'JEE Main':{year:2027,authority:'NTA',url:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf',status:'mapped',note:'Paper 1, 2027. Topic links are limited to the existing laboratory scope.'},
  'JEE Advanced':{year:2026,authority:'Joint Entrance Examination (Advanced)',url:'https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf',status:'mapped',note:'2026 reference only; 2027 syllabus page still coming soon at the 2026-12-02 check. Topic links cover existing lab scope.'},
- 'TG EAPCET':{year:2026,authority:'JNTUH / TGCHE',url:'https://eapcet.tgche.ac.in/',status:'source-unverified',note:'Official portal could not be retrieved. Engineering syllabus document verification and topic mapping pending.'},
+ 'TG EAPCET':{year:2026,authority:'JNTUH / TGCHE',url:'https://static.collegedekho.com/media/uploads/2026/02/19/syllabus-e.pdf',portal:'https://eapcet.tgche.ac.in/',status:'mirror-reviewed',note:'Provisional 2026 engineering mapping from a reviewed third-party PDF copy; official portal retrieval and 2027 verification pending.'},
  'AP EAPCET':{year:2026,authority:'JNTUK / APSCHE',url:'https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf',status:'mapped',note:'2026 engineering reference only; 2027 verification pending. Topic links cover existing lab scope.'},
  'NEET UG':{year:neetBiologySource.year,authority:neetBiologySource.authority,url:neetBiologySource.url,status:'mapped',note:'2026 reference. 2027 syllabus not verified.'}
 };
@@ -23,10 +23,14 @@ function referenceLinks(index:1|3):Partial<Record<ExamLab,TopicLink>>{
 }
 export const advancedTopicLinks=referenceLinks(1);
 export const apEngineeringTopicLinks=referenceLinks(3);
+// Independently transcribed topic associations from the reviewed 2026 TG engineering copy.
+const tgReferenceRows:readonly (readonly [ExamLab,string,number])[]=[["math","Unit 1 — Algebra",1],["vectors","Unit 3 — Vector algebra",2],["trigonometry","Unit 2 — Trigonometry",2],["straight-lines","Unit 5 — Coordinate geometry",3],["circles","Unit 5 — Coordinate geometry",3],["conics","Unit 5 — Coordinate geometry",3],["functions","Unit 1 — Algebra",1],["limits","Unit 6 — Calculus",3],["differentiation","Unit 6 — Calculus",3],["integration","Unit 6 — Calculus",4],["complex","Unit 1 — Algebra",1],["physics","Chapter 4 — Motion in a plane",5],["friction","Chapter 5 — Laws of motion",5],["energy","Chapter 6 — Work, energy and power",6],["collision","Chapter 6 — Work, energy and power",6],["circuit","Chapter 20 — Current electricity",8],["circular-motion","Chapter 4 — Motion in a plane",5],["gravitation","Chapter 9 — Gravitation",6],["rotation","Chapter 7 — Systems of particles and rotational motion",6],["pendulum","Chapter 8 — Oscillations",6],["shm","Chapter 8 — Oscillations",6],["waves","Chapter 15 — Waves",7],["ray-optics","Chapter 16 — Ray optics and optical instruments",7],["electrostatics","Chapter 18 — Electric charges and fields",8],["magnetic-motion","Chapter 21 — Moving charges and magnetism",9],["capacitors","Chapter 19 — Electrostatic potential and capacitance",8],["chemistry","Unit 15 — Solutions",15],["atom-builder","Unit 1 — Atomic structure",11],["electron-orbitals","Unit 1 — Atomic structure",11],["periodic-properties","Unit 2 — Classification and periodicity",11],["chemical-bonding","Unit 3 — Chemical bonding and molecular structure",11],["molecular-geometry","Unit 3 — Chemical bonding and molecular structure",11],["chemical-equilibrium","Unit 7 — Chemical equilibrium and acids-bases",13],["acid-base","Unit 7 — Chemical equilibrium and acids-bases",13],["chemical-kinetics","Unit 16 — Electrochemistry and chemical kinetics",16],["electrochemistry","Unit 16 — Electrochemistry and chemical kinetics",15],["thermodynamics","Unit 6 — Thermodynamics",12]];
+export const tgEngineeringTopicLinks:Partial<Record<ExamLab,TopicLink>>=Object.fromEntries(tgReferenceRows.map(([lab,unit,pdfPage])=>{const base=engineeringTopicLinks[lab];if(!base)throw new Error('Missing engineering lab '+lab);return [lab,{...base,unit,pdfPage}];}));
 export function syllabusMapping(pathway:SyllabusPathway,lab:ExamLab):TopicLink|undefined{
  if(pathway==='NEET UG'){const bio=biologyMapping(lab);if(bio)return {...bio,subject:'Biology'};const link=engineeringTopicLinks[lab];return link&&link.subject!=='Mathematics'?link:undefined;}
  if(pathway==='JEE Advanced')return advancedTopicLinks[lab];
  if(pathway==='AP EAPCET')return apEngineeringTopicLinks[lab];
+ if(pathway==='TG EAPCET')return tgEngineeringTopicLinks[lab];
  return pathway==='JEE Main'?engineeringTopicLinks[lab]:undefined;
 }
 // These counts track unit-level representation by a lab, not the fraction of exam content taught.
@@ -38,10 +42,10 @@ export function syllabusUnitGaps(pathway:SyllabusPathway,labIds:readonly ExamLab
 
 // These are distinct primary heading associations, not syllabus completion percentages.
 export function syllabusHeadingRepresentation(pathway:SyllabusPathway,labIds:readonly ExamLab[]){
- if(pathway!=='JEE Advanced'&&pathway!=='AP EAPCET')return undefined;
+ if(pathway!=='JEE Advanced'&&pathway!=='AP EAPCET'&&pathway!=='TG EAPCET')return undefined;
  return (['Mathematics','Physics','Chemistry'] as const).map(subject=>{
   const links=labIds.map(id=>syllabusMapping(pathway,id)).filter(m=>m?.subject===subject&&m.status==='topic-linked');
-  const headings=[...new Set(links.map(m=>pathway==='AP EAPCET'?m!.unit.split(' — ')[0]:m!.unit))];
+  const headings=[...new Set(links.map(m=>pathway!=='JEE Advanced'?m!.unit.split(' — ')[0]:m!.unit))];
   return {subject,represented:headings};
  });
 }
