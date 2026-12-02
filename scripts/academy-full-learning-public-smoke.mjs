@@ -118,11 +118,25 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
     }
    }
    const direct=stemGroups[1].rows[0];
-   await page.goto(origin+stemPath+direct.href);
+   await page.goto(origin+'/');
+   const directResponse=await page.goto(origin+stemPath+direct.href);assert.equal(directResponse.status(),200);
    await page.locator('article.stem-lesson').getByRole('heading',{name:direct.title,exact:true}).waitFor();
    assert.equal(await page.getByLabel('Class',{exact:true}).inputValue(),'7');
-   // Invalid links must not expose unavailable classes or throw.
-   await page.goto(origin+stemPath+'#stem-lesson=not-a-real-lesson');
+   assert.equal(await page.getByLabel('Lesson view',{exact:true}).inputValue(),direct.lessonId);
+   const earlier=stemGroups[0].rows[0];
+   await stem.locator('[data-r04-question="'+earlier.id+'"] a').click();
+   await page.locator('article.stem-lesson').getByRole('heading',{name:earlier.title,exact:true}).waitFor();
+   await page.goBack();
+   await page.locator('article.stem-lesson').getByRole('heading',{name:direct.title,exact:true}).waitFor();
+   await page.goForward();
+   await page.locator('article.stem-lesson').getByRole('heading',{name:earlier.title,exact:true}).waitFor();
+   // Unknown fragments on an already mounted workspace must preserve the current lesson.
+   await page.evaluate(()=>{location.hash='#stem-lesson=not-a-real-lesson';});
+   await page.waitForURL(origin+stemPath+'#stem-lesson=not-a-real-lesson');
+   assert.equal(await page.getByLabel('Lesson view',{exact:true}).inputValue(),earlier.lessonId);
+   // A fresh unknown-fragment entry retains the normal class-six default.
+   await page.goto(origin+'/');
+   const invalidResponse=await page.goto(origin+stemPath+'#stem-lesson=not-a-real-lesson');assert.equal(invalidResponse.status(),200);
    await page.getByLabel('Class',{exact:true}).waitFor();
    assert.equal(await page.getByLabel('Class',{exact:true}).inputValue(),'6');
    // All six shared-header programme switches plus back/forward and JEE internal home transition.
