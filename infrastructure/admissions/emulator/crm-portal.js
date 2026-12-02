@@ -36,39 +36,110 @@ function details(record){$('details').replaceChildren();$('ids').replaceChildren
 function renderRows(){const e=$('rows');e.replaceChildren();for(const x of rows){const b=button(e,titleOf(x),()=>pick(x));el('small',label(x.stage??x.state)+' · revision '+x.revision,b);if(['leads','intake'].includes(tab)&&Number.isSafeInteger(x.inquiryCount)&&x.inquiryCount>0)el('small',x.inquiryCount===1?'1 enquiry':x.inquiryCount+' enquiries · Repeat enquiry',b);b.setAttribute('aria-pressed',String(idOf(selected)===idOf(x)));}if(!rows.length)e.textContent='No records on this page.';if(tab==='board'){const b=$('board');b.hidden=false;b.className='crm-board';b.replaceChildren();for(const stage of stages){const lane=el('section',null,b,'crm-lane'),items=rows.filter(x=>x.stage===stage);el('h3',label(stage)+' · '+items.length,lane);if(!items.length)el('p','No cases on this page',lane);for(const x of items){const card=button(lane,titleOf(x),()=>pick(x));el('small',x.openTaskCount+' pending review tasks',card);}}}}
 async function page(path,extra,at=null){return api(path,{...base(),...extra,limit:10,after:at});}
 // A bounded snapshot only. The decorative canvas never reads or mutates data.
-let opsFrame=null,opsPaused=false,opsSnapshot=null;
+let opsFrame=null,opsPaused=false,opsSnapshot=null,opsLastFrame=0;
 const opsMedia=matchMedia('(prefers-reduced-motion: reduce)');
 function stopOpsMotion(){if(opsFrame!==null)cancelAnimationFrame(opsFrame);opsFrame=null;}
-function clearOperationsCentre(){stopOpsMotion();opsSnapshot=null;$('operationsCentre').hidden=true;for(const id of ['opsMetrics','opsNodes','opsAttention','opsStages'])$(id).replaceChildren();$('opsScope').textContent='';$('opsFreshness').textContent='';const c=$('opsCanvas').getContext('2d');c?.clearRect(0,0,960,260);}
+function clearOperationsCentre(){stopOpsMotion();opsSnapshot=null;$('operationsCentre').hidden=true;for(const id of ['opsMetrics','opsNodes','opsAttention','opsStages','opsActivity','opsSignals','opsComparison','opsCompareScope'])$(id).replaceChildren();$('opsScope').textContent='';$('opsFreshness').textContent='';$('opsCompareNote').textContent='Select another authorised scope. Comparison reads are on demand.';$('opsCompare').disabled=true;$('opsTasks').disabled=true;$('opsActivityKind').value='all';const c=$('opsCanvas').getContext('2d');c?.clearRect(0,0,960,400);}
 function paintOpsMotion(){
  stopOpsMotion();const b=$('opsMotion');b.disabled=opsMedia.matches;b.textContent=opsMedia.matches?'Reduced motion enabled':opsPaused?'Play animation':'Pause animation';b.setAttribute('aria-pressed',String(opsPaused||opsMedia.matches));
  if(!opsSnapshot||$('operationsCentre').hidden)return;
  const canvas=$('opsCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
  const draw=t=>{
-  ctx.clearRect(0,0,960,260);ctx.fillStyle='#112940';ctx.fillRect(0,0,960,260);
-  ctx.fillStyle='#28445b';for(let x=24;x<960;x+=32)for(let y=20;y<260;y+=32){ctx.beginPath();ctx.arc(x,y,1.15,0,Math.PI*2);ctx.fill();}
-  const nodes=[[100,130],[350,130],[610,130],[860,130]],colours=['#72cfe6','#a6d9bb','#f2c789','#b7b3ef'];
-  for(let i=0;i<3;i++){const [x,y]=nodes[i],[nx]=nodes[i+1];ctx.strokeStyle='#6a8ca5';ctx.lineWidth=2;ctx.setLineDash([5,8]);ctx.beginPath();ctx.moveTo(x+45,y);ctx.lineTo(nx-45,y);ctx.stroke();ctx.setLineDash([]);const f=opsPaused||opsMedia.matches?.5:((t/2200+i*.31)%1);ctx.fillStyle=colours[i];ctx.beginPath();ctx.arc(x+45+(nx-x-90)*f,y,6,0,Math.PI*2);ctx.fill();}
-  for(let i=0;i<nodes.length;i++){const [x,y]=nodes[i];ctx.fillStyle='#1e3b55';ctx.strokeStyle=colours[i];ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,43,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle=colours[i];ctx.lineWidth=4;ctx.lineCap='round';
-   if(i===0){ctx.strokeRect(x-17,y-13,34,26);ctx.beginPath();ctx.moveTo(x-17,y-13);ctx.lineTo(x,y+1);ctx.lineTo(x+17,y-13);ctx.stroke();}
-   else if(i===1){ctx.beginPath();ctx.arc(x,y-12,9,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(x,y+14,16,Math.PI,2*Math.PI);ctx.stroke();}
-   else if(i===2){ctx.strokeRect(x-16,y-18,32,36);for(const offset of [-8,2,12]){ctx.beginPath();ctx.moveTo(x-7,y+offset);ctx.lineTo(x+8,y+offset);ctx.stroke();}}
-   else{ctx.strokeRect(x-17,y-18,34,36);ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x-2,y+7);ctx.lineTo(x+11,y-8);ctx.stroke();}
+  const animate=!opsPaused&&!opsMedia.matches&&!document.hidden;
+  if(!animate||t===0||t-opsLastFrame>=33){
+   opsLastFrame=t;ctx.clearRect(0,0,960,400);ctx.fillStyle='#112940';ctx.fillRect(0,0,960,400);
+   ctx.fillStyle='#28445b';for(let x=24;x<960;x+=32)for(let y=20;y<400;y+=32){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}
+   const centres=[120,360,600,840],colours=['#72cfe6','#a6d9bb','#f2c789','#b7b3ef'],names=['ENQUIRY DESK','COUNSELLING','FOLLOW-UP DESK','APPLICATIONS'];
+   const s=opsSnapshot,counts=[s.lead?s.lead.records.filter(x=>x.state==='received').length:null,s.board?s.board.records.filter(x=>x.stage!=='closed-review').length:null,s.tasks?s.tasks.records.length:null,null];
+   ctx.font='600 16px system-ui';ctx.textAlign='center';
+   for(let i=0;i<4;i++){
+    const x=centres[i],colour=colours[i],count=counts[i],y=155;
+    ctx.fillStyle='#18374f';ctx.fillRect(x-99,38,198,272);ctx.strokeStyle='#36546d';ctx.lineWidth=1;ctx.strokeRect(x-99,38,198,272);
+    ctx.fillStyle=colour;ctx.fillText(names[i],x,65);
+    ctx.fillStyle='#e2edf5';ctx.font='600 28px system-ui';ctx.fillText(count===null?'—':String(count),x,103);ctx.font='13px system-ui';ctx.fillStyle='#b6c8d9';ctx.fillText(i===3?'Open readiness review':count===null?'Permission held':'Loaded page',x,123);
+    // Stylised human role, not a real staff presence indicator.
+    const bob=animate?Math.sin(t/550+i)*2:0;
+    ctx.fillStyle='#264963';ctx.fillRect(x-66,y+50,132,40);ctx.fillStyle='#53758b';ctx.fillRect(x-56,y+45,112,7);
+    ctx.fillStyle='#102b40';ctx.fillRect(x+18,y+9,45,33);ctx.strokeStyle=colour;ctx.strokeRect(x+18,y+9,45,33);
+    ctx.fillStyle=colour;ctx.fillRect(x+24,y+18,22,3);ctx.fillRect(x+24,y+26,30,3);
+    ctx.fillStyle=colour;ctx.beginPath();ctx.arc(x-18,y+bob,13,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#426785';ctx.beginPath();ctx.arc(x-18,y+42+bob,24,Math.PI,2*Math.PI);ctx.fill();ctx.fillRect(x-42,y+36+bob,48,12);
+    ctx.strokeStyle=colour;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x-18,y+bob,17,Math.PI,2*Math.PI);ctx.stroke();
+    ctx.strokeStyle='#9ab4ca';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-12,y+29+bob);ctx.lineTo(x+12,y+39);ctx.stroke();
+    ctx.fillStyle='#b6c8d9';ctx.font='13px system-ui';ctx.fillText(['Qualification queue','Case ownership','Scheduled reviews','Draft and eligibility'][i],x,278);
+    ctx.font='600 16px system-ui';
+   }
+   ctx.strokeStyle='#6a8ca5';ctx.lineWidth=2;ctx.setLineDash([5,8]);ctx.beginPath();ctx.moveTo(120,348);ctx.lineTo(840,348);ctx.stroke();ctx.setLineDash([]);
+   for(let i=0;i<3;i++){const f=animate?((t/3000+i*.31)%1):.5,x=centres[i]+240*f;ctx.fillStyle=colours[i];ctx.fillRect(x-10,339,20,18);ctx.strokeStyle='#112940';ctx.beginPath();ctx.moveTo(x-10,339);ctx.lineTo(x,348);ctx.lineTo(x+10,339);ctx.stroke();}
+   ctx.fillStyle='#b6c8d9';ctx.font='13px system-ui';ctx.fillText('ILLUSTRATIVE WORKFLOW MOVEMENT · NOT A LIVE EVENT FEED',480,384);
   }
-  if(!opsPaused&&!opsMedia.matches&&!document.hidden&&tab==='overview'&&opsSnapshot&&!$('operationsCentre').hidden)opsFrame=requestAnimationFrame(draw);else opsFrame=null;
+  if(animate&&tab==='overview'&&opsSnapshot&&!$('operationsCentre').hidden)opsFrame=requestAnimationFrame(draw);else opsFrame=null;
  };
  draw(0);
+}
+function opsSummary(s,now){
+ const l=s.lead?.records??[],b=s.board?.records??[],t=s.tasks?.records??[];
+ return {waiting:s.lead?l.filter(x=>x.state==='received').length:null,repeat:s.lead?l.filter(x=>x.inquiryCount>1).length:null,active:s.board?b.filter(x=>x.stage!=='closed-review').length:null,unassigned:s.board?b.filter(x=>x.stage==='unassigned').length:null,needsAction:s.board?b.filter(x=>['assigned','counselling-review','follow-up-review'].includes(x.stage)&&x.openTaskCount===0).length:null,overdue:s.tasks?t.filter(x=>Date.parse(x.dueAt)<now).length:null,scheduled:s.tasks?t.length:null};
+}
+async function readOpsSnapshot(s){
+ const input={organisationId:s.organisationId,channel:s.channel,limit:10,after:null},startedAt=Date.now();
+ const read=async(k,path,extra)=>{
+  const revision=s[k+'Revision']??null;if(revision===null)return null;
+  const r=await api(path,{...input,...extra});
+  if(r.productionAuthorized!==false||r.grantRevision!==revision||!Array.isArray(r.records)||r.records.length>10){clear();throw Error('Review permissions changed. Refresh scope.');}
+  return r;
+ };
+ const lead=await read('acquisition','crm-list',{kind:'lead',leadId:null}),board=await read('pipeline','crm-board',{}),tasks=await read('pipeline','crm-pipeline',{kind:'task-queue',admissionCaseId:null,taskState:'scheduled'});
+ return {lead,board,tasks,startedAt,readAt:Date.now(),scopeKey:scopeKey(s),name:s.name,channel:s.channel};
+}
+function renderOpsActivity(){
+ const e=$('opsActivity');e.replaceChildren();if(!opsSnapshot)return;
+ const s=opsSnapshot,kind=$('opsActivityKind').value,leads=s.lead?.records??[],tasks=s.tasks?.records??[];
+ const open=async next=>{await refreshContext();await show(next);};
+ if(kind!=='tasks'){
+  el('h4','Recorded enquiries',e);
+  if(!s.lead)el('p','Acquisition permission held.',e,'note');
+  else if(!leads.length)el('p','No enquiries on loaded lead page.',e,'note');
+  else for(const r of [...leads].sort((a,b)=>Date.parse(b.lastInquiryAt)-Date.parse(a.lastInquiryAt)||a.leadId.localeCompare(b.leadId))){
+   const n=button(e,String(r.interestTrack).toUpperCase()+' · '+label(r.state),()=>open('leads'));el('small','Last recorded enquiry '+indiaDate(Date.parse(r.lastInquiryAt))+' IST · '+r.inquiryCount+' enquiries · Lead '+r.leadId.slice(0,8),n);
+  }
+ }
+ if(kind!=='enquiries'){
+  el('h4','Scheduled follow-ups',e);
+  if(!s.tasks)el('p','Pipeline permission held.',e,'note');
+  else if(!tasks.length)el('p','No scheduled tasks on loaded task page.',e,'note');
+  else for(const r of [...tasks].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt)||a.taskId.localeCompare(b.taskId))){
+   const n=button(e,label(r.taskType)+' · '+(Date.parse(r.dueAt)<s.readAt?'Overdue at snapshot':'Scheduled'),()=>open('tasks'));el('small','Due '+indiaDate(Date.parse(r.dueAt))+' IST · Case '+r.admissionCaseId.slice(0,8),n);
+  }
+ }
+}
+function renderOpsSignals(){
+ const e=$('opsSignals');e.replaceChildren();if(!opsSnapshot)return;const x=opsSummary(opsSnapshot,opsSnapshot.readAt);
+ for(const [name,n,description] of [['Qualification backlog',x.waiting,'Review received leads before opening cases.'],['Repeat enquiry review',x.repeat,'Inspect existing enquiry history before creating a new lead.'],['Assignment backlog',x.unassigned,'Review unassigned cases on the loaded page.'],['Next action missing',x.needsAction,'Review active counselling-stage cases without an open task.'],['Overdue follow-up',x.overdue,'Prioritise scheduled tasks past their due time.']]){
+  const item=el('div',null,e,'ops-signal');el('strong',name+' · '+(n===null?'Held':String(n)),item);el('span',n===null?'Permission held.':n===0?'No matching records on this page.':description,item);
+ }
+}
+async function compareOps(){
+ const chosen=$('opsCompareScope').value,target=context?.scopes.find(s=>scopeKey(s)===chosen),current=opsSnapshot,e=$('opsComparison');e.replaceChildren();
+ if(!current||!scope()||current.scopeKey!==scopeKey(scope())||!target||chosen===current.scopeKey)throw Error('Choose a different authorised comparison scope.');
+ $('opsCompareNote').textContent='Reading selected comparison scope…';
+ try{
+  const other=await readOpsSnapshot(target);
+  if(!opsSnapshot||opsSnapshot!==current||tab!=='overview'||scopeKey(scope())!==current.scopeKey)throw Error('Scope changed. Refresh snapshot.');
+  for(const s of [current,other]){const card=el('div',null,e,'ops-compare-card'),x=opsSummary(s,s.readAt);el('h4',s.name+' · '+label(s.channel),card);el('p','Snapshot '+indiaDate(s.readAt)+' IST',card,'note');const dl=el('dl',null,card);
+   for(const [name,n] of [['Awaiting qualification',x.waiting],['Repeat leads',x.repeat],['Active cases',x.active],['Unassigned cases',x.unassigned],['Cases without next task',x.needsAction],['Overdue follow-ups',x.overdue],['Scheduled tasks',x.scheduled]]){el('dt',name,dl);el('dd',n===null?'Held':String(n),dl);}
+   el('p','Loaded leads / cases / tasks: '+[s.lead,s.board,s.tasks].map(r=>r?r.records.length+(r.nextCursor?'+':''):'Held').join(' / '),card,'note');
+  }
+  $('opsCompareNote').textContent='Separate bounded snapshots. A plus sign indicates further pages; no comparative ranking.';
+ }catch(err){e.replaceChildren();$('opsCompareNote').textContent='Comparison unavailable. Refresh scope.';throw err;}
 }
 async function loadOperationsCentre(){
  $('recordWorkspace').hidden=true;
  if(!scope()){ $('operationsCentre').hidden=false;$('opsScope').textContent='Choose an authorised scope.';return;}
- const lead=rev('acquisition')===null?null:await page('crm-list',{kind:'lead',leadId:null});
- const board=rev('pipeline')===null?null:await page('crm-board',{});
- const tasks=rev('pipeline')===null?null:await page('crm-pipeline',{kind:'task-queue',admissionCaseId:null,taskState:'scheduled'});
- for(const [result,k] of [[lead,'acquisition'],[board,'pipeline'],[tasks,'pipeline']])if(result&&(result.productionAuthorized!==false||result.grantRevision!==rev(k)||!Array.isArray(result.records)||result.records.length>10)){clear();throw Error('Review permissions changed. Refresh scope.');}
+ const snapshot=await readOpsSnapshot(scope()),{lead,board,tasks}=snapshot;
  const l=lead?.records??[],b=board?.records??[],t=tasks?.records??[],now=Date.now(),today=indiaDay(now);
  const waiting=l.filter(x=>x.state==='received').length,ready=l.filter(x=>x.state==='review-ready').length,repeat=l.filter(x=>x.inquiryCount>1).length,unassigned=b.filter(x=>x.stage==='unassigned').length,active=b.filter(x=>x.stage!=='closed-review').length,overdue=t.filter(x=>Date.parse(x.dueAt)<now).length,dueToday=t.filter(x=>Date.parse(x.dueAt)>=now&&indiaDay(Date.parse(x.dueAt))===today).length;
- opsSnapshot={lead,board,tasks};$('opsScope').textContent=scope().name+' · '+label(scope().channel);$('opsFreshness').textContent='Read '+indiaDate(now)+' IST · first '+(lead?l.length:'held')+' leads / '+(board?b.length:'held')+' cases / '+(tasks?t.length:'held')+' tasks'+([lead,board,tasks].some(x=>x?.nextCursor)?' · More records exist.':'');
+ opsSnapshot=snapshot;$('opsScope').textContent=scope().name+' · '+label(scope().channel);$('opsFreshness').textContent='Read '+indiaDate(now)+' IST · first '+(lead?l.length:'held')+' leads / '+(board?b.length:'held')+' cases / '+(tasks?t.length:'held')+' tasks'+([lead,board,tasks].some(x=>x?.nextCursor)?' · More records exist.':'');
  const metric=(title,value,description,tone)=>{const m=el('div',null,$('opsMetrics'),'ops-metric');if(tone)m.dataset.tone=tone;el('span',title,m);el('strong',value===null?'Held':String(value),m);el('small',description,m);};
  metric('Awaiting qualification',lead?waiting:null,'First lead page');metric('Active cases',board?active:null,'First case page');metric('Unassigned',board?unassigned:null,'First case page','attention');metric('Overdue follow-ups',tasks?overdue:null,'First scheduled-task page','attention');
  const open=async next=>{await refreshContext();await show(next);};
@@ -76,7 +147,7 @@ async function loadOperationsCentre(){
  for(const [next,title,description,allowed] of [['leads','Review incoming enquiries',waiting+' awaiting · '+ready+' ready · '+repeat+' repeats',!!lead],['board','Allocate cases',unassigned+' unassigned on this page',!!board],['tasks','Prioritise follow-ups',overdue+' overdue · '+dueToday+' due today on this page',!!tasks],['readiness','Inspect application readiness','Current recommendation and held draft review',rev('guidance')!==null]]){const n=button($('opsAttention'),title,()=>open(next));el('small',allowed?description:'Permission held',n);n.disabled=!allowed;}
  if(board)for(const stage of stages){const row=el('div',null,$('opsStages'),'ops-stage'),n=b.filter(x=>x.stage===stage).length;el('span',label(stage),row);el('strong',String(n),row);const bar=el('progress',null,row);bar.max=Math.max(1,b.length);bar.value=n;bar.setAttribute('aria-label',label(stage)+' '+n+' of '+b.length+' loaded cases');}
  else el('p','Pipeline permission held.',$('opsStages'),'note');
- $('opsTasks').disabled=rev('pipeline')===null;$('operationsCentre').hidden=false;paintOpsMotion();
+ $('opsTasks').disabled=rev('pipeline')===null;renderOpsActivity();renderOpsSignals();options($('opsCompareScope'),context.scopes.filter(s=>scopeKey(s)!==snapshot.scopeKey),scopeKey,s=>s.name+' · '+label(s.channel),'Choose comparison scope');$('opsCompare').disabled=true;$('operationsCentre').hidden=false;paintOpsMotion();
 }
 async function loadAllocationRoster(at=null){
  const p=await page('crm-pipeline',{kind:'roster',admissionCaseId:null},at);
@@ -210,6 +281,9 @@ on('signin',async()=>{try{const v=await api('login',{email:val('email').toLowerC
 on('retryPending',executePending);
 $('opsMotion').addEventListener('click',()=>{opsPaused=!opsPaused;paintOpsMotion();});opsMedia.addEventListener('change',paintOpsMotion);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOpsMotion();else paintOpsMotion();});
 on('opsTasks',async()=>{await refreshContext();await show('tasks');});
+$('opsActivityKind').addEventListener('change',()=>task(renderOpsActivity));
+$('opsCompareScope').addEventListener('change',()=>task(()=>{$('opsComparison').replaceChildren();$('opsCompareNote').textContent='Load the selected comparison snapshot.';$('opsCompare').disabled=!$('opsCompareScope').value;}));
+on('opsCompare',compareOps);
 on('logout',()=>{token=null;context=null;pending=null;resetLeadFilters();clear();paintRecovery();$('scope').replaceChildren();$('email').value=$('password').value='';$('workspace').hidden=true;$('login').hidden=false;status('Signed out locally.');});
 on('refresh',async()=>{await refreshContext();await show(tab);status('Current review permissions refreshed.');});
 for(const id of ['leadState','leadInterest'])$(id).addEventListener('change',()=>task(()=>load(null)));
