@@ -1,20 +1,51 @@
 name: EDX verification (no deployment)
 on:
+  workflow_call:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, dev/edx-02-foundation, dev/edx-03-04-master-data]
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      verified_checkout: ${{ steps.source_identity.outputs.checkout }}
+      verified_tree: ${{ steps.source_identity.outputs.tree }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
+      - name: Capture actual source checkout and tree for merge evidence
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'checkout=%s\ntree=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - name: Academic inventory and quality gap audit
         run: npm run audit:academy-academic
@@ -130,3 +161,42 @@ jobs:
             release-evidence/academy-public-seo-audit.json
             release-evidence/academy-public-visuals/
           if-no-files-found: ignore
+  merge-evidence:
+    name: EDX applicable CI merge gate
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' }}
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify CI merge, recovery and coverage contracts
+        run: node --test .github/ci/merge-gate.test.mjs .github/ci/merge-gate-wait.test.mjs .github/ci/prepare-recovery.test.mjs .github/ci/recover-pr-ci.test.mjs .github/ci/concurrency-policy.test.mjs
+      - name: Require successful applicable exact-head PR workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_HEAD: ${{ github.event.pull_request.head.sha }}
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+          CI_PR_NUMBER: ${{ github.event.pull_request.number }}
+          CI_VERIFY_RESULT: ${{ needs.verify.result }}
+          CI_VERIFY_CHECKOUT: ${{ needs.verify.outputs.verified_checkout }}
+          CI_VERIFY_TREE: ${{ needs.verify.outputs.verified_tree }}
+        run: node .github/ci/merge-gate.mjs
+      - name: Preserve merge-check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-merge-gate-${{ github.run_attempt }}
+          path: ci-merge-gate.json
+          if-no-files-found: warn
+          retention-days: 7
