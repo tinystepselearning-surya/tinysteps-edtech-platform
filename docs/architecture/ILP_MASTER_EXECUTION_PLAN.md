@@ -196,3 +196,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 ### ILP03-A / ILP04-A checkpoint — object commands and workspace history (2026-12-02)
 - [Grid interaction and state architecture](ILP03_04_WORKSPACE_STATE.md). Previous Canvas candidate 2e119de npm test/build and unified build/search stages passed at observation; full workflow results pending.
 - Added bounded immutable construction model, placement/rotation/collision and symbolic joints, deterministic history/replay and validated versioned import/export, drag preview and pointer lifecycle adapter, focused tests. No production integration or dependency changes. CI pending; full phase acceptance remains open; no public lab counted.
+
+- ILP03/04 integrated fixture: temporary Vite build with Canvas and DOM controls; Chromium/WebKit desktop/compact pointer, keyboard and touch-button checks, invalid-drop/cancel/history/reset/cleanup, CSP and network guards added to existing unified CI. No public activity or phase acceptance yet. Candidate verification pending.
