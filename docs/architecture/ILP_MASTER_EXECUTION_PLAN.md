@@ -237,3 +237,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 02 verification refinement: separate exam and construction browser evidence and aggregate nonzero exit on either failure, explicit circuit topology paths. No gates relaxed; latest exact SHA pending.
 
 - Exam-first 02B: owner requested graph/scene direct manipulation and real programme differences. Seven existing labs upgraded with SVG handles/actions, subject filtering and 21 distinct draft programme questions. Native precision controls retained. Previous EDX green; latest CI, syllabus mapping, touch and academic review pending. See exam priority ledger. No merge/deploy.
+
+- Exam 02B follow-up: optional precision panel defaults collapsed, named SVG groups expose scene action buttons; toggle regression coverage. Exact candidate CI pending.

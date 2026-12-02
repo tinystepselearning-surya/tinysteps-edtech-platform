@@ -45,6 +45,8 @@ try{
     await press('JEE Main');
     await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
     await press('All subjects');
+    assert.equal(await page.locator('.exam-controls').isVisible(),false);
+    await press('Show precision controls');assert.equal(await page.locator('.exam-controls').isVisible(),true);
     const dragHandle=async(label,dx,dy)=>{
      const handle=page.locator('[data-handle="'+label+'"]');await handle.scrollIntoViewIfNeeded();
      const start=await handle.locator('circle').first().evaluate(el=>{const p=new DOMPoint(Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))).matrixTransform(el.ownerSVGElement.getScreenCTM());return {x:p.x,y:p.y};});
