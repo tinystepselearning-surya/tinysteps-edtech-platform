@@ -265,3 +265,41 @@ html[data-academy-shell] .cf-form-panel .cf-choice-button input:checked+span{bac
 html[data-academy-shell] .cf-form-panel .cf-choice-button input:focus-visible+span{outline:3px solid #227fa2;outline-offset:2px}
 html[data-academy-shell] .cf-form-panel:not(:has(input[name=programme]:checked)) .cf-class-choices{display:none}
 @media(max-width:520px){html[data-academy-shell] .cf-form-panel .cf-button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* R19: compact enquiry overlay, based on the Admissions dialog design. */
+html[data-academy-shell] .cf-open-enquiry{border:1px solid transparent;border-radius:9px;min-height:44px;padding:11px 16px;font:inherit;font-weight:750;background:#0c5b68;color:white;cursor:pointer}
+html[data-academy-shell] .cf-hero .cf-open-enquiry{background:#bceae3;color:#10283f}
+html[data-academy-shell] .cf-enquiry-invitation{display:flex;justify-content:center;margin:12px 0}
+html[data-academy-shell] .cf-cta-preview[popover]{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:20px;box-shadow:0 24px 90px #10182e55;inset:0}
+html[data-academy-shell] .cf-cta-preview::backdrop{background:#10182e99;backdrop-filter:blur(2px)}
+html[data-academy-shell] .cf-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html[data-academy-shell] .cf-form-panel .cf-modal-close{width:36px;min-height:36px;padding:0;font-size:23px;flex:none;color:#142e45;background:#e9f1f4}
+html[data-academy-shell] .cf-cta-preview .cf-form-fields{gap:10px;margin:14px 0}
+html[data-academy-shell] .cf-cta-preview .cf-choice-button span{font-size:.86rem;min-height:42px;padding:7px}
+html[data-academy-shell] .cf-cta-preview .cf-note{font-size:.83rem;line-height:1.45}
+html[data-academy-shell] .cf-cta-preview button[type=submit],html[data-academy-shell] .cf-modal-whatsapp{box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:8px;border-radius:9px;padding:11px}
+html[data-academy-shell] .cf-modal-whatsapp{background:#176248;color:white;text-decoration:none;font-weight:700}
+html[data-academy-shell] .cf-course-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+html[data-academy-shell] .cf-course-card{padding:18px;border:1px solid #c9dce3;border-radius:12px;min-width:0;background:#f7fafc}
+html[data-academy-shell] .cf-fee-label{font-weight:800;color:#0c5b68}
+html[data-academy-shell] .cf-lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html[data-academy-shell] .cf-lab-grid article{padding:16px;border:1px solid #c9dce3;border-radius:12px;min-width:0}
+html[data-academy-shell] .cf-motion-control{font-size:.78rem;text-align:right;color:#d1e5ed}
+html[data-academy-shell] .cf-motion-control summary{cursor:pointer}
+html[data-academy-shell] .cf-admissions-art .sr-jee-curve,html[data-academy-shell] .cf-admissions-art .sr-eapcet-arrow{stroke-dasharray:100;animation:cf-admissions-draw 4s ease-in-out infinite}
+html[data-academy-shell] .cf-admissions-art .sr-neet-wave{animation:cf-admissions-wave 3s linear infinite}
+html[data-academy-shell] .cf-motion-control[open]+.cf-admissions-art *{animation-play-state:paused}
+@keyframes cf-admissions-draw{0%{stroke-dashoffset:100}65%,100%{stroke-dashoffset:0}}
+@keyframes cf-admissions-wave{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+@media(prefers-reduced-motion:reduce){html[data-academy-shell] .cf-admissions-art *{animation:none!important}}
+@media(max-width:560px){html[data-academy-shell] .cf-lab-grid{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-cta-preview .cf-form-fields{grid-template-columns:minmax(0,1fr)}html[data-academy-shell] .cf-cta-preview[popover]{padding:16px}}
+
+/* R19 audit: display exactly one contextual draft link, including the unselected hub fallback. */
+html[data-academy-shell] .cf-cta-preview .cf-modal-whatsapp-links .cf-modal-whatsapp{display:none}
+html[data-academy-shell] .cf-cta-preview:not(:has(input[name="programme"]:checked)) .cf-modal-whatsapp[data-wa-programme="generic"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="jee-main"]:checked) .cf-modal-whatsapp[data-wa-programme="jee-main"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="jee-advanced"]:checked) .cf-modal-whatsapp[data-wa-programme="jee-advanced"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="neet-ug"]:checked) .cf-modal-whatsapp[data-wa-programme="neet-ug"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="tg-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="tg-eapcet"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="ap-eapcet"]:checked) .cf-modal-whatsapp[data-wa-programme="ap-eapcet"],
+html[data-academy-shell] .cf-cta-preview:has(input[name="programme"][value="school-stem"]:checked) .cf-modal-whatsapp[data-wa-programme="school-stem"]{display:block}

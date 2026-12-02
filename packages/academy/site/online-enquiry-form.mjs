@@ -1,5 +1,5 @@
 // Isolated review renderer and explicit transport adapter. Not included in public Hosting.
-import {coachingRoutes,renderCoachingGuide} from './online-coaching-routes.mjs';
+import {coachingRoutes,renderCoachingGuide,enquiryHref,academyContact} from './online-coaching-routes.mjs';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const onlineChoices=coachingRoutes.filter(r=>r.id!=='bitsat-preparation');
 const programmeLabels={'jee-main':'JEE Main','jee-advanced':'JEE Advanced','neet-ug':'NEET UG','tg-eapcet':'TG EAPCET','ap-eapcet':'AP EAPCET','school-stem':'School STEM'};
@@ -8,23 +8,34 @@ const radios=(name,choices,selected=null)=>choices.map(([value,label])=>'<label 
 function selectionMarkup(r){
  return '<fieldset class="cf-choice-group"><legend>Choose programme</legend><div class="cf-button-grid">'+radios('programme',onlineChoices.map(x=>[x.id,programmeLabels[x.id]]),r?.id??null)+'</div></fieldset><fieldset class="cf-choice-group cf-class-choices"><legend>Choose current class</legend><div class="cf-button-grid">'+radios('level',levelOptions)+'</div></fieldset>';
 }
-const contactMarkup=disabled=>'<div class="cf-form-fields"><label>Name (adult contact)<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"'+(disabled?' disabled':'')+'></label><label>Mobile / WhatsApp number<input name="mobile" type="tel" autocomplete="tel" required maxlength="32"'+(disabled?' disabled':'')+'></label></div><p class="cf-note">Please provide only adult contact details. If you are under 18, ask a parent or guardian to contact us. We will use these details to respond to this enquiry, not for marketing.</p><label><input type="checkbox" name="callbackRequested" required'+(disabled?' disabled':'')+'> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button>';
+const contactFields=disabled=>'<div class="cf-form-fields"><label>Parent name / adult learner name<input name="adultName" autocomplete="name" required minlength="2" maxlength="80"'+(disabled?' disabled':'')+'></label><label>Parent mobile / WhatsApp number<input name="mobile" type="tel" autocomplete="tel" required maxlength="32"'+(disabled?' disabled':'')+'></label></div>';
+const consentFields=disabled=>'<p class="cf-note">Please provide adult contact details only. We use them to respond to this enquiry, not for marketing.</p><label><input type="checkbox" name="callbackRequested" required'+(disabled?' disabled':'')+'> I agree to be contacted about this enquiry.</label><button type="submit" disabled>Submit enquiry</button>';
 export function renderOnlineEnquiryForm(r,{mode='isolated-review'}={}){
  if(mode!=='isolated-review'||!coachingRoutes.includes(r))throw Error('Public form activation requires a separately approved intake release');
  // Legacy BITSAT guidance is never a public contact form. Test fixtures may render the generic six-choice form with no BITSAT option.
  const selected=onlineChoices.includes(r)?r:null;
- return '<section class="cf-form-panel"><h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p><form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+(selected?.path??'/online-coaching/')+'" method="post"><fieldset disabled><legend>Online enquiry</legend>'+selectionMarkup(selected)+contactMarkup(false)+'</fieldset><p role="status" aria-live="polite"></p></form></section>';
+ return '<section class="cf-form-panel"><h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p><form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+(selected?.path??'/online-coaching/')+'" method="post"><fieldset disabled><legend>Online enquiry</legend>'+contactFields(false)+selectionMarkup(selected)+consentFields(false)+'</fieldset><p role="status" aria-live="polite"></p></form></section>';
 }
 // Public CTA-only review: native selectable radio buttons, no form element,
 // no contact collection, no request, no new script or CSP exception.
+const ctaButton=(label='Enquire now')=>'<button type="button" class="cf-primary cf-open-enquiry" popovertarget="online-enquiry-preview" aria-haspopup="dialog">'+esc(label)+'</button>';
 export function renderOnlineEnquiryCta(r=null){
  if(r!==null&&!onlineChoices.includes(r))throw Error('Unapproved public CTA programme');
- return '<section class="cf-form-panel cf-cta-preview" id="online-enquiry-preview" data-enquiry-funnel="online"><h2>Online coaching enquiry</h2><p class="cf-note">Select your programme and class. Online submission is not available yet; contact us on WhatsApp.</p>'+selectionMarkup(r)+contactMarkup(true)+'</section>';
+ // A native radio selection chooses exactly one prebuilt, programme-specific
+ // draft. No script, personal data, storage, tracking or network request is needed.
+ const generic='https://wa.me/'+academyContact+'?text='+encodeURIComponent('Hello Tiny Steps Academy, please share your online programmes, class schedules and fees.');
+ const waLinks='<div class="cf-modal-whatsapp-links"><a class="cf-whatsapp cf-modal-whatsapp" data-wa-programme="generic" href="'+esc(generic)+'">Continue on WhatsApp</a>'+onlineChoices.map(choice=>'<a class="cf-whatsapp cf-modal-whatsapp" data-wa-programme="'+esc(choice.id)+'" href="'+esc(enquiryHref(choice))+'">Continue on WhatsApp — '+esc(programmeLabels[choice.id])+'</a>').join('')+'</div>';
+ return '<div class="cf-enquiry-invitation">'+ctaButton()+'</div><section popover="auto" role="dialog" aria-labelledby="cf-enquiry-heading" class="cf-form-panel cf-cta-preview" id="online-enquiry-preview" data-enquiry-funnel="online"><div class="cf-modal-heading"><h2 id="cf-enquiry-heading">Online coaching enquiry</h2><button type="button" class="cf-modal-close" popovertarget="online-enquiry-preview" popovertargetaction="hide" aria-label="Close enquiry">×</button></div><p class="cf-note">Online submission is not yet available. Contact us on WhatsApp to enquire now.</p>'+contactFields(true)+selectionMarkup(r)+consentFields(true)+waLinks+'</section>';
 }
 export function composeOnlineEnquiryCta(html,r=null){
  if(typeof html!=='string'||html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA source');
- if(r){const start=html.indexOf('id="online-enquiry"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing contact panel');const at=end+'</section>'.length;return html.slice(0,at)+renderOnlineEnquiryCta(r)+html.slice(at);}
- const start=html.indexOf('id="choose-programme"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing programme hub');const at=end+'</section>'.length;return html.slice(0,at)+renderOnlineEnquiryCta()+html.slice(at);
+ if(r){const start=html.indexOf('id="online-enquiry"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing contact panel');const at=end+'</section>'.length;html=html.slice(0,at)+renderOnlineEnquiryCta(r)+html.slice(at);
+  const anchor='<a href="#online-enquiry" class="cf-primary">Enquire about online coaching</a>';
+  if(!html.includes(anchor))throw Error('Missing hero enquiry CTA');
+  return html.replace(anchor,ctaButton('Enquire about online coaching'));
+ }
+ const start=html.indexOf('id="choose-programme"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing programme hub');const at=end+'</section>'.length;
+ return (html.slice(0,at)+renderOnlineEnquiryCta()+html.slice(at)).replace('<div class="cf-actions">','<div class="cf-actions">'+ctaButton());
 }
 export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.crypto.randomUUID()}={}){
  if(typeof submit!=='function'||!form?.querySelector)throw Error('Verified intake adapter required');
@@ -99,7 +110,7 @@ export function composeHeldAcademyEnquiryForm(html,r){
  if(!markup.includes('<fieldset disabled>')||!markup.includes('type="submit" disabled'))throw Error('Form must remain disabled');
  const after=end+'</section>'.length;
  const preview=renderOnlineEnquiryCta(r);
- if(html.includes(preview))return html.replace(preview,markup);
+ if(html.includes(preview))return html.replace(preview,markup).replace(ctaButton('Enquire about online coaching'),'<a href="#cf-enquiry-form" class="cf-primary">Enquire about online coaching</a>');
  if(html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA preview drift');
  return html.slice(0,after)+markup+html.slice(after);
 }

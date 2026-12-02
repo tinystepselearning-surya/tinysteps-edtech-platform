@@ -105,7 +105,7 @@ try{
  page.on('pageerror',()=>faults.push('browser-error'));
  // Review each full commercial page and embedded form at both sizes before the real persistence journey.
  const checked=[];
- const cta=await page.goto(origin+'/cta-preview/');assert.equal(cta.status(),200);assert.equal(await page.locator('form').count(),0);assert.equal(await page.locator('.cf-class-choices').isVisible(),false);
+ const cta=await page.goto(origin+'/cta-preview/');assert.equal(cta.status(),200);assert.equal(await page.locator('form').count(),0);assert.equal(await page.locator('#online-enquiry-preview').isVisible(),false);await page.getByRole('button',{name:'Enquire now',exact:true}).click();assert.equal(await page.locator('#online-enquiry-preview').isVisible(),true);assert.equal(await page.locator('.cf-class-choices').isVisible(),false);
  for(const id of ['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet','school-stem']){await page.locator('label.cf-choice-button').filter({has:page.locator('input[value='+id+']')}).click();assert.equal(await page.locator('input[name=programme]:checked').inputValue(),id);assert.equal(await page.locator('.cf-class-choices').isVisible(),true);}
  for(const id of ['completed-class-12','class-11','class-12','class-8-10','class-6-7']){await page.locator('label.cf-choice-button').filter({has:page.locator('input[value='+id+']')}).click();assert.equal(await page.locator('input[name=level]:checked').inputValue(),id);}
  for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CTA overflow '+width);}
@@ -144,8 +144,8 @@ try{
  await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- await page.getByLabel('Name (adult contact)').fill('Synthetic Review');
- await page.getByLabel('Mobile / WhatsApp number').fill('9999999999');
+ await page.getByLabel('Parent name / adult learner name').fill('Synthetic Review');
+ await page.getByLabel('Parent mobile / WhatsApp number').fill('9999999999');
  await page.locator('label.cf-choice-button').filter({has:page.locator('input[value=neet-ug]')}).click();
  await page.locator('label.cf-choice-button').filter({has:page.locator('input[value=class-12]')}).click();
  assert.equal(await page.locator('input[name=programme]:checked').inputValue(),'neet-ug');
@@ -158,7 +158,7 @@ try{
  await button.click();await page.getByText('Enquiry received. Reference: '+first.receipt,{exact:true}).waitFor();
  assert.deepEqual(requests,[firstId,firstId]);assert.equal((await ref.get()).data().receipt,first.receipt);
  assert.deepEqual((await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort(),counterBefore);
- assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Name (adult contact)').inputValue(),'');
+ assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Parent name / adult learner name').inputValue(),'');
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
  await page.setViewportSize({width:1440,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
