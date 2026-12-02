@@ -10,8 +10,9 @@ import {agricultureGroups,agriculturePaths,agricultureRoots,agricultureSummary} 
 import {stemPath,stemGroups,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
 import {commercialGroups,commercialPrioritySummary} from '../packages/academy/site/commercial-question-priorities.mjs';
 import {academyCourseCatalogue} from '../packages/academy/site/online-coaching-routes.mjs';
+import {conceptReview,reviewInventory} from '../packages/interactive-learning/assessment/concept-review.ts';
 const dir=resolve(process.argv[2]??'release-evidence/academy-full-learning-public'),origin='http://127.0.0.1:5097',manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
-assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);assert.deepEqual(manifest.subjectPriorityRelease,subjectPrioritySummary);assert.deepEqual(manifest.agriculturePriorityRelease,agricultureSummary);assert.deepEqual(manifest.stemPriorityRelease,stemPrioritySummary);assert.deepEqual(manifest.commercialPriorityRelease,commercialPrioritySummary);
+assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);assert.deepEqual(manifest.subjectPriorityRelease,subjectPrioritySummary);assert.deepEqual(manifest.agriculturePriorityRelease,agricultureSummary);assert.deepEqual(manifest.stemPriorityRelease,stemPrioritySummary);assert.deepEqual(manifest.commercialPriorityRelease,commercialPrioritySummary);assert.deepEqual(manifest.conceptReviewRelease,reviewInventory());
 const response=await fetch(origin+'/learning-lab/');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy')??'',/connect-src 'none'/);
 const html=await response.text();assert.match(html,/825 original question slots/);assert.match(html,/76 interactive concept laboratories/);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href),rows=[];
@@ -206,6 +207,39 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    
    }
    await page.goto(origin+'/');await page.locator('body > .academy-shell-fixed').getByRole('link',{name:'Learning Lab',exact:true}).click();await page.getByRole('heading',{name:'Interactive learning lab',exact:true}).waitFor();
+   // R08: validate recall, answer reveal, navigation and filtered familiar assessment.
+   const reviewCases=[['JEE Main','math'],['JEE Advanced','math'],['TG EAPCET','circuit'],['AP EAPCET','chemistry'],['NEET UG','mendelian-genetics']];
+   for(const [pathway,lab] of reviewCases){
+    const deck=conceptReview(pathway,lab);assert.ok(deck);
+    await page.goto(origin+'/learning-lab/?lab=exam&pathway='+encodeURIComponent(pathway)+'&concept='+lab+'&view=review');
+    await page.getByRole('heading',{name:'Concept revision cards',exact:true}).waitFor();
+    for(let i=0;i<deck.cards.length;i++){
+     const card=deck.cards[i],panel=page.locator('[data-review-card="'+card.id+'"]');
+     await panel.waitFor();assert.equal(await panel.locator('[data-review-answer]').count(),0);
+     await panel.getByRole('button',{name:'Reveal answer and explanation'}).click();
+     const answer=panel.locator('[data-review-answer]');await answer.waitFor();
+     assert.ok((await answer.textContent()).includes(card.answer));assert.ok((await answer.textContent()).includes(card.explanation));
+     await panel.getByRole('button',{name:'Hide answer'}).click();assert.equal(await panel.locator('[data-review-answer]').count(),0);
+     if(i<deck.cards.length-1)await panel.getByRole('button',{name:'Next card'}).click();
+    }
+    await page.getByRole('button',{name:'Check this concept',exact:true}).click();
+    await page.getByRole('heading',{name:'Build a practice test',exact:true}).waitFor();
+    assert.equal(await page.getByLabel('Programme',{exact:true}).inputValue(),pathway);
+    assert.equal(await page.getByLabel('Subject',{exact:true}).inputValue(),deck.subject);
+    assert.equal(await page.getByLabel('Concept',{exact:true}).inputValue(),lab);
+    await page.getByRole('status').filter({hasText:'· 3 available question slots'}).waitFor();
+    await page.getByRole('button',{name:'Return to revision cards',exact:true}).click();
+    await page.getByRole('heading',{name:'Concept revision cards',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Open experiment',exact:true}).click();
+    assert.equal(await page.getByRole('button',{name:'Experiment',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.getByRole('button',{name:'Practice',exact:true}).click();
+    await page.getByRole('button',{name:'Revision cards',exact:true}).click();
+    await page.getByRole('heading',{name:'Concept revision cards',exact:true}).waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Review overflow');
+   }
+   await page.goto(origin+'/learning-lab/?lab=exam&concept=unknown&view=review');
+   await page.getByRole('button',{name:'Browse labs',exact:true}).waitFor();
+   assert.equal(await page.getByRole('button',{name:'Browse labs',exact:true}).getAttribute('aria-pressed'),'true');
    const conceptCases=[["math","Quadratic roots"],["physics","Projectile motion"],["friction","Forces and friction"],["energy","Work and energy"],["collision","Momentum and collisions"],["circuit","Series and parallel circuits"],["chemistry","Solution dilution"],["matrix-transform","Matrix transformations and determinants"],["membrane-transport","Membrane transport and diffusion"]];
    for(const [concept,title] of conceptCases){
     await page.goto(origin+'/learning-lab/?lab=exam&concept='+concept+(concept==='membrane-transport'?'&pathway=NEET%20UG':''));
@@ -232,7 +266,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,subjectPriorityGroups:15,subjectPriorityQuestions:150,subjectNavigationVerified:true,agriculturePriorityGroups:4,agriculturePriorityQuestions:40,stemPriorityGroups:2,stemPriorityQuestions:20,commercialPriorityPages:7,commercialPriorityQuestions:70,commercialEnquiryVerified:true,stemLessonDestinations:width===1440?20:2,agricultureChapterDestinations:width===1440?40:0,subjectLabDestinations:width===1440?(engine==='chromium'?150:15):0,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
+   rows.push({engine,width,slots:825,reviewDeckCases:5,reviewCardsVerified:15,conceptFilteredAssessmentVerified:true,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,subjectPriorityGroups:15,subjectPriorityQuestions:150,subjectNavigationVerified:true,agriculturePriorityGroups:4,agriculturePriorityQuestions:40,stemPriorityGroups:2,stemPriorityQuestions:20,commercialPriorityPages:7,commercialPriorityQuestions:70,commercialEnquiryVerified:true,stemLessonDestinations:width===1440?20:2,agricultureChapterDestinations:width===1440?40:0,subjectLabDestinations:width===1440?(engine==='chromium'?150:15):0,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
   }finally{await ctx.close();}
  }}finally{await browser.close();}
 }

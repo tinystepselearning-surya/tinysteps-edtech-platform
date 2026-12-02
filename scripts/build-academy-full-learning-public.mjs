@@ -14,6 +14,7 @@ import {subjectMarkupPaths,subjectRoots,attachSubjectPriorities,enrichSubjectPay
 import {agricultureGroups,agricultureRoots,agriculturePaths,attachAgriculturePriorities,enrichAgriculturePayload,agricultureSummary} from '../packages/academy/site/agriculture-question-priorities.mjs';
 import {stemPath,attachStemPriorities,enrichStemPayload,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
 import {commercialGroups,commercialPaths,enrichCommercialCatalogue,enrichCommercialPayload,commercialPrioritySummary} from '../packages/academy/site/commercial-question-priorities.mjs';
+import {reviewInventory} from '../packages/interactive-learning/assessment/concept-review.ts';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
 assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
@@ -21,7 +22,7 @@ const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p)),hash=b=>createH
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),old=json(join(baseline,'manifest.json')),accept=json(join(baseline,'ilp-release-acceptance.json'));
 assert.equal(accept.sourceHead,head);assert.equal(accept.automatedEvidenceAccepted,true);assert.equal(accept.deployAuthorized,false);assert.equal(old.routes,786);assert.equal(old.indexable,786);
 auditPublicArtifact(old,join(baseline,'site'),head);
-const inventory=auditAcademicInventory();assert.equal(inventory.distinctModules,76);assert.equal(inventory.slots,825);assert.equal(inventory.facultyApproved,0);
+const inventory=auditAcademicInventory(),conceptReviewRelease=reviewInventory();assert.equal(conceptReviewRelease.deckAssociations,275);assert.equal(conceptReviewRelease.cardAssociations,825);assert.equal(inventory.distinctModules,76);assert.equal(inventory.slots,825);assert.equal(inventory.facultyApproved,0);
 mkdirSync(out,{recursive:true});cpSync(join(baseline,'site'),site,{recursive:true});
 for(const file of ['firebase.unified-public.json','firebase.unified-emulator.json'])cpSync(join(baseline,file),join(out,file));
 const target=join(site,'learning-lab');assert.ok(!existsSync(target));
@@ -88,7 +89,7 @@ const changed=new Set([...oldHtml.map(f=>f.path),'sitemap.xml','academy-shell-ro
 for(const f of old.files){assert.ok(byPath.has(f.path));if(!changed.has(f.path))assert.equal(byPath.get(f.path),f.sha256,'Baseline artifact changed: '+f.path);}
 for(const f of files.filter(f=>!old.files.some(x=>x.path===f.path))){assert.match(f.path,/^learning-lab\/(?:index\.html|assets\/[A-Za-z0-9_.-]+\.(?:js|css))$/,'Unexpected learning output');}
 assert.equal(files.filter(f=>f.path.endsWith('index.html')).length,787);
-const manifest={...old,mode:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT',routes:787,indexable:787,newlyIndexable:old.newlyIndexable+1,files,ilpPublicRelease:{ownerRequested:true,path:ilpPublicRoute.path,disposition:'indexable-provisional-self-study',modules:inventory.distinctModules,questionSlots:inventory.slots,facultyApproved:0,officialMock:false,sourceClaimsIndependentlyReverified:false,persistentStudentRecords:false},subjectPriorityRelease:subjectPrioritySummary,agriculturePriorityRelease:agricultureSummary,stemPriorityRelease:stemPrioritySummary,commercialPriorityRelease:commercialPrioritySummary,deployAuthorized:false};
+const manifest={...old,mode:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT',routes:787,indexable:787,newlyIndexable:old.newlyIndexable+1,files,ilpPublicRelease:{ownerRequested:true,path:ilpPublicRoute.path,disposition:'indexable-provisional-self-study',modules:inventory.distinctModules,questionSlots:inventory.slots,facultyApproved:0,officialMock:false,sourceClaimsIndependentlyReverified:false,persistentStudentRecords:false},subjectPriorityRelease:subjectPrioritySummary,agriculturePriorityRelease:agricultureSummary,stemPriorityRelease:stemPrioritySummary,commercialPriorityRelease:commercialPrioritySummary,conceptReviewRelease,deployAuthorized:false};
 const config=json(join(out,'firebase.unified-public.json')),report=validateArtifact('academy',site,manifest,config);
 assert.equal(report.manifestFilesVerified,files.length);
 writeFileSync(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
