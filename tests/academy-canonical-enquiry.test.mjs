@@ -27,3 +27,5 @@ test('single-screen secure form candidate on every canonical entry, held by defa
  }
  assert.throws(()=>renderCanonicalEnquiryReview('/online-coaching/'));
 });
+
+test('explicit full-site intake rehearsal uses the same canonical modal and a disabled family form',()=>{for(const path of canonicalEnquiryEntries){const {dialog}=renderCanonicalEnquiry(path,{familyIntakeCandidate:true});assert.match(dialog,/<dialog [^>]*aria-labelledby="academy-enquiry-title"/);assert.doesNotMatch(dialog,/<dialog [^>]*\bopen\b/);assert.equal((dialog.match(/<form id="cf-enquiry-form"/g)||[]).length,1);assert.match(dialog,/data-enquiry-version="3"/);assert.match(dialog,/name="studentName" autocomplete="section-student name" required/);assert.ok(dialog.includes('data-landing-path="'+path+'"'));assert.match(dialog,/<fieldset disabled>/);assert.match(dialog,/type="submit" disabled>Submit enquiry/);assert.match(dialog,/data-enquiry-whatsapp-after hidden/);assert.doesNotMatch(dialog,/data-enquiry-next|academy-enquiry-progress|<script/);assert.doesNotMatch(renderCanonicalEnquiry(path).dialog,/<form\b|name="studentName"/);}});

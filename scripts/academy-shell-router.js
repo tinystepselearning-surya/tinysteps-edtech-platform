@@ -97,6 +97,7 @@
       await Promise.all(payload.scripts.map(src=>import(src)));
       if(payload.group!=='ap-eapcet'&&!(registrations.get(payload.group)?.length))throw new Error('Missing programme mount adapter');
       if(!header)throw new Error('Missing persistent header');
+      if(enquiryState){enquiryState.dispose?.();enquiryState=null;}
       clearCurrent();
       const template=document.createElement('template');template.innerHTML=payload.body;
       while(header.nextSibling)header.nextSibling.remove();
@@ -153,6 +154,7 @@
     void switchPage(path);
   },true);
   window.addEventListener('academy:routechange',()=>{
+    if(enquiryState&&location.pathname!==currentPath){const state=enquiryState;state.dispose?.();enquiryState=null;if(state.dialog.open)state.dialog.close();}
     currentPath=location.pathname;currentGroup=groupFor(currentPath);updateHeader(currentPath);syncCourseView(currentPath);
   });
   window.addEventListener('popstate',event=>{
@@ -175,9 +177,23 @@
     for(const panel of catalogue.querySelectorAll('[data-course-view]'))panel.hidden=panel.dataset.courseView!==view;
   }
   let enquiryState=null;
+  async function bindSecureEnquiry(state){
+    const form=state.form;if(!form||state.dispose||state.binding)return;
+    state.binding=true;const status=form.querySelector('[role="status"]');status.textContent='Loading secure enquiry…';
+    try{
+      const {bindConfiguredEnquiryForm}=await import('/academy-enquiry/online-enquiry-firebase.mjs');
+      if(enquiryState!==state||!state.dialog.open||!form.isConnected)return;
+      form.dataset.landingPath=location.pathname;form.dataset.programme=state.programme??'';
+      for(const radio of form.querySelectorAll('input[name="programme"]')){radio.defaultChecked=radio.value===state.programme;radio.checked=radio.defaultChecked;}
+      state.dispose=bindConfiguredEnquiryForm(form);status.textContent='';
+      form.querySelector('input[name="adultName"]')?.focus({preventScroll:true});
+    }catch{if(enquiryState===state)status.textContent='Secure enquiry unavailable. Please close and retry, or contact us on WhatsApp.';}
+    finally{state.binding=false;}
+  }
   function enquiryStep(state,step){
     for(const panel of state.dialog.querySelectorAll('[data-enquiry-step]'))panel.hidden=panel.dataset.enquiryStep!==step;
     state.dialog.querySelector('[data-enquiry-step="'+step+'"]')?.querySelector('button:not(:disabled),a[href]')?.focus({preventScroll:true});
+    if(step==='online'&&state.form)void bindSecureEnquiry(state);
   }
   function syncEnquiry(state){
     const d=state.dialog,programme=state.programme,level=state.level;
@@ -201,14 +217,19 @@
       const path=location.pathname;if(!Object.hasOwn(enquiryEntries,path))return;
       const d=document.getElementById('academy-enquiry-dialog');if(!d){location.reload();return;}if(d.open)return;
       const courseProgramme=open.dataset.courseProgramme,courseTitle=open.dataset.courseTitle;
-      const validCourse=courseProgramme&&courseTitle&&courseProgramme===enquiryEntries[path]&&[...d.querySelectorAll('[data-enquiry-programme]')].some(p=>p.dataset.enquiryProgramme===courseProgramme);
-      const state={dialog:d,opener:open,programme:enquiryEntries[path],courseTitle:validCourse?courseTitle:null,level:null};
-      enquiryState=state;syncEnquiry(state);d.showModal();enquiryStep(state,path==='/'?'mode':'online');
-      d.addEventListener('close',()=>{if(enquiryState===state){enquiryState=null;state.opener.isConnected&&state.opener.focus();}},{once:true});return;
+      const form=d.querySelector('#cf-enquiry-form');
+      const validCourse=courseProgramme&&courseTitle&&courseProgramme===enquiryEntries[path];
+      const state={dialog:d,form,opener:open,programme:enquiryEntries[path],courseTitle:validCourse?courseTitle:null,level:null,dispose:null,binding:false};
+      enquiryState=state;if(!form)syncEnquiry(state);else{const course=d.querySelector('[data-enquiry-course]');course.hidden=!state.courseTitle;course.textContent=state.courseTitle?'Interested in: '+state.courseTitle:'';}
+      const preventPendingClose=event=>{if(form?.dataset.enquiryPending==='true')event.preventDefault();};
+      d.addEventListener('cancel',preventPendingClose);
+      d.addEventListener('close',()=>{d.removeEventListener('cancel',preventPendingClose);state.dispose?.();if(enquiryState===state){enquiryState=null;state.opener.isConnected&&state.opener.focus();}},{once:true});
+      d.showModal();enquiryStep(state,path==='/'?'mode':'online');return;
     }
     const state=enquiryState;if(!state||!state.dialog.open||!state.dialog.contains(node))return;
-    if(node.closest('[data-enquiry-close]')){state.dialog.close();return;}
+    if(node.closest('[data-enquiry-close]')){if(state.form?.dataset.enquiryPending!=='true')state.dialog.close();return;}
     if(node.closest('[data-enquiry-online]')){enquiryStep(state,'online');return;}
+    if(state.form)return;
     const p=node.closest('[data-enquiry-programme]');
     if(p){if(state.programme!==p.dataset.enquiryProgramme){state.level=null;state.courseTitle=null;}state.programme=p.dataset.enquiryProgramme;syncEnquiry(state);return;}
     const level=node.closest('[data-enquiry-class]');

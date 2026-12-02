@@ -59,7 +59,7 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
   if(!onlineChoices.some(r=>r.id===fields.programme)||!levelOptions.some(([value])=>value===fields.level)||!fields.callbackRequested)return;
   const fingerprint=JSON.stringify(fields);
   if(!last||last.fingerprint!==fingerprint)last={fingerprint,requestId:requestId()};
-  active=true;fieldset.disabled=true;button.disabled=true;status.textContent='Submitting enquiry…';
+  active=true;form.dataset.enquiryPending='true';fieldset.disabled=true;button.disabled=true;status.textContent='Submitting enquiry…';
   try{
    const result=await submit({...fields,requestId:last.requestId});
    if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(result.receipt))throw Error('No valid receipt');
@@ -67,7 +67,7 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
    completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
    if(family){const choice=onlineChoices.find(r=>r.id===fields.programme),label=levelOptions.find(([v])=>v===fields.level)?.[1];const url=new URL(enquiryHref(choice));url.searchParams.set('text','Hello Tiny Steps Academy, I have submitted an online enquiry.\nReference: '+result.receipt+'\nProgramme: '+programmeLabels[fields.programme]+'\nCurrent class: '+label+'.');whatsapp.href=url.href;whatsapp.hidden=false;}
   }catch{if(!disposed)status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
-  finally{active=false;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
+  finally{active=false;delete form.dataset.enquiryPending;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
  };
  form.addEventListener('submit',onSubmit);
  return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';if(whatsapp){whatsapp.hidden=true;whatsapp.removeAttribute('href');}};

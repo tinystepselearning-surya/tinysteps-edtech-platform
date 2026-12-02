@@ -11,7 +11,7 @@ import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
-import {renderCanonicalEnquiryReview} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
 const project='demo-tiny-steps-admissions';
 assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
@@ -34,10 +34,12 @@ const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
 const requests=[],faults=[];
 const reviews=new Map(coachingRoutes.map(x=>[x.path,renderCoachingEnquiryReview(x)]));
 // Exercise the real form adapter with the consolidated landing path as well as historical review pages.
-const pageHtml=renderCanonicalEnquiryReview(r.entry,{script:true});
+const pageHtml=path=>'<html lang="en" data-academy-shell="true"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/review.css"><script src="/academy-shell-router.js"></script></head><body><button type="button" data-academy-enquiry-open>Enquire now</button>'+renderCanonicalEnquiry(path,{familyIntakeCandidate:true}).dialog+'</body></html>';
+const shellRouter=readFileSync(new URL('scripts/academy-shell-router.js',root),'utf8');
 const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
+const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:transport});}");
 let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
 const outside=[],proxyDenied=[];
 const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
@@ -47,7 +49,9 @@ try{
   try{
    if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(origin).host)return reply(res,403,'Denied');
    if(req.method==='GET'){
-    if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
+    if(req.url==='/'||req.url===r.entry)return reply(res,200,pageHtml(req.url),'text/html; charset=utf-8');
+    if(req.url==='/academy-shell-router.js')return reply(res,200,shellRouter,'text/javascript');
+    if(req.url==='/academy-enquiry/online-enquiry-firebase.mjs')return reply(res,200,candidateModule(),'text/javascript');
     if(reviews.has(req.url))return reply(res,200,reviews.get(req.url),'text/html; charset=utf-8');
     if(req.url==='/cta-preview/')return reply(res,200,'<!doctype html><html lang="en" data-academy-shell="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/review.css"></head><body>'+renderOnlineEnquiryCta()+'</body></html>','text/html; charset=utf-8');
     if(req.url==='/review.css')return reply(res,200,css,'text/css');
@@ -143,8 +147,11 @@ try{
   return blocked&&await violation;
  });
  assert.equal(deniedConnection,true,'CSP failed to block unapproved connection');
- await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
+ await page.setViewportSize({width:390,height:844});await page.goto(origin);await page.getByRole('button',{name:'Enquire now',exact:true}).click();assert.equal(await page.locator('[data-enquiry-step=mode]').isVisible(),true);await page.locator('[data-enquiry-online]').click();await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);assert.equal(await page.locator('input[name=programme]:checked').count(),0);await page.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await page.locator('#academy-enquiry-dialog').isVisible(),false);assert.equal(requests.length,0);
+ await page.goto(origin+r.entry);await page.getByRole('button',{name:'Enquire now',exact:true}).click();const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
+ assert.equal(await page.locator('input[name=programme]:checked').inputValue(),r.id);
+ assert.equal(await page.locator('form').getAttribute('data-landing-path'),r.entry);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.equal(await page.locator('input[name=adultName]').getAttribute('autocomplete'),'section-parent name');assert.equal(await page.locator('input[name=studentName]').getAttribute('autocomplete'),'section-student name');assert.equal(await page.locator('input[name=mobile]').getAttribute('autocomplete'),'section-parent tel');assert.ok(await page.locator('input[name=studentName]').isEditable());assert.equal(await page.locator('[data-enquiry-whatsapp-after]').isVisible(),false);assert.equal(await page.locator('input[name=mobile]').getAttribute('inputmode'),'tel');assert.ok(await page.locator('input[name=adultName]').isEditable());assert.ok(await page.locator('input[name=mobile]').isEditable());assert.equal(await page.locator('label.cf-choice-button:visible').count(),11);assert.equal(await page.locator('[data-enquiry-next]').count(),0);
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.locator('.academy-enquiry-heading').evaluate(header=>{const a=header.querySelector('.academy-enquiry-brand').getBoundingClientRect(),b=header.querySelector('h2').getBoundingClientRect(),h=header.getBoundingClientRect();return a.right<=b.left+1&&a.bottom>b.top&&b.bottom>a.top&&a.left>=h.left-1&&b.right<=h.right+1&&header.scrollWidth<=header.clientWidth+1;}),'Compact heading must share a row at '+width);}
@@ -201,7 +208,7 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
