@@ -213,3 +213,19 @@ test('supplemental CI installs preserve the locked Rollup version and native pac
  assert.ok(natives.length>0);
  for(const [name,version] of natives){assert.equal(version,rollup.version);assert.equal(locked.packages['node_modules/'+name]?.version,rollup.version);}
 });
+
+import {planOnlineEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+test('R13 routing proposal preserves production configs and owner route; refuses precedence drift',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8'));
+ const admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ const before=JSON.stringify([academy,admissions]),p=planOnlineEnquiryRouting(academy,admissions);
+ assert.equal(JSON.stringify([academy,admissions]),before);
+ assert.equal(p.productionAuthorized,false);assert.equal(p.publicIntakeEnabled,false);assert.equal(p.academy.providerCspVerified,false);
+ assert.deepEqual(p.academy.scope,coachingRoutes.map(r=>r.path));
+ assert.match(p.academy.apiOnlyCsp,/connect-src https:\/\/admissions[.]tinystepslearning[.]com;/);
+ assert.ok(p.academy.apiOnlyCsp.includes("form-action 'none'"));assert.ok(p.academy.apiOnlyCsp.includes("script-src 'self'"));
+ assert.deepEqual(p.admissions.proposedExactRewrite,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}});
+ assert.equal(p.admissions.preserveOwnerRewrite.source,'/surya/api/session');
+ for(const mutate of [a=>a.hosting.rewrites.unshift({source:'**',destination:'/index.html'}),a=>a.hosting.redirects.unshift({regex:'^/api/.*',destination:'/',type:301}),a=>a.hosting.site='other']){const other=structuredClone(admissions);mutate(other);assert.throws(()=>planOnlineEnquiryRouting(academy,other));}
+ const changed=structuredClone(academy);changed.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; connect-src *";assert.throws(()=>planOnlineEnquiryRouting(changed,admissions));
+});
