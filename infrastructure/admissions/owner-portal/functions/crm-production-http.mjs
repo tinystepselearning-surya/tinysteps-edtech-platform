@@ -18,7 +18,7 @@ const csrfFor=(secret,cookie)=>createHmac('sha256',secret).update('admissions-cr
 function validCsrf(value,expected){
  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)&&timingSafeEqual(Buffer.from(value,'hex'),Buffer.from(expected,'hex'));
 }
-export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','logout'].map(x=>root+x));
+export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','logout'].map(x=>root+x));
 export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,csrfSecret,now=Date.now}={}){
  const configured=enabled===true&&auth&&typeof auth.verifyIdToken==='function'&&typeof auth.createSessionCookie==='function'&&typeof auth.verifySessionCookie==='function'&&typeof auth.revokeRefreshTokens==='function'&&idTokenService&&sessionService&&typeof csrfSecret==='string'&&csrfSecret.length>=32;
  return async(req,res)=>{
@@ -64,6 +64,10 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
     await auth.revokeRefreshTokens(claims.uid);
     return res.status(200).json({signedOut:true,allAdmissionsSessionsRevoked:true});
    }catch{return reply(503,'REVOCATION_UNCONFIRMED');}
+  }
+  if(op==='list-online-leads'){
+   try{return res.status(200).json(await sessionService.listLeads(session,input));}
+   catch{return reply(403,'LEAD_DIRECTORY_UNAVAILABLE');}
   }
   if(op==='inspect-online-source'){
    try{return res.status(200).json(await sessionService.inspect(session,input));}
