@@ -83,6 +83,7 @@ jobs:
       - run: node --test tests/admissions-smart-demo.test.mjs
       - run: node scripts/verify-admissions-smart-demo.mjs --hosting
       - run: node scripts/verify-admissions-campus-publication.mjs
+      - run: node --test tests/admissions-campus-search-priorities.test.mjs
       - run: node --test tests/admissions-college-discovery.test.mjs
       - run: node scripts/verify-admissions-college-discovery.mjs
       - run: node scripts/verify-admissions-academic-hosting.mjs

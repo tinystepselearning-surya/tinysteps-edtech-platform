@@ -1,0 +1,617 @@
+{
+  "version": "PROGRAMME-R06",
+  "selectionDate": "2026-12-03",
+  "measuredSearchDemand": false,
+  "selectionBasis": "Existing owner-confirmed active campus registry, published contact records, campus publication profiles and contextual family decision questions; not measured rankings",
+  "groups": [
+    {
+      "slug": "kukatpally",
+      "title": "Kukatpally day college",
+      "path": "/sri-raama/campuses/kukatpally/",
+      "rows": [
+        {
+          "id": "kukatpally-1",
+          "query": "how should a kphb family compare daily college travel with study at home",
+          "question": "How should a KPHB family compare daily college travel with study at home?",
+          "answer": "Test the journey to Vivek Nagar at the proposed reporting time. Include return travel, meals, independent revision and sleep in the comparison.",
+          "href": "#admissions-enquiry",
+          "label": "Discuss the day timetable"
+        },
+        {
+          "id": "kukatpally-2",
+          "query": "what should i check when visiting the kukatpally campus",
+          "question": "What should I check when visiting the Kukatpally campus?",
+          "answer": "Confirm the visitor entrance and appointment by phone. Ask to understand the classroom routine, subject combination and support for doubts.",
+          "href": "#admissions-enquiry",
+          "label": "Arrange a campus visit"
+        },
+        {
+          "id": "kukatpally-3",
+          "query": "can a kukatpally mpc student plan for both ipe and jee",
+          "question": "Can a Kukatpally MPC student plan for both IPE and JEE?",
+          "answer": "Use a weekly plan that includes written Intermediate answers, concept problems and review of mistakes. Discuss how the integrated timetable accommodates both.",
+          "href": "/sri-raama/programmes/jee/",
+          "label": "Explore the JEE pathway"
+        },
+        {
+          "id": "kukatpally-4",
+          "query": "how can a moosapet student decide whether bipc is suitable",
+          "question": "How can a Moosapet student decide whether BiPC is suitable?",
+          "answer": "Consider interest in biological processes, chemistry and numerical reasoning. Try explaining a Biology concept independently before selecting the stream.",
+          "href": "/sri-raama/programmes/bipc/",
+          "label": "Compare BiPC subjects"
+        },
+        {
+          "id": "kukatpally-5",
+          "query": "what should i ask about mec in kukatpally",
+          "question": "What should I ask about MEC in Kukatpally?",
+          "answer": "Ask how Mathematics, Economics and Commerce are taught together, and check the degree requirements for the student's intended next step.",
+          "href": "/sri-raama/programmes/mec/",
+          "label": "Explore MEC"
+        },
+        {
+          "id": "kukatpally-6",
+          "query": "is cec appropriate for a learner interested in commerce and society",
+          "question": "Is CEC appropriate for a learner interested in commerce and society?",
+          "answer": "CEC combines Commerce, Economics and Civics. Compare subject interests and official higher-education eligibility rather than choosing by entrance coaching alone.",
+          "href": "/sri-raama/programmes/cec/",
+          "label": "Explore CEC"
+        },
+        {
+          "id": "kukatpally-7",
+          "query": "how do i check the vivek nagar day-college fees",
+          "question": "How do I check the Vivek Nagar day-college fees?",
+          "answer": "Request the written quotation for the intended year and stream, including any additional charges. Do not assume a fee from another campus applies.",
+          "href": "#admissions-enquiry",
+          "label": "Request campus fee details"
+        },
+        {
+          "id": "kukatpally-8",
+          "query": "how can a parent evaluate problem-solving support at kukatpally",
+          "question": "How can a parent evaluate problem-solving support at Kukatpally?",
+          "answer": "Ask the student to solve a fresh example, such as calculating average speed from distance and time, and explain the units. Ask how teachers respond to a reasoning gap.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore learning methodology"
+        },
+        {
+          "id": "kukatpally-9",
+          "query": "would a residential format be better than commuting to kukatpally",
+          "question": "Would a residential format be better than commuting to Kukatpally?",
+          "answer": "Compare total travel time, student independence and the suitability of living away from home. Day college and residential study serve different needs.",
+          "href": "/sri-raama/campuses/",
+          "label": "Compare study formats"
+        },
+        {
+          "id": "kukatpally-10",
+          "query": "what information should i have ready for kukatpally admission counselling",
+          "question": "What information should I have ready for Kukatpally admission counselling?",
+          "answer": "Prepare the current class, intended Intermediate group, entrance goal and preferred schedule. An adult can discuss current requirements using the campus contact options.",
+          "href": "#admissions-enquiry",
+          "label": "Contact Kukatpally admissions"
+        }
+      ]
+    },
+    {
+      "slug": "nizampet",
+      "title": "Nizampet day and semi-residential college",
+      "path": "/sri-raama/campuses/nizampet/",
+      "rows": [
+        {
+          "id": "nizampet-1",
+          "query": "how can families in bachupally choose between nizampet day and semi-residential study",
+          "question": "How can families in Bachupally choose between Nizampet day and semi-residential study?",
+          "answer": "Compare actual journey time, the daily schedule and the student's independent study needs. Ask what supervised study or meals, if any, each format includes.",
+          "href": "#admissions-enquiry",
+          "label": "Discuss the two formats"
+        },
+        {
+          "id": "nizampet-2",
+          "query": "does semi-residential study at mitra hills mean staying overnight",
+          "question": "Does semi-residential study at Mitra Hills mean staying overnight?",
+          "answer": "Do not assume overnight accommodation. Ask the campus team to explain the current start and finish times and exactly what the format includes.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Compare study formats"
+        },
+        {
+          "id": "nizampet-3",
+          "query": "what should a pragathi nagar parent check on a nizampet campus visit",
+          "question": "What should a Pragathi Nagar parent check on a Nizampet campus visit?",
+          "answer": "Confirm the visitor entrance on High Tension Line Road and the actual commute. Discuss how academic hours, breaks and parent communication work.",
+          "href": "#admissions-enquiry",
+          "label": "Contact the campus"
+        },
+        {
+          "id": "nizampet-4",
+          "query": "how can a nizampet mpc student combine board preparation and entrance practice",
+          "question": "How can a Nizampet MPC student combine board preparation and entrance practice?",
+          "answer": "Keep time for written Mathematics, Physics and Chemistry solutions alongside application questions. Review mistakes and ask how the batch timetable balances these tasks.",
+          "href": "/sri-raama/programmes/mpc/",
+          "label": "Explore MPC"
+        },
+        {
+          "id": "nizampet-5",
+          "query": "what should a bipc family near hydernagar ask about neet preparation",
+          "question": "What should a BiPC family near Hydernagar ask about NEET preparation?",
+          "answer": "Discuss Biology diagrams, Physics and Chemistry numerical support, practice feedback and current syllabus coverage alongside Intermediate requirements.",
+          "href": "/sri-raama/programmes/neet/",
+          "label": "Explore NEET preparation"
+        },
+        {
+          "id": "nizampet-6",
+          "query": "how can a student use a supervised study period effectively",
+          "question": "How can a student use a supervised study period effectively?",
+          "answer": "Set a specific goal, attempt work without notes and identify unresolved doubts. Ask how independent revision is organised in the chosen format.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore study support"
+        },
+        {
+          "id": "nizampet-7",
+          "query": "how should families compare nizampet day and semi-residential fees",
+          "question": "How should families compare Nizampet day and semi-residential fees?",
+          "answer": "Ask for separate written quotations and a breakdown of tuition, study periods, meals or other services if included. Confirm the billing schedule.",
+          "href": "#admissions-enquiry",
+          "label": "Ask for fee inclusions"
+        },
+        {
+          "id": "nizampet-8",
+          "query": "can a nizampet student choose eapcet alongside intermediate",
+          "question": "Can a Nizampet student choose EAPCET alongside Intermediate?",
+          "answer": "Select the relevant engineering or agriculture and pharmacy pathway. Confirm current TG or AP examination requirements and the appropriate batch schedule.",
+          "href": "/sri-raama/programmes/eapcet/",
+          "label": "Explore EAPCET"
+        },
+        {
+          "id": "nizampet-9",
+          "query": "how can i test whether a longer college day suits my child",
+          "question": "How can I test whether a longer college day suits my child?",
+          "answer": "Compare a realistic study day with the child's sleep, rest and independent learning needs. More hours alone do not prove better learning.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Review daily routine questions"
+        },
+        {
+          "id": "nizampet-10",
+          "query": "what should i discuss before choosing nizampet admission",
+          "question": "What should I discuss before choosing Nizampet admission?",
+          "answer": "Identify the subject stream, preferred study format, travel plan and academic year. Request current admission requirements before committing.",
+          "href": "#admissions-enquiry",
+          "label": "Contact Nizampet admissions"
+        }
+      ]
+    },
+    {
+      "slug": "mehdipatnam",
+      "title": "Mehdipatnam day college",
+      "path": "/sri-raama/campuses/mehdipatnam/",
+      "rows": [
+        {
+          "id": "mehdipatnam-1",
+          "query": "how should a family confirm the mehdipatnam visitor entrance",
+          "question": "How should a family confirm the Mehdipatnam visitor entrance?",
+          "answer": "Use the campus contact details and ask for current directions before travelling. Confirm the actual entrance near the published bus-depot address rather than relying on an unverified pin.",
+          "href": "#admissions-enquiry",
+          "label": "Confirm visit directions"
+        },
+        {
+          "id": "mehdipatnam-2",
+          "query": "how can a tolichowki student compare mehdipatnam day study options",
+          "question": "How can a Tolichowki student compare Mehdipatnam day study options?",
+          "answer": "Check the journey during class hours and whether the schedule leaves sufficient time at home for revision, meals and rest.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Compare day-college routines"
+        },
+        {
+          "id": "mehdipatnam-3",
+          "query": "what should a masab tank family ask about class 10 to intermediate transition",
+          "question": "What should a Masab Tank family ask about Class 10 to Intermediate transition?",
+          "answer": "Discuss subject strengths, interests, the intended degree and admission requirements. Compare the four Intermediate groups before deciding.",
+          "href": "/sri-raama/programmes/",
+          "label": "Compare subject groups"
+        },
+        {
+          "id": "mehdipatnam-4",
+          "query": "how can mpc learners in mehdipatnam prepare for engineering entrance questions",
+          "question": "How can MPC learners in Mehdipatnam prepare for engineering entrance questions?",
+          "answer": "Build a concept routine, practise a fresh Mathematics or Physics problem and explain the assumptions. Confirm the current examination syllabus.",
+          "href": "/sri-raama/programmes/jee/",
+          "label": "Explore JEE preparation"
+        },
+        {
+          "id": "mehdipatnam-5",
+          "query": "how can bipc learners in mehdipatnam check biology understanding",
+          "question": "How can BiPC learners in Mehdipatnam check Biology understanding?",
+          "answer": "Explain the route of blood through the heart without notes, then revisit errors in the diagram. Ask how the teaching approach supports independent recall.",
+          "href": "/sri-raama/programmes/neet/",
+          "label": "Explore NEET preparation"
+        },
+        {
+          "id": "mehdipatnam-6",
+          "query": "can a humayun nagar family discuss eapcet preparation",
+          "question": "Can a Humayun Nagar family discuss EAPCET preparation?",
+          "answer": "Choose the state examination and subject stream first. Ask about the appropriate preparation timetable and current admission arrangements.",
+          "href": "/sri-raama/programmes/eapcet/",
+          "label": "Explore EAPCET"
+        },
+        {
+          "id": "mehdipatnam-7",
+          "query": "what should i verify about mehdipatnam day-college charges",
+          "question": "What should I verify about Mehdipatnam day-college charges?",
+          "answer": "Request the written fee inclusions for the chosen programme and academic year. Ask which services or materials, if any, are charged separately.",
+          "href": "#admissions-enquiry",
+          "label": "Ask for fee guidance"
+        },
+        {
+          "id": "mehdipatnam-8",
+          "query": "how do mec and cec differ for mehdipatnam applicants",
+          "question": "How do MEC and CEC differ for Mehdipatnam applicants?",
+          "answer": "MEC includes Mathematics with Economics and Commerce, whereas CEC includes Civics with Economics and Commerce. Check future degree eligibility.",
+          "href": "/sri-raama/programmes/mec/",
+          "label": "Explore MEC"
+        },
+        {
+          "id": "mehdipatnam-9",
+          "query": "how can parents compare mehdipatnam with gudimalkapur",
+          "question": "How can parents compare Mehdipatnam with Gudimalkapur?",
+          "answer": "Compare the two actual campus addresses, travel at college hours, current subject schedules and the student's needs. Arrange visits before selecting.",
+          "href": "/sri-raama/campuses/gudimalkapur/",
+          "label": "Explore Gudimalkapur"
+        },
+        {
+          "id": "mehdipatnam-10",
+          "query": "what should i prepare before contacting mehdipatnam admissions",
+          "question": "What should I prepare before contacting Mehdipatnam admissions?",
+          "answer": "Have the learner's current class, stream interests, examination goal and preferred daily timetable ready. Confirm requirements directly with admissions.",
+          "href": "#admissions-enquiry",
+          "label": "Contact Mehdipatnam admissions"
+        }
+      ]
+    },
+    {
+      "slug": "gudimalkapur",
+      "title": "Gudimalkapur day college",
+      "path": "/sri-raama/campuses/gudimalkapur/",
+      "rows": [
+        {
+          "id": "gudimalkapur-1",
+          "query": "how should families from attapur evaluate travel to sbi colony",
+          "question": "How should families from Attapur evaluate travel to SBI Colony?",
+          "answer": "Compare the route at actual reporting and dismissal hours. Include reliable travel arrangements and adequate time for study at home.",
+          "href": "#admissions-enquiry",
+          "label": "Discuss the daily timetable"
+        },
+        {
+          "id": "gudimalkapur-2",
+          "query": "what should karwan families confirm before visiting gudimalkapur",
+          "question": "What should Karwan families confirm before visiting Gudimalkapur?",
+          "answer": "Check directions to the published SBI Colony address and confirm the visitor entrance and timing by phone.",
+          "href": "#admissions-enquiry",
+          "label": "Arrange a visit"
+        },
+        {
+          "id": "gudimalkapur-3",
+          "query": "how can an asif nagar student choose between mpc and mec",
+          "question": "How can an Asif Nagar student choose between MPC and MEC?",
+          "answer": "Both include Mathematics; MPC also includes Physics and Chemistry, while MEC includes Economics and Commerce. Start with interests and the intended degree.",
+          "href": "/sri-raama/programmes/mpc/",
+          "label": "Explore MPC"
+        },
+        {
+          "id": "gudimalkapur-4",
+          "query": "how can a gudimalkapur learner practise physics for jee",
+          "question": "How can a Gudimalkapur learner practise Physics for JEE?",
+          "answer": "Draw a diagram, identify known quantities and units, and solve a new problem without notes. Ask how teachers identify and address calculation or conceptual errors.",
+          "href": "/sri-raama/programmes/jee/",
+          "label": "Explore JEE"
+        },
+        {
+          "id": "gudimalkapur-5",
+          "query": "what should gudimalkapur bipc applicants ask about neet support",
+          "question": "What should Gudimalkapur BiPC applicants ask about NEET support?",
+          "answer": "Discuss Biology concept explanations, numerical practice and feedback, together with the Intermediate timetable. Verify the applicable official syllabus.",
+          "href": "/sri-raama/programmes/neet/",
+          "label": "Explore NEET"
+        },
+        {
+          "id": "gudimalkapur-6",
+          "query": "how should i compare eapcet preparation options at gudimalkapur",
+          "question": "How should I compare EAPCET preparation options at Gudimalkapur?",
+          "answer": "Choose engineering or agriculture and pharmacy according to the student's subject group, then compare the current state-specific preparation schedule.",
+          "href": "/sri-raama/programmes/eapcet/",
+          "label": "Explore EAPCET"
+        },
+        {
+          "id": "gudimalkapur-7",
+          "query": "how can i check the cost of day study in gudimalkapur",
+          "question": "How can I check the cost of day study in Gudimalkapur?",
+          "answer": "Ask for the programme-specific written fee quotation and any additional costs for the intended academic year. Include commuting costs in the family budget.",
+          "href": "#admissions-enquiry",
+          "label": "Request fee information"
+        },
+        {
+          "id": "gudimalkapur-8",
+          "query": "what should a cec learner discuss during gudimalkapur counselling",
+          "question": "What should a CEC learner discuss during Gudimalkapur counselling?",
+          "answer": "Discuss Commerce, Economics and Civics interests and current higher-education requirements. Ask how teaching uses explanations and applied examples.",
+          "href": "/sri-raama/programmes/cec/",
+          "label": "Explore CEC"
+        },
+        {
+          "id": "gudimalkapur-9",
+          "query": "how do i assess whether daily revision after college is manageable",
+          "question": "How do I assess whether daily revision after college is manageable?",
+          "answer": "Plan a sample day including travel, meals, sleep and one focused revision session. Compare the plan with the actual college schedule.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore learning approach"
+        },
+        {
+          "id": "gudimalkapur-10",
+          "query": "how do i shortlist gudimalkapur or mehdipatnam for a day college",
+          "question": "How do I shortlist Gudimalkapur or Mehdipatnam for a day college?",
+          "answer": "Visit both locations, compare the actual journey and academic arrangements, and choose according to the student's learning and family needs.",
+          "href": "/sri-raama/campuses/mehdipatnam/",
+          "label": "Explore Mehdipatnam"
+        }
+      ]
+    },
+    {
+      "slug": "miyapur-ac",
+      "title": "Miyapur boys A/C residential college",
+      "path": "/sri-raama/campuses/miyapur-ac/",
+      "rows": [
+        {
+          "id": "miyapur-ac-1",
+          "query": "what should an outstation family verify before selecting the miyapur boys campus",
+          "question": "What should an outstation family verify before selecting the Miyapur boys campus?",
+          "answer": "Confirm the Mathrusree Nagar address, visitor arrangements, residential eligibility, room allocation and total charges. Visit the actual accommodation before deciding.",
+          "href": "#admissions-enquiry",
+          "label": "Discuss a residential visit"
+        },
+        {
+          "id": "miyapur-ac-2",
+          "query": "does boys a/c residential mean every study and living space is air-conditioned",
+          "question": "Does boys A/C residential mean every study and living space is air-conditioned?",
+          "answer": "Do not infer that from the format name. Ask which rooms or spaces are covered, the operating arrangements and allocation policy.",
+          "href": "#admissions-enquiry",
+          "label": "Confirm accommodation details"
+        },
+        {
+          "id": "miyapur-ac-3",
+          "query": "how should a family from another telangana district plan the move to miyapur",
+          "question": "How should a family from another Telangana district plan the move to Miyapur?",
+          "answer": "Confirm admission requirements and arrival arrangements, then discuss travel, parent visits and emergency contacts. The campus is in Hyderabad, not a branch in the home district.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Explore residential study"
+        },
+        {
+          "id": "miyapur-ac-4",
+          "query": "how can a residential mpc student organise jee preparation",
+          "question": "How can a residential MPC student organise JEE preparation?",
+          "answer": "Balance Intermediate written work, independent problem solving, correction of errors and rest. Discuss the actual daily academic and study schedule.",
+          "href": "/sri-raama/programmes/jee/",
+          "label": "Explore MPC with JEE"
+        },
+        {
+          "id": "miyapur-ac-5",
+          "query": "what should boys choosing residential bipc ask about neet",
+          "question": "What should boys choosing residential BiPC ask about NEET?",
+          "answer": "Ask how Biology, Physics and Chemistry instruction, revision and feedback are coordinated with Intermediate subjects and residential routines.",
+          "href": "/sri-raama/programmes/neet/",
+          "label": "Explore BiPC with NEET"
+        },
+        {
+          "id": "miyapur-ac-6",
+          "query": "how can a residential learner practise independently rather than rely on solutions",
+          "question": "How can a residential learner practise independently rather than rely on solutions?",
+          "answer": "Attempt a new question before reviewing its answer. For example, explain why a circuit lamp goes off when its only conducting path breaks. Ask how doubts are addressed.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore learning methodology"
+        },
+        {
+          "id": "miyapur-ac-7",
+          "query": "what should parents ask about residential student wellbeing",
+          "question": "What should parents ask about residential student wellbeing?",
+          "answer": "Discuss supervision, meals, health emergencies, parent contact, leave arrangements and escalation of concerns. Confirm the actual arrangements during the visit.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Review residential questions"
+        },
+        {
+          "id": "miyapur-ac-8",
+          "query": "how should families compare the boys a/c residential fee",
+          "question": "How should families compare the boys A/C residential fee?",
+          "answer": "Request a written breakdown of academic and accommodation charges, any additional services, payment dates and cancellation terms. Confirm the intended year's quotation.",
+          "href": "#admissions-enquiry",
+          "label": "Request residential fee details"
+        },
+        {
+          "id": "miyapur-ac-9",
+          "query": "are the two miyapur residential campuses the same location",
+          "question": "Are the two Miyapur residential campuses the same location?",
+          "answer": "No. The boys A/C profile is in Mathrusree Nagar and the girls profile is on Calvary Road. Use the corresponding campus page and confirm the entrance.",
+          "href": "/sri-raama/campuses/miyapur-girls/",
+          "label": "View the girls campus"
+        },
+        {
+          "id": "miyapur-ac-10",
+          "query": "what should i discuss before a miyapur boys residential admission decision",
+          "question": "What should I discuss before a Miyapur boys residential admission decision?",
+          "answer": "Prepare the student's stream, examination goal, residential preferences and any support needs to discuss privately with an adult and the admissions team.",
+          "href": "#admissions-enquiry",
+          "label": "Contact boys campus admissions"
+        }
+      ]
+    },
+    {
+      "slug": "miyapur-girls",
+      "title": "Miyapur girls residential college",
+      "path": "/sri-raama/campuses/miyapur-girls/",
+      "rows": [
+        {
+          "id": "miyapur-girls-1",
+          "query": "how should parents arrange a visit to the calvary road girls campus",
+          "question": "How should parents arrange a visit to the Calvary Road girls campus?",
+          "answer": "Confirm the entrance on Road 7, Gate 3 and current visitor timings by phone. Use the girls campus contact details rather than the separate boys location.",
+          "href": "#admissions-enquiry",
+          "label": "Confirm girls campus visit"
+        },
+        {
+          "id": "miyapur-girls-2",
+          "query": "what should families ask about semi-a/c and non-a/c rooms",
+          "question": "What should families ask about semi-A/C and non-A/C rooms?",
+          "answer": "Ask which spaces and hours the semi-A/C option covers, room allocation, ventilation and fee differences. Inspect the actual accommodation.",
+          "href": "#admissions-enquiry",
+          "label": "Discuss room arrangements"
+        },
+        {
+          "id": "miyapur-girls-3",
+          "query": "how can girls from other districts prepare for residential intermediate in hyderabad",
+          "question": "How can girls from other districts prepare for residential Intermediate in Hyderabad?",
+          "answer": "Discuss readiness for living away from home, travel and parent contact, residential eligibility and the subject stream. Confirm arrangements before travelling.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Explore outstation residential guidance"
+        },
+        {
+          "id": "miyapur-girls-4",
+          "query": "how should a residential bipc learner plan neet revision",
+          "question": "How should a residential BiPC learner plan NEET revision?",
+          "answer": "Use regular Biology retrieval, Physics and Chemistry concept practice and error correction. Check that the timetable leaves time for Intermediate written work and rest.",
+          "href": "/sri-raama/programmes/neet/",
+          "label": "Explore BiPC with NEET"
+        },
+        {
+          "id": "miyapur-girls-5",
+          "query": "can a girls residential mpc learner explore jee preparation",
+          "question": "Can a girls residential MPC learner explore JEE preparation?",
+          "answer": "MPC with JEE is an existing academic pathway. Confirm the batch schedule, current requirements and how the daily routine balances board and entrance preparation.",
+          "href": "/sri-raama/programmes/jee/",
+          "label": "Explore MPC with JEE"
+        },
+        {
+          "id": "miyapur-girls-6",
+          "query": "how can a residential student assess whether a biology lesson is understood",
+          "question": "How can a residential student assess whether a Biology lesson is understood?",
+          "answer": "Explain a process such as photosynthesis from memory, identifying inputs, outputs and energy source. Try a different application before consulting the explanation.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore learning methodology"
+        },
+        {
+          "id": "miyapur-girls-7",
+          "query": "what should parents confirm about residential supervision and wellbeing",
+          "question": "What should parents confirm about residential supervision and wellbeing?",
+          "answer": "Ask who supervises study and accommodation, how parents communicate, what the health and emergency procedures are and how concerns are addressed.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Review student support questions"
+        },
+        {
+          "id": "miyapur-girls-8",
+          "query": "how should the girls residential fee be compared across room formats",
+          "question": "How should the girls residential fee be compared across room formats?",
+          "answer": "Request written quotations for each available format and ask what academic, accommodation and other charges are included. Confirm terms before deciding.",
+          "href": "#admissions-enquiry",
+          "label": "Ask about residential fees"
+        },
+        {
+          "id": "miyapur-girls-9",
+          "query": "how do i distinguish the girls campus from the miyapur boys campus",
+          "question": "How do I distinguish the girls campus from the Miyapur boys campus?",
+          "answer": "The girls profile is on Calvary Road, while the boys A/C residential profile is in Mathrusree Nagar. Confirm the appropriate campus and visitor entrance.",
+          "href": "/sri-raama/campuses/miyapur-ac/",
+          "label": "View the boys campus"
+        },
+        {
+          "id": "miyapur-girls-10",
+          "query": "what should parents prepare for girls residential counselling",
+          "question": "What should parents prepare for girls residential counselling?",
+          "answer": "Discuss the intended class and stream, examination goal, accommodation preferences and the student's readiness. Confirm current eligibility and available arrangements privately.",
+          "href": "#admissions-enquiry",
+          "label": "Contact girls campus admissions"
+        }
+      ]
+    },
+    {
+      "slug": "directory",
+      "title": "Compare Sri Raama campuses",
+      "path": "/sri-raama/campuses/",
+      "rows": [
+        {
+          "id": "directory-1",
+          "query": "which sri raama campuses should a family compare for daily commuting",
+          "question": "Which Sri Raama campuses should a family compare for daily commuting?",
+          "answer": "Kukatpally, Mehdipatnam and Gudimalkapur are day campus profiles. Nizampet offers day and semi-residential formats. Compare the actual location and current timetable.",
+          "href": "/sri-raama/campuses/kukatpally/",
+          "label": "Explore Kukatpally day campus"
+        },
+        {
+          "id": "directory-2",
+          "query": "where can i explore a day or semi-residential intermediate option",
+          "question": "Where can I explore a day or semi-residential Intermediate option?",
+          "answer": "The Nizampet campus in Mitra Hills has day and semi-residential profiles. Ask what each current arrangement includes.",
+          "href": "/sri-raama/campuses/nizampet/",
+          "label": "Explore Nizampet"
+        },
+        {
+          "id": "directory-3",
+          "query": "where can i compare boys a/c residential intermediate in hyderabad",
+          "question": "Where can I compare boys A/C residential Intermediate in Hyderabad?",
+          "answer": "Sri Raama lists its boys A/C residential campus in Mathrusree Nagar, Miyapur. Confirm the room arrangements, academic stream and current fees.",
+          "href": "/sri-raama/campuses/miyapur-ac/",
+          "label": "Explore Miyapur boys campus"
+        },
+        {
+          "id": "directory-4",
+          "query": "where can i explore girls residential intermediate in hyderabad",
+          "question": "Where can I explore girls residential Intermediate in Hyderabad?",
+          "answer": "The girls residential campus is on Calvary Road, Miyapur. Ask about semi-A/C and non-A/C options and current allocation.",
+          "href": "/sri-raama/campuses/miyapur-girls/",
+          "label": "Explore Miyapur girls campus"
+        },
+        {
+          "id": "directory-5",
+          "query": "what can families near mehdipatnam check when selecting a campus",
+          "question": "What can families near Mehdipatnam check when selecting a campus?",
+          "answer": "Compare travel from home during college hours and confirm current campus directions and the subject timetable before visiting.",
+          "href": "/sri-raama/campuses/mehdipatnam/",
+          "label": "Explore Mehdipatnam"
+        },
+        {
+          "id": "directory-6",
+          "query": "what day-college option can families around gudimalkapur explore",
+          "question": "What day-college option can families around Gudimalkapur explore?",
+          "answer": "The SBI Colony campus is a day-college profile. Discuss the academic pathway, commute and current batch arrangements with admissions.",
+          "href": "/sri-raama/campuses/gudimalkapur/",
+          "label": "Explore Gudimalkapur"
+        },
+        {
+          "id": "directory-7",
+          "query": "how should i choose a campus for mpc, bipc, mec or cec",
+          "question": "How should I choose a campus for MPC, BiPC, MEC or CEC?",
+          "answer": "Begin with the intended subjects and higher-education goal, then compare location or residence, timetable, student support and confirmed fees.",
+          "href": "/sri-raama/programmes/",
+          "label": "Compare Intermediate programmes"
+        },
+        {
+          "id": "directory-8",
+          "query": "how should families outside hyderabad compare residential options",
+          "question": "How should families outside Hyderabad compare residential options?",
+          "answer": "Confirm the exact campus, accommodation eligibility, daily schedule, supervision, parent contact and written fee inclusions before arranging a visit.",
+          "href": "/sri-raama/campus-life/",
+          "label": "Explore residential guidance"
+        },
+        {
+          "id": "directory-9",
+          "query": "how can i compare junior colleges without relying on a best-college claim",
+          "question": "How can I compare junior colleges without relying on a best-college claim?",
+          "answer": "Use a consistent checklist of academic approach, subject fit, travel or accommodation, feedback, student wellbeing and written total cost. Visit the actual campus.",
+          "href": "/sri-raama/learning-methodology/",
+          "label": "Explore the study approach"
+        },
+        {
+          "id": "directory-10",
+          "query": "how can i enquire about my preferred sri raama campus",
+          "question": "How can I enquire about my preferred Sri Raama campus?",
+          "answer": "Choose a campus and programme and use the existing contact handoff. Ask for current admission requirements, availability and written fee details; an enquiry is not an admission confirmation.",
+          "href": "/sri-raama/apply/",
+          "label": "Explore admission guidance"
+        }
+      ]
+    }
+  ]
+}
