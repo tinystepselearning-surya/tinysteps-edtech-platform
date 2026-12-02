@@ -55,7 +55,7 @@ try{
     if(width===1440){
      for(const [w,h] of [[360,640],[390,844],[844,390],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]){
       await page.setViewportSize({width:w,height:h});
-      for(const name of [/Quadratic roots/,/Projectile motion/,/Solution dilution/,/Forces and friction/,/Work and energy/,/Momentum and collisions/,/Series and parallel circuits/]){
+      for(const name of [/Quadratic roots/,/Projectile motion/,/Solution dilution/,/Forces and friction/,/Work and energy/,/Momentum and collisions/,/Series and parallel circuits/,/Vector addition/,/Unit circle and trigonometry/,/Straight lines/,/Circle geometry/,/Conic sections/]){
        await selectLab(name);const bounds=await fit();row.viewportChecks.push({width:w,height:h,lab:String(name),sceneHeight:bounds.svg.height});
       }
      }
@@ -71,8 +71,8 @@ try{
     await programme('TG EAPCET');await page.getByText(/discriminant of 2x²/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient c"]').inputValue(),'2');
     await programme('AP EAPCET');await page.getByText(/sum of the roots of x²/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient b"]').inputValue(),'-6');
     await programme('JEE Main');await browse();
-    await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
-    await press('All subjects');await press('Browse labs');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Next laboratory');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button',{name:/Projectile motion/}).getAttribute('aria-pressed'),'true');await press('Previous laboratory');await press('Open experiment');
+    await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),6);
+    await press('All subjects');await press('Browse labs');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Next laboratory');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button',{name:/Vector addition/}).getAttribute('aria-pressed'),'true');await press('Previous laboratory');await press('Open experiment');
     assert.equal(await page.locator('.exam-controls').isVisible(),false);
     await precision();assert.equal(await page.locator('.exam-controls').isVisible(),true);await fitView();await browse();await fitView();await press('Experiment');
     const dragHandle=async(label,dx,dy)=>{
@@ -117,11 +117,16 @@ try{
     await page.locator('.exam-metrics').getByText('4 A',{exact:true}).waitFor();
     await press('Toggle circuit switch on diagram');await page.locator('.exam-metrics').getByText('0 A',{exact:true}).first().waitFor();
     await press('Toggle circuit switch on diagram');await press('Rewire here');await page.locator('.exam-metrics').getByText('12 Ω',{exact:true}).waitFor();
+    await selectLab(/Vector addition/);await dragHandle('Drag vector A',-32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="A x"]').value==='2');await dragHandle('Drag vector B',32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="B x"]').value==='1');await press('Reset geometry');
+    await selectLab(/Unit circle and trigonometry/);await dragHandle('Drag unit circle point',-50,-35);assert.notEqual(await page.locator('input[aria-label="Angle"]').inputValue(),'30');await press('Reset geometry');
+    await selectLab(/Straight lines/);await dragHandle('Drag left point',0,-32);await page.waitForFunction(()=>document.querySelector('input[aria-label="Left ordinate"]').value==='-1');await dragHandle('Drag right point',0,-32);await page.waitForFunction(()=>document.querySelector('input[aria-label="Right ordinate"]').value==='3');
+    await selectLab(/Circle geometry/);await dragHandle('Drag circle centre',32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Centre x"]').value==='2');await dragHandle('Drag circle radius',32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Radius"]').value==='3');
+    await selectLab(/Conic sections/);await dragHandle('Drag conic a',-32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Conic a"]').value==='3');await dragHandle('Drag conic b',0,32);await page.waitForFunction(()=>document.querySelector('input[aria-label="Conic b"]').value==='2');await press('Show hyperbola');await page.locator('.exam-metrics').getByText('hyperbola',{exact:true}).waitFor();await press('Show parabola');await dragHandle('Drag parabola focus',-32,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Conic a"]').value==='2');await press('Reset geometry');
     // Every programme/lab pair has a visible question, independent answer state,
     // wrong-answer feedback, correct-answer feedback and a return path.
     if(width===1440){
-     const cases=[['JEE Main',[1,1,1,1,1,1,2]],['JEE Advanced',[1,2,0,0,1,0,1]],['TG EAPCET',[0,1,1,1,2,2,2]],['AP EAPCET',[2,1,0,1,1,1,2]]];
-     const names=[/Quadratic roots/,/Projectile motion/,/Solution dilution/,/Forces and friction/,/Work and energy/,/Momentum and collisions/,/Series and parallel circuits/];
+     const cases=[['JEE Main',[1,1,1,1,1,1,2,1,0,1,1,1]],['JEE Advanced',[1,2,0,0,1,0,1,0,1,1,1,1]],['TG EAPCET',[0,1,1,1,2,2,2,1,2,1,1,1]],['AP EAPCET',[2,1,0,1,1,1,2,1,1,0,1,2]]];
+     const names=[/Quadratic roots/,/Projectile motion/,/Solution dilution/,/Forces and friction/,/Work and energy/,/Momentum and collisions/,/Series and parallel circuits/,/Vector addition/,/Unit circle and trigonometry/,/Straight lines/,/Circle geometry/,/Conic sections/];
      row.practiceChecks=[];
      for(const [p,answers] of cases){
       await browse();await press(p);

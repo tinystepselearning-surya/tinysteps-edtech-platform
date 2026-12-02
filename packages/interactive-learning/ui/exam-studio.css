@@ -132,3 +132,6 @@
 .exam-library-detail h3{font-size:19px;margin:6px 0}.exam-library-detail h4{font-size:13px;margin:12px 0 4px}.exam-library-detail p{font-size:13px;line-height:1.4;margin:6px 0}.exam-library-detail button{display:block;width:100%;margin-top:7px;min-height:42px}
 @media(max-width:760px){.exam-library-layout{grid-template-columns:minmax(0,1fr)}.exam-library-detail{position:static;grid-row:1}.exam-library-group .exam-library{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}.exam-learning-focus{font-size:10px}}
 @media(max-height:540px) and (min-width:560px){.exam-current{flex-wrap:wrap;gap:4px}.exam-learning-focus{display:none}}
+
+/* 03A: avoid stretching a solitary library tile; keep open actions compact. */
+.exam-library-group .exam-library{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}.exam-library-group .exam-library button{max-width:310px}.exam-library-detail{padding:9px}.exam-library-detail p{margin:4px 0}.exam-library-detail h3{margin:4px 0}.exam-library-detail h4{margin:6px 0 2px}.exam-library-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}.exam-library-actions button{font-size:12px;padding:5px;margin-top:4px;min-height:40px}

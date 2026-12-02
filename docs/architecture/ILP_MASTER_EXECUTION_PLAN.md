@@ -251,3 +251,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam 02F: stable browse selection with explicit open actions, subject/chapter grouped catalogue, programme-specific scenario focus and starting values, controlled accessible coordinate entry candidate for Block Builder CI failure. Prior exam journeys passed, latest exact CI pending; no deployment.
 
 - 02F follow-up: catalogue order and previous/next order aligned; exam tab title corrected. Exact CI pending.
+
+- Exam-first 03A: five Mathematics concept laboratories, 20 additional draft programme questions, shared model property tests and expanded browser coverage (12 labs, 48 question pairs). Screenshot refinements included. Exact candidate CI, manual device and academic acceptance pending; no public release.

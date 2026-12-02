@@ -1,5 +1,6 @@
 import type {Programme,ExamLab} from './exam-practice.ts';
-type Scenario={focus:Record<ExamLab,string>;quadratic:readonly [number,number,number];projectile:readonly [number,number];dilution:readonly [number,number];force:number;energy:readonly [number,number];collision:readonly [number,number,number,number,number];circuit:readonly ['series'|'parallel',number]};
+import type {MathLab} from './math-scenarios.ts';
+type Scenario={focus:Record<Exclude<ExamLab,MathLab>,string>;quadratic:readonly [number,number,number];projectile:readonly [number,number];dilution:readonly [number,number];force:number;energy:readonly [number,number];collision:readonly [number,number,number,number,number];circuit:readonly ['series'|'parallel',number]};
 export const programmeFocus:Record<Programme,string>={
  'JEE Main':'Connect concepts, formulas and numerical application.',
  'JEE Advanced':'Explore linked conditions, compare cases and justify reasoning.',
