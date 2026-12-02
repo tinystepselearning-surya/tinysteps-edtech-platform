@@ -1,5 +1,12 @@
 name: Admissions Auth and Firestore emulator verification
 on:
+  workflow_call:
+    inputs:
+      suite:
+        description: All tests by default; isolated backend or browser suite for manual benchmarking only
+        required: false
+        type: string
+        default: all
   pull_request:
     paths:
       - 'infrastructure/admissions/**'
@@ -8,6 +15,13 @@ on:
       - 'tests/admissions-dal*.test.mjs'
       - 'firebase.admissions-emulator-review.json'
       - '.github/workflows/admissions-emulator-review.yml'
+      - '.github/ci/prepare-firestore-emulator*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -17,14 +31,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-${{ runner.arch }}-admissions-emulator-npm-${{ hashFiles('.nvmrc', 'infrastructure/admissions/emulator/package.json') }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+      - name: Require full coverage except explicit manual benchmark
+        shell: bash
+        env:
+          CI_EMULATOR_SUITE: ${{ inputs.suite || 'all' }}
+        run: |
+          set -euo pipefail
+          case "$CI_EMULATOR_SUITE" in
+            all) ;;
+            backend|browser) [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ;;
+            *) echo "Unknown emulator suite" >&2; exit 1 ;;
+          esac
       - name: Syntax check isolated staff workspace and tests
         run: |
           for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js infrastructure/admissions/emulator/canonical-portal.js infrastructure/admissions/emulator/institution-portal.js infrastructure/admissions/emulator/academic-portal.js infrastructure/admissions/emulator/crm-portal.js infrastructure/admissions/emulator/editorial-portal.js; do
@@ -32,7 +73,17 @@ jobs:
           done
       - name: Install isolated pinned emulator tooling
         run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Set isolated emulator download directory
+        run: echo "FIREBASE_EMULATORS_PATH=$RUNNER_TEMP/edx-firebase-emulators-14.22.0" >> "$GITHUB_ENV"
+      - name: Restore exact Firestore emulator binary
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/edx-firebase-emulators-14.22.0/cloud-firestore-emulator-v1.19.8.jar
+          key: ${{ runner.os }}-${{ runner.arch }}-firebase-14.22.0-firestore-1.19.8-sha256-9d43599ed6151199e8d604dc87fac51218e49e5f3a48519b1ae560bbe5e3382d
+      - name: Verify or download checksum-pinned Firestore emulator
+        run: node .github/ci/prepare-firestore-emulator.mjs infrastructure/admissions/emulator/node_modules/firebase-tools
       - name: Run isolated Firebase integration tests
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -41,6 +92,7 @@ jobs:
         run: |
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test --test-concurrency=1 infrastructure/admissions/emulator/staff-service.test.mjs infrastructure/admissions/emulator/portal-server.test.mjs infrastructure/admissions/emulator/owner-bootstrap-candidate.test.mjs"
       - name: Verify production REST wire protocol in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -49,6 +101,7 @@ jobs:
         run: |
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/owner-bootstrap-operator-wire.test.mjs"
       - name: Verify canonical staff adapter in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -58,6 +111,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/canonical-staff-service.test.mjs"
       - name: Verify independent institution and campus review in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -67,6 +121,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/institution-review.test.mjs"
       - name: Verify academic catalogue review in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -76,6 +131,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/academic-review.test.mjs"
       - name: Verify academic offering and intake planning in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -85,6 +141,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/academic-planning-review.test.mjs"
       - name: Verify commercial configuration in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -94,6 +151,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/commercial-review.test.mjs"
       - name: Verify CRM foundation in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -103,6 +161,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-foundation-review.test.mjs"
       - name: Verify multi-channel CRM intake in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -112,6 +171,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-intake-review.test.mjs"
       - name: Verify CRM assignment tasks and pipeline in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -121,6 +181,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-pipeline-review.test.mjs"
       - name: Verify CRM recommendations visits and readiness in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -130,6 +191,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-guidance-review.test.mjs"
       - name: Verify application foundation in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -139,6 +201,7 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/application-foundation-review.test.mjs"
       - name: Verify application information and eligibility in fresh isolated emulator
+        if: ${{ inputs.suite != 'browser' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -147,12 +210,30 @@ jobs:
         run: |
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/application-information-review.test.mjs"
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        if: ${{ inputs.suite != 'backend' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - name: Install isolated browser verification tooling
+        if: ${{ inputs.suite != 'backend' }}
         run: |
           mkdir -p "$RUNNER_TEMP/admissions-browser"
           npm install --prefix "$RUNNER_TEMP/admissions-browser" --ignore-scripts --no-fund --no-audit playwright@1.65.1
           "$RUNNER_TEMP/admissions-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Verify responsive workspace through fresh isolated emulators
+        if: ${{ inputs.suite != 'backend' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -163,6 +244,7 @@ jobs:
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/staff-browser.test.mjs"
       - name: Verify canonical integrated workspace in fresh isolated emulators
+        if: ${{ inputs.suite != 'backend' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -173,6 +255,7 @@ jobs:
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/canonical-portal-browser.test.mjs"
       - name: Verify integrated institution workspace in fresh isolated emulators
+        if: ${{ inputs.suite != 'backend' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -183,6 +266,7 @@ jobs:
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/institution-portal-browser.test.mjs"
       - name: Verify integrated academic workspace in fresh isolated emulators
+        if: ${{ inputs.suite != 'backend' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -193,6 +277,7 @@ jobs:
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/academic-portal-browser.test.mjs"
       - name: Verify integrated CRM workspace in fresh isolated emulators
+        if: ${{ inputs.suite != 'backend' }}
         env:
           GCLOUD_PROJECT: demo-tiny-steps-admissions
           FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
@@ -203,7 +288,7 @@ jobs:
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-portal-browser.test.mjs"
       - name: Capture fictional workspace browser evidence
-        if: always()
+        if: ${{ always() && inputs.suite != 'backend' }}
         uses: actions/upload-artifact@v4
         with:
           name: admissions-staff-browser-evidence
@@ -216,8 +301,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
