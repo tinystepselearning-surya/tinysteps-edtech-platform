@@ -7,6 +7,7 @@ import {releaseCandidate} from './admissions-dal05-workflow.mjs';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
 import {usableFact} from './admissions-dal04-authorities.mjs';
 import {checkedLeadershipProfile,checkedLeadershipMedia} from './admissions-dal09-leadership.mjs';
+import {checkedTranslation,articleLanguagePaths,languageAlternates,sharingLinks,regionalRoot} from './admissions-dal10-regional.mjs';
 export const origin='https://admissions.tinystepslearning.com';
 export const hub='/sri-raama/insights/';
 const profileRoot='/sri-raama/leadership/';
@@ -20,15 +21,15 @@ function crumbs(path,items){return {'@type':'BreadcrumbList','@id':origin+path+'
 const institution={'@type':'EducationalOrganization','@id':origin+'/sri-raama/#institution',name:'Sri Raama Educational Institutions',url:origin+'/sri-raama/'};
 function generic(path,title,description,kind,items,extra=[]){return {'@context':'https://schema.org','@graph':[institution,{'@type':kind,'@id':origin+path+'#page',url:origin+path,name:title,description,inLanguage:'en-IN',about:{'@id':institution['@id']}},crumbs(path,items),...extra]};}
 const rootCrumbs=[['/','Admissions'],['/sri-raama/','Sri Raama'],[hub,'Academic Insights']];
-function render({path,title,description,graph,body,crumbItems,type='website'}){
+function render({path,title,description,graph,body,crumbItems,type='website',language='en-IN',alternates=[]}){
  const url=origin+path;
- return '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+type+'"><script type="application/ld+json">'+json(graph)+'</script><link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="wrap"><nav aria-label="Editorial navigation">'+link('/sri-raama/','Sri Raama')+' · '+link(hub,'Academic Insights')+'</nav></header><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol>'+crumbItems.map(([u,n],i)=>'<li>'+(i===crumbItems.length-1?'<span aria-current="page">'+esc(n)+'</span>':link(u,n))+'</li>').join('')+'</ol></nav><main id="content" class="wrap content"'+(type==='article'?' data-dal-article="'+esc(path)+'"':'')+'><h1>'+esc(title)+'</h1>'+body+'</main><footer class="wrap">'+link('/sri-raama/','Sri Raama Educational Institutions')+'</footer></body></html>';
+ return '<!doctype html><html lang="'+esc(language)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'">'+alternates.map(x=>'<link rel="alternate" hreflang="'+esc(x.lang)+'" href="'+esc(x.url)+'">').join('')+'<meta property="og:locale" content="'+language.replace('-','_')+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+type+'"><script type="application/ld+json">'+json(graph)+'</script><link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#content">'+(language==='te-IN'?'విషయానికి వెళ్లండి':'Skip to content')+'</a><header class="wrap"><nav aria-label="Editorial navigation">'+link('/sri-raama/','Sri Raama')+' · '+link(hub,language==='te-IN'?'విద్యా వ్యాసాలు':'Academic Insights')+'</nav></header><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol>'+crumbItems.map(([u,n],i)=>'<li>'+(i===crumbItems.length-1?'<span aria-current="page">'+esc(n)+'</span>':link(u,n))+'</li>').join('')+'</ol></nav><main id="content" class="wrap content"'+(type==='article'?' data-dal-article="'+esc(path)+'"':'')+'><h1>'+esc(title)+'</h1>'+body+'</main><footer class="wrap">'+link('/sri-raama/','Sri Raama Educational Institutions')+'</footer></body></html>';
 }
-export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leadershipMedia=[]}={}){
+export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leadershipMedia=[],translations=[]}={}){
  assert.ok(Array.isArray(records),'Records required');
  assert.ok(typeof asOf==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&!Number.isNaN(Date.parse(asOf))&&new Date(asOf).toISOString().slice(0,10)===asOf,'Valid release date required');
- assert.ok(Array.isArray(leadershipProfiles)&&Array.isArray(leadershipMedia),'Invalid leadership registry');
- if(!records.length){assert.ok(!leadershipProfiles.length&&!leadershipMedia.length,'Leadership candidates require an approved author article');return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[]};}
+ assert.ok(Array.isArray(leadershipProfiles)&&Array.isArray(leadershipMedia)&&Array.isArray(translations),'Invalid leadership or translation registry');
+ if(!records.length){assert.ok(!leadershipProfiles.length&&!leadershipMedia.length&&!translations.length,'Leadership candidates require an approved author article');return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[]};}
  const paths=new Set(),authors=new Map(),topics=new Map(),articles=[];
  for(const r of records){
   const release=releaseCandidate(r,asOf);
@@ -44,7 +45,7 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   else authors.set(authorPath,author);
   const entries=topics.get(a.topic)||[];entries.push({path,title:a.title});topics.set(a.topic,entries);
   const facts=r.examScope.mode==='year-specific'?r.examScope.factIds.map(id=>{const f=usableFact(id,{year:r.examScope.year,asOf});assert.ok(f,'Expired exam fact');return f;}):[];
-  articles.push({path,authorPath,a,author,e,m,facts,reviewedAt:r.review.date});
+  articles.push({path,authorPath,a,author,e,m,facts,record:r,reviewedAt:r.review.date});
  }
  const profileRecords=new Map(),mediaRecords=new Map();
  for(const c of leadershipProfiles){
@@ -59,6 +60,13 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   const mediaPath=path+'media/'+media.slug+'/';
   assert.ok(!mediaRecords.has(mediaPath),'Duplicate media route');
   mediaRecords.set(mediaPath,{path:mediaPath,authorPath:path,media});
+ }
+ const translated=new Map();
+ for(const entry of translations){
+  assert.ok(entry&&typeof entry.path==='string','Translation path required');
+  const a=articles.find(x=>x.path===entry.path);
+  assert.ok(a&&!translated.has(a.path),'Unknown or duplicate translation article');
+  translated.set(a.path,checkedTranslation(a.record,entry.candidate,asOf));
  }
  const pages=[];
  function add(x){assert.ok(!pages.some(y=>y.path===x.path),'Duplicate route');pages.push({...x,html:render(x)});}
@@ -81,6 +89,7 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   const graph=generic(path,media.title,media.summary,'WebPage',crumbItems,[{'@type':'CreativeWork','@id':origin+path+'#transcript',name:media.title,description:media.summary,contributor:{'@id':personId},inLanguage:'en-IN',citation:media.references.map(r=>r.url)},{'@type':'Person','@id':personId,name:author.name,url:origin+authorPath}]);
   add({path,title:media.title,description:media.summary,graph,crumbItems,body:p(media.kind+' · Recorded '+media.recordedOn)+'<p>Academic contributor: '+link(authorPath,author.name)+'</p>'+p(media.summary)+(media.recording?'<p>'+link(media.recording.url,'Open approved recording')+'</p>':'')+'<h2>Transcript</h2>'+media.transcript.map(s=>'<p><strong>'+esc(s.speaker)+':</strong> '+esc(s.text)+'</p>').join('')+'<h2>Evidence references</h2>'+media.references.map(r=>'<p>'+link(r.url,r.url)+' · Checked '+esc(r.checkedOn)+'</p>').join('')});
  }
+ const shareBlock=(path,title,te=false)=>{const links=sharingLinks(path,title);return '<h2>'+(te?'పంచుకోండి':'Share this article')+'</h2><p>'+link(links.linkedin,'LinkedIn')+' · '+link(links.whatsapp,'WhatsApp')+' · '+link(links.email,te?'ఈమెయిల్':'Email')+'</p>';};
  for(const {path,authorPath,a,author,e,m,facts,reviewedAt} of articles){
   const crumbItems=[...rootCrumbs,[hub+a.topic+'/',titles[a.topic]],[path,a.title]];
   const graph=structuredClone(m.schema);graph['@graph']=graph['@graph'].filter(x=>x['@type']!=='BreadcrumbList');graph['@graph'].push(crumbs(path,crumbItems),institution);
@@ -88,7 +97,17 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   const refs='<ul>'+e.sourceIds.map(id=>{const s=sources[id];return '<li><a href="'+esc(s.url)+'" data-dal-source="'+esc(id)+'">'+esc(s.title)+'</a>'+p(s.publisher+' · '+s.year+' · source checked '+s.checkedOn)+p(s.finding)+'</li>';}).join('')+'</ul>';
   const factBlock=facts.length?'<h2>Official examination evidence</h2>'+facts.map(f=>p(f.statement)+'<p>'+link(f.sourceUrl,f.sourceTitle)+'</p>'+p('Exam year '+f.year+' · verified '+f.verifiedAt+' · recheck by '+f.recheckBy)).join(''):'';
   const questions=Array.isArray(e.questions)?e.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'';
-  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(reviewedAt)+' · Publication date '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')+'<h2>Further guidance</h2><p>Explore the relevant academic and admission pathways.</p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">Explore admission guidance</a>'});
+  article.inLanguage='en-IN';
+  const tr=translated.get(path),paths=articleLanguagePaths(a.topic,a.slug),alternates=tr?languageAlternates(paths):[];
+  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,alternates,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(reviewedAt)+' · Publication date '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')+'<h2>Further guidance</h2><p>Explore the relevant academic and admission pathways.</p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">Explore admission guidance</a>'+ (tr?'<p>'+link(paths.te,'తెలుగు')+'</p>':'')+shareBlock(path,a.title)});
+  if(tr){
+   const c=tr.content,tePath=paths.te,teCrumbs=[['/','Admissions'],['/sri-raama/','Sri Raama'],[hub,'Academic Insights'],[tePath,c.title]];
+   const teGraph=structuredClone(graph),teArticle=teGraph['@graph'].find(x=>x['@type']==='BlogPosting');
+   Object.assign(teArticle,{'@id':origin+tePath+'#article',mainEntityOfPage:origin+tePath,headline:c.title,description:c.summary,inLanguage:'te-IN',datePublished:tr.approvedAt,dateModified:tr.approvedAt,translationOfWork:{'@id':origin+path+'#article'}});
+   teGraph['@graph']=teGraph['@graph'].filter(x=>x['@type']!=='BreadcrumbList');teGraph['@graph'].push(crumbs(tePath,teCrumbs));
+   const teRefs='<ul>'+e.sourceIds.map(id=>'<li><a href="'+esc(sources[id].url)+'" data-dal-source="'+esc(id)+'">'+esc(sources[id].title)+'</a></li>').join('')+'</ul>';
+   add({path:tePath,title:c.title,description:c.summary,type:'article',language:'te-IN',alternates,graph:teGraph,crumbItems:teCrumbs,body:'<p>'+link(authorPath,author.name)+' · '+esc(tr.approvedAt)+'</p>'+p(c.summary)+'<h2>సంక్షిప్తంగా</h2>'+p(c.answer)+c.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>పరిశోధన ఆధారాలు</h2>'+teRefs+'<h2>ఆచరణలో</h2>'+p(c.application)+'<h2>పరిశోధన పరిమితులు</h2>'+p(c.limitations)+ (c.questions.length?'<h2>సాధారణ ప్రశ్నలు</h2>'+c.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'')+'<p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">ప్రవేశ మార్గదర్శకం</a></p><p>'+link(path,'English')+'</p>'+shareBlock(tePath,c.title,true)});
+  }
  }
  const known=new Set(pages.map(x=>x.path));
  for(const x of pages){
@@ -97,7 +116,7 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
   assert.doesNotMatch(x.html,/<form\b|<script\b(?! type="application\/ld\+json">)/i);
   for(const [,href] of x.html.matchAll(/href="([^"]+)"/g))if(href.startsWith('/sri-raama/insights/')||href.startsWith(profileRoot))assert.ok(known.has(href),'Unresolved editorial link '+href);
  }
- return {mode:'LOCAL_CANDIDATE_ONLY',routes:pages.map(({path})=>({path,indexable:true,hold:null})),files:pages.map(({path,html})=>({path:file(path),html})),sitemapUrls:pages.map(x=>origin+x.path),measurementCatalogue:articles.map(x=>({path:x.path,sourceIds:[...new Set(x.e.sourceIds)]}))};
+ return {mode:'LOCAL_CANDIDATE_ONLY',routes:pages.map(({path})=>({path,indexable:true,hold:null})),files:pages.map(({path,html})=>({path:file(path),html})),sitemapUrls:pages.map(x=>origin+x.path),measurementCatalogue:articles.flatMap(x=>[x.path,...(translated.has(x.path)?[articleLanguagePaths(x.a.topic,x.a.slug).te]:[])].map(path=>({path,sourceIds:[...new Set(x.e.sourceIds)]})))};
 }
 // The production release builder calls this guard. No editorial material can be included until
 // a future authenticated approval registry, route manifest and full release review are implemented.

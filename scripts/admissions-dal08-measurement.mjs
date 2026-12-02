@@ -1,7 +1,7 @@
 // DAL08 — consent-gated editorial measurement, isolated from production.
 // Inputs must be supplied by an authorised release/consent integration. No network, cookies or storage here.
 export const origin='https://admissions.tinystepslearning.com';
-export const articlePattern=/^\/sri-raama\/insights\/(intermediate|jee|neet|eapcet|career-guidance|parent-guidance)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
+export const articlePattern=/^\/sri-raama\/insights\/(?:te\/)?(intermediate|jee|neet|eapcet|career-guidance|parent-guidance)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
 export const depthThresholds=Object.freeze([25,50,75,90]);
 export const timeThresholds=Object.freeze([30,60,120]);
 const allowedKinds=['view','depth','active-time','reference','guidance'];
@@ -20,7 +20,7 @@ export function validateCatalogue(catalogue){
 export function editorialEvent(catalogue,path,kind,value){
  const article=validateCatalogue(catalogue).get(path),match=articlePattern.exec(path);
  if(!article||!match||!allowedKinds.includes(kind))throw Error('Unapproved editorial event');
- const params={article_slug:match[2],academic_topic:match[1],page_location:origin+path};
+ const params={article_slug:match[2],academic_topic:match[1],content_language:path.startsWith('/sri-raama/insights/te/')?'te-IN':'en-IN',page_location:origin+path};
  if(kind==='view'){if(value!==undefined)throw Error('Unexpected view parameter');return {name:'dal_article_view',params};}
  if(kind==='depth'){if(!depthThresholds.includes(value))throw Error('Invalid depth');return {name:'dal_read_depth',params:{...params,depth_percent:value}};}
  if(kind==='active-time'){if(!timeThresholds.includes(value))throw Error('Invalid active time');return {name:'dal_active_read',params:{...params,active_seconds:value}};}
