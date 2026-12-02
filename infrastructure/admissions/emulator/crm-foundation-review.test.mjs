@@ -4,8 +4,9 @@ import {randomUUID,createHash} from 'node:crypto';
 import {openStaffEmulator} from './staff-service.mjs';
 import {createCanonicalStaffService,reviewCollections,reviewGrantKey} from './canonical-staff-service.mjs';
 import {seedAcademicPilot} from './seed-academic-pilot.mjs';
+import {createCanonicalPortalServer} from './canonical-portal-server.mjs';
 test('CRM foundation: distinct receipts, scoped leads, independent case authority and no student creation',async()=>{
- const env=openStaffEmulator(),{db,auth}=env;
+ const env=openStaffEmulator(),{db,auth}=env;let freshEnv,server;
  try{
   const fixture=await seedAcademicPilot(env,{password:randomUUID()}),svc=createCanonicalStaffService(env);
   const a=(await db.collection(reviewCollections.grant).doc(reviewGrantKey((await auth.getUserByEmail('sample-canonical-owner@example.invalid')).uid)).get()).data(),idToken=fixture.idToken;
@@ -61,14 +62,44 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
   const onlineLead=await svc.receiveReviewInquiry(idToken,receive(online,{submissionReference:initial.submissionReference}));
   assert.notEqual(onlineLead.leadId,first.leadId);
   assert.equal((await list(online,'lead')).records.length,1);
+  // A new SDK instance uses the same emulator database, not the first service's memory.
+  // Exercise the existing protected HTTP boundary and direct record lookup without a list scan.
+  freshEnv=openStaffEmulator();const fresh=createCanonicalStaffService(freshEnv);
+  server=createCanonicalPortalServer(fresh);
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4178,'127.0.0.1',resolve);});
+  const origin='http://127.0.0.1:4178';
+  const post=(path,input,token=idToken,requestOrigin=origin)=>fetch(origin+'/surya/api/'+path,{method:'POST',headers:{origin:requestOrigin,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input)});
+  const leadInput={...physical,kind:'lead',recordId:first.leadId},caseInput={...physical,kind:'case',recordId:admission.admissionCaseId};
+  const replay=await post('crm-intake',initial); // HTTP crm-intake is v2 only; existing v1 remains service-only.
+  assert.equal(replay.status,403);
+  assert.deepEqual(await fresh.receiveReviewInquiry(idToken,initial),first);
+  assert.deepEqual(await (await post('crm-qualify',q)).json(),ready);
+  assert.deepEqual(await (await post('crm-case',command)).json(),admission);
+  for(const [input,expected] of [[leadInput,(await list(physical,'lead',null,10)).records.find(x=>x.leadId===first.leadId)],[caseInput,(await list(physical,'case')).records[0]]]){
+   const response=await post('crm-detail',input);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+   const detail=await response.json();assert.deepEqual(detail,{record:expected,grantRevision:1,productionAuthorized:false});
+   for(const key of ['familyKey','prospectKey','scopeKey','tenantId','phone','email'])assert.equal(Object.hasOwn(detail.record,key),false);
+   assert.equal((await post('crm-detail',input,null)).status,403);
+   assert.equal((await post('crm-detail',input,idToken,'https://example.invalid')).status,403);
+   assert.equal((await post('crm-detail',{...input,...online})).status,403);
+   assert.equal((await post('crm-detail',{...input,recordId:randomUUID()})).status,403);
+   assert.equal((await post('crm-detail',{...input,tenantId:a.tenantId})).status,403);
+  }
+  assert.equal((await post('crm-detail',{...leadInput,kind:'inquiry'})).status,403);
+  assert.equal((await db.collection('reviewCrmInquiries').where('leadId','==',first.leadId).get()).size,2);
+  assert.equal((await db.collection('reviewCrmCases').get()).size,1);
   await pg.update({status:'inactive',revision:2});
   await assert.rejects(()=>list(physical,'lead'),/unavailable/);await assert.rejects(()=>svc.receiveReviewInquiry(idToken,initial),/unavailable/);
   assert.equal((await list(physical,'case')).records.length,1);
+  assert.equal((await post('crm-detail',leadInput)).status,403);
+  assert.equal((await post('crm-detail',caseInput)).status,200);
   await caseGrant.update({status:'inactive',revision:2});await assert.rejects(()=>svc.openReviewAdmissionCase(idToken,command),/unavailable/);
+  assert.equal((await post('crm-detail',caseInput)).status,403);
+  assert.equal((await post('crm-case',command)).status,403);
   assert.equal((await db.collection('people').get()).size,beforePeople);
   for(const collection of ['leads','admissionCases','personContacts','learnerProfiles','consentRecords','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','outboxEvents'])assert.equal((await db.collection(collection).get()).size,0);
   assert.equal((await db.collection('reviewCrmQualificationEvidence').get()).size,2);
   assert.equal((await db.collection('reviewCrmCases').get()).size,1);
   const audit=await db.collection('auditLogs').where('entityReference','==',admission.admissionCaseId).get();assert.equal(audit.size,1);
- }finally{await env.close();}
+ }finally{if(server?.listening)await new Promise(resolve=>server.close(resolve));if(freshEnv)await freshEnv.close();await env.close();}
 });
