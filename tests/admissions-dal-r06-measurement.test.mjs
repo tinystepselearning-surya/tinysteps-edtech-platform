@@ -1,3 +1,4 @@
+// CI reconciliation: this regression suite must remain part of exact-head DAL release verification; older green checks do not certify later changes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createEditorialGtmSink,installEditorialGtm} from '../scripts/admissions-dal-r06-gtm.mjs';
