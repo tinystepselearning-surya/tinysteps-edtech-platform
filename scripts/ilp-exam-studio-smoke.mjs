@@ -37,14 +37,31 @@ try{
     assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
     await page.getByRole('button',{name:'4',exact:true}).click();await press('Check prediction');
     await page.getByText(/Correct\. Equal roots require/).waitFor();
-    await page.getByRole('button',{name:/Projectile motion/}).click();await press('Launch');
+    // Exam selection changes real question content and resets selected answer.
+    await press('JEE Advanced');await page.getByText(/both distinct real roots must be positive/).waitFor();
+    await press('0 < c < 4');await press('Check prediction');await page.getByText(/Correct\. The sum is 4/).waitFor();
+    await press('TG EAPCET');await page.getByText(/discriminant of 2x²/).waitFor();
+    await press('AP EAPCET');await page.getByText(/sum of the roots of x²/).waitFor();
+    await press('JEE Main');
+    await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
+    await press('All subjects');
+    const dragHandle=async(label,dx,dy)=>{
+     const handle=page.locator('[data-handle="'+label+'"]');await handle.scrollIntoViewIfNeeded();
+     const start=await handle.locator('circle').first().evaluate(el=>{const p=new DOMPoint(Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))).matrixTransform(el.ownerSVGElement.getScreenCTM());return {x:p.x,y:p.y};});
+     const scale=await handle.evaluate(el=>el.ownerSVGElement.getScreenCTM().a);
+     await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(start.x+dx*scale,start.y+dy*scale,{steps:8});await page.mouse.up();
+    };
+    await dragHandle('Drag y-intercept',0,-15);
+    await page.waitForFunction(()=>document.querySelector('input[aria-label="Coefficient c"]').value==='5');
+    await press('Reset');
+    await page.getByRole('button',{name:/Projectile motion/}).click();await dragHandle('Drag launch vector',-20,-20);assert.notEqual(await page.getByRole('slider',{name:'Launch angle'}).inputValue(),'30');await press('Launch here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Flight progress"]').value==='100',null,{timeout:15000});
     await page.getByRole('button',{name:/Solution dilution/}).click();
-    await press('Pour 50 mL');await press('Pour 50 mL');await press('Pour 50 mL');
+    await dragHandle('Drag final liquid level',0,-35);await page.waitForFunction(()=>document.querySelector('input[aria-label="Water added"]').value==='100');await press('Pour water +50');
     await page.getByText('0.4 mol/L',{exact:true}).waitFor();
     await page.getByRole('button',{name:'0.40 M',exact:true}).click();await press('Check prediction');await page.getByText(/Correct\. C₂/).waitFor();
     await page.getByRole('button',{name:/Forces and friction/}).click();
-    await press('24 N');await press('Push block');
+    await dragHandle('Drag applied force',16,0);await page.waitForFunction(()=>document.querySelector('input[aria-label="Applied force"]').value==='24');await press('Push here');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await page.getByText('6 m',{exact:true}).waitFor();
     await page.getByRole('button',{name:/Work and energy/}).click();await press('Release block');
@@ -53,9 +70,9 @@ try{
     await page.getByRole('button',{name:/Momentum and collisions/}).click();await press('Collide carts');
     await page.waitForFunction(()=>document.querySelector('input[aria-label="Experiment progress"]').value==='100');
     await page.getByText('v₁ = 0 m/s · v₂ = 4 m/s',{exact:true}).waitFor();
-    await page.getByRole('button',{name:/Series and parallel circuits/}).click();await press('Parallel');
+    await page.getByRole('button',{name:/Series and parallel circuits/}).click();await press('Rewire here');
     await page.locator('.exam-metrics').getByText('4 A',{exact:true}).waitFor();
-    await press('Open switch');await page.locator('.exam-metrics').getByText('0 A',{exact:true}).first().waitFor();
+    await press('Toggle circuit switch on diagram');await page.locator('.exam-metrics').getByText('0 A',{exact:true}).first().waitFor();
     await press('Close switch');await press('Series');await page.locator('.exam-metrics').getByText('12 Ω',{exact:true}).waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Preview overflow');
     await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
