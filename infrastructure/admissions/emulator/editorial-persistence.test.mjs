@@ -8,6 +8,7 @@ import {getFirestore} from 'firebase-admin/firestore';
 import {collections,founderGrantKey,reviewProject,createEmulatorFounderQueueService} from './editorial-founder-service.mjs';
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../../../scripts/admissions-dal02-evidence.mjs';
+import {suggestedEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
 test('actual Firebase Auth and Firestore: two roles, direct and delegated approvals, revision conflicts, deletion and deny-all clients',{timeout:180000},async()=>{
  assert.equal(process.env.GCLOUD_PROJECT,reviewProject);
  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.ok(!process.env.GOOGLE_APPLICATION_CREDENTIALS);
@@ -48,7 +49,10 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const reassigned=await command(partial,{action:'assign-author',founderId:peer.personId});
   assert.equal((await service.adminDetail(admin.token,reassigned.articleId)).author.id,peer.personId);
   const restored=await command(reassigned,{action:'assign-author',founderId:founder.personId});
-  const edited=await command(restored,edit);assert.equal(edited.status,'draft');
+  const selectedResources=suggestedEditorialResources(d.slug);
+  await assert.rejects(command(restored,{...edit,evidence:{...e,resources:[{...selectedResources[0],url:'https://example.invalid/'}]}}));
+  const edited=await command(restored,{...edit,evidence:{...e,resources:selectedResources}});assert.equal(edited.status,'draft');
+  assert.deepEqual((await service.adminDetail(admin.token,created.articleId)).evidence.resources,selectedResources);
   const raw=(await db.doc(collections.articles+'/'+created.articleId).get()).data();assert.equal(typeof raw.recordJson,'string');assert.ok(!Object.hasOwn(raw,'record'));
   assert.deepEqual((await service.adminDetail(admin.token,created.articleId)).sections,d.sections);
   const submitted=await command(edited,{action:'submit',confirmEvidence:true});assert.equal(submitted.status,'reviewed');
@@ -62,6 +66,7 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   await assert.rejects(command(submitted,{action:'delete',confirmDelete:true}));
   const ready=await command(direct,{action:'prepare-release'});assert.equal(ready.status,'release-ready');
   const revised=await command(ready,{...edit,patch:{...edit.patch,title:'Revised fixture'}});assert.equal(revised.status,'draft');
+  assert.deepEqual((await service.adminDetail(admin.token,created.articleId)).evidence.resources,selectedResources,'Legacy edit must not erase selected resources');
   await assert.rejects(command(revised,{action:'prepare-release'}));
   await assert.rejects(command(revised,{action:'approve-on-behalf',confirmFounderConsent:false,confirmEvidence:true,note:''}));
   const proxy=await command(revised,{action:'approve-on-behalf',confirmFounderConsent:true,confirmEvidence:true,note:'Synthetic in-person approval'});
@@ -98,7 +103,8 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const repeat=await service.importFoundationalDrafts(admin.token,{founderId:founder.personId,confirmImport:true});assert.equal(repeat.imported,0);assert.equal(repeat.skipped,20);
   assert.equal((await service.list(founder.token)).items.length,0);
   const all=await service.adminList(admin.token,{status:'draft',limit:20});assert.equal(all.items.length,20);
-  const chosen=all.items[0],submittedDraft=await command(chosen,{action:'submit',confirmEvidence:true});assert.equal((await service.list(founder.token)).items.length,1);
+  const chosen=all.items[0];assert.ok((await service.adminDetail(admin.token,chosen.articleId)).evidence.resources.length>0,'New imports include reviewed-source suggestions');
+  const submittedDraft=await command(chosen,{action:'submit',confirmEvidence:true});assert.equal((await service.list(founder.token)).items.length,1);
   const approvedDraft=await service.decide(founder.token,{articleId:chosen.articleId,expectedVersion:submittedDraft.version,decision:'approve',confirmAttribution:true});
   const readyDraft=await command(approvedDraft,{action:'prepare-release'});const review=await service.publicationReview(admin.token);assert.equal(review.articleCount,1);assert.equal(review.routeCount,4);assert.equal(review.productionAuthorized,false);assert.equal(review.articles[0].articleId,chosen.articleId);
   await assert.rejects(service.publicationReview(founder.token));const readership=await service.readershipRehearsal(admin.token);assert.equal(readership.classification,'SYNTHETIC_REHEARSAL_ONLY');assert.equal(readership.rows.length,1);assert.equal(readership.rows[0].events.referenceOpenEvents,150);assert.equal(readership.rows[0].events.guidanceClickEvents,null);await assert.rejects(service.readershipRehearsal(founder.token));await command(readyDraft,{action:'delete',confirmDelete:true});assert.equal((await service.publicationReview(admin.token)).articleCount,0);

@@ -56,19 +56,22 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   assert.equal(await a.locator('#examYear').inputValue(),'2027');
   assert.equal(await a.locator('#examFacts input[value="jee-advanced-2027-exam-date"]').isChecked(),true);
   await a.locator('#examMode').selectOption('evergreen');
+  await a.locator('#resourcePicker').selectOption('force');await a.locator('#addResource').click();
+  await a.locator('#resourceSelections .resourceStage').selectOption('learn');await a.locator('#resourceSelections .resourceReason').fill('Review the force relationship before correcting a calculation.');
   report.steps.push('Year-specific registered evidence saved and visible; evergreen scope clears selected facts');
   for(const q of e.questions){await a.locator('#addQuestion').click();await a.locator('#questions .entry').last().locator('input').fill(q.q);await a.locator('#questions .entry').last().locator('textarea').fill(q.a);}
   await a.locator('#save').click();await wait(a,'status','Changes saved.');await wait(a,'articleMeta','Draft');
+  assert.ok((await a.locator('#preview').textContent()).includes('Review the force relationship before correcting a calculation.'));
   await a.screenshot({path:resolve(output,'admin-desktop.png'),fullPage:true,animations:'disabled'});
   await a.locator('#submit').click();await wait(a,'articleMeta','Awaiting approval');
   await f.locator('#refresh').click();await wait(f,'list','Browser fixture article');await f.locator('#list').getByRole('button',{name:/Browser fixture article/}).click();await wait(f,'articleTitle','Browser fixture article');
-  assert.equal(await f.locator('#adminEditor').isVisible(),false);assert.ok((await f.locator('#preview').textContent()).includes(e.answer));
+  assert.equal(await f.locator('#adminEditor').isVisible(),false);assert.ok((await f.locator('#preview').textContent()).includes(e.answer));assert.ok((await f.locator('#preview').textContent()).includes('Review the force relationship before correcting a calculation.'));assert.equal(await f.locator('#preview a[href="https://academy.tinystepslearning.com/jee-main/physics/laws-of-motion/"]').count(),1);
   await f.screenshot({path:resolve(output,'founder-mobile.png'),fullPage:true,animations:'disabled'});
   await f.locator('#approve').click();await wait(f,'status','Blog approved.');await wait(f,'list','No blogs awaiting your approval.');
   report.steps.push('Admin creates, edits and submits; Founder reads and approves');
   await a.locator('#filter').selectOption('approved');await wait(a,'list','Browser fixture article');await a.locator('#list').getByRole('button',{name:/Browser fixture article/}).click();await wait(a,'approvalLabel','Approved directly by founder');
   await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
-  await a.locator('#editPanel > summary').click();await a.locator('#title').fill('Browser revised article');await a.locator('#save').click();await wait(a,'articleMeta','Draft');
+  await a.locator('#editPanel > summary').click();await a.locator('#title').fill('Browser revised article');await a.locator('#resourceSelections .resourceReason').fill('Revised reason requires fresh founder approval.');await a.locator('#save').click();await wait(a,'articleMeta','Draft');
   assert.equal(await a.locator('#approvalLabel').textContent(),'');
   await a.locator('#proxy').click();await wait(a,'approvalLabel','Approved on behalf of founder');await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
   await a.locator('#delete').click();await wait(a,'status','Blog deleted from active list.');assert.equal(await a.locator('#detail').isVisible(),false);
