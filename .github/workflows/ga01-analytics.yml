@@ -1,0 +1,20 @@
+name: GA01 analytics foundation verification (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'packages/analytics/**'
+      - 'scripts/ga01-analytics-candidate.mjs'
+      - 'tests/ga01-analytics.test.mjs'
+      - '.github/workflows/ga01-analytics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.1'
+      - run: node --test tests/ga01-analytics.test.mjs
