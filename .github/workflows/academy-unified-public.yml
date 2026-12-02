@@ -1,5 +1,13 @@
 name: Unified Academy student Hosting verification (no deployment)
 on:
+  workflow_call:
+    outputs:
+      bundle_digest:
+        description: SHA-256 of the verified Hosting provenance descriptor
+        value: ${{ jobs.student.outputs.bundle_digest }}
+      full_learning_digest:
+        description: SHA-256 of the full-learning Hosting provenance descriptor
+        value: ${{ jobs.student.outputs.full_learning_digest }}
   pull_request:
     paths:
       - 'apps/**'
@@ -15,20 +23,43 @@ on:
       - 'AGENTS.md'
       - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
       - '.github/workflows/**'
+      - '.github/ci/hosting-bundle*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   student:
+    outputs:
+      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
+      full_learning_digest: ${{ steps.bundle_full_learning.outputs.bundle_digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-academy-unified-public.mjs
       - run: node --test tests/search-release.test.mjs tests/academy-public-indexing.test.mjs
@@ -38,6 +69,21 @@ jobs:
           node scripts/ilp-academy-baseline.mjs release-evidence/academy-unified-public/manifest.json
       - name: Validate final Academy search artifact
         run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - name: Review analytics against final Academy artifact (no activation)
         run: node scripts/ga01-release-review.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-release-review.json
       - name: Enforce Academy-wide Google analytics isolation
@@ -60,7 +106,7 @@ jobs:
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-preview-smoke.mjs"
       - name: Independent Academy analytics exclusion acceptance
         env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ga01-release-acceptance.mjs academy
       - name: ILP consolidated exact-head acceptance (no deployment)
         run: node scripts/ilp-release-acceptance.mjs
@@ -103,7 +149,7 @@ jobs:
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-full-learning-public/firebase.unified-emulator.json "node scripts/academy-full-learning-public-smoke.mjs"
       - name: Independent full-learning analytics exclusion acceptance
         env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ga01-release-acceptance.mjs full
       - uses: actions/upload-artifact@v4
         if: always()
@@ -134,5 +180,33 @@ jobs:
         with:
           name: academy-unified-public-candidate
           path: release-evidence/academy-unified-public.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare exact-source verified Hosting bundle
+        id: bundle
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node --test .github/ci/hosting-bundle.test.mjs
+          node .github/ci/hosting-bundle.mjs pack academy release-evidence/academy-unified-public release-evidence/academy-unified-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy"
+      - name: Upload reusable Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-academy-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare exact-source verified full-learning Hosting bundle
+        id: bundle_full_learning
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node .github/ci/hosting-bundle.mjs pack academy-full-learning release-evidence/academy-full-learning-public release-evidence/academy-full-learning-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy-full-learning"
+      - name: Upload reusable full-learning Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy-full-learning/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

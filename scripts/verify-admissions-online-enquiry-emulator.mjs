@@ -40,7 +40,7 @@ const shellRouter=readFileSync(new URL('scripts/academy-shell-router.js',root),'
 const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
-const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:transport});}");
+const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:window.__syntheticRaceSubmit??transport});}");
 let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
 const outside=[],proxyDenied=[];
 const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
@@ -180,6 +180,46 @@ try{
  await page.evaluate(()=>{document.addEventListener('click',function observe(event){if(!event.target.closest('[data-enquiry-close]'))return;document.removeEventListener('click',observe);document.getElementById('academy-enquiry-dialog').dataset.receiptsAfterCloseClick=String(document.querySelectorAll('[data-enquiry-whatsapp-after]').length);});});
  await page.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await after.count(),0,'Receipt link must be removed on close');assert.equal(await page.locator('#academy-enquiry-dialog').getAttribute('data-receipts-after-close-click'),'0','Receipt cleanup must finish in the close click task');await page.getByRole('button',{name:'Enquire now',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);assert.equal(await after.count(),0,'No stale receipt on reopen');assert.equal(await page.locator('[data-enquiry-whatsapp-slot]').isVisible(),false);assert.deepEqual(requests,[firstId,firstId]);
  await page.getByLabel('Parent / guardian name').fill('Synthetic Reset');await page.keyboard.press('Escape');assert.equal(await page.locator('#academy-enquiry-dialog').evaluate(d=>d.open),false);assert.equal(await page.getByLabel('Parent / guardian name').inputValue(),'','Escape must clear abandoned input');await page.getByRole('button',{name:'Enquire now',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);assert.equal(await after.count(),0);assert.deepEqual(requests,[firstId,firstId]);
+ // Exercise real shell route disposal and same-element rebinding with deterministic, synthetic deferred transport.
+ // The existing Firestore journey above still uses native CORS and the actual emulator.
+ await page.goto(origin);
+ const receipts=[randomUUID(),randomUUID(),randomUUID()];
+ const race=await page.evaluate(async receipts=>{
+  const pending=[];
+  window.__syntheticRaceSubmit=()=>new Promise((resolve,reject)=>pending.push({resolve,reject}));
+  const form=document.getElementById('cf-enquiry-form'),dialog=document.getElementById('academy-enquiry-dialog'),button=form.querySelector('button[type=submit]'),fieldset=form.querySelector('fieldset'),status=form.querySelector('[role=status]');
+  const open=async()=>{
+   document.querySelector('[data-academy-enquiry-open]').click();
+   if(location.pathname==='/')dialog.querySelector('[data-enquiry-online]').click();
+   for(let i=0;i<100&&button.disabled;i++)await new Promise(resolve=>setTimeout(resolve,10));
+   if(button.disabled)throw Error('Race fixture did not bind');
+  };
+  const fill=()=>{for(const [name,value] of Object.entries({adultName:'Synthetic Parent',studentName:'Synthetic Student',mobile:'9999999999'}))form.elements.namedItem(name).value=value;form.querySelector('input[name=programme][value=jee-main]').checked=true;form.querySelector('input[name=level][value=class-12]').checked=true;form.elements.namedItem('callbackRequested').checked=true;form.requestSubmit();};
+  const move=path=>{history.pushState({},'',path);window.dispatchEvent(new Event('academy:routechange'));};
+  const state=()=>({open:dialog.open,pending:form.dataset.enquiryPending??null,button:button.disabled,fieldset:fieldset.disabled,status:status.textContent,links:form.querySelectorAll('[data-enquiry-whatsapp-after]').length});
+  await open();fill();const firstPending=state();
+  move('/jee/');const disposed=state();await open();const rebound=state();
+  // Resolve the abandoned success while the new binding is idle.
+  pending[0].resolve({state:'received',receipt:receipts[0]});await Promise.resolve();const idleAfterOld=state();
+  fill();move('/');await open();fill();const secondPending=state();
+  // Reject another abandoned submission while the current one is pending.
+  pending[1].reject(Error('Synthetic delayed failure'));await Promise.resolve();const pendingAfterOld=state();
+  pending[2].resolve({state:'received',receipt:receipts[2]});await Promise.resolve();const completed=state();
+  const link=form.querySelector('[data-enquiry-whatsapp-after]')?.href??'';
+  dialog.querySelector('[data-enquiry-close]').click();const closed=state();
+  delete window.__syntheticRaceSubmit;
+  return {firstPending,disposed,rebound,idleAfterOld,secondPending,pendingAfterOld,completed,closed,link,submissions:pending.length,sameForm:form===document.getElementById('cf-enquiry-form')};
+ },receipts);
+ assert.equal(race.sameForm,true);assert.equal(race.submissions,3);
+ assert.deepEqual(race.firstPending,{open:true,pending:'true',button:true,fieldset:true,status:'Submitting enquiry…',links:0});
+ assert.deepEqual(race.disposed,{open:false,pending:null,button:true,fieldset:true,status:'',links:0});
+ assert.deepEqual(race.rebound,{open:true,pending:null,button:false,fieldset:false,status:'',links:0});
+ assert.deepEqual(race.idleAfterOld,race.rebound,'Abandoned success must not disable or mutate the new binding');
+ assert.deepEqual(race.secondPending,race.firstPending);
+ assert.deepEqual(race.pendingAfterOld,race.secondPending,'Abandoned failure must not clear current pending state');
+ assert.deepEqual(race.completed,{open:true,pending:null,button:true,fieldset:true,status:'Enquiry received. Reference: '+receipts[2],links:1});
+ assert.ok(race.link.includes(receipts[2])&&!race.link.includes(receipts[0])&&!race.link.includes(receipts[1]));
+ assert.deepEqual(race.closed,race.disposed);assert.deepEqual(requests,[firstId,firstId]);
  assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
  const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
  await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
@@ -213,7 +253,7 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

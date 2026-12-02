@@ -54,6 +54,7 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
  // on each bind/disposal so neither a previous receipt nor its link can survive.
  const clearWhatsApp=()=>{if(whatsappSlot){whatsappSlot.replaceChildren();whatsappSlot.hidden=true;}};
  clearWhatsApp();
+ delete form.dataset.enquiryPending;
  let active=false,completed=false,disposed=false,last=null;
  fieldset.disabled=false;button.disabled=false;
  const onSubmit=async event=>{
@@ -71,10 +72,11 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
    completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
    if(family){const choice=onlineChoices.find(r=>r.id===fields.programme),label=levelOptions.find(([v])=>v===fields.level)?.[1];const url=new URL(enquiryHref(choice));url.searchParams.set('text','Hello Tiny Steps Academy, I have submitted an online enquiry.\nReference: '+result.receipt+'\nProgramme: '+programmeLabels[fields.programme]+'\nCurrent class: '+label+'.');const link=form.ownerDocument.createElement('a');link.className='academy-enquire-chat academy-enquiry-after';link.setAttribute('data-enquiry-whatsapp-after','');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';link.textContent='Optional: chat on WhatsApp about this enquiry ↗';whatsappSlot.replaceChildren(link);whatsappSlot.hidden=false;}
   }catch{if(!disposed)status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
-  finally{active=false;delete form.dataset.enquiryPending;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
+  // A disposed submission may still settle; only the current binding may touch the DOM.
+  finally{active=false;if(!disposed){delete form.dataset.enquiryPending;fieldset.disabled=completed;button.disabled=completed;}}
  };
  form.addEventListener('submit',onSubmit);
- return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';clearWhatsApp();};
+ return ()=>{if(disposed)return;disposed=true;form.removeEventListener('submit',onSubmit);last=null;delete form.dataset.enquiryPending;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';clearWhatsApp();};
 }
 // Real transport for a separately configured Firebase App Check provider and approved HTTPS endpoint.
 export function createOnlineEnquiryTransport({endpoint,getAppCheckToken,fetcher=globalThis.fetch}={}){

@@ -1,5 +1,6 @@
 name: Admissions integrated emulator verification
 on:
+  workflow_call:
   pull_request:
     paths:
       - 'docs/architecture/EDX_ADMISSIONS_W07_P08_P09_INTEGRATION_HANDOFF.md'
@@ -35,6 +36,13 @@ on:
       - 'apps/admissions-homepage/**'
       - 'infrastructure/admissions/w079c-integration-pin.json'
       - '.github/workflows/admissions-integrated-emulator.yml'
+      - '.github/ci/prepare-firestore-emulator*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -44,9 +52,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: public
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: public
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/checkout@v4
         with:
           ref: 0aa806ba4ffd28df95cb23853d41e49ac6a3e34f
@@ -55,10 +75,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: public/.nvmrc
+          cache: npm
+          cache-dependency-path: public/package-lock.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - name: Build and verify public candidate
         working-directory: public
         run: |
@@ -78,6 +115,15 @@ jobs:
       - name: Install pinned emulator tools
         working-directory: admin
         run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Set isolated emulator download directory
+        run: echo "FIREBASE_EMULATORS_PATH=$RUNNER_TEMP/edx-firebase-emulators-14.22.0" >> "$GITHUB_ENV"
+      - name: Restore exact Firestore emulator binary
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/edx-firebase-emulators-14.22.0/cloud-firestore-emulator-v1.19.8.jar
+          key: ${{ runner.os }}-${{ runner.arch }}-firebase-14.22.0-firestore-1.19.8-sha256-9d43599ed6151199e8d604dc87fac51218e49e5f3a48519b1ae560bbe5e3382d
+      - name: Verify or download checksum-pinned Firestore emulator
+        run: node public/.github/ci/prepare-firestore-emulator.mjs admin/infrastructure/admissions/emulator/node_modules/firebase-tools
       - name: Verify same-origin public and canonical enterprise paths
         working-directory: admin
         env:
@@ -90,7 +136,7 @@ jobs:
       - name: Independent family analytics isolation acceptance
         working-directory: public
         env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ga01-release-acceptance.mjs family
       - name: Offline release preflight (no cloud access)
         working-directory: public
