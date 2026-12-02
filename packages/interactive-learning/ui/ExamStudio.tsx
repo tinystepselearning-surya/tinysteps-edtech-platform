@@ -3,18 +3,11 @@ import {useEffect,useState} from 'react';
 import {quadraticExperiment,dilutionExperiment} from '../models/exam-concepts.ts';
 import {idealProjectile} from '../models/projectile.ts';
 import {createFrameLoop} from '../renderers/frame-loop.ts';
+import {fmt,Slider,Metrics,Predict} from './ExamControls.tsx';
+import {FrictionLab,EnergyLab,CollisionLab,CircuitLab} from './MechanicsLabs.tsx';
 import './exam-studio.css';
-type Lab='math'|'physics'|'chemistry';
-const labs=[{id:'math',title:'Quadratic roots',subject:'Mathematics',topic:'Quadratic equations'},{id:'physics',title:'Projectile motion',subject:'Physics',topic:'Kinematics'},{id:'chemistry',title:'Solution dilution',subject:'Chemistry',topic:'Solutions and concentration'}] as const;
-const fmt=(x:number)=>Number(x.toFixed(3)).toString();
-function Slider({label,value,min,max,step=1,unit='',onChange}:{label:string;value:number;min:number;max:number;step?:number;unit?:string;onChange:(v:number)=>void}){
- return <label className="exam-slider"><span>{label}<strong>{fmt(value)}{unit}</strong></span><input aria-label={label} type="range" min={min} max={max} step={step} value={value} onChange={e=>onChange(Number(e.target.value))}/></label>;
-}
-function Metrics({items}:{items:readonly (readonly [string,string])[]}){return <div className="exam-metrics">{items.map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>;}
-function Predict({question,options,answer,explanation}:{question:string;options:readonly string[];answer:number;explanation:string}){
- const [pick,setPick]=useState<number|null>(null),[checked,setChecked]=useState(false);
- return <section className="exam-predict"><p className="exam-kicker">PREDICT · TEST · EXPLAIN</p><h2>{question}</h2><div className="exam-options">{options.map((v,i)=><button key={v} aria-pressed={pick===i} onClick={()=>{setPick(i);setChecked(false);}}>{v}</button>)}</div><button className="exam-primary" disabled={pick===null} onClick={()=>setChecked(true)}>Check prediction</button>{checked&&<p role="status" className="exam-feedback">{pick===answer?'Correct. ':'Not quite. '}{explanation}</p>}</section>;
-}
+type Lab='math'|'physics'|'chemistry'|'friction'|'energy'|'collision'|'circuit';
+const labs=[{id:'math',title:'Quadratic roots',subject:'Mathematics',topic:'Quadratic equations'},{id:'physics',title:'Projectile motion',subject:'Physics',topic:'Kinematics'},{id:'chemistry',title:'Solution dilution',subject:'Chemistry',topic:'Solutions and concentration'},{id:'friction',title:'Forces and friction',subject:'Physics',topic:'Laws of motion'},{id:'energy',title:'Work and energy',subject:'Physics',topic:'Work, energy and power'},{id:'collision',title:'Momentum and collisions',subject:'Physics',topic:'Linear momentum'},{id:'circuit',title:'Series and parallel circuits',subject:'Physics',topic:'Current electricity'}] as const;
 function Quadratic(){
  const [a,setA]=useState(1),[b,setB]=useState(-4),[c,setC]=useState(3);
  const q=quadraticExperiment(a,b,c);
@@ -56,5 +49,5 @@ export function ExamStudio(){
  const [lab,setLab]=useState<Lab>('math');
  const [programme,setProgramme]=useState('JEE Main');
  const selected=labs.find(l=>l.id===lab)!;
- return <main className="exam-studio"><header className="exam-header"><div><p className="exam-kicker">TINY STEPS ACADEMY · CONCEPT STUDIO</p><h1>Exam Concept Laboratories</h1><p>Predict the result. Change the variables. Verify the mathematics.</p></div><a href="?">Block Builder</a></header><nav aria-label="Programme focus" className="exam-tabs">{['JEE Main','JEE Advanced','TG EAPCET','AP EAPCET'].map(p=><button key={p} aria-pressed={programme===p} onClick={()=>setProgramme(p)}>{p}</button>)}</nav><nav aria-label="Concept laboratory" className="exam-tabs">{labs.map(l=><button key={l.id} aria-pressed={lab===l.id} onClick={()=>setLab(l.id)}><small>{l.subject}</small>{l.title}</button>)}</nav><p className="exam-context">{programme} · {selected.topic} · Shared concept preview; programme-specific syllabus mapping and assessment review pending.</p>{lab==='math'?<Quadratic/>:lab==='physics'?<Projectile/>:<Dilution/>}<footer>Internal learning preview. No exam outcome guarantee, student records or public publication.</footer></main>;
+ return <main className="exam-studio"><header className="exam-header"><div><p className="exam-kicker">TINY STEPS ACADEMY · CONCEPT STUDIO</p><h1>Exam Concept Laboratories</h1><p>Predict the result. Change the variables. Verify the mathematics.</p></div><a href="?">Block Builder</a></header><nav aria-label="Programme focus" className="exam-tabs">{['JEE Main','JEE Advanced','TG EAPCET','AP EAPCET'].map(p=><button key={p} aria-pressed={programme===p} onClick={()=>setProgramme(p)}>{p}</button>)}</nav><nav aria-label="Concept laboratory" className="exam-tabs">{labs.map(l=><button key={l.id} aria-pressed={lab===l.id} onClick={()=>setLab(l.id)}><small>{l.subject}</small>{l.title}</button>)}</nav><p className="exam-context">{programme} · {selected.topic} · Shared concept preview; programme-specific syllabus mapping and assessment review pending.</p>{lab==='math'?<Quadratic/>:lab==='physics'?<Projectile/>:lab==='chemistry'?<Dilution/>:lab==='friction'?<FrictionLab/>:lab==='energy'?<EnergyLab/>:lab==='collision'?<CollisionLab/>:<CircuitLab/>}<footer>Internal learning preview. No exam outcome guarantee, student records or public publication.</footer></main>;
 }
