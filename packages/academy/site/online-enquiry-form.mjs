@@ -19,7 +19,7 @@ export function renderOnlineEnquiryForm(r,{mode='isolated-review',canonicalEntry
  // Legacy BITSAT guidance is never a public contact form. Test fixtures may render the generic six-choice form with no BITSAT option.
  const selected=onlineChoices.includes(r)?r:null;
  const landingPath=canonicalEntry?(selected?.entry??'/'):(selected?.path??'/online-coaching/');
- return '<section class="cf-form-panel'+(compact?' academy-compact-form':'')+'">'+(compact?'':'<h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p>')+'<form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'"'+(compact?' data-enquiry-version="3"':'')+' method="post"><fieldset disabled>'+ (compact?'<legend class="academy-sr-only">Online enquiry</legend>':'<legend>Online enquiry</legend>')+(compact?familyContactFields():contactFields(false))+selectionMarkup(selected)+(compact?familyConsentFields():consentFields(false))+'</fieldset><p role="status" aria-live="polite"></p>'+(compact?'<a class="academy-enquire-chat academy-enquiry-after" data-enquiry-whatsapp-after hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Optional: chat on WhatsApp about this enquiry ↗</a>':'')+'</form></section>';
+ return '<section class="cf-form-panel'+(compact?' academy-compact-form':'')+'">'+(compact?'':'<h2>Online coaching enquiry</h2><p>Isolated review only — use synthetic details. No live customer submission is enabled.</p>')+'<form id="cf-enquiry-form" data-programme="'+(selected?.id??'')+'" data-landing-path="'+landingPath+'"'+(compact?' data-enquiry-version="3"':'')+' method="post"><fieldset disabled>'+ (compact?'<legend class="academy-sr-only">Online enquiry</legend>':'<legend>Online enquiry</legend>')+(compact?familyContactFields():contactFields(false))+selectionMarkup(selected)+(compact?familyConsentFields():consentFields(false))+'</fieldset><p role="status" aria-live="polite"></p>'+(compact?'<div data-enquiry-whatsapp-slot hidden></div>':'')+'</form></section>';
 }
 // Public CTA-only review: native selectable radio buttons, no form element,
 // no contact collection, no request, no new script or CSP exception.
@@ -48,8 +48,12 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
  if(!['/','/online-coaching/'].includes(landingPath)&&!onlineChoices.some(r=>r.path===landingPath||r.entry===landingPath))throw Error('Unregistered enquiry form');
  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('[role="status"]'),fieldset=form.querySelector('fieldset');
  if(!button||!status||!fieldset)throw Error('Incomplete enquiry form');
- const family=form.dataset.enquiryVersion==='3',whatsapp=form.querySelector('[data-enquiry-whatsapp-after]');
- if(family&&(!whatsapp||!form.querySelector('input[name="studentName"]')))throw Error('Incomplete family enquiry form');
+ const family=form.dataset.enquiryVersion==='3',whatsappSlot=form.querySelector('[data-enquiry-whatsapp-slot]');
+ if(family&&(!whatsappSlot||!form.querySelector('input[name="studentName"]')))throw Error('Incomplete family enquiry form');
+ // No anchor or WhatsApp target exists until an accepted receipt. Clear the slot
+ // on each bind/disposal so neither a previous receipt nor its link can survive.
+ const clearWhatsApp=()=>{if(whatsappSlot){whatsappSlot.replaceChildren();whatsappSlot.hidden=true;}};
+ clearWhatsApp();
  let active=false,completed=false,disposed=false,last=null;
  fieldset.disabled=false;button.disabled=false;
  const onSubmit=async event=>{
@@ -65,12 +69,12 @@ export function bindOnlineEnquiryForm(form,{submit,requestId=()=>globalThis.cryp
    if(result?.state!=='received'||typeof result.receipt!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(result.receipt))throw Error('No valid receipt');
    if(disposed)return;
    completed=true;form.reset();last=null;fieldset.disabled=true;status.textContent='Enquiry received. Reference: '+result.receipt;
-   if(family){const choice=onlineChoices.find(r=>r.id===fields.programme),label=levelOptions.find(([v])=>v===fields.level)?.[1];const url=new URL(enquiryHref(choice));url.searchParams.set('text','Hello Tiny Steps Academy, I have submitted an online enquiry.\nReference: '+result.receipt+'\nProgramme: '+programmeLabels[fields.programme]+'\nCurrent class: '+label+'.');whatsapp.href=url.href;whatsapp.hidden=false;}
+   if(family){const choice=onlineChoices.find(r=>r.id===fields.programme),label=levelOptions.find(([v])=>v===fields.level)?.[1];const url=new URL(enquiryHref(choice));url.searchParams.set('text','Hello Tiny Steps Academy, I have submitted an online enquiry.\nReference: '+result.receipt+'\nProgramme: '+programmeLabels[fields.programme]+'\nCurrent class: '+label+'.');const link=form.ownerDocument.createElement('a');link.className='academy-enquire-chat academy-enquiry-after';link.setAttribute('data-enquiry-whatsapp-after','');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';link.textContent='Optional: chat on WhatsApp about this enquiry ↗';whatsappSlot.replaceChildren(link);whatsappSlot.hidden=false;}
   }catch{if(!disposed)status.textContent='Enquiry not confirmed. Please retry or contact us on WhatsApp.';}
   finally{active=false;delete form.dataset.enquiryPending;fieldset.disabled=disposed||completed;button.disabled=disposed||completed;}
  };
  form.addEventListener('submit',onSubmit);
- return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';if(whatsapp){whatsapp.hidden=true;whatsapp.removeAttribute('href');}};
+ return ()=>{disposed=true;form.removeEventListener('submit',onSubmit);last=null;form.reset();fieldset.disabled=true;button.disabled=true;status.textContent='';clearWhatsApp();};
 }
 // Real transport for a separately configured Firebase App Check provider and approved HTTPS endpoint.
 export function createOnlineEnquiryTransport({endpoint,getAppCheckToken,fetcher=globalThis.fetch}={}){
