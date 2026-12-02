@@ -9,7 +9,7 @@ const make=(options={})=>createConversionReview({mode:'isolated-rehearsal',platf
 test('exact HTTP 201 and successful receipt contract required',()=>{
  const e=fixture();assert.equal(receiptConfirmed(201,e.body),true);
  for(const status of [200,202,400,403,409,410,429,503,'201'])assert.equal(receiptConfirmed(status,e.body),false);
- for(const body of [null,{state:'received'},{receipt:e.body.receipt,state:'accepted'},{...e.body,adultName:'private'},{state:'received',receipt:'invalid'},Object.create(e.body)])assert.equal(receiptConfirmed(201,body),false);
+ for(const body of [null,undefined,false,0,'',[],{state:'received'},{receipt:e.body.receipt,state:'accepted'},{...e.body,adultName:'private'},{state:'received',receipt:'invalid'},Object.create(e.body)])assert.equal(receiptConfirmed(201,body),false);
  const getter={state:'received',get receipt(){throw Error('Must not read getter');}};assert.equal(receiptConfirmed(201,getter),false);
 });
 test('review only, explicit adult analytics consent before and after submission, no contact data',()=>{
@@ -29,5 +29,5 @@ test('bounded receipt memory fails closed rather than evicting dedupe keys',()=>
  const m=make({maxReceipts:1});m.consent(true,true);const e=fixture();assert.ok(m.review(e));assert.equal(m.review(fixture()),null);assert.equal(m.review(e),null);assert.throws(()=>make({maxReceipts:0}));
 });
 test('synthetic existing service and HTTP handler receipt/replay integration',async()=>{
- const r=await rehearseConversion();assert.equal(r.acceptedCandidates,1);assert.equal(r.replaySuppressed,true);assert.equal(r.actualDelivery,false);
+ const r=await rehearseConversion();assert.equal(r.acceptedCandidates,2);assert.equal(r.v2CallbackConsentNotAnalyticsConsent,true);assert.equal(r.replaySuppressed,true);assert.equal(r.actualDelivery,false);
 });

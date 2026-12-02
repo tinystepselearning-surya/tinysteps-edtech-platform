@@ -2,7 +2,7 @@
 // No GTM, storage, browser globals, network, CRM writes or changes to the intake contract.
 import {academyProgrammes,pageContext,platforms} from './ga01-policy.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(x);
-const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
+const exact=(x,keys)=>x!==null&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
 export const onlineEndpoint='https://admissions.tinystepslearning.com/api/public-enquiry';
 export function receiptConfirmed(status,body){
  return status===201&&exact(body,['receipt','state'])&&body.state==='received'&&uuid(body.receipt);

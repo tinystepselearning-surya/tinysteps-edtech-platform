@@ -1,6 +1,6 @@
 // Synthetic service and receipt exercise. Never submits to a real endpoint or loads Google.
 import assert from 'node:assert/strict';
-import {createEnquiryService,academyOrigin,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createEnquiryService,academyOrigin,noticeVersion,simplifiedNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createConversionReview,onlineEndpoint} from '../packages/analytics/ga01-conversion-review.mjs';
 import {randomUUID} from 'node:crypto';
@@ -24,7 +24,19 @@ export async function rehearseConversion(){
  const accepted=model.review(envelope(first));assert.equal(accepted.event,'generate_lead');assert.equal(accepted.deliveryAuthorized,false);
  const retry=await invoke(request);assert.deepEqual(retry,first);assert.equal(model.review(envelope(retry)),null);assert.equal(records.size,1);
  const invalid=await invoke({...request,adultAttested:false});assert.equal(invalid.status,400);assert.equal(model.review(envelope(invalid)),null);
+ // The simplified v2 form deliberately has no adult attestation field.
+ // Callback permission alone must not create analytics permission.
+ const simple={version:2,requestId:randomUUID(),landingPath,programme:'jee-main',adultName:'Synthetic Example',mobile:'+919000000000',level:'class-12',callbackRequested:true,noticeVersion:simplifiedNoticeVersion};
+ const second=await invoke(simple);assert.equal(second.status,201);
+ const v2=createConversionReview({mode:'isolated-rehearsal',platform:'academy',href:currentPage});
+ assert.equal(v2.review(envelope(second)),null);
+ assert.equal(v2.consent(true,true),true);
+ assert.equal(v2.review({...envelope(second),adultAtSubmission:false}),null);
+ assert.equal(v2.review({...envelope(second),analyticsAtSubmission:false}),null);
+ const v2candidate=v2.review(envelope(second));assert.equal(v2candidate.event,'generate_lead');assert.equal(v2candidate.deliveryAuthorized,false);
+ const simpleRetry=await invoke(simple);assert.deepEqual(simpleRetry,second);assert.equal(v2.review(envelope(simpleRetry)),null);
+ assert.equal(records.size,2);
  model.revoke();assert.equal(model.review(envelope(first)),null);
  assert.doesNotMatch(JSON.stringify(accepted),/Synthetic Example|9000000000|receipt|requestId|class-12/);
- return {mode:'SYNTHETIC_CONVERSION_REHEARSAL_ONLY',acceptedCandidates:1,replaySuppressed:true,invalidSuppressed:true,noConsentSuppressed:true,withdrawalSuppressed:true,actualDelivery:false};
+ return {mode:'SYNTHETIC_CONVERSION_REHEARSAL_ONLY',acceptedCandidates:2,v2CallbackConsentNotAnalyticsConsent:true,replaySuppressed:true,invalidSuppressed:true,noConsentSuppressed:true,withdrawalSuppressed:true,actualDelivery:false};
 }
