@@ -11,10 +11,19 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      verified_checkout: ${{ steps.source_identity.outputs.checkout }}
+      verified_tree: ${{ steps.source_identity.outputs.tree }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Capture actual source checkout and tree for merge evidence
+        id: source_identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'checkout=%s\ntree=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -163,6 +172,8 @@ jobs:
           CI_BASE: ${{ github.event.pull_request.base.sha }}
           CI_PR_NUMBER: ${{ github.event.pull_request.number }}
           CI_VERIFY_RESULT: ${{ needs.verify.result }}
+          CI_VERIFY_CHECKOUT: ${{ needs.verify.outputs.verified_checkout }}
+          CI_VERIFY_TREE: ${{ needs.verify.outputs.verified_tree }}
         run: node .github/ci/merge-gate.mjs
       - name: Preserve merge-check evidence
         if: always()
