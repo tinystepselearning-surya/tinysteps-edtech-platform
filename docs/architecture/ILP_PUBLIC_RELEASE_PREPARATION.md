@@ -5,3 +5,9 @@ Owner decision, 2026-12-02: make the completed ILP learning experience and origi
 - Retain all original question provenance, academic-quality findings, source uncertainties and session-local progress. Do not promote drafts into the approved-only Test Centre library or change its governance. No authenticated records, secure exam delivery, cloud writes, personal data, or family enquiry activation.
 - Exact baseline manifest checks, constrained artifact additions, complete final search gate, strict existing CSP, real Hosting emulator browser journeys, all-pathway slot counts, and preserved baseline isolation checks. New output uses the existing Academy Hosting site and headers, not an independent programme deployment. Existing Academy candidate remains the prior non-ILP variant.
 - Required before actual deployment: all exact-head CI green, inspect candidate artifacts, reconcile main, verify current production baseline and explicit target/owner deployment action. Independent content/source validation and physical-device/accessibility testing remain evidence gaps, not claimed approvals. 825 slots are not necessarily unique questions; incomplete syllabus coverage remains disclosed.
+
+## 12B integration source audit
+- Fixed direct assessment entry and nine concept deep links using existing lab IDs; invalid or programme-incompatible IDs fall back to a safe browse view, and preview defaults remain unchanged.
+- The public exam workspace shares the viewport with its header on standard mobile/desktop heights. Short-height mode retains ordinary scrolling.
+- Extended structural and actual Hosting browser verification to cover direct concept routes, invalid entry fallback, direct assessment entry and viewport containment.
+- CI was not registered at the time of the audit; these corrections remain source-verified, not browser-verified or deployed.

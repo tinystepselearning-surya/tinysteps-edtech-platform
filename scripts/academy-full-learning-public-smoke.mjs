@@ -18,7 +18,21 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('data:'))unexpected.push(r.url());});
   try{
    await page.goto(origin+'/');await page.locator('body > .academy-shell-fixed').getByRole('link',{name:'Learning Lab',exact:true}).click();await page.getByRole('heading',{name:'Interactive learning lab',exact:true}).waitFor();
-   await page.getByRole('link',{name:'Open exam laboratories',exact:true}).click();await page.getByRole('heading',{name:'Exam Concept Laboratories',exact:true}).waitFor();await page.getByRole('button',{name:'Practice assessment',exact:true}).click();
+   const conceptCases=[["math","Quadratic roots"],["physics","Projectile motion"],["friction","Forces and friction"],["energy","Work and energy"],["collision","Momentum and collisions"],["circuit","Series and parallel circuits"],["chemistry","Solution dilution"],["matrix-transform","Matrix transformations and determinants"],["membrane-transport","Membrane transport and diffusion"]];
+   for(const [concept,title] of conceptCases){
+    await page.goto(origin+'/learning-lab/?lab=exam&concept='+concept+(concept==='membrane-transport'?'&pathway=NEET%20UG':''));
+    await page.getByRole('heading',{name:'Exam Concept Laboratories',exact:true}).waitFor();
+    await page.locator('.exam-current strong').filter({hasText:title}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Experiment',exact:true}).getAttribute('aria-pressed'),'true');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'Public exam workspace exceeds viewport');
+   }
+   await page.goto(origin+'/learning-lab/?lab=exam&concept=not-a-real-lab&pathway=unknown');
+   await page.getByRole('button',{name:'Practice assessment',exact:true}).waitFor();
+   assert.equal(await page.getByRole('button',{name:'Browse labs',exact:true}).getAttribute('aria-pressed'),'true');
+   await page.getByRole('button',{name:'Practice assessment',exact:true}).click();
+   await page.getByRole('heading',{name:'Build a practice test',exact:true}).waitFor();
+   await page.goto(origin+'/learning-lab/');
+   await page.getByRole('link',{name:'Explore practice assessments',exact:true}).click();
    await page.getByRole('heading',{name:'Build a practice test',exact:true}).waitFor();
    for(const [pathway,count] of slots){
     await page.getByLabel('Programme',{exact:true}).selectOption(pathway);
@@ -27,7 +41,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    }
    await page.getByRole('button',{name:'Start assessment',exact:true}).click();await page.getByRole('heading',{name:/Question 1 of/}).waitFor();
    await page.getByRole('button',{name:'Submit assessment',exact:true}).click();await page.getByRole('button',{name:'Confirm submission',exact:true}).click();await page.getByRole('heading',{name:'Assessment results',exact:true}).waitFor();
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Assessment overflow');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
    rows.push({engine,width,slots:825,errors,violations,unexpected,status:'passed'});
