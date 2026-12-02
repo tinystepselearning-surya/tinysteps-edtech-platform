@@ -289,3 +289,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Academic depth 07A: six pilot guided investigations, 3-question sequences, numeric/exact-set/single response grading, temporary first/latest attempt tracking, 2026 NEET Biology topic/supplementary mapping. 52 labs, 231 eligible question slots; remaining 46 labs original practice. Exact candidate CI and academic approval pending. No deployment.
 
 - 07A follow-up: 06C exact CI 3/3 verified; temporary hint-use history corrected and invalid numeric browser check added. Exact 07A CI pending.
+
+- Academic depth 07B: all 11 Mathematics labs now enhanced (ten new guides and three-question sequences), 16/52 enhanced labs and 311 eligible programme-question slots. Stacked on 07A while its final browser workflow runs; exact verification and academic approval pending. No deployment.
