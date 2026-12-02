@@ -11,6 +11,7 @@ import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
+import {renderCanonicalEnquiryReview} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
 const project='demo-tiny-steps-admissions';
 assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
@@ -33,7 +34,7 @@ const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
 const requests=[],faults=[];
 const reviews=new Map(coachingRoutes.map(x=>[x.path,renderCoachingEnquiryReview(x)]));
 // Exercise the real form adapter with the consolidated landing path as well as historical review pages.
-const pageHtml=renderCoachingEnquiryReview(r,{canonicalEntry:true});
+const pageHtml=renderCanonicalEnquiryReview(r.entry,{script:true});
 const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
@@ -145,6 +146,7 @@ try{
  await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.equal(await page.locator('input[name=adultName]').getAttribute('autocomplete'),'name');assert.equal(await page.locator('input[name=mobile]').getAttribute('autocomplete'),'tel');assert.equal(await page.locator('input[name=mobile]').getAttribute('inputmode'),'tel');assert.ok(await page.locator('input[name=adultName]').isEditable());assert.ok(await page.locator('input[name=mobile]').isEditable());assert.equal(await page.locator('label.cf-choice-button:visible').count(),11);assert.equal(await page.locator('[data-enquiry-next]').count(),0);
  await page.getByLabel('Parent name / adult learner name').fill('Synthetic Review');
  await page.getByLabel('Parent mobile / WhatsApp number').fill('9999999999');
  await page.locator('label.cf-choice-button').filter({has:page.locator('input[value=neet-ug]')}).click();

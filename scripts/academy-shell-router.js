@@ -165,8 +165,8 @@
       void switchPage(path,{historyChange:true});
     }else if(targetGroup!==currentGroup||path!==currentPath){event.stopImmediatePropagation();location.reload();}
   },true);
-  // One delegated dialog controller for direct loads and same-document programme
-  // switches. Contact inputs stay disabled, nothing is persisted or transmitted.
+  // Single screen after learning format choice. No personal data is collected
+  // by the public fallback; the existing secure adapter is isolated separately.
   const enquiryEntries={'/':null,'/jee/':'jee-main','/jee-advanced/':'jee-advanced','/neet/':'neet-ug','/tg-eapcet/':'tg-eapcet','/ap-eapcet/':'ap-eapcet','/classes-6-10/':'school-stem'};
   function syncCourseView(path){
     const catalogue=document.getElementById('online-courses');if(!catalogue)return;
@@ -176,25 +176,14 @@
   }
   let enquiryState=null;
   function enquiryStep(state,step){
-    state.step=step;
     for(const panel of state.dialog.querySelectorAll('[data-enquiry-step]'))panel.hidden=panel.dataset.enquiryStep!==step;
-    for(const indicator of state.dialog.querySelectorAll('[data-enquiry-indicator]')){
-      indicator.toggleAttribute('data-active',indicator.dataset.enquiryIndicator===step);
-      if(indicator.dataset.enquiryIndicator===step)indicator.setAttribute('aria-current','step');else indicator.removeAttribute('aria-current');
-    }
-    state.dialog.querySelector('.academy-enquiry-progress').hidden=step==='mode';
-    const label={mode:'Choose learning format',contact:'Step 1 of 3: Contact',programme:'Step 2 of 3: Programme',class:'Step 3 of 3: Class'}[step];
-    state.dialog.querySelector('.academy-enquiry-status').textContent=label;
-    const panel=state.dialog.querySelector('[data-enquiry-step="'+step+'"]');
-    panel?.querySelector('button:not(:disabled),a[href]')?.focus({preventScroll:true});
+    state.dialog.querySelector('[data-enquiry-step="'+step+'"]')?.querySelector('button:not(:disabled),a[href]')?.focus({preventScroll:true});
   }
   function syncEnquiry(state){
     const d=state.dialog,programme=state.programme,level=state.level;
     for(const b of d.querySelectorAll('[data-enquiry-programme]'))b.setAttribute('aria-pressed',String(b.dataset.enquiryProgramme===programme));
     for(const b of d.querySelectorAll('[data-enquiry-class]'))b.setAttribute('aria-pressed',String(b.dataset.enquiryClass===level));
     const selected=[...d.querySelectorAll('[data-enquiry-programme]')].find(b=>b.dataset.enquiryProgramme===programme);
-    d.querySelector('[data-enquiry-next="class"]').disabled=!selected;
-    d.querySelector('[data-enquiry-selected]').textContent=selected?.dataset.enquiryName??'';
     const course=d.querySelector('[data-enquiry-course]');course.hidden=!state.courseTitle;course.textContent=state.courseTitle?'Interested in: '+state.courseTitle:'';
     const send=d.querySelector('[data-enquiry-send]');
     const classButton=[...d.querySelectorAll('[data-enquiry-class]')].find(b=>b.dataset.enquiryClass===level);
@@ -203,33 +192,27 @@
       const u=new URL(selected.dataset.enquiryWhatsapp);
       u.searchParams.set('text',u.searchParams.get('text')+(state.courseTitle?'\nInterested in course: '+state.courseTitle+'.':'')+'\nCurrent class: '+classButton.textContent.trim()+'.');
       send.href=u.href;
-    }
+    }else{send.removeAttribute('href');}
   }
   document.addEventListener('click',event=>{
     const node=event.target instanceof Element?event.target:null;if(!node)return;
     const open=node.closest('[data-academy-enquiry-open]');
     if(open){
-      const path=location.pathname;
-      if(!Object.hasOwn(enquiryEntries,path))return;
-      const d=document.getElementById('academy-enquiry-dialog');
-      if(!d){location.reload();return;}
-      if(d.open)return;
+      const path=location.pathname;if(!Object.hasOwn(enquiryEntries,path))return;
+      const d=document.getElementById('academy-enquiry-dialog');if(!d){location.reload();return;}if(d.open)return;
       const courseProgramme=open.dataset.courseProgramme,courseTitle=open.dataset.courseTitle;
       const validCourse=courseProgramme&&courseTitle&&courseProgramme===enquiryEntries[path]&&[...d.querySelectorAll('[data-enquiry-programme]')].some(p=>p.dataset.enquiryProgramme===courseProgramme);
-      const state={dialog:d,opener:open,programme:enquiryEntries[path],courseTitle:validCourse?courseTitle:null,level:null,step:null};
-      enquiryState=state;syncEnquiry(state);d.showModal();enquiryStep(state,path==='/'?'mode':'contact');
-      d.addEventListener('close',()=>{if(enquiryState===state){enquiryState=null;state.opener.isConnected&&state.opener.focus();}},{once:true});
-      return;
+      const state={dialog:d,opener:open,programme:enquiryEntries[path],courseTitle:validCourse?courseTitle:null,level:null};
+      enquiryState=state;syncEnquiry(state);d.showModal();enquiryStep(state,path==='/'?'mode':'online');
+      d.addEventListener('close',()=>{if(enquiryState===state){enquiryState=null;state.opener.isConnected&&state.opener.focus();}},{once:true});return;
     }
     const state=enquiryState;if(!state||!state.dialog.open||!state.dialog.contains(node))return;
     if(node.closest('[data-enquiry-close]')){state.dialog.close();return;}
-    if(node.closest('[data-enquiry-online]')){enquiryStep(state,'contact');return;}
+    if(node.closest('[data-enquiry-online]')){enquiryStep(state,'online');return;}
     const p=node.closest('[data-enquiry-programme]');
     if(p){if(state.programme!==p.dataset.enquiryProgramme){state.level=null;state.courseTitle=null;}state.programme=p.dataset.enquiryProgramme;syncEnquiry(state);return;}
     const level=node.closest('[data-enquiry-class]');
     if(level){state.level=level.dataset.enquiryClass;syncEnquiry(state);return;}
-    const step=node.closest('[data-enquiry-next]');
-    if(step&&!step.disabled){if(step.dataset.enquiryNext!=='class'||state.programme)enquiryStep(state,step.dataset.enquiryNext);return;}
     if(node.closest('[data-enquiry-send][aria-disabled="true"]'))event.preventDefault();
   });
   document.addEventListener('DOMContentLoaded',async()=>{
