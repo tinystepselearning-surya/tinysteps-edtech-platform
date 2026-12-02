@@ -152,3 +152,6 @@
 
 /* 10B bounded local revision suggestions */
 .ilp-revision{margin:16px 0;padding:12px;border:1px solid #c9d8e7;border-radius:10px;background:#f5f8fc}.ilp-revision label{display:grid;gap:5px;font-size:13px;font-weight:650}.ilp-revision select{min-height:44px;width:100%;max-width:340px;padding:8px;border:1px solid #829ab3;border-radius:8px;background:white;color:#18324e;font:inherit}.ilp-revision-row{border-top:1px solid #c9d8e7;padding:9px 0;display:grid;gap:4px;overflow-wrap:anywhere}.ilp-revision-row span,.ilp-revision-row small{font-size:13px;color:#36536e}
+
+/* 11A isolated curriculum review */
+.ilp-curriculum-lab{border-top:1px solid #c9d8e7;margin-top:12px;padding:12px 0;overflow-wrap:anywhere}.ilp-curriculum-lab h3{margin-top:0}.ilp-curriculum .ilp-assessment-card details h4{margin-bottom:4px}
