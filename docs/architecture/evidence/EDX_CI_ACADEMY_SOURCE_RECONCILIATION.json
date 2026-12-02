@@ -251,11 +251,21 @@
     "tests/academy-source-reconciliation.test.mjs"
   ],
   "allowedFollowupPaths": [
+    ".github/ci/concurrency-policy.test.mjs",
     ".github/ci/merge-gate-wait.mjs",
     ".github/ci/merge-gate-wait.test.mjs",
     ".github/ci/merge-gate.mjs",
     ".github/ci/merge-gate.test.mjs",
+    ".github/workflows/admissions-smart-demo.yml",
+    ".github/workflows/ci-development-impact.yml",
+    ".github/workflows/tg-eapcet-academy.yml",
+    ".github/workflows/tg-eapcet-search.yml",
+    ".github/workflows/tg-eapcet-test-centre.yml",
+    ".github/workflows/tg-eapcet-visuals.yml",
     ".github/workflows/verify.yml",
+    "docs/architecture/EDX_CI_BRANCH_PROTECTION_RUNBOOK.md",
+    "docs/architecture/EDX_CI_FINAL_ACCEPTANCE.md",
+    "docs/architecture/EDX_CI_PERFORMANCE_OPTIMISATION.md",
     "docs/architecture/EDX_CI_SOURCE_RECONCILIATION.md",
     "docs/architecture/evidence/EDX_CI_ACADEMY_SOURCE_RECONCILIATION.json"
   ],

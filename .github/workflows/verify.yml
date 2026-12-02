@@ -180,8 +180,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Verify merge gate contract
-        run: node --test .github/ci/merge-gate.test.mjs .github/ci/merge-gate-wait.test.mjs
+      - name: Verify CI merge, recovery and coverage contracts
+        run: node --test .github/ci/merge-gate.test.mjs .github/ci/merge-gate-wait.test.mjs .github/ci/prepare-recovery.test.mjs .github/ci/recover-pr-ci.test.mjs .github/ci/concurrency-policy.test.mjs
       - name: Require successful applicable exact-head PR workflows
         env:
           GH_TOKEN: ${{ github.token }}

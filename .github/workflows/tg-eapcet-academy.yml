@@ -19,9 +19,6 @@ on:
         type: string
 permissions:
   contents: read
-concurrency:
-  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 && format('edx-ci-dev-tg-eapcet-academy-pr-{0}', github.event.pull_request.number) || format('edx-ci-retain-tg-eapcet-academy-{0}-{1}', github.run_id, github.run_attempt) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dev/') && github.run_attempt == 1 }}
 jobs:
   academy:
     runs-on: ubuntu-latest
