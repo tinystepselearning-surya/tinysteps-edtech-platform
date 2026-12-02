@@ -97,7 +97,7 @@
       await Promise.all(payload.scripts.map(src=>import(src)));
       if(payload.group!=='ap-eapcet'&&!(registrations.get(payload.group)?.length))throw new Error('Missing programme mount adapter');
       if(!header)throw new Error('Missing persistent header');
-      if(enquiryState){enquiryState.dispose?.();enquiryState=null;}
+      if(enquiryState)closeEnquiry(enquiryState,false);
       clearCurrent();
       const template=document.createElement('template');template.innerHTML=payload.body;
       while(header.nextSibling)header.nextSibling.remove();
@@ -154,7 +154,7 @@
     void switchPage(path);
   },true);
   window.addEventListener('academy:routechange',()=>{
-    if(enquiryState&&location.pathname!==currentPath){const state=enquiryState;state.dispose?.();enquiryState=null;if(state.dialog.open)state.dialog.close();}
+    if(enquiryState&&location.pathname!==currentPath)closeEnquiry(enquiryState,false);
     currentPath=location.pathname;currentGroup=groupFor(currentPath);updateHeader(currentPath);syncCourseView(currentPath);
   });
   window.addEventListener('popstate',event=>{
@@ -177,6 +177,19 @@
     for(const panel of catalogue.querySelectorAll('[data-course-view]'))panel.hidden=panel.dataset.courseView!==view;
   }
   let enquiryState=null;
+  // Native close events are queued. Dispose before closing to clear receipt and personal fields immediately.
+  function disposeEnquiry(state){
+    if(state.disposed)return;
+    state.disposed=true;state.dispose?.();state.dispose=null;
+    state.dialog.removeEventListener('cancel',state.onCancel);
+    state.dialog.removeEventListener('close',state.onClose);
+    if(enquiryState===state)enquiryState=null;
+  }
+  function closeEnquiry(state,restoreFocus=true){
+    disposeEnquiry(state);
+    if(state.dialog.open)state.dialog.close();
+    if(restoreFocus&&state.opener.isConnected)state.opener.focus();
+  }
   async function bindSecureEnquiry(state){
     const form=state.form;if(!form||state.dispose||state.binding)return;
     state.binding=true;const status=form.querySelector('[role="status"]');status.textContent='Loading secure enquiry…';
@@ -216,18 +229,21 @@
     if(open){
       const path=location.pathname;if(!Object.hasOwn(enquiryEntries,path))return;
       const d=document.getElementById('academy-enquiry-dialog');if(!d){location.reload();return;}if(d.open)return;
+      if(enquiryState)disposeEnquiry(enquiryState);
       const courseProgramme=open.dataset.courseProgramme,courseTitle=open.dataset.courseTitle;
       const form=d.querySelector('#cf-enquiry-form');
       const validCourse=courseProgramme&&courseTitle&&courseProgramme===enquiryEntries[path];
       const state={dialog:d,form,opener:open,programme:enquiryEntries[path],courseTitle:validCourse?courseTitle:null,level:null,dispose:null,binding:false};
       enquiryState=state;if(!form)syncEnquiry(state);else{const course=d.querySelector('[data-enquiry-course]');course.hidden=!state.courseTitle;course.textContent=state.courseTitle?'Interested in: '+state.courseTitle:'';}
-      const preventPendingClose=event=>{if(form?.dataset.enquiryPending==='true')event.preventDefault();};
-      d.addEventListener('cancel',preventPendingClose);
-      d.addEventListener('close',()=>{d.removeEventListener('cancel',preventPendingClose);state.dispose?.();if(enquiryState===state){enquiryState=null;state.opener.isConnected&&state.opener.focus();}},{once:true});
+      state.onCancel=event=>{event.preventDefault();if(form?.dataset.enquiryPending!=='true')closeEnquiry(state);};
+      // Fallback for native closure; ignore a queued close from an earlier opening.
+      state.onClose=()=>{if(!d.open&&enquiryState===state)closeEnquiry(state);};
+      d.addEventListener('cancel',state.onCancel);
+      d.addEventListener('close',state.onClose);
       d.showModal();enquiryStep(state,path==='/'?'mode':'online');return;
     }
     const state=enquiryState;if(!state||!state.dialog.open||!state.dialog.contains(node))return;
-    if(node.closest('[data-enquiry-close]')){if(state.form?.dataset.enquiryPending!=='true')state.dialog.close();return;}
+    if(node.closest('[data-enquiry-close]')){if(state.form?.dataset.enquiryPending!=='true')closeEnquiry(state);return;}
     if(node.closest('[data-enquiry-online]')){enquiryStep(state,'online');return;}
     if(state.form)return;
     const p=node.closest('[data-enquiry-programme]');
