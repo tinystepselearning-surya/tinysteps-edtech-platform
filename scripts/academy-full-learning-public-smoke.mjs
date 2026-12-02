@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {programmeQuestions,resourceHref,priorityCssPath} from '../packages/academy/site/programme-question-priorities.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-full-learning-public'),origin='http://127.0.0.1:5097',manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
 assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);
 const response=await fetch(origin+'/learning-lab/');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy')??'',/connect-src 'none'/);
@@ -18,6 +19,56 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('data:'))unexpected.push(r.url());});
   try{
    const assertNoAnalytics=async()=>assert.equal(await page.evaluate(()=>typeof window.dataLayer==='undefined'&&!document.querySelector('#ts-analytics-choice,script[src*="googletagmanager.com"],script[src*="ga01-browser.mjs"]')),true,'Unexpected analytics state on learning surface');
+   const assertSection=async group=>{
+    const section=page.locator('.academy-priority-questions[data-priority-path="'+group.path+'"]');
+    await section.getByRole('heading',{level:2}).waitFor();
+    assert.equal(await section.getAttribute('data-priority-path'),group.path);
+    assert.equal(await section.locator('[data-priority-question]').count(),10);
+    assert.ok(await section.isVisible(),'Programme question section hidden: '+group.path);
+    await page.waitForFunction(p=>[...document.styleSheets].some(s=>s.href&&new URL(s.href).pathname===p&&(!s.media.mediaText||matchMedia(s.media.mediaText).matches)),priorityCssPath);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Programme priority section overflow: '+group.path);
+   };
+   for(const group of programmeQuestions){
+    const res=await page.goto(origin+group.path);assert.equal(res.status(),200);
+    await assertSection(group);await assertNoAnalytics();
+    // Check actual rendered links against the data, then exercise each destination.
+    for(const row of group.rows){
+     const href=resourceHref(group,row);if(!href)continue;
+     assert.equal(await page.locator('[data-priority-question="'+row.id+'"] a').getAttribute('href'),href);
+    }
+   }
+   // All six shared-header programme switches plus back/forward and JEE internal home transition.
+   await page.goto(origin+'/');
+   await page.evaluate(()=>{window.__r01NavigationProbe='same-document';});
+   for(const group of programmeQuestions){
+    await page.waitForFunction(()=>window.__academyShell?.ready===true);
+    await page.locator('body > .academy-shell-fixed a[href="'+group.path+'"]').first().click();
+    await page.waitForURL(origin+group.path);await assertSection(group);await assertNoAnalytics();
+    assert.equal(await page.evaluate(()=>window.__r01NavigationProbe),'same-document','Unexpected full reload: '+group.path);
+   }
+   await page.goBack();await page.waitForURL(origin+'/ap-eapcet/');await assertSection(programmeQuestions[4]);
+   await page.goForward();await page.waitForURL(origin+'/classes-6-10/');await assertSection(programmeQuestions[5]);
+   await page.waitForFunction(()=>window.__academyShell?.ready===true);
+   await page.locator('body > .academy-shell-fixed a[href="/"]').first().click();
+   await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});
+   await page.waitForFunction(()=>window.__academyShell?.ready===true);
+   await page.locator('body > .academy-shell-fixed a[href="/jee/"]').first().click();
+   await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
+   await page.goBack();await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});
+   await page.goForward();await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
+   assert.equal(await page.evaluate(()=>window.__r01NavigationProbe),'same-document','Programme history lost same-document navigation');
+   // Every new mapped exam link gets a programme-and-exact-lab assertion on both engines.
+   // Run once per engine at desktop; the six landing checks still run at both widths.
+   if(width===1440)for(const group of programmeQuestions)for(const row of group.rows){
+    const href=resourceHref(group,row);if(!href)continue;
+    const res=await page.goto(origin+href);assert.equal(res.status(),200);await assertNoAnalytics();
+    if(row.resourceTitle){
+     await page.waitForFunction(title=>document.querySelector('.exam-current strong')?.textContent===title,row.resourceTitle);
+     assert.ok((await page.locator('.exam-current > span').first().textContent()).startsWith(group.pathway+' · '));
+     assert.equal(await page.getByRole('button',{name:'Experiment',exact:true}).getAttribute('aria-pressed'),'true');
+    }else if(row.resource==='builder')await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();
+   
+   }
    await page.goto(origin+'/');await assertNoAnalytics();await page.locator('body > .academy-shell-fixed').getByRole('link',{name:'Learning Lab',exact:true}).click();await page.getByRole('heading',{name:'Interactive learning lab',exact:true}).waitFor();
    const conceptCases=[["math","Quadratic roots"],["physics","Projectile motion"],["friction","Forces and friction"],["energy","Work and energy"],["collision","Momentum and collisions"],["circuit","Series and parallel circuits"],["chemistry","Solution dilution"],["matrix-transform","Matrix transformations and determinants"],["membrane-transport","Membrane transport and diffusion"]];
    for(const [concept,title] of conceptCases){
@@ -45,7 +96,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    await assertNoAnalytics();assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-   rows.push({engine,width,slots:825,errors,violations,unexpected,analyticsStateAbsent:true,status:'passed'});
+   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,analyticsStateAbsent:true,status:'passed'});
   }finally{await ctx.close();}
  }}finally{await browser.close();}
 }

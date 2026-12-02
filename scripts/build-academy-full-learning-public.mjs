@@ -9,6 +9,7 @@ import {build} from 'vite';
 import {verifyManifestFiles,validateArtifact} from './search-release.mjs';
 import {publishStudentPage,verifyIndexablePage,publicOrigin} from './academy-public-indexing.mjs';
 import {ilpPublicRoute,ilpNavLink} from '../packages/academy/site/ilp-public-route.mjs';
+import {programmeQuestions,attachProgrammeQuestions,priorityCss,priorityCssPath,resourceHref,withPriorityStyles,enrichProgrammePayload,enrichPriorityRouter} from '../packages/academy/site/programme-question-priorities.mjs';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
 assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
@@ -28,12 +29,23 @@ assert.equal(oldHtml.length,786);
 for(const f of oldHtml){
  const file=join(site,f.path),html=read(file),needle='</div></nav></header><!--academy-shell-end-->';
  assert.equal(html.split(needle).length,2,'Shared navigation boundary missing: '+f.path);
- writeFileSync(file,html.replace(needle,ilpNavLink+needle));
+ writeFileSync(file,withPriorityStyles(html.replace(needle,ilpNavLink+needle)));
 }
+// Keep the legacy 786-route artifact unchanged; enrich six canonical roots in this derived release only.
+for(const group of programmeQuestions){
+ const file=join(site,group.path.slice(1),'index.html');
+ assert.ok(existsSync(file),'Missing programme landing: '+group.path);
+ for(const row of group.rows){const href=resourceHref(group,row);if(href){const p=new URL(href,publicOrigin).pathname;assert.ok(existsSync(join(site,p.slice(1),'index.html')),'Missing study resource: '+href);}}
+ const enriched=attachProgrammeQuestions(read(file),group);verifyIndexablePage(enriched,group.path);writeFileSync(file,enriched);
+ const payload=join(site,'academy-shell-routes',group.path.slice(1,-1)+'.js');
+ writeFileSync(payload,enrichProgrammePayload(read(payload),group));
+}
+writeFileSync(join(site,priorityCssPath.slice(1)),priorityCss);
+const router=join(site,'academy-shell-router.js');writeFileSync(router,enrichPriorityRouter(read(router)));
 const sitemap=join(site,'sitemap.xml'),xml=read(sitemap),url=publicOrigin+ilpPublicRoute.path;
 assert.ok(!xml.includes(url)&&xml.includes('</urlset>'));writeFileSync(sitemap,xml.replace('</urlset>','  <url><loc>'+url+'</loc></url>\n</urlset>'));
 const files=[];function scan(dir){for(const name of readdirSync(dir).sort()){const p=join(dir,name),st=lstatSync(p);assert.ok(!st.isSymbolicLink());if(st.isDirectory())scan(p);else{assert.ok(st.isFile());files.push({path:relative(site,p).split(sep).join('/'),sha256:hash(readFileSync(p))});}}}scan(site);
-const changed=new Set([...oldHtml.map(f=>f.path),'sitemap.xml']),byPath=new Map(files.map(f=>[f.path,f.sha256]));
+const changed=new Set([...oldHtml.map(f=>f.path),'sitemap.xml','academy-shell-router.js',...programmeQuestions.map(g=>'academy-shell-routes/'+g.path.slice(1,-1)+'.js')]),byPath=new Map(files.map(f=>[f.path,f.sha256]));
 for(const f of old.files){assert.ok(byPath.has(f.path));if(!changed.has(f.path))assert.equal(byPath.get(f.path),f.sha256,'Baseline artifact changed: '+f.path);}
 for(const f of files.filter(f=>!old.files.some(x=>x.path===f.path))){assert.match(f.path,/^learning-lab\/(?:index\.html|assets\/[A-Za-z0-9_.-]+\.(?:js|css))$/,'Unexpected learning output');}
 assert.equal(files.filter(f=>f.path.endsWith('index.html')).length,787);
