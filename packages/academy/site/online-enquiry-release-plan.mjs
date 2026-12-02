@@ -47,8 +47,17 @@ export function stageDisabledEnquiryRouting(academy,admissions,files){
 export const familyProviderSources=Object.freeze({
  script:Object.freeze(['https://www.google.com/recaptcha/','https://www.gstatic.com/recaptcha/']),
  frame:Object.freeze(['https://www.google.com/recaptcha/','https://recaptcha.google.com/recaptcha/']),
- connect:Object.freeze(['https://www.google.com/recaptcha/','https://firebaseappcheck.googleapis.com/'])
+ connect:Object.freeze(['https://www.google.com/recaptcha/','https://firebaseappcheck.googleapis.com/','https://content-firebaseappcheck.googleapis.com/'])
 });
+// Keep the owner probe network boundary derived from the explicit CSP provider sources.
+export function isFamilyProviderProbeDestination(u){
+ if(!(u instanceof URL)||u.protocol!=='https:'||u.username||u.password)return false;
+ if(u.href===endpoint.href)return true;
+ return Object.values(familyProviderSources).flat().some(source=>{
+  const allowed=new URL(source);
+  return u.origin===allowed.origin&&u.pathname.startsWith(allowed.pathname);
+ });
+}
 export function planFamilyIntakeBrowserPolicy(academy,admissions){
  const baseline=planOnlineEnquiryRouting(academy,admissions).academy.baselineCsp;
  const expected="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
