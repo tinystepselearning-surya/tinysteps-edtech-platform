@@ -269,3 +269,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 05A: five chemistry foundation labs, 20 draft questions, orbital constraint checks, electron bookkeeping, ordinal periodic exceptions and rotatable 3D molecular projections. 32 labs / 128 pairs. Stacked on 04B while preceding browser verification runs; exact CI pending, no deployment.
 
 - 05A follow-up: scene-adjacent molecule and bond example controls, improved projection depth ordering and orbital equivalent-slot tests; CI pending.
+
+- 05A correction: commit discrete token drops only on pointer release, preserving continuous drag behavior. Previous physics candidates green. Exact corrective CI pending.
