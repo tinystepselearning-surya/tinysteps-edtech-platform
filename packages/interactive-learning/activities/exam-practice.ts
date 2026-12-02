@@ -3,10 +3,11 @@ export type Programme=typeof programmes[number];
 import {mathScenarios,type MathLab} from './math-scenarios.ts';
 import {physicsScenarios,type PhysicsLab} from './physics-scenarios.ts';
 import {fieldScenarios,type FieldLab} from './field-scenarios.ts';
-export type ExamLab=MathLab|PhysicsLab|FieldLab|'math'|'physics'|'chemistry'|'friction'|'energy'|'collision'|'circuit';
+import {chemistryScenarios,type ChemistryLab} from './chemistry-scenarios.ts';
+export type ExamLab=MathLab|PhysicsLab|FieldLab|ChemistryLab|'math'|'physics'|'chemistry'|'friction'|'energy'|'collision'|'circuit';
 export type Question={question:string;options:readonly string[];answer:number;explanation:string};
 const q=(question:string,options:readonly string[],answer:number,explanation:string):Question=>({question,options,answer,explanation});
-export const examPractice:Record<Exclude<Programme,'JEE Main'>,Record<Exclude<ExamLab,MathLab|PhysicsLab|FieldLab>,Question>>={
+export const examPractice:Record<Exclude<Programme,'JEE Main'>,Record<Exclude<ExamLab,MathLab|PhysicsLab|FieldLab|ChemistryLab>,Question>>={
  'JEE Advanced':{
  math:q('For x² − 4x + c = 0, both distinct real roots must be positive. Which condition on c is necessary and sufficient?',['c < 0','0 < c < 4','c > 4'],1,'The sum is 4, product c must be positive, and Δ = 16 − 4c must be positive. Hence 0 < c < 4.'),
  physics:q('At u = 20 m/s and g = 10 m/s², compare launches at 30° and 60°. What is H₆₀ / H₃₀?',['1','2','3'],2,'H is proportional to sin²θ. The ratio is (3/4)/(1/4) = 3, although both ranges are equal.'),
@@ -35,4 +36,4 @@ export const examPractice:Record<Exclude<Programme,'JEE Main'>,Record<Exclude<Ex
  circuit:q('A 6 Ω and a 12 Ω resistor are in parallel across 12 V. What is the total current?',['1 A','2 A','3 A'],2,'I₁ = 12/6 = 2 A and I₂ = 12/12 = 1 A; total = 3 A.')
  }
 };
-export function practiceFor(programme:Programme,lab:ExamLab,base:Question):Question{if(lab in fieldScenarios[programme])return fieldScenarios[programme][lab as FieldLab].question;if(lab in physicsScenarios[programme])return physicsScenarios[programme][lab as PhysicsLab].question;if(lab in mathScenarios[programme])return mathScenarios[programme][lab as MathLab].question;return programme==='JEE Main'?base:examPractice[programme][lab as Exclude<ExamLab,MathLab|PhysicsLab|FieldLab>];}
+export function practiceFor(programme:Programme,lab:ExamLab,base:Question):Question{if(lab in chemistryScenarios[programme])return chemistryScenarios[programme][lab as ChemistryLab].question;if(lab in fieldScenarios[programme])return fieldScenarios[programme][lab as FieldLab].question;if(lab in physicsScenarios[programme])return physicsScenarios[programme][lab as PhysicsLab].question;if(lab in mathScenarios[programme])return mathScenarios[programme][lab as MathLab].question;return programme==='JEE Main'?base:examPractice[programme][lab as Exclude<ExamLab,MathLab|PhysicsLab|FieldLab|ChemistryLab>];}

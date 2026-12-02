@@ -265,3 +265,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 04A follow-up: 03B baseline CI verified 3/3 green. Period-proportional animations and separated torque handles; advancing 04A to existing PR #189 branch, exact CI pending.
 
 - Exam-first 04B: five waves/optics/fields/capacitance labs and 20 draft programme questions (27 labs / 108 pairs total). Staged separately from the active 04A CI; advance only after baseline acceptance. Model and browser tests added; no deployment.
+
+- Exam-first 05A: five chemistry foundation labs, 20 draft questions, orbital constraint checks, electron bookkeeping, ordinal periodic exceptions and rotatable 3D molecular projections. 32 labs / 128 pairs. Stacked on 04B while preceding browser verification runs; exact CI pending, no deployment.
