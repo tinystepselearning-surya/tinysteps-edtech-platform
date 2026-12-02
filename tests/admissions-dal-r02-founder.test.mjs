@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFounderQueueService,collections,founderGrantKey,reviewProject} from '../infrastructure/admissions/emulator/editorial-founder-service.mjs';
+import {createFounderQueueService,collections,founderGrantKey,reviewProject,EditorialAuthenticationRequired} from '../infrastructure/admissions/emulator/editorial-founder-service.mjs';
 import {drafts} from '../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
 import {createEditorialRecord,transition} from '../scripts/admissions-dal05-workflow.mjs';
@@ -72,4 +72,14 @@ test('direct approval requires current founder profile and exact attributed revi
  state.get('organisationMemberships/'+organisationMembershipId).effectiveStartAt=start;
  assert.equal(state.get(p).record.version,v);
  assert.equal((await service.decide('valid',command)).status,'approved');
+});
+
+test('session binding is stable across recent reauthentication but changes when grant revision changes',async()=>{
+ const {service,state,grantPath,token}=setup();
+ const original=await service.session('valid');
+ assert.match(original.sessionKey,/^[a-f0-9]{64}$/);assert.equal(original.expiresAt,(token.auth_time+901)*1000);
+ assert.ok(original.examFacts.some(x=>x.id==='jee-advanced-2027-exam-date'&&x.usable));
+ token.auth_time-=30;const recent=await service.session('valid');assert.equal(recent.sessionKey,original.sessionKey);assert.notEqual(recent.expiresAt,original.expiresAt);
+ state.get(grantPath).revision++;assert.notEqual((await service.session('valid')).sessionKey,original.sessionKey);
+ token.auth_time-=901;await assert.rejects(service.session('valid'),EditorialAuthenticationRequired);
 });

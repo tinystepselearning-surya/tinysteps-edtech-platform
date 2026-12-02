@@ -6,11 +6,18 @@ import {sources,evidenceByArticle} from '../../../scripts/admissions-dal02-evide
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.mjs';
 import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mjs';
+import {editorialFactCatalogue} from '../../../scripts/admissions-dal04-authorities.mjs';
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
 export const founderGrantKey=uid=>hash(uid);
+export class EditorialAuthenticationRequired extends Error{
+ constructor(){super('Sign in again to continue');this.name='EditorialAuthenticationRequired';}
+}
+export class EditorialVersionConflict extends Error{
+ constructor(){super('The saved blog has changed');this.name='EditorialVersionConflict';}
+}
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const same=(x,y)=>x?.tenantId===y.tenantId&&x?.organisationId===y.organisationId;
@@ -25,10 +32,11 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
  need(projectId===reviewProject&&typeof verifyToken==='function'&&typeof transaction==='function');
  async function run(token,work,readOnly,role='founder'){
   need(typeof token==='string'&&token.length>0&&token.length<=8192);
-  const t=await verifyToken(token,true);
+  let t;try{t=await verifyToken(token,true);}catch{throw new EditorialAuthenticationRequired();}
   const clockValue=clock();need(clockValue instanceof Date&&Number.isFinite(clockValue.getTime()));
   const now=clockValue.toISOString(),asOf=now.slice(0,10);
-  need(t?.aud===projectId&&t.email_verified===true&&t.firebase?.sign_in_provider==='password'&&typeof t.uid==='string'&&t.uid.length>0&&t.uid.length<=128&&Number.isSafeInteger(t.auth_time)&&t.auth_time<=Math.floor(clockValue.getTime()/1000)&&Math.floor(clockValue.getTime()/1000)-t.auth_time<=900);
+  need(t?.aud===projectId&&t.email_verified===true&&t.firebase?.sign_in_provider==='password'&&typeof t.uid==='string'&&t.uid.length>0&&t.uid.length<=128&&Number.isSafeInteger(t.auth_time)&&t.auth_time<=Math.floor(clockValue.getTime()/1000));
+  if(Math.floor(clockValue.getTime()/1000)-t.auth_time>900)throw new EditorialAuthenticationRequired();
   return transaction(async tx=>{
    const g=await tx.read(collections.grants+'/'+founderGrantKey(t.uid));
    need(g&&['platform-admin','founder'].includes(g.role)&&(role===null||g.role===role)&&g.status==='active'&&version(g.revision)&&['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(g[k]))&&current(g.effectiveStartAt,now)&&g.effectiveEndAt===null);
@@ -37,7 +45,8 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(p?.personId===g.personId&&p.kind==='adult'&&p.status==='active'&&i?.authIdentityId===g.authIdentityId&&i.personId===g.personId&&i.provider==='firebase'&&i.providerSubject===t.uid&&i.status==='active');
    need(m?.organisationMembershipId===g.organisationMembershipId&&m.personId===g.personId&&m.organisationId===g.organisationId&&m.role==='member'&&m.status==='active'&&m.effectiveEndAt===null&&current(m.effectiveStartAt,now));
    need(tm?.tenantMembershipId===g.tenantMembershipId&&tm.personId===g.personId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&current(tm.effectiveStartAt,now));
-   return work(tx,g,now,asOf);
+   const sessionKey=hash(JSON.stringify([projectId,t.uid,g.personId,g.tenantId,g.organisationId,g.authIdentityId,g.organisationMembershipId,g.tenantMembershipId,g.role,g.revision]));
+   return work(tx,g,now,asOf,{sessionKey,expiresAt:(t.auth_time+901)*1000});
   },{readOnly});
  }
  function scoped(x,g){return x&&uuid(x.articleId)&&same(x,g)&&x.status===x.record?.status&&uuid(x.assignedFounderId)&&x.record.author?.id===x.assignedFounderId;}
@@ -79,8 +88,8 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
  }
  return {
   async session(token){
-   return run(token,async(tx,g,now,asOf)=>{
-    const result={role:g.role,productionAuthorized:false,references:Object.entries(sources).map(([id,s])=>({id,title:s.title,url:s.url}))};
+   return run(token,async(tx,g,now,asOf,identity)=>{
+    const result={role:g.role,...identity,productionAuthorized:false,references:Object.entries(sources).map(([id,s])=>({id,title:s.title,url:s.url})),examFacts:editorialFactCatalogue(asOf)};
     if(g.role==='platform-admin'){
      const profiles=await tx.profiles(g.tenantId,g.organisationId,26);need(Array.isArray(profiles)&&profiles.length<=26);
      const founders=[];
@@ -184,7 +193,8 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    if(action==='delete')need(input.confirmDelete===true);
    return run(token,async(tx,g,now,asOf)=>{
     const x=await tx.read(collections.articles+'/'+input.articleId);
-    need(scoped(x,g)&&x.articleId===input.articleId&&x.record.version===input.expectedVersion&&x.status!=='deleted');
+    need(scoped(x,g)&&x.articleId===input.articleId&&x.status!=='deleted');
+    if(x.record.version!==input.expectedVersion)throw new EditorialVersionConflict();
     if(['submit','approve-on-behalf','prepare-release'].includes(action)){
      const author=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
@@ -217,7 +227,8 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(action&&exact(input,keys)&&uuid(input.articleId)&&version(input.expectedVersion)&&(action==='approve'?input.confirmAttribution===true:typeof input.note==='string'&&input.note.trim().length>0&&input.note.length<=1000));
    return run(token,async(tx,g,now,asOf)=>{
     const path=collections.articles+'/'+input.articleId,x=await tx.read(path);
-    need(assigned(x,g)&&x.articleId===input.articleId&&x.record.version===input.expectedVersion);
+    need(assigned(x,g)&&x.articleId===input.articleId);
+    if(x.record.version!==input.expectedVersion)throw new EditorialVersionConflict();
     if(action==='approve'){
      const author=await authorFor(tx,g,g.personId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));

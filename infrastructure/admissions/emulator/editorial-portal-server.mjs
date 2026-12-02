@@ -6,13 +6,22 @@ import {pathToFileURL} from 'node:url';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore} from 'firebase-admin/firestore';
-import {createEmulatorFounderQueueService,reviewProject} from './editorial-founder-service.mjs';
+import {createEmulatorFounderQueueService,reviewProject,EditorialAuthenticationRequired,EditorialVersionConflict} from './editorial-founder-service.mjs';
 const base='/surya/blogs/';
 export const origin='http://127.0.0.1:4183';
 const assets={[base]:['editorial-portal.html','text/html'],[base+'portal.js']:['editorial-portal.js','text/javascript'],[base+'portal.css']:['editorial-portal.css','text/css']};
 const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'Permissions-Policy':'camera=(), microphone=(), geolocation=()'};
 const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 function local(){if(process.env.GCLOUD_PROJECT!==reviewProject||process.env.FIREBASE_AUTH_EMULATOR_HOST!=='127.0.0.1:9099'||process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080'||process.env.GOOGLE_APPLICATION_CREDENTIALS||['GOOGLE_CLOUD_PROJECT','GCP_PROJECT'].some(k=>process.env[k]&&process.env[k]!==reviewProject))throw Error('Isolated editorial emulator required');}
+// Only known, non-sensitive validation messages are exposed after a scoped operation fails.
+const validationMessages=Object.freeze({
+ 'Incomplete article':'Complete the title, summary and article sections before approval.',
+ 'Unresolved research evidence':'Add valid research references, a direct answer, practical application and limitations.',
+ 'Invalid article questions':'Complete each question and answer or remove the unfinished entry.',
+ 'Exam facts missing, stale, unverified or wrong examination year':'Select current official evidence for the stated examination year.',
+ 'Invalid draft evidence scope':'Select a valid year and registered official evidence, or choose evergreen.',
+ 'Evergreen scope cannot carry exam facts':'Remove examination-year facts from evergreen articles.'
+});
 const send=(res,code,data)=>{res.writeHead(code,{...headers,'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));};
 async function body(req){if(req.headers['content-type']!=='application/json'||req.headers['content-encoding'])throw Error('Invalid input');let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>650000)throw Error('Body too large');chunks.push(chunk);}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));}
 export function createEditorialPortalServer(service){
@@ -51,7 +60,12 @@ export function createEditorialPortalServer(service){
     }
     const match=/^Bearer ([^\s]{1,8192})$/.exec(req.headers.authorization??'');if(!match)throw Error('Denied');
     return send(res,200,await ops[op](match[1],x));
-   }catch{return send(res,403,{error:'Operation unavailable. Check access, required fields or refresh the saved blog before retrying.'});}
+   }catch(e){
+    if(op!=='login'&&e instanceof EditorialAuthenticationRequired)return send(res,401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
+    if(op!=='login'&&e instanceof EditorialVersionConflict)return send(res,409,{code:'VERSION_CONFLICT',error:'The saved blog changed. Review the latest revision before retrying; your unsaved edits have not been submitted.'});
+    if(op!=='login'&&Object.hasOwn(validationMessages,e?.message))return send(res,422,{code:'VALIDATION',error:validationMessages[e.message]});
+    return send(res,403,{error:'Operation unavailable. Check access, required fields or refresh the saved blog before retrying.'});
+   }
    finally{inflight--;}
   }catch{if(!res.headersSent)send(res,400,{error:'Request unavailable'});else res.end();}
  });

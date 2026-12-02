@@ -2,7 +2,7 @@
 // Never import this rehearsal state into production or treat demo actors as authenticated users.
 import {createHash} from 'node:crypto';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
-import {validateFactReferences} from './admissions-dal04-authorities.mjs';
+import {validateFactReferences,facts} from './admissions-dal04-authorities.mjs';
 const clone=structuredClone;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
@@ -28,7 +28,7 @@ function validateDraftContent(r){
  requireThat(e&&str(e.answer,8000)&&str(e.application,8000)&&str(e.limitations,8000)&&Array.isArray(e.sourceIds)&&e.sourceIds.length<=30&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)),'Unresolved research evidence');
  requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&str(q.q,500)&&str(q.a,8000)),'Invalid article questions');
  const scope=r.examScope;
- requireThat(scope&&Object.keys(scope).length===3&&Array.isArray(scope.factIds)&&scope.factIds.length<=20&&new Set(scope.factIds).size===scope.factIds.length&&scope.factIds.every(v=>str(v,100)), 'Invalid draft evidence scope');
+ requireThat(scope&&Object.keys(scope).length===3&&Array.isArray(scope.factIds)&&scope.factIds.length<=20&&new Set(scope.factIds).size===scope.factIds.length&&scope.factIds.every(v=>str(v,100)&&Object.hasOwn(facts,v)), 'Invalid draft evidence scope');
  requireThat((scope.mode==='evergreen'&&scope.year===null&&scope.factIds.length===0)||(scope.mode==='year-specific'&&Number.isInteger(scope.year)&&scope.year>=2000&&scope.year<=2100),'Invalid draft evidence scope');
 }
 function authorValid(r,asOf){

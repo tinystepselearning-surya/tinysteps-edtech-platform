@@ -28,3 +28,9 @@ export function validateFactReferences(ids,year,asOf){
  if(!Array.isArray(ids)||ids.length===0||new Set(ids).size!==ids.length||ids.some(id=>!usableFact(id,{year,asOf})))throw Error('Exam facts missing, stale, unverified or wrong examination year');
  return ids.map(id=>usableFact(id,{year,asOf}));
 }
+
+// Public source registry projection for the authenticated editor.
+export function editorialFactCatalogue(asOf){
+ if(!date(asOf))throw Error('Invalid evidence review date');
+ return Object.entries(facts).map(([id,f])=>({id,exam:f.exam,year:f.year,statement:f.statement,sourceUrl:f.sourceUrl,sourceTitle:f.sourceTitle,verifiedAt:f.verifiedAt,recheckBy:f.recheckBy,usable:!!usableFact(id,{year:f.year,asOf})}));
+}
