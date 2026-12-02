@@ -51,7 +51,17 @@ export function enrichAggregate(path,html,layout='baseline'){
   const pattern=/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;const matches=[...result.matchAll(pattern)];assert.equal(matches.length,1);
   return result.replace(pattern,(_,raw)=>{const graph=JSON.parse(raw);assert.ok(Array.isArray(graph['@graph']));graph['@graph'].push(datasetSchema());return '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>';});
  }
- if(insightCards(path).length)return insert(html,'academic-insights','Historical academic achievements','<p>'+esc(historical)+'</p>'+cards(path)+'<p>'+link(primary,'Explore the complete historical achievements')+'</p>');
+ if(insightCards(path).length){
+  const body='<p>'+esc(historical)+'</p>'+cards(path)+'<p>'+link(primary,'Explore the complete historical achievements')+'</p>';
+  // The public institutional homepage already has an achievements anchor.
+  // Replace its duplicated teaser with the sourced results, keeping the journey navigation.
+  if(layout==='r02'&&path==='/sri-rama/'){
+   const previous=/<section id="achievements" class="content-section sr-editorial-section [^"]*">[\s\S]*?<\/section>/g;
+   assert.equal([...html.matchAll(previous)].length,1,'Expected one original homepage achievements section');
+   return html.replace(previous,()=>'<div id="achievements">'+section('academic-insights','Historical academic achievements',body)+'</div>');
+  }
+  return insert(html,'academic-insights','Historical academic achievements',body);
+ }
  return html;
 }
 export function aggregateRelease(){

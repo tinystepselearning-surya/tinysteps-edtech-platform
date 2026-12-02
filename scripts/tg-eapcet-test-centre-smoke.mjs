@@ -12,6 +12,12 @@ try{
  assert.ok(ready);
  browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(url);await page.getByRole('heading',{name:'Build your free test'}).waitFor();
+ // The old learner-history key is removed without touching unrelated storage.
+ await page.evaluate(()=>{localStorage.setItem('tg-eapcet-local-progress-v1','legacy-test');localStorage.setItem('unrelated-test','keep');});
+ await page.reload();await page.getByRole('heading',{name:'Build your free test'}).waitFor();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('tg-eapcet-local-progress-v1')),null);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated-test')),'keep');
+ await page.evaluate(()=>localStorage.removeItem('unrelated-test'));
  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
  await page.getByRole('combobox',{name:'Examination stream'}).selectOption('agriculture-pharmacy');
  await page.getByRole('combobox',{name:'Test mode'}).selectOption('mock');
@@ -37,7 +43,7 @@ try{
  // Advance the browser clock, not stored question data or marks.
  await page.clock.install({time:new Date()});await page.clock.fastForward(61000);
  await page.getByRole('heading',{name:'Your practice results'}).waitFor();await page.getByText(/Time expired/).waitFor();
- // Verify completed history survives a new page in the same browser context.
+ // Verify completed history survives a refresh in this tab, but not an independently opened tab.
  await page.getByRole('button',{name:'Create another test'}).click();
  await page.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
  await page.getByRole('heading',{name:'Attempt history & trends'}).waitFor();
@@ -46,8 +52,16 @@ try{
  await page.getByRole('button',{name:'Practise missed questions'}).click();
  await page.getByText(/selected revision questions/).waitFor();
  await page.getByRole('button',{name:'Clear revision selection'}).click();
- const second=await context.newPage();second.on('pageerror',e=>errors.push(String(e)));
- await second.goto(url);await second.getByRole('heading',{name:'Learning progress'}).waitFor();
+ assert.ok(await page.evaluate(()=>sessionStorage.getItem('tg-eapcet-session-progress-v1')));
+ assert.equal(await page.evaluate(()=>localStorage.length),0);
+ const isolated=await context.newPage();isolated.on('pageerror',e=>errors.push(String(e)));
+ await isolated.goto(url);await isolated.getByRole('heading',{name:'Learning progress'}).waitFor();
+ await isolated.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
+ await isolated.getByText('No completed attempts in this stream.').waitFor();
+ assert.equal(await isolated.evaluate(()=>sessionStorage.getItem('tg-eapcet-session-progress-v1')),null);
+ await isolated.close();
+ const second=page;
+ await second.reload();await second.getByRole('heading',{name:'Learning progress'}).waitFor();
  await second.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
  assert.equal(await second.locator('.trend-row').count(),2);
  await second.getByRole('button',{name:/Mistakes \(/}).click();
@@ -76,5 +90,6 @@ try{
  await second.getByRole('button',{name:'Clear local history'}).click();await second.getByRole('button',{name:'Confirm clear history'}).click();
  await second.getByRole('heading',{name:'Build your free test'}).waitFor();
  await second.reload();await second.getByText('No completed attempts in this stream.').waitFor();
+ assert.equal(await second.evaluate(()=>localStorage.length),0);
  assert.deepEqual(errors,[]);console.log('TG EAPCET advanced test centre mobile, tablet and desktop smoke passed');
 }finally{if(browser)await browser.close();server.kill();}

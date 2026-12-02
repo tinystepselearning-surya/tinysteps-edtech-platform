@@ -87,7 +87,9 @@ const data=[
       "junior-colleges-in-telangana/",
       "guides/residential-vs-day-scholar/",
       "programmes/mpc/",
-      "programmes/bipc/"
+      "programmes/bipc/",
+      "campuses/miyapur-ac/",
+      "campuses/miyapur-girls/"
     ]
   ],
   [
@@ -345,10 +347,10 @@ export const discoveryRoutes=Object.freeze(data.map(([slug,title,h1,description,
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const a=(href,label,cls='')=>'<a href="'+esc(href)+'"'+(cls?' class="'+esc(cls)+'"':'')+'>'+esc(label)+'</a>';
 const p=s=>'<p>'+esc(s)+'</p>';
-const label=path=>discoveryRoutes.find(r=>r.path===path)?.h1??({'campuses/':'Explore Sri Raama campuses','programmes/':'Explore academic programmes','achievements/':'Student achievements','campus-life/':'Campus life','learning-methodology/':'Teaching and learning','programmes/mpc/':'MPC Intermediate','programmes/bipc/':'BiPC Intermediate','programmes/jee/':'JEE Main & Advanced','programmes/neet/':'NEET UG','programmes/eapcet/':'TG/AP EAPCET'}[path.slice(base.length)]??'Explore Sri Raama');
+const label=path=>discoveryRoutes.find(r=>r.path===path)?.h1??({'campuses/':'Explore Sri Raama campuses','programmes/':'Explore academic programmes','achievements/':'Student achievements','campus-life/':'Campus life','learning-methodology/':'Teaching and learning','programmes/mpc/':'MPC Intermediate','programmes/bipc/':'BiPC Intermediate','programmes/jee/':'JEE Main & Advanced','programmes/neet/':'NEET UG','programmes/eapcet/':'TG/AP EAPCET','campuses/miyapur-ac/':'Miyapur Boys A/C Residential Campus','campuses/miyapur-girls/':'Miyapur Girls Residential Campus'}[path.slice(base.length)]??'Explore Sri Raama');
 const section=(title,content)=>'<section class="content-section"><div class="section-heading"><h2>'+esc(title)+'</h2></div>'+content+'</section>';
 export function renderDiscovery(route,header,footer){
- const url=origin+route.path, graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#page',url,name:route.title,description:route.description,inLanguage:'en-IN',breadcrumb:{'@id':url+'#breadcrumbs'}},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{ '@type':'ListItem',position:1,name:'Admissions',item:origin+'/'},{'@type':'ListItem',position:2,name:'Sri Raama',item:origin+base},{'@type':'ListItem',position:3,name:route.h1,item:url}]}]};
+ const url=origin+route.path, siteId=origin+'/#website',publisherId='https://tinystepslearning.com/#organization',institutionId=origin+base+'#institution',graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':publisherId,name:'Tiny Steps Learning',url:'https://tinystepslearning.com/'},{'@type':'WebSite','@id':siteId,name:'Tiny Steps Admissions',url:origin+'/',inLanguage:'en-IN',publisher:{'@id':publisherId}},{'@type':'EducationalOrganization','@id':institutionId,name:'Sri Raama Educational Institutions',url:origin+base},{'@type':'WebPage','@id':url+'#page',url,name:route.title,description:route.description,inLanguage:'en-IN',isPartOf:{'@id':siteId},about:{'@id':institutionId},publisher:{'@id':publisherId},breadcrumb:{'@id':url+'#breadcrumbs'}},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{ '@type':'ListItem',position:1,name:'Admissions',item:origin+'/'},{'@type':'ListItem',position:2,name:'Sri Raama',item:origin+base},{'@type':'ListItem',position:3,name:route.h1,item:url}]}]};
  const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(route.title)+'</title><meta name="description" content="'+esc(route.description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(route.title)+'"><meta property="og:description" content="'+esc(route.description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="website"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script><link rel="stylesheet" href="/assets/site.css">';
  const links='<div class="cards">'+route.links.map(path=>'<article><h3>'+a(path,label(path))+'</h3></article>').join('')+'</div>';
  const body='<a class="skip" href="#content">Skip to content</a>'+header+'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li>'+a('/','Admissions')+'</li><li>'+a(base,'Sri Raama')+'</li><li><span aria-current="page">'+esc(route.h1)+'</span></li></ol></nav><main id="content"><div class="hero"><div class="wrap"><div class="hero-copy"><p class="eyebrow">Sri Raama · College discovery</p><h1>'+esc(route.h1)+'</h1>'+p(route.answer)+'<div class="hero-actions">'+a(base+'campuses/','Explore campuses','action')+a(base+'apply/','Admission guidance','action secondary')+'</div></div></div></div><div class="wrap content">'+route.sections.map(([h,t])=>section(h,p(t))).join('')+section('Frequently asked questions',route.questions.map(([q,t])=>'<article><h3>'+esc(q)+'</h3>'+p(t)+'</article>').join(''))+section('Explore Sri Raama and related guidance',links)+section('Discuss your next step',p('Confirm the current programme, campus and admission arrangements with Sri Raama before making a decision.')+a(base+'apply/','Contact admissions','action'))+'</div></main>'+footer;
@@ -375,7 +377,12 @@ export function publishDiscovery(out,existingRoutes,xml){
  [base+'apply/',[4,5,6]],
  [base+'campus-life/',[1,7]],
  [base+'programmes/mpc/',[2,6]],
- [base+'programmes/bipc/',[2,6]]
+ [base+'programmes/bipc/',[2,6]],
+ [base+'programmes/jee/',[2,6]],
+ [base+'programmes/neet/',[2,6]],
+ [base+'programmes/eapcet/',[2,4]],
+ [base+'campuses/miyapur-ac/',[1,3,7]],
+ [base+'campuses/miyapur-girls/',[1,3,7]]
  ];
  for(const [path,indices] of inbound){
   assert.ok(known.has(path),path);

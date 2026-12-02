@@ -250,7 +250,7 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
  assert.deepEqual(await particles.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fill)),Array(3).fill('rgb(255, 255, 255)'));
  assert.ok(await particles.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).filter.includes('drop-shadow'))));
  assert.deepEqual(await tracks.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color)),Array(3).fill('rgb(255, 255, 255)'));
- for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.equal(await links.nth(i).getAttribute('href'),['/sri-rama/programmes/jee/','/sri-rama/programmes/neet/','/sri-rama/apply/'][i]);}
+ for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.equal(await links.nth(i).getAttribute('href'),['/sri-rama/programmes/jee/','/sri-rama/programmes/neet/','/sri-rama/programmes/tg-eapcet/'][i]);}
  await motionTab.mouse.move(0,0);await links.first().focus();await motionTab.keyboard.press('Tab');
  assert.equal(await links.nth(1).evaluate(el=>el.matches(':focus-visible')),true);
  await motionTab.waitForFunction(()=>getComputedStyle(document.querySelector('.sr-orbit-neet .sr-orbit-line')).strokeOpacity==='1');

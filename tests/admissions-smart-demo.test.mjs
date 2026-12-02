@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {demoPages,enrichSmartDemo,demoClientScript,demoScriptIntegrity} from '../scripts/build-admissions-smart-demo.mjs';
-import {pages,pathways} from '../scripts/admissions-public-content.mjs';
+import {pages} from '../scripts/admissions-public-content.mjs';
 const fixture='<html><head><meta name="robots" content="noindex,nofollow"></head><body><main><div class="hero-actions"><a href="/sri-rama/apply/">Admission guidance</a></div><div class="sr-enquiry-actions"><a href="tel:+910000000000">Call</a></div></main></body></html>';
-test('every institutional route receives exactly one isolated demo with catalogue defaults',()=>{
+test('every institutional route receives exactly one isolated three-field demo with read-only page context',()=>{
  assert.equal(demoPages.length,pages.filter(p=>p.path!=='/').length+1);
  for(const page of demoPages){
   const html=enrichSmartDemo(fixture,page);
@@ -12,16 +12,15 @@ test('every institutional route receives exactly one isolated demo with catalogu
   assert.match(html,/<form method="dialog"/);
   assert.match(html,/<div class="sr-demo-name-row"><label[^>]*>Parent name[\s\S]*?id="sr-demo-student"[\s\S]*?<\/label><\/div><label[^>]*>Parent mobile number/);
   assert.match(html,/autocomplete="name"/);
-  assert.deepEqual([...html.matchAll(/name="demo-programme"[^>]*><span>([^<]+)<\/span>/g)].map(m=>m[1]),["JEE Main &amp; Advanced","NEET UG","EAPCET (TG &amp; AP)","MPC","BiPC","MEC","CEC","Help Me Choose"]);
+  assert.deepEqual([...html.matchAll(/<input id="([^"]+)"/g)].map(m=>m[1]),['sr-demo-parent','sr-demo-student','sr-demo-mobile']);
+  assert.doesNotMatch(html,/<select\b|<fieldset\b|<textarea\b|name="demo-programme"/);
   assert.match(html,/autocomplete="tel-national"/);
   assert.match(html,/Submit Admission Inquiry/);
   assert.match(html,/aria-label="WhatsApp — demo only"/);
   assert.match(html,/Nothing is saved or sent/);
   assert.match(html,/sr-admissions-demo" content="synthetic-only"/);
-  assert.equal((html.match(/name="demo-programme"/g)||[]).length,pathways.length+1);
-  assert.equal((html.match(/<option value=/g)||[]).length,pages.filter(p=>p.campus).length+1);
-  assert.ok(html.includes('value="'+(page.programme?.slug??'jee')+'" checked'),page.path);
-  if(page.campus)assert.ok(html.includes('value="'+page.campus.slug+'" selected'),page.path);
+  assert.equal((html.match(/class="sr-demo-context"/g)||[]).length,page.programme||page.campus?1:0);
+  const form=html.match(/<form method="dialog" id="sr-demo-form">([\s\S]*?)<\/form>/)?.[1];assert.ok(form);assert.equal((form.match(/<button\b/g)||[]).length,1);
   assert.doesNotMatch(html,/https:\/\/wa\.me\/|<form[^>]+action=/);
  }
 });

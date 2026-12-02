@@ -36,7 +36,10 @@ try{
    assert.equal((await page.goto(local+r.path,{waitUntil:'load'})).status(),200,r.path);
    assert.ok(await page.locator('h1').isVisible());assert.equal(await page.locator('h1').count(),1);
    assert.ok(await page.getByRole('heading',{name:'Frequently asked questions'}).isVisible());
-   assert.ok(await page.locator('main a[href="'+base+'apply/"]').first().isVisible());
+   const cta=page.locator('main a[href="'+base+'apply/"]').first();assert.ok(await cta.isVisible());
+   await cta.focus();assert.ok(await cta.evaluate(e=>document.activeElement===e),r.path+' keyboard focus');
+   await cta.press('Enter');await page.waitForURL(local+base+'apply/');assert.equal(await page.locator('h1').count(),1,r.path+' admission destination');
+   await page.goto(local+r.path,{waitUntil:'load'});
    assert.ok(await page.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth+2),r.path+' '+width+' overflow');
   }
   await context.close();

@@ -121,6 +121,17 @@
     if(!internal)return false;
     internal.click();return true;
   }
+  // The stable static fragment is also available without JavaScript. With JS, focus the
+  // actual mounted main landmark without changing workspace hashes (TG/NEET use them).
+  document.addEventListener('click',event=>{
+    const skip=event.target instanceof Element?event.target.closest('.academy-global-skip'):null;
+    if(!skip||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const target=[...document.querySelectorAll('main,[role="main"]')].find(e=>e.getClientRects().length&&!e.closest('[hidden]'))??document.getElementById('academy-content-start');
+    if(!target)return;
+    event.preventDefault();
+    if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});
+  },true);
   document.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!ready||switching)return;
     const anchor=event.target instanceof Element?event.target.closest('a[href]'):null;
