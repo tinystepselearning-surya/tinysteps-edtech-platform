@@ -20,6 +20,7 @@ function setup(){
  add('organisationMemberships/'+organisationMembershipId,{organisationMembershipId,personId,organisationId,role:'member',status:'active',effectiveStartAt:start,effectiveEndAt:null});
  add('tenantMemberships/'+tenantMembershipId,{tenantMembershipId,personId,tenantId,status:'active',effectiveStartAt:start,effectiveEndAt:null});
  add(p,{articleId,...scope,assignedFounderId:personId,status:'reviewed',record:reviewed()});
+ add(collections.profiles+'/'+personId,{...scope,personId,status:'active',organisationMembershipId,tenantMembershipId,author:structuredClone(state.get(p).record.author)});
  add(collections.articles+'/'+otherId,{articleId:otherId,tenantId,organisationId:id(9),assignedFounderId:id(10),status:'reviewed',record:reviewed(id(10))});
  const token={uid,aud:reviewProject,email_verified:true,firebase:{sign_in_provider:'password'},auth_time:Math.floor(now.getTime()/1000)};
  const service=createFounderQueueService({projectId:reviewProject,clock:()=>now,verifyToken:async(t,revoked)=>{assert.equal(revoked,true);if(t!=='valid')throw Error('invalid');return token;},transaction:async(work,{readOnly})=>{
@@ -59,4 +60,16 @@ test('return with feedback clears review and does not publish; inactive membersh
 test('platform admin cannot substitute for founder; different founder cannot approve',()=>{
  const r=reviewed(),c={action:'approve',confirmAttribution:true};
  for(const actor of [{id:personId,role:'platform-admin'},{id:id(20),role:'founder'}])assert.throws(()=>transition(r,c,actor,{expectedVersion:r.version,asOf:date}));
+});
+
+test('direct approval requires current founder profile and exact attributed revision',async()=>{
+ const {service,state,p}=setup(),path=collections.profiles+'/'+personId,v=state.get(p).record.version;
+ const command={articleId,expectedVersion:v,decision:'approve',confirmAttribution:true};
+ const original=structuredClone(state.get(path));
+ state.get(path).status='revoked';await assert.rejects(service.decide('valid',command));
+ state.set(path,structuredClone(original));state.get(path).author.bio='Changed biography';await assert.rejects(service.decide('valid',command));
+ state.set(path,structuredClone(original));state.get('organisationMemberships/'+organisationMembershipId).effectiveStartAt='2026-12-02T23:59:59.000Z';await assert.rejects(service.decide('valid',command));
+ state.get('organisationMemberships/'+organisationMembershipId).effectiveStartAt=start;
+ assert.equal(state.get(p).record.version,v);
+ assert.equal((await service.decide('valid',command)).status,'approved');
 });

@@ -48,6 +48,9 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const submitted=await command(edited,{action:'submit',confirmEvidence:true});assert.equal(submitted.status,'reviewed');
   assert.equal((await service.list(founder.token)).items.length,1);assert.equal((await service.list(peer.token)).items.length,0);assert.equal((await service.list(other.token)).items.length,0);
   await assert.rejects(service.detail(peer.token,created.articleId));await assert.rejects(command(submitted,{action:'delete',confirmDelete:true},founder.token));
+  const profileRef=db.doc(collections.profiles+'/'+founder.personId);
+  await profileRef.update({status:'revoked'});await assert.rejects(service.decide(founder.token,{articleId:created.articleId,expectedVersion:submitted.version,decision:'approve',confirmAttribution:true}));
+  await profileRef.update({status:'active'});
   const direct=await service.decide(founder.token,{articleId:created.articleId,expectedVersion:submitted.version,decision:'approve',confirmAttribution:true});assert.equal(direct.status,'approved');
   assert.equal((await service.adminDetail(admin.token,created.articleId)).approval.mode,'founder-direct');
   await assert.rejects(command(submitted,{action:'delete',confirmDelete:true}));

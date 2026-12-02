@@ -42,15 +42,15 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
  function scoped(x,g){return x&&uuid(x.articleId)&&same(x,g)&&x.status===x.record?.status&&uuid(x.assignedFounderId)&&x.record.author?.id===x.assignedFounderId;}
  function assigned(x,g){return scoped(x,g)&&x.assignedFounderId===g.personId&&x.status==='reviewed';}
  const statuses=['draft','reviewed','changes-requested','approved','release-ready','deleted'];
- async function authorFor(tx,g,founderId,asOf){
-  need(uuid(founderId)&&founderId!==g.personId);
+ async function authorFor(tx,g,founderId,now,asOf){
+  need(uuid(founderId)&&((g.role==='founder'&&founderId===g.personId)||(g.role==='platform-admin'&&founderId!==g.personId)));
   const profile=await tx.read(collections.profiles+'/'+founderId);
   const person=await tx.read('people/'+founderId);
   need(profile&&same(profile,g)&&profile.personId===founderId&&profile.status==='active'&&person?.personId===founderId&&person.kind==='adult'&&person.status==='active');
   need(uuid(profile.organisationMembershipId)&&uuid(profile.tenantMembershipId));
   const [m,tm]=await Promise.all([tx.read('organisationMemberships/'+profile.organisationMembershipId),tx.read('tenantMemberships/'+profile.tenantMembershipId)]);
-  need(m?.organisationMembershipId===profile.organisationMembershipId&&m.personId===founderId&&m.organisationId===g.organisationId&&m.status==='active'&&m.effectiveEndAt===null&&instant(m.effectiveStartAt)&&m.effectiveStartAt.slice(0,10)<=asOf);
-  need(tm?.tenantMembershipId===profile.tenantMembershipId&&tm.personId===founderId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&instant(tm.effectiveStartAt)&&tm.effectiveStartAt.slice(0,10)<=asOf);
+  need(m?.organisationMembershipId===profile.organisationMembershipId&&m.personId===founderId&&m.organisationId===g.organisationId&&m.status==='active'&&m.effectiveEndAt===null&&m.role==='member'&&current(m.effectiveStartAt,now));
+  need(tm?.tenantMembershipId===profile.tenantMembershipId&&tm.personId===founderId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&current(tm.effectiveStartAt,now));
   const a=profile.author;
   need(exact(a,['id','name','designation','bio','slug','approved','approvedAt'])&&a.id===founderId&&a.approved===true&&typeof a.approvedAt==='string'&&a.approvedAt<=asOf);
   return structuredClone(a);
@@ -80,7 +80,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     if(g.role==='platform-admin'){
      const profiles=await tx.profiles(g.tenantId,g.organisationId,26);need(Array.isArray(profiles)&&profiles.length<=26);
      const founders=[];
-     for(const profile of profiles.slice(0,25)){need(same(profile,g)&&uuid(profile.personId));try{const a=await authorFor(tx,g,profile.personId,asOf);founders.push({id:a.id,name:a.name});}catch{}}
+     for(const profile of profiles.slice(0,25)){need(same(profile,g)&&uuid(profile.personId));try{const a=await authorFor(tx,g,profile.personId,now,asOf);founders.push({id:a.id,name:a.name});}catch{}}
      return {...result,founders,founderListLimited:profiles.length>25};
     }
     return result;
@@ -91,7 +91,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(exact(input,['founderId','confirmImport'])&&uuid(input.founderId)&&input.confirmImport===true);
    const ids=drafts.map(()=>randomUUID());
    return run(token,async(tx,g,now,asOf)=>{
-    const author=await authorFor(tx,g,input.founderId,asOf),actor={id:g.personId,role:g.role};
+    const author=await authorFor(tx,g,input.founderId,now,asOf),actor={id:g.personId,role:g.role};
     need(drafts.length===20&&new Set(drafts.map(d=>d.topic+'/'+d.slug)).size===drafts.length);
     const entries=await Promise.all(drafts.map(async(d,i)=>({d,i,path:collections.slugs+'/'+hash(d.topic+'/'+d.slug),existing:await tx.read(collections.slugs+'/'+hash(d.topic+'/'+d.slug))})));
     let imported=0,skipped=0;
@@ -114,7 +114,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,status:'release-ready',limit:51});
     need(Array.isArray(rows)&&rows.length<=50&&rows.every(x=>scoped(x,g)&&x.status==='release-ready')&&new Set(rows.map(x=>x.articleId)).size===rows.length);
     for(const x of rows){
-     const a=await authorFor(tx,g,x.assignedFounderId,asOf);
+     const a=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
      const ev=x.record.audit.at(-1),stored=await tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version));
      need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.recordJson===JSON.stringify(x.record));
@@ -136,7 +136,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(exact(input,['title','slug','topic','founderId'])&&uuid(input.founderId)&&typeof input.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)&&input.slug.length<=100);
    const articleId=randomUUID();
    return run(token,async(tx,g,now,asOf)=>{
-    const author=await authorFor(tx,g,input.founderId,asOf),actor={id:g.personId,role:g.role};
+    const author=await authorFor(tx,g,input.founderId,now,asOf),actor={id:g.personId,role:g.role};
     const initial=createAdminDraft({title:input.title,slug:input.slug,topic:input.topic},actor,{asOf});
     const next=transition(initial,{action:'assign-author',author},actor,{expectedVersion:initial.version,asOf});
     const slugPath=collections.slugs+'/'+hash(input.topic+'/'+input.slug);
@@ -170,7 +170,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     const x=await tx.read(collections.articles+'/'+input.articleId);
     need(scoped(x,g)&&x.articleId===input.articleId&&x.record.version===input.expectedVersion&&x.status!=='deleted');
     if(['submit','approve-on-behalf','prepare-release'].includes(action)){
-     const author=await authorFor(tx,g,x.assignedFounderId,asOf);
+     const author=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
     }
     const command={action};
@@ -199,6 +199,10 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    return run(token,async(tx,g,now,asOf)=>{
     const path=collections.articles+'/'+input.articleId,x=await tx.read(path);
     need(assigned(x,g)&&x.articleId===input.articleId&&x.record.version===input.expectedVersion);
+    if(action==='approve'){
+     const author=await authorFor(tx,g,g.personId,now,asOf);
+     need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
+    }
     const command=action==='approve'?{action,confirmAttribution:true}:{action,note:input.note.trim()};
     const next=transition(x.record,command,{id:g.personId,role:'founder'},{expectedVersion:input.expectedVersion,asOf});
     return persist(tx,g,x,next,now);
