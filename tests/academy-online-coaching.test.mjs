@@ -11,7 +11,7 @@ test('CF01 distinct public preparation guidance, not invented course inventory',
   const html=renderCoachingGuide(r);const result=publishStudentPage(html,r.path);verifyIndexablePage(result.html,r.path);
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   assert.ok(html.includes('href="'+r.entry+'"'));assert.match(html,/Nothing is submitted by this page/);assert.doesNotMatch(html,/<(?:form|input)\b|<script\b/);
-  const email=new URL(enquiryHref(r));assert.equal(email.protocol,'mailto:');assert.equal(email.pathname,academyContact);assert.ok(email.searchParams.get('subject').includes(r.name));assert.ok(email.searchParams.get('subject').includes('Online coaching enquiry'));
+  const chat=new URL(enquiryHref(r));assert.equal(chat.origin,'https://wa.me');assert.equal(chat.pathname,'/'+academyContact);assert.ok(chat.searchParams.get('text').includes(r.name));assert.ok(chat.searchParams.get('text').includes('Online coaching enquiry'));assert.doesNotMatch(html,/mailto:/);
   if(r.offline){assert.ok(r.offline.startsWith('https://admissions.tinystepslearning.com/sri-raama/'));assert.ok(html.includes('href="'+r.offline+'"'));}
   else assert.doesNotMatch(html,/Explore offline admissions/);
   if(r.id!=='bitsat-preparation')assert.ok(coachingContext(r.entry).includes(r.path));
@@ -23,7 +23,7 @@ test('CF01 distinct public preparation guidance, not invented course inventory',
  assert.throws(()=>enquiryHref({name:'arbitrary'}),/Unknown/);
 });
 
-test('CF05 need-based guidance is distinct, anonymous and produces contextual email drafts',()=>{
+test('CF05 need-based guidance is distinct, anonymous and produces contextual WhatsApp drafts',()=>{
  for(const r of coachingRoutes){
   const opts=preparationOptions(r),html=renderCoachingGuide(r);
   assert.deepEqual(opts.map(o=>o.id),preparationNeeds);
@@ -33,10 +33,10 @@ test('CF05 need-based guidance is distinct, anonymous and produces contextual em
   for(const o of opts){
    assert.ok(o.advice&&o.nextStep);
    assert.ok(html.includes(o.title));
-   const email=new URL(enquiryHref(r,o.id));
-   assert.match(email.searchParams.get('body'),/Preparation preference:/);
-   assert.ok(email.searchParams.get('body').includes(o.title));
-   assert.ok(email.searchParams.get('subject').includes(r.name));
+   const chat=new URL(enquiryHref(r,o.id));
+   assert.match(chat.searchParams.get('text'),/Preparation preference:/);
+   assert.ok(chat.searchParams.get('text').includes(o.title));
+   assert.ok(chat.searchParams.get('text').includes(r.name));
   }
   assert.throws(()=>enquiryHref(r,'unknown'),/Unknown preparation need/);
  }
@@ -59,4 +59,9 @@ test('commercial answer coverage, real resource links and truthful page entities
  assert.equal(questions.size,14);
  assert.ok(coachingPageSchema(coachingHub)['@graph'].some(n=>n['@type']==='BreadcrumbList'));
  assert.throws(()=>coachingPageSchema('/surya/'));
+});
+
+test('commercial pages have meaningful visual demonstrations and early genuine enquiry paths',()=>{
+ const hub=renderCoachingHub();assert.equal((hub.match(/class="cf-programme-card"/g)||[]).length,6);assert.match(hub,/No dedicated BITSAT course is currently confirmed/);assert.doesNotMatch(hub,/mailto:/);
+ for(const r of coachingRoutes){const h=renderCoachingGuide(r);assert.match(h,/<svg class="cf-motif"/);assert.match(h,/<details class="cf-discovery">/);assert.ok(h.includes('href="#online-enquiry"'));assert.ok(h.indexOf('id="online-enquiry"')<h.indexOf('id="free-learning"'));assert.match(h,/Chat with Tiny Steps on WhatsApp/);assert.doesNotMatch(h,/mailto:|<form\b/);}
 });

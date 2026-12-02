@@ -342,10 +342,15 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   await page.goto(origin+'/');await page.locator('#academy-programmes').waitFor();
   const heroCoaching=page.getByRole('link',{name:'Explore online coaching',exact:true});assert.ok(await heroCoaching.isVisible());assert.equal(await heroCoaching.getAttribute('href'),coachingHub);
   await heroCoaching.click();
-  await page.waitForURL(origin+coachingHub);await page.getByRole('heading',{level:1,name:'Find the right online preparation pathway'}).waitFor();
+  await page.waitForURL(origin+coachingHub);await page.getByRole('heading',{level:1,name:'Find the right online preparation pathway'}).waitFor();assert.equal(await page.locator('.cf-programme-card').count(),6);
   for(const r of coachingRoutes){
    await page.goto(origin+r.path);await page.getByRole('heading',{level:1,name:r.title,exact:true}).waitFor();await verifyRenderedIndex();
-   assert.equal(await page.getByRole('link',{name:'Prepare online coaching enquiry',exact:true}).getAttribute('href'),enquiryHref(r).replaceAll('&amp;','&'));
+   assert.equal(await page.getByRole('link',{name:'Chat with Tiny Steps on WhatsApp',exact:true}).getAttribute('href'),enquiryHref(r));
+   assert.equal(await page.getByRole('link',{name:'Chat on WhatsApp',exact:true}).getAttribute('href'),enquiryHref(r));
+   assert.equal(await page.getByRole('link',{name:'Enquire about online coaching',exact:true}).getAttribute('href'),'#online-enquiry');
+   await page.locator('.cf-discovery summary').click();assert.ok(await page.locator('.cf-discovery p').isVisible());
+   assert.equal(await page.locator('.cf-motif').count(),1);
+   assert.equal(await page.locator('main a[href^="mailto:"]').count(),0);
    assert.equal(await page.locator('main form,main input').count(),0);
    const decision=coachingDecisionContent(r);
    for(const [path,label] of decision.resources)assert.equal(await page.locator('#free-learning').getByRole('link',{name:label,exact:true}).getAttribute('href'),path);
