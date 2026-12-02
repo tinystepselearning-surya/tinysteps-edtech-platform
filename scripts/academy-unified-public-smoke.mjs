@@ -129,6 +129,37 @@ async function captureColdCommercialMetrics(browser,engine){
     assert.deepEqual(faults,[],engine+' cold errors '+path);
     assert.deepEqual(outside,[],engine+' cold network '+path);
     coldCommercialMetrics.push({engine,path,...metrics});
+    if(path==='/neet/'&&width===390){
+     const scriptPaths=()=>page.evaluate(()=>[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>/\.(?:m?js)$/.test(p)))].sort());
+     const before=await scriptPaths();
+     assert.equal(await page.locator('#chapter-select,#test-mode').count(),0,engine+' NEET learning data eagerly mounted');
+     await page.getByRole('button',{name:'Open Biology learning library',exact:true}).click();
+     await page.locator('#chapter-select').waitFor({state:'visible'});
+     await page.locator('#lesson-select').waitFor({state:'visible'});
+     await settle(page);
+     const afterLibrary=await scriptPaths(),libraryAssets=afterLibrary.filter(p=>!before.includes(p));
+     assert.ok(libraryAssets.length>0,engine+' NEET library did not defer scripts');
+     await page.getByRole('navigation',{name:'NEET programme'}).getByRole('link',{name:'Test centre',exact:true}).click();
+     await page.locator('#test-mode').waitFor({state:'visible'});
+     await page.locator('#test-count').fill('2');
+     await page.getByRole('button',{name:'Start free test',exact:true}).click();
+     await page.getByRole('button',{name:'Submit test',exact:true}).waitFor({state:'visible'});
+     await settle(page);
+     const afterTest=await scriptPaths(),testAssets=afterTest.filter(p=>!afterLibrary.includes(p));
+     assert.ok(testAssets.length>0,engine+' NEET test did not defer scripts');
+     page.once('dialog',d=>d.accept());
+     await page.getByRole('button',{name:'Submit test',exact:true}).click();
+     await page.getByRole('heading',{name:'Your result',exact:true}).waitFor({state:'visible'});
+     await page.goto(origin+'/');
+     await page.goto(origin+'/neet/#neet-test-centre');
+     await page.locator('#test-mode').waitFor({state:'visible'});
+     assert.equal(await page.locator('#chapter-select').count(),0,engine+' NEET direct test link also opened library');
+     assert.deepEqual(violations,[],engine+' deferred NEET CSP');
+     assert.deepEqual(faults,[],engine+' deferred NEET errors');
+     assert.deepEqual(outside,[],engine+' deferred NEET network');
+     console.log('R08 deferred NEET workspace evidence '+JSON.stringify({engine,libraryAssets,testAssets}));
+    }
+
     // Verify the cold TG dashboard does not request its two deferred UI chunks.
     // Exercise actual entry via both workspace controls in the same fresh context.
     if(path==='/tg-eapcet/'&&width===390){
