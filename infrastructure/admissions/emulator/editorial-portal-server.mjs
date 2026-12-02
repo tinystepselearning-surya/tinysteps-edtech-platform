@@ -21,6 +21,8 @@ export function createEditorialPortalServer(service){
   session:(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.session(t);},
   'admin-list':(t,x)=>{if(!exact(x,['status','limit','after']))throw Error('Invalid input');return service.adminList(t,x);},
   'admin-create':(t,x)=>service.adminCreate(t,x),
+  'admin-import':(t,x)=>service.importFoundationalDrafts(t,x),
+  'publication-review':(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.publicationReview(t);},
   'admin-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.adminDetail(t,x.articleId);},
   'admin-command':(t,x)=>service.adminCommand(t,x),
   'founder-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.list(t,x);},

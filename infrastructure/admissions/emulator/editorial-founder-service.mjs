@@ -2,7 +2,9 @@
 // Do not export a live HTTPS function or provision real grants from this module.
 import {createHash,randomUUID} from 'node:crypto';
 import {createAdminDraft,transition} from '../../../scripts/admissions-dal05-workflow.mjs';
-import {sources} from '../../../scripts/admissions-dal02-evidence.mjs';
+import {sources,evidenceByArticle} from '../../../scripts/admissions-dal02-evidence.mjs';
+import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
+import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -82,6 +84,44 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
     }
     return result;
    },true,null);
+  },
+  // Explicit import of the existing public-source drafts, never of approved records.
+  async importFoundationalDrafts(token,input){
+   need(exact(input,['founderId','confirmImport'])&&uuid(input.founderId)&&input.confirmImport===true);
+   const ids=drafts.map(()=>randomUUID());
+   return run(token,async(tx,g,now,asOf)=>{
+    const author=await authorFor(tx,g,input.founderId,asOf),actor={id:g.personId,role:g.role};
+    need(drafts.length===20&&new Set(drafts.map(d=>d.topic+'/'+d.slug)).size===drafts.length);
+    const entries=await Promise.all(drafts.map(async(d,i)=>({d,i,path:collections.slugs+'/'+hash(d.topic+'/'+d.slug),existing:await tx.read(collections.slugs+'/'+hash(d.topic+'/'+d.slug))})));
+    let imported=0,skipped=0;
+    for(const {d,i,path,existing} of entries){
+     if(existing){skipped++;continue;}
+     let r=createAdminDraft({title:d.title,slug:d.slug,topic:d.topic},actor,{asOf});
+     r=transition(r,{action:'assign-author',author},actor,{expectedVersion:r.version,asOf});
+     r=transition(r,{action:'edit',patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:evidenceByArticle[d.slug]},actor,{expectedVersion:r.version,asOf});
+     const articleId=ids[i];
+     await tx.create(path,{articleId,tenantId:g.tenantId,organisationId:g.organisationId,topic:d.topic,slug:d.slug,createdAt:now});
+     await persist(tx,g,{articleId,tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:input.founderId,createdAt:now},r,now,{creating:true});
+     imported++;
+    }
+    return {imported,skipped,total:drafts.length,productionAuthorized:false};
+   },false,'platform-admin');
+  },
+  async publicationReview(token){
+   return run(token,async(tx,g,now,asOf)=>{
+    // Hard cap; never render a partial release set without saying so.
+    const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,status:'release-ready',limit:51});
+    need(Array.isArray(rows)&&rows.length<=50&&rows.every(x=>scoped(x,g)&&x.status==='release-ready')&&new Set(rows.map(x=>x.articleId)).size===rows.length);
+    for(const x of rows){
+     const a=await authorFor(tx,g,x.assignedFounderId,asOf);
+     need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
+     const ev=x.record.audit.at(-1),stored=await tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version));
+     need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.recordJson===JSON.stringify(x.record));
+    }
+    const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
+    // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
+    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
+   },true,'platform-admin');
   },
   async adminCreate(token,input){
    need(exact(input,['title','slug','topic','founderId'])&&uuid(input.founderId)&&typeof input.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)&&input.slug.length<=100);

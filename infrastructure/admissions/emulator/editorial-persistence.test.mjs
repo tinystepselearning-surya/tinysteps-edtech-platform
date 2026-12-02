@@ -75,6 +75,16 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
    assert.equal((await fetch(url,{method:'PATCH',headers,body:JSON.stringify({fields:{status:{stringValue:'approved'}}})})).status,403);
   }
   if(process.env.EDX_BROWSER_TOOL_DIR)await verifyEditorialBrowser({service,admin,founder,d,e});
+  await assert.rejects(service.importFoundationalDrafts(founder.token,{founderId:founder.personId,confirmImport:true}));
+  await assert.rejects(service.importFoundationalDrafts(admin.token,{founderId:other.personId,confirmImport:true}));
+  const imported=await service.importFoundationalDrafts(admin.token,{founderId:founder.personId,confirmImport:true});assert.equal(imported.imported,20);assert.equal(imported.skipped,0);
+  const repeat=await service.importFoundationalDrafts(admin.token,{founderId:founder.personId,confirmImport:true});assert.equal(repeat.imported,0);assert.equal(repeat.skipped,20);
+  assert.equal((await service.list(founder.token)).items.length,0);
+  const all=await service.adminList(admin.token,{status:'draft',limit:20});assert.equal(all.items.length,20);
+  const chosen=all.items[0],submittedDraft=await command(chosen,{action:'submit',confirmEvidence:true});assert.equal((await service.list(founder.token)).items.length,1);
+  const approvedDraft=await service.decide(founder.token,{articleId:chosen.articleId,expectedVersion:submittedDraft.version,decision:'approve',confirmAttribution:true});
+  const readyDraft=await command(approvedDraft,{action:'prepare-release'});const review=await service.publicationReview(admin.token);assert.equal(review.articleCount,1);assert.equal(review.routeCount,4);assert.equal(review.productionAuthorized,false);assert.equal(review.articles[0].articleId,chosen.articleId);
+  await assert.rejects(service.publicationReview(founder.token));await command(readyDraft,{action:'delete',confirmDelete:true});assert.equal((await service.publicationReview(admin.token)).articleCount,0);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
  }finally{await db.terminate();await deleteApp(app);}
