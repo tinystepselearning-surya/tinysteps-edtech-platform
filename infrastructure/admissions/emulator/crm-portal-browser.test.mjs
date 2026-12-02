@@ -33,7 +33,10 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   const fixture=await seedCrmPilot(env,{password}),physical=fixture.scopes.find(s=>s.channel==='physical'),online=fixture.scopes.find(s=>s.channel==='online'),s={organisationId:physical.organisationId,channel:'physical'};
   const cmd=extra=>({...s,version:1,requestId:randomUUID(),expectedGrantRevision:1,...extra});
   await p.locator('#refresh').click();await wait('guidanceCap','Review');await choose('scope',physical.organisationId+':physical');await wait('scopeNote','physical');
-  await nav('intake','Enquiry intake');
+  await nav('overview','Operations centre');await wait('opsMetrics','Awaiting qualification');assert.equal(await p.locator('#recordWorkspace').isVisible(),false);assert.equal(await p.locator('#opsCanvas').isVisible(),true);assert.match(await p.locator('.ops-map .note').innerText(),/Illustrative movement only/);
+  await p.locator('#opsMotion').click();assert.equal(await p.locator('#opsMotion').getAttribute('aria-pressed'),'true');await p.locator('#opsMotion').click();
+  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.getElementById('opsMotion').disabled);await p.emulateMedia({reducedMotion:'no-preference'});
+  await nav('intake','Enquiry intake');assert.equal(await p.locator('#operationsCentre').isVisible(),false);
   // Simulate a committed request whose HTTP response is lost. Retry must reuse the frozen payload even after rebuilding the form.
   const family=await p.locator('#family').inputValue(),prospect=await p.locator('#prospect').inputValue();
   const lost=async route=>{const response=await route.fetch();assert.equal(response.status(),200);await route.abort();};
@@ -107,7 +110,10 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   assert.equal((await post('crm-application-detail',{...s,admissionCaseId:ac.admissionCaseId},fixture.idToken)).status,403);
   await p.locator('#refresh').click();await wait('applicationCap','Held');await pick();await wait('actions','Independent application permission held');assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
   for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [tab,title] of [['intake','Enquiry intake'],['leads','Lead directory'],['cases','Admission cases'],['board','Admissions pipeline'],['tasks','Counsellor & tasks'],['guidance','Recommendations'],['visits','Campus visits'],['readiness','Application readiness']]){await nav(tab,title);await pick();const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+tab+' '+width);}}
-  await choose('scope',online.organisationId+':online');await wait('rows','No records');await choose('scope',physical.organisationId+':physical');await wait('rows','Case');
+  await nav('overview','Operations centre');await wait('opsMetrics','Active cases');assert.match(await p.locator('#opsFreshness').innerText(),/1 leads/);
+  for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations centre overflow '+width);}
+  await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
+  await nav('readiness','Application readiness');await wait('rows','Case');
   const a=(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data(),key=createHash('sha256').update(JSON.stringify([a.personId,a.tenantId,physical.organisationId,'crm-guidance-physical-review'])).digest('hex');
   await env.db.collection('reviewCrmGrants').doc(key).update({status:'inactive',revision:2});
   assert.equal((await post('crm-guidance',{...s,admissionCaseId:ac.admissionCaseId,kind:'readiness',limit:10,after:null},fixture.idToken)).status,403);
