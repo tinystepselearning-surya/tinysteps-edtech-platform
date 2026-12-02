@@ -1,0 +1,50 @@
+import * as React from 'react';
+import {useEffect,useMemo,useState} from 'react';
+import {assessmentPathways,buildAssessmentBank,defaultFilter,filterBank,type BankFilter} from '../assessment/bank.ts';
+import {AssessmentSession,practiceRule,type Config} from '../assessment/session.ts';
+import type {Pathway,Response} from '../activities/academic-practice.ts';
+import type {ExamLab} from '../activities/exam-practice.ts';
+import type {SyllabusSubject} from '../activities/syllabus-mapping.ts';
+type View=ReturnType<AssessmentSession['view']>;
+export function AssessmentPreview({initialPathway,onExit}:{initialPathway:Pathway;onExit:()=>void}){
+ const [pathway,P]=useState(initialPathway),[filter,F]=useState<BankFilter>({...defaultFilter}),[count,N]=useState(6),[minutes,M]=useState(15),[seed,S]=useState(1),[session,Session]=useState<AssessmentSession|null>(null),[view,V]=useState<View|null>(null),[error,E]=useState(''),[numeric,D]=useState(''),[confirmSubmit,C]=useState(false),[confirmDiscard,Q]=useState(false);
+ const bank=useMemo(()=>buildAssessmentBank(pathway),[pathway]),pool=filterBank(bank,filter),subjects=[...new Set(bank.map(q=>q.subject))],units=[...new Set(bank.filter(q=>q.subject===filter.subject).map(q=>q.unit))],labs=[...new Set(bank.filter(q=>(filter.subject==='all'||q.subject===filter.subject)&&(!filter.unit||q.unit===filter.unit)).map(q=>q.lab))];
+ const distinct=new Set(pool.map(q=>q.item.prompt.trim().replace(/\s+/g,' ').toLowerCase())).size;
+ useEffect(()=>{if(!session||view?.result)return;const timer=setInterval(()=>V(session.view()),1000);return()=>clearInterval(timer);},[session,!!view?.result]);
+ function command(fn:()=>View){try{V(fn());E('');}catch(e){if(session)V(session.view());E(e instanceof Error?e.message:'Assessment action failed');}}
+ function start(){try{const config:Config={pathway,filter,count,minutes,seed};const next=new AssessmentSession(config);Session(next);V(next.view());D('');C(false);Q(false);E('');}catch(e){E(e instanceof Error?e.message:'Unable to create assessment');}}
+ function navigate(i:number){if(!session)return;command(()=>session.navigate(i));D(typeof view?.answers[i]==='string'?String(view.answers[i]):'');C(false);}
+ function answer(value:Response){if(session)command(()=>session.answer(value));}
+ function reset(){Session(null);V(null);E('');D('');C(false);Q(false);}
+ const keyText=(q:NonNullable<View['result']>['rows'][number])=>Array.isArray(q.key)?q.key.map(i=>q.options?.[i]).join(' · '):q.kind==='numeric'?String(q.key):q.options?.[Number(q.key)]??String(q.key);
+ return <section className="ilp-assessment" aria-label="Practice assessment">
+  <header className="ilp-assessment-heading"><div><p className="exam-kicker">TINY STEPS ACADEMY · ASSESSMENT PREVIEW</p><h1>Concept assessment</h1></div>{(!session||view?.result)&&<button onClick={onExit}>Return to laboratories</button>}</header>
+  <p className="ilp-assessment-note">Local, original draft practice · academic review pending · not an official mock examination. No records are saved. Refreshing or leaving discards the attempt.</p>
+  {error&&<p role="alert" className="ilp-assessment-error">{error}</p>}
+  {!view?<div className="ilp-assessment-card">
+   <h2>Build a practice test</h2><div className="ilp-assessment-form">
+   <label>Programme<select value={pathway} onChange={e=>{P(e.target.value as Pathway);F({...defaultFilter});E('');}}>{assessmentPathways.map(p=><option key={p}>{p}</option>)}</select></label>
+   <label>Subject<select value={filter.subject} onChange={e=>F(f=>({...f,subject:e.target.value as SyllabusSubject|'all',unit:'',lab:''}))}><option value="all">Mixed subjects</option>{subjects.map(s=><option key={s}>{s}</option>)}</select></label>
+   <label>Syllabus unit<select disabled={filter.subject==='all'} value={filter.unit} onChange={e=>F(f=>({...f,unit:e.target.value,lab:''}))}><option value="">All units</option>{units.map(u=><option key={u}>{u}</option>)}</select></label>
+   <label>Concept<select value={filter.lab} onChange={e=>F(f=>({...f,lab:e.target.value as ExamLab|''}))}><option value="">All concepts</option>{labs.map(l=><option key={l} value={l}>{l.replaceAll('-',' ')}</option>)}</select></label>
+   <label>Question format<select value={filter.format} onChange={e=>F(f=>({...f,format:e.target.value as BankFilter['format']}))}><option value="all">All available draft formats</option><option value="four-option-single">Four-option single correct only</option><option value="numeric">Numerical response</option><option value="multiple">Multiple correct</option></select></label>
+   <label>Questions<select value={count} onChange={e=>N(Number(e.target.value))}>{[1,2,3,6,9,12,18,24,30].map(n=><option key={n}>{n}</option>)}</select></label>
+   <label>Time (minutes)<select value={minutes} onChange={e=>M(Number(e.target.value))}>{[1,5,10,15,20,30,45,60].map(n=><option key={n}>{n}</option>)}</select></label>
+   <label>Paper seed<input type="number" min="0" max="2147483647" value={seed} onChange={e=>S(Number(e.target.value))}/></label>
+   </div><label className="ilp-check"><input type="checkbox" checked={filter.includeSupplementary} onChange={e=>F(f=>({...f,includeSupplementary:e.target.checked}))}/>Include supplementary topics (not primary syllabus links)</label>
+   <p role="status">{distinct} distinct eligible prompts · {pool.length} available question slots. Legacy three-option items are retained as draft practice unless excluded by format.</p>
+   {pathway==='TG EAPCET'&&<p>Telangana syllabus association is provisional; primary-source verification pending.</p>}
+   <p>Practice marking: {(['single','multiple','numeric'] as const).filter(k=>pool.some(q=>q.item.kind===k)).map(k=>{const r=practiceRule(pathway,k);return k+': +'+r.full+' / '+r.wrong+(r.partialPerCorrect?' (partial +'+r.partialPerCorrect+' per correct choice, no wrong choice)':'');}).join(' · ')}. Blank: 0.</p>
+   <button className="exam-primary" disabled={distinct<count} onClick={start}>Start assessment</button>
+  </div>:view.result?<div className="ilp-assessment-card"><h2>Assessment results</h2><p className="ilp-assessment-score" role="status">Score {view.result.score} / {view.result.maximum}</p><p>{view.result.correct} correct · {view.result.partial} partial · {view.result.incorrect} incorrect · {view.result.blank} blank · {view.result.reason==='deadline'?'Time expired':'Submitted'}</p><h3>Subject breakdown</h3>{view.result.subjects.map(s=><p key={s.subject}>{s.subject}: {s.score}/{s.maximum} · {s.correct} correct · {s.blank} blank</p>)}<h3>Answer review</h3>{view.result.rows.map((q,i)=><details key={q.id}><summary>Question {i+1} · {q.subject} · {q.outcome} · {q.points}/{q.maximum}</summary><p>{q.prompt}</p><p>Your answer: {q.response===null?'Blank':Array.isArray(q.response)?q.response.map(n=>q.options?.[n]).join(' · '):q.kind==='numeric'?q.response:q.options?.[Number(q.response)]}</p><p>Correct answer: {keyText(q)}</p><p>{q.explanation}</p></details>)}<p>Results are evidence from this short draft practice only, not established mastery or an examination prediction.</p><button onClick={reset}>Build another assessment</button></div>:<div className="ilp-assessment-card">
+   <div className="ilp-assessment-heading"><h2>Question {view.index+1} of {view.items.length}</h2><strong aria-label="Time remaining">{Math.floor(view.remainingSeconds/60)}:{String(view.remainingSeconds%60).padStart(2,'0')}</strong></div>
+   <p>{view.items[view.index].subject} · {view.items[view.index].unit} · {view.items[view.index].kind==='multiple'?'Select all correct answers':view.items[view.index].kind==='numeric'?'Numerical response':'Single correct answer'}</p>
+   <h3>{view.items[view.index].prompt}</h3>
+   {view.items[view.index].kind==='numeric'?<form className="exam-numeric" onSubmit={e=>{e.preventDefault();answer(numeric);}}><label>Numerical response<input aria-label="Assessment numerical answer" value={numeric} onChange={e=>D(e.target.value)} inputMode="decimal" maxLength={32}/></label><button type="submit">Save numerical answer</button></form>:<div className="ilp-assessment-options">{view.items[view.index].options?.map((o,i)=>{const response=view.answers[view.index],multiple=view.items[view.index].kind==='multiple',selected=Array.isArray(response)?[...response]:[];return <button key={i} aria-pressed={multiple?selected.includes(i):response===i} onClick={()=>{const next=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];answer(multiple?(next.length?next:null):i);}}>{o}</button>;})}</div>}
+   <p role="status">{view.answers.filter(a=>a!==null).length}/{view.items.length} answered · {view.marked.filter(Boolean).length} marked for review</p>
+   <div className="ilp-assessment-actions"><button onClick={()=>{answer(null);D('');}}>Clear answer</button><button aria-pressed={view.marked[view.index]} onClick={()=>command(()=>session!.toggleReview())}>{view.marked[view.index]?'Remove review mark':'Mark for review'}</button><button disabled={view.index===0} onClick={()=>navigate(view.index-1)}>Previous test question</button><button disabled={view.index===view.items.length-1} onClick={()=>navigate(view.index+1)}>Next test question</button></div>
+   <nav aria-label="Assessment question navigation" className="ilp-question-nav">{view.items.map((q,i)=><button key={q.id} aria-current={i===view.index?'step':undefined} aria-label={'Question '+(i+1)+(view.answers[i]!==null?', answered':', unanswered')+(view.marked[i]?', marked':'')} onClick={()=>navigate(i)}>{i+1}{view.marked[i]?' ★':''}{view.answers[i]!==null?' ✓':''}</button>)}</nav>
+   <div className="ilp-assessment-actions"><button className="exam-primary" onClick={()=>{if(confirmSubmit)command(()=>session!.submit());else C(true);}}>{confirmSubmit?'Confirm submission':'Submit assessment'}</button>{confirmSubmit&&<button onClick={()=>C(false)}>Continue assessment</button>}<button onClick={()=>{if(confirmDiscard)onExit();else Q(true);}}>{confirmDiscard?'Confirm discard and return':'Discard attempt'}</button>{confirmDiscard&&<button onClick={()=>Q(false)}>Keep attempt</button>}</div>
+  </div>}
+ </section>;
+}
