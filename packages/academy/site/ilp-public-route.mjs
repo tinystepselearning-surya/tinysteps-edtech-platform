@@ -1,0 +1,3 @@
+// Explicit additional Academy release surface; the six programme roots remain unchanged.
+export const ilpPublicRoute=Object.freeze({path:'/learning-lab/',title:'Interactive Science and Mathematics Learning Lab | Tiny Steps Academy',heading:'Interactive learning lab',description:'Explore 76 interactive concept laboratories and 825 original practice question slots across JEE Main, JEE Advanced, NEET UG, TG EAPCET and AP EAPCET. Try the STEM Block Builder. Provisional self-study resources; no student account required.',indexable:true,programmes:['/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']});
+export const ilpNavLink='<a class="academy-learning-lab-link" href="'+ilpPublicRoute.path+'">Learning Lab</a>';

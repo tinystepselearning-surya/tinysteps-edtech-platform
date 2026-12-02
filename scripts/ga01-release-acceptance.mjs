@@ -166,13 +166,39 @@ export function academyAcceptance(head,dir,family=false,intakeDir=null){
  }
  return result(head,family?'family':'academy',files,['exact source revision','artifact rehash and isolation scan','zero eligible Google Analytics routes',family?'SDK graph and held real Firestore emulator evidence':'seven mixed route browser cases'],{indexableRoutes:d.isolation.indexableRoutes,verifiedFiles:d.isolation.filesVerified,eligibleGoogleAnalyticsRoutes:0});
 }
+export function fullLearningAcceptance(head,dir,baselineDir){
+ const files={manifest:join(dir,'manifest.json'),isolation:join(dir,'ga01-academy-isolation.json'),config:join(dir,'firebase.unified-public.json'),browser:join(dir,'full-learning-hosting-verification.json'),search:join(dir,'search-report.json'),baselineAcceptance:join(baselineDir,'ga01-release-acceptance.json'),baselineManifest:join(baselineDir,'manifest.json'),baselineConfig:join(baselineDir,'firebase.unified-public.json')};
+ const d=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,json(v)]));
+ assertExactHead(head,d.manifest,d.isolation,d.browser,d.search,d.baselineAcceptance,d.baselineManifest);
+ for(const item of [d.manifest,d.isolation,d.browser,d.baselineAcceptance,d.baselineManifest])held(item);
+ assert.equal(d.baselineAcceptance.platform,'academy');assert.equal(d.baselineAcceptance.offlineChecksPassed,true);
+ assert.equal(d.baselineAcceptance.evidenceSha256.manifest,hashFile(files.baselineManifest));
+ assert.equal(d.baselineAcceptance.evidenceSha256.config,hashFile(files.baselineConfig));
+ assert.deepEqual(d.config,d.baselineConfig,'Full learning Hosting configuration changed');
+ assert.equal(d.manifest.mode,'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT');
+ assert.equal(d.manifest.routes,d.baselineManifest.routes+1);
+ assert.equal(d.manifest.indexable,d.baselineManifest.indexable+1);
+ assert.deepEqual(verifyAcademyIsolation(join(dir,'site'),d.manifest,d.config),d.isolation);
+ assert.equal(d.isolation.fullLearningCandidate,true);assert.equal(d.isolation.eligibleGoogleAnalyticsRoutes,0);
+ assert.equal(d.isolation.allRoutesExcluded,true);assert.equal(d.isolation.reviewedSdkAllowlistExceptions,0);
+ assert.deepEqual(validateArtifact('academy',join(dir,'site'),d.manifest,d.config),d.search);
+ assert.equal(d.browser.liveVerified,false);
+ unique(d.browser.rows.map(x=>x.engine+':'+x.width),['chromium:390','chromium:1440','webkit:390','webkit:1440'],'Full-learning browser coverage');
+ for(const row of d.browser.rows){
+  assert.equal(row.status,'passed');assert.deepEqual(row.errors,[]);assert.deepEqual(row.violations,[]);assert.deepEqual(row.unexpected,[]);
+  assert.equal(row.analyticsStateAbsent,true);
+ }
+ return result(head,'academy',files,['exact source revision','baseline acceptance bound','full-learning artifact rehash and isolation','unchanged CSP and search validation','Chromium and WebKit learning interactions without analytics'],{indexableRoutes:d.isolation.indexableRoutes,verifiedFiles:d.isolation.filesVerified,eligibleGoogleAnalyticsRoutes:0,learningLabExcluded:true,browserCases:d.browser.rows.length});
+}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- assert.equal(process.argv.length,3,'Usage: node scripts/ga01-release-acceptance.mjs admissions|academy|family');
+ assert.equal(process.argv.length,3,'Usage: node scripts/ga01-release-acceptance.mjs admissions|academy|family|full');
  const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
  if(process.env.GA01_EXPECTED_HEAD)assert.equal(head,process.env.GA01_EXPECTED_HEAD,'CI checkout mismatch');
  const out=join(root,'release-evidence'),kind=process.argv[2];let dir,report;
  if(kind==='admissions'){
   dir=join(out,'admissions-hosting-release');report=admissionsAcceptance(head,dir,join(out,'ga01-admissions-integrated-review'),json(join(root,'firebase.admissions-multibrand-public.json')));
+ }else if(kind==='full'){
+  dir=join(out,'academy-full-learning-public');report=fullLearningAcceptance(head,dir,join(out,'academy-unified-public'));
  }else if(kind==='academy'||kind==='family'){
   dir=join(out,kind==='family'?'academy-family-intake-candidate':'academy-unified-public');
   report=academyAcceptance(head,dir,kind==='family',join(out,'admissions-multibrand'));

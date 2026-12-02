@@ -32,7 +32,8 @@ export function verifyAcademyIsolation(root,manifest,config=null){
  assert.equal(manifest.deployAuthorized,false);
  assert.match(manifest.sourceHead,/^[a-f0-9]{40}$/);
  const family=manifest.mode==='FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT';
- assert.ok(family||manifest.mode==='UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT','Unexpected artifact mode');
+ const full=manifest.mode==='UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT';
+ assert.ok(family||full||manifest.mode==='UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT','Unexpected artifact mode');
  const cta=manifest.onlineEnquiryCta;
  assert.equal(cta.mode,family?'CANONICAL_FAMILY_FORM_REHEARSAL':'CANONICAL_WHATSAPP_SINGLE_SCREEN');
  assert.deepEqual(new Set(cta.routes),new Set(canonicalEntries));
@@ -44,6 +45,13 @@ export function verifyAcademyIsolation(root,manifest,config=null){
  assert.ok(urls.every(u=>!new URL(u).pathname.startsWith('/online-coaching/')));
  for(const path of canonicalEntries)assert.ok(urls.includes(platforms.academy.origin+path),'Missing canonical entry '+path);
  assert.equal([...files.keys()].filter(path=>path.endsWith('index.html')).length,manifest.routes);
+ if(full){
+  assert.equal(manifest.ilpPublicRelease?.path,'/learning-lab/');
+  assert.equal(manifest.ilpPublicRelease.persistentStudentRecords,false);
+  assert.ok(files.has('learning-lab/index.html')&&urls.includes(platforms.academy.origin+'/learning-lab/'),'Missing new learning lab');
+  assert.ok([...files.keys()].some(p=>/^learning-lab\/assets\/[^/]+\.js$/.test(p)),'Missing learning bundle');
+ }else assert.ok(!files.has('learning-lab/index.html'),'Unexpected full-learning route');
+ if(!family)assert.ok([...files.keys()].every(p=>!p.startsWith('academy-enquiry/')),'Family SDK in public artifact');
  let inspected=0,reviewedSdkAllowlistExceptions=0;
  for(const path of files.keys()){
   assert.doesNotMatch(path,forbiddenPath,'Analytics asset path '+path);
@@ -75,15 +83,15 @@ export function verifyAcademyIsolation(root,manifest,config=null){
   assert.deepEqual(hosting.redirects,manifest.coachingRedirects);
   assert.ok(hosting.redirects.every(x=>x.type===301&&canonicalEntries.includes(x.destination)));
  }
- return {mode:'ACADEMY_NO_GOOGLE_ANALYTICS_RELEASE_BOUNDARY',artifactMode:manifest.mode,sourceHead:manifest.sourceHead,indexableRoutes:urls.length,canonicalMixedEntries:canonicalEntries,eligibleGoogleAnalyticsRoutes:0,filesVerified:files.size,textFilesInspected:inspected,reviewedSdkAllowlistExceptions,allRoutesExcluded:true,familyIntakeCandidate:family,thirdPartyAnalyticsPermitted:false,searchConsoleAvailableIndependently:true,actualLiveVerified:false,deployAuthorized:false};
+ return {mode:'ACADEMY_NO_GOOGLE_ANALYTICS_RELEASE_BOUNDARY',artifactMode:manifest.mode,sourceHead:manifest.sourceHead,indexableRoutes:urls.length,canonicalMixedEntries:canonicalEntries,eligibleGoogleAnalyticsRoutes:0,filesVerified:files.size,textFilesInspected:inspected,reviewedSdkAllowlistExceptions,allRoutesExcluded:true,familyIntakeCandidate:family,fullLearningCandidate:full,thirdPartyAnalyticsPermitted:false,searchConsoleAvailableIndependently:true,actualLiveVerified:false,deployAuthorized:false};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const [directory,kind]=process.argv.slice(2);assert.ok(directory&&['student','family'].includes(kind));
+ const [directory,kind]=process.argv.slice(2);assert.ok(directory&&['student','family','full'].includes(kind));
  const dir=resolve(directory),json=path=>JSON.parse(readFileSync(join(dir,path),'utf8'));
  if(kind==='family')for(const name of ['firebase.unified-public.json','firebase.unified-emulator.json'])assert.ok(!existsSync(join(dir,name)),'Family release configuration exists');
  const manifest=json('manifest.json');
- assert.equal(manifest.mode==='FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT',kind==='family');
- const report=verifyAcademyIsolation(join(dir,'site'),manifest,kind==='student'?json('firebase.unified-public.json'):null);
+ assert.equal(manifest.mode,{student:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',family:'FAMILY_INTAKE_REHEARSAL_NO_DEPLOYMENT',full:'UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT'}[kind]);
+ const report=verifyAcademyIsolation(join(dir,'site'),manifest,kind!=='family'?json('firebase.unified-public.json'):null);
  writeFileSync(join(dir,'ga01-academy-isolation.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log('Academy isolation: '+report.indexableRoutes+' routes, '+report.textFilesInspected+' text assets, zero eligible Google Analytics routes; no deployment.');
 }

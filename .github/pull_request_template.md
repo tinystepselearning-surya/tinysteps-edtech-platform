@@ -9,6 +9,12 @@
 - [ ] Search/retrieval bot compatibility checked; training permissions unchanged unless expressly approved.
 - [ ] Mobile, accessibility, security, privacy and performance regressions reviewed.
 
+## Top 10 student questions / learning challenges (mark N/A with reason)
+- [ ] Applicable new or substantively changed commercial, enquiry, course, landing, lab, chapter or blog pages listed.
+- [ ] Ten distinct relevant questions identified, with dated search or academic-priority evidence; unmeasured demand clearly labelled.
+- [ ] Direct answers, concept explanations and appropriate worked examples/resources provided or canonically linked; no filler, duplicated FAQs or obstructed enquiry flow.
+- [ ] Factual limitations, actual link destinations, missing resources, narrow-scope exceptions and existing-page backfill/follow-up plans documented.
+
 ## Release acceptance
 - [ ] Exact-head tests, relevant final-artifact gates and browser/security checks passed; evidence linked.
 - [ ] Sitemap counts and duplicate metadata/missing schema report reviewed; exceptions explained.

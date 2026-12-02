@@ -41,3 +41,18 @@ test('the reviewed SDK exception cannot be reused by another chunk, wrong digest
  assert.throws(()=>reviewTextForAnalytics('academy-shell-routes/home.js',text,true,sha),/Analytics reference/);
  assert.equal(reviewTextForAnalytics(path,'export const app=1;',true,sha),false);
 });
+
+test('full-learning public bundle is scanned without SDK exceptions',()=>{
+ fixture((root,m,c,e,write)=>{
+  m.mode='UNIFIED_FULL_LEARNING_PUBLIC_CANDIDATE_NO_DEPLOYMENT';
+  m.ilpPublicRelease={path:'/learning-lab/',persistentStudentRecords:false};
+  e['learning-lab/index.html']='<html><body>Learning lab</body></html>';
+  e['learning-lab/assets/lab.js']='export const learning=true;';
+  e['sitemap.xml']=e['sitemap.xml'].replace('</urlset>','<url><loc>'+origin+'/learning-lab/</loc></url></urlset>');
+  m.routes++;m.indexable++;write();
+  const report=verifyAcademyIsolation(root,m,c);
+  assert.equal(report.fullLearningCandidate,true);assert.equal(report.eligibleGoogleAnalyticsRoutes,0);
+  e['learning-lab/assets/lab.js']='window.dataLayer=[];';write();
+  assert.throws(()=>verifyAcademyIsolation(root,m,c),/Analytics invocation/);
+ });
+});
