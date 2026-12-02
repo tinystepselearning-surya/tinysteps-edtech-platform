@@ -7,6 +7,9 @@ on:
       - 'scripts/*admissions-multibrand*'
       - 'scripts/*admissions-enterprise-local*'
       - 'scripts/admissions-enterprise-crm-local.mjs'
+      - 'scripts/build-admissions-crm-production-runtime.mjs'
+      - 'tests/admissions-production-crm-*.test.mjs'
+      - 'tests/admissions-production-owner-authority.test.mjs'
       - 'scripts/admissions-public-intake-review*.mjs'
       - 'scripts/admissions-crm-operations-insights*.mjs'
       - 'scripts/admissions-enterprise-release-preflight*.mjs'
@@ -98,6 +101,7 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
           node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs scripts/admissions-crm-operations-insights.test.mjs tests/admissions-public-online-enquiry.test.mjs tests/admissions-production-owner-authority.test.mjs tests/admissions-production-crm-intake.test.mjs tests/admissions-production-crm-http.test.mjs
+          node scripts/build-admissions-crm-production-runtime.mjs
           node scripts/build-admissions-multibrand.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2 firebase@13.4.0
           node scripts/build-academy-enquiry-browser-candidate.mjs
@@ -147,6 +151,7 @@ jobs:
             public/release-evidence/admissions-multibrand/enterprise-security-acceptance.json
             public/release-evidence/admissions-multibrand/enterprise-release-preflight.json
             public/release-evidence/admissions-multibrand/crm-integration.json
+            public/release-evidence/admissions-crm-production/runtime-manifest.json
             public/release-evidence/admissions-multibrand/online-enquiry-emulator.json
             public/release-evidence/admissions-multibrand/online-enquiry-browser-candidate/
             public/release-evidence/academy-family-intake-candidate/manifest.json
