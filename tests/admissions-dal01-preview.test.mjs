@@ -1,5 +1,6 @@
 import test from 'node:test';
 import {sources} from '../scripts/admissions-dal02-evidence.mjs';
+import {authorities} from '../scripts/admissions-dal04-authorities.mjs';
 import assert from 'node:assert/strict';
 import {base,leadership,topics,drafts,previewRoutes,renderPreview,esc,previewCss} from '../scripts/admissions-dal01-preview.mjs';
 test('DAL01 route catalogue is unique and uses canonical Sri Raama spelling',()=>{
@@ -18,7 +19,7 @@ test('DAL01 previews are crawl-blocked, script-free and all local links resolve'
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
    if(href.startsWith('#'))assert.ok(ids.has(href.slice(1)),route+' '+href);
-   else assert.ok(href==='/assets/dal01.css'||previewRoutes.includes(href)||Object.values(sources).some(s=>s.url===href),route+' '+href);
+   else assert.ok(href==='/assets/dal01.css'||previewRoutes.includes(href)||Object.values(sources).some(s=>s.url===href)||Object.values(authorities).some(a=>a.url===href),route+' '+href);
   }
  }
  assert.match(previewCss,/@media\(max-width:700px\)/);

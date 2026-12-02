@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {base,library,research,topics,drafts,previewRoutes,renderPreview,readingMinutes,previewCss} from '../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle,sources} from '../scripts/admissions-dal02-evidence.mjs';
 test('discovery pages expose each topic and every draft with valid references',()=>{
- assert.equal(drafts.length,3);assert.equal(previewRoutes.length,13);
+ assert.equal(drafts.length,3);assert.equal(previewRoutes.length,14);
  const l=renderPreview(library),r=renderPreview(research),home=renderPreview(base);
  for(const t of topics)assert.ok(l.includes('id="group-'+t.slug+'"'));
  for(const d of drafts){
