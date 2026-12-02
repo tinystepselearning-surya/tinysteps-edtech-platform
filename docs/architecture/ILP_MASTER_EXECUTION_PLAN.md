@@ -283,3 +283,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 06B follow-up: 06A exact CI 3/3 verified green; refined diagram spacing and stage explanations. 06B candidate verification pending.
 
 - Exam-first 06C: five plant physiology/ecology/evolution labs, five NEET draft questions, 52 distinct labs / 189 pairs cumulative. Stacked independently while 06B checks run. Scientific scope, syllabus review and candidate CI pending; no deployment.
+
+- 06C follow-up: zero-rate scene behavior clarified; exact CI pending.
