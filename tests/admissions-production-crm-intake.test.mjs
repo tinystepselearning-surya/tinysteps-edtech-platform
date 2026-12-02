@@ -36,12 +36,15 @@ async function fixture(){
   };const result=await fn(tx);rows.clear();for(const [k,v] of next)rows.set(k,v);return result;});tail=work.catch(()=>{});return work;
  }};
  const authorize=({token,read})=>withVerifiedOwnerRead({token,verify:async t=>{if(t!=='valid')throw Error('Denied');return {aud:project,email_verified:true,uid,firebase:{sign_in_provider:'password'}};},readTransaction:fn=>fn(read)},p=>p);
- const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,now:()=>now,enabled:true,...extra});
+ const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,registryCommit:'a'.repeat(40),now:()=>now,enabled:true,...extra});
  return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,fail:()=>{failWrite=true;}};
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
+ const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source']});
+ const pending=await service.inspect('valid',f.input);assert.equal(pending.deliveryState,'pending');assert.equal(pending.lead,null);assert.equal(pending.programme,'neet-ug');assert.equal(Object.hasOwn(pending,'mobile'),false);
  const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
+ const delivered=await service.inspect('valid',f.input);assert.equal(delivered.deliveryState,'delivered');assert.equal(delivered.lead.leadId,first.leadId);
  assert.equal(first.replayed,false);assert.equal(second.replayed,true);
  assert.deepEqual({...second,replayed:false},first);
  const lead=f.rows.get('leads/'+first.leadId),inquiry=f.rows.get('leads/'+first.leadId+'/inquiries/'+first.inquiryId),after=f.rows.get(f.sourcePath);
@@ -57,6 +60,9 @@ test('gated production intake creates distinct canonical candidate records and r
 test('production intake fails closed before writes for missing authority, policy, mapping or expiry',async()=>{
  const f=await fixture(),s=f.service(),binding=f.rows.get(bindingPath);
  await assert.rejects(()=>f.service({enabled:false}).deliver('valid',f.input));
+ await assert.rejects(()=>f.service({registryCommit:'b'.repeat(40)}).context('valid',{}));
+ await assert.rejects(()=>s.context('invalid',{}));
+ await assert.rejects(()=>s.inspect('invalid',f.input));
  await assert.rejects(()=>s.deliver('invalid',f.input));
  await assert.rejects(()=>s.deliver('valid',{...f.input,organisationId:randomUUID()}));
  await assert.rejects(()=>s.deliver('valid',{...f.input,expectedBindingRevision:2}));
