@@ -1,4 +1,4 @@
-name: GA01 analytics foundation verification (no deployment)
+name: Family intake security regression (no deployment)
 on:
   pull_request:
     paths:
@@ -39,19 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.1'
-      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs tests/ga01-engagement.test.mjs tests/ga01-conversion.test.mjs tests/ga01-release-review.test.mjs tests/ga01-reporting.test.mjs tests/ga01-gtm-export-review.test.mjs tests/ga01-admissions-release-candidate.test.mjs tests/ga01-gtm-semantic-review.test.mjs tests/ga01-academy-isolation.test.mjs tests/ga01-release-acceptance.test.mjs
-      - name: Prepare read-only owner reporting plan
-        run: node scripts/ga01-reporting-plan.mjs > "$RUNNER_TEMP/ga01-reporting-plan.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ga01-reporting-plan-no-data
-          path: ${{ runner.temp }}/ga01-reporting-plan.json
-          if-no-files-found: error
-      - name: Install isolated browser test dependency
-        run: |
-          npm install --prefix "$RUNNER_TEMP/ga01-tools" --ignore-scripts --no-audit --no-fund playwright@1.65.1
-          "$RUNNER_TEMP/ga01-tools/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Rehearse consent in Chromium with intercepted requests
-        env:
-          GA01_TOOL_DIR: ${{ runner.temp }}/ga01-tools
-        run: node scripts/ga01-browser-rehearsal.mjs
+      # Preserve the existing workflow identity and exact-head trigger contract.
+      # The GA01 analytics prototype was retired; only independent family intake safeguards remain.
+      - name: Verify retained family intake security and exact-head evidence
+        run: node --test tests/ga01-academy-isolation.test.mjs tests/ga01-release-acceptance.test.mjs

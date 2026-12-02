@@ -84,18 +84,10 @@ jobs:
               echo "Official archive probe failed; retaining runner default mirror."
             fi
           fi
-      - name: Review analytics against final Academy artifact (no activation)
-        run: node scripts/ga01-release-review.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-release-review.json
-      - name: Enforce Academy-wide Google analytics isolation
-        run: node scripts/ga01-academy-isolation.mjs release-evidence/academy-unified-public student
       - run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
           "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
-      - name: Rehearse analytics against actual Academy release (all requests intercepted)
-        env:
-          GA01_TOOL_DIR: ${{ runner.temp }}/edx-tools
-        run: node scripts/ga01-final-artifact-browser.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-browser-review.json
       - name: Verify complete student Hosting artifact
         env:
           CI: "true"
@@ -104,10 +96,6 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-preview-smoke.mjs"
-      - name: Independent Academy analytics exclusion acceptance
-        env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node scripts/ga01-release-acceptance.mjs academy
       - name: ILP consolidated exact-head acceptance (no deployment)
         run: node scripts/ilp-release-acceptance.mjs
       - uses: actions/upload-artifact@v4
@@ -118,10 +106,6 @@ jobs:
             release-evidence/academy-unified-public/manifest.json
             release-evidence/academy-unified-public/academic-evidence.json
             release-evidence/academy-unified-public/search-report.json
-            release-evidence/academy-unified-public/ga01-release-review.json
-            release-evidence/academy-unified-public/ga01-browser-review.json
-            release-evidence/academy-unified-public/ga01-academy-isolation.json
-            release-evidence/academy-unified-public/ga01-release-acceptance.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/ilp-browser-baseline.json
@@ -137,8 +121,6 @@ jobs:
         run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs tests/subject-question-priorities.test.mjs tests/agriculture-question-priorities.test.mjs
       - name: Compose and validate full-learning public candidate
         run: node scripts/build-academy-full-learning-public.mjs
-      - name: Enforce full-learning artifact analytics isolation
-        run: node scripts/ga01-academy-isolation.mjs release-evidence/academy-full-learning-public full
       - name: Verify full-learning public Hosting (no deployment)
         env:
           CI: "true"
@@ -147,10 +129,6 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-full-learning-public/firebase.unified-emulator.json "node scripts/academy-full-learning-public-smoke.mjs"
-      - name: Independent full-learning analytics exclusion acceptance
-        env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node scripts/ga01-release-acceptance.mjs full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -159,8 +137,6 @@ jobs:
             release-evidence/academy-full-learning-public/manifest.json
             release-evidence/academy-full-learning-public/search-report.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
-            release-evidence/academy-full-learning-public/ga01-academy-isolation.json
-            release-evidence/academy-full-learning-public/ga01-release-acceptance.json
           if-no-files-found: ignore
       - name: Package full-learning public candidate
         if: success()
