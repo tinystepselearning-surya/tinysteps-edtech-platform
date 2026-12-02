@@ -31,10 +31,32 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   await a.locator('#newBlog').click();await a.locator('#newTitle').fill('Browser fixture article');await a.locator('#newTopic').selectOption(d.topic);await a.locator('#newFounder').selectOption(founder.personId);await a.locator('#create').click();await wait(a,'status','Draft created.');
   await a.locator('#save').click();await wait(a,'status','Changes saved.');await wait(a,'articleMeta','Draft');
   await a.locator('#editPanel > summary').click();
+  await a.locator('#summary').fill('Unsaved recovery fixture');
+  let intercepted=0;
+  const saveRoute='**/surya/blogs/api/admin-command';
+  const expired=async route=>{intercepted++;await route.fulfill({status:401,contentType:'application/json',body:JSON.stringify({code:'REAUTH_REQUIRED',error:'Sign in again to continue.'})});};
+  await a.route(saveRoute,expired);await a.locator('#save').click();await wait(a,'status','Sign in again');
+  assert.equal(await a.locator('#workspace').isVisible(),false);
+  await a.unroute(saveRoute,expired);
+  await a.locator('#email').fill(founder.email);await a.locator('#password').fill(founder.password);await a.locator('#signin').click();await wait(a,'status','same authorised account');assert.equal(await a.locator('#workspace').isVisible(),false);
+  await a.locator('#email').fill(admin.email);await a.locator('#password').fill(admin.password);await a.locator('#signin').click();await wait(a,'status','Session restored');
+  assert.equal(await a.locator('#summary').inputValue(),'Unsaved recovery fixture');assert.equal(intercepted,1);
+  assert.equal(await a.locator('#articleMeta').textContent(),'Draft · Revision 3');
+  assert.equal(await a.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  report.steps.push('Expired session locks workspace; different account denied; same account restores unsaved draft without automatic save');
   await a.locator('#summary').fill(d.summary);await a.locator('#answer').fill(e.answer);
   for(const [h,t] of d.sections){await a.locator('#addSection').click();await a.locator('#sections .entry').last().locator('input').fill(h);await a.locator('#sections .entry').last().locator('textarea').fill(t);}
   await a.getByText('Research and additional guidance',{exact:true}).click();await a.locator('#application').fill(e.application);await a.locator('#limitations').fill(e.limitations);
   for(const id of e.sourceIds)await a.locator('#references input[value="'+id+'"]').check();
+  await a.locator('#examMode').selectOption('year-specific');await a.locator('#examYear').fill('2027');await a.locator('#examYear').dispatchEvent('change');
+  await a.locator('#examFacts input[value="jee-advanced-2027-exam-date"]').check();
+  await a.locator('#save').click();await wait(a,'status','Changes saved.');await wait(a,'preview','Official examination evidence');
+  await a.locator('#editPanel > summary').click();
+  if(!(await a.locator('#examMode').isVisible()))await a.getByText('Research and additional guidance',{exact:true}).click();
+  assert.equal(await a.locator('#examYear').inputValue(),'2027');
+  assert.equal(await a.locator('#examFacts input[value="jee-advanced-2027-exam-date"]').isChecked(),true);
+  await a.locator('#examMode').selectOption('evergreen');
+  report.steps.push('Year-specific registered evidence saved and visible; evergreen scope clears selected facts');
   for(const q of e.questions){await a.locator('#addQuestion').click();await a.locator('#questions .entry').last().locator('input').fill(q.q);await a.locator('#questions .entry').last().locator('textarea').fill(q.a);}
   await a.locator('#save').click();await wait(a,'status','Changes saved.');await wait(a,'articleMeta','Draft');
   await a.screenshot({path:resolve(output,'admin-desktop.png'),fullPage:true,animations:'disabled'});
