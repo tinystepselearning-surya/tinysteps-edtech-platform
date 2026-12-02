@@ -10,11 +10,12 @@ const slug=v=>typeof v==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
 const categories=['intermediate','jee','neet','eapcet','career-guidance','parent-guidance'];
 const requireThat=(ok,message)=>{if(!ok)throw Error(message);};
 const role=(actor,wanted)=>requireThat(actor&&text(actor.id)&&actor.role===wanted,'Role not permitted');
-const digest=r=>createHash('sha256').update(JSON.stringify([r.article,r.evidence,r.examScope,r.author])).digest('hex');
+const digest=r=>createHash('sha256').update(JSON.stringify([r.revision,r.article,r.evidence,r.examScope,r.author])).digest('hex');
 function validateContent(r,asOf){
  const a=r.article,e=r.evidence;
  requireThat(slug(a.slug)&&categories.includes(a.topic)&&text(a.title)&&a.title.length<=180&&text(a.summary)&&a.summary.length<=500&&Array.isArray(a.sections)&&a.sections.length>0&&a.sections.length<=30&&a.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>text(v)&&v.length<=8000)),'Incomplete article');
  requireThat(e&&text(e.answer)&&text(e.application)&&text(e.limitations)&&Array.isArray(e.sourceIds)&&e.sourceIds.length&&new Set(e.sourceIds).size===e.sourceIds.length&&e.sourceIds.every(id=>Object.hasOwn(sources,id)&&sources[id].checkedOn<=asOf),'Unresolved research evidence');
+ requireThat(Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>q&&Object.keys(q).length===2&&text(q.q)&&q.q.length<=500&&text(q.a)&&q.a.length<=8000),'Invalid article questions');
  requireThat(r.examScope&&['evergreen','year-specific'].includes(r.examScope.mode),'Explicit evidence scope required');
  if(r.examScope.mode==='year-specific')validateFactReferences(r.examScope.factIds,r.examScope.year,asOf);
  else requireThat(r.examScope.year===null&&Array.isArray(r.examScope.factIds)&&r.examScope.factIds.length===0,'Evergreen scope cannot carry exam facts');
@@ -69,6 +70,8 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
 }
 export function releaseCandidate(record,asOf){
  requireThat(validDate(asOf)&&record.status==='release-ready'&&record.release?.digest===digest(record)&&record.review?.digest===digest(record)&&record.approval?.digest===digest(record)&&record.release.preparedAt<=asOf,'No valid release candidate');
+ requireThat(record.release.mode==='LOCAL_CANDIDATE_ONLY'&&validDate(record.review.date)&&validDate(record.approval.date)&&validDate(record.release.preparedAt)&&record.review.date<=record.approval.date&&record.approval.date<=record.release.preparedAt&&record.author.approvedAt<=record.review.date&&text(record.review.actorId)&&text(record.approval.actorId)&&text(record.release.actorId)&&new Set([record.review.actorId,record.approval.actorId,record.release.actorId]).size===3&&record.review.actorId!==record.author.id,'Invalid editorial decision chronology or identities');
  validateContent(record,asOf);requireThat(authorValid(record,asOf),'Author approval required');
- return clone(record.release);
+ const article={...record.article,status:'published',authorId:record.author.id,reviewerId:record.review.actorId,approvedAt:record.approval.date,publishedAt:record.release.preparedAt,modifiedAt:record.release.preparedAt};
+ return {...clone(record.release),metadata:publicationMetadata(article,record.author,record.evidence,asOf)};
 }

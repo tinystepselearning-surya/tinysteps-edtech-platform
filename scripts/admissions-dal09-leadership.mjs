@@ -58,10 +58,14 @@ function mediaShape(media,profile,asOf){
 export function approveLeadershipMedia(media,profileCandidate,author,actor,{asOf,confirmTranscript=false}={}){
  const profile=checkedLeadershipProfile(profileCandidate,author,asOf);
  mediaShape(media,profile,asOf);
- return confirmApproval(media,actor,asOf,confirmTranscript);
+ const candidate=confirmApproval(media,actor,asOf,confirmTranscript);
+ candidate.profileDigest=digest(profileCandidate);
+ candidate.approval.digest=digest([candidate.record,candidate.profileDigest]);
+ return candidate;
 }
 export function checkedLeadershipMedia(candidate,profileCandidate,author,asOf){
- const approvedAt=approvalRecord(candidate,asOf);
+ requireThat(candidate?.profileDigest===digest(profileCandidate)&&candidate?.approval?.digest===digest([candidate.record,candidate.profileDigest]),'Media approval no longer matches profile');
+ const approvedAt=approvalRecord({...candidate,approval:{...candidate.approval,digest:digest(candidate.record)}},asOf);
  const profile=checkedLeadershipProfile(profileCandidate,author,approvedAt);
  mediaShape(candidate.record,profile,approvedAt);
  return clone(candidate.record);

@@ -29,20 +29,21 @@ export function editorialEvent(catalogue,path,kind,value){
  return {name:'dal_guidance_click',params:{...params,destination_kind:value}};
 }
 export function createEditorialTracker({catalogue,path,releaseAuthorized=false,environment='preview',sink}){
- const approved=validateCatalogue(catalogue).has(path);
+ const approvedCatalogue=structuredClone(catalogue);
+ const approved=validateCatalogue(approvedCatalogue).has(path);
  const enabled=releaseAuthorized===true&&environment==='production'&&approved&&typeof sink==='function';
  let consent=false,seenView=false,last=null,active=0,stopped=false;
  const seenDepth=new Set(),seenTime=new Set(),seenReferences=new Set();let seenGuidance=false;
  const eligible=()=>enabled&&consent&&!stopped;
  function emit(kind,value){
   if(!eligible())return false;
-  const event=editorialEvent(catalogue,path,kind,value);
+  const event=editorialEvent(approvedCatalogue,path,kind,value);
   // An unavailable sink must not break article navigation. No retry queue.
   try{sink(event.name,event.params);return true;}catch{return false;}
  }
  function view(){if(!seenView&&eligible())seenView=emit('view');return seenView&&eligible();}
  return {
-  setConsent(granted){if(stopped)return;const next=granted===true;if(next!==consent){consent=next;last=null;}if(consent)view();},
+  setConsent(granted){if(stopped)return;const next=granted===true;if(next!==consent){consent=next;last=null;if(!next)active=0;}if(consent)view();},
   sample({now,visible,focused,depth}={}){
    if(!eligible()||!Number.isFinite(now)||now<0||visible!==true||focused!==true){last=null;return;}
    if(!view()){last=null;return;}
@@ -50,7 +51,7 @@ export function createEditorialTracker({catalogue,path,releaseAuthorized=false,e
    for(const t of timeThresholds)if(active>=t*1000&&!seenTime.has(t)&&emit('active-time',t))seenTime.add(t);
    if(Number.isFinite(depth)&&depth>=0&&depth<=100)for(const t of depthThresholds)if(depth>=t&&!seenDepth.has(t)&&emit('depth',t))seenDepth.add(t);
   },
-  reference(id){if(!eligible()||!view()||seenReferences.has(id))return false;if(!approved||!validateCatalogue(catalogue).get(path).sourceIds.has(id))return false;const ok=emit('reference',id);if(ok)seenReferences.add(id);return ok;},
+  reference(id){if(!eligible()||!view()||seenReferences.has(id))return false;if(!approved||!validateCatalogue(approvedCatalogue).get(path).sourceIds.has(id))return false;const ok=emit('reference',id);if(ok)seenReferences.add(id);return ok;},
   guidance(){if(!eligible()||!view()||seenGuidance)return false;seenGuidance=emit('guidance','admission-guidance');return seenGuidance;},
   stop(){stopped=true;consent=false;last=null;}
  };
@@ -66,7 +67,7 @@ export function attachEditorialMeasurement({window:win,document:doc,catalogue,pa
  function sync(){let granted=false;try{granted=readConsent()===true;}catch{}tracker.setConsent(granted);return granted;}
  function sample(){if(!sync())return;const rect=root.getBoundingClientRect();const depth=rect.height>0?Math.max(0,Math.min(100,100*(win.innerHeight-rect.top)/rect.height)):0;tracker.sample({now:win.performance.now(),visible:doc.visibilityState==='visible',focused:doc.hasFocus(),depth});}
  function clicked(event){
-  if(event.isTrusted!==true||!sync())return;
+  if(event.isTrusted!==true||(event.type==='auxclick'&&event.button!==1)||!sync())return;
   const a=event.target?.closest?.('a');if(!a||!root.contains(a))return;
   if(a.hasAttribute('data-dal-source'))tracker.reference(a.getAttribute('data-dal-source'));
   if(a.getAttribute('data-dal-action')==='admission-guidance'&&a.getAttribute('href')==='/sri-raama/apply/')tracker.guidance();

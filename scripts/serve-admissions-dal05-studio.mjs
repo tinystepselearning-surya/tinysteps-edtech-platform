@@ -31,12 +31,13 @@ function page(id,error=''){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Academic Publishing Studio · local rehearsal</title><link rel="stylesheet" href="/studio.css"></head><body><header><div class="dal-shell"><strong>Sri Raama · Academic Publishing Studio</strong></div></header><main class="dal-shell"><p class="dal-notice">LOCAL REHEARSAL ONLY · synthetic actors and author · in-memory state · no authentication, Firebase or live publishing</p><h1>Editorial workspace</h1><nav aria-label="Draft selection" class="dal-topic-nav">'+[...records.values()].map(x=>'<a href="/?id='+esc(x.article.slug)+'">'+esc(x.article.title)+'</a>').join('')+'</nav>'+(error?'<p role="alert">'+esc(error)+'</p>':'')+'<section><h2>'+esc(a.title)+'</h2><p>State: '+esc(r.status)+' · revision '+r.revision+' · version '+r.version+'</p><p>Author: '+esc(r.author?.name||'Unassigned')+'</p><div class="dal-grid"><article class="dal-card"><h3>Editorial preview</h3><p>'+esc(a.summary)+'</p>'+a.sections.map(([h,p])=>'<h4>'+esc(h)+'</h4><p>'+esc(p)+'</p>').join('')+'</article><article class="dal-card"><h3>Workflow controls</h3>'+controls+'</article></div></section><section><h2>Audit trail</h2>'+ (r.audit.length?'<ol>'+r.audit.map(x=>'<li>'+esc(x.date+' · '+x.role+' · '+x.action+' → '+x.to+(x.note?' · '+x.note:''))+'</li>').join('')+'</ol>':'<p>No decisions recorded.</p>')+candidate+'</section></main></body></html>';
 }
 const studioCss=previewCss+'\nform{margin:1rem 0;padding:1rem;border:1px solid #ded9cf;border-radius:6px}label{display:block;margin:.5rem 0}textarea,input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:.45rem;border:1px solid #8794a0}button{font:inherit;background:#142b46;color:white;border:0;padding:.6rem 1rem;border-radius:4px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}fieldset{border:1px solid #ded9cf}';
-const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
+const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const reply=(res,status,type,body)=>{res.writeHead(status,{...headers,'Content-Type':type});res.end(body);};
 const actions={edit:'editor','assign-author':'owner',submit:'editor',review:'reviewer','request-changes':'reviewer',approve:'owner','prepare-release':'publisher',reopen:'owner'};
 const server=createServer(async(req,res)=>{
  if(req.headers.host!==host+':'+port)return reply(res,403,'text/plain','Invalid host');
- const url=new URL(req.url,origin);
+ let url;try{url=new URL(req.url,origin);}catch{return reply(res,400,'text/plain','Invalid request URL');}
+ if(url.origin!==origin)return reply(res,403,'text/plain','Invalid request URL');
  if(req.method==='GET'&&url.pathname==='/studio.css')return reply(res,200,'text/css; charset=utf-8',studioCss);
  if(req.method==='GET'&&url.pathname==='/')return reply(res,200,'text/html; charset=utf-8',page(url.searchParams.get('id')));
  if(req.method!=='POST'||url.pathname!=='/')return reply(res,404,'text/plain','Not found');
@@ -46,7 +47,7 @@ const server=createServer(async(req,res)=>{
   const chunks=[];let length=0;
   for await(const chunk of req){length+=chunk.length;if(length>65536){reply(res,413,'text/plain','Request too large');return;}chunks.push(chunk);}
   const f=new URLSearchParams(Buffer.concat(chunks).toString('utf8')),csrf=f.get('csrf')||'';
-  if(csrf.length!==token.length||!timingSafeEqual(Buffer.from(csrf),Buffer.from(token)))return reply(res,403,'text/plain','Invalid token');
+  if(!/^[0-9a-f]{64}$/.test(csrf)||!timingSafeEqual(Buffer.from(csrf),Buffer.from(token)))return reply(res,403,'text/plain','Invalid token');
   id=f.get('id');const r=records.get(id),action=f.get('action');
   if(!r||!Object.hasOwn(actions,action))throw Error('Unknown record or action');
   const command={action,note:f.get('note')||'',confirmEvidence:f.get('confirm')==='yes',confirmAttribution:f.get('confirm')==='yes'};
