@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {verifyEditorialBrowser} from './editorial-portal-browser.mjs';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore} from 'firebase-admin/firestore';
 import {collections,founderGrantKey,reviewProject,createEmulatorFounderQueueService} from './editorial-founder-service.mjs';
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../../../scripts/admissions-dal02-evidence.mjs';
-test('actual Firebase Auth and Firestore: two roles, direct and delegated approvals, revision conflicts, deletion and deny-all clients',async()=>{
+test('actual Firebase Auth and Firestore: two roles, direct and delegated approvals, revision conflicts, deletion and deny-all clients',{timeout:180000},async()=>{
  assert.equal(process.env.GCLOUD_PROJECT,reviewProject);
  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.ok(!process.env.GOOGLE_APPLICATION_CREDENTIALS);
  const app=initializeApp({projectId:reviewProject},'dal-review-'+randomUUID()),auth=getAuth(app),db=getFirestore(app);
@@ -26,7 +27,7 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   if(role==='founder')batch.create(db.doc(collections.profiles+'/'+personId),{...scope,personId,status:'active',organisationMembershipId,tenantMembershipId,author:{id:personId,name:'Synthetic Founder',designation:'Synthetic designation',bio:'Fixture biography, not a real person',slug:'synthetic-'+personId,approved:true,approvedAt:start.slice(0,10)}});
   await batch.commit();
   const r=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});assert.equal(r.status,200);
-  return {personId,uid:u.uid,token:(await r.json()).idToken};
+  return {personId,uid:u.uid,token:(await r.json()).idToken,email,password};
  }
  try{
   const scope=await institution(),otherScope=await institution();
@@ -73,6 +74,7 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
    assert.equal((await fetch(url,{headers})).status,403);
    assert.equal((await fetch(url,{method:'PATCH',headers,body:JSON.stringify({fields:{status:{stringValue:'approved'}}})})).status,403);
   }
+  if(process.env.EDX_BROWSER_TOOL_DIR)await verifyEditorialBrowser({service,admin,founder,d,e});
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
  }finally{await db.terminate();await deleteApp(app);}

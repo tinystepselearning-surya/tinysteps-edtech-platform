@@ -19,11 +19,11 @@ export function createEditorialPortalServer(service){
  local();let inflight=0,attempts=0,windowStart=Date.now();
  const ops={
   session:(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.session(t);},
-  'admin-list':(t,x)=>service.adminList(t,x),
+  'admin-list':(t,x)=>{if(!exact(x,['status','limit','after']))throw Error('Invalid input');return service.adminList(t,x);},
   'admin-create':(t,x)=>service.adminCreate(t,x),
   'admin-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.adminDetail(t,x.articleId);},
   'admin-command':(t,x)=>service.adminCommand(t,x),
-  'founder-list':(t,x)=>service.list(t,x),
+  'founder-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.list(t,x);},
   'founder-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.detail(t,x.articleId);},
   'founder-decide':(t,x)=>service.decide(t,x)
  };
