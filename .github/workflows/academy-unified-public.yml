@@ -121,6 +121,8 @@ jobs:
         run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs
       - name: Compose and validate full-learning public candidate
         run: node scripts/build-academy-full-learning-public.mjs
+      - name: Validate Academic Insights resource mappings against exact full-learning candidate
+        run: node scripts/verify-admissions-dal-r10c-resources.mjs release-evidence/academy-full-learning-public
       - name: Verify full-learning public Hosting (no deployment)
         env:
           CI: "true"
@@ -137,6 +139,7 @@ jobs:
             release-evidence/academy-full-learning-public/manifest.json
             release-evidence/academy-full-learning-public/search-report.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
+            release-evidence/academy-full-learning-public/dal-r10c-resource-verification.json
           if-no-files-found: ignore
       - name: Package full-learning public candidate
         if: success()
