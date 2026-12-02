@@ -9,7 +9,8 @@ import {coachingRoutes,renderCoachingGuide,preparationNeeds} from '../packages/a
 import {renderOnlineEnquiryForm,renderCoachingEnquiryReview,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
 import {createFirebaseEnquiryTransport,validateEnquiryWebConfig,firebaseAppName} from '../packages/academy/site/online-enquiry-firebase-bootstrap.mjs';
 import {enquiryWebConfig} from '../packages/academy/site/online-enquiry-firebase-config.mjs';
-import {enquiryRegistration,bindConfiguredEnquiryForm} from '../packages/academy/site/online-enquiry-firebase-entry.mjs';
+import {createDiagnosticStore,createProductionDiagnosticHandler} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
+import {enquiryRegistration,bindConfiguredEnquiryForm,createConfiguredEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-firebase-entry.mjs';
 const request=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'jee-main',adultName:'Synthetic Review',mobile:'9999999999',level:'class-11',stream:null,preparationNeed:'build-foundations',adultAttested:true,callbackRequested:true,noticeVersion,...extra});
 const client={verified:true,appId:'synthetic-web-app',rateSubject:'fixture-client'};
 const policy={enabled:true,retentionDays:30,rateSecret:'synthetic-test-secret-not-used-in-production',now:()=>1800000000000};
@@ -139,4 +140,161 @@ test('registered Academy enquiry browser candidate uses the dedicated Admissions
  assert.deepEqual(Object.keys(enquiryWebConfig).sort(),['apiKey','appId','projectId','recaptchaSiteKey']);
  // Importing the configured entry does not initialize Firebase or collect a token.
  for(const r of coachingRoutes)assert.doesNotMatch(renderCoachingGuide(r),/online-enquiry-firebase|<form\b|recaptcha\/enterprise/);
+});
+
+test('private diagnostic is default disabled; validates exact payload, consumes tokens and rejects replay before writes',async()=>{
+ const appId=enquiryWebConfig.appId,seen=new Set();let verifies=0,probes=0;
+ const appCheck={verifyToken:async(token,opts)=>{verifies++;assert.deepEqual(opts,{consume:true});const alreadyConsumed=seen.has(token);seen.add(token);return {appId:token==='wrong'?'1:123:web:abcdef':appId,alreadyConsumed};}};
+ const probe=async()=>{probes++;return {created:true,read:true,updated:true,ttlHours:1};};
+ const callDiagnostic=async(handler,{token='fixture',body={version:1},method='POST'}={})=>{
+  const req={method,rawBody:Buffer.from(JSON.stringify(body)),get:k=>({'Content-Type':'application/json','X-Firebase-AppCheck':token})[k]};
+  let status,output;const res={set(){return this;},status(s){status=s;return this;},json(b){output=b;return this;}};
+  await handler(req,res);return {status,output};
+ };
+ assert.equal((await callDiagnostic(createProductionDiagnosticHandler({appCheck,allowedAppId:appId,probe}))).status,503);
+ const handler=createProductionDiagnosticHandler({enabled:true,appCheck,allowedAppId:appId,probe});
+ assert.equal((await callDiagnostic(handler,{body:{version:1,mobile:'unwanted'}})).status,400);
+ assert.equal((await callDiagnostic(handler,{token:''})).status,403);assert.equal(verifies,0);
+ assert.equal((await callDiagnostic(handler,{token:'wrong'})).status,403);assert.equal(probes,0);
+ assert.deepEqual(await callDiagnostic(handler),{status:200,output:{state:'verified',appCheckConsumed:true,firestore:{created:true,read:true,updated:true,ttlHours:1}}});
+ assert.equal((await callDiagnostic(handler)).status,403);assert.equal(probes,1);
+ assert.equal((await callDiagnostic(handler,{method:'GET'})).status,405);
+ assert.equal((await callDiagnostic(createProductionDiagnosticHandler({enabled:true,allowedAppId:appId,appCheck,probe:async()=>{throw Error('private error');}}),{token:'fresh'})).output.error,'DIAGNOSTIC_TRANSACTION_FAILED');
+ assert.equal(typeof createConfiguredEnquiryTokenProvider,'function');
+});
+test('diagnostic transaction only creates a synthetic TTL counter; no lead data or deletion',async()=>{
+ const id=randomUUID(),now=1800000000000,records=new Map(),ops=[];
+ const db={collection(name){assert.equal(name,rateCollection);return {doc:key=>{assert.equal(key,'diagnostic-'+id);return key;}};},async runTransaction(fn){return fn({get:async key=>({exists:records.has(key),data:()=>records.get(key)}),create(key,val){assert.ok(!records.has(key));records.set(key,val);ops.push('create');},update(key,val){assert.ok(records.has(key));records.set(key,{...records.get(key),...val});ops.push('update');}});}};
+ const probe=createDiagnosticStore(db,{now:()=>now,id:()=>id});assert.deepEqual(await probe(),{created:true,read:true,updated:true,ttlHours:1});
+ assert.deepEqual(ops,['create','update']);assert.deepEqual(records.get('diagnostic-'+id),{kind:'synthetic-iam-diagnostic',count:1,expiresAt:new Date(now+3600000)});
+ await assert.rejects(()=>probe(),/Diagnostic collision/);
+});
+
+import {assertDiagnosticDeployment,assertDiagnosticResult} from '../scripts/run-admissions-private-enquiry-diagnostic.mjs';
+test('owner diagnostic preflight refuses public IAM, mismatched service or enabled customer intake',()=>{
+ const project=enquiryWebConfig.projectId,region='asia-south1',service='admissionsenquirydiagnostic',uri='https://admissionsenquirydiagnostic-example.a.run.app';
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:enquiryWebConfig.appId,ADMISSIONS_PUBLIC_ENQUIRY_DIAGNOSTIC_ENABLED:'true'};
+ const fixture=name=>({name:'projects/'+project+'/locations/'+region+'/functions/'+name,state:'ACTIVE',environment:'GEN_2',serviceConfig:{serviceAccountEmail:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',environmentVariables:{...env},service:'projects/'+project+'/locations/'+region+'/services/'+service,uri}});
+ const diag=fixture('admissionsEnquiryDiagnostic'),intake=fixture('admissionsPublicEnquiry'),run={metadata:{name:service,annotations:{}},status:{url:uri}},policies=[{bindings:[]},{bindings:[]}];
+ assert.equal(assertDiagnosticDeployment(diag,intake,run,policies),uri);
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,run,[{bindings:[{members:['allUsers']}]}]));
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,{...run,metadata:{...run.metadata,annotations:{'run.googleapis.com/invoker-iam-disabled':'true'}}},policies));
+ assert.throws(()=>assertDiagnosticDeployment(diag,{...intake,serviceConfig:{...intake.serviceConfig,environmentVariables:{...env,ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true'}}},run,policies));
+ assert.throws(()=>assertDiagnosticDeployment(diag,intake,{...run,status:{url:'https://different.a.run.app'}},policies));
+ assertDiagnosticResult(200,{state:'verified',appCheckConsumed:true,firestore:{created:true,read:true,updated:true,ttlHours:1}});
+ assert.throws(()=>assertDiagnosticResult(503,{}));
+});
+
+import {assertOwnerInvocationPolicy,assertDiagnosticTtl,assertDiagnosticAncestors} from '../scripts/run-admissions-private-enquiry-diagnostic.mjs';
+test('diagnostic requires nominated owner and rejects other direct invokers',()=>{
+ const owner='owner@example.com',binding={role:'roles/run.invoker',members:['user:'+owner]};
+ assert.doesNotThrow(()=>assertOwnerInvocationPolicy(owner,owner,{bindings:[binding]}));
+ for(const p of [{bindings:[]},{bindings:[{...binding,condition:{expression:'true'}}]},{bindings:[{...binding,members:[...binding.members,'group:other@example.com']}]},{bindings:[binding,{role:'roles/run.servicesInvoker',members:['allUsers']}]}])assert.throws(()=>assertOwnerInvocationPolicy(owner,owner,p));
+ assert.throws(()=>assertOwnerInvocationPolicy(owner,'different@example.com',{bindings:[binding]}));
+});
+test('diagnostic requires exact active TTL and readable ancestry',()=>{
+ const name='projects/'+enquiryWebConfig.projectId+'/databases/(default)/collectionGroups/publicEnquiryRateLimits/fields/expiresAt';
+ const field={name,ttlConfig:{state:'ACTIVE'}};
+ assert.doesNotThrow(()=>assertDiagnosticTtl([field]));
+ for(const data of [null,[],[field,field],[{...field,ttlConfig:{state:'CREATING'}}],[{...field,name:name+'Other'}],[{...field,ttlConfig:{state:'ACTIVE',expirationOffset:'3600s'}}]])assert.throws(()=>assertDiagnosticTtl(data));
+ const a=[{type:'project',id:'123'},{type:'folder',id:'456'},{type:'organization',id:'789'}];
+ assert.deepEqual(assertDiagnosticAncestors(a),a.slice(1));
+ for(const data of [null,[],a.slice(1),[...a,a[1]],[a[0],{type:'unknown',id:'123'}]])assert.throws(()=>assertDiagnosticAncestors(data));
+});
+
+import {readFileSync as readDependencyManifest} from 'node:fs';
+test('supplemental CI installs preserve the locked Rollup version and native packages',()=>{
+ const root=JSON.parse(readDependencyManifest(new URL('../package.json',import.meta.url),'utf8'));
+ const locked=JSON.parse(readDependencyManifest(new URL('../package-lock.json',import.meta.url),'utf8'));
+ const rollup=locked.packages['node_modules/rollup'];
+ assert.match(root.overrides?.rollup??'',/^[0-9]+[.][0-9]+[.][0-9]+$/);
+ assert.equal(root.overrides.rollup,rollup.version);
+ const natives=Object.entries(rollup.optionalDependencies??{}).filter(([name])=>name.startsWith('@rollup/rollup-'));
+ assert.ok(natives.length>0);
+ for(const [name,version] of natives){assert.equal(version,rollup.version);assert.equal(locked.packages['node_modules/'+name]?.version,rollup.version);}
+});
+
+import {planOnlineEnquiryRouting} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+test('R13 routing proposal preserves production configs and owner route; refuses precedence drift',()=>{
+ const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8'));
+ const admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
+ const before=JSON.stringify([academy,admissions]),p=planOnlineEnquiryRouting(academy,admissions);
+ assert.equal(JSON.stringify([academy,admissions]),before);
+ assert.equal(p.productionAuthorized,false);assert.equal(p.publicIntakeEnabled,false);assert.equal(p.academy.providerCspVerified,false);
+ assert.deepEqual(p.academy.scope,coachingRoutes.map(r=>r.path));
+ assert.match(p.academy.apiOnlyCsp,/connect-src https:\/\/admissions[.]tinystepslearning[.]com;/);
+ assert.ok(p.academy.apiOnlyCsp.includes("form-action 'none'"));assert.ok(p.academy.apiOnlyCsp.includes("script-src 'self'"));
+ assert.deepEqual(p.admissions.proposedExactRewrite,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}});
+ assert.equal(p.admissions.preserveOwnerRewrite.source,'/surya/api/session');
+ for(const mutate of [a=>a.hosting.rewrites.unshift({source:'**',destination:'/index.html'}),a=>a.hosting.redirects.unshift({regex:'^/api/.*',destination:'/',type:301}),a=>a.hosting.site='other']){const other=structuredClone(admissions);mutate(other);assert.throws(()=>planOnlineEnquiryRouting(academy,other));}
+ const changed=structuredClone(academy);changed.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; connect-src *";assert.throws(()=>planOnlineEnquiryRouting(changed,admissions));
+});
+
+import {isEnquiryCurrent,isEnquiryReplayable,privacyReleaseApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {planEnquiryHandoff,offlineEnquiryInventory,summarizeOnlineEnquiryReview} from '../scripts/admissions-enquiry-roadmap-review.mjs';
+test('R14 production privacy gate requires explicit approved notice and customer TTL',()=>{
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:noticeVersion};
+ assert.equal(privacyReleaseApproved(env,noticeVersion,30),true);
+ for(const k of Object.keys(env))assert.equal(privacyReleaseApproved({...env,[k]:undefined},noticeVersion,30),false);
+ for(const days of [0,366,1.5,'30'])assert.equal(privacyReleaseApproved(env,noticeVersion,days),false);
+});
+test('R14 expired replay returns no receipt before eventual TTL cleanup',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request();let now=1800000000000;
+ const submit=createEnquiryService({...policy,store,retentionDays:1,now:()=>now});
+ await submit(x,client);
+ const record=fake.records.get(collection+'/'+x.requestId),writes=fake.writes();
+ assert.equal(isEnquiryCurrent(record,now),true);
+ now+=86400000;
+ assert.equal(isEnquiryCurrent(record,now),false);
+ await assert.rejects(()=>submit(x,client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
+ assert.equal(fake.writes(),writes);
+ assert.equal(isEnquiryCurrent({...record,expiresAt:null},now),false);
+});
+test('R15 and R16 keep online and institutional routing separate with canonical mapping held',()=>{
+ const online=planEnquiryHandoff({origin:academyOrigin,path:'/online-coaching/jee-advanced/'});
+ assert.equal(online.channel,'online');assert.equal(online.interestKey,'jee-advanced');assert.equal(online.reviewInterest,'jee');assert.equal(online.deliveryEnabled,false);
+ const rows=offlineEnquiryInventory();assert.ok(rows.length>0);
+ assert.ok(rows.every(r=>r.channel==='physical'&&r.canonicalOrganisationId===null&&r.canonicalCampusId===null&&r.deliveryEnabled===false&&r.productionAuthorized===false));
+ assert.ok(rows.some(r=>r.campusSourceKey!==null&&r.routeState==='CAMPUS_MAPPING_HELD'));
+ assert.throws(()=>planEnquiryHandoff({origin:academyOrigin,path:'/sri-raama/'}));
+ assert.throws(()=>planEnquiryHandoff({origin:'https://admissions.tinystepslearning.com',path:'/sri-raama/',preparationNeed:'revision-practice'}));
+});
+test('R17 bounded review aggregates accepted intake only, no contact or conversion claims',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)}),x=request();await submit(x,client);
+ const r=fake.records.get(collection+'/'+x.requestId),now=policy.now();
+ const result=summarizeOnlineEnquiryReview([r,r,{...r,requestId:randomUUID(),expiresAt:new Date(now)},{...r,requestId:randomUUID(),channel:'physical'},{...r,requestId:randomUUID(),consent:{...r.consent,marketingAuthorized:true}}],{now});
+ assert.deepEqual(result,{mode:'BOUNDED_INTAKE_REVIEW_ONLY',productionAuthorized:false,conversionRate:null,received:1,excluded:4,byProgramme:[{programme:'jee-main',received:1}]});
+ assert.ok(!JSON.stringify(result).includes(r.mobile));assert.ok(!JSON.stringify(result).includes(r.requestId));assert.ok(!JSON.stringify(result).includes(r.adultName));
+ assert.throws(()=>summarizeOnlineEnquiryReview(Array(501).fill(r),{now}));
+});
+
+test('R17 aggregation accepts every registered programme and undecided preparation preference',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)});
+ for(const [i,programme] of programmes.entries())await submit(request({programme,landingPath:'/online-coaching/'+programme+'/',stream:programme.endsWith('eapcet')?'undecided':null,preparationNeed:'undecided',mobile:'99999999'+String(i).padStart(2,'0')}),client);
+ const records=[...fake.records.entries()].filter(([key])=>key.startsWith(collection+'/')).map(([,row])=>row);
+ const result=summarizeOnlineEnquiryReview(records,{now:policy.now()});assert.equal(result.received,programmes.length);assert.equal(result.excluded,0);assert.equal(result.byProgramme.length,programmes.length);assert.ok(result.byProgramme.every(x=>x.received===1));
+});
+
+test('R14 exact concurrent replay survives reverse commit order without weakening expiry',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request(),base=policy.now();
+ let release,arrived;const gate=new Promise(ok=>{release=ok;}),waiting=new Promise(ok=>{arrived=ok;});
+ const earlier=createEnquiryService({...policy,now:()=>base,store:{async accept(args){arrived();await gate;return store.accept(args);}}});
+ const later=createEnquiryService({...policy,now:()=>base+1,store});
+ const pending=earlier(x,client);await waiting;
+ const winner=await later(x,client),writes=fake.writes();release();
+ assert.deepEqual(await pending,winner);assert.equal(fake.writes(),writes);
+ const record=fake.records.get(collection+'/'+x.requestId);
+ assert.equal(isEnquiryCurrent(record,base),false);
+ assert.equal(isEnquiryReplayable(record,base),true);
+ assert.equal(isEnquiryReplayable({...record,receivedAt:new Date(base+5001)},base),false);
+ assert.equal(isEnquiryReplayable({...record,receivedAt:record.expiresAt},base),false);
+ assert.equal(isEnquiryReplayable(record,record.expiresAt.getTime()),false);
+ await assert.rejects(()=>earlier({...x,adultName:'Other Fixture'},client),/REQUEST_CONFLICT/);
+});
+test('R14 delayed replay rechecks expiry at transaction time',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request(),base=policy.now();
+ const submit=createEnquiryService({...policy,store,retentionDays:1,now:()=>base});await submit(x,client);
+ let calls=0;const delayed=createEnquiryService({...policy,store,retentionDays:1,now:()=>++calls===1?base+1:base+86400000});
+ const writes=fake.writes();await assert.rejects(()=>delayed(x,client),e=>e.status===410&&e.code==='REQUEST_EXPIRED');
+ assert.equal(fake.writes(),writes);
 });

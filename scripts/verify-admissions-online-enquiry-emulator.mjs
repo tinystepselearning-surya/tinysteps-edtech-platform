@@ -1,6 +1,6 @@
 // Isolated real Firestore emulator + browser review. Never serve production contacts.
 import assert from 'node:assert/strict';
-import {createServer} from 'node:http';
+import {createServer,request as httpRequest} from 'node:http';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -10,6 +10,8 @@ import {renderCoachingEnquiryReview} from '../packages/academy/site/online-enqui
 import {academyOrigin,createEnquiryService,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
+import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
 const project='demo-tiny-steps-admissions';
 assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
 for(const k of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_TOKEN'])assert.ok(!process.env[k]);
@@ -21,7 +23,8 @@ const env=openStaffEmulator();assert.equal(env.db.projectId,project);
 const root=new URL('../',import.meta.url);
 const {chromium}=await import('playwright');
 const token='synthetic-app-check-adapter-only',client={verified:true,appId:'synthetic-review-app',rateSubject:'fixture-browser'};
-const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(env.db),retentionDays:30,rateSecret:randomUUID()+randomUUID()});
+const rateSecret=randomUUID()+randomUUID(),store=createFirestoreEnquiryStore(env.db);
+const submit=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret});
 const verifyClient=async t=>t===token?client:null;
 const handler=createEnquiryHandler({enabled:true,submit,verifyClient});
 const css=readFileSync(new URL('packages/design-system/academy-programme-navigation.css',root),'utf8');
@@ -30,11 +33,13 @@ const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
 const requests=[],faults=[];
 const reviews=new Map(coachingRoutes.map(x=>[x.path,renderCoachingEnquiryReview(x)]));
 const pageHtml=reviews.get(r.path);
-const clientModule=`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
-const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('/fixture-intake',options)});
+const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
+const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
-let browser,server,origin,loseFirstResponse=true;
-const reply=(res,status,body,type='text/plain; charset=utf-8')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});res.end(body);};
+let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
+const outside=[],proxyDenied=[];
+const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
+const reply=(res,status,body,type='text/plain; charset=utf-8')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src "+apiOrigin+"; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});res.end(body);};
 try{
  server=createServer(async(req,res)=>{
   try{
@@ -43,27 +48,59 @@ try{
     if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
     if(reviews.has(req.url))return reply(res,200,reviews.get(req.url),'text/html; charset=utf-8');
     if(req.url==='/review.css')return reply(res,200,css,'text/css');
-    if(req.url==='/review.mjs')return reply(res,200,clientModule,'text/javascript');
+    if(req.url==='/review.mjs')return reply(res,200,clientModule(),'text/javascript');
     if(modules.has(req.url))return reply(res,200,modules.get(req.url),'text/javascript');
     return reply(res,404,'Not found');
    }
-   if(req.method!=='POST'||req.url!=='/fixture-intake'||req.headers.origin!==origin)return reply(res,403,'Denied');
-   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4096)return reply(res,413,'Too large');chunks.push(chunk);}
-   const body=Buffer.concat(chunks);
-   const input=JSON.parse(body.toString());requests.push(input.requestId);
-   // The synthetic adapter translates the local origin to exercise the production origin guard.
-   // It is not an App Check token verifier, public rewrite or production endpoint.
-   const headers={...req.headers,origin:academyOrigin},result={status:0,headers:{}};
-   const adapter={set:(k,v)=>{result.headers[k]=v;return adapter;},status:s=>{result.status=s;return adapter;},json:v=>{result.body=v;return adapter;},end:()=>adapter};
-   await handler({method:'POST',rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
-   if(result.status===201&&loseFirstResponse){loseFirstResponse=false;return reply(res,503,JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}),'application/json');}
-   return reply(res,result.status,JSON.stringify(result.body),'application/json');
+   return reply(res,405,'Denied');
   }catch{faults.push('fixture-server-error');if(!res.headersSent)reply(res,500,'Review unavailable');else res.end();}
  });
+ // Independent loopback API origin: browser enforces real CORS and CSP. Only the
+ // synthetic fixture translates its known local Academy origin to the production allowlist.
+ apiServer=createServer(async(req,res)=>{
+  try{
+   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host||req.url!==apiPath)return reply(res,404,'Denied');
+   const local=req.headers.origin===origin;
+   const headers={...req.headers,origin:local?academyOrigin:'https://invalid.example'};
+   const result={status:0,headers:{}};
+   const adapter={set:(k,v)=>{result.headers[k]=v;return adapter;},status:s=>{result.status=s;return adapter;},json:v=>{result.body=v;return res;},end:()=>adapter};
+   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4096)return reply(res,413,'Too large');chunks.push(chunk);}
+   const body=Buffer.concat(chunks);
+   // A body-free disabled probe cannot collect data, even with the synthetic token.
+   const disabled=req.method==='POST'&&body.toString()==='{}';
+   if(req.method==='OPTIONS')preflights.push({local,method:req.headers['access-control-request-method'],headers:String(req.headers['access-control-request-headers']??'').toLowerCase().split(',').map(x=>x.trim()).sort()});
+   if(req.method==='POST'&&local&&!disabled)requests.push(JSON.parse(body.toString()).requestId);
+   await (disabled?disabledHandler:handler)({method:req.method,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
+   if(result.headers['Access-Control-Allow-Origin']===academyOrigin)result.headers['Access-Control-Allow-Origin']=origin;
+   result.headers['Content-Type']='application/json';
+   if(result.status===201&&loseFirstResponse){loseFirstResponse=false;res.writeHead(503,result.headers);return res.end(JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}));}
+   res.writeHead(result.status,result.headers);return res.end(result.body===undefined?'':JSON.stringify(result.body));
+  }catch{faults.push('fixture-api-error');if(!res.headersSent)reply(res,500,'Review unavailable');else res.end();}
+ });
+ await new Promise((ok,fail)=>{apiServer.once('error',fail);apiServer.listen(0,'127.0.0.1',ok);});apiOrigin='http://127.0.0.1:'+apiServer.address().port;
  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});origin='http://127.0.0.1:'+server.address().port;
- browser=await chromium.launch({headless:true});
- const ctx=await browser.newContext({viewport:{width:390,height:844}});const page=await ctx.newPage(),outside=[];
- await ctx.route('**/*',route=>{if(new URL(route.request().url()).origin!==origin){outside.push('unexpected-origin');return route.abort();}return route.continue();});
+ // Native Chromium CORS without Playwright route interception. Explicitly proxy
+ // only the two ephemeral HTTP fixture origins; never rely on loopback bypass.
+ denyProxy=createServer((req,res)=>{
+  const reject=()=>{proxyDenied.push('http');res.writeHead(403);res.end();};
+  let target;try{target=new URL(req.url);}catch{return reject();}
+  if(![origin,apiOrigin].includes(target.origin)||target.protocol!=='http:'||target.hostname!=='127.0.0.1'||target.username||target.password||target.hash||!['GET','POST','OPTIONS'].includes(req.method))return reject();
+  const headers={...req.headers,host:target.host};
+  for(const k of ['proxy-authorization','proxy-connection','connection','upgrade','cookie','authorization'])delete headers[k];
+  const upstream=httpRequest({hostname:'127.0.0.1',port:Number(target.port),path:target.pathname+target.search,method:req.method,headers},response=>{
+   const responseHeaders={...response.headers};delete responseHeaders.connection;delete responseHeaders['transfer-encoding'];
+   res.writeHead(response.statusCode,responseHeaders);response.pipe(res);
+  });
+  upstream.on('error',()=>{faults.push('fixture-proxy-error');if(!res.headersSent)res.writeHead(502);res.end();});
+  upstream.setTimeout(10000,()=>upstream.destroy());
+  req.on('aborted',()=>upstream.destroy());
+  req.pipe(upstream);
+ });
+ denyProxy.on('connect',(req,socket)=>{proxyDenied.push('connect');socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');});
+ await new Promise((ok,fail)=>{denyProxy.once('error',fail);denyProxy.listen(0,'127.0.0.1',ok);});
+ browser=await chromium.launch({headless:true,proxy:{server:'http://127.0.0.1:'+denyProxy.address().port},args:['--disable-background-networking','--disable-quic']});
+ const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const page=await ctx.newPage();
+ ctx.on('request',req=>{const u=new URL(req.url());if(![origin,apiOrigin].includes(u.origin))outside.push('unexpected-page-origin');});
  page.on('pageerror',()=>faults.push('browser-error'));
  // Review each full commercial page and embedded form at both sizes before the real persistence journey.
  const checked=[];
@@ -81,6 +118,23 @@ try{
   for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),guide.path+' overflow '+width);checked.push([guide.path,width]);}
  }
  assert.equal(checked.length,14);assert.equal(requests.length,0,'Page views must not create enquiries');
+ // Verify actual browser preflight and disabled API before any synthetic contact is sent.
+ const disabledResult=await page.evaluate(async api=>{
+  const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-AppCheck':'synthetic-app-check-adapter-only'},body:'{}',credentials:'omit',redirect:'error',cache:'no-store'});
+  return {status:response.status,body:await response.json(),cache:response.headers.get('Cache-Control')};
+ },apiOrigin+apiPath);
+ assert.deepEqual(disabledResult,{status:503,body:{error:'INTAKE_UNAVAILABLE'},cache:'no-store'});
+ assert.ok(preflights.some(p=>p.local&&p.method==='POST'&&p.headers.includes('content-type')&&p.headers.includes('x-firebase-appcheck')),'Native browser preflight missing');assert.equal(requests.length,0);
+ const denied=await fetch(apiOrigin+apiPath,{method:'OPTIONS',headers:{Origin:'https://invalid.example','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-firebase-appcheck'}});
+ assert.equal(denied.status,403);assert.equal(denied.headers.get('access-control-allow-origin'),null);
+ const wrongPath=await fetch(apiOrigin+apiPath+'/');assert.equal(wrongPath.status,404);
+ // Real browser CSP must deny a connection even to the page's own origin.
+ const deniedConnection=await page.evaluate(async()=>{
+  const violation=new Promise(resolve=>{document.addEventListener('securitypolicyviolation',event=>{if(event.effectiveDirective==='connect-src')resolve(true);},{once:true});setTimeout(()=>resolve(false),2000);});
+  let blocked=false;try{await fetch('/not-an-api');}catch{blocked=true;}
+  return blocked&&await violation;
+ });
+ assert.equal(deniedConnection,true,'CSP failed to block unapproved connection');
  await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -106,23 +160,43 @@ try{
  const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
  await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
  assert.equal((await env.db.collection(collection).doc(x.requestId).get()).exists,false);
- const [a,b]=await Promise.all([submit(x,client),submit(x,client)]);assert.deepEqual(a,b);
+ // Force reverse acceptance order on real Firestore, then exercise simultaneous retries.
+ const start=Date.now();let release,arrived;const gate=new Promise(ok=>{release=ok;}),waiting=new Promise(ok=>{arrived=ok;});
+ const early=createEnquiryService({enabled:true,store:{async accept(args){arrived();await gate;return store.accept(args);}},retentionDays:30,rateSecret,now:()=>start});
+ const late=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret,now:()=>start+1});
+ const earlier=early(x,client);await waiting;const a=await late(x,client);release();assert.deepEqual(await earlier,a);
+ const retries=await Promise.all([submit(x,client),submit(x,client)]);assert.deepEqual(retries,[a,a]);
  assert.equal((await env.db.collection(collection).doc(x.requestId).get()).data().receipt,a.receipt);
  await assert.rejects(()=>submit({...x,programme:'jee-main',landingPath:'/online-coaching/jee-main/'},client),/REQUEST_CONFLICT/);
  const concurrent=await Promise.allSettled(Array.from({length:4},()=>submit({...x,requestId:randomUUID()},client)));
  assert.equal(concurrent.filter(y=>y.status==='fulfilled').length,2);assert.equal(concurrent.filter(y=>y.status==='rejected'&&y.reason.code==='TRY_LATER').length,2);
  const stored=await env.db.collection(collection).get();assert.equal(stored.size,4);
+ const summary=summarizeOnlineEnquiryReview(stored.docs.map(d=>d.data()),{now:Date.now()});
+ assert.equal(summary.received,4);assert.equal(summary.excluded,0);assert.equal(summary.conversionRate,null);
+ assert.ok(!JSON.stringify(summary).includes(first.mobile));assert.ok(!JSON.stringify(summary).includes(firstId));
+ const expiredSubmit=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret,now:()=>first.expiresAt.toMillis()});
+ await assert.rejects(()=>expiredSubmit({version:1,requestId:firstId,landingPath:first.landingPath,programme:first.programme,adultName:first.adultName,mobile:first.mobile,level:first.level,stream:first.stream,preparationNeed:first.preparationNeed,adultAttested:true,callbackRequested:true,noticeVersion},client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
+ assert.equal((await ref.get()).data().receipt,first.receipt);
+ assert.equal((await env.db.collection(collection).get()).size,4);
  const counters=await env.db.collection(rateCollection).get();assert.equal(counters.size,2);assert.ok(counters.docs.every(d=>d.data().count===4&&d.data().expiresAt.toMillis()>0));
  const unauth=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'/'+firstId);
  assert.equal(unauth.status,403,'Unauthenticated Firestore read was not denied');
  const unauthWrite=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'?documentId='+randomUUID(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:'fixture'}}})});
  assert.equal(unauthWrite.status,403,'Unauthenticated Firestore write was not denied');
- const report={mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const diagnosticId=randomUUID(),probe=createDiagnosticStore(env.db,{id:()=>diagnosticId});
+ assert.deepEqual(await probe(),{created:true,read:true,updated:true,ttlHours:1});
+ const diagnostic=(await env.db.collection(rateCollection).doc('diagnostic-'+diagnosticId).get()).data();
+ assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
+ assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
+ await assert.rejects(()=>probe(),/Diagnostic collision/);
+ const report={nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
  if(browser)await browser.close();
  if(server)await new Promise(ok=>server.close(ok));
+ if(apiServer)await new Promise(ok=>apiServer.close(ok));
+ if(denyProxy)await new Promise(ok=>denyProxy.close(ok));
  // Only synthetic demo-project collections are affected.
  for(const name of [collection,rateCollection]){const rows=await env.db.collection(name).get();if(rows.size){const batch=env.db.batch();for(const d of rows.docs)batch.delete(d.ref);await batch.commit();}}
  await env.close();

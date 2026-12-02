@@ -11,8 +11,8 @@ export function validateEnquiryWebConfig(config){
 }
 // The SDK is loaded on first explicit submission, not at page render, hover or navigation.
 // Real provider registration, consent notice, endpoint and deployment remain separate gates.
-export function createFirebaseEnquiryTransport({config,loadSdk,currentOrigin=globalThis.location?.origin,fetcher=globalThis.fetch}={}){
- if(currentOrigin!==origin||typeof loadSdk!=='function'||typeof fetcher!=='function')throw Error('Unapproved enquiry origin or SDK');
+export function createFirebaseLimitedUseTokenProvider({config,loadSdk,currentOrigin=globalThis.location?.origin}={}){
+ if(currentOrigin!==origin||typeof loadSdk!=='function')throw Error('Unapproved enquiry origin or SDK');
  const c=validateEnquiryWebConfig(config);
  let pending;
  async function provider(){
@@ -33,7 +33,11 @@ export function createFirebaseEnquiryTransport({config,loadSdk,currentOrigin=glo
   }
   return pending;
  }
- return createOnlineEnquiryTransport({endpoint:enquiryEndpoint,getAppCheckToken:async()=>{const token=await provider();return token();},fetcher});
+ return async()=>{const token=await provider();return token();};
+}
+export function createFirebaseEnquiryTransport({fetcher=globalThis.fetch,...options}={}){
+ if(typeof fetcher!=='function')throw Error('Enquiry transport unavailable');
+ return createOnlineEnquiryTransport({endpoint:enquiryEndpoint,getAppCheckToken:createFirebaseLimitedUseTokenProvider(options),fetcher});
 }
 export function bindFirebaseEnquiryForm(form,options){
  return bindOnlineEnquiryForm(form,{submit:createFirebaseEnquiryTransport(options)});
