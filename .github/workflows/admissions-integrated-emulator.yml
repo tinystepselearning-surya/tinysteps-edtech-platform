@@ -17,6 +17,9 @@ on:
       - 'packages/academy/site/online-enquiry-form.mjs'
       - 'packages/academy/site/online-enquiry-firebase-*.mjs'
       - 'scripts/build-academy-enquiry-browser-candidate.mjs'
+      - 'scripts/prepare-academy-family-intake-release.mjs'
+      - 'scripts/run-academy-family-intake-csp-probe.mjs'
+      - 'packages/academy/site/online-enquiry-release-plan.mjs'
       - 'scripts/build-academy-unified-public.mjs'
       - 'scripts/ga01-academy-isolation.mjs'
       - 'scripts/ga01-release-acceptance.mjs'
@@ -104,6 +107,8 @@ jobs:
           node scripts/build-academy-unified-public.mjs release-evidence/academy-family-intake-candidate --family-intake-candidate
           test ! -e release-evidence/academy-family-intake-candidate/firebase.unified-public.json
           node scripts/ga01-academy-isolation.mjs release-evidence/academy-family-intake-candidate family
+          node scripts/build-academy-unified-public.mjs
+          node scripts/prepare-academy-family-intake-release.mjs
           node_modules/.bin/playwright install --with-deps chromium
           node scripts/verify-admissions-multibrand.mjs
           node scripts/prepare-admissions-permanent-review.mjs
@@ -152,4 +157,6 @@ jobs:
             public/release-evidence/academy-family-intake-candidate/manifest.json
             public/release-evidence/academy-family-intake-candidate/ga01-academy-isolation.json
             public/release-evidence/academy-family-intake-candidate/ga01-release-acceptance.json
+            public/release-evidence/academy-family-intake-release-review/release-review.json
+            public/release-evidence/academy-family-intake-release-review/search-report.json
           retention-days: 7
