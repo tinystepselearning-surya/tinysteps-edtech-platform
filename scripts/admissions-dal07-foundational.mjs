@@ -585,7 +585,7 @@ export const foundationalEvidence=Object.freeze({
     "questions": [
       {
         "q": "Where should counselling requirements be confirmed?",
-        "a": "Use the relevant official authority for the current cycle; the official-source directory provides starting links."
+        "a": "Check the National Testing Agency for NEET UG examination information, the Medical Counselling Committee for counselling within its notified scope, and the relevant state counselling authority where applicable. Use the notices for the intended admission cycle."
       }
     ]
   },
