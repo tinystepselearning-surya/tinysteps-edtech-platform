@@ -49,3 +49,5 @@ body{margin:0;background:#eaf0f8}.ilp-lab{box-sizing:border-box;max-width:1520px
 .ilp-lab:has(.ilp-access[open]) .ilp-access{max-height:none}
 @media(max-width:760px){.ilp-lab:has(.ilp-access[open]) .ilp-workspace{grid-template-rows:auto 330px 250px}}
 @media(max-height:540px) and (max-width:760px){.ilp-lab{height:auto;min-height:100dvh}.ilp-workspace{flex:none;grid-template-rows:auto 300px 240px}}
+
+.ilp-access input[type=number]{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #bbcce0;border-radius:10px;padding:8px 12px;font:inherit;color:#172c49;background:white}.ilp-access input:focus-visible{outline:3px solid #215fca;outline-offset:2px}

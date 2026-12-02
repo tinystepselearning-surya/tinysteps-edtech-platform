@@ -37,7 +37,7 @@ try{
     assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
     const browse=async()=>{if(!await page.getByRole('navigation',{name:'Programme focus'}).isVisible())await press('Browse labs');};
     const programme=async name=>{await browse();await press(name);await press('Practice');};
-    const selectLab=async name=>{await browse();await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button',{name}).click();};
+    const selectLab=async name=>{await browse();const card=page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button',{name});await card.click();assert.equal(await card.getAttribute('aria-pressed'),'true');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Open experiment');await page.locator('.exam-stage').waitFor();};
     const precision=async()=>{if(!await page.locator('.exam-controls').isVisible())await press('Show precision controls');};
     const fit=async()=>{
      const bounds=await page.evaluate(()=>{
@@ -66,13 +66,13 @@ try{
     await page.getByRole('button',{name:'4',exact:true}).click();await press('Check prediction');
     await page.getByText(/Correct\. Equal roots require/).waitFor();
     // Exam selection changes real question content and resets selected answer.
-    await programme('JEE Advanced');await page.getByText(/both distinct real roots must be positive/).waitFor();
+    await programme('JEE Advanced');await page.getByText(/both distinct real roots must be positive/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient c"]').inputValue(),'5');
     await press('0 < c < 4');await press('Check prediction');await page.getByText(/Correct\. The sum is 4/).waitFor();
-    await programme('TG EAPCET');await page.getByText(/discriminant of 2x²/).waitFor();
-    await programme('AP EAPCET');await page.getByText(/sum of the roots of x²/).waitFor();
+    await programme('TG EAPCET');await page.getByText(/discriminant of 2x²/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient c"]').inputValue(),'2');
+    await programme('AP EAPCET');await page.getByText(/sum of the roots of x²/).waitFor();assert.equal(await page.locator('input[aria-label="Coefficient b"]').inputValue(),'-6');
     await programme('JEE Main');await browse();
     await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
-    await press('All subjects');await press('Experiment');
+    await press('All subjects');await press('Browse labs');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Next laboratory');assert.equal(await page.getByRole('region',{name:'Browse laboratories'}).isVisible(),true);await press('Previous laboratory');await press('Open experiment');
     assert.equal(await page.locator('.exam-controls').isVisible(),false);
     await precision();assert.equal(await page.locator('.exam-controls').isVisible(),true);await fitView();await browse();await fitView();await press('Experiment');
     const dragHandle=async(label,dx,dy)=>{

@@ -83,10 +83,10 @@ try{
     await page.getByText('Keyboard and accessible board controls',{exact:true}).click();
     const place=async(x,y,shape='square')=>{
      await page.getByLabel('Shape',{exact:true}).selectOption(shape);
-     await page.getByLabel('Column',{exact:true}).selectOption(String(x));
-     await page.getByLabel('Row',{exact:true}).selectOption(String(y));
-     assert.equal(await page.getByLabel('Column',{exact:true}).inputValue(),String(x));assert.equal(await page.getByLabel('Row',{exact:true}).inputValue(),String(y));assert.equal(await page.getByLabel('Shape',{exact:true}).inputValue(),shape);
-     if(width===390)await button('Place block').tap();else await button('Place block').click();
+     await page.getByLabel('Column',{exact:true}).fill(String(x+1));
+     await page.getByLabel('Row',{exact:true}).fill(String(y+1));
+     assert.equal(await page.getByLabel('Column',{exact:true}).inputValue(),String(x+1));assert.equal(await page.getByLabel('Row',{exact:true}).inputValue(),String(y+1));assert.equal(await page.getByLabel('Shape',{exact:true}).inputValue(),shape);
+     if(width===390)await button('Place block').tap();else await press('Place block');
     };
     await press('Check my build');await feedback.getByText('Use exactly three small square blocks.',{exact:true}).waitFor();
     await press('Need a hint?');await feedback.getByText('Choose square blocks, not beams or plates.',{exact:true}).waitFor();

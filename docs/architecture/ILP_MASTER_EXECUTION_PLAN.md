@@ -247,3 +247,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 02D owner screenshot review: fixed confirmed exam root content-box overflow, bounded practice panel and compacted construction workspace. Added viewport and row placement diagnostics; previous exact EDX passed, unified failed on documented overflow and separate row feedback, Admissions R06 missing. Latest CI pending; no deployment.
 
 - 02E holistic QA: previous exam browser journeys green; Block Builder keyboard second placement failed. Synchronized main into feature via verified disjoint tree merge, practice+experiment view and feedback/hints, scene reset actions, friction bound, native accessible placement candidate fix, ten drag handles and all 28 question journeys tested by updated CI assertions. Exact new candidate CI pending; no main merge/deploy or further lab expansion.
+
+- Exam 02F: stable browse selection with explicit open actions, subject/chapter grouped catalogue, programme-specific scenario focus and starting values, controlled accessible coordinate entry candidate for Block Builder CI failure. Prior exam journeys passed, latest exact CI pending; no deployment.
