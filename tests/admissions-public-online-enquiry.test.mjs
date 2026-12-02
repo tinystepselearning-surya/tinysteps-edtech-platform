@@ -229,3 +229,41 @@ test('R13 routing proposal preserves production configs and owner route; refuses
  for(const mutate of [a=>a.hosting.rewrites.unshift({source:'**',destination:'/index.html'}),a=>a.hosting.redirects.unshift({regex:'^/api/.*',destination:'/',type:301}),a=>a.hosting.site='other']){const other=structuredClone(admissions);mutate(other);assert.throws(()=>planOnlineEnquiryRouting(academy,other));}
  const changed=structuredClone(academy);changed.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; connect-src *";assert.throws(()=>planOnlineEnquiryRouting(changed,admissions));
 });
+
+import {isEnquiryCurrent,privacyReleaseApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {planEnquiryHandoff,offlineEnquiryInventory,summarizeOnlineEnquiryReview} from '../scripts/admissions-enquiry-roadmap-review.mjs';
+test('R14 production privacy gate requires explicit approved notice and customer TTL',()=>{
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:noticeVersion};
+ assert.equal(privacyReleaseApproved(env,noticeVersion,30),true);
+ for(const k of Object.keys(env))assert.equal(privacyReleaseApproved({...env,[k]:undefined},noticeVersion,30),false);
+ for(const days of [0,366,1.5,'30'])assert.equal(privacyReleaseApproved(env,noticeVersion,days),false);
+});
+test('R14 expired replay returns no receipt before eventual TTL cleanup',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),x=request();let now=1800000000000;
+ const submit=createEnquiryService({...policy,store,retentionDays:1,now:()=>now});
+ await submit(x,client);
+ const record=fake.records.get(collection+'/'+x.requestId),writes=fake.writes();
+ assert.equal(isEnquiryCurrent(record,now),true);
+ now+=86400000;
+ assert.equal(isEnquiryCurrent(record,now),false);
+ await assert.rejects(()=>submit(x,client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
+ assert.equal(fake.writes(),writes);
+ assert.equal(isEnquiryCurrent({...record,expiresAt:null},now),false);
+});
+test('R15 and R16 keep online and institutional routing separate with canonical mapping held',()=>{
+ const online=planEnquiryHandoff({origin:academyOrigin,path:'/online-coaching/jee-advanced/'});
+ assert.equal(online.channel,'online');assert.equal(online.interestKey,'jee-advanced');assert.equal(online.reviewInterest,'jee');assert.equal(online.deliveryEnabled,false);
+ const rows=offlineEnquiryInventory();assert.ok(rows.length>0);
+ assert.ok(rows.every(r=>r.channel==='physical'&&r.canonicalOrganisationId===null&&r.canonicalCampusId===null&&r.deliveryEnabled===false&&r.productionAuthorized===false));
+ assert.ok(rows.some(r=>r.campusSourceKey!==null&&r.routeState==='CAMPUS_MAPPING_HELD'));
+ assert.throws(()=>planEnquiryHandoff({origin:academyOrigin,path:'/sri-raama/'}));
+ assert.throws(()=>planEnquiryHandoff({origin:'https://admissions.tinystepslearning.com',path:'/sri-raama/',preparationNeed:'revision-practice'}));
+});
+test('R17 bounded review aggregates accepted intake only, no contact or conversion claims',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)}),x=request();await submit(x,client);
+ const r=fake.records.get(collection+'/'+x.requestId),now=policy.now();
+ const result=summarizeOnlineEnquiryReview([r,r,{...r,requestId:randomUUID(),expiresAt:new Date(now)},{...r,requestId:randomUUID(),channel:'physical'},{...r,requestId:randomUUID(),consent:{...r.consent,marketingAuthorized:true}}],{now});
+ assert.deepEqual(result,{mode:'BOUNDED_INTAKE_REVIEW_ONLY',productionAuthorized:false,conversionRate:null,received:1,excluded:4,byProgramme:[{programme:'jee-main',received:1}]});
+ assert.ok(!JSON.stringify(result).includes(r.mobile));assert.ok(!JSON.stringify(result).includes(r.requestId));assert.ok(!JSON.stringify(result).includes(r.adultName));
+ assert.throws(()=>summarizeOnlineEnquiryReview(Array(501).fill(r),{now}));
+});

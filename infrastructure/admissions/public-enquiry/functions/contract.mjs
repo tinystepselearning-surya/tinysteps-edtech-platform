@@ -1,5 +1,6 @@
 // Admissions-owned online enquiry boundary. No student accounts or learning records.
 import {createHash,createHmac,randomUUID} from 'node:crypto';
+import {validRetentionDays} from './lifecycle.mjs';
 export const project='tiny-steps-admissions';
 export const academyOrigin='https://academy.tinystepslearning.com';
 export const hub='/online-coaching/';
@@ -32,13 +33,13 @@ export function validateEnquiry(input){
 }
 // Explicit server-owned policy; no activation merely by importing this module.
 export function createEnquiryService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID}={}){
- const validPolicy=enabled===true&&store&&typeof store.accept==='function'&&Number.isInteger(retentionDays)&&retentionDays>=1&&retentionDays<=365&&typeof rateSecret==='string'&&rateSecret.length>=32;
+ const validPolicy=enabled===true&&store&&typeof store.accept==='function'&&validRetentionDays(retentionDays)&&typeof rateSecret==='string'&&rateSecret.length>=32;
  return async (input,verifiedClient)=>{
   if(!validPolicy)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   // A verified App Check app and server-derived rate subject are mandatory, not body fields.
   if(!verifiedClient||verifiedClient.verified!==true||typeof verifiedClient.appId!=='string'||!verifiedClient.appId||typeof verifiedClient.rateSubject!=='string'||!verifiedClient.rateSubject||verifiedClient.rateSubject.length>128)throw new EnquiryError(403,'VERIFICATION_REQUIRED');
   const data=validateEnquiry(input),time=now();
-  if(!Number.isSafeInteger(time)||time<0)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
+  if(!Number.isSafeInteger(time)||time<0||time+retentionDays*86400000>8640000000000000)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const fingerprint=createHmac('sha256',rateSecret).update(JSON.stringify(data)).digest('hex');
   const key=value=>createHmac('sha256',rateSecret).update(value).digest('hex');
   const window=Math.floor(time/3600000);
@@ -46,7 +47,7 @@ export function createEnquiryService({enabled=false,store,retentionDays,rateSecr
   const receipt=receiptId();
   if(!uuid(receipt))throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:true,callbackRequested:true,noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};
-  const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,rateExpiry:new Date((window+2)*3600000)});
+  const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,acceptedAtMs:time,rateExpiry:new Date((window+2)*3600000)});
   return {receipt:result.receipt,state:'received'};
  };
 }
