@@ -10,6 +10,7 @@ import {renderCoachingEnquiryReview} from '../packages/academy/site/online-enqui
 import {academyOrigin,createEnquiryService,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
 const project='demo-tiny-steps-admissions';
 assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
 for(const k of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_TOKEN'])assert.ok(!process.env[k]);
@@ -117,7 +118,13 @@ try{
  assert.equal(unauth.status,403,'Unauthenticated Firestore read was not denied');
  const unauthWrite=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'?documentId='+randomUUID(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:'fixture'}}})});
  assert.equal(unauthWrite.status,403,'Unauthenticated Firestore write was not denied');
- const report={mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const diagnosticId=randomUUID(),probe=createDiagnosticStore(env.db,{id:()=>diagnosticId});
+ assert.deepEqual(await probe(),{created:true,read:true,updated:true,ttlHours:1});
+ const diagnostic=(await env.db.collection(rateCollection).doc('diagnostic-'+diagnosticId).get()).data();
+ assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
+ assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
+ await assert.rejects(()=>probe(),/Diagnostic collision/);
+ const report={privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

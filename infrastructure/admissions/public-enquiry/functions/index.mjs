@@ -7,6 +7,7 @@ import {project,createEnquiryService} from './contract.mjs';
 import {createFirestoreEnquiryStore} from './firestore-store.mjs';
 import {createEnquiryHandler} from './handler.mjs';
 import {createAppCheckVerifier,validWebAppId} from './app-check-boundary.mjs';
+import {createDiagnosticStore,createProductionDiagnosticHandler} from './production-diagnostic.mjs';
 // Separate codebase from owner session; no production activation in this candidate.
 const rateSecret=defineSecret('ADMISSIONS_PUBLIC_ENQUIRY_RATE_SECRET');
 const app=initializeApp({projectId:project});
@@ -23,4 +24,16 @@ export const admissionsPublicEnquiry=onRequest({
  const submit=createEnquiryService({enabled:true,store:createFirestoreEnquiryStore(getFirestore(app)),retentionDays,rateSecret:rateSecret.value()});
  const verifyClient=createAppCheckVerifier({appCheck:getAppCheck(app),allowedAppId,resolveRateSubject:request=>request.ip});
  return createEnquiryHandler({enabled:true,submit,verifyClient})(req,res);
+});
+
+// A separate private diagnostic function, not a public intake path. Disabled unless explicitly staged.
+export const admissionsEnquiryDiagnostic=onRequest({
+ region:'asia-south1',serviceAccount:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',
+ maxInstances:1,minInstances:0,timeoutSeconds:30,memory:'256MiB',cors:false,invoker:'private'
+},async(req,res)=>{
+ const production=process.env.FUNCTIONS_EMULATOR!=='true'&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FIREBASE_AUTH_EMULATOR_HOST&&(process.env.GCLOUD_PROJECT??process.env.GOOGLE_CLOUD_PROJECT)===project;
+ const allowedAppId=process.env.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID;
+ const enabled=production&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_DIAGNOSTIC_ENABLED==='true'&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='false'&&process.env.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='false'&&validWebAppId(allowedAppId);
+ if(!enabled)return createProductionDiagnosticHandler()(req,res);
+ return createProductionDiagnosticHandler({enabled:true,allowedAppId,appCheck:getAppCheck(app),probe:createDiagnosticStore(getFirestore(app))})(req,res);
 });

@@ -9,7 +9,8 @@ import {coachingRoutes,renderCoachingGuide,preparationNeeds} from '../packages/a
 import {renderOnlineEnquiryForm,renderCoachingEnquiryReview,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
 import {createFirebaseEnquiryTransport,validateEnquiryWebConfig,firebaseAppName} from '../packages/academy/site/online-enquiry-firebase-bootstrap.mjs';
 import {enquiryWebConfig} from '../packages/academy/site/online-enquiry-firebase-config.mjs';
-import {enquiryRegistration,bindConfiguredEnquiryForm} from '../packages/academy/site/online-enquiry-firebase-entry.mjs';
+import {createDiagnosticStore,createProductionDiagnosticHandler} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
+import {enquiryRegistration,bindConfiguredEnquiryForm,createConfiguredEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-firebase-entry.mjs';
 const request=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'jee-main',adultName:'Synthetic Review',mobile:'9999999999',level:'class-11',stream:null,preparationNeed:'build-foundations',adultAttested:true,callbackRequested:true,noticeVersion,...extra});
 const client={verified:true,appId:'synthetic-web-app',rateSubject:'fixture-client'};
 const policy={enabled:true,retentionDays:30,rateSecret:'synthetic-test-secret-not-used-in-production',now:()=>1800000000000};
@@ -139,4 +140,32 @@ test('registered Academy enquiry browser candidate uses the dedicated Admissions
  assert.deepEqual(Object.keys(enquiryWebConfig).sort(),['apiKey','appId','projectId','recaptchaSiteKey']);
  // Importing the configured entry does not initialize Firebase or collect a token.
  for(const r of coachingRoutes)assert.doesNotMatch(renderCoachingGuide(r),/online-enquiry-firebase|<form\b|recaptcha\/enterprise/);
+});
+
+test('private diagnostic is default disabled; validates exact payload, consumes tokens and rejects replay before writes',async()=>{
+ const appId=enquiryWebConfig.appId,seen=new Set();let verifies=0,probes=0;
+ const appCheck={verifyToken:async(token,opts)=>{verifies++;assert.deepEqual(opts,{consume:true});const alreadyConsumed=seen.has(token);seen.add(token);return {appId:token==='wrong'?'1:123:web:abcdef':appId,alreadyConsumed};}};
+ const probe=async()=>{probes++;return {created:true,read:true,updated:true,ttlHours:1};};
+ const callDiagnostic=async(handler,{token='fixture',body={version:1},method='POST'}={})=>{
+  const req={method,rawBody:Buffer.from(JSON.stringify(body)),get:k=>({'Content-Type':'application/json','X-Firebase-AppCheck':token})[k]};
+  let status,output;const res={set(){return this;},status(s){status=s;return this;},json(b){output=b;return this;}};
+  await handler(req,res);return {status,output};
+ };
+ assert.equal((await callDiagnostic(createProductionDiagnosticHandler({appCheck,allowedAppId:appId,probe}))).status,503);
+ const handler=createProductionDiagnosticHandler({enabled:true,appCheck,allowedAppId:appId,probe});
+ assert.equal((await callDiagnostic(handler,{body:{version:1,mobile:'unwanted'}})).status,400);
+ assert.equal((await callDiagnostic(handler,{token:''})).status,403);assert.equal(verifies,0);
+ assert.equal((await callDiagnostic(handler,{token:'wrong'})).status,403);assert.equal(probes,0);
+ assert.deepEqual(await callDiagnostic(handler),{status:200,output:{state:'verified',appCheckConsumed:true,firestore:{created:true,read:true,updated:true,ttlHours:1}}});
+ assert.equal((await callDiagnostic(handler)).status,403);assert.equal(probes,1);
+ assert.equal((await callDiagnostic(handler,{method:'GET'})).status,405);
+ assert.equal((await callDiagnostic(createProductionDiagnosticHandler({enabled:true,allowedAppId:appId,appCheck,probe:async()=>{throw Error('private error');}}),{token:'fresh'})).output.error,'DIAGNOSTIC_TRANSACTION_FAILED');
+ assert.equal(typeof createConfiguredEnquiryTokenProvider,'function');
+});
+test('diagnostic transaction only creates a synthetic TTL counter; no lead data or deletion',async()=>{
+ const id=randomUUID(),now=1800000000000,records=new Map(),ops=[];
+ const db={collection(name){assert.equal(name,rateCollection);return {doc:key=>{assert.equal(key,'diagnostic-'+id);return key;}};},async runTransaction(fn){return fn({get:async key=>({exists:records.has(key),data:()=>records.get(key)}),create(key,val){assert.ok(!records.has(key));records.set(key,val);ops.push('create');},update(key,val){assert.ok(records.has(key));records.set(key,{...records.get(key),...val});ops.push('update');}});}};
+ const probe=createDiagnosticStore(db,{now:()=>now,id:()=>id});assert.deepEqual(await probe(),{created:true,read:true,updated:true,ttlHours:1});
+ assert.deepEqual(ops,['create','update']);assert.deepEqual(records.get('diagnostic-'+id),{kind:'synthetic-iam-diagnostic',count:1,expiresAt:new Date(now+3600000)});
+ await assert.rejects(()=>probe(),/Diagnostic collision/);
 });
