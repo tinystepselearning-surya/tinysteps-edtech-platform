@@ -44,7 +44,7 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   report.steps.push('Admin creates, edits and submits; Founder reads and approves');
   await a.locator('#filter').selectOption('approved');await wait(a,'list','Browser fixture article');await a.locator('#list').getByRole('button',{name:/Browser fixture article/}).click();await wait(a,'approvalLabel','Approved directly by founder');
   await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
-  await a.locator('#editPanel summary').click();await a.locator('#title').fill('Browser revised article');await a.locator('#save').click();await wait(a,'articleMeta','Draft');
+  await a.locator('#editPanel > summary').click();await a.locator('#title').fill('Browser revised article');await a.locator('#save').click();await wait(a,'articleMeta','Draft');
   assert.equal(await a.locator('#approvalLabel').textContent(),'');
   await a.locator('#proxy').click();await wait(a,'approvalLabel','Approved on behalf of founder');await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
   await a.locator('#delete').click();await wait(a,'status','Blog deleted from active list.');assert.equal(await a.locator('#detail').isVisible(),false);
