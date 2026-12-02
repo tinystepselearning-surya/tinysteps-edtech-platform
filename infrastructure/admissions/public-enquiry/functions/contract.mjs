@@ -13,6 +13,7 @@ const streamKeys=Object.freeze(['mpc','bipc','undecided']);
 const keys=['version','requestId','landingPath','programme','adultName','mobile','level','stream','preparationNeed','adultAttested','callbackRequested','noticeVersion'];
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(x);
 const simpleKeys=['version','requestId','landingPath','programme','adultName','mobile','level','callbackRequested','noticeVersion'];
+export const canonicalEnquiryPaths=Object.freeze(['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/']);
 export const simpleLevels=Object.freeze(['completed-class-12','class-11','class-12','class-8-10','class-6-7']);
 const exact=(x,fields=keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===fields.length&&fields.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
 export class EnquiryError extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
@@ -27,7 +28,7 @@ export function normalizeMobile(v){
 export function validateEnquiry(input){
  if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===2){
   if(!exact(input,simpleKeys)||!uuid(input.requestId)||!programmes.includes(input.programme)||input.programme==='bitsat-preparation'||!simpleLevels.includes(input.level)||input.callbackRequested!==true||input.noticeVersion!==simplifiedNoticeVersion)invalid();
-  if(input.landingPath!==hub&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>input.landingPath===hub+p+'/'))invalid();
+  if(!canonicalEnquiryPaths.includes(input.landingPath)&&input.landingPath!==hub&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>input.landingPath===hub+p+'/'))invalid();
   if(typeof input.adultName!=='string'||input.adultName.length>100||/[\u0000-\u001f\u007f<>]/.test(input.adultName))invalid();
   const adultName=input.adultName.normalize('NFC').trim().replace(/\s+/gu,' ');
   if(adultName.length<2||adultName.length>80||!/[\p{L}]/u.test(adultName))invalid();

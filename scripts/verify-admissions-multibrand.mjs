@@ -120,8 +120,8 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
    assert.ok(await choices.first().locator('.sr-choice-link').first().isVisible());
    assert.equal(await choices.first().locator('.sr-choice-link').count(),p.campus?8:p.programme?7:7);
    if(p.campus||p.programme)assert.match(await choices.first().locator('.sr-choice-link').first().getAttribute('href'),/^mailto:admissions@sriraama\.in\?/);
-   const expectedOnline=p.kind==='guidance'?['']:p.programme?.slug==='jee'?['jee-main/','jee-advanced/']:p.programme?.slug==='neet'?['neet-ug/']:p.programme?.slug==='tg-eapcet'?['tg-eapcet/','ap-eapcet/']:[];
-   assert.deepEqual(await enquiry.locator('.sr-enquiry-online a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedOnline.map(s=>'https://academy.tinystepslearning.com/online-coaching/'+s),p.path+' online referral intent');
+   const expectedOnline=p.kind==='guidance'?['']:p.programme?.slug==='jee'?['jee/','jee-advanced/']:p.programme?.slug==='neet'?['neet/']:p.programme?.slug==='tg-eapcet'?['tg-eapcet/','ap-eapcet/']:[];
+   assert.deepEqual(await enquiry.locator('.sr-enquiry-online a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedOnline.map(s=>'https://academy.tinystepslearning.com/'+s),p.path+' online referral intent');
   }
   for(const p of pages.filter(x=>x.campus||x.programme)){
    await tab.goto(origin+p.path);
