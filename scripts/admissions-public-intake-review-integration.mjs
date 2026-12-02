@@ -1,9 +1,9 @@
 // Actual isolated canonical CRM delivery test. All inputs fictional and no public endpoint.
 import assert from 'node:assert/strict';
 import {createHmac,randomUUID} from 'node:crypto';
-import {createEnquiryService,validateEnquiry,familyNoticeVersion,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
-import {isEnquiryCurrent,expiryMillis} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {validatePersistedCrmSource} from '../infrastructure/admissions/public-enquiry/functions/crm-source.mjs';
 import {createSyntheticIntakeQueue,noticeVersion,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 export async function verifyPublicIntakeReview({post,handle,physical}){
  const scope={organisationId:physical.organisationId,channel:'physical'},refs={familyReference:randomUUID(),prospectReference:randomUUID()};
@@ -91,19 +91,8 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
  // never infer it from the landing path. Only the NEET review mapping is exercised;
  // unsupported or ambiguous mappings remain held. No raw contact leaves this read.
  async function commandFor(id,asOf=Date.now()){
-  const snap=await doc(id).get(),r=snap.data();
-  assert.ok(snap.exists&&r&&r.requestId===id&&r.version===3&&r.state==='new'&&isEnquiryCurrent(r,asOf),'Source unavailable');
-  assert.equal(r.origin,academyOrigin);assert.equal(r.source,'academy-website');
-  assert.equal(r.channel,'online');assert.equal(r.funnel,'online');assert.equal(r.contactVerified,false);assert.equal(r.marketingAuthorized,false);
-  assert.deepEqual(r.scope,{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null});
-  assert.equal(r.consent?.adultAttested,true);assert.equal(r.consent?.callbackRequested,true);
-  assert.equal(r.consent?.noticeVersion,familyNoticeVersion);assert.equal(r.consent?.marketingAuthorized,false);
-  assert.equal(expiryMillis(r.consent.recordedAt),expiryMillis(r.receivedAt));
-  const normalized=validateEnquiry({version:r.version,requestId:r.requestId,landingPath:r.landingPath,programme:r.programme,adultName:r.adultName,studentName:r.studentName,mobile:r.mobile,level:r.level,adultAttested:r.adultAttested,callbackRequested:r.callbackRequested,noticeVersion:r.noticeVersion});
-  assert.equal(normalized.programme,'neet-ug','Programme mapping held');
-  assert.equal(normalized.adultName,r.adultName);assert.equal(normalized.studentName,r.studentName);assert.equal(normalized.mobile,r.mobile);
-  assert.match(r.receipt,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-  assert.match(r.fingerprint,/^[0-9a-f]{64}$/);for(const [k,v] of Object.entries(normalized))assert.equal(r[k],v,'Stored normalized source mismatch');assert.equal(r.fingerprint,key(JSON.stringify(normalized)),'Source fingerprint mismatch');
+  const snap=await doc(id).get(),r=validatePersistedCrmSource({id,record:snap.data(),rateSecret,asOf});
+  assert.equal(r.programme,'neet-ug','Programme mapping held');
   // Stable request and submission references from existing source; synthetic
   // family/prospect references are deliberately per submission, NOT identity matching.
   // Existing CRM receipt is scoped to this exact actor, scope and grant revision.
