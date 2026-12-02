@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defineActivities,publicActivities} from '../packages/interactive-learning/activities/registry.ts';
+import {constructionActivities,checkConstruction} from '../packages/interactive-learning/activities/construction.ts';
+import {createBoard} from '../packages/interactive-learning/workspace/board.ts';
+import {replay} from '../packages/interactive-learning/workspace/history.ts';
+const add=(x,y,shape='square',rotation=0)=>({type:'add',shape,rotation,colour:'blue',at:{x,y}});
+const board=(commands)=>replay(createBoard(),commands).present;
+test('ILP activities are unique, age bounded and unpublished by default',()=>{
+ assert.equal(constructionActivities.length,3);assert.deepEqual(publicActivities(constructionActivities),[]);
+ const a=constructionActivities[0];assert.throws(()=>defineActivities([a,a]),/identity/);
+ assert.throws(()=>defineActivities([{...a,ageMin:2}]),/age/);
+ assert.throws(()=>defineActivities([{...a,publication:'public'}]),/approval/);
+ assert.throws(()=>defineActivities([{...a,review:'approved',publication:'public'}]),/approval/);
+ assert.equal(publicActivities(defineActivities([{...a,review:'approved',publication:'public',reviewEvidence:'review reference'}])).length,1);
+});
+test('row challenge accepts translated rows, rejects gaps, wrong shapes and extra blocks',()=>{
+ for(const [x,y] of [[0,0],[4,4],[7,6]])assert.equal(checkConstruction('three-square-row',board([add(x,y),add(x+1,y),add(x+2,y)])).kind,'success');
+ for(const c of [[add(0,0),add(2,0),add(3,0)],[add(0,0),add(0,1),add(0,2)],[add(0,0,'beam'),add(2,0),add(3,0)],[add(0,0),add(1,0),add(2,0),add(3,0)]])assert.equal(checkConstruction('three-square-row',board(c)).kind,'retry');
+});
+test('square composition accepts horizontal and vertical beams and rejects wrong outlines',()=>{
+ assert.equal(checkConstruction('build-a-big-square',board([add(1,1,'beam'),add(1,2),add(2,2)])).kind,'success');
+ assert.equal(checkConstruction('build-a-big-square',board([add(5,3,'beam',90),add(6,3),add(6,4)])).kind,'success');
+ assert.equal(checkConstruction('build-a-big-square',board([add(0,0,'beam'),add(2,0),add(3,0)])).kind,'retry');
+ assert.equal(checkConstruction('build-a-big-square',board([add(0,0,'plate')])).kind,'retry');
+ assert.equal(checkConstruction('block-builder-free',createBoard()).kind,'explore');
+ assert.throws(()=>checkConstruction('unknown',createBoard()),/Unknown/);
+});
