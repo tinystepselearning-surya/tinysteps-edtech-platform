@@ -27,7 +27,9 @@ export function renderOnlineEnquiryCta(r=null){
 export function composeOnlineEnquiryCta(html,r=null){
  if(typeof html!=='string'||html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA source');
  if(r){const start=html.indexOf('id="online-enquiry"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing contact panel');const at=end+'</section>'.length;html=html.slice(0,at)+renderOnlineEnquiryCta(r)+html.slice(at);
-  return html.replace('<a class="cf-primary" href="#online-enquiry">Enquire about online coaching</a>',ctaButton('Enquire about online coaching'));
+  const anchor='<a href="#online-enquiry" class="cf-primary">Enquire about online coaching</a>';
+  if(!html.includes(anchor))throw Error('Missing hero enquiry CTA');
+  return html.replace(anchor,ctaButton('Enquire about online coaching'));
  }
  const start=html.indexOf('id="choose-programme"'),end=html.indexOf('</section>',start);if(start<0||end<0)throw Error('Missing programme hub');const at=end+'</section>'.length;
  return (html.slice(0,at)+renderOnlineEnquiryCta()+html.slice(at)).replace('<div class="cf-actions">','<div class="cf-actions">'+ctaButton());
@@ -105,7 +107,7 @@ export function composeHeldAcademyEnquiryForm(html,r){
  if(!markup.includes('<fieldset disabled>')||!markup.includes('type="submit" disabled'))throw Error('Form must remain disabled');
  const after=end+'</section>'.length;
  const preview=renderOnlineEnquiryCta(r);
- if(html.includes(preview))return html.replace(preview,markup);
+ if(html.includes(preview))return html.replace(preview,markup).replace(ctaButton('Enquire about online coaching'),'<a href="#cf-enquiry-form" class="cf-primary">Enquire about online coaching</a>');
  if(html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA preview drift');
  return html.slice(0,after)+markup+html.slice(after);
 }

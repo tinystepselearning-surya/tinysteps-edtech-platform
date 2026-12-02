@@ -380,11 +380,11 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     };
     for(const id of preselected?[ctaProgrammes.find(id=>id!==preselected),preselected]:ctaProgrammes){await pick('programme',id);assert.ok(await classes.isVisible());}
     for(const id of preselected?['class-12']:ctaLevels)await pick('level',id);
-    for(const width of [390,1440]){await page.setViewportSize({width,height:900});await settle(page);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' enquiry CTA overflow '+width);}
+    for(const width of [390,1440]){await page.setViewportSize({width,height:900});await settle(page);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' enquiry CTA overflow '+width);assert.ok(await cta.evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().width<=innerWidth&&e.getBoundingClientRect().height<=innerHeight),engine+' enquiry overlay overflow '+width);}
     assert.equal(page.url(),url);assert.equal(await cta.getByRole('button',{name:'Submit enquiry',exact:true}).isDisabled(),true);
     await settle(page);assert.deepEqual(calls,[],engine+' enquiry CTA attempted network submission');assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),before,engine+' enquiry CTA persisted data');
    }finally{page.off('request',record);}
-   await cta.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await cta.isVisible(),false);
+   await cta.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await cta.isVisible(),false);await opener.click();assert.ok(await cta.isVisible());await page.keyboard.press('Escape');assert.equal(await cta.isVisible(),false);
   }
   await page.goto(origin+'/');await page.locator('#academy-programmes').waitFor();
   const heroCoaching=page.getByRole('link',{name:'Explore online coaching',exact:true});assert.ok(await heroCoaching.isVisible());assert.equal(await heroCoaching.getAttribute('href'),coachingHub);
