@@ -80,6 +80,14 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
   assert.ok([...received.records,...next.records].some(x=>x.leadId===extraLead.leadId));
   for(const extra of [{leadState:'unknown'},{after:first.leadId},{after:onlineLead.leadId},{kind:'case'},{kind:'inquiry',leadId:first.leadId},{limit:11}])assert.equal((await post('crm-list',{...queue,leadState:'received',...extra})).status,403);
   assert.equal((await post('crm-list',{...queue,leadState:'received'},null)).status,403);
+  const interest=async(extra)=>{const r=await post('crm-list',{...queue,...extra});assert.equal(r.status,200);return r.json();};
+  const readyMpc=await interest({leadState:'review-ready',leadInterest:'mpc'});
+  assert.deepEqual(readyMpc.records.map(x=>x.leadId),[first.leadId]);assert.equal(readyMpc.records[0].inquiryCount,2);
+  assert.deepEqual((await interest({leadInterest:'undecided'})).records.map(x=>x.leadId),[undecided.leadId]);
+  assert.deepEqual((await interest({leadState:'received',leadInterest:'undecided'})).records,[]);
+  const mpcFirst=await interest({leadState:'received',leadInterest:'mpc'});assert.ok(mpcFirst.nextCursor);
+  const mpcNext=await interest({leadState:'received',leadInterest:'mpc',after:mpcFirst.nextCursor});assert.equal(mpcNext.records.length,1);assert.equal(mpcNext.nextCursor,null);assert.notEqual(mpcFirst.records[0].leadId,mpcNext.records[0].leadId);
+  for(const extra of [{leadInterest:'unknown'},{leadInterest:null},{leadInterest:'mpc',after:undecided.leadId},{leadInterest:'mpc',after:onlineLead.leadId},{leadInterest:'mpc',kind:'case'},{leadInterest:'mpc',kind:'inquiry',leadId:first.leadId},{leadInterest:'mpc',leadState:'unknown'},{leadInterest:'mpc',unexpected:true}])assert.equal((await post('crm-list',{...queue,...extra})).status,403);
   const leadInput={...physical,kind:'lead',recordId:first.leadId},caseInput={...physical,kind:'case',recordId:admission.admissionCaseId};
   const replay=await post('crm-intake',initial); // HTTP crm-intake is v2 only; existing v1 remains service-only.
   assert.equal(replay.status,403);

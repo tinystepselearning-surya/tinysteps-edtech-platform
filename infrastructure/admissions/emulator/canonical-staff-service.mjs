@@ -1189,18 +1189,19 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   },{readOnly:true});
  }
  async function crmOverview(token,input){
-  const t=await tokenClaims(token),fields=['organisationId','channel','kind','leadId','limit','after'],filtered=exact(input,[...fields,'leadState']);need((exact(input,fields)||filtered&&input.kind==='lead'&&['received','review-ready','review-closed'].includes(input.leadState))&&uuid(input.organisationId)&&channelOk(input.channel)&&['lead','inquiry','case'].includes(input.kind)&&(input.kind==='inquiry'?uuid(input.leadId):input.leadId===null)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  const t=await tokenClaims(token),fields=['organisationId','channel','kind','leadId','limit','after'],stateOnly=exact(input,[...fields,'leadState']),interestOnly=exact(input,[...fields,'leadInterest']),both=exact(input,[...fields,'leadState','leadInterest']),filterState=stateOnly||both,filterInterest=interestOnly||both;need((exact(input,fields)||(stateOnly||interestOnly||both)&&input.kind==='lead'&&(!filterState||['received','review-ready','review-closed'].includes(input.leadState))&&(!filterInterest||reviewInterests.includes(input.leadInterest)))&&uuid(input.organisationId)&&channelOk(input.channel)&&['lead','inquiry','case'].includes(input.kind)&&(input.kind==='inquiry'?uuid(input.leadId):input.leadId===null)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
    const {a,g,scopeKey}=await crmContext(tx,t,input,input.kind==='case'?'case':'acquisition');
    const [collection,idKey]=input.kind==='lead'?[crmLeads,'leadId']:input.kind==='inquiry'?[crmInquiries,'inquiryId']:[crmCases,'admissionCaseId'];
    if(input.kind==='inquiry')await crmLead(tx,a,input,input.leadId);
    let q=db.collection(collection).where('scopeKey','==',scopeKey);
    if(input.kind==='inquiry')q=q.where('leadId','==',input.leadId);
-   if(filtered)q=q.where('state','==',input.leadState);
+   if(filterState)q=q.where('state','==',input.leadState);
+   if(filterInterest)q=q.where('interestTrack','==',input.leadInterest);
    q=q.orderBy('__name__');
-   if(input.after){const v=await get(tx,collection,input.after);need(crmScope(v,a,input)&&v[idKey]===input.after&&(input.kind!=='inquiry'||v.leadId===input.leadId)&&(!filtered||v.state===input.leadState));q=q.startAfter(ref(collection,input.after));}
+   if(input.after){const v=await get(tx,collection,input.after);need(crmScope(v,a,input)&&v[idKey]===input.after&&(input.kind!=='inquiry'||v.leadId===input.leadId)&&(!filterState||v.state===input.leadState)&&(!filterInterest||v.interestTrack===input.leadInterest));q=q.startAfter(ref(collection,input.after));}
    const rows=await tx.get(q.limit(input.limit+1)),records=rows.docs.slice(0,input.limit).map(row=>{
-    const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input)&&(!filtered||v.state===input.leadState));
+    const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input)&&(!filterState||v.state===input.leadState)&&(!filterInterest||v.interestTrack===input.leadInterest));
     return crmRecordView(input.kind,v,input.channel,input.leadId);
    });
    return {records,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};

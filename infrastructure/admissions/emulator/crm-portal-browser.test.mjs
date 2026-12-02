@@ -50,6 +50,9 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await choose('leadState','review-closed');await wait('rows','No records');
   await choose('leadState','received');await wait('rows','Lead');
   assert.equal(await p.locator('#rows button').count(),1);
+  await choose('leadInterest','neet');await wait('rows','No records');
+  await choose('leadInterest','mpc');await wait('rows','Repeat enquiry');assert.equal(await p.locator('#rows button').count(),1);
+  await choose('leadInterest','');await wait('rows','Lead');
   await choose('leadState','');await wait('rows','Lead');
   // Stale queue row must not drive the selected record's actions or revision.
   let detailReads=0;const observeDetail=route=>{detailReads++;return route.continue();};
