@@ -6,7 +6,18 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const m=JSON.parse(read('docs/architecture/EDX_CRM_01B_RECONCILIATION.json'));
 const x=JSON.parse(read('docs/architecture/EDX_ADMISSIONS_A05_G1_OS_RECORD_CROSSWALK.json'));
 test('exact source fingerprint and draft registry parity',()=>{
- for(const s of m.sourceBlobs){const b=read(s.path);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),s.sha,s.path);}
+ const successors=m.sourceSuccessors??[];
+ assert.equal(new Set(successors.map(s=>s.path)).size,successors.length);
+ for(const next of successors){
+  const source=m.sourceBlobs.find(s=>s.path===next.path);
+  assert.ok(source,'successor must reference a historical pin');
+  assert.equal(next.previousBlob,source.sha);
+  assert.match(next.currentBlob,/^[a-f0-9]{40}$/);
+  assert.notEqual(next.currentBlob,source.sha);
+  assert.match(next.commit,/^[a-f0-9]{40}$/);
+  assert.ok(next.reason.length>20);
+ }
+ for(const s of m.sourceBlobs){const b=read(s.path);const expected=successors.find(next=>next.path===s.path)?.currentBlob??s.sha;assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),expected,s.path);}
  assert.deepEqual(m.registrySource,x.source);
  assert.equal(m.records.length,45);
  assert.equal(m.records.reduce((n,r)=>n+r.fields.length,0),316);
