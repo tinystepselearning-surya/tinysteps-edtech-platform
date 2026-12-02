@@ -78,3 +78,15 @@ test('persisted CRM source boundary validates actual v3 accepted record and emit
  assert.throws(()=>check(record,{asOf:now+30*86400000}));
  assert.throws(()=>check(null));
 });
+
+import {planFamilyInboxPage} from './admissions-family-inbox-review.mjs';
+test('family inbox preserves exact programme and holds canonical delivery; no contact data or false authority',async()=>{
+ const now=Date.parse('2027-02-01T12:00:00Z'),rows=[],scope={mode:'AUTHORIZED_SYNTHETIC_REVIEW',channel:'online',organisationId:randomUUID()};
+ const submit=createEnquiryService({enabled:true,store:{accept:async({record})=>{rows.push(record);return {receipt:record.receipt};}},retentionDays:30,rateSecret:'synthetic-review-rate-secret-32-characters',now:()=>now-1000});
+ for(const programme of ['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet','school-stem'])await submit({version:3,requestId:randomUUID(),landingPath:'/jee/',programme,adultName:'Sample Parent',studentName:'Sample Student',mobile:'9999999999',level:'class-11',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},{verified:true,appId:'fixture',rateSubject:'fixture'});
+ const result=planFamilyInboxPage(rows,{scope,now});assert.equal(result.received,6);assert.equal(result.excluded,0);assert.equal(result.productionAuthorized,false);assert.equal(result.deliveryEnabled,false);
+ assert.equal(result.records.filter(x=>x.reviewInterest==='jee').length,2);assert.equal(result.records.filter(x=>x.routeState==='PROGRAMME_MAPPING_HELD').length,2);assert.ok(result.records.every(x=>x.canonicalLeadId===null&&!x.contactVerified&&!x.consentVerified&&!x.marketingAuthorized));
+ assert.doesNotMatch(JSON.stringify(result),/Sample Parent|Sample Student|9999999999|fingerprint/);
+ const invalid=[...rows,rows[0],{...rows[0],requestId:randomUUID(),expiresAt:new Date(now-1)},{...rows[0],requestId:randomUUID(),channel:'physical'},{...rows[0],requestId:randomUUID(),consent:{...rows[0].consent,callbackRequested:false}},{...rows[0],requestId:randomUUID(),scope:{...rows[0].scope,canonicalOrganisationId:randomUUID()}}];
+ assert.equal(planFamilyInboxPage(invalid,{scope,now}).excluded,5);assert.throws(()=>planFamilyInboxPage(rows,{scope:{...scope,channel:'physical'},now}));assert.throws(()=>planFamilyInboxPage(rows,{scope:{...scope,mode:'PRODUCTION'},now}));assert.throws(()=>planFamilyInboxPage(Array(51).fill(rows[0]),{scope,now}));
+});

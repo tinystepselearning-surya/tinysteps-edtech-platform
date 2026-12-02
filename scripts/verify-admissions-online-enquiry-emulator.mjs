@@ -40,7 +40,7 @@ const shellRouter=readFileSync(new URL('scripts/academy-shell-router.js',root),'
 const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
-const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:transport});}");
+const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:window.__syntheticRaceSubmit??transport});}");
 let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
 const outside=[],proxyDenied=[];
 const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
@@ -67,7 +67,7 @@ try{
  // synthetic fixture translates its known local Academy origin to the production allowlist.
  apiServer=createServer(async(req,res)=>{
   try{
-   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host||req.url!==apiPath)return reply(res,404,'Denied');
+   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host)return reply(res,404,'Denied');
    const local=req.headers.origin===origin;
    const headers={...req.headers,origin:local?academyOrigin:'https://invalid.example'};
    const result={status:0,headers:{}};
@@ -77,8 +77,8 @@ try{
    // A body-free disabled probe cannot collect data, even with the synthetic token.
    const disabled=req.method==='POST'&&body.toString()==='{}';
    if(req.method==='OPTIONS')preflights.push({local,method:req.headers['access-control-request-method'],headers:String(req.headers['access-control-request-headers']??'').toLowerCase().split(',').map(x=>x.trim()).sort()});
-   if(req.method==='POST'&&local&&!disabled)requests.push(JSON.parse(body.toString()).requestId);
-   await (disabled?disabledHandler:handler)({method:req.method,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
+   if(req.method==='POST'&&local&&!disabled&&req.url===apiPath)requests.push(JSON.parse(body.toString()).requestId);
+   await (disabled?disabledHandler:handler)({method:req.method,originalUrl:req.url,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
    if(result.headers['Access-Control-Allow-Origin']===academyOrigin)result.headers['Access-Control-Allow-Origin']=origin;
    result.headers['Content-Type']='application/json';
    if(result.status===201&&loseFirstResponse){loseFirstResponse=false;res.writeHead(503,result.headers);return res.end(JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}));}
@@ -140,7 +140,8 @@ try{
  assert.ok(preflights.some(p=>p.local&&p.method==='POST'&&p.headers.includes('content-type')&&p.headers.includes('x-firebase-appcheck')),'Native browser preflight missing');assert.equal(requests.length,0);
  const denied=await fetch(apiOrigin+apiPath,{method:'OPTIONS',headers:{Origin:'https://invalid.example','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-firebase-appcheck'}});
  assert.equal(denied.status,403);assert.equal(denied.headers.get('access-control-allow-origin'),null);
- const wrongPath=await fetch(apiOrigin+apiPath+'/');assert.equal(wrongPath.status,404);
+ for(const suffix of ['/','-other','?x=1']){const wrongPath=await fetch(apiOrigin+apiPath+suffix,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal(wrongPath.status,404);assert.deepEqual(await wrongPath.json(),{error:'PATH_DENIED'});assert.equal(wrongPath.headers.get('access-control-allow-origin'),null);}
+ assert.equal(requests.length,0);
  // Real browser CSP must deny a connection even to the page's own origin.
  const deniedConnection=await page.evaluate(async()=>{
   const violation=new Promise(resolve=>{document.addEventListener('securitypolicyviolation',event=>{if(event.effectiveDirective==='connect-src')resolve(true);},{once:true});setTimeout(()=>resolve(false),2000);});
@@ -154,7 +155,7 @@ try{
  assert.equal(await page.locator('input[name=programme]:checked').inputValue(),r.id);
  assert.equal(await page.locator('form').getAttribute('data-landing-path'),r.entry);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- assert.equal(await page.locator('input[name=adultName]').getAttribute('autocomplete'),'section-parent name');assert.equal(await page.locator('input[name=studentName]').getAttribute('autocomplete'),'section-student name');assert.equal(await page.locator('input[name=mobile]').getAttribute('autocomplete'),'section-parent tel');assert.ok(await page.locator('input[name=studentName]').isEditable());assert.equal(await page.locator('[data-enquiry-whatsapp-after]').isVisible(),false);assert.equal(await page.locator('input[name=mobile]').getAttribute('inputmode'),'tel');assert.ok(await page.locator('input[name=adultName]').isEditable());assert.ok(await page.locator('input[name=mobile]').isEditable());assert.equal(await page.locator('label.cf-choice-button:visible').count(),11);assert.equal(await page.locator('[data-enquiry-next]').count(),0);
+ assert.equal(await page.locator('input[name=adultName]').getAttribute('autocomplete'),'section-parent name');assert.equal(await page.locator('input[name=studentName]').getAttribute('autocomplete'),'section-student name');assert.equal(await page.locator('input[name=mobile]').getAttribute('autocomplete'),'section-parent tel');assert.ok(await page.locator('input[name=studentName]').isEditable());assert.equal(await page.locator('[data-enquiry-whatsapp-after]').count(),0);assert.equal(await page.locator('[data-enquiry-whatsapp-slot]').isVisible(),false);assert.equal(await page.locator('input[name=mobile]').getAttribute('inputmode'),'tel');assert.ok(await page.locator('input[name=adultName]').isEditable());assert.ok(await page.locator('input[name=mobile]').isEditable());assert.equal(await page.locator('label.cf-choice-button:visible').count(),11);assert.equal(await page.locator('[data-enquiry-next]').count(),0);
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.locator('.academy-enquiry-heading').evaluate(header=>{const a=header.querySelector('.academy-enquiry-brand').getBoundingClientRect(),b=header.querySelector('h2').getBoundingClientRect(),h=header.getBoundingClientRect();return a.right<=b.left+1&&a.bottom>b.top&&b.bottom>a.top&&a.left>=h.left-1&&b.right<=h.right+1&&header.scrollWidth<=header.clientWidth+1;}),'Compact heading must share a row at '+width);}
  await page.setViewportSize({width:390,height:844});
  await page.getByLabel('Parent / guardian name').fill('Synthetic Review');
@@ -165,7 +166,7 @@ try{
  assert.equal(await page.locator('input[name=programme]:checked').inputValue(),'neet-ug');
  await button.click();assert.equal(requests.length,0,'Consent bypass');
  await page.getByLabel('I am the student’s parent/guardian or an adult learner, and agree to be contacted about this enquiry.').check();
- await button.click();await page.getByRole('status').getByText('Enquiry not confirmed.',{exact:false}).waitFor();
+ await button.click();await page.getByRole('status').getByText('Enquiry not confirmed.',{exact:false}).waitFor();assert.equal(await page.locator('[data-enquiry-whatsapp-after]').count(),0,'No WhatsApp link before a confirmed receipt');
  assert.equal(requests.length,1);const firstId=requests[0],ref=env.db.collection(collection).doc(firstId);
  const first=(await ref.get()).data();assert.ok(first);assert.equal(first.programme,'neet-ug');assert.equal(first.landingPath,r.entry);assert.equal(first.level,'class-12');assert.equal(first.stream,null);assert.equal(first.preparationNeed,null);assert.equal(first.version,3);assert.equal(first.adultName,'Synthetic Review');assert.equal(first.studentName,'Synthetic Learner');assert.equal(first.consent.adultAttested,true);assert.equal(first.consent.noticeVersion,familyNoticeVersion);assert.equal(first.mobile,'+919999999999');assert.equal(first.consent.marketingAuthorized,false);
  const counterBefore=(await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort();
@@ -173,9 +174,52 @@ try{
  assert.deepEqual(requests,[firstId,firstId]);assert.equal((await ref.get()).data().receipt,first.receipt);
  assert.deepEqual((await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort(),counterBefore);
  assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Parent / guardian name').inputValue(),'');assert.equal(await page.getByLabel('Student name',{exact:true}).inputValue(),'');
- const after=page.locator('[data-enquiry-whatsapp-after]');assert.ok(await after.isVisible());const draft=new URL(await after.getAttribute('href'));assert.equal(draft.origin,'https://wa.me');assert.ok(draft.searchParams.get('text').includes(first.receipt));for(const personal of [first.adultName,first.studentName,first.mobile])assert.ok(!draft.href.includes(encodeURIComponent(personal))&&!draft.searchParams.get('text').includes(personal));
+ const after=page.locator('[data-enquiry-whatsapp-after]');assert.equal(await after.count(),1);assert.ok(await after.isVisible());assert.equal(await after.evaluate(a=>a.tagName),'A');assert.equal(await after.getAttribute('rel'),'noopener noreferrer');assert.equal(await after.getAttribute('referrerpolicy'),'no-referrer');const draft=new URL(await after.getAttribute('href'));assert.equal(draft.origin,'https://wa.me');assert.ok(draft.searchParams.get('text').includes(first.receipt));for(const personal of [first.adultName,first.studentName,first.mobile])assert.ok(!draft.href.includes(encodeURIComponent(personal))&&!draft.searchParams.get('text').includes(personal));
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
  await page.setViewportSize({width:1440,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await page.evaluate(()=>{document.addEventListener('click',function observe(event){if(!event.target.closest('[data-enquiry-close]'))return;document.removeEventListener('click',observe);document.getElementById('academy-enquiry-dialog').dataset.receiptsAfterCloseClick=String(document.querySelectorAll('[data-enquiry-whatsapp-after]').length);});});
+ await page.getByRole('button',{name:'Close enquiry'}).click();assert.equal(await after.count(),0,'Receipt link must be removed on close');assert.equal(await page.locator('#academy-enquiry-dialog').getAttribute('data-receipts-after-close-click'),'0','Receipt cleanup must finish in the close click task');await page.getByRole('button',{name:'Enquire now',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);assert.equal(await after.count(),0,'No stale receipt on reopen');assert.equal(await page.locator('[data-enquiry-whatsapp-slot]').isVisible(),false);assert.deepEqual(requests,[firstId,firstId]);
+ await page.getByLabel('Parent / guardian name').fill('Synthetic Reset');await page.keyboard.press('Escape');assert.equal(await page.locator('#academy-enquiry-dialog').evaluate(d=>d.open),false);assert.equal(await page.getByLabel('Parent / guardian name').inputValue(),'','Escape must clear abandoned input');await page.getByRole('button',{name:'Enquire now',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);assert.equal(await after.count(),0);assert.deepEqual(requests,[firstId,firstId]);
+ // Exercise real shell route disposal and same-element rebinding with deterministic, synthetic deferred transport.
+ // The existing Firestore journey above still uses native CORS and the actual emulator.
+ await page.goto(origin);
+ const receipts=[randomUUID(),randomUUID(),randomUUID()];
+ const race=await page.evaluate(async receipts=>{
+  const pending=[];
+  window.__syntheticRaceSubmit=()=>new Promise((resolve,reject)=>pending.push({resolve,reject}));
+  const form=document.getElementById('cf-enquiry-form'),dialog=document.getElementById('academy-enquiry-dialog'),button=form.querySelector('button[type=submit]'),fieldset=form.querySelector('fieldset'),status=form.querySelector('[role=status]');
+  const open=async()=>{
+   document.querySelector('[data-academy-enquiry-open]').click();
+   if(location.pathname==='/')dialog.querySelector('[data-enquiry-online]').click();
+   for(let i=0;i<100&&button.disabled;i++)await new Promise(resolve=>setTimeout(resolve,10));
+   if(button.disabled)throw Error('Race fixture did not bind');
+  };
+  const fill=()=>{for(const [name,value] of Object.entries({adultName:'Synthetic Parent',studentName:'Synthetic Student',mobile:'9999999999'}))form.elements.namedItem(name).value=value;form.querySelector('input[name=programme][value=jee-main]').checked=true;form.querySelector('input[name=level][value=class-12]').checked=true;form.elements.namedItem('callbackRequested').checked=true;form.requestSubmit();};
+  const move=path=>{history.pushState({},'',path);window.dispatchEvent(new Event('academy:routechange'));};
+  const state=()=>({open:dialog.open,pending:form.dataset.enquiryPending??null,button:button.disabled,fieldset:fieldset.disabled,status:status.textContent,links:form.querySelectorAll('[data-enquiry-whatsapp-after]').length});
+  await open();fill();const firstPending=state();
+  move('/jee/');const disposed=state();await open();const rebound=state();
+  // Resolve the abandoned success while the new binding is idle.
+  pending[0].resolve({state:'received',receipt:receipts[0]});await Promise.resolve();const idleAfterOld=state();
+  fill();move('/');await open();fill();const secondPending=state();
+  // Reject another abandoned submission while the current one is pending.
+  pending[1].reject(Error('Synthetic delayed failure'));await Promise.resolve();const pendingAfterOld=state();
+  pending[2].resolve({state:'received',receipt:receipts[2]});await Promise.resolve();const completed=state();
+  const link=form.querySelector('[data-enquiry-whatsapp-after]')?.href??'';
+  dialog.querySelector('[data-enquiry-close]').click();const closed=state();
+  delete window.__syntheticRaceSubmit;
+  return {firstPending,disposed,rebound,idleAfterOld,secondPending,pendingAfterOld,completed,closed,link,submissions:pending.length,sameForm:form===document.getElementById('cf-enquiry-form')};
+ },receipts);
+ assert.equal(race.sameForm,true);assert.equal(race.submissions,3);
+ assert.deepEqual(race.firstPending,{open:true,pending:'true',button:true,fieldset:true,status:'Submitting enquiry…',links:0});
+ assert.deepEqual(race.disposed,{open:false,pending:null,button:true,fieldset:true,status:'',links:0});
+ assert.deepEqual(race.rebound,{open:true,pending:null,button:false,fieldset:false,status:'',links:0});
+ assert.deepEqual(race.idleAfterOld,race.rebound,'Abandoned success must not disable or mutate the new binding');
+ assert.deepEqual(race.secondPending,race.firstPending);
+ assert.deepEqual(race.pendingAfterOld,race.secondPending,'Abandoned failure must not clear current pending state');
+ assert.deepEqual(race.completed,{open:true,pending:null,button:true,fieldset:true,status:'Enquiry received. Reference: '+receipts[2],links:1});
+ assert.ok(race.link.includes(receipts[2])&&!race.link.includes(receipts[0])&&!race.link.includes(receipts[1]));
+ assert.deepEqual(race.closed,race.disposed);assert.deepEqual(requests,[firstId,firstId]);
  assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
  const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
  await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
@@ -209,7 +253,7 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
