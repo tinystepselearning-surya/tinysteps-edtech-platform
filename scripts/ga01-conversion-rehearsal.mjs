@@ -10,14 +10,20 @@ export async function rehearseConversion(){
  const handler=createEnquiryHandler({enabled:true,submit,verifyClient:async()=>({verified:true,appId:'synthetic-app',rateSubject:'synthetic-client'})});
  const landingPath='/online-coaching/jee-main/',currentPage=academyOrigin+landingPath;
  const request={version:1,requestId:randomUUID(),landingPath,programme:'jee-main',adultName:'Synthetic Example',mobile:'+919000000000',level:'class-12',stream:null,preparationNeed:'undecided',adultAttested:true,callbackRequested:true,noticeVersion};
- async function invoke(body){
+ // Match the real Express request contract; negative cases may deliberately omit the target.
+ async function invoke(body,originalUrl='/api/public-enquiry'){
   const headers={Origin:academyOrigin,'Content-Type':'application/json','X-Firebase-AppCheck':'synthetic-fixture'};
-  const req={method:'POST',rawBody:Buffer.from(JSON.stringify(body)),get:key=>headers[key]};
+  const req={method:'POST',...(originalUrl===null?{}:{originalUrl}),rawBody:Buffer.from(JSON.stringify(body)),get:key=>headers[key]};
   const result={};const res={set(){return res;},status(code){result.status=code;return res;},json(value){result.body=value;return res;},end(){return res;}};
   await handler(req,res);return result;
  }
  const model=createConversionReview({mode:'isolated-rehearsal',platform:'academy',href:currentPage});
  const envelope=result=>({endpoint:onlineEndpoint,status:result.status,body:result.body,currentPage,programme:'jee-main',adultAtSubmission:true,analyticsAtSubmission:true});
+ // A missing or noncanonical target cannot create a receipt or an analytics candidate.
+ for(const target of [null,'/','/api/public-enquiry/','/api/public-enquiry?x=1']){
+  const denied=await invoke(request,target);assert.deepEqual(denied,{status:404,body:{error:'PATH_DENIED'}});
+  assert.equal(model.review(envelope(denied)),null);assert.equal(records.size,0);
+ }
  const first=await invoke(request);assert.equal(first.status,201);
  assert.equal(model.review(envelope(first)),null,'No analytics consent');
  assert.equal(model.consent(true,true),true);
