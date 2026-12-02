@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {bindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
+import {withVerifiedOwnerRead,markerPath,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
+async function fixture(){
+ const rows=new Map(),now=Date.UTC(2026,11,3),rateSecret=randomUUID()+randomUUID(),sourceRequestId=randomUUID(),receipt=randomUUID();
+ const ids=Object.fromEntries(['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId','grantId'].map(k=>[k,randomUUID()]));
+ const {tenantId,organisationId,personId,authIdentityId,organisationMembershipId,tenantMembershipId,grantId}=ids;
+ const scope={tenantId,organisationId:randomUUID(),channel:'online',campusId:null},programmeId=randomUUID(),uid='fictional-owner';
+ const principal={personId,authIdentityId,tenantId,organisationId,grantId,grantRevision:1};
+ rows.set(markerPath,{configurationEntryId:'admissions-owner-bootstrap-v1',configurationKey:'admissions-owner-bootstrap-v1',scopeType:'platform',tenantId:null,revision:1,value:ids});
+ rows.set('tenants/'+tenantId,{tenantId,status:'active'});
+ rows.set('organisations/'+organisationId,{organisationId,tenantId,status:'active',type:'company'});
+ rows.set('people/'+personId,{personId,kind:'adult',status:'active',displayName:'Fictional Owner'});
+ rows.set('authIdentities/'+authIdentityId,{authIdentityId,personId,provider:'firebase',providerSubject:uid,status:'active'});
+ rows.set('organisationMemberships/'+organisationMembershipId,{organisationMembershipId,personId,organisationId,role:'member',status:'active',effectiveEndAt:null});
+ rows.set('tenantMemberships/'+tenantMembershipId,{tenantMembershipId,personId,tenantId,status:'active',effectiveEndAt:null});
+ const grantPath='admissionsAdministrationGrants/'+grantId;
+ rows.set(grantPath,{grantId,personId,authIdentityId,tenantId,organisationId,kind:'owner',permission:'staff-administration',status:'active',revision:1});
+ rows.set('organisations/'+scope.organisationId,{organisationId:scope.organisationId,tenantId,status:'active'});
+ rows.set('programmes/'+programmeId,{programmeId,ownerTenantId:tenantId,status:'active'});
+ const id=bindingPath.split('/')[1];
+ rows.set(bindingPath,{configurationEntryId:id,configurationKey:id,scopeType:'platform',tenantId:null,revision:1,value:{status:'approved',registryCommit:'a'.repeat(40),storageApproved:true,privacyApproved:true,retentionVerified:true,principal,scope,programmeBindings:{'neet-ug':programmeId}}});
+ const submit=createEnquiryService({enabled:true,retentionDays:30,rateSecret,now:()=>now,receiptId:()=>receipt,store:{async accept(x){rows.set('publicEnquiries/'+x.id,{...x.record,fingerprint:x.fingerprint});return {receipt};}}});
+ await submit({version:3,requestId:sourceRequestId,landingPath:'/jee/',programme:'neet-ug',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},{verified:true,appId:'test',rateSubject:'test'});
+ let failWrite=false,tail=Promise.resolve();
+ // Serialized transactional fake: validates read-before-write, rollback and exact write sets.
+ // Actual Firestore concurrent transaction coverage is separate from this unit test.
+ const db={doc:path=>path,runTransaction(fn){
+  const work=tail.then(async()=>{const next=new Map([...rows].map(([k,v])=>[k,structuredClone(v)]));let writing=false;const tx={
+   async get(path){assert.equal(writing,false);return {data:()=>structuredClone(next.get(path))};},
+   create(path,v){writing=true;assert.ok(!next.has(path));next.set(path,structuredClone(v));},
+   update(path,v){writing=true;assert.ok(next.has(path));if(failWrite)throw Error('Injected write failure');next.set(path,{...next.get(path),...structuredClone(v)});}
+  };const result=await fn(tx);rows.clear();for(const [k,v] of next)rows.set(k,v);return result;});tail=work.catch(()=>{});return work;
+ }};
+ const authorize=({token,read})=>withVerifiedOwnerRead({token,verify:async t=>{if(t!=='valid')throw Error('Denied');return {aud:project,email_verified:true,uid,firebase:{sign_in_provider:'password'}};},readTransaction:fn=>fn(read)},p=>p);
+ const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,now:()=>now,enabled:true,...extra});
+ return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,fail:()=>{failWrite=true;}};
+}
+test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
+ const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
+ const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
+ assert.equal(first.replayed,false);assert.equal(second.replayed,true);
+ assert.deepEqual({...second,replayed:false},first);
+ const lead=f.rows.get('leads/'+first.leadId),inquiry=f.rows.get('leads/'+first.leadId+'/inquiries/'+first.inquiryId),after=f.rows.get(f.sourcePath);
+ assert.equal(lead.status,'received');assert.equal(lead.tenantId,f.scope.tenantId);assert.equal(lead.organisationId,f.scope.organisationId);
+ assert.equal(lead.interestTrack,'neet-ug');assert.equal(lead.programmeId,f.programmeId);assert.equal(lead.inquiryCount,1);
+ assert.equal(inquiry.leadId,lead.leadId);assert.equal(inquiry.source,'website');assert.equal(inquiry.receivedAt.toISOString(),before.receivedAt.toISOString());
+ assert.equal(lead.expiresAt.toISOString(),before.expiresAt.toISOString());assert.equal(inquiry.expiresAt.toISOString(),before.expiresAt.toISOString());
+ assert.notEqual(first.leadId,first.inquiryId);assert.notEqual(first.leadId,first.sourceReceipt);
+ for(const v of [lead,inquiry,after.crmDelivery])for(const k of ['adultName','studentName','mobile','fingerprint'])assert.equal(Object.hasOwn(v,k),false);
+ const {crmDelivery,...original}=after;assert.deepEqual(original,before);assert.equal(crmDelivery.leadId,first.leadId);
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,2);
+});
+test('production intake fails closed before writes for missing authority, policy, mapping or expiry',async()=>{
+ const f=await fixture(),s=f.service(),binding=f.rows.get(bindingPath);
+ await assert.rejects(()=>f.service({enabled:false}).deliver('valid',f.input));
+ await assert.rejects(()=>s.deliver('invalid',f.input));
+ await assert.rejects(()=>s.deliver('valid',{...f.input,organisationId:randomUUID()}));
+ await assert.rejects(()=>s.deliver('valid',{...f.input,expectedBindingRevision:2}));
+ for(const key of ['storageApproved','privacyApproved','retentionVerified']){
+  binding.value[key]=false;await assert.rejects(()=>s.deliver('valid',f.input));binding.value[key]=true;
+ }
+ const original=binding.value.programmeBindings;binding.value.programmeBindings={};await assert.rejects(()=>s.deliver('valid',f.input));binding.value.programmeBindings=original;
+ const grant=f.rows.get(f.grantPath);grant.status='inactive';await assert.rejects(()=>s.deliver('valid',f.input));grant.status='active';
+ await assert.rejects(()=>f.service({now:()=>f.now+30*86400000}).deliver('valid',f.input));
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,0);
+ assert.equal(Object.hasOwn(f.rows.get(f.sourcePath),'crmDelivery'),false);
+});
+test('atomic failure and changed scope cannot produce a second lead or replay into another scope',async()=>{
+ const f=await fixture(),s=f.service();f.fail();await assert.rejects(()=>s.deliver('valid',f.input),/Injected write failure/);
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,0);
+ assert.equal(Object.hasOwn(f.rows.get(f.sourcePath),'crmDelivery'),false);
+ const g=await fixture(),svc=g.service(),result=await svc.deliver('valid',g.input);
+ const binding=g.rows.get(bindingPath),foreign=randomUUID();binding.value.scope.organisationId=foreign;
+ g.rows.set('organisations/'+foreign,{organisationId:foreign,tenantId:g.scope.tenantId,status:'active'});
+ await assert.rejects(()=>svc.deliver('valid',g.input));
+ assert.equal([...g.rows.keys()].filter(k=>k.startsWith('leads/')).length,2);
+ assert.ok(g.rows.has('leads/'+result.leadId));
+});
