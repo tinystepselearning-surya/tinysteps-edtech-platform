@@ -13,7 +13,7 @@ let cases=0;
 try{
  for(const [platform,path] of [['academy','/online-coaching/'],['admissions','/'],['admissions','/sri-raama/']]){
   const p=platforms[platform],url=p.origin+path,csp=proposedPolicy(platform,path,readBaseline(platform)).proposed;
-  for(const mode of ['accept','decline','query','private','duplicate','navigation']){
+  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement']){
    const context=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    const tags=[],unexpected=[],errors=[];
    try{
@@ -24,7 +24,7 @@ try{
        const name=u.pathname.split('/').at(-1);if(!assets.has(name)){unexpected.push(u.href);return route.abort();}
        return route.fulfill({status:200,contentType:name.endsWith('.css')?'text/css':'text/javascript',body:assets.get(name)});
       }
-      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rehearsal</title></head><body><main><h1>Information</h1></main><script type="module" src="/ga01-candidate/ga01-browser.mjs"></script></body></html>'});
+      if(route.request().isNavigationRequest())return route.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rehearsal</title></head><body><main><h1>Information</h1><a id="engage" href="'+(platform==='academy'?'/online-coaching/jee-main/':'/sri-raama/campuses/miyapur-ac/')+'">Explore</a></main><script type="module" src="/ga01-candidate/ga01-browser.mjs"></script></body></html>'});
      }
      if(u.href==='https://www.googletagmanager.com/gtm.js?id='+p.container){tags.push(u.href);return route.fulfill({status:200,contentType:'text/javascript',body:'window.__ga01MockLoaded=true;'});}
      if(u.pathname==='/favicon.ico')return route.fulfill({status:204,body:''});
@@ -43,11 +43,20 @@ try{
      }else if(mode==='duplicate'){
       await page.evaluate(()=>{window.dataLayer=[];});await yes.click();assert.equal(tags.length,0);assert.equal(await yes.isDisabled(),true);
      }else{
+      if(mode==='engagement'){
+       await page.locator('#engage').evaluate(el=>el.addEventListener('click',e=>e.preventDefault()));
+       await page.locator('#engage').click();assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
+      }
       await yes.click();await page.waitForFunction(()=>window.__ga01MockLoaded===true);assert.equal(tags.length,1);
       const data=await page.evaluate(()=>window.dataLayer.map(x=>x&&x[0]==='consent'?Array.from(x):x));
       assert.equal(data.filter(x=>x.event==='ts_page_view').length,1);assert.equal(data.find(x=>x.event==='ts_page_view').ts_page_location,url);
       assert.equal(data[0][2].analytics_storage,'denied');assert.equal(data[1][2].analytics_storage,'granted');assert.equal(data[1][2].ad_storage,'denied');assert.equal(await yes.isDisabled(),true);
-      if(mode==='navigation'){
+      if(mode==='engagement'){
+       await page.locator('#engage').click();await page.locator('#engage').click();
+       await page.locator('#engage').evaluate(el=>el.click());
+       const events=await page.evaluate(()=>window.dataLayer.filter(x=>x.event==='ts_programme_select'||x.event==='ts_campus_select'));
+       assert.equal(events.length,1);assert.equal(events[0].ts_target_key,platform==='academy'?'jee-main':'miyapur-ac');assert.equal(tags.length,1);
+      }else if(mode==='navigation'){
        await page.evaluate(()=>{location.hash='private';});await page.waitForFunction(id=>window['ga-disable-'+id]===true,p.measurement);assert.equal(tags.length,1);
       }else{
        await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.getByRole('button',{name:'Withdraw analytics consent'}).click()]);

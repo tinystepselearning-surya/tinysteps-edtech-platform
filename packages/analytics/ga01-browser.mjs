@@ -30,6 +30,13 @@ if(platform && !document.getElementById('ts-analytics-choice')){
   });
   no.addEventListener('click',()=>{const active=stop();if(active){location.reload();return;}choices.remove();status.focus?.();});
   choices.append(yes,no);section.append(heading,note,status,choices);document.body.append(section);
+  // Trusted user link activations only; do not intercept, delay or modify navigation.
+  document.addEventListener('click',event=>{
+   if(!event.isTrusted||event.button!==0)return;
+   const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+   if(!link||link.closest('form')||link.hasAttribute('download'))return;
+   model.engage(link.getAttribute('href'),location.href);
+  },true);
   window.addEventListener('pagehide',stop,{once:true});
   window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
   const check=()=>{if(location.href!==page)stop();};
