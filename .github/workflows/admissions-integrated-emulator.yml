@@ -35,8 +35,6 @@ jobs:
   integrated:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    env:
-      FIREBASE_EMULATORS_PATH: ${{ runner.temp }}/edx-firebase-emulators-14.22.0
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,6 +85,8 @@ jobs:
       - name: Install pinned emulator tools
         working-directory: admin
         run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Set isolated emulator download directory
+        run: echo "FIREBASE_EMULATORS_PATH=$RUNNER_TEMP/edx-firebase-emulators-14.22.0" >> "$GITHUB_ENV"
       - name: Restore exact Firestore emulator binary
         uses: actions/cache@v4
         with:
