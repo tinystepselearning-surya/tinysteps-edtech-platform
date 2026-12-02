@@ -1,6 +1,6 @@
 // Isolated real Firestore emulator + browser review. Never serve production contacts.
 import assert from 'node:assert/strict';
-import {createServer} from 'node:http';
+import {createServer,request as httpRequest} from 'node:http';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -79,12 +79,26 @@ try{
  });
  await new Promise((ok,fail)=>{apiServer.once('error',fail);apiServer.listen(0,'127.0.0.1',ok);});apiOrigin='http://127.0.0.1:'+apiServer.address().port;
  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});origin='http://127.0.0.1:'+server.address().port;
- // No Playwright route interception: native Chromium must issue its own OPTIONS.
- // Denying loopback proxy blocks non-loopback HTTP(S) without altering CORS requests.
- denyProxy=createServer((req,res)=>{proxyDenied.push('http');res.writeHead(403);res.end();});
+ // Native Chromium CORS without Playwright route interception. Explicitly proxy
+ // only the two ephemeral HTTP fixture origins; never rely on loopback bypass.
+ denyProxy=createServer((req,res)=>{
+  const reject=()=>{proxyDenied.push('http');res.writeHead(403);res.end();};
+  let target;try{target=new URL(req.url);}catch{return reject();}
+  if(![origin,apiOrigin].includes(target.origin)||target.protocol!=='http:'||target.hostname!=='127.0.0.1'||target.username||target.password||target.hash||!['GET','POST','OPTIONS'].includes(req.method))return reject();
+  const headers={...req.headers,host:target.host};
+  for(const k of ['proxy-authorization','proxy-connection','connection','upgrade','cookie','authorization'])delete headers[k];
+  const upstream=httpRequest({hostname:'127.0.0.1',port:Number(target.port),path:target.pathname+target.search,method:req.method,headers},response=>{
+   const responseHeaders={...response.headers};delete responseHeaders.connection;delete responseHeaders['transfer-encoding'];
+   res.writeHead(response.statusCode,responseHeaders);response.pipe(res);
+  });
+  upstream.on('error',()=>{faults.push('fixture-proxy-error');if(!res.headersSent)res.writeHead(502);res.end();});
+  upstream.setTimeout(10000,()=>upstream.destroy());
+  req.on('aborted',()=>upstream.destroy());
+  req.pipe(upstream);
+ });
  denyProxy.on('connect',(req,socket)=>{proxyDenied.push('connect');socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');});
  await new Promise((ok,fail)=>{denyProxy.once('error',fail);denyProxy.listen(0,'127.0.0.1',ok);});
- browser=await chromium.launch({headless:true,proxy:{server:'http://127.0.0.1:'+denyProxy.address().port,bypass:'127.0.0.1'},args:['--disable-background-networking','--disable-quic']});
+ browser=await chromium.launch({headless:true,proxy:{server:'http://127.0.0.1:'+denyProxy.address().port},args:['--disable-background-networking','--disable-quic']});
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const page=await ctx.newPage();
  ctx.on('request',req=>{const u=new URL(req.url());if(![origin,apiOrigin].includes(u.origin))outside.push('unexpected-page-origin');});
  page.on('pageerror',()=>faults.push('browser-error'));
