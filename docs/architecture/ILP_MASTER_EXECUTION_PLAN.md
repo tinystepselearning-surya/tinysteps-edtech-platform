@@ -212,3 +212,7 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 
 ### ILP06-C — Gameplay detailing and contextual hints (2026-12-02)
 - Owner hands-on review positive on revised game; requested detailing and hints. Added contextual guidance, visual targets, independent mission requirements, board highlights, scene detail and height-aware layout. Coverage is not equivalent to success; wrong piece/count checks retained. Tests added. No new published activity or formal phase acceptance. See [game quality ledger](ILP06_GAMEPLAY_QUALITY.md). Previous candidate EDX and Admissions green, unified running; new exact CI pending.
+
+### ILP06-D — Interactive rover test drive (2026-12-02)
+- Implemented deterministic route experiment independent of learning score: test partial bridge, stop at first missing deck cell or bank obstruction, highlight and explain, edit and continue, reset if prior support removed. Any continuous deck can cross; exact three-beam objective remains. Tests and game quality ledger updated. No physics or pushing claims, no new dependencies or publication.
+- Prior 4cfc521 EDX green, unified running; Admissions failed on missing verify-r06-admissions-commercial.mjs (parallel development reconciliation required). Latest CI pending, no merge/deployment or formal phase acceptance.

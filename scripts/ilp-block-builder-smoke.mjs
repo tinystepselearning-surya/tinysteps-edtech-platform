@@ -43,7 +43,15 @@ try{
     const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
     await press('Need a hint?');await feedback.getByText('A beam covers two spaces. How many beams cover six spaces?',{exact:true}).waitFor();
     await press('Next hint');await feedback.getByText('Look at the purple outlines on the board.',{exact:true}).waitFor();
-    await tapCell(2.5,3.5);await tapCell(4.5,3.5);await tapCell(6.5,3.5);
+    await press('Test drive');await feedback.getByText('The rover stopped at a gap. Add a piece across the missing space, then continue.',{exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
+    const stopped=Number(await canvas.getAttribute('data-rover-x'));assert.ok(stopped<2);
+    await tapCell(2.5,3.5);await press('Continue drive');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
+    const next=Number(await canvas.getAttribute('data-rover-x'));assert.ok(next>stopped&&next<4);
+    await tapCell(4.5,3.5);await tapCell(6.5,3.5);
+    await press('Continue drive');await feedback.getByText('The rover reached the other side!',{exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
+    assert.equal(Number(await canvas.getAttribute('data-rover-x')),9.5);
     assert.equal(await feedback.locator('.ilp-checklist .ilp-met').count(),3);
     await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
