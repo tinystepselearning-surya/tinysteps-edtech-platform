@@ -20,7 +20,7 @@ test('single-screen secure form candidate on every canonical entry, held by defa
  for(const path of canonicalEnquiryEntries){
   const html=renderCanonicalEnquiryReview(path);
   assert.match(html,/<dialog [^>]* open>/);assert.match(html,/<header class="academy-enquiry-heading"><div class="academy-enquiry-brand">[^]*?<h2 id="academy-enquiry-title">Online coaching enquiry<\/h2><\/header>/);assert.match(html,/<form id="cf-enquiry-form"/);assert.match(html,/<fieldset disabled>/);
-  assert.match(html,/name="adultName" autocomplete="section-parent name"/);assert.match(html,/name="studentName" autocomplete="section-student name" required/);assert.match(html,/name="mobile" type="tel" inputmode="tel" autocomplete="section-parent tel"/);assert.match(html,/data-enquiry-version="3"/);assert.match(html,/data-enquiry-whatsapp-after hidden/);
+  assert.match(html,/name="adultName" autocomplete="section-parent name"/);assert.match(html,/name="studentName" autocomplete="section-student name" required/);assert.match(html,/name="mobile" type="tel" inputmode="tel" autocomplete="section-parent tel"/);assert.match(html,/data-enquiry-version="3"/);assert.match(html,/<div data-enquiry-whatsapp-slot hidden><\/div>/);assert.doesNotMatch(html,/data-enquiry-whatsapp-after/);
   assert.equal((html.match(/name="programme"/g)||[]).length,6);assert.equal((html.match(/name="level"/g)||[]).length,5);
   assert.match(html,/name="callbackRequested" required/);assert.match(html,/type="submit" disabled>Submit enquiry/);
   assert.ok(html.includes('data-landing-path="'+path+'"'));assert.match(html,/noindex,nofollow/);assert.doesNotMatch(html,/<script|data-enquiry-next|academy-enquiry-progress/);
@@ -28,4 +28,13 @@ test('single-screen secure form candidate on every canonical entry, held by defa
  assert.throws(()=>renderCanonicalEnquiryReview('/online-coaching/'));
 });
 
-test('explicit full-site intake rehearsal uses the same canonical modal and a disabled family form',()=>{for(const path of canonicalEnquiryEntries){const {dialog}=renderCanonicalEnquiry(path,{familyIntakeCandidate:true});assert.match(dialog,/<dialog [^>]*aria-labelledby="academy-enquiry-title"/);assert.doesNotMatch(dialog,/<dialog [^>]*\bopen\b/);assert.equal((dialog.match(/<form id="cf-enquiry-form"/g)||[]).length,1);assert.match(dialog,/data-enquiry-version="3"/);assert.match(dialog,/name="studentName" autocomplete="section-student name" required/);assert.ok(dialog.includes('data-landing-path="'+path+'"'));assert.match(dialog,/<fieldset disabled>/);assert.match(dialog,/type="submit" disabled>Submit enquiry/);assert.match(dialog,/data-enquiry-whatsapp-after hidden/);assert.doesNotMatch(dialog,/data-enquiry-next|academy-enquiry-progress|<script/);assert.doesNotMatch(renderCanonicalEnquiry(path).dialog,/<form\b|name="studentName"/);}});
+test('explicit full-site intake rehearsal uses the same canonical modal and a disabled family form',()=>{for(const path of canonicalEnquiryEntries){const {dialog}=renderCanonicalEnquiry(path,{familyIntakeCandidate:true});assert.match(dialog,/<dialog [^>]*aria-labelledby="academy-enquiry-title"/);assert.doesNotMatch(dialog,/<dialog [^>]*\bopen\b/);assert.equal((dialog.match(/<form id="cf-enquiry-form"/g)||[]).length,1);assert.match(dialog,/data-enquiry-version="3"/);assert.match(dialog,/name="studentName" autocomplete="section-student name" required/);assert.ok(dialog.includes('data-landing-path="'+path+'"'));assert.match(dialog,/<fieldset disabled>/);assert.match(dialog,/type="submit" disabled>Submit enquiry/);assert.match(dialog,/<div data-enquiry-whatsapp-slot hidden><\/div>/);assert.doesNotMatch(dialog,/data-enquiry-whatsapp-after/);assert.doesNotMatch(dialog,/data-enquiry-next|academy-enquiry-progress|<script/);assert.doesNotMatch(renderCanonicalEnquiry(path).dialog,/<form\b|name="studentName"/);}});
+
+import {auditPublicLinks} from '../scripts/search-release.mjs';
+test('all seven family intake candidates pass strict static anchor audit without a pre-receipt WhatsApp link',()=>{
+ const origin='https://academy.tinystepslearning.com';
+ const pages=Object.fromEntries(canonicalEnquiryEntries.map(path=>[origin+path,renderCanonicalEnquiry(path,{familyIntakeCandidate:true}).dialog]));
+ assert.deepEqual(auditPublicLinks(pages,[],origin).uncrawlableAnchors,[]);
+ const negative={...pages,[origin+'/']:pages[origin+'/']+'<a hidden>Incomplete link</a>'};
+ assert.equal(auditPublicLinks(negative,[],origin).uncrawlableAnchors.length,1);
+});

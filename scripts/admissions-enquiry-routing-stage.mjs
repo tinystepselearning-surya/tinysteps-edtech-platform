@@ -10,7 +10,7 @@ import {renderCanonicalEnquiryReview,canonicalEnquiryEntries} from '../packages/
 const project='tiny-steps-admissions',region='asia-south1',host='https://admissions.tinystepslearning.com',origin='https://academy.tinystepslearning.com',endpoint=host+'/api/public-enquiry';
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const gcloud=args=>JSON.parse(execFileSync('gcloud',[...args,'--project='+project,'--billing-project='+project,'--format=json'],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000}));
-function disabledProduction(){
+export function disabledProduction(){
  const f=gcloud(['functions','describe','admissionsPublicEnquiry','--gen2','--region='+region]);
  assert.equal(f.name,'projects/'+project+'/locations/'+region+'/functions/admissionsPublicEnquiry');assert.equal(f.state,'ACTIVE');assert.equal(f.serviceConfig.serviceAccountEmail,'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com');
  const env=f.serviceConfig.environmentVariables;assert.equal(env.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED,'false');assert.equal(env.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED,'false');
@@ -25,7 +25,7 @@ export function checkRoutingResponse(response,{status,error=null,allow=false,pre
  if(preflight){assert.match(response.headers.get('access-control-allow-methods')??'',/\bPOST\b/i);assert.match(response.headers.get('access-control-allow-headers')??'',/\bx-firebase-appcheck\b/i);}
  if(error!==null)assert.deepEqual(response.body,{error});
 }
-async function live(){
+export async function verifyDisabledLiveRouting(){
  disabledProduction();
  const checks=[
   {method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-firebase-appcheck'},status:204,allow:true,preflight:true},
@@ -39,9 +39,15 @@ async function live(){
  }
  const alias=await fetch(endpoint+'/',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});
  assert.equal(alias.status,404,'Unexpected slash alias behavior; stop, do not enable intake');
- const near=await fetch(endpoint+'-other',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(near.status,404,'Unexpected neighbouring route');
+ assert.equal(alias.redirected,false);assert.equal(alias.headers.get('location'),null);assert.equal(alias.headers.get('access-control-allow-origin'),null);
+ console.log('Trailing slash 404 verified');
+ const near=await fetch(endpoint+'-other',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(near.status,404,'Unexpected neighbouring route');assert.equal(near.redirected,false);assert.equal(near.headers.get('location'),null);assert.equal(near.headers.get('access-control-allow-origin'),null);
+ console.log('Neighbouring path 404 verified');
+ const query=await fetch(endpoint+'?routingProbe=1',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});
+ checkRoutingResponse({status:query.status,headers:query.headers,redirected:query.redirected,body:await query.json()},{status:404,error:'PATH_DENIED'});
+ console.log('Query-bearing target 404 verified');
  disabledProduction();
- console.log(JSON.stringify({mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0,providerCspVerified:false,trustedIngressVerified:false}));
+ const evidence={mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,queryTargetDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0,providerCspVerified:false,trustedIngressVerified:false};console.log(JSON.stringify(evidence));return evidence;
 }
 function stage(){
  const dir='release-evidence/admissions-hosting-release',a='release-evidence/academy-unified-public',admissions=json('firebase.admissions-multibrand-public.json'),academy=json(a+'/firebase.unified-public.json');
@@ -61,5 +67,5 @@ function stage(){
  console.log(JSON.stringify({mode:result.mode,sourceHead:head,config,academyReviewDirectory:out,academyForms:canonicalEnquiryEntries.length,publicIntakeEnabled:false,productionAuthorized:false,deployAuthorized:false,staticCollisionCheck:true,formBindingEnabled:false}));
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- try{if(process.argv.length!==3)throw Error('Specify --stage or --verify-disabled-live');if(process.argv[2]==='--stage')stage();else if(process.argv[2]==='--verify-disabled-live'){if(process.env.CI||process.env.GITHUB_ACTIONS)throw Error('Owner workstation only');await live();}else throw Error('Unknown mode');}catch(e){console.error('Routing stage stopped:',e.message);process.exitCode=1;}
+ try{if(process.argv.length!==3)throw Error('Specify --stage or --verify-disabled-live');if(process.argv[2]==='--stage')stage();else if(process.argv[2]==='--verify-disabled-live'){if(process.env.CI||process.env.GITHUB_ACTIONS)throw Error('Owner workstation only');await verifyDisabledLiveRouting();}else throw Error('Unknown mode');}catch(e){console.error('Routing stage stopped:',e.message);process.exitCode=1;}
 }
