@@ -6,6 +6,7 @@ import {resolve} from 'node:path';
 import {releaseCandidate} from './admissions-dal05-workflow.mjs';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
 import {usableFact} from './admissions-dal04-authorities.mjs';
+import {checkedLeadershipProfile,checkedLeadershipMedia} from './admissions-dal09-leadership.mjs';
 export const origin='https://admissions.tinystepslearning.com';
 export const hub='/sri-raama/insights/';
 const profileRoot='/sri-raama/leadership/';
@@ -23,10 +24,11 @@ function render({path,title,description,graph,body,crumbItems,type='website'}){
  const url=origin+path;
  return '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+type+'"><script type="application/ld+json">'+json(graph)+'</script><link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="wrap"><nav aria-label="Editorial navigation">'+link('/sri-raama/','Sri Raama')+' · '+link(hub,'Academic Insights')+'</nav></header><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol>'+crumbItems.map(([u,n],i)=>'<li>'+(i===crumbItems.length-1?'<span aria-current="page">'+esc(n)+'</span>':link(u,n))+'</li>').join('')+'</ol></nav><main id="content" class="wrap content"'+(type==='article'?' data-dal-article="'+esc(path)+'"':'')+'><h1>'+esc(title)+'</h1>'+body+'</main><footer class="wrap">'+link('/sri-raama/','Sri Raama Educational Institutions')+'</footer></body></html>';
 }
-export function planEditorialCandidate(records,{asOf}={}){
+export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leadershipMedia=[]}={}){
  assert.ok(Array.isArray(records),'Records required');
  assert.ok(typeof asOf==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&!Number.isNaN(Date.parse(asOf))&&new Date(asOf).toISOString().slice(0,10)===asOf,'Valid release date required');
- if(!records.length)return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[]};
+ assert.ok(Array.isArray(leadershipProfiles)&&Array.isArray(leadershipMedia),'Invalid leadership registry');
+ if(!records.length){assert.ok(!leadershipProfiles.length&&!leadershipMedia.length,'Leadership candidates require an approved author article');return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[],measurementCatalogue:[]};}
  const paths=new Set(),authors=new Map(),topics=new Map(),articles=[];
  for(const r of records){
   const release=releaseCandidate(r,asOf);
@@ -44,6 +46,20 @@ export function planEditorialCandidate(records,{asOf}={}){
   const facts=r.examScope.mode==='year-specific'?r.examScope.factIds.map(id=>{const f=usableFact(id,{year:r.examScope.year,asOf});assert.ok(f,'Expired exam fact');return f;}):[];
   articles.push({path,authorPath,a,author,e,m,facts,reviewedAt:r.review.date});
  }
+ const profileRecords=new Map(),mediaRecords=new Map();
+ for(const c of leadershipProfiles){
+  const path=profileRoot+c?.record?.slug+'/',author=authors.get(path);
+  assert.ok(author&&!profileRecords.has(path),'Unknown or duplicate profile author');
+  profileRecords.set(path,{candidate:c,profile:checkedLeadershipProfile(c,author,asOf)});
+ }
+ for(const c of leadershipMedia){
+  const path=[...authors.keys()].find(p=>authors.get(p).id===c?.record?.authorId),entry=profileRecords.get(path);
+  assert.ok(entry,'Approved leadership profile required for media');
+  const media=checkedLeadershipMedia(c,entry.candidate,authors.get(path),asOf);
+  const mediaPath=path+'media/'+media.slug+'/';
+  assert.ok(!mediaRecords.has(mediaPath),'Duplicate media route');
+  mediaRecords.set(mediaPath,{path:mediaPath,authorPath:path,media});
+ }
  const pages=[];
  function add(x){assert.ok(!pages.some(y=>y.path===x.path),'Duplicate route');pages.push({...x,html:render(x)});}
  const cards=rows=>'<ul>'+rows.map(({path,title})=>'<li>'+link(path,title)+'</li>').join('')+'</ul>';
@@ -55,8 +71,15 @@ export function planEditorialCandidate(records,{asOf}={}){
  }
  for(const [path,author] of authors){
   const title=author.name+' — Academic leadership',description=author.designation+' · '+author.name,crumbItems=[...rootCrumbs,[path,author.name]];
-  const graph=articles.find(x=>x.authorPath===path).m.authorProfileSchema;
-  add({path,title,description,graph:{'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':origin+path+'#page',url:origin+path,mainEntity:graph.mainEntity},crumbs(path,crumbItems),institution]},crumbItems,body:p(author.designation)+p(author.bio)+'<h2>Academic articles</h2>'+cards(articles.filter(x=>x.authorPath===path).map(x=>({path:x.path,title:x.a.title})))});
+  const graph=structuredClone(articles.find(x=>x.authorPath===path).m.authorProfileSchema);
+  const extension=profileRecords.get(path)?.profile;
+  if(extension){if(extension.areas.length)graph.mainEntity.knowsAbout=extension.areas;if(extension.socialProfiles.length)graph.mainEntity.sameAs=extension.socialProfiles.map(x=>x.url);}
+  add({path,title,description,graph:{'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':origin+path+'#page',url:origin+path,mainEntity:graph.mainEntity},crumbs(path,crumbItems),institution]},crumbItems,body:p(author.designation)+p(author.bio)+(extension?'<h2>Academic interests</h2><ul>'+extension.areas.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><h2>Institutional references</h2>'+extension.references.map(r=>'<p>'+link(r.url,r.url)+' · Checked '+esc(r.checkedOn)+'</p>').join('')+(extension.socialProfiles.length?'<h2>Professional profiles</h2>'+extension.socialProfiles.map(r=>'<p>'+link(r.url,r.url)+'</p>').join(''):''):'')+'<h2>Academic articles</h2>'+cards(articles.filter(x=>x.authorPath===path).map(x=>({path:x.path,title:x.a.title})))+(Array.from(mediaRecords.values()).some(x=>x.authorPath===path)?'<h2>Interviews, videos and seminars</h2>'+cards(Array.from(mediaRecords.values()).filter(x=>x.authorPath===path).map(x=>({path:x.path,title:x.media.title}))):'')});
+ }
+ for(const {path,authorPath,media} of mediaRecords.values()){
+  const author=authors.get(authorPath),personId=origin+authorPath+'#person',crumbItems=[...rootCrumbs,[authorPath,author.name],[path,media.title]];
+  const graph=generic(path,media.title,media.summary,'WebPage',crumbItems,[{'@type':'CreativeWork','@id':origin+path+'#transcript',name:media.title,description:media.summary,contributor:{'@id':personId},inLanguage:'en-IN',citation:media.references.map(r=>r.url)},{'@type':'Person','@id':personId,name:author.name,url:origin+authorPath}]);
+  add({path,title:media.title,description:media.summary,graph,crumbItems,body:p(media.kind+' · Recorded '+media.recordedOn)+'<p>Academic contributor: '+link(authorPath,author.name)+'</p>'+p(media.summary)+(media.recording?'<p>'+link(media.recording.url,'Open approved recording')+'</p>':'')+'<h2>Transcript</h2>'+media.transcript.map(s=>'<p><strong>'+esc(s.speaker)+':</strong> '+esc(s.text)+'</p>').join('')+'<h2>Evidence references</h2>'+media.references.map(r=>'<p>'+link(r.url,r.url)+' · Checked '+esc(r.checkedOn)+'</p>').join('')});
  }
  for(const {path,authorPath,a,author,e,m,facts,reviewedAt} of articles){
   const crumbItems=[...rootCrumbs,[hub+a.topic+'/',titles[a.topic]],[path,a.title]];
