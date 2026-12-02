@@ -14,7 +14,8 @@ function integer(n:number,min:number,max:number,label:string){bound(n,min,max,la
 export function diffusion(left:number,right:number,permeable:boolean,steps:number){
  integer(left,0,12,'Left particles');integer(right,0,12,'Right particles');integer(steps,0,12,'Steps');
  const net=permeable?Math.sign(left-right)*Math.min(steps,Math.floor(Math.abs(left-right)/2)):0;
- return {left:left-net,right:right+net,total:left+right,net,direction:!permeable?'Blocked':left===right?'No net movement':left>right?'Left to right':'Right to left'};
+ const remaining=left-right-2*net;
+ return {left:left-net,right:right+net,total:left+right,net,direction:!permeable?'Blocked':Math.abs(remaining)<=1?'No net movement':remaining>0?'Left to right':'Right to left'};
 }
 export const mitosisStages=[
  {name:'G1',cells:1,chromosomes:4,chromatids:4,description:'Before DNA replication: four unreplicated chromosomes.'},
