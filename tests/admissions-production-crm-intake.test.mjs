@@ -41,7 +41,7 @@ async function fixture(){
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
- const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source']});
+ const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads']});
  const pending=await service.inspect('valid',f.input);assert.equal(pending.deliveryState,'pending');assert.equal(pending.lead,null);assert.equal(pending.programme,'neet-ug');assert.equal(Object.hasOwn(pending,'mobile'),false);
  const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
  const delivered=await service.inspect('valid',f.input);assert.equal(delivered.deliveryState,'delivered');assert.equal(delivered.lead.leadId,first.leadId);
@@ -63,6 +63,8 @@ test('production intake fails closed before writes for missing authority, policy
  await assert.rejects(()=>f.service({registryCommit:'b'.repeat(40)}).context('valid',{}));
  await assert.rejects(()=>s.context('invalid',{}));
  await assert.rejects(()=>s.inspect('invalid',f.input));
+ await assert.rejects(()=>s.listLeads('invalid',{expectedBindingRevision:1,status:'received',limit:10,after:null}));
+ await assert.rejects(()=>s.listLeads('valid',{expectedBindingRevision:1,status:'received',limit:11,after:null}));
  await assert.rejects(()=>s.deliver('invalid',f.input));
  await assert.rejects(()=>s.deliver('valid',{...f.input,organisationId:randomUUID()}));
  await assert.rejects(()=>s.deliver('valid',{...f.input,expectedBindingRevision:2}));
