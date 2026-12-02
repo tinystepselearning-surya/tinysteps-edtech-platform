@@ -129,7 +129,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   // fictional binding/authority only. Remove all exact test-owned paths afterwards.
   await submit(request(ids[2],'neet-ug'),client);
   await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
-  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
@@ -150,7 +150,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   ['organisations/'+otherOrganisationId,{organisationId:otherOrganisationId,tenantId:scope.tenantId,status:'active'}],
   ['programmes/'+programmeId,{programmeId,ownerTenantId:scope.tenantId,status:'active'}]
  ];
- const ids=Array.from({length:12},()=>randomUUID()),cleanup=[],qualificationRequestId=randomUUID(),caseRequestId=randomUUID(),assignmentRequestId=randomUUID();
+ const ids=Array.from({length:12},()=>randomUUID()),cleanup=[],qualificationRequestId=randomUUID(),caseRequestId=randomUUID(),workflowRequestId=randomUUID(),closeRequestId=randomUUID();
  let allocated=0,active=true;
  const sourceRef=db.doc(collection+'/'+sourceRequestId);
  const create=async(path,value)=>{await db.doc(path).create(value);cleanup.push(path);};
@@ -181,24 +181,24 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal((await service.listLeads('fictional-test-authority',pageInput)).records.length,0);
   const qualified=await service.listLeads('fictional-test-authority',{...pageInput,status:'qualified'});assert.equal(qualified.records.length,1);assert.equal(qualified.records[0].leadId,a.leadId);
   await assert.rejects(()=>service.qualify('fictional-test-authority',{...qualification,decision:'closed',reason:'not-proceeding'}));
-  const courseId=randomUUID(),offeringId=randomUUID(),cycleId=randomUUID(),counsellorId=randomUUID(),roleAssignmentId=randomUUID(),organisationMembershipId=randomUUID(),tenantMembershipId=randomUUID(),time=Date.now();
+  const courseId=randomUUID(),offeringId=randomUUID(),cycleId=randomUUID(),time=Date.now();
   await create('courses/'+courseId,{courseId,ownerTenantId:scope.tenantId,status:'active'});
   await create('deliveryOfferings/'+offeringId,{deliveryOfferingId:offeringId,courseId,tenantId:scope.tenantId,organisationId:scope.organisationId,campusId:null,deliveryChannel:'online',status:'active'});
-  await create('people/'+counsellorId,{personId:counsellorId,kind:'adult',status:'active'});
-  await create('roleAssignments/'+roleAssignmentId,{roleAssignmentId,personId:counsellorId,role:'academy-counsellor',scopeType:'organisation',scopeId:scope.organisationId,status:'active'});
-  const member={personId:counsellorId,status:'active',effectiveStartAt:new Date(time-1000),effectiveEndAt:null};
-  await create('organisationMemberships/'+organisationMembershipId,{...member,organisationMembershipId,organisationId:scope.organisationId});
-  await create('tenantMemberships/'+tenantMembershipId,{...member,tenantMembershipId,tenantId:scope.tenantId});
-  await db.doc(bindingPath).update({'value.casePolicy':{openApproved:true,assignmentApproved:true,offerings:{'neet-ug':{programmeId,courseId,offeringId,cycleId,startsAt:new Date(time-1000).toISOString(),endsAt:new Date(time+86400000).toISOString()}},counsellors:{[counsellorId]:{roleAssignmentId,organisationMembershipId,tenantMembershipId}}}});
+  await db.doc(bindingPath).update({'value.casePolicy':{openApproved:true,offerings:{'neet-ug':{programmeId,courseId,offeringId,cycleId,startsAt:new Date(time-1000).toISOString(),endsAt:new Date(time+86400000).toISOString()}}}});
   const opening={requestId:caseRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedRevision:2,offeringId,cycleId};
   const [ca,cb]=await Promise.all([service.openCase('fictional-test-authority',opening),service.openCase('fictional-test-authority',opening)]);
   assert.equal([ca,cb].filter(x=>!x.replayed).length,1);assert.deepEqual({...ca,replayed:false},{...cb,replayed:false});
-  const allocation={requestId:assignmentRequestId,admissionCaseId:ca.admissionCaseId,expectedBindingRevision:1,expectedRevision:1,counsellorId};
-  const [aa,ab]=await Promise.all([service.assignCase('fictional-test-authority',allocation),service.assignCase('fictional-test-authority',allocation)]);
-  assert.equal([aa,ab].filter(x=>!x.replayed).length,1);assert.deepEqual({...aa,replayed:false},{...ab,replayed:false});
-  assert.equal((await service.getCase('fictional-test-authority',{admissionCaseId:ca.admissionCaseId,expectedBindingRevision:1})).counsellorId,counsellorId);
+  assert.equal(ca.managedBy,'admin');
+  const move={requestId:workflowRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(time+3600000).toISOString(),closureReason:null};
+  const [wa,wb]=await Promise.all([service.updateWorkflow('fictional-test-authority',move),service.updateWorkflow('fictional-test-authority',move)]);
+  assert.equal([wa,wb].filter(x=>!x.replayed).length,1);assert.deepEqual({...wa,replayed:false},{...wb,replayed:false});
+  const detail=await service.getCase('fictional-test-authority',{admissionCaseId:ca.admissionCaseId,expectedBindingRevision:1});
+  assert.equal(detail.workflow.bucket,'follow-up');assert.equal(detail.workflow.nextFollowUpAt,move.nextFollowUpAt);
+  const close={...move,requestId:closeRequestId,expectedWorkflowRevision:1,bucket:'closed',nextFollowUpAt:null,closureReason:'not-interested'};
+  await service.updateWorkflow('fictional-test-authority',close);
+  assert.equal((await service.getLead('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1})).workflow.bucket,'closed');
+  assert.equal((await service.updateWorkflow('fictional-test-authority',move)).replayed,true);
   assert.equal((await db.collection('admissionCases').where('leadId','==',a.leadId).get()).size,1);
-  await db.doc('roleAssignments/'+roleAssignmentId).update({status:'inactive'});await assert.rejects(()=>service.assignCase('fictional-test-authority',allocation));
   active=false;await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));await assert.rejects(()=>service.deliver('fictional-test-authority',input));await assert.rejects(()=>service.listLeads('fictional-test-authority',pageInput));active=true;
   await db.doc(bindingPath).update({'value.scope.organisationId':otherOrganisationId});
   await assert.rejects(()=>service.deliver('fictional-test-authority',input));
@@ -214,10 +214,11 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
    if(ids.includes(linked)){
     const caseRef=db.doc('admissionCases/'+linked),c=(await caseRef.get()).data();
     if(c?.leadId===d.leadId&&c.openEvidence?.requestId===caseRequestId){
-     for(const id of [caseRequestId,assignmentRequestId]){const ref=db.doc('auditLogs/'+id),v=(await ref.get()).data();if(v?.auditEventId===id&&v.entityReference===linked&&v.actorPersonId===principal.personId)await ref.delete();}
+     for(const id of [caseRequestId]){const ref=db.doc('auditLogs/'+id),v=(await ref.get()).data();if(v?.auditEventId===id&&v.entityReference===linked&&v.actorPersonId===principal.personId)await ref.delete();}
      await caseRef.delete();
     }
    }
+   for(const id of [workflowRequestId,closeRequestId]){const ref=db.doc('auditLogs/'+id),v=(await ref.get()).data();if(v?.auditEventId===id&&v.entityReference===d.leadId&&v.actorPersonId===principal.personId)await ref.delete();}
    const auditRef=db.doc('auditLogs/'+qualificationRequestId),audit=(await auditRef.get()).data();
    if(audit?.auditEventId===qualificationRequestId&&audit.entityReference===d.leadId&&audit.actorPersonId===principal.personId)await auditRef.delete();
    await db.doc('leads/'+d.leadId+'/inquiries/'+d.inquiryId).delete();

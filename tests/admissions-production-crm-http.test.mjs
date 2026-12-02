@@ -18,7 +18,8 @@ function fixture(){
   async context(t,v){await auth.verifySessionCookie(t,true);assert.deepEqual(v,{});return context;},
   async openCase(t,v){await auth.verifySessionCookie(t,true);return {status:'opened',leadId:v.leadId};},
   async getCase(t,v){await auth.verifySessionCookie(t,true);return {status:'opened',admissionCaseId:v.admissionCaseId};},
-  async assignCase(t,v){await auth.verifySessionCookie(t,true);return {status:'assigned',admissionCaseId:v.admissionCaseId};},
+  async getLead(t,v){await auth.verifySessionCookie(t,true);return {leadId:v.leadId,workflow:{bucket:'new',revision:0}};},
+  async updateWorkflow(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,bucket:v.bucket,revision:1};},
   async qualify(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,status:'qualified',revision:2};},
   async listLeads(t,v){await auth.verifySessionCookie(t,true);return {records:[],status:v.status,pageOnly:true};},
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
@@ -49,13 +50,15 @@ test('production session uses fresh verified Firebase identity, secure forwarded
  const qualified=await call(f.handler,'qualify-online-lead',{leadId:'fictional'},{headers});assert.equal(qualified.status,200);assert.equal(qualified.body.status,'qualified');
  const opened=await call(f.handler,'open-online-case',{leadId:'fictional'},{headers});assert.equal(opened.status,200);assert.equal(opened.body.status,'opened');
  const detail=await call(f.handler,'get-online-case',{admissionCaseId:'fictional'},{headers});assert.equal(detail.status,200);
- const assigned=await call(f.handler,'assign-online-case',{admissionCaseId:'fictional'},{headers});assert.equal(assigned.status,200);assert.equal(assigned.body.status,'assigned');
+ const detailLead=await call(f.handler,'get-online-lead',{leadId:'fictional'},{headers});assert.equal(detailLead.status,200);assert.equal(detailLead.body.workflow.bucket,'new');
+ const moved=await call(f.handler,'update-online-lead-workflow',{leadId:'fictional',bucket:'contacted'},{headers});assert.equal(moved.status,200);assert.equal(moved.body.bucket,'contacted');
+ assert.equal((await call(f.handler,'assign-online-case',{admissionCaseId:'fictional'},{headers})).status,404);
  const logout=await call(f.handler,'logout',{}, {headers});assert.equal(logout.status,200);assert.equal(logout.body.allAdmissionsSessionsRevoked,true);assert.match(logout.headers['Set-Cookie'],/Max-Age=0$/);
  assert.equal((await call(f.handler,'session',{}, {headers})).status,401);assert.equal(f.state().revoked,true);
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,10);
+ assert.equal(productionCrmRoutes.length,11);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
@@ -77,6 +80,7 @@ test('unconfirmed write outcome is not represented as a definitive failure',asyn
  assert.equal(result.status,503);assert.deepEqual(result.body,{error:'DELIVERY_OUTCOME_UNCONFIRMED'});
  const q=await call(f.handler,'qualify-online-lead',{},{headers:{cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf}});assert.equal(q.status,503);assert.deepEqual(q.body,{error:'QUALIFICATION_OUTCOME_UNCONFIRMED'});
  assert.equal((await call(f.handler,'qualify-online-lead',{},{headers:{cookie:'__session='+sessionCookie}})).status,403);
+ const workflow=await call(f.handler,'update-online-lead-workflow',{},{headers:{cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf}});assert.equal(workflow.status,503);assert.equal(workflow.body.error,'WORKFLOW_OUTCOME_UNCONFIRMED');
 });
 test('runtime is unavailable without exact production environment and approvals',async()=>{
  const env={GCLOUD_PROJECT:project,ADMISSIONS_CRM_ENABLED:'true',ADMISSIONS_CRM_RUNTIME_VERIFIED:'true',ADMISSIONS_CRM_BINDING_VERIFIED:'true',ADMISSIONS_CRM_PRIVACY_APPROVED:'true',ADMISSIONS_CRM_RETENTION_VERIFIED:'true',ADMISSIONS_CRM_APPROVED_REGISTRY_COMMIT:'a'.repeat(40)};

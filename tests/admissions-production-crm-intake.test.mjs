@@ -41,7 +41,7 @@ async function fixture(){
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
- const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads']});
+ const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow']});
  const pending=await service.inspect('valid',f.input);assert.equal(pending.deliveryState,'pending');assert.equal(pending.lead,null);assert.equal(pending.programme,'neet-ug');assert.equal(Object.hasOwn(pending,'mobile'),false);
  const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
  const delivered=await service.inspect('valid',f.input);assert.equal(delivered.deliveryState,'delivered');assert.equal(delivered.lead.leadId,first.leadId);
@@ -128,40 +128,56 @@ test('closure, withdrawn callback, expired source and write failure fail closed 
  assert.equal(g.rows.get('leads/'+otherLead.leadId).status,'received');assert.equal(g.rows.has('auditLogs/'+failed.requestId),false);
 });
 
-test('online case opening and initial counsellor allocation preserve scoped evidence and exact retry',async()=>{
- const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input),v=f.rows.get(bindingPath).value;
- v.qualificationApproved=true;
+test('administrator opens cases without counsellor roles or allocation',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input);
+ f.rows.get(bindingPath).value.qualificationApproved=true;
  const q=await svc.qualify('valid',{requestId:randomUUID(),leadId:lead.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'});
- const offeringId=randomUUID(),courseId=randomUUID(),cycleId=randomUUID(),counsellorId=randomUUID(),roleAssignmentId=randomUUID(),organisationMembershipId=randomUUID(),tenantMembershipId=randomUUID();
+ const offeringId=randomUUID(),courseId=randomUUID(),cycleId=randomUUID();
  const open={requestId:randomUUID(),leadId:lead.leadId,expectedBindingRevision:1,expectedRevision:q.revision,offeringId,cycleId};
  await assert.rejects(()=>svc.openCase('valid',open));
- f.rows.get(bindingPath).value.casePolicy={openApproved:true,assignmentApproved:false,offerings:{'neet-ug':{programmeId:f.programmeId,courseId,offeringId,cycleId,startsAt:new Date(f.now-1000).toISOString(),endsAt:new Date(f.now+86400000).toISOString()}},counsellors:{[counsellorId]:{roleAssignmentId,organisationMembershipId,tenantMembershipId}}};
+ f.rows.get(bindingPath).value.casePolicy={openApproved:true,offerings:{'neet-ug':{programmeId:f.programmeId,courseId,offeringId,cycleId,startsAt:new Date(f.now-1000).toISOString(),endsAt:new Date(f.now+86400000).toISOString()}}};
  f.rows.set('courses/'+courseId,{courseId,ownerTenantId:f.scope.tenantId,status:'active'});
  f.rows.set('deliveryOfferings/'+offeringId,{deliveryOfferingId:offeringId,courseId,tenantId:f.scope.tenantId,organisationId:f.scope.organisationId,campusId:null,deliveryChannel:'online',status:'active'});
  await assert.rejects(()=>svc.openCase('valid',{...open,cycleId:randomUUID()}));
  await assert.rejects(()=>svc.openCase('valid',{...open,expectedRevision:1}));
  const [a,b]=await Promise.all([svc.openCase('valid',open),svc.openCase('valid',open)]);
  assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.deepEqual({...b,replayed:false},a);
- assert.equal(a.status,'opened');assert.equal(a.admissionConfirmed,false);
+ assert.equal(a.status,'opened');assert.equal(a.managedBy,'admin');assert.equal(a.admissionConfirmed,false);
  assert.equal(f.rows.get('leads/'+lead.leadId).admissionCaseId,a.admissionCaseId);
+ assert.equal(f.rows.get('admissionCases/'+a.admissionCaseId).assignedPersonId,null);
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('roleAssignments/')).length,0);
+ assert.equal((await svc.context('valid',{})).operations.includes('assign-online-case'),false);
  await assert.rejects(()=>svc.openCase('valid',{...open,requestId:randomUUID()}));
- const assign={requestId:randomUUID(),admissionCaseId:a.admissionCaseId,expectedBindingRevision:1,expectedRevision:1,counsellorId};
- await assert.rejects(()=>svc.assignCase('valid',assign));
- f.rows.get(bindingPath).value.casePolicy.assignmentApproved=true;
- f.rows.set('people/'+counsellorId,{personId:counsellorId,kind:'adult',status:'active'});
- f.rows.set('roleAssignments/'+roleAssignmentId,{roleAssignmentId,personId:counsellorId,role:'academy-counsellor',scopeType:'organisation',scopeId:f.scope.organisationId,status:'inactive'});
- const membership={personId:counsellorId,status:'active',effectiveStartAt:new Date(f.now-1000),effectiveEndAt:null};
- f.rows.set('organisationMemberships/'+organisationMembershipId,{...membership,organisationMembershipId,organisationId:f.scope.organisationId});
- f.rows.set('tenantMemberships/'+tenantMembershipId,{...membership,tenantMembershipId,tenantId:f.scope.tenantId});
- await assert.rejects(()=>svc.assignCase('valid',assign));f.rows.get('roleAssignments/'+roleAssignmentId).status='active';
- const [x,y]=await Promise.all([svc.assignCase('valid',assign),svc.assignCase('valid',assign)]);
- assert.equal(x.replayed,false);assert.equal(y.replayed,true);assert.deepEqual({...y,replayed:false},x);
- assert.equal(x.status,'assigned');assert.equal(x.revision,2);assert.equal(x.counsellorId,counsellorId);assert.equal(x.enrollmentConfirmed,false);
- assert.equal((await svc.getCase('valid',{admissionCaseId:a.admissionCaseId,expectedBindingRevision:1})).status,'assigned');
+ const update={requestId:randomUUID(),leadId:lead.leadId,expectedBindingRevision:1,expectedWorkflowRevision:0,bucket:'interested',nextFollowUpAt:null,closureReason:null};
+ await svc.updateWorkflow('valid',update);
+ assert.equal((await svc.getCase('valid',{admissionCaseId:a.admissionCaseId,expectedBindingRevision:1})).workflow.bucket,'interested');
  assert.deepEqual(await svc.openCase('valid',open),{...a,replayed:true});
- await assert.rejects(()=>svc.assignCase('valid',{...assign,requestId:randomUUID()}));
- f.rows.get('roleAssignments/'+roleAssignmentId).status='inactive';await assert.rejects(()=>svc.assignCase('valid',assign));
  f.rows.get(f.grantPath).status='inactive';await assert.rejects(()=>svc.getCase('valid',{admissionCaseId:a.admissionCaseId,expectedBindingRevision:1}));
  assert.equal([...f.rows.keys()].filter(k=>k.startsWith('admissionCases/')).length,1);
- assert.equal([...f.rows.keys()].filter(k=>k.startsWith('auditLogs/')).length,3);
+});
+test('administrator manages received leads directly, with audited status, scheduled follow-up, exact retry and closure',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input),base={leadId:lead.leadId,expectedBindingRevision:1};
+ const detail=await svc.getLead('valid',base);assert.deepEqual(detail.workflow,{bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null});
+ const contact={...base,requestId:randomUUID(),expectedWorkflowRevision:0,bucket:'contacted',nextFollowUpAt:null,closureReason:null};
+ await assert.rejects(()=>svc.updateWorkflow('invalid',contact));
+ const [a,b]=await Promise.all([svc.updateWorkflow('valid',contact),svc.updateWorkflow('valid',contact)]);
+ assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.deepEqual({...b,replayed:false},a);
+ const follow={...contact,requestId:randomUUID(),expectedWorkflowRevision:1,bucket:'follow-up',nextFollowUpAt:new Date(f.now+3600000).toISOString()};
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...follow,nextFollowUpAt:new Date(f.now-1000).toISOString()}));
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...follow,nextFollowUpAt:new Date(f.now+30*86400000).toISOString()}));
+ const scheduled=await svc.updateWorkflow('valid',follow);assert.equal(scheduled.revision,2);
+ const revised={...follow,requestId:randomUUID(),expectedWorkflowRevision:2,nextFollowUpAt:new Date(f.now+7200000).toISOString()};
+ await svc.updateWorkflow('valid',revised);
+ assert.deepEqual(await svc.updateWorkflow('valid',contact),{...a,replayed:true});
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...contact,bucket:'interested'}));
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...revised,requestId:randomUUID(),expectedWorkflowRevision:2}));
+ const closed={...contact,requestId:randomUUID(),expectedWorkflowRevision:3,bucket:'closed',closureReason:'not-interested'};
+ const result=await svc.updateWorkflow('valid',closed);assert.equal(result.revision,4);
+ const final=await svc.getLead('valid',base);assert.equal(final.status,'received');assert.equal(final.revision,1);assert.equal(final.workflow.bucket,'closed');assert.equal(final.workflow.nextFollowUpAt,null);
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...contact,requestId:randomUUID(),expectedWorkflowRevision:4}));
+ f.rows.get(bindingPath).value.qualificationApproved=true;
+ await assert.rejects(()=>svc.qualify('valid',{...base,requestId:randomUUID(),expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'}));
+ f.rows.get(f.sourcePath).consent.callbackRequested=false;await assert.rejects(()=>svc.getLead('valid',base));await assert.rejects(()=>svc.updateWorkflow('valid',closed));
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('auditLogs/')).length,4);
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('admissionCases/')||k.startsWith('roleAssignments/')).length,0);
 });
