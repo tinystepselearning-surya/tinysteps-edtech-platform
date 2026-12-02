@@ -42,7 +42,7 @@ export function planEditorialCandidate(records,{asOf}={}){
   else authors.set(authorPath,author);
   const entries=topics.get(a.topic)||[];entries.push({path,title:a.title});topics.set(a.topic,entries);
   const facts=r.examScope.mode==='year-specific'?r.examScope.factIds.map(id=>{const f=usableFact(id,{year:r.examScope.year,asOf});assert.ok(f,'Expired exam fact');return f;}):[];
-  articles.push({path,authorPath,a,author,e,m,facts});
+  articles.push({path,authorPath,a,author,e,m,facts,reviewedAt:r.review.date});
  }
  const pages=[];
  function add(x){assert.ok(!pages.some(y=>y.path===x.path),'Duplicate route');pages.push({...x,html:render(x)});}
@@ -58,14 +58,14 @@ export function planEditorialCandidate(records,{asOf}={}){
   const graph=articles.find(x=>x.authorPath===path).m.authorProfileSchema;
   add({path,title,description,graph:{'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':origin+path+'#page',url:origin+path,mainEntity:graph.mainEntity},crumbs(path,crumbItems),institution]},crumbItems,body:p(author.designation)+p(author.bio)+'<h2>Academic articles</h2>'+cards(articles.filter(x=>x.authorPath===path).map(x=>({path:x.path,title:x.a.title})))});
  }
- for(const {path,authorPath,a,author,e,m,facts} of articles){
+ for(const {path,authorPath,a,author,e,m,facts,reviewedAt} of articles){
   const crumbItems=[...rootCrumbs,[hub+a.topic+'/',titles[a.topic]],[path,a.title]];
   const graph=structuredClone(m.schema);graph['@graph']=graph['@graph'].filter(x=>x['@type']!=='BreadcrumbList');graph['@graph'].push(crumbs(path,crumbItems),institution);
   const article=graph['@graph'].find(x=>x['@type']==='BlogPosting');article.publisher={'@id':institution['@id']};article.citation=[...new Set([...article.citation,...facts.map(f=>f.sourceUrl)])];
   const refs='<ul>'+e.sourceIds.map(id=>{const s=sources[id];return '<li>'+link(s.url,s.title)+p(s.publisher+' · '+s.year+' · source checked '+s.checkedOn)+p(s.finding)+'</li>';}).join('')+'</ul>';
   const factBlock=facts.length?'<h2>Official examination evidence</h2>'+facts.map(f=>p(f.statement)+'<p>'+link(f.sourceUrl,f.sourceTitle)+'</p>'+p('Exam year '+f.year+' · verified '+f.verifiedAt+' · recheck by '+f.recheckBy)).join(''):'';
   const questions=Array.isArray(e.questions)?e.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'';
-  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')});
+  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(reviewedAt)+' · Publication date '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')});
  }
  const known=new Set(pages.map(x=>x.path));
  for(const x of pages){
