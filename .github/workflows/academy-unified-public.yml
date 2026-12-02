@@ -34,6 +34,8 @@ jobs:
       - run: node --test tests/search-release.test.mjs tests/academy-public-indexing.test.mjs
       - name: Validate final Academy search artifact
         run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
+      - name: Review analytics against final Academy artifact (no activation)
+        run: node scripts/ga01-release-review.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-release-review.json
       - run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
@@ -54,6 +56,7 @@ jobs:
             release-evidence/academy-unified-public/manifest.json
             release-evidence/academy-unified-public/academic-evidence.json
             release-evidence/academy-unified-public/search-report.json
+            release-evidence/academy-unified-public/ga01-release-review.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/screenshots/

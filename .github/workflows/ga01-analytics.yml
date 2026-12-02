@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.1'
-      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs tests/ga01-engagement.test.mjs tests/ga01-conversion.test.mjs
+      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs tests/ga01-engagement.test.mjs tests/ga01-conversion.test.mjs tests/ga01-release-review.test.mjs
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/ga01-tools" --ignore-scripts --no-audit --no-fund playwright@1.65.1
