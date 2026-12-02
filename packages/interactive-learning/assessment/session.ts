@@ -6,7 +6,7 @@ export function practiceRule(pathway:Pathway,kind:PracticeItem['kind']):Rule{
  if(pathway==='JEE Advanced')return kind==='multiple'?{full:4,wrong:-2,blank:0,partialPerCorrect:1}:kind==='numeric'?{full:4,wrong:0,blank:0,partialPerCorrect:0}:{full:3,wrong:-1,blank:0,partialPerCorrect:0};
  return pathway.includes('EAPCET')?{full:1,wrong:0,blank:0,partialPerCorrect:0}:{full:4,wrong:-1,blank:0,partialPerCorrect:0};
 }
-export type Config={pathway:Pathway;filter:BankFilter;count:number;minutes:number;seed:number};
+export type Config={pathway:Pathway;filter:BankFilter;count:number;minutes:number;seed:number;itemIds?:readonly string[]};
 function check(ok:unknown,message:string):asserts ok{if(!ok)throw new Error(message);}
 const int=(n:number,min:number,max:number)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const copy=<T,>(x:T):T=>structuredClone(x);
@@ -15,6 +15,12 @@ const normalizedPrompt=(q:BankItem)=>q.item.prompt.trim().replace(/\s+/g,' ').to
 export function createAssessmentPlan(config:Config){
  check(int(config.count,1,60)&&int(config.minutes,1,120)&&int(config.seed,0,2147483647),'Invalid assessment count, duration or seed');
  const pool=shuffle(filterBank(buildAssessmentBank(config.pathway),config.filter),config.seed),selected:BankItem[]=[],used=new Set<string>(),labs=new Map<string,number>(),subjects=new Map<string,number>();
+ if(config.itemIds!==undefined){
+  check(Array.isArray(config.itemIds)&&config.itemIds.length===config.count&&new Set(config.itemIds).size===config.count,'Invalid explicit question selection');
+  const eligible=new Map(pool.map(q=>[q.id,q]));
+  for(const id of config.itemIds){const q=eligible.get(id);check(q&&!used.has(normalizedPrompt(q)),'Question outside scope or duplicate prompt');selected.push(q);used.add(normalizedPrompt(q));}
+  return {version:bankVersion,config:copy(config),items:copy(selected),maximum:selected.reduce((n,q)=>n+practiceRule(config.pathway,q.item.kind).full,0)};
+ }
  // Prefer balanced subject and laboratory representation; never repeat an identical normalized stem.
  while(selected.length<config.count){
   let best:BankItem|undefined;

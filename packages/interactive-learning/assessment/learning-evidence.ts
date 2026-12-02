@@ -52,6 +52,11 @@ export class LocalLearningEvidence{
   }
   this.#sessions=sessionNumber;this.#counts.set(pathway,(this.#counts.get(pathway)??0)+1);this.#seen.add(session);return true;
  }
+ itemEvidence(pathway:Pathway){
+  if(!assessmentPathways.includes(pathway))throw new Error('Unknown pathway');
+  const bank=buildAssessmentBank(pathway),seen=new Set([...this.#observations.values()].filter(o=>o.pathway===pathway).map(o=>JSON.parse(o.promptKey)[2] as string));
+  return structuredClone(bank.map(q=>{const o=this.#observations.get(bankKey(q));return {id:q.id,lab:q.lab,presentations:o?.presentations??0,attempts:o?.attempts??0,first:o?.first,latest:o?.latest,lastSubmission:o?.lastSubmission,seenInPathway:seen.has(stem(q.item.prompt))};}));
+ }
  report(pathway:Pathway){
   if(!assessmentPathways.includes(pathway))throw new Error('Unknown pathway');
   const bank=buildAssessmentBank(pathway),byLab=new Map<ExamLab,BankItem[]>();

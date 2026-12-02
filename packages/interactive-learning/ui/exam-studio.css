@@ -149,3 +149,6 @@
 
 /* 10A descriptive concept evidence; no mastery percentage or automatic promotion. */
 .ilp-evidence{margin:16px 0;padding:12px;border:1px solid #c9d8e7;border-radius:10px;background:#f5f8fc}.ilp-evidence-row{padding:9px 0;border-top:1px solid #c9d8e7}.ilp-evidence-row>strong,.ilp-evidence-row>span{display:block}.ilp-evidence-row>span{font-size:13px;font-weight:600;color:#36536e}.ilp-evidence-row p{font-size:12px;margin:5px 0;overflow-wrap:anywhere}
+
+/* 10B bounded local revision suggestions */
+.ilp-revision{margin:16px 0;padding:12px;border:1px solid #c9d8e7;border-radius:10px;background:#f5f8fc}.ilp-revision label{display:grid;gap:5px;font-size:13px;font-weight:650}.ilp-revision select{min-height:44px;width:100%;max-width:340px;padding:8px;border:1px solid #829ab3;border-radius:8px;background:white;color:#18324e;font:inherit}.ilp-revision-row{border-top:1px solid #c9d8e7;padding:9px 0;display:grid;gap:4px;overflow-wrap:anywhere}.ilp-revision-row span,.ilp-revision-row small{font-size:13px;color:#36536e}
