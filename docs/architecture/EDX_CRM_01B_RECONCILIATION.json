@@ -1,0 +1,3314 @@
+{
+  "version": 1,
+  "status": "reconciled-draft-not-production",
+  "sourceCommit": "029270209c6c376ec93a5321dc369c2a9316e416",
+  "registrySource": {
+    "repository": "tinystepselearning-surya/tinysteps-react-v1",
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "manifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "registryVersion": "0.6-draft",
+    "shards": [
+      {
+        "path": "domains/identity-institutional.json",
+        "blobSha": "f4f0efc8e54b749148f5b54e1b1d37ee807e5ee1"
+      },
+      {
+        "path": "domains/academic-delivery.json",
+        "blobSha": "3d661e8dd3bc09feed5b666a7ebf7fc0648f8601"
+      },
+      {
+        "path": "domains/learning-resources.json",
+        "blobSha": "c20fbafee877e47fea59a25f2033e19d9213900a"
+      },
+      {
+        "path": "domains/commerce-operations.json",
+        "blobSha": "d5a8f9bf9dae3c3f875a243522bb3c782784be32"
+      },
+      {
+        "path": "domains/platform.json",
+        "blobSha": "1f116526d1bbd9017dbcd26aaed0277766e5079d"
+      }
+    ]
+  },
+  "registryPR": {
+    "number": 968,
+    "state": "open",
+    "merged": false,
+    "observedHead": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "productionAuthorized": false,
+  "storageAllocationAuthorized": false,
+  "sourceBlobs": [
+    {
+      "path": "docs/architecture/EDX_ADMISSIONS_A05_G1_OS_RECORD_CROSSWALK.json",
+      "sha": "65ac6a60945ad15c674ef90042a7ee6c99bc2684"
+    },
+    {
+      "path": "docs/architecture/EDX_ADMISSIONS_A05_G1C_CONTRACT_MANIFEST.json",
+      "sha": "f306f2a83d516d483fd04ebdd4774cd65c508915"
+    },
+    {
+      "path": "docs/architecture/EDX_ADMISSIONS_A05_G1E_RELATIONSHIP_MANIFEST.json",
+      "sha": "be150b3d58d59c410c52496251b865d702880fb1"
+    },
+    {
+      "path": "infrastructure/admissions/production/crm-foundation-review.proposed.json",
+      "sha": "30bd68f91084a36de73ff10f9ff65beb63d47487"
+    },
+    {
+      "path": "infrastructure/admissions/production/crm-intake-review.proposed.json",
+      "sha": "f161d1eb69b7897392c58caf19a91b712eebb17c"
+    },
+    {
+      "path": "infrastructure/admissions/production/crm-pipeline-review.proposed.json",
+      "sha": "d91042a855516411afa33b2adf9bbc5493901d45"
+    },
+    {
+      "path": "infrastructure/admissions/production/crm-guidance-review.proposed.json",
+      "sha": "aa0eef401acdb82c48c351b638717d9c3bd959ad"
+    },
+    {
+      "path": "infrastructure/admissions/production/application-foundation-review.proposed.json",
+      "sha": "2858ac9f9c38895bd7de71c2d1d6a31619da8443"
+    },
+    {
+      "path": "infrastructure/admissions/production/application-information-review.proposed.json",
+      "sha": "4858aaff342bbafc54a2af7c8393b641dc19a0be"
+    },
+    {
+      "path": "infrastructure/admissions/production/institution-binding.proposed.json",
+      "sha": "56e4e614ac2bb3937f6e7b60ce37c18ea2ec4c4d"
+    },
+    {
+      "path": "infrastructure/admissions/production/academic-commercial-binding.proposed.json",
+      "sha": "e59380406f400e75d6c23865bbb740d21f7e1ece"
+    },
+    {
+      "path": "infrastructure/admissions/production/academic-planning-review.proposed.json",
+      "sha": "f4e2200c56547d779b6c2995b934b7a2bd1472b0"
+    },
+    {
+      "path": "infrastructure/admissions/production/staff-canonical-binding.proposed.json",
+      "sha": "ea88d7d6c23c3e98482c05f96dc64315d3e523c5"
+    },
+    {
+      "path": "infrastructure/admissions/emulator/canonical-staff-service.mjs",
+      "sha": "1506c2d91fca8613211389c3d14e5974a8ed7e51"
+    },
+    {
+      "path": "infrastructure/admissions/public-enquiry/functions/contract.mjs",
+      "sha": "7df30230e40801164acc45a08a043e965197dc7c"
+    },
+    {
+      "path": "infrastructure/admissions/public-enquiry/functions/firestore-store.mjs",
+      "sha": "760a5a5782c5420ba6e7c7099ee2107529ae95ca"
+    },
+    {
+      "path": "infrastructure/admissions/firestore.rules",
+      "sha": "d3c3308fb23f2c220a09968c57186842134d4c40"
+    }
+  ],
+  "counts": {
+    "families": 45,
+    "items": 316,
+    "coreP08": 15,
+    "relationships": 19,
+    "existingGaps": 10,
+    "additionalQuestions": 7,
+    "commandReferences": 11,
+    "queryReferences": 6
+  },
+  "records": [
+    {
+      "code": "TEN",
+      "name": "Tenant",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": true,
+      "collectionCandidate": "tenants",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "TEN-1001",
+          "name": "tenantId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TEN-1002",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TEN-1003",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "ORG",
+      "name": "Organisation",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": true,
+      "collectionCandidate": "organisations",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ORG-1001",
+          "name": "organisationId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1002",
+          "name": "type",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1003",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1004",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1005",
+          "name": "countryCode",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1006",
+          "name": "legacySchoolCode",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ORG-1007",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "CAM",
+      "name": "Campus",
+      "owner": "school-partnerships",
+      "domain": "institution",
+      "coreP08": true,
+      "collectionCandidate": "campuses",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CAM-1001",
+          "name": "campusId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CAM-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CAM-1003",
+          "name": "organisationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CAM-1004",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CAM-1005",
+          "name": "timeZone",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CAM-1006",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "BPT",
+      "name": "SchoolPartnership",
+      "owner": "school-partnerships",
+      "domain": "institution",
+      "coreP08": false,
+      "collectionCandidate": "schoolPartnerships",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "BPT-1001",
+          "name": "schoolPartnershipId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1003",
+          "name": "customerOrganisationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1004",
+          "name": "providerOrganisationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1005",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1006",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BPT-1007",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "PER",
+      "name": "Person",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": true,
+      "collectionCandidate": "people",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PER-1001",
+          "name": "personId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PER-1002",
+          "name": "kind",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PER-1003",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PER-1004",
+          "name": "dateOfBirth",
+          "type": "date-only",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PER-1005",
+          "name": "displayName",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PER-1006",
+          "name": "countryCode",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "AUT",
+      "name": "AuthIdentity",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": false,
+      "collectionCandidate": "authIdentities",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "AUT-1001",
+          "name": "authIdentityId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUT-1002",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUT-1003",
+          "name": "provider",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUT-1004",
+          "name": "providerSubject",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUT-1005",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "ROL",
+      "name": "RoleAssignment",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": false,
+      "collectionCandidate": "roleAssignments",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ROL-1001",
+          "name": "roleAssignmentId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ROL-1002",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ROL-1003",
+          "name": "role",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ROL-1004",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ROL-1005",
+          "name": "scopeId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ROL-1006",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "MEM",
+      "name": "OrganisationMembership",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": false,
+      "collectionCandidate": "organisationMemberships",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "MEM-1001",
+          "name": "organisationMembershipId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1002",
+          "name": "organisationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1003",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1004",
+          "name": "role",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1005",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1006",
+          "name": "isPrimary",
+          "type": "boolean",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MEM-1007",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "MEM-1008",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "TMB",
+      "name": "TenantMembership",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": false,
+      "collectionCandidate": "tenantMemberships",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "TMB-1001",
+          "name": "tenantMembershipId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TMB-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TMB-1003",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TMB-1004",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TMB-1005",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "TMB-1006",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "CNT",
+      "name": "PersonContact",
+      "owner": "identity",
+      "domain": "identity",
+      "coreP08": true,
+      "collectionCandidate": "personContacts",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CNT-1001",
+          "name": "personContactId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1002",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1003",
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1004",
+          "name": "phone",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1005",
+          "name": "phoneCountryCode",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1006",
+          "name": "phoneLocal",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1007",
+          "name": "whatsappE164",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1008",
+          "name": "timezone",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1009",
+          "name": "countryCodeSource",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNT-1010",
+          "name": "countryCodeUpdatedAt",
+          "type": "legacy-value-unvalidated",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "LED",
+      "name": "Lead",
+      "owner": "growth-crm",
+      "domain": "acquisition",
+      "coreP08": true,
+      "collectionCandidate": "leads",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "LED-1001",
+          "name": "leadId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "LED-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "LED-1003",
+          "name": "firstInquiryAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "LED-1004",
+          "name": "lastInquiryAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "LED-1005",
+          "name": "interestTrack",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "LED-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "INQ",
+      "name": "Inquiry",
+      "owner": "growth-crm",
+      "domain": "acquisition",
+      "coreP08": true,
+      "collectionCandidate": "leads/{leadId}/inquiries",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "INQ-1001",
+          "name": "inquiryId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "INQ-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "INQ-1003",
+          "name": "leadId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "INQ-1004",
+          "name": "receivedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "INQ-1005",
+          "name": "campaignId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "INQ-1006",
+          "name": "source",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CMP",
+      "name": "Campaign",
+      "owner": "growth-crm",
+      "domain": "acquisition",
+      "coreP08": true,
+      "collectionCandidate": "campaigns",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CMP-1001",
+          "name": "campaignId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CMP-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CMP-1003",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CMP-1004",
+          "name": "channel",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CMP-1005",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "ADC",
+      "name": "AdmissionCase",
+      "owner": "admissions",
+      "domain": "admission-case",
+      "coreP08": true,
+      "collectionCandidate": "admissionCases",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ADC-1001",
+          "name": "admissionCaseId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ADC-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ADC-1003",
+          "name": "leadId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ADC-1004",
+          "name": "learnerProfileId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ADC-1005",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ADC-1006",
+          "name": "openedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "DEM",
+      "name": "DemoAttempt",
+      "owner": "admissions",
+      "domain": "excluded-unrelated-semantics",
+      "coreP08": false,
+      "collectionCandidate": "demoSessions",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "DEM-1001",
+          "name": "demoAttemptId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1003",
+          "name": "leadId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1004",
+          "name": "assignedTeacherPersonId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1005",
+          "name": "completedByTeacherPersonId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1007",
+          "name": "conversionStatus",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1008",
+          "name": "rescheduledToDemoId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DEM-1009",
+          "name": "completedAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "ARQ",
+      "name": "AdmissionRecommendation",
+      "owner": "admissions",
+      "domain": "counselling",
+      "coreP08": true,
+      "collectionCandidate": "admissionRecommendations",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ARQ-1001",
+          "name": "recommendationId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1003",
+          "name": "admissionCaseId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1004",
+          "name": "deliveryOfferingId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1005",
+          "name": "actorPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1006",
+          "name": "recordedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ARQ-1007",
+          "name": "recommendation",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "DPR",
+      "name": "DemoPrivateContact",
+      "owner": "admissions",
+      "domain": "excluded-unrelated-semantics",
+      "coreP08": false,
+      "collectionCandidate": "demoSessionsPrivate",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "DPR-1001",
+          "name": "demoPrivateContactId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DPR-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DPR-1003",
+          "name": "demoAttemptId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "DPR-1004",
+          "name": "contactReference",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CNS",
+      "name": "ConsentRecord",
+      "owner": "safeguarding-consent",
+      "domain": "consent-owner",
+      "coreP08": true,
+      "collectionCandidate": "consentRecords",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CNS-1001",
+          "name": "consentRecordId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1003",
+          "name": "learnerProfileId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1004",
+          "name": "decisionMakerPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1005",
+          "name": "purposeCode",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1006",
+          "name": "decision",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1007",
+          "name": "noticeVersion",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CNS-1008",
+          "name": "decidedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "LRN",
+      "name": "LearnerProfile",
+      "owner": "learner-enrollment",
+      "domain": "enrollment-owner",
+      "coreP08": true,
+      "collectionCandidate": "learnerProfiles",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "LRN-1001",
+          "name": "learnerProfileId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "LRN-1002",
+          "name": "personId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "LRN-1003",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "LRN-1004",
+          "name": "ageYears",
+          "type": "number",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "LRN-1005",
+          "name": "countryCode",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "GUA",
+      "name": "GuardianRelationship",
+      "owner": "learner-enrollment",
+      "domain": "enrollment-owner",
+      "coreP08": false,
+      "collectionCandidate": "guardianRelationships",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "GUA-1001",
+          "name": "guardianRelationshipId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "GUA-1002",
+          "name": "guardianPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "GUA-1003",
+          "name": "learnerPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "GUA-1004",
+          "name": "relationshipType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "GUA-1005",
+          "name": "isPrimary",
+          "type": "boolean",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "GUA-1006",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "HOU",
+      "name": "Household",
+      "owner": "learner-enrollment",
+      "domain": "enrollment-owner",
+      "coreP08": false,
+      "collectionCandidate": "households",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "HOU-1001",
+          "name": "householdId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "HOU-1002",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "HOU-1003",
+          "name": "primaryContactPersonId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "HOU-1004",
+          "name": "countryCode",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "ENR",
+      "name": "Enrollment",
+      "owner": "learner-enrollment",
+      "domain": "enrollment-owner",
+      "coreP08": true,
+      "collectionCandidate": "enrollments",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ENR-1001",
+          "name": "enrollmentId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1002",
+          "name": "learnerProfileId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1003",
+          "name": "deliveryOfferingId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1004",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1005",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1006",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1007",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "ENR-1008",
+          "name": "organisationId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "PRG",
+      "name": "Programme",
+      "owner": "academic-catalogue",
+      "domain": "catalogue",
+      "coreP08": false,
+      "collectionCandidate": "programmes",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PRG-1001",
+          "name": "programmeId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PRG-1002",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PRG-1003",
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PRG-1004",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PRG-1005",
+          "name": "catalogueScope",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "PRG-1006",
+          "name": "ownerTenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "CRS",
+      "name": "Course",
+      "owner": "academic-catalogue",
+      "domain": "catalogue",
+      "coreP08": false,
+      "collectionCandidate": "courses",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CRS-1001",
+          "name": "courseId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1002",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1003",
+          "name": "area",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1004",
+          "name": "level",
+          "type": "integer",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1005",
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1006",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1007",
+          "name": "catalogueScope",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "CRS-1008",
+          "name": "ownerTenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "DLV",
+      "name": "DeliveryOffering",
+      "owner": "academic-catalogue",
+      "domain": "catalogue",
+      "coreP08": false,
+      "collectionCandidate": "deliveryOfferings",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "DLV-1001",
+          "name": "deliveryOfferingId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1002",
+          "name": "courseId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1003",
+          "name": "deliveryMode",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1004",
+          "name": "curriculumVersionId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1005",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1006",
+          "name": "deliveryChannel",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1007",
+          "name": "organisationId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1008",
+          "name": "campusId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1009",
+          "name": "durationMinutes",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1010",
+          "name": "maxStudentsPerSession",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "DLV-1011",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "AYR",
+      "name": "AcademicYear",
+      "owner": "academic-catalogue",
+      "domain": "catalogue",
+      "coreP08": false,
+      "collectionCandidate": "schools/{schoolId}/academicYears",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "AYR-1001",
+          "name": "academicYearId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1002",
+          "name": "organisationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1003",
+          "name": "label",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1004",
+          "name": "startYear",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1005",
+          "name": "endYear",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1006",
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1007",
+          "name": "startDate",
+          "type": "date-only",
+          "nullable": true,
+          "classification": "restricted-internal"
+        },
+        {
+          "id": "AYR-1008",
+          "name": "endDate",
+          "type": "date-only",
+          "nullable": true,
+          "classification": "restricted-internal"
+        }
+      ]
+    },
+    {
+      "code": "PDT",
+      "name": "Product",
+      "owner": "commerce-entitlements",
+      "domain": "commerce-owner",
+      "coreP08": false,
+      "collectionCandidate": "products",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PDT-1001",
+          "name": "productId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PDT-1002",
+          "name": "catalogueScope",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PDT-1003",
+          "name": "ownerTenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PDT-1004",
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PDT-1005",
+          "name": "productType",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PDT-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "COF",
+      "name": "CommercialOffer",
+      "owner": "commerce-entitlements",
+      "domain": "commerce-owner",
+      "coreP08": false,
+      "collectionCandidate": "commercialOffers",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "COF-1001",
+          "name": "commercialOfferId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1003",
+          "name": "productId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1004",
+          "name": "deliveryOfferingId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1005",
+          "name": "priceMinor",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1006",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1007",
+          "name": "billingPolicyCode",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1008",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1009",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "COF-1010",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CAG",
+      "name": "CommercialAgreement",
+      "owner": "commerce-entitlements",
+      "domain": "commerce-owner",
+      "coreP08": false,
+      "collectionCandidate": "commercialAgreements",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CAG-1001",
+          "name": "commercialAgreementId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1003",
+          "name": "commercialOfferId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1004",
+          "name": "billingAccountId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1005",
+          "name": "enrollmentId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1006",
+          "name": "agreedAmountMinor",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1007",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1008",
+          "name": "billingPolicyCode",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1009",
+          "name": "acceptedAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1010",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1011",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CAG-1012",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "ENT",
+      "name": "EntitlementGrant",
+      "owner": "commerce-entitlements",
+      "domain": "commerce-owner",
+      "coreP08": false,
+      "collectionCandidate": "entitlementGrants",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "ENT-1001",
+          "name": "entitlementGrantId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1003",
+          "name": "commercialAgreementId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1004",
+          "name": "beneficiaryPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1005",
+          "name": "entitlementCode",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1006",
+          "name": "effectiveStartAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1007",
+          "name": "effectiveEndAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "ENT-1008",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "BAC",
+      "name": "BillingAccount",
+      "owner": "finance",
+      "domain": "finance-owner",
+      "coreP08": false,
+      "collectionCandidate": "billingAccounts",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "BAC-1001",
+          "name": "billingAccountId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BAC-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BAC-1003",
+          "name": "accountablePayerPersonId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BAC-1004",
+          "name": "accountablePayerOrganisationId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BAC-1005",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "BAC-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CHG",
+      "name": "Charge",
+      "owner": "finance",
+      "domain": "finance-owner",
+      "coreP08": false,
+      "collectionCandidate": "billingCharges",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CHG-1001",
+          "name": "chargeId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1003",
+          "name": "billingAccountId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1004",
+          "name": "enrollmentId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1005",
+          "name": "sessionId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1006",
+          "name": "commercialAgreementId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1007",
+          "name": "amountMinor",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1008",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1009",
+          "name": "serviceDateYmd",
+          "type": "date-only",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1010",
+          "name": "serviceMonthKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1011",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1012",
+          "name": "attendanceFinanceCycle",
+          "type": "integer",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CHG-1013",
+          "name": "financialTermsSnapshot",
+          "type": "structured",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "PAY",
+      "name": "Payment",
+      "owner": "finance",
+      "domain": "finance-owner",
+      "coreP08": false,
+      "collectionCandidate": "payments",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PAY-1001",
+          "name": "paymentId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1003",
+          "name": "billingAccountId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1004",
+          "name": "amountMinor",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1005",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1006",
+          "name": "paidAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1007",
+          "name": "paymentMethod",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1008",
+          "name": "idempotencyKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAY-1009",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "PAL",
+      "name": "PaymentAllocation",
+      "owner": "finance",
+      "domain": "finance-owner",
+      "coreP08": false,
+      "collectionCandidate": "paymentAllocations",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PAL-1001",
+          "name": "paymentAllocationId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1003",
+          "name": "paymentId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1004",
+          "name": "chargeId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1005",
+          "name": "allocatedMinor",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1006",
+          "name": "currency",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1007",
+          "name": "allocatedAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PAL-1008",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CON",
+      "name": "Conversation",
+      "owner": "communication",
+      "domain": "communication-owner",
+      "coreP08": false,
+      "collectionCandidate": "messageThreads",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CON-1001",
+          "name": "conversationId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CON-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CON-1003",
+          "name": "learnerProfileId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CON-1004",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "MSG",
+      "name": "Message",
+      "owner": "communication",
+      "domain": "communication-owner",
+      "coreP08": false,
+      "collectionCandidate": "messageThreads/{threadId}/messages",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "MSG-1001",
+          "name": "messageId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1003",
+          "name": "conversationId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1004",
+          "name": "senderPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1005",
+          "name": "messageText",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1006",
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "MSG-1007",
+          "name": "clientMessageId",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "NIN",
+      "name": "NotificationIntent",
+      "owner": "communication",
+      "domain": "communication-owner",
+      "coreP08": false,
+      "collectionCandidate": "notificationIntents",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "NIN-1001",
+          "name": "notificationIntentId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1003",
+          "name": "recipientPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1004",
+          "name": "intentType",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1005",
+          "name": "sourceEventKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1006",
+          "name": "idempotencyKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NIN-1007",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "NTF",
+      "name": "NotificationRecord",
+      "owner": "communication",
+      "domain": "communication-owner",
+      "coreP08": false,
+      "collectionCandidate": "notifications",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "NTF-1001",
+          "name": "notificationRecordId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NTF-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NTF-1003",
+          "name": "recipientPersonId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NTF-1004",
+          "name": "messageId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NTF-1005",
+          "name": "notificationIntentId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NTF-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "NDA",
+      "name": "NotificationDeliveryAttempt",
+      "owner": "communication",
+      "domain": "communication-owner",
+      "coreP08": false,
+      "collectionCandidate": "notificationDeliveryAttempts",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "NDA-1001",
+          "name": "notificationDeliveryAttemptId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NDA-1002",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NDA-1003",
+          "name": "notificationIntentId",
+          "type": "reference",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NDA-1004",
+          "name": "provider",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NDA-1005",
+          "name": "state",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "NDA-1006",
+          "name": "attemptedAt",
+          "type": "timestamp",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "CFG",
+      "name": "ConfigurationEntry",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": false,
+      "collectionCandidate": "config",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "CFG-1001",
+          "name": "configurationEntryId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CFG-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CFG-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CFG-1004",
+          "name": "configurationKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CFG-1005",
+          "name": "value",
+          "type": "structured",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "CFG-1006",
+          "name": "revision",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "AUD",
+      "name": "AuditEvent",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": true,
+      "collectionCandidate": "auditLogs",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "AUD-1001",
+          "name": "auditEventId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1004",
+          "name": "actorPersonId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1005",
+          "name": "action",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1006",
+          "name": "entityReference",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "AUD-1007",
+          "name": "occurredAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "OUT",
+      "name": "OutboxEvent",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": true,
+      "collectionCandidate": "outboxEvents",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "OUT-1001",
+          "name": "outboxEventId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1004",
+          "name": "eventType",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1005",
+          "name": "sourceRecordKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1006",
+          "name": "sourceRevision",
+          "type": "integer",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1007",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "OUT-1008",
+          "name": "idempotencyKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "IJR",
+      "name": "IntegrationJobRun",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": false,
+      "collectionCandidate": "integrationJobRuns",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "IJR-1001",
+          "name": "integrationJobRunId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1004",
+          "name": "provider",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1005",
+          "name": "operation",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1006",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1007",
+          "name": "startedAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "IJR-1008",
+          "name": "checkpoint",
+          "type": "string",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "EXT",
+      "name": "ExternalReference",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": false,
+      "collectionCandidate": "externalReferences",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "EXT-1001",
+          "name": "externalReferenceId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1004",
+          "name": "provider",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1005",
+          "name": "externalId",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1006",
+          "name": "subjectReference",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "EXT-1007",
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    },
+    {
+      "code": "PMD",
+      "name": "ProjectionMetadata",
+      "owner": "platform",
+      "domain": "platform",
+      "coreP08": false,
+      "collectionCandidate": "projectionMetadata",
+      "storageApproved": false,
+      "fields": [
+        {
+          "id": "PMD-1001",
+          "name": "projectionMetadataId",
+          "type": "id",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1002",
+          "name": "scopeType",
+          "type": "enum",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1003",
+          "name": "tenantId",
+          "type": "reference",
+          "nullable": true,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1004",
+          "name": "projectionKey",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1005",
+          "name": "sourceWatermark",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1006",
+          "name": "algorithmVersion",
+          "type": "string",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        },
+        {
+          "id": "PMD-1007",
+          "name": "rebuiltAt",
+          "type": "timestamp",
+          "nullable": false,
+          "classification": "restricted-sensitive"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "itemId": "ORG-1007",
+      "from": "ORG",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CAM-1002",
+      "from": "CAM",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CAM-1003",
+      "from": "CAM",
+      "to": "ORG",
+      "field": "organisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "LED-1002",
+      "from": "LED",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CMP-1002",
+      "from": "CMP",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1002",
+      "from": "INQ",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1003",
+      "from": "INQ",
+      "to": "LED",
+      "field": "leadId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1005",
+      "from": "INQ",
+      "to": "CMP",
+      "field": "campaignId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "same-tenant-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1002",
+      "from": "ADC",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1003",
+      "from": "ADC",
+      "to": "LED",
+      "field": "leadId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1004",
+      "from": "ADC",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "verified-external-membership-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ARQ-1003",
+      "from": "ARQ",
+      "to": "ADC",
+      "field": "admissionCaseId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ARQ-1004",
+      "from": "ARQ",
+      "to": "DLV",
+      "field": "deliveryOfferingId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "approved-offering-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "BPT-1003",
+      "from": "BPT",
+      "to": "ORG",
+      "field": "customerOrganisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-partnership-customer",
+      "availability": "held"
+    },
+    {
+      "itemId": "BPT-1004",
+      "from": "BPT",
+      "to": "ORG",
+      "field": "providerOrganisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-partnership-provider",
+      "availability": "held"
+    },
+    {
+      "itemId": "DLV-1008",
+      "from": "DLV",
+      "to": "CAM",
+      "field": "campusId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "approved-campus-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ENR-1002",
+      "from": "ENR",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "verified-external-membership",
+      "availability": "held"
+    },
+    {
+      "itemId": "ENR-1003",
+      "from": "ENR",
+      "to": "DLV",
+      "field": "deliveryOfferingId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-offering",
+      "availability": "held"
+    },
+    {
+      "itemId": "CNS-1003",
+      "from": "CNS",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "verified-external-membership",
+      "availability": "held"
+    }
+  ],
+  "existingGaps": [
+    {
+      "id": "assignment",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one effective assignment interval per case and responsible membership",
+      "invariant": "one active primary assignment; end and successor recorded together; no cross-tenant transfer",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "admissions-task",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one independent work task",
+      "invariant": "task completion does not mutate case stage; reschedule preserves history",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "visit",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one physical campus visit request",
+      "invariant": "physical only; confirmed slot before scheduled; no DEM reuse",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "application",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one application attempt",
+      "invariant": "submission and decision are distinct; no enrollment authority",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "prospect-contact",
+      "owner": "growth-crm",
+      "parent": "LED",
+      "grain": "one restricted prospective adult contact reference",
+      "invariant": "restricted separate store; no identity merge or fabricated learner",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "prospect-consent",
+      "owner": "safeguarding-consent",
+      "parent": "LED",
+      "grain": "one purpose-specific consent decision",
+      "invariant": "withdrawal blocks future processing as applicable; no fake learner or CNS reinterpretation",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "referral",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one scoped source referral and independent destination receipt",
+      "invariant": "destination owns acceptance; no inference of payment or enrollment; reconcile uncertain receipt",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "publication-evidence",
+      "owner": "school-partnerships",
+      "parent": "CAM",
+      "grain": "one versioned campus profile evidence/approval decision",
+      "invariant": "approved content only; source change invalidates publication; no automatic approval",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "closure-evidence",
+      "owner": "admissions",
+      "parent": "ADC",
+      "grain": "one immutable case transition/closure decision",
+      "invariant": "append-safe; no retrospective replacement; not enrollment authority",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "qualification-evidence",
+      "owner": "growth-crm",
+      "parent": "LED",
+      "grain": "one immutable qualification or closure decision",
+      "invariant": "separate from inbound inquiry evidence; no automatic suppression of sibling prospects",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    }
+  ],
+  "additionalQuestions": [
+    {
+      "id": "scope-funnel-and-campus",
+      "reason": "LED/INQ/ADC have tenant but lack explicit organisation/funnel/campus authority dimensions; reviewed scope metadata cannot silently become canonical fields.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "prospective-family-link",
+      "reason": "No approved prospect identity family relationship; HOU/GUA are enrollment-owned and cannot be fabricated.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "exact-interest-intake-and-case-uniqueness",
+      "reason": "LED interestTrack is coarse; exact programme, cycle and offering/intake relationships and active-case uniqueness need approval.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "intake-delivery-reconciliation",
+      "reason": "Existing public receipt is not canonical inquiry or lead; durable handoff state, idempotency and expiry must be designed.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "communication-and-contact-attempt",
+      "reason": "CON/MSG require learner context; prospect contact attempts and communication consent need separate contract.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "operational-projections",
+      "reason": "PMD metadata does not allocate scoped queue or summary rows; define metric grain and projection schemas.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "capacity-and-decision",
+      "reason": "Application candidate does not reserve seats or confirm eligibility/admission; ownership and concurrency contract pending.",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    }
+  ],
+  "commandReferences": [
+    {
+      "name": "intakeInquiry",
+      "owner": "growth-crm",
+      "availability": "held"
+    },
+    {
+      "name": "qualifyLead",
+      "owner": "growth-crm",
+      "availability": "held"
+    },
+    {
+      "name": "openCase",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "assignCase",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "recordRecommendation",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "transitionCase",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "scheduleTask",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "completeTask",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "requestVisit",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "submitApplication",
+      "owner": "admissions",
+      "availability": "held"
+    },
+    {
+      "name": "requestReferral",
+      "owner": "admissions",
+      "availability": "held"
+    }
+  ],
+  "queryReferences": [
+    {
+      "id": "current-queue",
+      "tier": 1,
+      "availability": "held",
+      "rawFallback": false
+    },
+    {
+      "id": "case-workspace",
+      "tier": 1,
+      "availability": "held",
+      "rawFallback": false
+    },
+    {
+      "id": "due-tasks",
+      "tier": 1,
+      "availability": "held",
+      "rawFallback": false
+    },
+    {
+      "id": "branch-performance",
+      "tier": 2,
+      "availability": "held",
+      "rawFallback": false
+    },
+    {
+      "id": "campaign-performance",
+      "tier": 2,
+      "availability": "held",
+      "rawFallback": false
+    },
+    {
+      "id": "institution-performance",
+      "tier": 2,
+      "availability": "held",
+      "rawFallback": false
+    }
+  ],
+  "intake": {
+    "existingCollections": [
+      "publicEnquiries",
+      "publicEnquiryRateLimits"
+    ],
+    "canonicalDelivery": "held",
+    "physicalIntake": "held",
+    "exactInterest": [
+      "jee-main",
+      "jee-advanced",
+      "neet-ug",
+      "tg-eapcet",
+      "ap-eapcet",
+      "school-stem"
+    ],
+    "unsupportedPublicV3": [
+      "bitsat-preparation"
+    ],
+    "marketingAuthorized": false
+  },
+  "reviewCollections": [
+    "reviewCrmLeads",
+    "reviewCrmInquiries",
+    "reviewCrmCases",
+    "reviewCrmSubmissionKeys",
+    "reviewCrmReceipts",
+    "reviewCrmQualificationEvidence",
+    "reviewCrmCaseKeys",
+    "reviewCrmGrants",
+    "reviewCrmProspectEvidence",
+    "reviewCrmReopeningEvidence",
+    "reviewCrmFamilyGroups",
+    "reviewCrmWorkflows",
+    "reviewCrmCounsellorRoster",
+    "reviewCrmAssignmentHistory",
+    "reviewCrmTasks",
+    "reviewCrmTransitionEvidence",
+    "reviewCrmTaskRevisionEvidence",
+    "reviewCrmRecommendations",
+    "reviewCrmVisits",
+    "reviewCrmApplicationReadiness",
+    "reviewApplicationGrants"
+  ],
+  "next": "CRM-01C typed candidate contracts and scope/transition rules"
+}
