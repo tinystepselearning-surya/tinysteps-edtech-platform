@@ -1,7 +1,7 @@
 // Offline-only review helpers. Not an API, not an authorization or canonical CRM write.
 import {resolvePublicEnquiryContext,publicEnquiryContextInventory,academyOrigin,admissionsOrigin} from './admissions-public-enquiry-context.mjs';
 import {isEnquiryCurrent} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
-import {noticeVersion,simplifiedNoticeVersion,programmes} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {noticeVersion,simplifiedNoticeVersion,programmes,canonicalEnquiryPaths} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 
 export function planEnquiryHandoff({origin,path,programme=null,preparationNeed=null}={}){
  const c=resolvePublicEnquiryContext({origin,path,programme,preparationNeed});
@@ -21,7 +21,7 @@ export function summarizeOnlineEnquiryReview(rows,{now}={}){
  for(const row of rows){
   if(!isEnquiryCurrent(row,now)||row.origin!==academyOrigin||row.channel!=='online'||row.funnel!=='online'||row.source!=='academy-website'||row.state!=='new'||!((row.version===1&&row.consent?.adultAttested===true&&row.consent?.noticeVersion===noticeVersion)||(row.version===2&&row.consent?.adultAttested===null&&row.consent?.noticeVersion===simplifiedNoticeVersion))||row.consent?.callbackRequested!==true||row.consent?.marketingAuthorized!==false||row.marketingAuthorized!==false){excluded++;continue;}
   if(typeof row.requestId!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/).test(row.requestId)||seen.has(row.requestId)){excluded++;continue;}
-  let c;try{if(row.version===2){if(row.programme==='bitsat-preparation'||!programmes.includes(row.programme)||row.preparationNeed!==null||row.stream!==null||row.landingPath!=='/online-coaching/'&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>row.landingPath==='/online-coaching/'+p+'/'))throw Error('Invalid simplified context');c=resolvePublicEnquiryContext({origin:row.origin,path:'/online-coaching/',programme:row.programme});}else c=resolvePublicEnquiryContext({origin:row.origin,path:row.landingPath,programme:row.programme,preparationNeed:row.preparationNeed==='undecided'?null:row.preparationNeed});}catch{excluded++;continue;}
+  let c;try{if(row.version===2){if(row.programme==='bitsat-preparation'||!programmes.includes(row.programme)||row.preparationNeed!==null||row.stream!==null||!canonicalEnquiryPaths.includes(row.landingPath)&&row.landingPath!=='/online-coaching/'&&!programmes.filter(p=>p!=='bitsat-preparation').some(p=>row.landingPath==='/online-coaching/'+p+'/'))throw Error('Invalid simplified context');c=resolvePublicEnquiryContext({origin:row.origin,path:'/online-coaching/',programme:row.programme});}else c=resolvePublicEnquiryContext({origin:row.origin,path:row.landingPath,programme:row.programme,preparationNeed:row.preparationNeed==='undecided'?null:row.preparationNeed});}catch{excluded++;continue;}
   if(c.interestKey!==row.programme||c.interestKey==='undecided'){excluded++;continue;}
   seen.add(row.requestId);
   counts.set(c.interestKey,(counts.get(c.interestKey)??0)+1);

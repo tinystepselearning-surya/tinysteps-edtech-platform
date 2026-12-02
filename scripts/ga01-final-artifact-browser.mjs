@@ -23,6 +23,27 @@ const {chromium}=createRequire(process.env.GA01_TOOL_DIR?join(process.env.GA01_T
 const browser=await chromium.launch({headless:true,args:['--disable-background-networking']});
 const rows=[];
 try{
+ // Verify canonical mixed-learning documents without ever injecting the module.
+ for(const path of review.heldMixedLearningPages??[]){
+  const context=await browser.newContext({serviceWorkers:'block'}),url=p.origin+path;
+  try{
+   let vendorRequests=0;
+   await context.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!==p.origin){if(/googletagmanager\.com|google-analytics\.com|doubleclick\.net/i.test(u.hostname))vendorRequests++;return route.abort();}
+    const key=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname;
+    if(!known.has(key))return route.fulfill({status:404,body:''});
+    const bytes=readFileSync(join(root,key.slice(1)));assert.equal(hash(bytes),known.get(key));
+    const csp=config.hosting.headers.find(h=>h.source==='**')?.headers.find(h=>h.key==='Content-Security-Policy')?.value;
+    return route.fulfill({status:200,contentType:contentTypes[extname(key)]??'application/octet-stream',headers:route.request().isNavigationRequest()?{'Content-Security-Policy':csp,'Referrer-Policy':'no-referrer'}:{},body:bytes});
+   });
+   const page=await context.newPage();await page.goto(url,{waitUntil:'load'});
+   assert.equal(await page.getByRole('button',{name:'I am an adult — allow analytics',exact:true}).count(),0);
+   assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
+   assert.equal(vendorRequests,0);
+   rows.push({path,mode:'mixed-learning-held',passed:true,mockedTagRequests:0,actualVendorRequests:0});
+  }finally{await context.close();}
+ }
  for(const row of review.rows){
   const path=row.path,url=p.origin+path,held=row.contact.requiresSeparation,original=readFileSync(join(root,path.slice(1),'index.html'),'utf8');
   if(held)assert.throws(()=>insertCandidate(original),/Contact surface held/);
@@ -78,6 +99,6 @@ try{
   }
  }
 }finally{await browser.close();}
-const result={mode:'FINAL_ARTIFACT_BROWSER_REHEARSAL_NO_DEPLOYMENT',platform,sourceHead:manifest.sourceHead,reviewablePages:review.reviewablePages,heldContactPages:review.heldContactPages,cases:rows.length,rows,actualVendorVerified:false,hostingHeaderPrecedenceVerified:false,deployAuthorized:false};
+const result={mode:'FINAL_ARTIFACT_BROWSER_REHEARSAL_NO_DEPLOYMENT',platform,sourceHead:manifest.sourceHead,reviewablePages:review.reviewablePages,heldContactPages:review.heldContactPages,heldMixedLearningPages:review.heldMixedLearningPages,cases:rows.length,rows,actualVendorVerified:false,hostingHeaderPrecedenceVerified:false,deployAuthorized:false};
 writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log('GA01 '+platform+': '+rows.length+' actual-artifact browser cases; '+review.heldContactPages.length+' held; zero live vendor requests.');

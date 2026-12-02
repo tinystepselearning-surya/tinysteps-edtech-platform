@@ -151,6 +151,24 @@ const catalogue=Object.freeze({
  'ap-eapcet':[['Engineering preparation','MPC'],['Agriculture & pharmacy preparation','BiPC']],
  'school-stem':[['Class 6–7 foundations','Mathematics · Science']]
 });
+// One catalogue for both legacy isolated review and the canonical programme pages.
+// Actual paid offers require explicit commercial approval; null is not a price.
+const commercialOfferConfig=Object.freeze({});
+const feeUnits=Object.freeze({course:'per course',month:'per month',class:'per class'});
+export function validateCourseOffer(offer){
+ if(offer===undefined)return null;
+ if(!offer||Object.getPrototypeOf(offer)!==Object.prototype||Object.keys(offer).sort().join(',')!=='approvalReference,batchSize,duration,feeInr,feeUnit,format,schedule,status'||offer.status!=='approved'||!Number.isSafeInteger(offer.feeInr)||offer.feeInr<=0||!Object.hasOwn(feeUnits,offer.feeUnit)||!Number.isSafeInteger(offer.batchSize)||offer.batchSize<1)throw Error('Unapproved or invalid course offer');
+ for(const field of ['approvalReference','duration','format','schedule'])if(typeof offer[field]!=='string'||!offer[field].trim()||offer[field].length>180||/[<>]/.test(offer[field]))throw Error('Missing approved commercial detail: '+field);
+ return Object.freeze({feeInr:offer.feeInr,feeUnit:feeUnits[offer.feeUnit],duration:offer.duration,format:offer.format,batchSize:offer.batchSize,schedule:offer.schedule});
+}
+const courseKeys=Object.freeze({'jee-main':['class-11-12','completed-12'],'jee-advanced':['class-11-12','completed-12'],'neet-ug':['class-11-12','completed-12'],'tg-eapcet':['mpc','bipc'],'ap-eapcet':['mpc','bipc'],'school-stem':['class-6-7']});
+export const academyCourseCatalogue=Object.freeze(Object.entries(catalogue).flatMap(([programme,rows])=>rows.map(([title,subjects],i)=>{
+ const id=programme+'-'+courseKeys[programme][i],route=coachingRoutes.find(r=>r.id===programme);
+ if(!route||!courseKeys[programme][i])throw Error('Unregistered course pathway');
+ const offer=validateCourseOffer(commercialOfferConfig[id]);
+ return Object.freeze({id,programme,title,subjects,entry:route.entry,offer});
+})));
+if(new Set(academyCourseCatalogue.map(c=>c.id)).size!==academyCourseCatalogue.length||Object.keys(commercialOfferConfig).some(id=>!academyCourseCatalogue.some(c=>c.id===id)))throw Error('Invalid commercial catalogue configuration');
 const labPaths={'jee-main':['/jee-main/physics/kinematics/concepts/projectile/','Explore projectile motion'],'jee-advanced':['/jee-advanced/lab/','Open Advanced visual lab'],'neet-ug':['/neet/#lab','Open Biology visual lab'],'tg-eapcet':['/tg-eapcet/','Explore TG visual learning'],'ap-eapcet':['/ap-eapcet/practice/','Open AP practice workspace'],'school-stem':['/classes-6-10/','Explore School STEM models']};
 function courseCatalogue(selected=null){
  const choices=selected?[selected]:coachingRoutes.filter(r=>catalogue[r.id]);

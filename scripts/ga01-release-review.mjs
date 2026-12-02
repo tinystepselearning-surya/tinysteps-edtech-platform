@@ -35,13 +35,29 @@ export function reviewRelease(platform,dir,manifest,config){
   const context=pageContext(platform,url);
   rows.push({path,kind:context.ts_page_kind,key:context.ts_content_key,originalSha256:hashes.get(file),contact,proposedHtmlSha256:candidateHash,csp:policy,disposition:contact.requiresSeparation?'HOLD_CONTACT_SURFACE':'REVIEW_ONLY'});
  }
- assert.ok(rows.length,'No eligible analytics routes found');
+ // CF-R20+ retired the standalone commercial guides. Their replacements are
+ // mixed learning workspaces, not approved marketing-only analytics surfaces.
+ const canonicalHold=platform==='academy'&&manifest.onlineEnquiryCta?.mode==='CANONICAL_WHATSAPP_SINGLE_SCREEN';
+ const heldMixedLearningPages=[];
+ if(canonicalHold){
+  const entries=['/','/jee/','/jee-advanced/','/neet/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/'];
+  assert.deepEqual(new Set(manifest.onlineEnquiryCta.routes),new Set(entries),'Canonical enquiry route drift');
+  assert.equal(manifest.onlineEnquiryCta.contactInputsEnabled,false);
+  assert.equal(manifest.onlineEnquiryCta.networkSubmission,false);
+  assert.equal(rows.length,0,'Retired marketing route unexpectedly indexed');
+  assert.ok(urls.every(u=>!new URL(u).pathname.startsWith('/online-coaching/')),'Retired guide remains indexed');
+  for(const path of entries){
+   const url=p.origin+path,file=path.slice(1)+'index.html';
+   assert.ok(urls.includes(url)&&hashes.has(file),'Missing canonical mixed learning page '+path);
+   heldMixedLearningPages.push(path);
+  }
+ }else assert.ok(rows.length,'No eligible analytics routes found');
  if(platform==='admissions'){
   for(const file of ['surya/index.html','surya/portal.js','surya/portal.css'])assert.ok(hashes.has(file),'Missing owner portal artifact');
   for(const file of ['surya/index.html','surya/portal.js'])assert.doesNotMatch(readFileSync(join(dir,file),'utf8'),/ga01-browser\.mjs|googletagmanager\.com|GTM-MVP46SKZ/,'Analytics in owner portal');
  }
  const blocked=rows.filter(r=>r.contact.requiresSeparation).map(r=>r.path);
- return {mode:'GA01_FINAL_ARTIFACT_REVIEW_ONLY',platform,sourceHead:manifest.sourceHead,hostingSite:p.site,measurement:p.measurement,container:p.container,filesVerified:hashes.size,indexablePages:urls.length,eligibleMarketingPages:rows.length,heldContactPages:blocked,reviewablePages:rows.length-blocked.length,excludedPublicPages:urls.length-rows.length,sitemapSha256:digest(xml),originalConfigSha256:digest(JSON.stringify(config)),rows,productionConfigChanged:false,sourceArtifactChanged:false,containerDestinationVerified:false,privacyApproved:false,headerPrecedenceVerified:false,realVendorPayloadVerified:false,deployAuthorized:false};
+ return {mode:'GA01_FINAL_ARTIFACT_REVIEW_ONLY',platform,sourceHead:manifest.sourceHead,hostingSite:p.site,measurement:p.measurement,container:p.container,filesVerified:hashes.size,indexablePages:urls.length,eligibleMarketingPages:rows.length,heldContactPages:blocked,heldMixedLearningPages,reviewablePages:rows.length-blocked.length,excludedPublicPages:urls.length-rows.length,sitemapSha256:digest(xml),originalConfigSha256:digest(JSON.stringify(config)),rows,productionConfigChanged:false,sourceArtifactChanged:false,containerDestinationVerified:false,privacyApproved:false,headerPrecedenceVerified:false,realVendorPayloadVerified:false,deployAuthorized:false};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const [platform,dir,manifestPath,configPath,reportPath]=process.argv.slice(2);
@@ -50,5 +66,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const json=p=>JSON.parse(readFileSync(p,'utf8'));
  const report=reviewRelease(platform,dir,json(manifestPath),json(configPath));
  writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log('GA01 '+platform+': '+report.eligibleMarketingPages+' marketing routes reviewed, '+report.heldContactPages.length+' contact holds; no activation.');
+ console.log('GA01 '+platform+': '+report.eligibleMarketingPages+' marketing routes reviewed, '+report.heldContactPages.length+' contact holds; '+report.heldMixedLearningPages.length+' mixed-learning holds; no activation.');
 }

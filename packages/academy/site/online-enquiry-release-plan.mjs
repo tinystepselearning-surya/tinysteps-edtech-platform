@@ -1,12 +1,12 @@
 // Non-deployable CF-R13 routing proposal. Production configuration is deliberately untouched.
-import {coachingRoutes} from './online-coaching-routes.mjs';
+import {canonicalEnquiryEntries,coachingRedirects} from './canonical-enquiry-experience.mjs';
 import {enquiryEndpoint} from './online-enquiry-firebase-bootstrap.mjs';
 const endpoint=new URL(enquiryEndpoint),source=endpoint.pathname;
 const cspKey='content-security-policy';
 export function planOnlineEnquiryRouting(academy,admissions){
  const a=academy?.hosting,d=admissions?.hosting;
  if(a?.site!=='tiny-steps-academy-7a886'||d?.site!=='tiny-steps-admissions')throw Error('Unexpected Hosting targets');
- if(a.rewrites?.length||a.redirects?.length)throw Error('Academy routing changed; review required');
+ if(a.rewrites?.length||a.redirects!==undefined&&(!Array.isArray(a.redirects)||a.redirects.length!==coachingRedirects.length||!a.redirects.every((r,i)=>Object.keys(r).length===3&&r.source===coachingRedirects[i].source&&r.destination===coachingRedirects[i].destination&&r.type===301)))throw Error('Academy routing changed; review required');
  const rewrites=d.rewrites;
  if(!Array.isArray(rewrites)||rewrites.length!==1||rewrites[0]?.source!=='/surya/api/session'||rewrites[0]?.function?.functionId!=='admissionsOwnerSession'||rewrites[0]?.function?.region!=='asia-south1')throw Error('Admissions rewrite precedence changed; review required');
  if(!Array.isArray(d.redirects))throw Error('Admissions redirects unavailable');
@@ -23,7 +23,7 @@ export function planOnlineEnquiryRouting(academy,admissions){
  const connection=directives.filter(x=>x.startsWith('connect-src '));
  if(connection.length!==1||connection[0]!=="connect-src 'none'"||!directives.includes("form-action 'none'")||!directives.includes("script-src 'self'")||!directives.includes("frame-ancestors 'none'"))throw Error('Unexpected baseline browser policy');
  const apiOnlyCsp=directives.map(x=>x===connection[0]?'connect-src '+endpoint.origin:x).join('; ');
- return {mode:'NON_DEPLOYABLE_ROUTING_PROPOSAL',productionAuthorized:false,publicIntakeEnabled:false,academy:{scope:coachingRoutes.map(r=>r.path),baselineCsp:base,apiOnlyCsp,providerCspVerified:false},admissions:{proposedExactRewrite:{source,function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}},preserveOwnerRewrite:structuredClone(rewrites[0]),trailingSlashRequiresLiveVerification:d.trailingSlash===true},unresolved:['static API path collision check','Firebase Hosting exact rewrite and slash behavior','App Check provider CSP','trusted ingress and effective IAM','approved privacy notice and customer TTL']};
+ return {mode:'NON_DEPLOYABLE_ROUTING_PROPOSAL',productionAuthorized:false,publicIntakeEnabled:false,academy:{scope:[...canonicalEnquiryEntries],baselineCsp:base,apiOnlyCsp,providerCspVerified:false},admissions:{proposedExactRewrite:{source,function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}},preserveOwnerRewrite:structuredClone(rewrites[0]),trailingSlashRequiresLiveVerification:d.trailingSlash===true},unresolved:['static API path collision check','Firebase Hosting exact rewrite and slash behavior','App Check provider CSP','trusted ingress and effective IAM','approved privacy notice and customer TTL']};
 }
 
 // Stage an exact rewrite only from the verified static-file inventory. The
