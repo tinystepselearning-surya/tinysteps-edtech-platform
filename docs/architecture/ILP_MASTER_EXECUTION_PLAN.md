@@ -223,3 +223,6 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Default automatic movement after committed block changes, actual gap/obstacle wait, resume, automatic successful mission assessment, 2.5-second contextual rover coaching, optional auto drive/hints, previous/next navigation and compact controls. Existing assessment and manual controls preserved. Browser/unit tests updated; no new published activity. Prior EDX green, unified pending, Admissions R06 verifier blocker remains. See gameplay quality ledger. No merge/deploy or formal acceptance.
 
 - ILP06-E refinement: interactive Help me build selects a fitting piece or identifies obstacle without solving; earlier hint/assessment controls, visual finish marker, retry coaching scheduling and context-loss cleanup. Tests added; acceptance pending.
+
+### ILP06-F — Shape mission live coaching (2026-12-02)
+- Added deterministic partial shape recognition, exact automatic completion, contextual delayed guidance and visual correction for row/square missions. Correct sub-build acknowledged without accepting extra pieces. Updated focused tests and corrected sidebar test locator after prior unified Block Builder timeout; Canvas/workspace probes passed. No release or formal phase acceptance; latest CI pending.
