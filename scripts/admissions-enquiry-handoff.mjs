@@ -52,6 +52,18 @@ export function enrichEnquiry(html,page){
  // A compact contact band sits after the main content; approved hero and navigation unchanged.
  return html.replace('</main>',()=>'<div class="wrap sr-enquiry-wrap">'+panel+'</div></main>');
 }
+// Public conversion uses real, native contact routes; never intercept with a sample form.
+export function enrichPublicContactNavigation(html,page){
+ const c=contactContext(page.path);
+ assert.equal((html.match(/id="admissions-enquiry"/g)||[]).length,1,'Missing public contact section');
+ assert.ok(html.includes('href="tel:'+c.phone+'"'),'Missing published phone link');
+ assert.ok(html.includes('href="'+esc(contactEmail(c))+'"'),'Missing contextual email link');
+ assert.doesNotMatch(html,/<(?:form|input|textarea)\b|sr-smart-admission-demo|data-sr-demo-open/i);
+ return html.replace(/<div class="hero-actions">([\s\S]*?)<\/div>/, (all,inside)=>{
+  if(/href="(?:\/sri-raa?ma\/apply\/|#admissions-enquiry|tel:|mailto:)/.test(inside))return all;
+  return '<div class="hero-actions">'+inside+a('#admissions-enquiry',page.kind==='fees'?'Request fee information':'Discuss admissions','action secondary')+'</div>';
+ });
+}
 export function enquiryEvidence(){
  const routes=[...allowedRoutes.values()].map(p=>{const c=contactContext(p.path);return {path:p.path,partnerId:c.partnerId,funnel:c.funnel,campusId:c.campusId,campusSourceKey:c.campusId,canonicalCampusId:null,canonicalProgrammeId:null,canonicalCourseId:null,programmeSlug:c.programmeSlug,courseKind:null,intent:c.intent,phoneScope:c.phoneScope};});
  assert.equal(routes.length,25);

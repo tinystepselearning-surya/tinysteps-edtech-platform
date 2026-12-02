@@ -340,7 +340,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
   // Guidance remains usable without registering, tracking, or submitting a form.
   await page.goto(origin+'/');await page.locator('#academy-programmes').waitFor();
-  await page.getByRole('link',{name:'Explore online coaching guidance',exact:true}).click();
+  const heroCoaching=page.getByRole('link',{name:'Explore online coaching',exact:true});assert.ok(await heroCoaching.isVisible());assert.equal(await heroCoaching.getAttribute('href'),coachingHub);
+  await heroCoaching.click();
   await page.waitForURL(origin+coachingHub);await page.getByRole('heading',{level:1,name:'Find the right online preparation pathway'}).waitFor();
   for(const r of coachingRoutes){
    await page.goto(origin+r.path);await page.getByRole('heading',{level:1,name:r.title,exact:true}).waitFor();await verifyRenderedIndex();

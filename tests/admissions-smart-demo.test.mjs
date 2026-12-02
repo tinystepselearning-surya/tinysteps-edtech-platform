@@ -36,16 +36,11 @@ test('demo browser code parses and has no network or persistent storage mechanis
  assert.match(demoClientScript,/form\.reset/);
 });
 
-test('public composition requires explicit hosting-demo mode and preserves robots and canonical markup',()=>{
+test('demo cannot be composed into public Hosting; noindex preview remains available',()=>{
  const input=fixture.replace('noindex,nofollow','index,follow').replace('</head>','<link rel="canonical" href="https://admissions.tinystepslearning.com/sri-rama/"></head>');
  assert.throws(()=>enrichSmartDemo(input,demoPages[0]));
- assert.throws(()=>enrichSmartDemo(input,demoPages[0],{mode:'unknown'}));
- const html=enrichSmartDemo(input,demoPages[0],{mode:'hosting-demo'});
- assert.match(html,/content="index,follow"/);
- assert.match(html,/<link rel="canonical" href="https:\/\/admissions\.tinystepslearning\.com\/sri-rama\/">/);
- assert.ok(html.includes('integrity="'+demoScriptIntegrity+'"'));
- assert.match(html,/<form method="dialog" id="sr-demo-form">/);
- assert.doesNotMatch(html,/<form[^>]*\baction=|https:\/\/wa\.me\//i);
- const held=enrichSmartDemo(fixture,demoPages[0],{mode:'hosting-demo'});
- assert.match(held,/content="noindex,nofollow"/);
+ assert.throws(()=>enrichSmartDemo(input,demoPages[0],{mode:'hosting-demo'}),/denied/);
+ assert.throws(()=>enrichSmartDemo(fixture,demoPages[0],{mode:'hosting-demo'}),/denied/);
+ assert.throws(()=>enrichSmartDemo(input,demoPages[0],{mode:'unknown'}),/denied/);
+ assert.ok(enrichSmartDemo(fixture,demoPages[0]).includes('integrity="'+demoScriptIntegrity+'"'));
 });
