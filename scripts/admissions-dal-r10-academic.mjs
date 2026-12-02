@@ -1,4 +1,5 @@
 // DAL-R10A: original editorial pilot, never an exam-frequency or publication claim.
+import {expansion} from './admissions-dal-r10b-content.mjs';
 const origin='https://academy.tinystepslearning.com';
 const pilot={
  'worked-examples-to-independent-solving':{
@@ -48,14 +49,16 @@ const pilot={
  }
 };
 export const pilotSlugs=Object.freeze(Object.keys(pilot));
+const allAcademic={...pilot,...expansion};
+export const academicSlugs=Object.freeze(Object.keys(allAcademic));
 export function enrichAcademicDraft(d){
- const item=pilot[d.slug];return item?{...d,sections:[...d.sections,[...item.example]]}:d;
+ const item=allAcademic[d.slug];return item?{...d,sections:[...d.sections,[...item.example]]}:d;
 }
 export function enrichAcademicEvidence(entries){
  return Object.fromEntries(Object.entries(entries).map(([slug,e])=>{
-  const item=pilot[slug];if(!item)return [slug,e];
+  const item=allAcademic[slug];if(!item)return [slug,e];
   const questions=[...e.questions,...item.questions.map(([q,a])=>({q,a}))];
-  if(questions.length!==10||new Set(questions.map(q=>q.q.trim().toLowerCase())).size!==10)throw Error('Invalid R10A student question set: '+slug);
+  if(questions.length!==10||new Set(questions.map(q=>q.q.trim().toLowerCase())).size!==10)throw Error('Invalid R10 student question set: '+slug);
   return [slug,{...e,questions}];
  }));
 }
