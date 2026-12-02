@@ -13,7 +13,7 @@ let cases=0;
 try{
  for(const [platform,path] of [['academy','/online-coaching/'],['admissions','/'],['admissions','/sri-raama/']]){
   const p=platforms[platform],url=p.origin+path,csp=proposedPolicy(platform,path,readBaseline(platform)).proposed;
-  for(const mode of ['accept','decline','query','private','duplicate','navigation','engagement','contact','late-contact','post-consent-contact','cookie-isolation']){
+  for(const mode of platform==='academy'?['academy-held','private','query']:['accept','decline','query','private','duplicate','navigation','engagement','contact','late-contact','post-consent-contact','cookie-isolation']){
    const context=await browser.newContext({viewport:{width:375,height:812},serviceWorkers:'block'});
    const tags=[],unexpected=[],errors=[];
    try{
@@ -34,7 +34,7 @@ try{
     const target=mode==='query'?url+'?email=synthetic%40example.test':mode==='private'?p.origin+(platform==='academy'?'/jee/':'/surya/'):url;
     await page.goto(target,{waitUntil:'load'});
     const yes=page.getByRole('button',{name:'I am an adult — allow analytics',exact:true});
-    if(['query','private','contact'].includes(mode)){assert.equal(await yes.count(),0);assert.equal(tags.length,0);}
+    if(['academy-held','query','private','contact'].includes(mode)){assert.equal(await yes.count(),0);assert.equal(tags.length,0);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');}
     else{
      await yes.waitFor();assert.equal(tags.length,0);assert.equal(await page.evaluate(()=>typeof window.dataLayer),'undefined');
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');

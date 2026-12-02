@@ -32,10 +32,16 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-academy-unified-public.mjs
       - run: node --test tests/search-release.test.mjs tests/academy-public-indexing.test.mjs
+      - name: ILP inventory against exact unified candidate
+        run: |
+          node --test tests/ilp-academy-baseline.test.mjs
+          node scripts/ilp-academy-baseline.mjs release-evidence/academy-unified-public/manifest.json
       - name: Validate final Academy search artifact
         run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
       - name: Review analytics against final Academy artifact (no activation)
         run: node scripts/ga01-release-review.mjs academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/ga01-release-review.json
+      - name: Enforce Academy-wide Google analytics isolation
+        run: node scripts/ga01-academy-isolation.mjs release-evidence/academy-unified-public student
       - run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
@@ -51,7 +57,9 @@ jobs:
         run: |
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
-          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-preview-smoke.mjs"
+      - name: ILP consolidated exact-head acceptance (no deployment)
+        run: node scripts/ilp-release-acceptance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,8 +70,16 @@ jobs:
             release-evidence/academy-unified-public/search-report.json
             release-evidence/academy-unified-public/ga01-release-review.json
             release-evidence/academy-unified-public/ga01-browser-review.json
+            release-evidence/academy-unified-public/ga01-academy-isolation.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
+            release-evidence/academy-unified-public/ilp-browser-baseline.json
+            release-evidence/academy-unified-public/ilp-canvas-probe.json
+            release-evidence/academy-unified-public/ilp-workspace-probe.json
+            release-evidence/academy-unified-public/ilp-block-builder.json
+            release-evidence/academy-unified-public/ilp-exam-studio.json
+            release-evidence/academy-unified-public/ilp-release-acceptance.json
+            release-evidence/ilp-academy-baseline.json
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
       - name: Package verified student candidate

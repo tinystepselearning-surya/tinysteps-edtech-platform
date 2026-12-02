@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.1'
-      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs tests/ga01-engagement.test.mjs tests/ga01-conversion.test.mjs tests/ga01-release-review.test.mjs tests/ga01-reporting.test.mjs tests/ga01-gtm-export-review.test.mjs tests/ga01-admissions-release-candidate.test.mjs tests/ga01-gtm-semantic-review.test.mjs
+      - run: node --test tests/ga01-analytics.test.mjs tests/ga01-csp-review.test.mjs tests/ga01-engagement.test.mjs tests/ga01-conversion.test.mjs tests/ga01-release-review.test.mjs tests/ga01-reporting.test.mjs tests/ga01-gtm-export-review.test.mjs tests/ga01-admissions-release-candidate.test.mjs tests/ga01-gtm-semantic-review.test.mjs tests/ga01-academy-isolation.test.mjs
       - name: Prepare read-only owner reporting plan
         run: node scripts/ga01-reporting-plan.mjs > "$RUNNER_TEMP/ga01-reporting-plan.json"
       - uses: actions/upload-artifact@v4

@@ -2,7 +2,9 @@
 import {createAnalytics,eligiblePage,platforms,analyticsCookieNames} from './ga01-policy.mjs';
 import {documentHasContactSurface} from './ga01-contact-boundary.mjs';
 const platform=Object.keys(platforms).find(k=>platforms[k].origin===location.origin);
-if(platform && !document.getElementById('ts-analytics-choice')){
+// Academy has no isolated adult-marketing documents in its current unified release.
+// Even a mistakenly copied module on a retired Academy URL must not start tracking.
+if(platform==='admissions' && !document.getElementById('ts-analytics-choice')){
  const page=eligiblePage(platform,location.href),config=platforms[platform];
  let tag,observer,active=false;
  const model=createAnalytics({platform,href:location.href,referrer:document.referrer,

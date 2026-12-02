@@ -4,8 +4,8 @@ import {reportingPlan,summarizePeriod} from '../packages/analytics/ga01-reportin
 test('separate destinations and no query-string or user identifiers in planned dimensions',()=>{
  const a=reportingPlan('academy'),s=reportingPlan('admissions');
  assert.equal(a.property,'properties/566063784');assert.equal(s.property,'properties/566145618');
- assert.equal(a.searchConsoleProperty,'https://academy.tinystepslearning.com/');assert.equal(s.searchConsoleProperty,'https://admissions.tinystepslearning.com/');
- assert.equal(a.searchConsoleLinkVerified,false);assert.equal(s.dataRead,false);
+ assert.equal(a.searchConsoleProperty,'sc-domain:academy.tinystepslearning.com');assert.equal(s.searchConsoleProperty,'sc-domain:admissions.tinystepslearning.com');
+ assert.equal(a.ga4Disposition,'HELD_NO_ELIGIBLE_ROUTES');assert.equal(a.ga4ReportingEnabled,false);assert.equal(s.ga4ReportingEnabled,false);assert.equal(a.searchConsoleLinkVerified,false);assert.equal(s.dataRead,false);
  assert.deepEqual(a.reports.landing.dimensions,[{name:'landingPage'}]);
  assert.doesNotMatch(JSON.stringify(a.reports),/QueryString|userId|email/i);assert.equal(a.keyEventsEnabled,false);
  assert.deepEqual(a.reports.events.dimensionFilter.filter.inListFilter.values,a.eventNames);assert.throws(()=>reportingPlan('constructor'));

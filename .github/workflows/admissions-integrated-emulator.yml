@@ -17,6 +17,9 @@ on:
       - 'packages/academy/site/online-enquiry-firebase-*.mjs'
       - 'scripts/build-academy-enquiry-browser-candidate.mjs'
       - 'scripts/build-academy-unified-public.mjs'
+      - 'scripts/ga01-academy-isolation.mjs'
+      - 'packages/analytics/**'
+      - 'tests/ga01-academy-isolation.test.mjs'
       - 'scripts/academy-shell-router.js'
       - 'packages/academy/site/canonical-enquiry-experience.mjs'
       - 'scripts/verify-admissions-online-enquiry-emulator.mjs'
@@ -61,6 +64,7 @@ jobs:
           node scripts/build-academy-enquiry-browser-candidate.mjs
           node scripts/build-academy-unified-public.mjs release-evidence/academy-family-intake-candidate --family-intake-candidate
           test ! -e release-evidence/academy-family-intake-candidate/firebase.unified-public.json
+          node scripts/ga01-academy-isolation.mjs release-evidence/academy-family-intake-candidate family
           node_modules/.bin/playwright install --with-deps chromium
           node scripts/verify-admissions-multibrand.mjs
           node scripts/prepare-admissions-permanent-review.mjs
@@ -93,4 +97,5 @@ jobs:
             public/release-evidence/admissions-multibrand/online-enquiry-emulator.json
             public/release-evidence/admissions-multibrand/online-enquiry-browser-candidate/
             public/release-evidence/academy-family-intake-candidate/manifest.json
+            public/release-evidence/academy-family-intake-candidate/ga01-academy-isolation.json
           retention-days: 7
