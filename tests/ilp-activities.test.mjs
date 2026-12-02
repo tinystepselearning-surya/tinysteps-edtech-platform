@@ -7,7 +7,7 @@ import {replay} from '../packages/interactive-learning/workspace/history.ts';
 const add=(x,y,shape='square',rotation=0)=>({type:'add',shape,rotation,colour:'blue',at:{x,y}});
 const board=(commands)=>replay(createBoard(),commands).present;
 test('ILP activities are unique, age bounded and unpublished by default',()=>{
- assert.equal(constructionActivities.length,3);assert.deepEqual(publicActivities(constructionActivities),[]);
+ assert.equal(constructionActivities.length,4);assert.deepEqual(publicActivities(constructionActivities),[]);
  const a=constructionActivities[0];assert.throws(()=>defineActivities([a,a]),/identity/);
  assert.throws(()=>defineActivities([{...a,ageMin:2}]),/age/);
  assert.throws(()=>defineActivities([{...a,publication:'public'}]),/approval/);
@@ -25,4 +25,10 @@ test('square composition accepts horizontal and vertical beams and rejects wrong
  assert.equal(checkConstruction('build-a-big-square',board([add(0,0,'plate')])).kind,'retry');
  assert.equal(checkConstruction('block-builder-free',createBoard()).kind,'explore');
  assert.throws(()=>checkConstruction('unknown',createBoard()),/Unknown/);
+});
+
+test('bridge mission requires exactly three beams covering the marked river path',()=>{
+ assert.equal(checkConstruction('bridge-path',board([add(2,3,'beam'),add(4,3,'beam'),add(6,3,'beam')])).kind,'success');
+ assert.equal(checkConstruction('bridge-path',board([add(1,3,'beam'),add(3,3,'beam'),add(5,3,'beam')])).kind,'retry');
+ assert.equal(checkConstruction('bridge-path',board([add(2,3,'beam',90),add(4,3,'beam'),add(6,3,'beam')])).kind,'retry');
 });

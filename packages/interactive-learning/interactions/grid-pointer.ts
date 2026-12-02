@@ -1,9 +1,9 @@
 import {beginDrag,previewDrag,dropCommand,type Drag,type DragPreview} from './grid-drag.ts';
 import type {Board,Cell,Command} from '../workspace/board.ts';
-type Options=Readonly<{getBoard:()=>Board;mapPoint:(point:Cell)=>Cell|null;onSelect:(id:string)=>void;onPreview:(preview:DragPreview|null)=>void;onCommit:(command:Command)=>void;onCancel?:(reason:string)=>void}>;
+type Options=Readonly<{getBoard:()=>Board;mapPoint:(point:Cell)=>Cell|null;onSelect:(id:string)=>void;onPreview:(preview:DragPreview|null)=>void;onCommit:(command:Command)=>void;onCancel?:(reason:string)=>void;onEmptyTap?:(point:Cell)=>void}>;
 export function mountGridPointer(element:HTMLElement,options:Options):()=>void{
  const doc=element.ownerDocument,win=doc.defaultView;
- let active:{id:number;drag:Drag}|null=null,disposed=false;
+ let active:{id:number;drag:Drag|null;start:Cell;client:Cell}|null=null,disposed=false;
  const point=(e:PointerEvent)=>options.mapPoint({x:e.clientX,y:e.clientY});
  function finish(reason?:string,command?:Command){
   if(!active)return;
@@ -15,13 +15,14 @@ export function mountGridPointer(element:HTMLElement,options:Options):()=>void{
  function down(e:PointerEvent){
   if(disposed||active||!e.isPrimary||e.button!==0)return;
   const p=point(e);if(!p)return;
-  const drag=beginDrag(options.getBoard(),p);if(!drag)return;
+  const drag=beginDrag(options.getBoard(),p);if(!drag&&!options.onEmptyTap)return;
   try{element.setPointerCapture(e.pointerId);}catch{return;}
-  active={id:e.pointerId,drag};e.preventDefault();options.onSelect(drag.block.id);options.onPreview(previewDrag(options.getBoard(),drag,p));
+  active={id:e.pointerId,drag,start:p,client:{x:e.clientX,y:e.clientY}};e.preventDefault();if(drag){options.onSelect(drag.block.id);options.onPreview(previewDrag(options.getBoard(),drag,p));}
  }
- function move(e:PointerEvent){if(active?.id!==e.pointerId)return;e.preventDefault();options.onPreview(previewDrag(options.getBoard(),active.drag,point(e)));}
+ function move(e:PointerEvent){if(active?.id!==e.pointerId)return;e.preventDefault();if(active.drag)options.onPreview(previewDrag(options.getBoard(),active.drag,point(e)));}
  function up(e:PointerEvent){
   if(active?.id!==e.pointerId)return;
+  if(!active.drag){const p=point(e),tap=Math.hypot(e.clientX-active.client.x,e.clientY-active.client.y)<=8;finish();if(tap&&p)options.onEmptyTap?.(p);return;}
   const command=dropCommand(options.getBoard(),active.drag,point(e));finish(command?undefined:'Invalid drop',command??undefined);
  }
  function cancel(e:PointerEvent){if(active?.id===e.pointerId)finish('Drag cancelled');}

@@ -39,6 +39,7 @@ try{
      await page.goto(origin+prefix);await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.draws);
      const canvas=page.locator('canvas');
      const pixel=()=>canvas.evaluate(c=>Array.from(c.getContext('2d').getImageData(Number(c.dataset.sampleX),Number(c.dataset.sampleY),1,1).data));
+     await page.waitForFunction(()=>{const c=document.querySelector('canvas');if(!c?.dataset.sampleX)return false;const p=c.getContext('2d').getImageData(Number(c.dataset.sampleX),Number(c.dataset.sampleY),1,1).data;return p[0]===34&&p[1]===68&&p[2]===102&&p[3]===255;},null,{timeout:5000});
      assert.deepEqual(await pixel(),[34,68,102,255]);
      assert.ok(await canvas.evaluate(c=>c.width*c.height<=4194304&&c.width<=4096&&c.height<=4096&&c.width<=c.clientWidth*2+1));
      const step=page.getByRole('button',{name:'Move right'});await step.focus();await step.press('Enter');

@@ -202,3 +202,8 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 ### ILP05-A / ILP06-A checkpoint — activity framework and first playable preview (2026-12-02)
 - [Activity and Block Builder implementation](ILP05_06_BLOCK_BUILDER.md): versioned preview registry with academic review gate, reusable React workspace using shared model/history/Canvas/pointer, free exploration and two guided challenges with hints/feedback; three draft activity definitions, no published activities.
 - Added actual isolated preview app (apps/ilp-preview), unit tests and Chromium/WebKit desktop/compact learning journeys in existing non-deploy CI. No changes to existing public routes, dependencies, hosting or English. Prior 347c371 unit/build and unified build/search steps passed, Admissions success; full latest verification pending. Full ILP05/06 scope and prior gates remain open, 0/29 formal accepted. No merge/deployment.
+
+### ILP06-B — Gameplay quality correction (2026-12-02)
+- Owner rejected form-heavy preview after local hands-on use; do not expand catalogue until revised pilot reviewed. [Game quality correction](ILP06_GAMEPLAY_QUALITY.md).
+- Implemented visual palette, direct drag and tap placement, compact game-first layout, river-path composition mission, progress and feedback; accessible control fallback retained. Four draft activities, not published. Preview only.
+- Prior unified CI failed exact Canvas pixel assertion; bounded frame-readiness wait retains exact assertion, root cause not yet proven. Added direct manipulation checks; latest CI pending. No formal phase acceptance or deployment.

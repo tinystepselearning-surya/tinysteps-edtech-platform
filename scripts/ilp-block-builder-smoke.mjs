@@ -37,15 +37,24 @@ try{
     const button=name=>page.getByRole('button',{name,exact:true});
     const feedback=page.getByRole('region',{name:'Challenge feedback'});
     const press=async name=>{const b=button(name);await b.focus();await b.press('Enter');};
+    const canvas=page.locator('canvas');
+    await page.waitForFunction(()=>document.querySelector('canvas').width>300);
+    const cell=async(x,y)=>{await canvas.scrollIntoViewIfNeeded();const b=await canvas.boundingBox();const s=Math.min(b.width/10,b.height/7);return {x:b.x+(b.width-10*s)/2+x*s,y:b.y+(b.height-7*s)/2+y*s};};
+    const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
+    await tapCell(2.5,3.5);await tapCell(4.5,3.5);await tapCell(6.5,3.5);
+    await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
+    await press('Reset');
+    if(width!==390){const piece=button('Beam');const box=await piece.boundingBox();const dest=await cell(2.5,3.5);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(dest.x,dest.y,{steps:8});await page.mouse.up();await page.getByText('1 pieces',{exact:true}).waitFor();}
+    await page.getByRole('button',{name:/Make a row/}).click();
+    await page.getByText('Keyboard and accessible board controls',{exact:true}).click();
     const place=async(x,y,shape='square')=>{
      await page.getByLabel('Shape',{exact:true}).selectOption(shape);
      await page.getByLabel('Column',{exact:true}).selectOption(String(x));
      await page.getByLabel('Row',{exact:true}).selectOption(String(y));
      if(width===390)await button('Place block').tap();else await press('Place block');
     };
-    await page.getByLabel('Choose activity').selectOption('three-square-row');
     await press('Check my build');await feedback.getByText('Use exactly three small square blocks.',{exact:true}).waitFor();
-    await press('Show a hint');await feedback.getByText('Choose square blocks, not beams or plates.',{exact:true}).waitFor();
+    await press('Need a hint?');await feedback.getByText('Choose square blocks, not beams or plates.',{exact:true}).waitFor();
     await place(0,0);await place(1,0);await place(3,0);
     await press('Check my build');await feedback.getByText('Move the squares into the same row with no gaps.',{exact:true}).waitFor();
     await press('Move left');await press('Check my build');
@@ -54,10 +63,10 @@ try{
     await press('Redo');await press('Check my build');await feedback.getByText('You made a row of three touching squares with no gaps.',{exact:true}).waitFor();
     await place(0,0);await page.getByText('That space is occupied. Try another place.',{exact:true}).waitFor();
     await page.getByRole('heading',{name:'Blocks on the board (3)',exact:true}).waitFor();
-    await page.getByLabel('Choose activity').selectOption('build-a-big-square');
-    await press('Reset board');await place(2,2,'beam');await place(2,3);await place(3,3);
+    await page.getByRole('button',{name:/Build a bigger square/}).click();
+    await press('Reset');await place(2,2,'beam');await place(2,3);await place(3,3);
     await press('Check my build');await feedback.getByText('Your three pieces fill a square with two cells on each side.',{exact:true}).waitFor();
-    await page.getByLabel('Choose activity').selectOption('block-builder-free');
+    await page.getByRole('button',{name:/Free building/}).click();
     await press('Reflect on my build');await feedback.getByText('Explore your design. Explain what you made and what you could change.',{exact:true}).waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Preview overflow');
     await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
