@@ -267,3 +267,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 04B: five waves/optics/fields/capacitance labs and 20 draft programme questions (27 labs / 108 pairs total). Staged separately from the active 04A CI; advance only after baseline acceptance. Model and browser tests added; no deployment.
 
 - Exam-first 05A: five chemistry foundation labs, 20 draft questions, orbital constraint checks, electron bookkeeping, ordinal periodic exceptions and rotatable 3D molecular projections. 32 labs / 128 pairs. Stacked on 04B while preceding browser verification runs; exact CI pending, no deployment.
+
+- 05A follow-up: scene-adjacent molecule and bond example controls, improved projection depth ordering and orbital equivalent-slot tests; CI pending.
