@@ -28,6 +28,14 @@ export function createEditorialRecord(article,evidence,{examScope={mode:'evergre
  requireThat(article&&article.status==='draft'&&article.authorId===null&&article.approvedAt===null,'Only unattributed drafts may enter the rehearsal');
  return clone({article,evidence,examScope,author:null,status:'draft',version:1,revision:1,review:null,approval:null,release:null,audit:[]});
 }
+export function createAdminDraft({title,slug:id,topic},actor,{asOf}={}){
+ role(actor,'platform-admin');requireThat(validDate(asOf)&&text(title)&&title.length<=180&&slug(id)&&id.length<=100&&categories.includes(topic),'Invalid draft details');
+ const r=createEditorialRecord({slug:id,topic,title:title.trim(),summary:'',sections:[],status:'draft',authorId:null,approvedAt:null},{answer:'',application:'',limitations:'',sourceIds:[],questions:[]});
+ r.audit.push({version:1,revision:1,action:'create',from:null,to:'draft',actorId:actor.id,role:actor.role,date:asOf,note:null,digest:digest(r)});return r;
+}
+function validApproval(r){
+ const a=r.approval;return a&&a.digest===digest(r)&&a.founderId===r.author?.id&&((a.mode==='founder-direct'&&a.actorId===a.founderId)||(a.mode==='admin-on-behalf'&&text(a.actorId)&&a.actorId!==a.founderId&&a.founderConsentConfirmed===true));
+}
 export function transition(record,command,actor,{expectedVersion,asOf}={}){
  requireThat(validDate(asOf),'Invalid workflow date');
  requireThat(record.version===expectedVersion,'Version conflict');
@@ -35,7 +43,7 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
  const r=clone(record),action=command?.action;
  const from=r.status;
  if(action==='edit'){
-  role(actor,'platform-admin');requireThat(['draft','changes-requested'].includes(r.status),'Reopen before editing');
+  role(actor,'platform-admin');requireThat(['draft','changes-requested','reviewed','approved','release-ready'].includes(r.status),'Deleted articles cannot be edited');
   const patch=command.patch||{};
   requireThat(Object.keys(patch).every(k=>['title','summary','sections'].includes(k)),'Unsupported article edit');
   Object.assign(r.article,clone(patch));
@@ -53,26 +61,35 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   r.review={actorId:actor.id,date:asOf,digest:digest(r),note:command.note};r.status='reviewed';
  }else if(action==='approve'){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&command.confirmAttribution===true,'Assigned founder approval of reviewed revision required');
-  requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);r.approval={actorId:actor.id,date:asOf,digest:digest(r)};r.status='approved';
+  requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);r.approval={actorId:actor.id,founderId:r.author.id,mode:'founder-direct',date:asOf,digest:digest(r)};r.status='approved';
+ }else if(action==='approve-on-behalf'){
+  role(actor,'platform-admin');requireThat(['draft','reviewed'].includes(r.status)&&authorValid(r,asOf)&&actor.id!==r.author.id&&command.confirmFounderConsent===true&&command.confirmEvidence===true,'Explicit founder consent and admin review required');
+  requireThat(command.note===undefined||typeof command.note==='string'&&command.note.length<=1000,'Invalid approval note');validateContent(r,asOf);
+  if(r.status==='reviewed')requireThat(r.review?.digest===digest(r),'Reviewed revision changed');
+  else r.review={actorId:actor.id,date:asOf,digest:digest(r),note:'Admin reviewed content and evidence'};
+  r.approval={actorId:actor.id,founderId:r.author.id,mode:'admin-on-behalf',founderConsentConfirmed:true,date:asOf,digest:digest(r)};r.status='approved';
  }else if(action==='founder-request-changes'){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&text(command.note)&&command.note.length<=1000,'Assigned founder feedback required');
   r.review=null;r.approval=null;r.release=null;r.status='changes-requested';
  }else if(action==='prepare-release'){
-  role(actor,'platform-admin');requireThat(r.status==='approved'&&r.approval?.digest===digest(r)&&r.review?.digest===digest(r)&&actor.id!==r.approval.actorId,'Founder-approved revision required for release');
+  role(actor,'platform-admin');requireThat(r.status==='approved'&&validApproval(r)&&r.review?.digest===digest(r)&&actor.id!==r.author.id,'Founder-approved revision required for release');
   validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');
   const article={...r.article,status:'published',authorId:r.author.id,reviewerId:r.review.actorId,approvedAt:r.approval.date,publishedAt:asOf,modifiedAt:asOf};
   const metadata=publicationMetadata(article,r.author,r.evidence,asOf);
   r.release={mode:'LOCAL_CANDIDATE_ONLY',preparedAt:asOf,digest:digest(r),actorId:actor.id,metadata};r.status='release-ready';
+ }else if(action==='delete'){
+  role(actor,'platform-admin');requireThat(r.status!=='deleted'&&command.confirmDelete===true,'Confirm deletion');
+  r.status='deleted';r.review=null;r.approval=null;r.release=null;r.revision++;
  }else if(action==='reopen'){
   role(actor,'platform-admin');requireThat(['reviewed','approved','release-ready'].includes(r.status)&&text(command.note),'Reopen note required');
   r.status='draft';r.review=null;r.approval=null;r.release=null;r.revision++;
  }else throw Error('Unknown action');
- r.version++;r.audit.push({version:r.version,revision:r.revision,action,from,to:r.status,actorId:actor.id,role:actor.role,date:asOf,note:text(command.note)?command.note:null,digest:digest(r)});
+ r.version++;r.audit.push({version:r.version,revision:r.revision,action,from,to:r.status,actorId:actor.id,role:actor.role,date:asOf,note:text(command.note)?command.note:null,digest:digest(r),...(action==='approve'||action==='approve-on-behalf'?{approvalMode:r.approval.mode,founderId:r.approval.founderId}: {})});
  return r;
 }
 export function releaseCandidate(record,asOf){
- requireThat(validDate(asOf)&&record.status==='release-ready'&&record.release?.digest===digest(record)&&record.review?.digest===digest(record)&&record.approval?.digest===digest(record)&&record.release.preparedAt<=asOf,'No valid release candidate');
- requireThat(record.release.mode==='LOCAL_CANDIDATE_ONLY'&&validDate(record.review.date)&&validDate(record.approval.date)&&validDate(record.release.preparedAt)&&record.review.date<=record.approval.date&&record.approval.date<=record.release.preparedAt&&record.author.approvedAt<=record.review.date&&text(record.review.actorId)&&text(record.approval.actorId)&&text(record.release.actorId)&&record.release.actorId!==record.approval.actorId&&record.review.actorId!==record.author.id&&record.approval.actorId===record.author.id,'Invalid editorial decision chronology or identities');
+ requireThat(validDate(asOf)&&record.status==='release-ready'&&record.release?.digest===digest(record)&&record.review?.digest===digest(record)&&validApproval(record)&&record.release.preparedAt<=asOf,'No valid release candidate');
+ requireThat(record.release.mode==='LOCAL_CANDIDATE_ONLY'&&validDate(record.review.date)&&validDate(record.approval.date)&&validDate(record.release.preparedAt)&&record.review.date<=record.approval.date&&record.approval.date<=record.release.preparedAt&&record.author.approvedAt<=record.review.date&&text(record.review.actorId)&&text(record.approval.actorId)&&text(record.release.actorId)&&record.release.actorId!==record.author.id&&record.review.actorId!==record.author.id,'Invalid editorial decision chronology or identities');
  validateContent(record,asOf);requireThat(authorValid(record,asOf),'Author approval required');
  const article={...record.article,status:'published',authorId:record.author.id,reviewerId:record.review.actorId,approvedAt:record.approval.date,publishedAt:record.release.preparedAt,modifiedAt:record.release.preparedAt};
  return {...clone(record.release),metadata:publicationMetadata(article,record.author,record.evidence,asOf)};

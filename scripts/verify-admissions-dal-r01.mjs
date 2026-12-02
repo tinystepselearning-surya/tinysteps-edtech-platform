@@ -67,7 +67,7 @@ try{
   await state('draft');
   await post(page.getByRole('button',{name:'Assign synthetic founder · admin'}));await page.getByText(/Author: Synthetic author/).waitFor({state:'visible'});await state('draft');
   const review=page.locator('form').filter({has:page.getByRole('button',{name:'Submit for founder approval'})});
-  await review.locator('textarea').fill('Synthetic admin academic review');await review.locator('input[type=checkbox]').check();await post(review.getByRole('button'));await state('reviewed');
+  await review.locator('input[type=checkbox]').check();await post(review.getByRole('button'));await state('reviewed');
   await page.getByRole('link',{name:'Open founder approval queue'}).click();
   await page.getByRole('heading',{name:'Awaiting my approval (1)'}).waitFor({state:'visible'});
   const approve=page.locator('form').filter({has:page.getByRole('button',{name:'Approve article · founder'})});
@@ -76,8 +76,12 @@ try{
   await page.goto(studioOrigin+'/');await state('approved');
   await post(page.getByRole('button',{name:'Prepare local candidate · admin'}));await state('release-ready');
   assert.ok(await page.getByRole('heading',{name:'Local metadata candidate'}).isVisible());
-  const reopen=page.locator('form').filter({has:page.getByRole('button',{name:'Reopen and invalidate approvals · admin'})});
-  await reopen.locator('textarea').fill('Synthetic revision');await post(reopen.getByRole('button'));await state('draft');
+  const edit=page.locator('form').filter({has:page.getByRole('button',{name:'Save revision · admin'})});await edit.locator('input[name=title]').fill('Revised fixture title');await post(edit.getByRole('button'));await state('draft');
+  const proxy=page.locator('form').filter({has:page.getByRole('button',{name:'Approve on behalf of founder'})});await proxy.locator('input[type=checkbox]').check();await post(proxy.getByRole('button'));await state('approved');
+  await page.getByText('Approval: Recorded by admin on behalf of founder',{exact:true}).waitFor({state:'visible'});
+  await post(page.getByRole('button',{name:'Prepare local candidate · admin'}));await state('release-ready');
+  const deletion=page.locator('form').filter({has:page.getByRole('button',{name:'Delete blog'})});await deletion.locator('input[type=checkbox]').check();await post(deletion.getByRole('button'));await state('deleted');
+  await page.getByText('Add new blog',{exact:true}).click();const add=page.locator('form').filter({has:page.getByRole('button',{name:'Add blog',exact:true})});await add.locator('input[name=title]').fill('Synthetic new blog');await post(add.getByRole('button'));await state('draft');await page.getByRole('heading',{name:'Synthetic new blog',exact:true}).waitFor({state:'visible'});
   const wrongOrigin=await fetch(studioOrigin+'/',{method:'POST',headers:{origin:'https://example.com','content-type':'application/x-www-form-urlencoded'},body:'action=submit'});
   assert.equal(wrongOrigin.status,403);
   const badToken=await fetch(studioOrigin+'/',{method:'POST',headers:{origin:studioOrigin,'content-type':'application/x-www-form-urlencoded'},body:'csrf='+encodeURIComponent('é'.repeat(64))});

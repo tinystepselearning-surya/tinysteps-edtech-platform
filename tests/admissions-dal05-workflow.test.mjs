@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {drafts} from '../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
-import {createEditorialRecord,transition,releaseCandidate} from '../scripts/admissions-dal05-workflow.mjs';
+import {createEditorialRecord,createAdminDraft,transition,releaseCandidate} from '../scripts/admissions-dal05-workflow.mjs';
 const date='2026-12-02',draft=drafts[0],evidence=evidenceByArticle[draft.slug];
 const actors={'platform-admin':{id:'admin',role:'platform-admin'},founder:{id:'author',role:'founder'}};
 const author={id:'author',name:'Synthetic',designation:'Test',bio:'Test fixture',slug:'synthetic',approved:true,approvedAt:date};
@@ -46,11 +46,32 @@ test('changed content and expired official facts cannot be released',()=>{
  assert.throws(()=>go(approved(scoped),'prepare-release','platform-admin',{},'2026-12-10'),/stale/);
 });
 
-test('only two editorial roles exist and admin may review and prepare but never approve',()=>{
+test('only two roles exist and admin cannot impersonate direct founder approval',()=>{
  const r=reviewed(start());
  assert.equal(r.review.actorId,'admin');
  assert.throws(()=>go(r,'approve','platform-admin',{confirmAttribution:true}),/Role/);
  for(const role of ['owner','editor','reviewer','publisher'])assert.throws(()=>transition(r,{action:'reopen',note:'Legacy role'},{id:'legacy',role},{expectedVersion:r.version,asOf:date}),/Role/);
  assert.throws(()=>go(go(start(),'assign-author','platform-admin',{author}),'submit','platform-admin'),/Explicit admin evidence review/);
  const result=go(approved(start()),'prepare-release','platform-admin');assert.equal(result.review.actorId,result.release.actorId);assert.equal(result.approval.actorId,author.id);
+});
+
+test('admin can record consent after personal review without impersonating founder, then prepare release',()=>{
+ const r=go(start(),'assign-author','platform-admin',{author});
+ assert.throws(()=>go(r,'approve-on-behalf','platform-admin',{confirmEvidence:true}),/Explicit founder consent/);
+ assert.throws(()=>go(r,'approve-on-behalf','founder',{confirmEvidence:true,confirmFounderConsent:true}),/Role/);
+ for(const draft of [r,reviewed(start())]){
+  const a=go(draft,'approve-on-behalf','platform-admin',{confirmEvidence:true,confirmFounderConsent:true,note:'In-person review'});
+  assert.equal(a.status,'approved');assert.equal(a.approval.actorId,'admin');assert.equal(a.approval.founderId,author.id);assert.equal(a.approval.mode,'admin-on-behalf');assert.equal(a.audit.at(-1).approvalMode,'admin-on-behalf');
+  const released=go(a,'prepare-release','platform-admin');assert.equal(releaseCandidate(released,date).mode,'LOCAL_CANDIDATE_ONLY');
+  const changed=go(a,'edit','platform-admin',{patch:{title:'Changed after approval'}});assert.equal(changed.status,'draft');assert.equal(changed.approval,null);assert.throws(()=>go(changed,'prepare-release','platform-admin'),/Founder-approved revision/);
+  const deleted=go(released,'delete','platform-admin',{confirmDelete:true});assert.equal(deleted.status,'deleted');assert.equal(deleted.approval,null);assert.equal(deleted.release,null);assert.throws(()=>releaseCandidate(deleted,date),/No valid release/);assert.throws(()=>go(deleted,'edit','platform-admin'),/Deleted articles/);
+ }
+});
+test('only admin can add or delete; deletion preserves history',()=>{
+ const input={title:'New article',slug:'new-article',topic:'jee'};
+ const r=createAdminDraft(input,actors['platform-admin'],{asOf:date});assert.equal(r.status,'draft');assert.equal(r.audit[0].action,'create');
+ assert.throws(()=>createAdminDraft(input,actors.founder,{asOf:date}),/Role/);
+ assert.throws(()=>go(r,'delete','founder',{confirmDelete:true}),/Role/);
+ assert.throws(()=>go(r,'delete','platform-admin'),/Confirm deletion/);
+ const deleted=go(r,'delete','platform-admin',{confirmDelete:true});assert.equal(deleted.audit.length,2);assert.equal(deleted.article.title,'New article');
 });
