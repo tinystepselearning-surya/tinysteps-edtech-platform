@@ -166,3 +166,9 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Next: establish exact main SHAs and route/model/game inventory, run current baseline checks in both repos, capture production release provenance and accessibility/performance baselines; complete ILP00; then ILP01 architecture ADRs and R01a.
 - Decision: single documentation source of truth in EdTech repo; English remains separate. Targets, dependencies, package layout, technology candidates, release slices and acceptance metrics are proposals requiring validation.
 - Change log v1.0: consolidated previous STL and ILP proposals into ILP00–28, retained age 3–Grade 12 scope, integrated existing English games, corrected pilot dependencies, added security/privacy, curriculum, SEO, release and evidence gates. This plan is documentation-only.
+
+### ILP00-A checkpoint (2026-12-02)
+- Evidence: [Pinned source and CI baseline audit](ILP00_BASELINE_AUDIT.md), commit [c39eda3](https://github.com/tinystepselearning-surya/tinysteps-edtech-platform/commit/c39eda30a41bad48a53c649cbe8e4ad3b0e4a5af), PR #189.
+- Exact main baselines established: EdTech 192b0cf0e4b6674bf31d50b8321176f3dcd5ca2c (1418 tracked blobs); English c88536d42ee56b3e07c1a0fcbb1a10c41dcfd728 (3423). Both trees non-truncated. Recorded source model IDs, game registry (23 entries, 14 enabled), overlap, existing English Firebase game engine contracts, release and historical CI evidence.
+- ILP00 remains Audit in progress: targeted inventory and historical CI verified; runtime mapping, full exact-head focused checks, live release provenance, manual accessibility/performance and academic review gates outstanding. No new runtime code or deployment; no ILP increment completed.
+- Next: ILP00-B runtime inventory, focused baseline checks and dependency/security/accessibility/performance evidence, then ILP00-C closure. ILP01 not started. PR #189 remains open; check CI on exact current head, not earlier document commit.
