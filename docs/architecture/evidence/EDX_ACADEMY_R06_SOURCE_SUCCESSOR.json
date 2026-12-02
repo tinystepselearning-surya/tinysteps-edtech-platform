@@ -227,6 +227,7 @@
     "infrastructure/admissions/public-enquiry/functions/package.json",
     "packages/academy/site/online-coaching-routes.mjs",
     "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
+    "packages/academy/site/online-enquiry-firebase-config.mjs",
     "packages/academy/site/online-enquiry-firebase-entry.mjs",
     "packages/academy/site/online-enquiry-form.mjs",
     "packages/design-system/academy-programme-navigation.css",

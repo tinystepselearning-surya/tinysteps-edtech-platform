@@ -8,6 +8,8 @@ import {createAppCheckVerifier} from '../infrastructure/admissions/public-enquir
 import {coachingRoutes,renderCoachingGuide,preparationNeeds} from '../packages/academy/site/online-coaching-routes.mjs';
 import {renderOnlineEnquiryForm,renderCoachingEnquiryReview,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
 import {createFirebaseEnquiryTransport,validateEnquiryWebConfig,firebaseAppName} from '../packages/academy/site/online-enquiry-firebase-bootstrap.mjs';
+import {enquiryWebConfig} from '../packages/academy/site/online-enquiry-firebase-config.mjs';
+import {enquiryRegistration,bindConfiguredEnquiryForm} from '../packages/academy/site/online-enquiry-firebase-entry.mjs';
 const request=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'jee-main',adultName:'Synthetic Review',mobile:'9999999999',level:'class-11',stream:null,preparationNeed:'build-foundations',adultAttested:true,callbackRequested:true,noticeVersion,...extra});
 const client={verified:true,appId:'synthetic-web-app',rateSubject:'fixture-client'};
 const policy={enabled:true,retentionDays:30,rateSecret:'synthetic-test-secret-not-used-in-production',now:()=>1800000000000};
@@ -125,4 +127,16 @@ test('Firebase bootstrap is lazy, dedicated, config-bound and retries with fresh
  const x=request();await transport(x);await transport(x);
  assert.deepEqual([loads,apps,checks,tokens],[1,1,1,2]);assert.deepEqual(seen,['fresh-1','fresh-2']);
  assert.throws(()=>createFirebaseEnquiryTransport({config,currentOrigin:'https://example.invalid',loadSdk:async()=>sdk}));
+});
+
+test('registered Academy enquiry browser candidate uses the dedicated Admissions app, not the admin app',()=>{
+ assert.ok(Object.isFrozen(enquiryWebConfig));
+ assert.deepEqual(validateEnquiryWebConfig(enquiryWebConfig),enquiryWebConfig);
+ assert.equal(enquiryWebConfig.projectId,'tiny-steps-admissions');
+ assert.equal(enquiryWebConfig.appId,'1:528333125571:web:67e757ca3889b49683ef76');
+ assert.deepEqual(enquiryRegistration,{projectId:enquiryWebConfig.projectId,appId:enquiryWebConfig.appId});
+ assert.equal(typeof bindConfiguredEnquiryForm,'function');
+ assert.deepEqual(Object.keys(enquiryWebConfig).sort(),['apiKey','appId','projectId','recaptchaSiteKey']);
+ // Importing the configured entry does not initialize Firebase or collect a token.
+ for(const r of coachingRoutes)assert.doesNotMatch(renderCoachingGuide(r),/online-enquiry-firebase|<form\b|recaptcha\/enterprise/);
 });

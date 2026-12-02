@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync} from 'node:
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {build} from 'vite';
+import {enquiryWebConfig} from '../packages/academy/site/online-enquiry-firebase-config.mjs';
 const expected='13.4.0',pkg=JSON.parse(readFileSync('node_modules/firebase/package.json','utf8'));
 assert.equal(pkg.version,expected,'Wrong isolated Firebase Web SDK version');
 const out=resolve('release-evidence/admissions-multibrand/online-enquiry-browser-candidate');
@@ -13,5 +14,6 @@ const files=readdirSync(out).sort().map(path=>{assert.match(path,/\.mjs$/);const
 assert.ok(files.some(f=>f.path==='online-enquiry-firebase.mjs'));assert.ok(files.length>1,'SDK must remain lazily split');
 const module=await import(new URL('../release-evidence/admissions-multibrand/online-enquiry-browser-candidate/online-enquiry-firebase.mjs',import.meta.url));
 assert.equal(typeof module.bindConfiguredEnquiryForm,'function');
-writeFileSync(resolve(out,'manifest.json'),JSON.stringify({mode:'ISOLATED_BROWSER_SDK_CANDIDATE',firebaseVersion:expected,productionAuthorized:false,publicHosting:false,files},null,2)+'\n');
+assert.deepEqual(module.enquiryRegistration,{projectId:enquiryWebConfig.projectId,appId:enquiryWebConfig.appId});
+writeFileSync(resolve(out,'manifest.json'),JSON.stringify({mode:'ISOLATED_BROWSER_SDK_CANDIDATE',firebaseVersion:expected,enquiryRegistration:module.enquiryRegistration,liveAppCheckVerified:false,productionAuthorized:false,publicHosting:false,files},null,2)+'\n');
 console.log('Online enquiry Firebase SDK candidate compiled; no initialization, public publication or live token request.');
