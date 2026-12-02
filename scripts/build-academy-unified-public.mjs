@@ -88,10 +88,10 @@ try{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
   h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');
-  if(path.startsWith('/tg-eapcet/'))h=h.replace(/<body\b[^>]*>/i,m=>m+'<nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>');
+  if(path.startsWith('/tg-eapcet/'))h=h.replace(path==='/tg-eapcet/'?/<\/body>/i:/<body\b[^>]*>/i,m=> (path==='/tg-eapcet/'?'':m)+'<nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/study-guides/"'+(path==='/tg-eapcet/study-guides/'?' aria-current="page"':'')+'>Study guides</a><a href="/tg-eapcet/test-centre/"'+(path==='/tg-eapcet/test-centre/'?' aria-current="page"':'')+'>Test centre</a></nav>'+(path==='/tg-eapcet/'?m:''));
   if(path.startsWith('/ap-eapcet/')&&!path.startsWith('/ap-eapcet/practice/')){
    h=h.replace('<body>','<body class="academy-ap-guide">');
-   h=h.replace('<header><a href="/">Tiny Steps Academy</a><a href="/jee/">JEE Main</a><a href="/ap-eapcet/">AP EAPCET</a><a href="/ap-eapcet/practice/">Student workspace</a></header>','<nav class="academy-programme-local" aria-label="AP EAPCET study links"><a href="/ap-eapcet/practice/">Student workspace</a></nav>');
+   h=h.replace('<header><a href="/">Tiny Steps Academy</a><a href="/jee/">JEE Main</a><a href="/ap-eapcet/">AP EAPCET</a><a href="/ap-eapcet/practice/">Student workspace</a></header>',path==='/ap-eapcet/'?'':'<nav class="academy-programme-local" aria-label="AP EAPCET study links"><a href="/ap-eapcet/practice/">Student workspace</a></nav>');
   }
   if(path.startsWith('/neet/')){const previous='<header><strong>Tiny Steps <span>ACADEMY</span></strong><span>NEET UG · SELF-STUDY</span></header>';assert.ok(h.includes(previous),'Unexpected NEET brand shell');h=h.replace(previous,'');}
   if(path.startsWith('/tg-eapcet/'))h=h.replace('<strong>Tiny Steps Academy · TG EAPCET</strong>','');
