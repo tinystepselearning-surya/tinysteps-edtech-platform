@@ -65,7 +65,22 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await click('Ready for case review');
   await choose('leadState','received');await wait('rows','No records');
   await choose('leadState','review-ready');await wait('rows','Lead');await pick();
-  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');await pick();await wait('actions','Open existing case');assert.equal(await p.getByRole('button',{name:'Open held admission case',exact:true}).count(),0);await click('Open existing case');await wait('heading','Admission cases');await wait('selected','Case');
+  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');await pick();await wait('actions','Open existing case');assert.equal(await p.getByRole('button',{name:'Open held admission case',exact:true}).count(),0);
+// Existing-case navigation is read-only; assert the exact selected case and scoped point read.
+  const beforeNavigation=(await svc.crmOverview(fixture.idToken,{...s,kind:'case',leadId:null,limit:10,after:null})).records;
+  assert.equal(beforeNavigation.length,1);
+  const existingCase=beforeNavigation[0],navigationRequests=[];
+  const observeNavigation=req=>{if(req.method()==='POST'&&req.url().startsWith(origin+'/surya/api/'))navigationRequests.push({path:new URL(req.url()).pathname.split('/').pop(),body:req.postDataJSON()});};
+  p.on('request',observeNavigation);
+  try{
+   await p.getByRole('button',{name:'Open existing case',exact:true}).click();
+   await wait('heading','Admission cases');
+   await wait('selected','Case '+existingCase.admissionCaseId.slice(0,8));
+  }finally{p.off('request',observeNavigation);}
+  assert.deepEqual(navigationRequests.map(x=>x.path),['crm-context','crm-list','crm-detail']);
+  assert.deepEqual(navigationRequests[2].body,{...s,kind:'case',recordId:existingCase.admissionCaseId});
+  assert.equal(await p.locator('#selected').textContent(),'Case '+existingCase.admissionCaseId.slice(0,8));
+  assert.deepEqual((await svc.crmOverview(fixture.idToken,{...s,kind:'case',leadId:null,limit:10,after:null})).records,beforeNavigation);
   await nav('board','Admissions pipeline');await wait('allocationSummary','Unassigned: 1');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
   await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await wait('allocationSummary','Unassigned: 0');
