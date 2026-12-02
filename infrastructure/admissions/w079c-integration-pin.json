@@ -1,6 +1,6 @@
 {
   "mode": "EMULATOR_ONLY",
-  "adminRef": "9840469e7be9c61499ea3d5902d340540fc11ab7",
+  "adminRef": "68362f7c4ffe9e59ecc39ba0246480a97681911b",
   "adminBranch": "dev/admissions-crm-production-foundation",
   "observedP08B": "e62a1e137f1da5a5b1cae9e0a65164307148b653",
   "commonBase": "e633869cd7dd217980135127c8155c55a47b508c",
@@ -14,5 +14,5 @@
     "/surya/crm/"
   ],
   "productionAuthorized": false,
-  "previousAdminRef": "3e29bd1a3acf8fe1e500e8dbc02d5e737c5541fa"
+  "previousAdminRef": "9840469e7be9c61499ea3d5902d340540fc11ab7"
 }
