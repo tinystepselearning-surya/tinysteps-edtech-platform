@@ -167,9 +167,16 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal(lead.data().interestTrack,'neet-ug');assert.equal(inquiry.data().leadId,a.leadId);assert.equal(source.data().crmDelivery.leadId,a.leadId);
   assert.equal(lead.data().expiresAt.toMillis(),source.data().expiresAt.toMillis());
   for(const x of [lead.data(),inquiry.data(),source.data().crmDelivery])for(const k of ['adultName','studentName','mobile','fingerprint'])assert.equal(Object.hasOwn(x,k),false);
-  active=false;await assert.rejects(()=>service.deliver('fictional-test-authority',input));active=true;
+  const pageInput={expectedBindingRevision:1,status:'received',limit:10,after:null};
+  const page=await service.listLeads('fictional-test-authority',pageInput);assert.equal(page.records.length,1);assert.equal(page.records[0].leadId,a.leadId);assert.equal(page.records[0].interestTrack,'neet-ug');assert.equal(page.pageOnly,true);assert.equal(page.nextCursor,null);assert.equal(page.excluded,0);assert.equal(Object.hasOwn(page.records[0],'mobile'),false);
+  assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,status:'qualified'})).records.length,0);
+  assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,after:a.leadId})).records.length,0);
+  await assert.rejects(()=>service.listLeads('fictional-test-authority',{...pageInput,status:'qualified',after:a.leadId}));
+  active=false;await assert.rejects(()=>service.deliver('fictional-test-authority',input));await assert.rejects(()=>service.listLeads('fictional-test-authority',pageInput));active=true;
   await db.doc(bindingPath).update({'value.scope.organisationId':otherOrganisationId});
   await assert.rejects(()=>service.deliver('fictional-test-authority',input));
+  assert.equal((await service.listLeads('fictional-test-authority',pageInput)).records.length,0);
+  await assert.rejects(()=>service.listLeads('fictional-test-authority',{...pageInput,after:a.leadId}));
   assert.equal((await db.collection('leads').where('sourceRequestId','==',sourceRequestId).get()).size,1);
  }finally{
   // Only delete records reserved by this test's generated identifiers and source.
