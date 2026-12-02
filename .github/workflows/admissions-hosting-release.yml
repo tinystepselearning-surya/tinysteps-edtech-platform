@@ -46,6 +46,15 @@ jobs:
           if-no-files-found: ignore
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - name: DAL final editorial design and institutional navigation rehearsal
+        run: node scripts/verify-admissions-dal-r03.mjs
+      - name: Capture DAL final design evidence (local only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r03-design-acceptance
+          path: release-evidence/admissions-dal-r03/
+          if-no-files-found: ignore
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json

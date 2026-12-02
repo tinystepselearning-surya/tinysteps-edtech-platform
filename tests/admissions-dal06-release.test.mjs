@@ -7,6 +7,7 @@ import {drafts} from '../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
 import {createEditorialRecord,transition} from '../scripts/admissions-dal05-workflow.mjs';
 import {planEditorialCandidate,assertEditorialHold,hub,origin} from '../scripts/admissions-dal06-release.mjs';
+import {integrateEditorialNav,editorialCss} from '../scripts/admissions-dal-r03-design.mjs';
 const asOf='2026-12-02';
 const make=(draft,scope)=>{
  let r=createEditorialRecord(draft,evidenceByArticle[draft.slug],scope);
@@ -54,4 +55,11 @@ test('production hold rejects editorial routes, sitemap entries, artifacts and l
   mkdirSync(join(dir,'sri-raama','insights'),{recursive:true});
   assert.throws(()=>assertEditorialHold(dir,{routes,sitemap}),/artifact/);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('candidate uses institutional shell, article contents and only populated links; production nav remains untouched',()=>{
+ const result=planEditorialCandidate(drafts.slice(0,2).map(d=>make(d)),{asOf}),article=result.files.find(f=>f.path.includes(drafts[0].slug));
+ assert.match(article.html,/dal-reading-layout/);assert.match(article.html,/dal-toc/);assert.match(article.html,/href="#dal-section-1"/);assert.match(article.html,/id="dal-section-1"/);assert.match(article.html,/assets\/sri-raama-logo\.jpg/);assert.match(article.html,/assets\/dal-editorial\.css/);assert.match(editorialCss,/prefers-reduced-motion/);
+ const root='<nav aria-label="Sri Raama navigation"><a href="/sri-raama/">Institution</a></nav><main>Unchanged</main>';
+ assert.equal(integrateEditorialNav(root,[]),root);const copy=integrateEditorialNav(root,result.routes.map(r=>r.path));assert.ok(copy.includes('href="'+hub+'"'));assert.ok(copy.includes('<main>Unchanged</main>'));assert.throws(()=>integrateEditorialNav(copy,[hub]),/duplicate/);assert.throws(()=>integrateEditorialNav('<nav>Other</nav>',[hub]),/contract changed/);
 });
