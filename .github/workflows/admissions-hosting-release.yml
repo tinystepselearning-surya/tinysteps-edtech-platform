@@ -68,6 +68,10 @@ jobs:
         run: |
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-ga01-admissions --config release-evidence/ga01-admissions-integrated-review/firebase.local-emulator.json "node scripts/ga01-admissions-integrated-browser.mjs"
+      - name: Independent exact-head analytics release acceptance
+        env:
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ga01-release-acceptance.mjs admissions
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
@@ -77,6 +81,7 @@ jobs:
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
             release-evidence/admissions-hosting-release/ga01-release-review.json
+            release-evidence/admissions-hosting-release/ga01-release-acceptance.json
             release-evidence/admissions-hosting-release/ga01-browser-review.json
             release-evidence/admissions-hosting-release/ga01-emulator-review.json
             release-evidence/ga01-admissions-integrated-review/integration-review.json

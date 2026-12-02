@@ -58,6 +58,10 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-preview-smoke.mjs"
+      - name: Independent Academy analytics exclusion acceptance
+        env:
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ga01-release-acceptance.mjs academy
       - name: ILP consolidated exact-head acceptance (no deployment)
         run: node scripts/ilp-release-acceptance.mjs
       - uses: actions/upload-artifact@v4
@@ -71,6 +75,7 @@ jobs:
             release-evidence/academy-unified-public/ga01-release-review.json
             release-evidence/academy-unified-public/ga01-browser-review.json
             release-evidence/academy-unified-public/ga01-academy-isolation.json
+            release-evidence/academy-unified-public/ga01-release-acceptance.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/ilp-browser-baseline.json
