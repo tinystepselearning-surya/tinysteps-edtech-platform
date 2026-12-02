@@ -19,16 +19,15 @@ test('R10A pilot keeps identities, ten distinct student questions and worked exa
   assert.equal((h.match(/<details>/g)||[]).length,10);assert.ok(h.includes('Apply the concept with Academy resources'));
  }
 });
-test('contextual preview resource links resolve to public-scope Academy routes and only appear on their own articles',()=>{
+test('original pilot links remain in the narrow public route scope; new full-learning links use the R10C manifest audit',()=>{
  const paths=new Set(publicRoutes.map(x=>x.path));
  for(const d of drafts){
   const resources=academicPreviewResources(d),html=renderPreview(base+d.topic+'/'+d.slug+'/');
-  assert.equal(resources.length>0,pilotSlugs.includes(d.slug));
-  for(const x of resources){
+  assert.ok(resources.length>0);
+  for(const x of resources.filter(x=>x.programme==='jee-main'&&x.kind==='canonical-page')){
    assert.ok(paths.has(x.path),x.path);assert.equal(isReviewOnlyProgrammePath(x.path),false);
    assert.equal(x.url,'https://academy.tinystepslearning.com'+x.path);assert.ok(x.reason&&html.includes('href="'+x.url+'"'));
   }
-  if(!resources.length)assert.doesNotMatch(html,/Apply the concept with Academy resources/);
  }
  const weekly=drafts.find(d=>d.slug==='weekly-error-review');assert.equal(evidenceByArticle[weekly.slug].questions.length,10);
 });

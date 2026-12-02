@@ -1,6 +1,6 @@
 // DAL-R10A: original editorial pilot, never an exam-frequency or publication claim.
 import {expansion} from './admissions-dal-r10b-content.mjs';
-const origin='https://academy.tinystepslearning.com';
+import {resourcesForArticle} from './admissions-dal-r10c-resources.mjs';
 const pilot={
  'worked-examples-to-independent-solving':{
   example:['Worked example: from model to independent motion problem','A cyclist has initial velocity 2 m/s and constant acceleration 3 m/s² along a straight line for 4 s. Choose v = u + at because time, initial velocity and constant acceleration are known. Substituting gives v = 2 + 3 × 4 = 14 m/s. Check units: acceleration times time has units of velocity. Now solve independently with u = 5 m/s, a = −1 m/s² and t = 3 s, using the same positive direction. The answer is 2 m/s; the negative acceleration reduces velocity here. If acceleration varies, the constant-acceleration formula cannot be applied without further information.'],
@@ -15,7 +15,6 @@ const pilot={
    ['When should I remove hints?','When you can explain the step and reproduce it independently, try a new question with less support.'],
    ['How can I test whether the method transfers?','Try a changed-condition question and explain which original assumptions still hold.']
   ],
-  resources:[['/jee-main/physics/kinematics/','Kinematics: model and practice','Use the motion relationships to attempt a fresh constant-acceleration problem.'],['/jee-main/question-bank/','JEE Main question bank','Choose an unfamiliar question and check your reasoning independently.']]
  },
  'mixed-mathematics-practice':{
   example:['Worked comparison: quadratic equation or geometric sequence?','For x² − 5x + 6 = 0, seek two numbers with product 6 and sum 5. Factor as (x − 2)(x − 3) = 0, giving x = 2 or x = 3. For the sequence 3, 6, 12, 24, the ratio of consecutive terms is 2, so the fifth term is 48. These tasks require different decisions: an equation asks for values satisfying an equality; a sequence asks for a pattern across indexed terms. Try x² − 7x + 12 = 0 and the sequence 5, 15, 45 independently. Answers: x = 3 or 4; next term 135.'],
@@ -30,7 +29,6 @@ const pilot={
    ['What if I repeatedly confuse two methods?','Contrast their defining features using focused examples before returning to a mixed set.'],
    ['When should I introduce a timer?','After you can choose and execute methods accurately enough for timing feedback to be useful.']
   ],
-  resources:[['/jee-main/mathematics/complex-numbers-quadratics/','Quadratic equations','Practise checking roots and selecting a solution method.'],['/jee-main/mathematics/sequences-series/','Sequences and series','Contrast arithmetic and geometric patterns before mixing question types.']]
  },
  'physics-concept-to-calculation':{
   example:['Worked example: what changes when resistance changes?','Consider a single ohmic resistor at constant temperature connected to an ideal 12 V source. With R = 6 Ω, Ohm’s law gives I = V/R = 12/6 = 2 A. If R changes to 3 Ω while the source voltage remains 12 V, I = 4 A. The smaller resistance permits greater current under these assumptions. Try a new case: a 9 V source and a 3 Ω ohmic resistor give 3 A. Do not apply this single-resistor calculation to an arbitrary network without first finding the appropriate voltage and equivalent resistance.'],
@@ -45,7 +43,6 @@ const pilot={
    ['What does a sensible answer check look like?','Check units, sign, magnitude and whether the result follows the expected physical trend.'],
    ['How can I practise independently after studying a circuit solution?','Change one condition, predict the trend, calculate the result and compare it with your prediction.']
   ],
-  resources:[['/jee-main/physics/current-electricity/','Current electricity — JEE Main learning resource','Use this for shared circuit concepts only; it is not a NEET syllabus or coverage claim.']]
  }
 };
 export const pilotSlugs=Object.freeze(Object.keys(pilot));
@@ -64,5 +61,5 @@ export function enrichAcademicEvidence(entries){
 }
 // Fixed, source-reviewed public-route candidates; preview only until link approval/persistence is designed.
 export function academicPreviewResources(d){
- return (pilot[d.slug]?.resources||[]).map(([path,label,reason])=>({url:origin+path,path,label,reason}));
+ return resourcesForArticle(d.slug);
 }

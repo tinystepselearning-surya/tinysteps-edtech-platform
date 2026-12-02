@@ -21,7 +21,7 @@ test('DAL01 previews are crawl-blocked, script-free and all local links resolve'
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
    if(href.startsWith('#'))assert.ok(ids.has(href.slice(1)),route+' '+href);
-   else assert.ok(href==='/assets/dal01.css'||previewRoutes.includes(href)||Object.values(sources).some(s=>s.url===href)||Object.values(authorities).some(a=>a.url===href)||href===founderSnapshot.source||drafts.some(d=>route===base+d.topic+'/'+d.slug+'/'&&academicPreviewResources(d).some(x=>x.url===href)),route+' '+href);
+   else assert.ok(href==='/assets/dal01.css'||previewRoutes.includes(href)||Object.values(sources).some(s=>s.url===href)||Object.values(authorities).some(a=>a.url===href)||href===founderSnapshot.source||drafts.some(d=>route===base+d.topic+'/'+d.slug+'/'&&academicPreviewResources(d).some(x=>x.url.replaceAll('&','&amp;')===href)),route+' '+href);
   }
  }
  assert.match(previewCss,/@media\(max-width:700px\)/);
