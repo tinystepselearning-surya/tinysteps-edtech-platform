@@ -1,0 +1,30 @@
+// Synthetic service and receipt exercise. Never submits to a real endpoint or loads Google.
+import assert from 'node:assert/strict';
+import {createEnquiryService,academyOrigin,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createConversionReview,onlineEndpoint} from '../packages/analytics/ga01-conversion-review.mjs';
+import {randomUUID} from 'node:crypto';
+export async function rehearseConversion(){
+ const records=new Map();
+ const submit=createEnquiryService({enabled:true,retentionDays:7,rateSecret:'synthetic-fixture-only-not-a-production-secret',store:{async accept({id,record}){if(!records.has(id))records.set(id,{receipt:record.receipt});return records.get(id);}}});
+ const handler=createEnquiryHandler({enabled:true,submit,verifyClient:async()=>({verified:true,appId:'synthetic-app',rateSubject:'synthetic-client'})});
+ const landingPath='/online-coaching/jee-main/',currentPage=academyOrigin+landingPath;
+ const request={version:1,requestId:randomUUID(),landingPath,programme:'jee-main',adultName:'Synthetic Example',mobile:'+919000000000',level:'class-12',stream:null,preparationNeed:'undecided',adultAttested:true,callbackRequested:true,noticeVersion};
+ async function invoke(body){
+  const headers={Origin:academyOrigin,'Content-Type':'application/json','X-Firebase-AppCheck':'synthetic-fixture'};
+  const req={method:'POST',rawBody:Buffer.from(JSON.stringify(body)),get:key=>headers[key]};
+  const result={};const res={set(){return res;},status(code){result.status=code;return res;},json(value){result.body=value;return res;},end(){return res;}};
+  await handler(req,res);return result;
+ }
+ const model=createConversionReview({mode:'isolated-rehearsal',platform:'academy',href:currentPage});
+ const envelope=result=>({endpoint:onlineEndpoint,status:result.status,body:result.body,currentPage,programme:'jee-main',adultAtSubmission:true,analyticsAtSubmission:true});
+ const first=await invoke(request);assert.equal(first.status,201);
+ assert.equal(model.review(envelope(first)),null,'No analytics consent');
+ assert.equal(model.consent(true,true),true);
+ const accepted=model.review(envelope(first));assert.equal(accepted.event,'generate_lead');assert.equal(accepted.deliveryAuthorized,false);
+ const retry=await invoke(request);assert.deepEqual(retry,first);assert.equal(model.review(envelope(retry)),null);assert.equal(records.size,1);
+ const invalid=await invoke({...request,adultAttested:false});assert.equal(invalid.status,400);assert.equal(model.review(envelope(invalid)),null);
+ model.revoke();assert.equal(model.review(envelope(first)),null);
+ assert.doesNotMatch(JSON.stringify(accepted),/Synthetic Example|9000000000|receipt|requestId|class-12/);
+ return {mode:'SYNTHETIC_CONVERSION_REHEARSAL_ONLY',acceptedCandidates:1,replaySuppressed:true,invalidSuppressed:true,noConsentSuppressed:true,withdrawalSuppressed:true,actualDelivery:false};
+}
