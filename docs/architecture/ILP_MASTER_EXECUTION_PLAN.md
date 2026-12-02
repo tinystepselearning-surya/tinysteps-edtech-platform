@@ -233,3 +233,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 
 ### Exam-first increment 02 — mechanics and circuits (2026-12-02)
 - Added forces/friction, work-energy, momentum/collision and series/parallel circuit draft laboratories; seven exam previews total. Existing shared Academy models reused, conservation and parity tests, animation and prediction checks, browser journey updated. No public release or phase acceptance. Previous EDX green, unified running, Admissions missing R06 script remains blocker. See [exam priority ledger](ILP_EXAM_PRIORITY.md).
+
+- Exam-first 02 verification refinement: separate exam and construction browser evidence and aggregate nonzero exit on either failure, explicit circuit topology paths. No gates relaxed; latest exact SHA pending.
