@@ -8,8 +8,10 @@ import {programmeQuestions,resourceHref,priorityCssPath} from '../packages/acade
 import {subjectGroups,subjectAnswerPaths,subjectRoots,subjectPrioritySummary} from '../packages/academy/site/subject-question-priorities.mjs';
 import {agricultureGroups,agriculturePaths,agricultureRoots,agricultureSummary} from '../packages/academy/site/agriculture-question-priorities.mjs';
 import {stemPath,stemGroups,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
+import {commercialGroups,commercialPrioritySummary} from '../packages/academy/site/commercial-question-priorities.mjs';
+import {academyCourseCatalogue} from '../packages/academy/site/online-coaching-routes.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-full-learning-public'),origin='http://127.0.0.1:5097',manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
-assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);assert.deepEqual(manifest.subjectPriorityRelease,subjectPrioritySummary);assert.deepEqual(manifest.agriculturePriorityRelease,agricultureSummary);assert.deepEqual(manifest.stemPriorityRelease,stemPrioritySummary);
+assert.equal(manifest.sourceHead,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());assert.equal(manifest.routes,787);assert.equal(manifest.deployAuthorized,false);assert.deepEqual(manifest.subjectPriorityRelease,subjectPrioritySummary);assert.deepEqual(manifest.agriculturePriorityRelease,agricultureSummary);assert.deepEqual(manifest.stemPriorityRelease,stemPrioritySummary);assert.deepEqual(manifest.commercialPriorityRelease,commercialPrioritySummary);
 const response=await fetch(origin+'/learning-lab/');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy')??'',/connect-src 'none'/);
 const html=await response.text();assert.match(html,/825 original question slots/);assert.match(html,/76 interactive concept laboratories/);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href),rows=[];
@@ -139,13 +141,41 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    const invalidResponse=await page.goto(origin+stemPath+'#stem-lesson=not-a-real-lesson');assert.equal(invalidResponse.status(),200);
    await page.getByLabel('Class',{exact:true}).waitFor();
    assert.equal(await page.getByLabel('Class',{exact:true}).inputValue(),'6');
+   // R05: one visible decision-guide view, real study links and the unmodified enquiry handoff.
+   async function assertCommercial(group){
+    const panel=page.locator('[data-r05-view="'+group.view+'"]');await panel.waitFor();
+    assert.equal(await page.locator('[data-r05-view]:visible').count(),1);
+    assert.equal(await panel.locator('[data-r05-question]').count(),10);
+    for(const row of group.rows){
+     const card=panel.locator('[data-r05-question="'+row.id+'"]');
+     assert.equal(await card.locator('a').getAttribute('href'),row.href);
+     assert.ok((await card.textContent()).includes(row.answer));
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Commercial guidance overflow');
+   }
+   for(const g of commercialGroups){
+    const response=await page.goto(origin+g.path);assert.equal(response.status(),200);
+    await assertCommercial(g);await page.waitForFunction(()=>window.__academyShell?.ready===true);
+    if(g.view!=='home'){
+     const course=academyCourseCatalogue.find(c=>c.programme===g.view);
+     await page.locator('[data-course-id="'+course.id+'"] [data-academy-enquiry-open]').click();
+     const d=page.locator('#academy-enquiry-dialog');await d.waitFor();
+     assert.equal(await d.locator('[data-enquiry-course]').innerText(),'Interested in: '+course.title);
+     assert.equal(await d.locator('[data-enquiry-programme][aria-pressed="true"]').getAttribute('data-enquiry-programme'),g.view);
+     const send=d.locator('[data-enquiry-send]');assert.equal(await send.getAttribute('aria-disabled'),'true');
+     await d.locator('[data-enquiry-class="'+(g.view==='school-stem'?'class-6-7':'class-12')+'"]').click();
+     assert.equal(await send.getAttribute('aria-disabled'),'false');
+     assert.ok(new URL(await send.getAttribute('href')).searchParams.get('text').includes(course.title));
+     await d.locator('[data-enquiry-close]').click();await d.waitFor({state:'hidden'});
+    }
+   }
    // All six shared-header programme switches plus back/forward and JEE internal home transition.
    await page.goto(origin+'/');
    await page.evaluate(()=>{window.__r01NavigationProbe='same-document';});
    for(const group of programmeQuestions){
     await page.waitForFunction(()=>window.__academyShell?.ready===true);
     await page.locator('body > .academy-shell-fixed a[href="'+group.path+'"]').first().click();
-    await page.waitForURL(origin+group.path);await assertSection(group);
+    await page.waitForURL(origin+group.path);await assertSection(group);await assertCommercial(commercialGroups.find(g=>g.path===group.path));
     if(group.path===stemPath)await page.locator('[data-r04-path="'+stemPath+'"]').waitFor();
     else assert.equal(await page.locator('[data-r04-path]').count(),0);
     if(agricultureRoots.includes(group.path))await page.locator('[data-r03-path="'+group.path+'"]').waitFor();
@@ -156,11 +186,11 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    await page.goForward();await page.waitForURL(origin+'/classes-6-10/');await assertSection(programmeQuestions[5]);
    await page.waitForFunction(()=>window.__academyShell?.ready===true);
    await page.locator('body > .academy-shell-fixed a[href="/"]').first().click();
-   await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});
+   await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});await assertCommercial(commercialGroups[0]);
    await page.waitForFunction(()=>window.__academyShell?.ready===true);
    await page.locator('body > .academy-shell-fixed a[href="/jee/"]').first().click();
    await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
-   await page.goBack();await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});
+   await page.goBack();await page.waitForURL(origin+'/');await page.locator('.academy-priority-questions').waitFor({state:'detached'});await assertCommercial(commercialGroups[0]);
    await page.goForward();await page.waitForURL(origin+'/jee/');await assertSection(programmeQuestions[0]);
    assert.equal(await page.evaluate(()=>window.__r01NavigationProbe),'same-document','Programme history lost same-document navigation');
    // Every new mapped exam link gets a programme-and-exact-lab assertion on both engines.
@@ -202,7 +232,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1),'Assessment overflow');
    await page.getByRole('navigation',{name:'Learning Lab navigation'}).getByRole('link',{name:'Block Builder',exact:true}).click();await page.getByRole('heading',{name:'Block Builder',exact:true}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Builder overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);assert.deepEqual(unexpected,[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,subjectPriorityGroups:15,subjectPriorityQuestions:150,subjectNavigationVerified:true,agriculturePriorityGroups:4,agriculturePriorityQuestions:40,stemPriorityGroups:2,stemPriorityQuestions:20,stemLessonDestinations:width===1440?20:2,agricultureChapterDestinations:width===1440?40:0,subjectLabDestinations:width===1440?(engine==='chromium'?150:15):0,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
+   rows.push({engine,width,slots:825,programmePriorityPages:6,programmePriorityQuestions:60,programmeNavigationVerified:true,subjectPriorityGroups:15,subjectPriorityQuestions:150,subjectNavigationVerified:true,agriculturePriorityGroups:4,agriculturePriorityQuestions:40,stemPriorityGroups:2,stemPriorityQuestions:20,commercialPriorityPages:7,commercialPriorityQuestions:70,commercialEnquiryVerified:true,stemLessonDestinations:width===1440?20:2,agricultureChapterDestinations:width===1440?40:0,subjectLabDestinations:width===1440?(engine==='chromium'?150:15):0,mappedResourceDestinations:width===1440?51:0,errors,violations,unexpected,status:'passed'});
   }finally{await ctx.close();}
  }}finally{await browser.close();}
 }

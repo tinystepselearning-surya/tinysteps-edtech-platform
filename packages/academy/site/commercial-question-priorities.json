@@ -1,0 +1,617 @@
+{
+  "version": "R05",
+  "selectionDate": "2026-12-03",
+  "measuredSearchDemand": false,
+  "selectionBasis": "Page-specific course-selection and learner support intent hypotheses, derived from existing catalogue and learning resources; not ranked demand",
+  "groups": [
+    {
+      "view": "home",
+      "path": "/",
+      "title": "Choosing online learning",
+      "rows": [
+        {
+          "id": "home-1",
+          "query": "how do i choose between jee, neet and eapcet preparation",
+          "question": "How do I choose between JEE, NEET and EAPCET preparation?",
+          "answer": "Choose the target examination and subject combination first. JEE uses Mathematics, Physics and Chemistry; NEET uses Biology, Physics and Chemistry. EAPCET has state-specific engineering and agriculture/pharmacy streams.",
+          "href": "/jee/",
+          "label": "Compare JEE preparation"
+        },
+        {
+          "id": "home-2",
+          "query": "can i try learning resources before enquiring about coaching",
+          "question": "Can I try learning resources before enquiring about coaching?",
+          "answer": "Yes. Open the free self-study workspace and attempt an unfamiliar question before deciding whether guided support would help.",
+          "href": "/learning-lab/",
+          "label": "Explore the learning lab"
+        },
+        {
+          "id": "home-3",
+          "query": "how can i find the right online programme for a school child",
+          "question": "How can I find the right online programme for a school child?",
+          "answer": "Start with class level, curiosity and concept understanding. The current school STEM resources cover Classes 6–7; Classes 8–10 are planned.",
+          "href": "/classes-6-10/",
+          "label": "Explore school STEM"
+        },
+        {
+          "id": "home-4",
+          "query": "how should i compare online coaching fees",
+          "question": "How should I compare online coaching fees?",
+          "answer": "Ask for the complete fee, billing unit, duration, schedule and what is included. No paid offer is currently confirmed in this catalogue.",
+          "href": "#online-courses",
+          "label": "Explore course pathways"
+        },
+        {
+          "id": "home-5",
+          "query": "should i choose online coaching or campus admission",
+          "question": "Should I choose online coaching or campus admission?",
+          "answer": "Compare teaching support, travel or residence needs, timetable and student readiness. Online study and campus admission are separate decisions.",
+          "href": "#online-courses",
+          "label": "Compare online programmes"
+        },
+        {
+          "id": "home-6",
+          "query": "do i need a full course or help with selected concepts",
+          "question": "Do I need a full course or help with selected concepts?",
+          "answer": "Try problems without notes. Recurring gaps across subjects suggest structured coverage; concentrated gaps may benefit from targeted support.",
+          "href": "/learning-lab/",
+          "label": "Try concept practice"
+        },
+        {
+          "id": "home-7",
+          "query": "how can parents evaluate the quality of online teaching",
+          "question": "How can parents evaluate the quality of online teaching?",
+          "answer": "Ask the learner to explain an unfamiliar example independently. Check whether feedback addresses misconceptions instead of supplying answers.",
+          "href": "/classes-6-10/#stem-priority-heading",
+          "label": "See concept-first examples"
+        },
+        {
+          "id": "home-8",
+          "query": "can i use academy learning materials without enrolling",
+          "question": "Can I use Academy learning materials without enrolling?",
+          "answer": "The available free self-study resources can be explored without an account. Guided coaching availability is confirmed separately.",
+          "href": "/learning-lab/",
+          "label": "Start self-study"
+        },
+        {
+          "id": "home-9",
+          "query": "how do i compare andhra pradesh and telangana eapcet options",
+          "question": "How do I compare Andhra Pradesh and Telangana EAPCET options?",
+          "answer": "Select the state examination and stream. Shared science and mathematics concepts do not make official requirements identical.",
+          "href": "/ap-eapcet/",
+          "label": "Explore AP EAPCET"
+        },
+        {
+          "id": "home-10",
+          "query": "what should i prepare before asking about a course",
+          "question": "What should I prepare before asking about a course?",
+          "answer": "Identify the learner's current class, target examination, difficult topics and preferred timetable. An enquiry is not a booking.",
+          "href": "#online-courses",
+          "label": "Choose a programme"
+        }
+      ]
+    },
+    {
+      "view": "jee-main",
+      "path": "/jee/",
+      "title": "Choosing JEE Main preparation",
+      "rows": [
+        {
+          "id": "jee-main-1",
+          "query": "is jee main coaching useful in class 11 or 12",
+          "question": "Is JEE Main coaching useful in Class 11 or 12?",
+          "answer": "Build a consistent Mathematics, Physics and Chemistry concept routine and revisit prerequisite gaps. Confirm class-level guided support before enrolling.",
+          "href": "#online-courses",
+          "label": "Compare course pathways"
+        },
+        {
+          "id": "jee-main-2",
+          "query": "what should a student who completed class 12 focus on",
+          "question": "What should a student who completed Class 12 focus on?",
+          "answer": "Diagnose errors by chapter and practise retrieval, calculation and timing. Avoid repeating familiar material without addressing gaps.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=JEE%20Main",
+          "label": "Try JEE Main practice"
+        },
+        {
+          "id": "jee-main-3",
+          "query": "how do i decide whether i need jee main mathematics coaching",
+          "question": "How do I decide whether I need JEE Main mathematics coaching?",
+          "answer": "Try an algebra or calculus problem and explain your method. Difficulty with functions, derivatives or matrices can identify a targeted support need.",
+          "href": "/jee-main/mathematics/#subject-priorities-mathematics",
+          "label": "Explore mathematics questions"
+        },
+        {
+          "id": "jee-main-4",
+          "query": "how should i compare jee main physics classes",
+          "question": "How should I compare JEE Main physics classes?",
+          "answer": "Look for explanations of assumptions, diagrams and units followed by independent application.",
+          "href": "/jee-main/physics/#subject-priorities-physics",
+          "label": "Explore physics questions"
+        },
+        {
+          "id": "jee-main-5",
+          "query": "what should jee main chemistry teaching cover",
+          "question": "What should JEE Main chemistry teaching cover?",
+          "answer": "Use the official syllabus to plan coverage. Ask how lessons connect numerical, structural and reaction concepts with practice.",
+          "href": "/jee-main/chemistry/#subject-priorities-chemistry",
+          "label": "Explore chemistry questions"
+        },
+        {
+          "id": "jee-main-6",
+          "query": "can a student explore a laboratory before choosing jee coaching",
+          "question": "Can a student explore a laboratory before choosing JEE coaching?",
+          "answer": "Yes. Predict what happens when a variable changes, then explain the model's result.",
+          "href": "/learning-lab/?lab=exam&pathway=JEE%20Main&concept=physics",
+          "label": "Explore projectile motion"
+        },
+        {
+          "id": "jee-main-7",
+          "query": "how do i assess whether jee revision is effective",
+          "question": "How do I assess whether JEE revision is effective?",
+          "answer": "Redo an earlier incorrect problem without its solution and explain each step. Check whether the same error returns.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=JEE%20Main",
+          "label": "Try revision practice"
+        },
+        {
+          "id": "jee-main-8",
+          "query": "is jee main and jee advanced preparation identical",
+          "question": "Is JEE Main and JEE Advanced preparation identical?",
+          "answer": "They share foundations, but Advanced requires additional multi-concept reasoning and its own current examination requirements.",
+          "href": "/jee-advanced/",
+          "label": "Compare Advanced preparation"
+        },
+        {
+          "id": "jee-main-9",
+          "query": "are the jee main course fee and batch size confirmed",
+          "question": "Are the JEE Main course fee and batch size confirmed?",
+          "answer": "The catalogue lists enquiry pathways, not approved paid offers. Confirm the total fee, batch size, schedule and teaching format.",
+          "href": "#online-courses",
+          "label": "View JEE Main pathways"
+        },
+        {
+          "id": "jee-main-10",
+          "query": "how can i identify the first topic to discuss with a jee tutor",
+          "question": "How can I identify the first topic to discuss with a JEE tutor?",
+          "answer": "Attempt a concept question and identify where your reasoning breaks down. Bring that example to a discussion about support.",
+          "href": "#academy-priority-heading",
+          "label": "Start with selected concepts"
+        }
+      ]
+    },
+    {
+      "view": "jee-advanced",
+      "path": "/jee-advanced/",
+      "title": "Choosing JEE Advanced preparation",
+      "rows": [
+        {
+          "id": "jee-advanced-1",
+          "query": "when should i move from routine jee problems to advanced problems",
+          "question": "When should I move from routine JEE problems to Advanced problems?",
+          "answer": "When you can explain the basic principle and its limits, start combining concepts in unfamiliar situations. Strengthen prerequisite gaps first.",
+          "href": "/jee/",
+          "label": "Review JEE Main foundations"
+        },
+        {
+          "id": "jee-advanced-2",
+          "query": "what distinguishes useful jee advanced mathematics support",
+          "question": "What distinguishes useful JEE Advanced mathematics support?",
+          "answer": "It should help you justify conditions, compare methods and recognise when an approach fails.",
+          "href": "/jee-advanced/mathematics/#subject-priorities-mathematics",
+          "label": "Explore mathematics practice"
+        },
+        {
+          "id": "jee-advanced-3",
+          "query": "how can i judge advanced physics guidance",
+          "question": "How can I judge Advanced physics guidance?",
+          "answer": "Ask whether solutions identify system boundaries, constraints and conservation assumptions. Try a different problem using the same principles.",
+          "href": "/jee-advanced/physics/#subject-priorities-physics",
+          "label": "Explore physics practice"
+        },
+        {
+          "id": "jee-advanced-4",
+          "query": "how should advanced chemistry preparation handle multi-step questions",
+          "question": "How should Advanced chemistry preparation handle multi-step questions?",
+          "answer": "Identify the principle, track quantities or structure and check assumptions before calculating. Explain each transition.",
+          "href": "/jee-advanced/chemistry/#subject-priorities-chemistry",
+          "label": "Explore chemistry practice"
+        },
+        {
+          "id": "jee-advanced-5",
+          "query": "can a class 11 or 12 student ask about advanced support",
+          "question": "Can a Class 11 or 12 student ask about Advanced support?",
+          "answer": "The catalogue has a Class 11–12 enquiry pathway. Readiness and teaching availability must be confirmed separately.",
+          "href": "#online-courses",
+          "label": "View class-level pathways"
+        },
+        {
+          "id": "jee-advanced-6",
+          "query": "what should a repeat candidate discuss before choosing advanced revision",
+          "question": "What should a repeat candidate discuss before choosing Advanced revision?",
+          "answer": "Review earlier errors, missing topics and question selection. Ask how feedback will focus on your reasoning gaps.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=JEE%20Advanced",
+          "label": "Explore Advanced practice"
+        },
+        {
+          "id": "jee-advanced-7",
+          "query": "how do i practise an unfamiliar mechanics problem independently",
+          "question": "How do I practise an unfamiliar mechanics problem independently?",
+          "answer": "Draw the system, choose a principle and state constraints. Compare your prediction with a related model.",
+          "href": "/learning-lab/?lab=exam&pathway=JEE%20Advanced&concept=rotation",
+          "label": "Explore rotational motion"
+        },
+        {
+          "id": "jee-advanced-8",
+          "query": "do academy practice questions reproduce an official advanced paper",
+          "question": "Do Academy practice questions reproduce an official Advanced paper?",
+          "answer": "No. These are original provisional learning resources. Verify current official requirements separately.",
+          "href": "#academy-priority-heading",
+          "label": "View selected questions"
+        },
+        {
+          "id": "jee-advanced-9",
+          "query": "should i select coaching based only on the number of mock tests",
+          "question": "Should I select coaching based only on the number of mock tests?",
+          "answer": "No. Check how feedback helps you recognise missed constraints and improve solution selection.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=JEE%20Advanced",
+          "label": "Try practice"
+        },
+        {
+          "id": "jee-advanced-10",
+          "query": "what are the fees for advanced guided preparation",
+          "question": "What are the fees for Advanced guided preparation?",
+          "answer": "No approved paid offer is currently listed. Ask about availability, duration, fee unit, batch size and schedule.",
+          "href": "#online-courses",
+          "label": "Ask about course details"
+        }
+      ]
+    },
+    {
+      "view": "neet-ug",
+      "path": "/neet/",
+      "title": "Choosing NEET UG preparation",
+      "rows": [
+        {
+          "id": "neet-ug-1",
+          "query": "how should class 11 and 12 learners organise neet preparation",
+          "question": "How should Class 11 and 12 learners organise NEET preparation?",
+          "answer": "Plan Biology, Physics and Chemistry together using the applicable official syllabus. Explain concepts and practise recall before timed work.",
+          "href": "#online-courses",
+          "label": "Explore preparation pathways"
+        },
+        {
+          "id": "neet-ug-2",
+          "query": "what should a completed class 12 neet learner prioritise",
+          "question": "What should a completed Class 12 NEET learner prioritise?",
+          "answer": "Identify recurring subject and chapter errors. Revisit underlying material before repeating questions.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=NEET%20UG",
+          "label": "Explore NEET practice"
+        },
+        {
+          "id": "neet-ug-3",
+          "query": "how do i compare biology teaching for neet",
+          "question": "How do I compare Biology teaching for NEET?",
+          "answer": "Look for accurate diagrams and explanations connecting structures with functions. Explain a process without notes.",
+          "href": "#subject-priorities-biology",
+          "label": "Explore Biology questions"
+        },
+        {
+          "id": "neet-ug-4",
+          "query": "how do i improve physics confidence for neet",
+          "question": "How do I improve Physics confidence for NEET?",
+          "answer": "Start with known quantities, the governing relationship and units. Apply the reasoning to a new example.",
+          "href": "#subject-priorities-physics",
+          "label": "Explore Physics questions"
+        },
+        {
+          "id": "neet-ug-5",
+          "query": "what should neet chemistry support help me understand",
+          "question": "What should NEET Chemistry support help me understand?",
+          "answer": "Ask how teaching connects mole calculations, bonding, equilibrium and reaction reasoning, with feedback on mistakes.",
+          "href": "#subject-priorities-chemistry",
+          "label": "Explore Chemistry questions"
+        },
+        {
+          "id": "neet-ug-6",
+          "query": "can i explore genetics before enquiring about neet classes",
+          "question": "Can I explore genetics before enquiring about NEET classes?",
+          "answer": "Yes. Predict outcomes of a cross in the monohybrid inheritance model before comparing results.",
+          "href": "/learning-lab/?lab=exam&pathway=NEET%20UG&concept=mendelian-genetics",
+          "label": "Explore inheritance"
+        },
+        {
+          "id": "neet-ug-7",
+          "query": "how can i find out whether my biology revision is working",
+          "question": "How can I find out whether my Biology revision is working?",
+          "answer": "Retrieve a process or diagram from memory and answer a related question. Identify what was missing or incorrectly connected.",
+          "href": "#academy-priority-heading",
+          "label": "Try selected questions"
+        },
+        {
+          "id": "neet-ug-8",
+          "query": "does academy guarantee neet marks or medical admission",
+          "question": "Does Academy guarantee NEET marks or medical admission?",
+          "answer": "No. Learning resources can support preparation, but performance and admission depend on many factors and official processes.",
+          "href": "#online-courses",
+          "label": "Discuss learning support"
+        },
+        {
+          "id": "neet-ug-9",
+          "query": "how can i check the neet coaching price and timing",
+          "question": "How can I check the NEET coaching price and timing?",
+          "answer": "The displayed pathways are not confirmed paid offers. Ask for actual fee, timetable, format and availability.",
+          "href": "#online-courses",
+          "label": "View NEET pathways"
+        },
+        {
+          "id": "neet-ug-10",
+          "query": "do neet and eapcet biology have the same preparation needs",
+          "question": "Do NEET and EAPCET Biology have the same preparation needs?",
+          "answer": "Some concepts overlap, but examinations and stream requirements differ. Select the appropriate workspace.",
+          "href": "/tg-eapcet/botany/#agriculture-priority-heading",
+          "label": "Compare TG Botany"
+        }
+      ]
+    },
+    {
+      "view": "tg-eapcet",
+      "path": "/tg-eapcet/",
+      "title": "Choosing Telangana EAPCET preparation",
+      "rows": [
+        {
+          "id": "tg-eapcet-1",
+          "query": "how do i choose mpc or bipc for tg eapcet support",
+          "question": "How do I choose MPC or BiPC for TG EAPCET support?",
+          "answer": "Engineering uses Mathematics, Physics and Chemistry; Agriculture and Pharmacy uses Botany, Zoology, Physics and Chemistry. Verify current stream requirements.",
+          "href": "#online-courses",
+          "label": "Compare TG pathways"
+        },
+        {
+          "id": "tg-eapcet-2",
+          "query": "what mathematics topics should tg engineering students discuss first",
+          "question": "What Mathematics topics should TG Engineering students discuss first?",
+          "answer": "Start with chapters where you cannot explain the method, such as trigonometry, circles or differentiation.",
+          "href": "/tg-eapcet/mathematics/#subject-priorities-mathematics",
+          "label": "Explore Mathematics"
+        },
+        {
+          "id": "tg-eapcet-3",
+          "query": "how should tg eapcet physics practice begin",
+          "question": "How should TG EAPCET Physics practice begin?",
+          "answer": "Connect a situation with the applicable relationship, check units and solve a new example. Verify your stream syllabus.",
+          "href": "/tg-eapcet/physics/#subject-priorities-physics",
+          "label": "Explore Physics"
+        },
+        {
+          "id": "tg-eapcet-4",
+          "query": "how do i prepare chemistry for tg eapcet",
+          "question": "How do I prepare Chemistry for TG EAPCET?",
+          "answer": "Work from atomic structure and mole calculations toward equilibrium and reactions, guided by the applicable syllabus and your gaps.",
+          "href": "/tg-eapcet/chemistry/#subject-priorities-chemistry",
+          "label": "Explore Chemistry"
+        },
+        {
+          "id": "tg-eapcet-5",
+          "query": "can bipc learners explore botany before enquiring",
+          "question": "Can BiPC learners explore Botany before enquiring?",
+          "answer": "Use plant structure, reproduction, physiology and inheritance guides to identify topics needing support.",
+          "href": "/tg-eapcet/botany/#agriculture-priority-heading",
+          "label": "Explore Botany"
+        },
+        {
+          "id": "tg-eapcet-6",
+          "query": "how can a tg bipc student improve zoology understanding",
+          "question": "How can a TG BiPC student improve Zoology understanding?",
+          "answer": "Trace circulation and absorption, then explain the function of each structure before attempting recall questions.",
+          "href": "/tg-eapcet/zoology/#agriculture-priority-heading",
+          "label": "Explore Zoology"
+        },
+        {
+          "id": "tg-eapcet-7",
+          "query": "are telangana and andhra pradesh eapcet classes interchangeable",
+          "question": "Are Telangana and Andhra Pradesh EAPCET classes interchangeable?",
+          "answer": "Underlying concepts can overlap, but use separate state requirements and matching practice.",
+          "href": "/ap-eapcet/",
+          "label": "Compare AP preparation"
+        },
+        {
+          "id": "tg-eapcet-8",
+          "query": "does the available tg exam lab cover every bipc topic",
+          "question": "Does the available TG exam lab cover every BiPC topic?",
+          "answer": "No. Use Agriculture and Pharmacy chapter guides for Botany and Zoology. Verify stream scope before using engineering practice.",
+          "href": "/tg-eapcet/agriculture-pharmacy/",
+          "label": "Explore the BiPC guide"
+        },
+        {
+          "id": "tg-eapcet-9",
+          "query": "can i ask about telangana eapcet coaching after intermediate",
+          "question": "Can I ask about Telangana EAPCET coaching after intermediate?",
+          "answer": "You can enquire about a pathway. Verify current eligibility separately and discuss your target, gaps and availability.",
+          "href": "#online-courses",
+          "label": "Ask about TG options"
+        },
+        {
+          "id": "tg-eapcet-10",
+          "query": "where are tg eapcet fees and schedules published",
+          "question": "Where are TG EAPCET fees and schedules published?",
+          "answer": "No approved paid offer is currently listed. Confirm fee, schedule, duration and teaching arrangements with the team.",
+          "href": "#online-courses",
+          "label": "View course pathways"
+        }
+      ]
+    },
+    {
+      "view": "ap-eapcet",
+      "path": "/ap-eapcet/",
+      "title": "Choosing Andhra Pradesh EAPCET preparation",
+      "rows": [
+        {
+          "id": "ap-eapcet-1",
+          "query": "which ap eapcet preparation pathway matches my subjects",
+          "question": "Which AP EAPCET preparation pathway matches my subjects?",
+          "answer": "Select Engineering for Mathematics, Physics and Chemistry or Agriculture and Pharmacy for Botany, Zoology, Physics and Chemistry. Verify current state rules.",
+          "href": "#online-courses",
+          "label": "Compare AP pathways"
+        },
+        {
+          "id": "ap-eapcet-2",
+          "query": "how do i identify ap engineering mathematics gaps",
+          "question": "How do I identify AP Engineering Mathematics gaps?",
+          "answer": "Try a problem in functions, matrices or trigonometry and explain each step. Use errors to choose chapters for targeted learning.",
+          "href": "/ap-eapcet/mathematics/#subject-priorities-mathematics",
+          "label": "Explore Mathematics"
+        },
+        {
+          "id": "ap-eapcet-3",
+          "query": "what should ap physics online support emphasise",
+          "question": "What should AP Physics online support emphasise?",
+          "answer": "Check that explanations connect physical assumptions, units and mathematical relationships. Use a new problem to test transfer.",
+          "href": "/ap-eapcet/physics/#subject-priorities-physics",
+          "label": "Explore Physics"
+        },
+        {
+          "id": "ap-eapcet-4",
+          "query": "how should ap chemistry revision be organised",
+          "question": "How should AP Chemistry revision be organised?",
+          "answer": "Prioritise weak concepts, work through the relevant principle and test whether you can apply it without the worked answer.",
+          "href": "/ap-eapcet/chemistry/#subject-priorities-chemistry",
+          "label": "Explore Chemistry"
+        },
+        {
+          "id": "ap-eapcet-5",
+          "query": "what botany resources are available for ap bipc learners",
+          "question": "What Botany resources are available for AP BiPC learners?",
+          "answer": "Existing guides and questions cover plant diversity, reproduction, transport and genetics. They are provisional self-study resources.",
+          "href": "/ap-eapcet/botany/#agriculture-priority-heading",
+          "label": "Explore Botany"
+        },
+        {
+          "id": "ap-eapcet-6",
+          "query": "how can an ap bipc learner use zoology concept questions",
+          "question": "How can an AP BiPC learner use Zoology concept questions?",
+          "answer": "Check your reasoning, then read the related chapter and explain the biological process independently.",
+          "href": "/ap-eapcet/zoology/#agriculture-priority-heading",
+          "label": "Explore Zoology"
+        },
+        {
+          "id": "ap-eapcet-7",
+          "query": "can i prepare common ap and tg concepts together",
+          "question": "Can I prepare common AP and TG concepts together?",
+          "answer": "Shared principles can be studied together. Reconcile each state's syllabus, format and eligibility before exam-specific practice.",
+          "href": "/tg-eapcet/",
+          "label": "Compare TG preparation"
+        },
+        {
+          "id": "ap-eapcet-8",
+          "query": "where should i start ap agriculture and pharmacy study",
+          "question": "Where should I start AP Agriculture and Pharmacy study?",
+          "answer": "Use the dedicated stream guide to find Botany, Zoology, Physics and Chemistry resources. Avoid substituting engineering-only assessment coverage.",
+          "href": "/ap-eapcet/agriculture-pharmacy/",
+          "label": "Explore the BiPC guide"
+        },
+        {
+          "id": "ap-eapcet-9",
+          "query": "how should i use ap practice questions before choosing coaching",
+          "question": "How should I use AP practice questions before choosing coaching?",
+          "answer": "Attempt a relevant question and identify the conceptual or calculation error. Original practice is not an official paper.",
+          "href": "/learning-lab/?lab=exam&view=assessment&pathway=AP%20EAPCET",
+          "label": "Explore available practice"
+        },
+        {
+          "id": "ap-eapcet-10",
+          "query": "how much do ap eapcet guided classes cost",
+          "question": "How much do AP EAPCET guided classes cost?",
+          "answer": "Fees, duration and schedules are not approved for publication here. Ask for confirmed details through the existing enquiry pathway.",
+          "href": "#online-courses",
+          "label": "View AP course pathways"
+        }
+      ]
+    },
+    {
+      "view": "school-stem",
+      "path": "/classes-6-10/",
+      "title": "Choosing school STEM foundations",
+      "rows": [
+        {
+          "id": "school-stem-1",
+          "query": "what ages or classes are the current stem resources for",
+          "question": "What ages or classes are the current STEM resources for?",
+          "answer": "Selected resources are available for Classes 6–7. Classes 8–10 are planned, not available courses.",
+          "href": "#stem-priority-heading",
+          "label": "Explore available grades"
+        },
+        {
+          "id": "school-stem-2",
+          "query": "how should a class 6 learner start with mathematics foundations",
+          "question": "How should a Class 6 learner start with mathematics foundations?",
+          "answer": "Use equal-sized wholes and visual examples to explain fractions before moving to calculation.",
+          "href": "#stem-lesson=stem-fractions",
+          "label": "Open the fractions lesson"
+        },
+        {
+          "id": "school-stem-3",
+          "query": "what is a useful class 7 mathematics starting point",
+          "question": "What is a useful Class 7 mathematics starting point?",
+          "answer": "Explain place value and estimate a decimal product before calculating. Try an existing application question.",
+          "href": "#stem-lesson=stem-decimals",
+          "label": "Open the decimals lesson"
+        },
+        {
+          "id": "school-stem-4",
+          "query": "how can i help my child explore physics without rote learning",
+          "question": "How can I help my child explore physics without rote learning?",
+          "answer": "Ask for a prediction, change one condition in a model and compare the outcome. Have the learner explain the result independently.",
+          "href": "#stem-lesson=stem-magnets",
+          "label": "Explore magnets"
+        },
+        {
+          "id": "school-stem-5",
+          "query": "how should school science teaching approach everyday materials",
+          "question": "How should school science teaching approach everyday materials?",
+          "answer": "Choose a familiar mixture and discuss which property makes separation possible. Explain why a method works.",
+          "href": "#stem-lesson=stem-mixtures",
+          "label": "Explore mixtures"
+        },
+        {
+          "id": "school-stem-6",
+          "query": "what makes a good school biology lesson",
+          "question": "What makes a good school Biology lesson?",
+          "answer": "Connect a living structure or process with its purpose and invite the learner to explain an everyday example.",
+          "href": "#stem-lesson=stem-plant-food",
+          "label": "Explore photosynthesis"
+        },
+        {
+          "id": "school-stem-7",
+          "query": "should a school child start timed competitive examination drills",
+          "question": "Should a school child start timed competitive examination drills?",
+          "answer": "Age-appropriate concept learning, curiosity and untimed application should come first. Increase challenge when understanding is secure.",
+          "href": "#stem-priority-heading",
+          "label": "Explore untimed practice"
+        },
+        {
+          "id": "school-stem-8",
+          "query": "how can i assess whether school stem learning is meaningful",
+          "question": "How can I assess whether school STEM learning is meaningful?",
+          "answer": "Ask the learner to predict a result, explain the evidence and apply the concept to a different example.",
+          "href": "#stem-lesson=stem-fair-tests",
+          "label": "Explore fair tests"
+        },
+        {
+          "id": "school-stem-9",
+          "query": "are the available stem lessons a complete school syllabus",
+          "question": "Are the available STEM lessons a complete school syllabus?",
+          "answer": "No. They are selected Academy resources, not a claim of complete textbook coverage or independent faculty approval.",
+          "href": "#stem-priority-heading",
+          "label": "See available concepts"
+        },
+        {
+          "id": "school-stem-10",
+          "query": "can i enquire about guided class 6–7 foundations and fees",
+          "question": "Can I enquire about guided Class 6–7 foundations and fees?",
+          "answer": "The catalogue contains a Class 6–7 enquiry pathway. Confirm session availability, schedule and fee before enrolling.",
+          "href": "#online-courses",
+          "label": "View foundation pathway"
+        }
+      ]
+    }
+  ]
+}
