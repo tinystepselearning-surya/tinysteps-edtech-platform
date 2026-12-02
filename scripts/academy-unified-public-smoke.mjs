@@ -22,7 +22,7 @@ for(const f of manifest.files){
 }
 for(const p of ['/owner-review/','/review/academic/','/ap-eapcet/faculty/','/bitsat/','/unknown-academy-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[],commercialMetrics=[];
+const rows=[],journeys=[],cspControls=[],visualEvidence=[],renderedIndexChecks=[],commercialMetrics=[],coldCommercialMetrics=[];
 mkdirSync(join(dir,'screenshots'),{recursive:true});
 const policy=(await fetch(origin+'/')).headers.get('content-security-policy');
 assert.ok(policy&&/(?:^|;\s*)style-src 'self'(?:;|$)/.test(policy),'Expected exact strict stylesheet CSP');
@@ -98,6 +98,43 @@ async function captureVisuals(browser,engine,expected){
   }
  }finally{await context.close();}
 }
+
+ // R07/R08: independent cold document measurements, not cumulative tab journeys.
+ // Fresh contexts isolate cache and storage; interception also disables HTTP cache.
+ // Resource Timing measures local emulator delivery only, not production CWV.
+async function captureColdCommercialMetrics(browser,engine){
+ const paths=['/',...manifest.programmes.map(p=>p.path),'/tg-eapcet/test-centre/'];
+ for(const width of [390,1440]){
+  for(const path of paths){
+   const context=await browser.newContext({...settings,viewport:{width,height:900}});
+   try{
+    const {page,violations,faults,outside}=await observe(context);
+    const response=await page.goto(origin+path,{waitUntil:'load'});
+    assert.equal(response.status(),200,engine+' cold '+path);
+    await page.getByRole('heading',{level:1}).first().waitFor({state:'visible'});
+    await page.locator('.academy-static-fallback').waitFor({state:'detached'});
+    await page.waitForLoadState('networkidle');
+    await settle(page);
+    const metrics=await page.evaluate(()=>{
+     const n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource');
+     const fcp=performance.getEntriesByName('first-contentful-paint')[0];
+     const scripts=resources.filter(r=>r.initiatorType==='script'||/\.(?:m?js)$/.test(new URL(r.name).pathname));
+     const ids=new Map();
+     for(const e of document.querySelectorAll('[id]'))ids.set(e.id,(ids.get(e.id)??0)+1);
+     const bytes=entries=>({transferBytes:entries.reduce((s,r)=>s+r.transferSize,0),encodedBodyBytes:entries.reduce((s,r)=>s+r.encodedBodySize,0),decodedBodyBytes:entries.reduce((s,r)=>s+r.decodedBodySize,0),zeroBodyEntries:entries.filter(r=>r.decodedBodySize===0).length});
+     return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,language:document.documentElement.lang,mainCount:document.querySelectorAll('main').length,headings:document.querySelectorAll('h1').length,duplicateIds:[...ids].filter(([,count])=>count>1).map(([id])=>id),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),structuredData:document.head.querySelectorAll('script[type="application/ld+json"]').length,resourceCount:resources.length,document:n?bytes([n]):null,resources:bytes(resources),scripts:bytes(scripts),scriptCount:scripts.length,largestScripts:scripts.map(r=>({path:new URL(r.name).pathname,decodedBodyBytes:r.decodedBodySize,encodedBodyBytes:r.encodedBodySize})).sort((a,b)=>b.decodedBodyBytes-a.decodedBodyBytes).slice(0,5),loadMs:n?Math.round(n.loadEventEnd):null,fcpMs:fcp?Math.round(fcp.startTime):null};
+    });
+    assert.ok(metrics.documentWidth<=width+1,engine+' cold overflow '+path);
+    assert.deepEqual(violations,[],engine+' cold CSP '+path);
+    assert.deepEqual(faults,[],engine+' cold errors '+path);
+    assert.deepEqual(outside,[],engine+' cold network '+path);
+    coldCommercialMetrics.push({engine,path,...metrics});
+    console.log('R08 cold diagnostic '+JSON.stringify({engine,path,width,scriptCount:metrics.scriptCount,scripts:metrics.scripts,largestScripts:metrics.largestScripts,mainCount:metrics.mainCount,headings:metrics.headings,duplicateIds:metrics.duplicateIds,missingAltCount:metrics.missingAlt.length,structuredData:metrics.structuredData,loadMs:metrics.loadMs,fcpMs:metrics.fcpMs}));
+   }finally{await context.close();}
+  }
+ }
+}
+
 for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await type.launch({headless:true});
  try{
@@ -214,8 +251,9 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
   await settle(page);
   assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');
-  await context.close();await captureVisuals(browser,engine,expected);
+  await context.close();await captureColdCommercialMetrics(browser,engine);await captureVisuals(browser,engine,expected);
  }finally{await browser.close();}
 }
-writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
+assert.equal(coldCommercialMetrics.length,2*2*(manifest.programmes.length+2));
+writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,allPublicRoutesIndexable:true,staticIndexChecks:manifest.routes,renderedIndexChecks,commercialMetrics,coldCommercialMetrics,coldMetricsMode:'FRESH_CONTEXT_LOCAL_EMULATOR_ONLY',fieldCoreWebVitalsVerified:false,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
 console.log('Unified public Hosting candidate: '+manifest.files.length+' hashes, '+rows.length+' viewport checks and '+journeys.length+' programme journeys passed.');
