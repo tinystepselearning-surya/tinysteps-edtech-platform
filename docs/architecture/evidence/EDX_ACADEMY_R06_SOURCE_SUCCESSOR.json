@@ -226,9 +226,12 @@
     "infrastructure/admissions/public-enquiry/functions/package-lock.json",
     "infrastructure/admissions/public-enquiry/functions/package.json",
     "packages/academy/site/online-coaching-routes.mjs",
+    "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
+    "packages/academy/site/online-enquiry-firebase-entry.mjs",
     "packages/academy/site/online-enquiry-form.mjs",
     "packages/design-system/academy-programme-navigation.css",
     "scripts/academy-unified-public-smoke.mjs",
+    "scripts/build-academy-enquiry-browser-candidate.mjs",
     "scripts/verify-admissions-online-enquiry-emulator.mjs",
     "tests/academy-online-coaching.test.mjs",
     "tests/admissions-public-online-enquiry.test.mjs"

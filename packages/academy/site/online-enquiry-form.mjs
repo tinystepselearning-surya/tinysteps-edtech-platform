@@ -1,5 +1,5 @@
 // Isolated review renderer and explicit transport adapter. Not included in public Hosting.
-import {coachingRoutes,preparationOptions,coachingHub} from './online-coaching-routes.mjs';
+import {coachingRoutes,preparationOptions,renderCoachingGuide} from './online-coaching-routes.mjs';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const option=(value,label)=>'<option value="'+esc(value)+'">'+esc(label)+'</option>';
 const levelOptions=[['class-6-7','Class 6–7'],['class-8-10','Class 8–10'],['class-11','Class 11 / Intermediate first year'],['class-12','Class 12 / Intermediate second year'],['completed-class-12','Completed Class 12'],['other','Other'],['unsure','Not sure']];
@@ -56,4 +56,15 @@ export function createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId,getL
   if(typeof result?.token!=='string'||!result.token||result.token.length>4096)throw Error('Verification unavailable');
   return result.token;
  };
+}
+
+ // Compose only an isolated, noindex full-page review. Public publication still uses renderCoachingGuide alone.
+export function renderCoachingEnquiryReview(r){
+ const html=renderCoachingGuide(r);
+ const start=html.indexOf('<section class="cf-panel cf-enquiry" id="online-enquiry"'),end=html.indexOf('</section>',start);
+ if(start<0||end<0)throw Error('Missing programme contact panel');
+ const after=end+'</section>'.length;
+ return (html.slice(0,after)+renderOnlineEnquiryForm(r)+html.slice(after))
+ .replace('<html lang="en">','<html lang="en" data-academy-shell="true">')
+ .replace('</head>','<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/review.css"><script type="module" src="/review.mjs"></script></head>');
 }

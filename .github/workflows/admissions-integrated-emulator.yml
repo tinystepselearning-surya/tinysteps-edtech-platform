@@ -14,6 +14,8 @@ on:
       - 'infrastructure/admissions/owner-portal/**'
       - 'infrastructure/admissions/public-enquiry/**'
       - 'packages/academy/site/online-enquiry-form.mjs'
+      - 'packages/academy/site/online-enquiry-firebase-*.mjs'
+      - 'scripts/build-academy-enquiry-browser-candidate.mjs'
       - 'scripts/verify-admissions-online-enquiry-emulator.mjs'
       - 'tests/admissions-public-online-enquiry.test.mjs'
       - 'scripts/admissions-configuration-reconciliation.mjs'
@@ -52,7 +54,8 @@ jobs:
           npm ci --ignore-scripts --no-fund --no-audit
           node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs scripts/admissions-crm-operations-insights.test.mjs tests/admissions-public-online-enquiry.test.mjs
           node scripts/build-admissions-multibrand.mjs
-          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2 firebase@13.4.0
+          node scripts/build-academy-enquiry-browser-candidate.mjs
           node_modules/.bin/playwright install --with-deps chromium
           node scripts/verify-admissions-multibrand.mjs
           node scripts/prepare-admissions-permanent-review.mjs
@@ -83,4 +86,5 @@ jobs:
             public/release-evidence/admissions-multibrand/enterprise-release-preflight.json
             public/release-evidence/admissions-multibrand/crm-integration.json
             public/release-evidence/admissions-multibrand/online-enquiry-emulator.json
+            public/release-evidence/admissions-multibrand/online-enquiry-browser-candidate/
           retention-days: 7

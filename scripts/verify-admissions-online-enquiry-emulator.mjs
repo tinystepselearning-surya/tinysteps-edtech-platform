@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
-import {renderOnlineEnquiryForm} from '../packages/academy/site/online-enquiry-form.mjs';
+import {renderCoachingEnquiryReview} from '../packages/academy/site/online-enquiry-form.mjs';
 import {academyOrigin,createEnquiryService,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
@@ -28,7 +28,8 @@ const css=readFileSync(new URL('packages/design-system/academy-programme-navigat
 const modules=new Map([['/online-enquiry-form.mjs',readFileSync(new URL('packages/academy/site/online-enquiry-form.mjs',root),'utf8')],['/online-coaching-routes.mjs',readFileSync(new URL('packages/academy/site/online-coaching-routes.mjs',root),'utf8')]]);
 const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
 const requests=[],faults=[];
-const pageHtml='<!doctype html><html lang="en" data-academy-shell="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Isolated online enquiry review</title><link rel="stylesheet" href="/review.css"><script type="module" src="/review.mjs"></script></head><body class="cf-document"><main class="cf-main">'+renderOnlineEnquiryForm(r)+'</main></body></html>';
+const reviews=new Map(coachingRoutes.map(x=>[x.path,renderCoachingEnquiryReview(x)]));
+const pageHtml=reviews.get(r.path);
 const clientModule=`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('/fixture-intake',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
@@ -40,6 +41,7 @@ try{
    if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(origin).host)return reply(res,403,'Denied');
    if(req.method==='GET'){
     if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
+    if(reviews.has(req.url))return reply(res,200,reviews.get(req.url),'text/html; charset=utf-8');
     if(req.url==='/review.css')return reply(res,200,css,'text/css');
     if(req.url==='/review.mjs')return reply(res,200,clientModule,'text/javascript');
     if(modules.has(req.url))return reply(res,200,modules.get(req.url),'text/javascript');
@@ -63,7 +65,23 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:844}});const page=await ctx.newPage(),outside=[];
  await ctx.route('**/*',route=>{if(new URL(route.request().url()).origin!==origin){outside.push('unexpected-origin');return route.abort();}return route.continue();});
  page.on('pageerror',()=>faults.push('browser-error'));
- await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
+ // Review each full commercial page and embedded form at both sizes before the real persistence journey.
+ const checked=[];
+ for(const guide of coachingRoutes){
+  const response=await page.goto(origin+guide.path);assert.equal(response.status(),200);
+  assert.match(response.headers()['x-robots-tag'],/noindex/);
+  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
+  assert.equal(await page.locator('h1').textContent(),guide.title);
+  assert.equal(await page.locator('form').count(),1);
+  assert.equal(await page.locator('form').getAttribute('data-programme'),guide.id);
+  assert.equal(await page.locator('form').getAttribute('data-landing-path'),guide.path);
+  assert.equal(await page.locator('select[name=stream]').count(),guide.id.endsWith('eapcet')?1:0);
+  assert.equal(await page.getByRole('link',{name:'Chat on WhatsApp',exact:true}).count(),1);
+  for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),guide.path+' overflow '+width);checked.push([guide.path,width]);}
+ }
+ assert.equal(checked.length,14);assert.equal(requests.length,0,'Page views must not create enquiries');
+ await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await page.getByLabel('Parent, guardian or adult learner name').fill('Synthetic Review');
@@ -99,7 +117,7 @@ try{
  assert.equal(unauth.status,403,'Unauthenticated Firestore read was not denied');
  const unauthWrite=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'?documentId='+randomUUID(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:'fixture'}}})});
  assert.equal(unauthWrite.status,403,'Unauthenticated Firestore write was not denied');
- const report={mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

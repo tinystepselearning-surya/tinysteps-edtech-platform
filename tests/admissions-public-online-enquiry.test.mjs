@@ -6,7 +6,8 @@ import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastr
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createAppCheckVerifier} from '../infrastructure/admissions/public-enquiry/functions/app-check-boundary.mjs';
 import {coachingRoutes,renderCoachingGuide,preparationNeeds} from '../packages/academy/site/online-coaching-routes.mjs';
-import {renderOnlineEnquiryForm,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
+import {renderOnlineEnquiryForm,renderCoachingEnquiryReview,createOnlineEnquiryTransport,createLimitedUseEnquiryTokenProvider} from '../packages/academy/site/online-enquiry-form.mjs';
+import {createFirebaseEnquiryTransport,validateEnquiryWebConfig,firebaseAppName} from '../packages/academy/site/online-enquiry-firebase-bootstrap.mjs';
 const request=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/online-coaching/jee-main/',programme:'jee-main',adultName:'Synthetic Review',mobile:'9999999999',level:'class-11',stream:null,preparationNeed:'build-foundations',adultAttested:true,callbackRequested:true,noticeVersion,...extra});
 const client={verified:true,appId:'synthetic-web-app',rateSubject:'fixture-client'};
 const policy={enabled:true,retentionDays:30,rateSecret:'synthetic-test-secret-not-used-in-production',now:()=>1800000000000};
@@ -99,4 +100,29 @@ test('limited-use browser provider is project-bound and supplies fresh tokens fo
  assert.deepEqual(await send(x),await send(x));assert.deepEqual(seen,['fresh-1','fresh-2']);
  const invalid=createLimitedUseEnquiryTokenProvider({appCheck,allowedAppId,getLimitedUseToken:async()=>({token:''})});await assert.rejects(()=>invalid(),/Verification unavailable/);
  assert.throws(()=>createOnlineEnquiryTransport({endpoint:'https://user:pass@admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken}));
+});
+
+test('each full commercial page has a separate noindex form review, never a public form',()=>{
+ for(const r of coachingRoutes){
+  const html=renderCoachingEnquiryReview(r);
+  assert.match(html,/name="robots" content="noindex,nofollow"/);
+  assert.match(html,/data-academy-shell="true"/);
+  assert.equal((html.match(/<form\b/g)||[]).length,1);
+  assert.ok(html.includes('data-programme="'+r.id+'"'));
+  assert.ok(html.indexOf('id="online-enquiry"')<html.indexOf('id="cf-enquiry-form"'));
+  assert.ok(html.indexOf('id="cf-enquiry-form"')<html.indexOf('id="free-learning"'));
+  assert.doesNotMatch(renderCoachingGuide(r),/<form\b|\/review\.mjs/);
+ }
+});
+test('Firebase bootstrap is lazy, dedicated, config-bound and retries with fresh tokens',async()=>{
+ const config={projectId:'tiny-steps-admissions',appId:'1:123456789:web:abcdef1234',apiKey:'AIza'+'x'.repeat(35),recaptchaSiteKey:'fixture_'+ 'x'.repeat(32)};
+ assert.throws(()=>validateEnquiryWebConfig({...config,projectId:'tiny-steps-academy-7a886'}));
+ assert.throws(()=>validateEnquiryWebConfig({...config,debugToken:'no'}));
+ let loads=0,apps=0,checks=0,tokens=0;const seen=[],allApps=[];
+ const sdk={getApps:()=>allApps,initializeApp:(options,name)=>{assert.equal(name,firebaseAppName);apps++;const app={options,name};allApps.push(app);return app;},initializeAppCheck:(app,o)=>{assert.equal(app.automaticDataCollectionEnabled,false);assert.equal(o.isTokenAutoRefreshEnabled,false);assert.equal(o.provider.key,config.recaptchaSiteKey);checks++;return {app};},ReCaptchaEnterpriseProvider:class{constructor(key){this.key=key;}},getLimitedUseToken:async()=>({token:'fresh-'+(++tokens)})};
+ const transport=createFirebaseEnquiryTransport({config,currentOrigin:'https://academy.tinystepslearning.com',loadSdk:async()=>{loads++;return sdk;},fetcher:async(url,options)=>{seen.push(options.headers['X-Firebase-AppCheck']);return {ok:true,json:async()=>({state:'received',receipt:randomUUID()})};}});
+ assert.equal(loads,0);assert.equal(apps,0);assert.equal(tokens,0);
+ const x=request();await transport(x);await transport(x);
+ assert.deepEqual([loads,apps,checks,tokens],[1,1,1,2]);assert.deepEqual(seen,['fresh-1','fresh-2']);
+ assert.throws(()=>createFirebaseEnquiryTransport({config,currentOrigin:'https://example.invalid',loadSdk:async()=>sdk}));
 });
