@@ -10,9 +10,11 @@ import {programmes,type Programme,type ExamLab} from '../activities/exam-practic
 import {examScenarios,programmeFocus} from '../activities/exam-scenarios.ts';
 import {mathLabs,mathScenarios,type MathLab} from '../activities/math-scenarios.ts';
 import {VectorLab,TrigLab,LineLab,CircleLab,ConicLab} from './MathLabs.tsx';
+import {calculusLabs} from '../activities/calculus-scenarios.ts';
+import {FunctionLab,LimitLab,DerivativeLab,IntegralLab,ComplexLab} from './CalculusLabs.tsx';
 import './exam-studio.css';
 type Lab=ExamLab;
-const labs=[{id:'math',title:'Quadratic roots',subject:'Mathematics',topic:'Quadratic equations'},{id:'physics',title:'Projectile motion',subject:'Physics',topic:'Kinematics'},{id:'chemistry',title:'Solution dilution',subject:'Chemistry',topic:'Solutions and concentration'},{id:'friction',title:'Forces and friction',subject:'Physics',topic:'Laws of motion'},{id:'energy',title:'Work and energy',subject:'Physics',topic:'Work, energy and power'},{id:'collision',title:'Momentum and collisions',subject:'Physics',topic:'Linear momentum'},{id:'circuit',title:'Series and parallel circuits',subject:'Physics',topic:'Current electricity'},...mathLabs] as const;
+const labs=[{id:'math',title:'Quadratic roots',subject:'Mathematics',topic:'Quadratic equations'},{id:'physics',title:'Projectile motion',subject:'Physics',topic:'Kinematics'},{id:'chemistry',title:'Solution dilution',subject:'Chemistry',topic:'Solutions and concentration'},{id:'friction',title:'Forces and friction',subject:'Physics',topic:'Laws of motion'},{id:'energy',title:'Work and energy',subject:'Physics',topic:'Work, energy and power'},{id:'collision',title:'Momentum and collisions',subject:'Physics',topic:'Linear momentum'},{id:'circuit',title:'Series and parallel circuits',subject:'Physics',topic:'Current electricity'},...mathLabs,...calculusLabs] as const;
 function Quadratic(){
  const preset=examScenarios[React.useContext(ExamContext).programme].quadratic;
  const [a,setA]=useState(preset[0]),[b,setB]=useState(preset[1]),[c,setC]=useState(preset[2]);
@@ -84,7 +86,7 @@ export function ExamStudio(){
    <aside className="exam-library-detail" aria-label="Selected laboratory"><p className="exam-kicker">{programme}</p><h3>{selected.title}</h3><p>{selected.subject} · {selected.topic}</p><h4>Learning objective</h4><p data-testid="programme-learning-objective">{focus(lab)}</p><div className="exam-library-actions"><button className="exam-primary" onClick={openExperiment}>Open experiment</button><button onClick={()=>setView('practice')}>Open practice</button></div><p className="exam-context">Draft concept practice · academic review pending.</p></aside></div>
   </section>
   <div className="exam-lab-content" hidden={view==='browse'}>
-   <ExamContext.Provider key={programme+':'+lab} value={{programme,lab,openExperiment}}>{lab==='math'?<Quadratic/>:lab==='physics'?<Projectile/>:lab==='chemistry'?<Dilution/>:lab==='friction'?<FrictionLab/>:lab==='energy'?<EnergyLab/>:lab==='collision'?<CollisionLab/>:lab==='circuit'?<CircuitLab/>:lab==='vectors'?<VectorLab/>:lab==='trigonometry'?<TrigLab/>:lab==='straight-lines'?<LineLab/>:lab==='circles'?<CircleLab/>:<ConicLab/>}</ExamContext.Provider>
+   <ExamContext.Provider key={programme+':'+lab} value={{programme,lab,openExperiment}}>{lab==='math'?<Quadratic/>:lab==='physics'?<Projectile/>:lab==='chemistry'?<Dilution/>:lab==='friction'?<FrictionLab/>:lab==='energy'?<EnergyLab/>:lab==='collision'?<CollisionLab/>:lab==='circuit'?<CircuitLab/>:lab==='vectors'?<VectorLab/>:lab==='trigonometry'?<TrigLab/>:lab==='straight-lines'?<LineLab/>:lab==='circles'?<CircleLab/>:lab==='conics'?<ConicLab/>:lab==='functions'?<FunctionLab/>:lab==='limits'?<LimitLab/>:lab==='differentiation'?<DerivativeLab/>:lab==='integration'?<IntegralLab/>:<ComplexLab/>}</ExamContext.Provider>
   </div>
   <footer className="exam-preview-note">Learning preview · academic review pending · no student records or public publication.</footer>
  </main>;

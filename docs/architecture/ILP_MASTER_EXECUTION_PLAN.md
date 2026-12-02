@@ -255,3 +255,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 03A: five Mathematics concept laboratories, 20 additional draft programme questions, shared model property tests and expanded browser coverage (12 labs, 48 question pairs). Screenshot refinements included. Exact candidate CI, manual device and academic acceptance pending; no public release.
 
 - 03A follow-up: vector resultant domain fits the diagram; conic selection uses native scene-adjacent controls. Exact new CI pending.
+
+- Exam-first 03B: 03A verified all three CI green at 38445d6. Added five calculus/functions/complex-number labs, 20 draft questions, shared responsive scene and model/property tests. 17 total labs / 68 questions. Exact candidate CI and academic/manual acceptance pending; no deployment.

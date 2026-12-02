@@ -4,14 +4,14 @@ import {ExamContext,fmt,Slider,Metrics,Predict} from './ExamControls.tsx';
 import {DragHandle,snap} from './ExamInteraction.tsx';
 import {mathScenarios,type MathLab} from '../activities/math-scenarios.ts';
 import {vectors,unitCircle,straightLine,circleGeometry,conicGeometry,type ConicKind} from '../models/math-geometry.ts';
-const X=(x:number)=>320+32*x,Y=(y:number)=>165-32*y;
-const point=(x:number,y:number)=>X(x)+','+Y(y);
+export const X=(x:number)=>320+32*x,Y=(y:number)=>165-32*y;
+export const point=(x:number,y:number)=>X(x)+','+Y(y);
 const value=(n:number|null)=>n===null?'Undefined':fmt(n);
-function Graph({label,children,scale=1,extent=4}:{label:string;children:React.ReactNode;scale?:number;extent?:4|6}){
+export function Graph({label,children,scale=1,extent=4}:{label:string;children:React.ReactNode;scale?:number;extent?:4|6}){
  const clip=useId(),top=Y(extent),bottom=Y(-extent),height=bottom-top;
  return <svg viewBox={'0 '+(top-37)+' 640 '+(height+74)} role="group" aria-label={label}><defs><clipPath id={clip}><rect x="64" y={top} width="512" height={height}/></clipPath></defs><rect x="64" y={top} width="512" height={height} rx="5" fill="#eaf2fc"/>{Array.from({length:17},(_,i)=><g key={i}><line x1={X(i-8)} x2={X(i-8)} y1={top} y2={bottom} stroke="#cbd9eb"/>{i%2===0&&<text x={X(i-8)} y={bottom+15} fontSize="10" textAnchor="middle">{fmt((i-8)/scale)}</text>}</g>)}{Array.from({length:2*extent+1},(_,i)=><g key={i}><line x1="64" x2="576" y1={Y(i-extent)} y2={Y(i-extent)} stroke="#cbd9eb"/>{i%2===0&&<text x="55" y={Y(i-extent)+4} textAnchor="end" fontSize="10">{fmt((i-extent)/scale)}</text>}</g>)}<path d={'M64 165H576M320 '+top+'V'+bottom} stroke="#526a87" strokeWidth="1.5"/><text x="589" y="169">x</text><text x="327" y={top-10}>y</text><g clipPath={'url(#'+clip+')'}>{children}</g></svg>;
 }
-function Frame({title,note,reset,scene,metrics,controls,lab,actions}:{title:string;note:string;reset:()=>void;scene:React.ReactNode;metrics:readonly (readonly [string,string])[];controls:React.ReactNode;lab:MathLab;actions?:React.ReactNode}){
+export function Frame({title,note,reset,scene,metrics,controls,lab,actions}:{title:string;note:string;reset:()=>void;scene:React.ReactNode;metrics:readonly (readonly [string,string])[];controls:React.ReactNode;lab:MathLab;actions?:React.ReactNode}){
  const {programme}=useContext(ExamContext);
  return <><div className="exam-grid"><section className="exam-stage"><h2>{title}</h2><p className="exam-interaction-note">{note} <button className="exam-inline-reset" onClick={reset}>Reset geometry</button>{actions&&<span className="exam-geometry-actions">{actions}</span>}</p>{scene}<Metrics items={metrics}/></section><aside className="exam-controls"><h2>Exact parameters</h2>{controls}</aside></div><Predict {...mathScenarios[programme][lab].question}/></>;
 }
