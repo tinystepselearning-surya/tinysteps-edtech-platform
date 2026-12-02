@@ -21,7 +21,7 @@ try{
  for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   const browser=await type.launch({headless:true});
   try{for(const width of [1440,390]){
-   const context=await browser.newContext({viewport:{width,height:900},hasTouch:width===390,reducedMotion:'reduce',serviceWorkers:'block',bypassCSP:false});
+   const context=await browser.newContext({viewport:{width,height:900},hasTouch:width===390,reducedMotion:width===390?'reduce':'no-preference',serviceWorkers:'block',bypassCSP:false});
    const row={engine,width,status:'started',errors:[],violations:[],unexpected:[]};rows.push(row);await save();
    try{
     await context.exposeBinding('reportBuilderCsp',(_source,event)=>row.violations.push(event));
@@ -46,7 +46,7 @@ try{
     await press('Test drive');await feedback.getByText('The rover stopped at a gap. Add a piece across the missing space, then continue.',{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
     const stopped=Number(await canvas.getAttribute('data-rover-x'));assert.ok(stopped<2);
-    await tapCell(2.5,3.5);await press('Continue drive');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='blocked');
+    await tapCell(2.5,3.5);await press('Continue drive');await page.waitForFunction(previous=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&Number(c.dataset.roverX)>previous;},stopped);
     const next=Number(await canvas.getAttribute('data-rover-x'));assert.ok(next>stopped&&next<4);
     await tapCell(4.5,3.5);await tapCell(6.5,3.5);
     await press('Continue drive');await feedback.getByText('The rover reached the other side!',{exact:true}).waitFor();
@@ -55,7 +55,13 @@ try{
     assert.equal(await feedback.locator('.ilp-checklist .ilp-met').count(),3);
     await press('Check my build');await feedback.getByText('You connected the banks! Three beams cover six spaces.',{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
-    await press('Reset');
+    await button('Small square').click();await tapCell(8.5,3.5);
+    await press('Continue drive');await feedback.getByText('The rover bumped into a block on the riverbank. Move that block out of its way, then continue.',{exact:true}).waitFor();
+    await page.waitForFunction(()=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&c.dataset.driveReason==='obstacle';});
+    assert.ok(Number(await canvas.getAttribute('data-rover-x'))<8);
+    await press('Remove');await press('Continue drive');await page.waitForFunction(()=>document.querySelector('canvas').dataset.crossing==='complete');
+    assert.equal(Number(await canvas.getAttribute('data-rover-x')),9.5);
+    await press('Reset');await button('Beam').click();
     if(width!==390){const piece=button('Beam');const box=await piece.boundingBox();const dest=await cell(2.5,3.5);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(dest.x,dest.y,{steps:8});await page.mouse.up();await page.getByText('1 piece',{exact:true}).waitFor();}
     await page.getByRole('button',{name:/Make a row/}).click();
     await page.getByText('Keyboard and accessible board controls',{exact:true}).click();

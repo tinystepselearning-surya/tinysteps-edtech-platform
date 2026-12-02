@@ -216,3 +216,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 ### ILP06-D — Interactive rover test drive (2026-12-02)
 - Implemented deterministic route experiment independent of learning score: test partial bridge, stop at first missing deck cell or bank obstruction, highlight and explain, edit and continue, reset if prior support removed. Any continuous deck can cross; exact three-beam objective remains. Tests and game quality ledger updated. No physics or pushing claims, no new dependencies or publication.
 - Prior 4cfc521 EDX green, unified running; Admissions failed on missing verify-r06-admissions-commercial.mjs (parallel development reconciliation required). Latest CI pending, no merge/deployment or formal phase acceptance.
+
+- Added desktop normal-motion and compact reduced-motion test cases for actual bank obstruction and obstacle removal/retry, with stale-frame-resistant coordinate assertions. Latest exact candidate CI still required.
