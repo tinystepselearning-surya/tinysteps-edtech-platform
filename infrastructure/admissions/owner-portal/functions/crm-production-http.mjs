@@ -18,7 +18,7 @@ const csrfFor=(secret,cookie)=>createHmac('sha256',secret).update('admissions-cr
 function validCsrf(value,expected){
  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)&&timingSafeEqual(Buffer.from(value,'hex'),Buffer.from(expected,'hex'));
 }
-export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','logout'].map(x=>root+x));
+export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','logout'].map(x=>root+x));
 export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,csrfSecret,now=Date.now}={}){
  const configured=enabled===true&&auth&&typeof auth.verifyIdToken==='function'&&typeof auth.createSessionCookie==='function'&&typeof auth.verifySessionCookie==='function'&&typeof auth.revokeRefreshTokens==='function'&&idTokenService&&sessionService&&typeof csrfSecret==='string'&&csrfSecret.length>=32;
  return async(req,res)=>{
@@ -72,6 +72,10 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
   if(op==='inspect-online-source'){
    try{return res.status(200).json(await sessionService.inspect(session,input));}
    catch{return reply(403,'SOURCE_UNAVAILABLE');}
+  }
+  if(op==='qualify-online-lead'){
+   try{return res.status(200).json(await sessionService.qualify(session,input));}
+   catch{return reply(503,'QUALIFICATION_OUTCOME_UNCONFIRMED');}
   }
   if(op==='deliver-online-source'){
    // A network/transaction error may be ambiguous: never claim that no write

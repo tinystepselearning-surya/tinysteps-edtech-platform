@@ -16,6 +16,7 @@ function fixture(){
  const idTokenService={async context(t,v){assert.equal(t,idToken);assert.deepEqual(v,{});return context;}};
  const sessionService={
   async context(t,v){await auth.verifySessionCookie(t,true);assert.deepEqual(v,{});return context;},
+  async qualify(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,status:'qualified',revision:2};},
   async listLeads(t,v){await auth.verifySessionCookie(t,true);return {records:[],status:v.status,pageOnly:true};},
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
   async deliver(t,v){await auth.verifySessionCookie(t,true);deliveries++;if(uncertain)throw Error('Uncertain');return {leadId:'fictional-lead',replayed:false};}
@@ -42,12 +43,13 @@ test('production session uses fresh verified Firebase identity, secure forwarded
  const list=await call(f.handler,'list-online-leads',{status:'received'},{headers});assert.equal(list.status,200);assert.equal(list.body.pageOnly,true);
  const inspected=await call(f.handler,'inspect-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(inspected.status,200);
  const delivered=await call(f.handler,'deliver-online-source',{sourceRequestId:'fictional'},{headers});assert.equal(delivered.status,200);
+ const qualified=await call(f.handler,'qualify-online-lead',{leadId:'fictional'},{headers});assert.equal(qualified.status,200);assert.equal(qualified.body.status,'qualified');
  const logout=await call(f.handler,'logout',{}, {headers});assert.equal(logout.status,200);assert.equal(logout.body.allAdmissionsSessionsRevoked,true);assert.match(logout.headers['Set-Cookie'],/Max-Age=0$/);
  assert.equal((await call(f.handler,'session',{}, {headers})).status,401);assert.equal(f.state().revoked,true);
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,6);
+ assert.equal(productionCrmRoutes.length,7);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
@@ -67,6 +69,8 @@ test('unconfirmed write outcome is not represented as a definitive failure',asyn
  const f=fixture(),login=await call(f.handler,'login',{idToken});f.uncertain();
  const result=await call(f.handler,'deliver-online-source',{},{headers:{cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf}});
  assert.equal(result.status,503);assert.deepEqual(result.body,{error:'DELIVERY_OUTCOME_UNCONFIRMED'});
+ const q=await call(f.handler,'qualify-online-lead',{},{headers:{cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf}});assert.equal(q.status,503);assert.deepEqual(q.body,{error:'QUALIFICATION_OUTCOME_UNCONFIRMED'});
+ assert.equal((await call(f.handler,'qualify-online-lead',{},{headers:{cookie:'__session='+sessionCookie}})).status,403);
 });
 test('runtime is unavailable without exact production environment and approvals',async()=>{
  const env={GCLOUD_PROJECT:project,ADMISSIONS_CRM_ENABLED:'true',ADMISSIONS_CRM_RUNTIME_VERIFIED:'true',ADMISSIONS_CRM_BINDING_VERIFIED:'true',ADMISSIONS_CRM_PRIVACY_APPROVED:'true',ADMISSIONS_CRM_RETENTION_VERIFIED:'true',ADMISSIONS_CRM_APPROVED_REGISTRY_COMMIT:'a'.repeat(40)};

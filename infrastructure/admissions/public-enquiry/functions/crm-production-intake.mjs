@@ -16,17 +16,20 @@ const principalFields=['personId','authIdentityId','tenantId','organisationId','
 function approvedBinding(doc,principal,expectedRevision,registryCommit){
  need(doc?.configurationEntryId===bindingId&&doc.configurationKey===bindingId&&doc.scopeType==='platform'&&doc.tenantId===null&&rev(doc.revision)&&doc.revision===expectedRevision);
  const v=doc.value;
- need(exact(v,['status','registryCommit','storageApproved','privacyApproved','retentionVerified','principal','scope','programmeBindings']));
+ const keys=['status','registryCommit','storageApproved','privacyApproved','retentionVerified','principal','scope','programmeBindings'];
+ if(v&&Object.hasOwn(v,'qualificationApproved'))keys.push('qualificationApproved');
+ need(exact(v,keys)&&(!Object.hasOwn(v,'qualificationApproved')||typeof v.qualificationApproved==='boolean'));
  need(v.status==='approved'&&typeof registryCommit==='string'&&/^[a-f0-9]{40}$/.test(registryCommit)&&v.registryCommit===registryCommit&&v.storageApproved===true&&v.privacyApproved===true&&v.retentionVerified===true);
  need(exact(v.principal,principalFields)&&principal&&principalFields.every(k=>v.principal[k]===principal[k]));
  need(principalFields.every(k=>k==='grantRevision'?rev(principal[k]):uuid(principal[k])));
  const s=v.scope;
  need(exact(s,['tenantId','organisationId','channel','campusId'])&&s.tenantId===principal.tenantId&&uuid(s.organisationId)&&s.channel==='online'&&s.campusId===null);
  need(v.programmeBindings&&Object.getPrototypeOf(v.programmeBindings)===Object.prototype);
- return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision};
+ return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true};
 }
 const inputKeys=['sourceRequestId','expectedBindingRevision'];
 const leadStatuses=['received','qualified','closed'];
+const qualificationReasons=Object.freeze({qualified:['ready-for-counselling'],closed:['not-proceeding','unsuitable-for-counselling']});
 const sameScope=(r,s)=>r&&['tenantId','organisationId','channel','campusId','scopeKey'].every(k=>r[k]===s[k]);
 const sourceLink=(r,source)=>r?.sourceRequestId===source.requestId&&r.sourceReceipt===source.receipt&&r.sourceExpiresAt===source.expiresAt;
 const validDelivery=d=>exact(d,['version','tenantId','organisationId','channel','campusId','scopeKey','sourceRequestId','sourceReceipt','sourceExpiresAt','leadId','inquiryId','programmeId','interestTrack'])&&d.version===1&&uuid(d.leadId)&&uuid(d.inquiryId)&&d.leadId!==d.inquiryId;
@@ -34,6 +37,7 @@ function checkExisting({delivery:d,source:s,scope,programmeId,lead,inquiry}){
  need(validDelivery(d)&&sameScope(d,scope)&&sourceLink(d,s)&&d.programmeId===programmeId&&d.interestTrack===s.programme);
  need(sameScope(lead,scope)&&sourceLink(lead,s)&&lead.leadId===d.leadId&&lead.programmeId===programmeId&&lead.interestTrack===s.programme&&rev(lead.revision));
  need(sameScope(inquiry,scope)&&sourceLink(inquiry,s)&&inquiry.inquiryId===d.inquiryId&&inquiry.leadId===d.leadId&&inquiry.programmeId===programmeId&&inquiry.interestTrack===s.programme);
+ need(leadStatuses.includes(lead.status)&&lead.inquiryCount===1&&expiryMillis(lead.expiresAt)===Date.parse(s.expiresAt)&&expiryMillis(inquiry.expiresAt)===Date.parse(s.expiresAt)&&expiryMillis(lead.firstInquiryAt)===Date.parse(s.receivedAt)&&expiryMillis(lead.lastInquiryAt)===Date.parse(s.receivedAt)&&expiryMillis(inquiry.receivedAt)===Date.parse(s.receivedAt));
  return {leadId:d.leadId,inquiryId:d.inquiryId,revision:lead.revision,status:lead.status,sourceReceipt:s.receipt};
 }
 export function createProductionCrmIntake({db,authorize,rateSecret,registryCommit,enabled=false,now=Date.now,newId=randomUUID}={}){
@@ -56,14 +60,14 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   const programmeId=b.programmes[source.programme];need(uuid(programmeId));
   const programme=await read('programmes/'+programmeId);
   need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
-  let existing=null;
+  let existing=null,leadRecord=null;
   if(Object.hasOwn(raw,'crmDelivery')){
    const delivery=raw.crmDelivery;
    need(validDelivery(delivery)&&sameScope(delivery,b.scope)&&sourceLink(delivery,source)&&delivery.programmeId===programmeId&&delivery.interestTrack===source.programme);
    const [lead,inquiry]=await Promise.all([read('leads/'+delivery.leadId),read('leads/'+delivery.leadId+'/inquiries/'+delivery.inquiryId)]);
-   existing=checkExisting({delivery,source,scope:b.scope,programmeId,lead,inquiry});
+   existing=checkExisting({delivery,source,scope:b.scope,programmeId,lead,inquiry});leadRecord=lead;
   }
-  return {b,sourceRef,source,programmeId,existing};
+  return {b,sourceRef,source,programmeId,existing,leadRecord};
  }
  const validateInput=input=>need(exact(input,inputKeys)&&uuid(input.sourceRequestId)&&rev(input.expectedBindingRevision));
  return Object.freeze({
@@ -71,7 +75,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads']};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads',...(b.qualificationApproved?['qualify-online-lead']:[])]};
    },{readOnly:true});
   },
   // Production directory uses the same canonical candidates and authority as intake.
@@ -107,6 +111,39 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     }
     return {bindingRevision:b.revision,status:input.status,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
    },{readOnly:true});
+  },
+  // One terminal qualification decision for the first online acquisition slice.
+  // The embedded evidence and existing audit collection are proposed bindings.
+  // No assertion of verified contact, admission, enrollment or marketing consent.
+  async qualify(token,input){
+   guard(token);need(exact(input,['requestId','leadId','expectedBindingRevision','expectedRevision','decision','reason'])&&uuid(input.requestId)&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&rev(input.expectedRevision)&&input.expectedRevision<Number.MAX_SAFE_INTEGER&&Object.hasOwn(qualificationReasons,input.decision)&&qualificationReasons[input.decision].includes(input.reason));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);
+    need(b.qualificationApproved);
+    const read=readFrom(tx),leadRef=db.doc('leads/'+input.leadId),row=await read('leads/'+input.leadId);
+    need(sameScope(row,b.scope)&&row.leadId===input.leadId&&uuid(row.sourceRequestId));
+    const {existing,source,leadRecord}=await resolve(tx,token,{sourceRequestId:row.sourceRequestId,expectedBindingRevision:b.revision},b);
+    need(existing?.leadId===input.leadId&&leadRecord.revision===row.revision);
+    const actor=b.principal.personId,auditRef=db.doc('auditLogs/'+input.requestId),oldAudit=await read('auditLogs/'+input.requestId);
+    const action='crm-lead-'+input.decision;
+    const fingerprint=createHash('sha256').update(JSON.stringify([1,b.scope.scopeKey,b.revision,b.principal.grantId,b.principal.grantRevision,actor,input.leadId,input.expectedRevision,input.decision,input.reason,source.receipt])).digest('hex');
+    const evidence=row.qualification;
+    const result={leadId:input.leadId,decisionId:input.requestId,status:input.decision,revision:input.expectedRevision+1,contactVerified:false,admissionConfirmed:false,marketingAuthorized:false};
+    if(oldAudit!==undefined||Object.hasOwn(row,'qualification')){
+     // The request UUID is globally reserved in auditLogs; changed actor, scope,
+     // decision, reason or revision cannot replay or overwrite that reservation.
+     need(evidence&&evidence.decisionId===input.requestId&&evidence.fingerprint===fingerprint&&evidence.actorPersonId===actor&&evidence.decision===input.decision&&evidence.reason===input.reason&&evidence.sourceRevision===input.expectedRevision&&evidence.resultRevision===result.revision&&row.status===result.status&&row.revision===result.revision);
+     need(oldAudit?.auditEventId===input.requestId&&oldAudit.scopeType==='tenant'&&oldAudit.tenantId===b.scope.tenantId&&oldAudit.actorPersonId===actor&&oldAudit.action===action&&oldAudit.entityReference===input.leadId&&expiryMillis(oldAudit.occurredAt)===expiryMillis(evidence.recordedAt));
+     return {...result,replayed:true};
+    }
+    need(row.status==='received'&&row.revision===input.expectedRevision&&source.callbackRequested===true);
+    const asOf=now();need(Number.isSafeInteger(asOf)&&asOf>=Date.parse(source.receivedAt)&&asOf<Date.parse(source.expiresAt));
+    const recordedAt=new Date(asOf);
+    const qualification={decisionId:input.requestId,decision:input.decision,reason:input.reason,sourceRevision:row.revision,resultRevision:result.revision,actorPersonId:actor,recordedAt,fingerprint};
+    tx.create(auditRef,{auditEventId:input.requestId,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:actor,action,entityReference:input.leadId,occurredAt:recordedAt});
+    tx.update(leadRef,{status:result.status,revision:result.revision,qualification});
+    return {...result,replayed:false};
+   });
   },
   async inspect(token,input){
    guard(token);validateInput(input);

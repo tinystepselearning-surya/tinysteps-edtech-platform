@@ -129,7 +129,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   // fictional binding/authority only. Remove all exact test-owned paths afterwards.
   await submit(request(ids[2],'neet-ug'),client);
   await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
-  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
@@ -150,7 +150,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   ['organisations/'+otherOrganisationId,{organisationId:otherOrganisationId,tenantId:scope.tenantId,status:'active'}],
   ['programmes/'+programmeId,{programmeId,ownerTenantId:scope.tenantId,status:'active'}]
  ];
- const ids=Array.from({length:8},()=>randomUUID()),cleanup=[];
+ const ids=Array.from({length:8},()=>randomUUID()),cleanup=[],qualificationRequestId=randomUUID();
  let allocated=0,active=true;
  const sourceRef=db.doc(collection+'/'+sourceRequestId);
  const create=async(path,value)=>{await db.doc(path).create(value);cleanup.push(path);};
@@ -172,7 +172,16 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,status:'qualified'})).records.length,0);
   assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,after:a.leadId})).records.length,0);
   await assert.rejects(()=>service.listLeads('fictional-test-authority',{...pageInput,status:'qualified',after:a.leadId}));
-  active=false;await assert.rejects(()=>service.deliver('fictional-test-authority',input));await assert.rejects(()=>service.listLeads('fictional-test-authority',pageInput));active=true;
+  const qualification={requestId:qualificationRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'};
+  await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));
+  await db.doc(bindingPath).update({'value.qualificationApproved':true});
+  const [qa,qb]=await Promise.all([service.qualify('fictional-test-authority',qualification),service.qualify('fictional-test-authority',qualification)]);
+  assert.equal([qa,qb].filter(x=>!x.replayed).length,1);assert.deepEqual({...qa,replayed:false},{...qb,replayed:false});assert.equal(qa.status,'qualified');assert.equal(qa.revision,2);
+  assert.equal((await db.doc('auditLogs/'+qualificationRequestId).get()).data().entityReference,a.leadId);
+  assert.equal((await service.listLeads('fictional-test-authority',pageInput)).records.length,0);
+  const qualified=await service.listLeads('fictional-test-authority',{...pageInput,status:'qualified'});assert.equal(qualified.records.length,1);assert.equal(qualified.records[0].leadId,a.leadId);
+  await assert.rejects(()=>service.qualify('fictional-test-authority',{...qualification,decision:'closed',reason:'not-proceeding'}));
+  active=false;await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));await assert.rejects(()=>service.deliver('fictional-test-authority',input));await assert.rejects(()=>service.listLeads('fictional-test-authority',pageInput));active=true;
   await db.doc(bindingPath).update({'value.scope.organisationId':otherOrganisationId});
   await assert.rejects(()=>service.deliver('fictional-test-authority',input));
   assert.equal((await service.listLeads('fictional-test-authority',pageInput)).records.length,0);
@@ -183,6 +192,8 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   // Leave any unrelated or preexisting record untouched, even after a test failure.
   const source=(await sourceRef.get()).data(),d=source?.crmDelivery;
   if(d&&ids.includes(d.leadId)&&ids.includes(d.inquiryId)&&d.sourceRequestId===sourceRequestId){
+   const auditRef=db.doc('auditLogs/'+qualificationRequestId),audit=(await auditRef.get()).data();
+   if(audit?.auditEventId===qualificationRequestId&&audit.entityReference===d.leadId&&audit.actorPersonId===principal.personId)await auditRef.delete();
    await db.doc('leads/'+d.leadId+'/inquiries/'+d.inquiryId).delete();
    await db.doc('leads/'+d.leadId).delete();
   }

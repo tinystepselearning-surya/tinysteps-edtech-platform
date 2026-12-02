@@ -88,3 +88,42 @@ test('atomic failure and changed scope cannot produce a second lead or replay in
  assert.equal([...g.rows.keys()].filter(k=>k.startsWith('leads/')).length,2);
  assert.ok(g.rows.has('leads/'+result.leadId));
 });
+
+test('qualification requires explicit permission; records one revision and immutable decision/audit',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input);
+ const request={requestId:randomUUID(),leadId:lead.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'};
+ await assert.rejects(()=>svc.qualify('valid',request));
+ const binding=f.rows.get(bindingPath);binding.value.qualificationApproved=true;
+ assert.ok((await svc.context('valid',{})).operations.includes('qualify-online-lead'));
+ await assert.rejects(()=>svc.qualify('invalid',request));
+ await assert.rejects(()=>svc.qualify('valid',{...request,expectedRevision:2}));
+ await assert.rejects(()=>svc.qualify('valid',{...request,reason:'contact-verified'}));
+ assert.equal(f.rows.get('leads/'+lead.leadId).revision,1);
+ assert.equal(f.rows.has('auditLogs/'+request.requestId),false);
+ const [a,b]=await Promise.all([svc.qualify('valid',request),svc.qualify('valid',request)]);
+ assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.deepEqual({...b,replayed:false},a);
+ assert.deepEqual(a,{leadId:lead.leadId,decisionId:request.requestId,status:'qualified',revision:2,contactVerified:false,admissionConfirmed:false,marketingAuthorized:false,replayed:false});
+ const row=f.rows.get('leads/'+lead.leadId),audit=f.rows.get('auditLogs/'+request.requestId);
+ assert.equal(row.qualification.reason,'ready-for-counselling');assert.equal(row.qualification.resultRevision,2);assert.equal(row.status,'qualified');assert.equal(audit.entityReference,lead.leadId);assert.equal(audit.action,'crm-lead-qualified');
+ assert.equal((await svc.inspect('valid',f.input)).lead.status,'qualified');
+ await assert.rejects(()=>svc.qualify('valid',{...request,decision:'closed',reason:'not-proceeding'}));
+ await assert.rejects(()=>svc.qualify('valid',{...request,requestId:randomUUID(),expectedRevision:2}));
+ f.rows.get(f.grantPath).status='inactive';await assert.rejects(()=>svc.qualify('valid',request));
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('auditLogs/')).length,1);
+});
+test('closure, withdrawn callback, expired source and write failure fail closed or persist one decision',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input);
+ f.rows.get(bindingPath).value.qualificationApproved=true;
+ const request={requestId:randomUUID(),leadId:lead.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'closed',reason:'not-proceeding'};
+ f.rows.get(f.sourcePath).consent.callbackRequested=false;
+ await assert.rejects(()=>svc.qualify('valid',request));
+ f.rows.get(f.sourcePath).consent.callbackRequested=true;
+ await assert.rejects(()=>f.service({now:()=>f.now+30*86400000}).qualify('valid',request));
+ f.rows.set('auditLogs/'+request.requestId,{entityReference:randomUUID()});await assert.rejects(()=>svc.qualify('valid',request));f.rows.delete('auditLogs/'+request.requestId);
+ const closed=await svc.qualify('valid',request);assert.equal(closed.status,'closed');assert.equal(closed.revision,2);
+ const g=await fixture(),other=g.service(),otherLead=await other.deliver('valid',g.input);
+ g.rows.get(bindingPath).value.qualificationApproved=true;g.fail();
+ const failed={...request,leadId:otherLead.leadId,requestId:randomUUID()};
+ await assert.rejects(()=>other.qualify('valid',failed),/Injected write failure/);
+ assert.equal(g.rows.get('leads/'+otherLead.leadId).status,'received');assert.equal(g.rows.has('auditLogs/'+failed.requestId),false);
+});
