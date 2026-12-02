@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createBoard} from '../packages/interactive-learning/workspace/board.ts';
 import {replay} from '../packages/interactive-learning/workspace/history.ts';
-import {planRoverDrive,drivePosition,resumablePosition,driveFeedback,roverHelp,roverHintDelayMs,roverStartX,roverFinishX} from '../packages/interactive-learning/activities/bridge-drive.ts';
+import {planRoverDrive,drivePosition,resumablePosition,driveFeedback,roverHelp,roverHintDelayMs,roverSuggestion,roverStartX,roverFinishX} from '../packages/interactive-learning/activities/bridge-drive.ts';
 import {checkConstruction} from '../packages/interactive-learning/activities/construction.ts';
 const add=(x,y,shape='beam',rotation=0)=>({type:'add',shape,rotation,colour:'amber',at:{x,y}});
 const board=(...commands)=>replay(createBoard(),commands).present;
@@ -37,4 +37,13 @@ test('delayed rover guidance reflects the actual obstruction rather than a gener
  assert.match(roverHelp(planRoverDrive(createBoard())),/highlighted gap/);
  assert.match(roverHelp(planRoverDrive(board(add(1,3,'square')))),/block is in my way/);
  assert.equal(roverHelp(planRoverDrive(board(add(2,3),add(4,3),add(6,3)))),null);
+});
+
+test('interactive hint selects a fitting piece or the actual obstacle without changing the board',()=>{
+ const empty=createBoard();assert.deepEqual(roverSuggestion(empty,planRoverDrive(empty)),{kind:'piece',shape:'beam'});
+ const single=board(add(3,3,'square'));assert.deepEqual(roverSuggestion(single,planRoverDrive(single)),{kind:'piece',shape:'square'});
+ const last=board(add(2,3),add(4,3),add(6,3,'square'));assert.deepEqual(roverSuggestion(last,planRoverDrive(last)),{kind:'piece',shape:'square'});
+ const obstacle=board(add(1,3,'square'));assert.deepEqual(roverSuggestion(obstacle,planRoverDrive(obstacle)),{kind:'obstacle',id:'b1'});
+ const full=board(add(2,3),add(4,3),add(6,3));assert.equal(roverSuggestion(full,planRoverDrive(full)),null);
+ assert.equal(empty.blocks.length,0);
 });

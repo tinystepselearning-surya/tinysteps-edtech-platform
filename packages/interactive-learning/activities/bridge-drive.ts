@@ -35,3 +35,16 @@ export function roverHelp(plan:DrivePlan):string|null{
  if(plan.kind==='obstacle')return 'A block is in my way! Move it off the road or remove it.';
  return null;
 }
+
+export type RoverSuggestion=Readonly<{kind:'piece';shape:'beam'|'square'}>|Readonly<{kind:'obstacle';id:string}>|null;
+export function roverSuggestion(board:Board,plan:DrivePlan):RoverSuggestion{
+ const p=plan.cell;
+ if(!p||plan.kind==='complete')return null;
+ if(plan.kind==='obstacle'){
+  const b=blockAt(board,{x:p.x+.5,y:p.y+.5});
+  return b?{kind:'obstacle',id:b.id}:null;
+ }
+ if(blockAt(board,{x:p.x+.5,y:p.y+.5}))return null;
+ // Use a beam only when two adjacent deck cells are free; never suggest extending onto a bank.
+ return {kind:'piece',shape:p.x<7&&!blockAt(board,{x:p.x+1.5,y:p.y+.5})?'beam':'square'};
+}

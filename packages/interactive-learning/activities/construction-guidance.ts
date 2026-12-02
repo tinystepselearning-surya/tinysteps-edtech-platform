@@ -13,7 +13,7 @@ export function constructionGuidance(id:string,board:Board,level:number):Guidanc
   const onPath=(b:Block)=>b.shape==='beam'&&dimensions(b).width===2&&b.y===3&&b.x>=2&&b.x<=6&&(b.x-2)%2===0;
   const wrong=blocks.filter(b=>!onPath(b));
   const goals=[{label:'Horizontal beams',value:beams.filter(b=>dimensions(b).width===2).length+' / 3',met:beams.length===3&&beams.every(b=>dimensions(b).width===2)},{label:'Marked spaces covered',value:covered+' / 6',met:covered===6},{label:'Only the three beams on the path',value:wrong.length?wrong.length+' to fix':'No extra pieces',met:blocks.length===3&&wrong.length===0}];
-  if(success)return {goals,hint:'Your path is complete. Check your build to send the rover across!',highlight:[]};
+  if(success)return {goals,hint:'Your path is complete. Watch the rover cross, or use Drive to test it again!',highlight:[]};
   if(wrong.length){
    const b=wrong[0],d=dimensions(b);
    const hint=b.shape!=='beam'?'This mission needs beams, not square blocks. Select and remove the extra square.':d.width!==2?'A beam needs to lie across the river. Select it and turn it.':'Move the highlighted beam onto the marked path, or remove it if it is extra.';

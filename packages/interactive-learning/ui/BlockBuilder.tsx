@@ -7,7 +7,7 @@ import {colours,dimensions,createBoard,placementIssue,type Shape,type Colour,typ
 import {createHistory,dispatch,undo,redo,resetHistory,type History} from '../workspace/history.ts';
 import {constructionActivities,checkConstruction,bridgeCells,type Check} from '../activities/construction.ts';
 import {constructionGuidance} from '../activities/construction-guidance.ts';
-import {planRoverDrive,drivePosition,driveFeedback,resumablePosition,roverStartX,roverRow,roverHelp,roverHintDelayMs,type DrivePlan} from '../activities/bridge-drive.ts';
+import {planRoverDrive,drivePosition,driveFeedback,resumablePosition,roverStartX,roverRow,roverHelp,roverHintDelayMs,roverSuggestion,type DrivePlan} from '../activities/bridge-drive.ts';
 import './block-builder.css';
 const palette={blue:'#4387e9',green:'#32ad85',amber:'#f4b84d',purple:'#9d80e7',red:'#eb7184'};
 const shapeNames={square:'Small square',beam:'Beam',plate:'Large square'};
@@ -39,6 +39,7 @@ export function BlockBuilder(){
  const [autoDrive,setAutoDrive]=useState(true),autoDriveRef=useRef(true);
  const [autoHints,setAutoHints]=useState(true),[roverPrompt,setRoverPrompt]=useState<string|null>(null);
  const availableRef=useRef(true);
+ const [driveAttempt,setDriveAttempt]=useState(0);
  const board=history.present,active=board.blocks.find(b=>b.id===selected);
  function select(id:string){selection.current=id;setSelected(id);surface.current?.invalidate();}
  function chooseShape(s:Shape){paletteRef.current={...paletteRef.current,shape:s};setShape(s);}
@@ -55,7 +56,7 @@ export function BlockBuilder(){
   const plan=planRoverDrive(nextBoard);
   const from=resumablePosition(x,plan);
   surface.current?.reset();
-  setRoverPrompt(null);
+  setRoverPrompt(null);setDriveAttempt(n=>n+1);
   drive.current={status:'moving',x:from,from,plan};
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!surface.current||!availableRef.current||from>=plan.stopX){
    drive.current.x=plan.stopX;finishDrive(plan);surface.current?.invalidate();
@@ -90,7 +91,7 @@ export function BlockBuilder(){
   },roverHintDelayMs);};
   schedule();document.addEventListener('visibilitychange',schedule);
   return()=>{clear();document.removeEventListener('visibilitychange',schedule);};
- },[activityId,driveStatus,board,autoHints]);
+ },[activityId,driveStatus,board,autoHints,driveAttempt]);
  function toggleAutoDrive(){
   const enabled=!autoDriveRef.current;autoDriveRef.current=enabled;setAutoDrive(enabled);
   if(!enabled&&drive.current.status==='moving'){
@@ -113,7 +114,7 @@ export function BlockBuilder(){
  }
  useEffect(()=>{
   if(!canvas.current)return;const element=canvas.current;let s:CanvasSurface;
-  try{s=mountCanvasSurface(element,{world:{width:10,height:7},onAvailability:value=>{availableRef.current=value;setAvailable(value);if(!value&&drive.current.status==='moving'&&drive.current.plan){drive.current.x=drive.current.plan.stopX;finishDrive(drive.current.plan);}},draw(ctx,frame){
+  try{s=mountCanvasSurface(element,{world:{width:10,height:7},onAvailability:value=>{availableRef.current=value;setAvailable(value);if(!value&&drive.current.status==='moving'&&drive.current.plan){drive.current.x=drive.current.plan.stopX;finishDrive(drive.current.plan);surface.current?.pause();}},draw(ctx,frame){
    const bridge=activityRef.current==='bridge-path';
    ctx.fillStyle=bridge?'#cce7f4':'#eff5fc';ctx.fillRect(0,0,10,7);
    if(bridge){
@@ -131,6 +132,8 @@ export function BlockBuilder(){
     for(const x of [0,8]){ctx.beginPath();ctx.moveTo(x,3.5);ctx.lineTo(x+2,3.5);ctx.stroke();}
     ctx.setLineDash([]);
     ctx.fillStyle='#567744';ctx.font='bold .26px system-ui';ctx.textAlign='center';ctx.fillText('START',1,2.75);ctx.fillText('FINISH',9,2.75);
+    ctx.strokeStyle='#365e45';ctx.lineWidth=.045;ctx.beginPath();ctx.moveTo(9.55,2.68);ctx.lineTo(9.55,2.13);ctx.stroke();
+    ctx.fillStyle=drive.current.status==='complete'?'#319365':'#f5bc54';ctx.beginPath();ctx.moveTo(9.55,2.13);ctx.lineTo(9.94,2.25);ctx.lineTo(9.55,2.4);ctx.closePath();ctx.fill();
     for(const p of bridgeCells){ctx.fillStyle='#fff5cf';ctx.fillRect(p.x+.06,p.y+.06,.88,.88);ctx.strokeStyle='#b78c3f';ctx.lineWidth=.035;ctx.setLineDash([.12,.1]);ctx.strokeRect(p.x+.09,p.y+.09,.82,.82);ctx.setLineDash([]);}
    }
    ctx.strokeStyle='#587d9b30';ctx.lineWidth=.02;for(let x=0;x<=10;x++){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,7);ctx.stroke();}for(let y=0;y<=7;y++){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(10,y);ctx.stroke();}
@@ -167,6 +170,9 @@ export function BlockBuilder(){
     ctx.fillStyle='#f4b84d';ctx.beginPath();ctx.roundRect(x-.19,y-.16,.31,.32,.07);ctx.fill();
     ctx.fillStyle='#9fd9f5';ctx.beginPath();ctx.roundRect(x+.15,y-.15,.14,.30,.05);ctx.fill();
     ctx.fillStyle='#fff4ba';for(const dy of [-.13,.13]){ctx.beginPath();ctx.arc(x+.32,y+dy,.045,0,Math.PI*2);ctx.fill();}
+    if(d.status==='complete'){
+     ctx.strokeStyle='#237450';ctx.lineWidth=.065;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-.18,y-.67);ctx.lineTo(x-.04,y-.53);ctx.lineTo(x+.2,y-.8);ctx.stroke();
+    }
     ctx.restore();
     element.dataset.crossing=d.status;element.dataset.roverX=String(d.x);element.dataset.driveReason=d.plan?.kind??'';
    }
@@ -190,6 +196,18 @@ export function BlockBuilder(){
   if(activityRef.current!=='bridge-path'||drive.current.status==='moving')return;
   beginDrive(current.current.present,drive.current.status==='complete'?roverStartX:drive.current.x);
  }
+ function coachAction(){
+  const plan=drive.current.plan;if(!plan)return;
+  const next=roverSuggestion(current.current.present,plan);
+  setRoverPrompt(null);changeHint(0);
+  if(next?.kind==='piece'){
+   chooseShape(next.shape);
+   setMessage(next.shape==='beam'?'Beam selected. Tap the highlighted gap to place it.':'Small square selected. Tap the highlighted gap to fill it.');
+  }else if(next?.kind==='obstacle'){
+   select(next.id);setMessage('Obstacle selected. Drag it away or press Remove.');
+  }
+  surface.current?.invalidate();
+ }
  function checkBuild(){
   const checked=checkConstruction(activityId,current.current.present);setResult(checked);
   if(activityId==='bridge-path'&&checked.kind==='success'&&drive.current.status!=='complete'&&drive.current.status!=='moving')testDrive();
@@ -202,12 +220,13 @@ export function BlockBuilder(){
  <header className="ilp-header"><div><p className="ilp-eyebrow">TINY STEPS · STEM STUDIO</p><h1>Block Builder</h1></div><div className="ilp-nav-controls"><button aria-label="Previous mission" disabled={missionIndex===0} onClick={()=>choose(constructionActivities[missionIndex-1].id)}>←</button><span>Mission {missionIndex+1} of {constructionActivities.length}</span><button aria-label="Next mission" disabled={missionIndex===constructionActivities.length-1} onClick={()=>choose(constructionActivities[missionIndex+1].id)}>→</button></div></header>
  <nav aria-label="Building missions" className="ilp-missions">{constructionActivities.map((a,i)=><button key={a.id} aria-pressed={activityId===a.id} onClick={()=>choose(a.id)}><span className="ilp-mission-no">{i+1}</span><span>{a.title}</span></button>)}</nav>
  <div className="ilp-workspace"><aside className="ilp-tools" aria-label="Building pieces"><h2>Pick a piece</h2><p className="ilp-muted">1. Pick a piece<br/>2. Tap or drag onto the board</p><div className="ilp-pieces">{(Object.keys(shapeNames) as Shape[]).map(s=><button key={s} aria-label={shapeNames[s]} aria-pressed={shape===s} className={'ilp-piece ilp-colour-'+colour} onClick={()=>chooseShape(s)} onPointerDown={e=>onPaletteDown(e,s)} onPointerMove={onPaletteMove} onPointerUp={onPaletteUp} onPointerCancel={onPaletteCancel} onLostPointerCapture={onPaletteCancel}><span aria-hidden="true" className={'ilp-piece-shape ilp-shape-'+s}/><span>{shapeNames[s]}</span><small>{s==='beam'?'2 spaces':s==='plate'?'4 spaces':'1 space'}</small></button>)}</div><h2>New piece colour</h2><div className="ilp-colours">{colours.map(c=><button key={c} aria-label={c} aria-pressed={colour===c} className={'ilp-swatch ilp-colour-'+c} onClick={()=>chooseColour(c)}><span aria-hidden="true">{colour===c?'✓':''}</span></button>)}</div></aside>
- <section className="ilp-board-panel" aria-label="Building board"><div className="ilp-board-title"><div><h2>{activity.title}</h2><p>{descriptions[activityId]}</p></div><span className="ilp-count">{board.blocks.length} {board.blocks.length===1?'piece':'pieces'}</span></div><div className="ilp-scene"><canvas ref={canvas} aria-hidden="true" className="ilp-canvas"/>{!available&&<p>Drawing unavailable. Use accessible controls below.</p>}</div><div className="ilp-toolbar" aria-label="Board tools"><button aria-label="Undo" disabled={!history.past.length} onClick={()=>{replace(undo(current.current));setMessage('Undid the last change.');}}>↶ Undo</button><button aria-label="Redo" disabled={!history.future.length} onClick={()=>{replace(redo(current.current));setMessage('Redid the change.');}}>↷ Redo</button><button disabled={!active} onClick={()=>active&&command({type:'rotate',id:active.id})}>⟳ Turn</button><button disabled={!active} onClick={()=>active&&command({type:'remove',id:active.id})}>Remove</button><button onClick={()=>{replace(resetHistory(current.current),true);changeHint(0);setMessage('Fresh board. Try again!');}}>Reset</button></div>{activityId==='bridge-path'&&<div className="ilp-rover-chat" role="status"><span className="ilp-rover-avatar" aria-hidden="true">●</span><div><strong>Rover</strong><p>{roverPrompt??driveMessage}</p></div>{roverPrompt&&<button onClick={()=>{setRoverPrompt(null);changeHint(2);}}>Show a hint</button>}</div>}<p role="status" className="ilp-status">{message}</p></section>
+ <section className="ilp-board-panel" aria-label="Building board"><div className="ilp-board-title"><div><h2>{activity.title}</h2><p>{descriptions[activityId]}</p></div><span className="ilp-count">{board.blocks.length} {board.blocks.length===1?'piece':'pieces'}</span></div><div className="ilp-scene"><canvas ref={canvas} aria-hidden="true" className="ilp-canvas"/>{!available&&<p>Drawing unavailable. Use accessible controls below.</p>}</div><div className="ilp-toolbar" aria-label="Board tools"><button aria-label="Undo" disabled={!history.past.length} onClick={()=>{replace(undo(current.current));setMessage('Undid the last change.');}}>↶ Undo</button><button aria-label="Redo" disabled={!history.future.length} onClick={()=>{replace(redo(current.current));setMessage('Redid the change.');}}>↷ Redo</button><button disabled={!active} onClick={()=>active&&command({type:'rotate',id:active.id})}>⟳ Turn</button><button disabled={!active} onClick={()=>active&&command({type:'remove',id:active.id})}>Remove</button><button onClick={()=>{replace(resetHistory(current.current),true);changeHint(0);setMessage('Fresh board. Try again!');}}>Reset</button></div>{activityId==='bridge-path'&&<div className="ilp-rover-chat" role="status"><span className="ilp-rover-avatar" aria-hidden="true">●</span><div><strong>Rover</strong><p>{roverPrompt??driveMessage}</p></div>{roverPrompt&&<button onClick={coachAction}>Help me build</button>}</div>}<p role="status" className="ilp-status">{message}</p></section>
  <aside className="ilp-challenge" aria-label="Challenge feedback"><p className="ilp-eyebrow">YOUR MISSION</p><h2>{activity.title}</h2><p>{activity.instructions}</p>
  {activityId==='bridge-path'&&<div className="ilp-drive"><div className="ilp-switches"><label><input type="checkbox" checked={autoDrive} onChange={toggleAutoDrive}/> Auto drive</label><label><input type="checkbox" checked={autoHints} onChange={e=>{setAutoHints(e.target.checked);if(!e.target.checked)setRoverPrompt(null);}}/> Auto hints</label></div><button className="ilp-drive-button" disabled={driveStatus==='moving'} onClick={testDrive}>{driveStatus==='moving'?'Driving…':driveStatus==='complete'?'Drive again':driveStatus==='idle'?'Test drive':'Continue drive'}</button><p className="ilp-drive-status">{autoDrive?'Build and watch the rover move.':'Drive when you are ready.'}</p></div>}
+ <button className="ilp-primary" onClick={checkBuild}>{activityId==='block-builder-free'?'Reflect on my build':'Check my build'}</button><button className="ilp-hint" onClick={()=>changeHint(hint===3?0:hint+1)}>{hint===0?'Need a hint?':hint===3?'Hide hints':'Next hint'}</button>{hint>0&&<div className="ilp-hint-card" role="status"><strong>Hint {hint} of 3</strong><p>{guide.hint}</p>{guide.highlight.length>0&&<small>Look at the purple outlines on the board.</small>}</div>}<div role="status" className={result?'ilp-feedback ilp-'+result.kind:'ilp-feedback'}>{result&&<><strong>{result.kind==='success'?'Mission complete!':result.kind==='retry'?'Keep building':'Think about your build'}</strong><p>{result.feedback}</p>{result.kind!=='retry'&&<p>{activity.explain}</p>}</>}</div>
  <div className="ilp-example" aria-label="Shape example">
  {activityId==='bridge-path'?<><div className="ilp-example-pieces" aria-hidden="true"><span className="ilp-mini-beam"/><span>+</span><span className="ilp-mini-beam"/><span>+</span><span className="ilp-mini-beam"/></div><p>2 + 2 + 2 = 6 spaces</p></>:activityId==='three-square-row'?<><div className="ilp-example-pieces" aria-hidden="true"><span className="ilp-mini-square"/><span className="ilp-mini-square"/><span className="ilp-mini-square"/></div><p>Three squares side by side</p></>:activityId==='build-a-big-square'?<><div className="ilp-mini-composition" aria-hidden="true"><span className="ilp-mini-beam"/><span className="ilp-mini-square"/><span className="ilp-mini-square"/></div><p>Two rows, two spaces in each</p></>:<p>Imagine a house, staircase or your own invention. Build it with the pieces!</p>}
- </div><div className="ilp-goal">{activityId==='bridge-path'?<><strong>{bridgeCovered} / 6 spaces</strong><div className="ilp-progress" aria-hidden="true">{bridgeCells.map(p=><span key={p.x} className={board.blocks.some(b=>{const d=dimensions(b);return p.x>=b.x&&p.x<b.x+d.width&&p.y>=b.y&&p.y<b.y+d.height;})?'filled':''}/>)}</div></>:<><strong>{total} spaces covered</strong><span>Explore how the pieces fit.</span></>}</div>{guide.goals.length>0&&<ul className="ilp-checklist" aria-label="Mission requirements">{guide.goals.map(g=><li key={g.label} className={g.met?'ilp-met':''}><span aria-hidden="true">{g.met?'✓':'○'}</span><div>{g.label}<small>{g.value}</small></div></li>)}</ul>}<button className="ilp-primary" onClick={checkBuild}>{activityId==='block-builder-free'?'Reflect on my build':'Check my build'}</button><button className="ilp-hint" onClick={()=>changeHint(hint===3?0:hint+1)}>{hint===0?'Need a hint?':hint===3?'Hide hints':'Next hint'}</button>{hint>0&&<div className="ilp-hint-card" role="status"><strong>Hint {hint} of 3</strong><p>{guide.hint}</p>{guide.highlight.length>0&&<small>Look at the purple outlines on the board.</small>}</div>}<div role="status" className={result?'ilp-feedback ilp-'+result.kind:'ilp-feedback'}>{result&&<><strong>{result.kind==='success'?'Mission complete!':result.kind==='retry'?'Keep building':'Think about your build'}</strong><p>{result.feedback}</p>{result.kind!=='retry'&&<p>{activity.explain}</p>}</>}</div></aside></div>
+ </div><div className="ilp-goal">{activityId==='bridge-path'?<><strong>{bridgeCovered} / 6 spaces</strong><div className="ilp-progress" aria-hidden="true">{bridgeCells.map(p=><span key={p.x} className={board.blocks.some(b=>{const d=dimensions(b);return p.x>=b.x&&p.x<b.x+d.width&&p.y>=b.y&&p.y<b.y+d.height;})?'filled':''}/>)}</div></>:<><strong>{total} spaces covered</strong><span>Explore how the pieces fit.</span></>}</div>{guide.goals.length>0&&<ul className="ilp-checklist" aria-label="Mission requirements">{guide.goals.map(g=><li key={g.label} className={g.met?'ilp-met':''}><span aria-hidden="true">{g.met?'✓':'○'}</span><div>{g.label}<small>{g.value}</small></div></li>)}</ul>}</aside></div>
  <details className="ilp-access"><summary>Keyboard and accessible board controls</summary><div className="ilp-access-grid"><section><h2>Place a piece</h2><label>Shape<select value={shape} onChange={e=>chooseShape(e.target.value as Shape)}>{Object.entries(shapeNames).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label><label>Colour<select value={colour} onChange={e=>chooseColour(e.target.value as Colour)}>{colours.map(c=><option key={c}>{c}</option>)}</select></label><label>Column<select value={column} onChange={e=>setColumn(Number(e.target.value))}>{Array.from({length:10},(_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label><label>Row<select value={row} onChange={e=>setRow(Number(e.target.value))}>{Array.from({length:7},(_,i)=><option key={i} value={i}>{i+1}</option>)}</select></label><button onClick={()=>command({type:'add',shape,colour,at:{x:column,y:row}})}>Place block</button></section><section><h2>Blocks on the board ({board.blocks.length})</h2><ul className="ilp-block-list">{board.blocks.map((b,i)=><li key={b.id}><button aria-pressed={selected===b.id} onClick={()=>select(b.id)}>Piece {i+1}: {b.colour} {shapeNames[b.shape]}, column {b.x+1}, row {b.y+1}, turn {b.rotation}°</button></li>)}</ul><div className="ilp-toolbar">{[['Move left',-1,0],['Move right',1,0],['Move up',0,-1],['Move down',0,1]].map(([label,x,y])=><button key={String(label)} disabled={!active} onClick={()=>move(Number(x),Number(y))}>{label}</button>)}</div></section></div></details>
  <footer>Try with real blocks too. This is a flat shape puzzle, not a physics or load-bearing bridge simulation. Suggested ages {activity.ageMin}–{activity.ageMax}; academic review pending.</footer></main>;
 }

@@ -49,6 +49,8 @@ try{
     const first=Number(await canvas.getAttribute('data-rover-x'));assert.ok(first<4);
     const coach=page.locator('.ilp-rover-chat');
     await coach.getByText('Can you place a piece in the highlighted gap? I can drive farther when it is covered.',{exact:true}).waitFor({timeout:10000});
+    await button('Small square').click();await button('Help me build').click();
+    assert.equal(await button('Beam').getAttribute('aria-pressed'),'true');
     await tapCell(4.5,3.5);
     await page.waitForFunction(previous=>{const c=document.querySelector('canvas');return c.dataset.crossing==='blocked'&&Number(c.dataset.roverX)>previous;},first);
     const second=Number(await canvas.getAttribute('data-rover-x'));assert.ok(second<6);

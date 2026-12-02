@@ -221,3 +221,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 
 ### ILP06-E — Continuous interactive play (2026-12-02)
 - Default automatic movement after committed block changes, actual gap/obstacle wait, resume, automatic successful mission assessment, 2.5-second contextual rover coaching, optional auto drive/hints, previous/next navigation and compact controls. Existing assessment and manual controls preserved. Browser/unit tests updated; no new published activity. Prior EDX green, unified pending, Admissions R06 verifier blocker remains. See gameplay quality ledger. No merge/deploy or formal acceptance.
+
+- ILP06-E refinement: interactive Help me build selects a fitting piece or identifies obstacle without solving; earlier hint/assessment controls, visual finish marker, retry coaching scheduling and context-loss cleanup. Tests added; acceptance pending.
