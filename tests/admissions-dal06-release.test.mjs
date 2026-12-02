@@ -23,7 +23,7 @@ test('empty registry generates zero routes; draft and duplicate paths rejected',
 test('static candidate links article, populated topic, profile and hub; no empty categories',()=>{
  const result=planEditorialCandidate(drafts.slice(0,2).map(d=>make(d)),{asOf});
  assert.equal(result.routes.length,6);
- assert.equal(result.files.length,6);assert.equal(new Set(result.sitemapUrls).size,6);
+ assert.equal(result.files.length,6);assert.equal(result.measurementCatalogue.length,2);for(const item of result.measurementCatalogue){const page=result.files.find(f=>f.path===item.path.slice(1)+'index.html').html;assert.ok(page.includes('data-dal-article="'+item.path+'"'));for(const id of item.sourceIds)assert.ok(page.includes('data-dal-source="'+id+'"'));assert.ok(page.includes('data-dal-action="admission-guidance"'));}assert.equal(new Set(result.sitemapUrls).size,6);
  assert.ok(result.sitemapUrls.includes(origin+hub));
  for(const d of drafts.slice(0,2)){
   const page=result.files.find(f=>f.path===hub.slice(1)+d.topic+'/'+d.slug+'/index.html').html;
