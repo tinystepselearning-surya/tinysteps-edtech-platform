@@ -42,3 +42,14 @@ test('R06 gallery belongs to the consolidated home achievements area',()=>{
  assert.equal((h.match(/id="visual-achievements"/g)||[]).length,1);
  assert.match(h,/<div id="achievements"><section class="content-section" id="academic-insights">[\s\S]*?<\/section><section class="srvg" id="visual-achievements"[\s\S]*?<\/section><\/div><section id="admissions">/);
 });
+
+test('original image viewer has a real approved route-specific link before JavaScript',()=>{
+ for(const route of routes){
+  const html=gallery(route);
+  const first=html.match(/class="srvg-image" href="([^"]+)"/)?.[1];
+  const original=html.match(/<a data-original href="([^"]+)" target="_blank" rel="noopener">/)?.[1];
+  assert.ok(first,route);assert.equal(original,first,route);
+  assert.ok(assets.some(a=>original==='/images/sri-raama/'+a.file),route);
+  assert.doesNotMatch(html,/<a\b(?![^>]*\bhref="[^"]+")[^>]*>/,route+' uncrawlable anchor');
+ }
+});

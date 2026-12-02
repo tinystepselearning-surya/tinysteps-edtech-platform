@@ -215,7 +215,10 @@
     "scripts/build-academy-owner-preview.mjs",
     "scripts/build-academy-unified-public.mjs",
     "scripts/build-ap-eapcet-provisional.mjs",
-    "scripts/tg-eapcet-academy-smoke.mjs"
+    "scripts/sri-raama-approved-gallery.mjs",
+    "scripts/tg-eapcet-academy-smoke.mjs",
+    "scripts/verify-sri-raama-approved-gallery.mjs",
+    "tests/sri-raama-approved-gallery.test.mjs"
   ],
   "publicationAuthorized": false,
   "deployAuthorized": false
