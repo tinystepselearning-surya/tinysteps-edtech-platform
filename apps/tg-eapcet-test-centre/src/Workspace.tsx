@@ -1,14 +1,12 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {buildTest,testCatalogue,startAttempt,advanceAttempt,remainingMs,questionStatus,restoreAttempt,testResult,TEST_REVISION,type TestConfig,type TestPlan,type Attempt,type Action,type SavedAttempt,type DisplayQuestion,type Mode,difficulties,type Difficulty,type Distribution} from '../../../packages/academy/tg-eapcet/test-centre.ts';
+import {buildTest,testCatalogue,startAttempt,advanceAttempt,remainingMs,questionStatus,testResult,TEST_REVISION,type TestConfig,type TestPlan,type Action,type DisplayQuestion,type Mode,difficulties,type Difficulty,type Distribution} from '../../../packages/academy/tg-eapcet/test-centre.ts';
 import type {Subject,Stream} from '../../../packages/academy/tg-eapcet/programme.ts';
 import type {PracticeFormat} from '../../../packages/academy/tg-eapcet/reconciled-bank.ts';
 import {emptyProgress,readProgress,archiveAttempt,toggleBookmark,progressReport,revisionTest,type Progress} from '../../../packages/academy/tg-eapcet/learning-progress.ts';
-export const progressKey='tg-eapcet-local-progress-v1';
-const storageKey='tg-eapcet-draft-attempt-v1';
-type Session={plan:TestPlan;attempt:Attempt;saved:SavedAttempt};
+import {progressKey,storageKey,readTestSession,type Session} from './session.ts';
+export {progressKey,readTestSession} from './session.ts';
 const title=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1).replaceAll('-',' ');
 const clock=(ms:number)=>{const s=Math.max(0,Math.ceil(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');};
-export function readTestSession():Session|null{try{const raw=sessionStorage.getItem(storageKey);if(!raw)return null;const saved=JSON.parse(raw) as SavedAttempt;return {...restoreAttempt(saved,Date.now()),saved};}catch{return null;}}
 function QuestionVisual({q}:{q:DisplayQuestion}){
  const marker=React.useId(),d=q.diagram,s=q.stimulus;
  if(d){const nodes=d.nodes.map(n=>({label:String(n[0]),x:Number(n[1]),y:Number(n[2])}));return <figure><svg viewBox="-30 -15 360 210" role="img" aria-label={d.alt}><title>{d.alt}</title><defs><marker id={marker} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>{d.edges.map((e,i)=>{const a=nodes[e[0]],b=nodes[e[1]],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;return <line key={i} x1={a.x+dx/len*12} y1={a.y+dy/len*12} x2={b.x-dx/len*12} y2={b.y-dy/len*12} stroke="currentColor" markerEnd={d.kind==='profile'?undefined:'url(#'+marker+')'}/>;})}{nodes.map((n,i)=><g key={i}><rect x={n.x-34} y={n.y-10} width="68" height="20" rx="4" fill="#fff" stroke="#94a3b8"/><text x={n.x} y={n.y+3} fontSize="8" textAnchor="middle" fill="#172554">{n.label}</text></g>)}</svg><figcaption>Draft schematic · {d.alt}</figcaption></figure>;}

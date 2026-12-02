@@ -129,6 +129,29 @@ async function captureColdCommercialMetrics(browser,engine){
     assert.deepEqual(faults,[],engine+' cold errors '+path);
     assert.deepEqual(outside,[],engine+' cold network '+path);
     coldCommercialMetrics.push({engine,path,...metrics});
+    // Verify the cold TG dashboard does not request its two deferred UI chunks.
+    // Exercise actual entry via both workspace controls in the same fresh context.
+    if(path==='/tg-eapcet/'&&width===390){
+     const scriptPaths=()=>page.evaluate(()=>[...new Set(performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>/\.(?:m?js)$/.test(p)))].sort());
+     const before=await scriptPaths(),nav=page.getByRole('navigation',{name:'Academy navigation'});
+     await nav.getByRole('button',{name:'Visual lab',exact:true}).click();
+     await page.locator('.plot-legend-swatch').first().waitFor({state:'visible'});
+     await settle(page);
+     const afterLab=await scriptPaths(),labAssets=afterLab.filter(p=>!before.includes(p));
+     assert.ok(labAssets.length>0,engine+' Visual Lab did not load a deferred script');
+     await nav.getByRole('button',{name:'Free test centre',exact:true}).click();
+     await page.getByRole('button',{name:'Start test',exact:true}).waitFor({state:'visible'});
+     await settle(page);
+     const afterTests=await scriptPaths(),testAssets=afterTests.filter(p=>!afterLab.includes(p));
+     assert.ok(testAssets.length>0,engine+' Test Centre did not load a deferred script');
+     await nav.getByRole('button',{name:'Overview',exact:true}).click();
+     await page.getByRole('heading',{name:/Build understanding/}).waitFor({state:'visible'});
+     assert.deepEqual(violations,[],engine+' deferred TG workspace CSP');
+     assert.deepEqual(faults,[],engine+' deferred TG workspace errors');
+     assert.deepEqual(outside,[],engine+' deferred TG workspace network');
+     console.log('R08 deferred TG workspace evidence '+JSON.stringify({engine,labAssets,testAssets}));
+    }
+
     console.log('R08 cold diagnostic '+JSON.stringify({engine,path,width,scriptCount:metrics.scriptCount,scripts:metrics.scripts,largestScripts:metrics.largestScripts,mainCount:metrics.mainCount,headings:metrics.headings,duplicateIds:metrics.duplicateIds,missingAltCount:metrics.missingAlt.length,structuredData:metrics.structuredData,loadMs:metrics.loadMs,fcpMs:metrics.fcpMs}));
    }finally{await context.close();}
   }
