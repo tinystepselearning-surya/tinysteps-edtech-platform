@@ -1,0 +1,94 @@
+// DAL06: isolated static release planning and fail-closed production integration.
+// No production publication is authorized. A successful rehearsal is not author consent or authentication.
+import assert from 'node:assert/strict';
+import {readdirSync,readFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {releaseCandidate} from './admissions-dal05-workflow.mjs';
+import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
+import {usableFact} from './admissions-dal04-authorities.mjs';
+export const origin='https://admissions.tinystepslearning.com';
+export const hub='/sri-raama/insights/';
+const profileRoot='/sri-raama/leadership/';
+const titles=Object.freeze({intermediate:'Intermediate education',jee:'JEE Main & Advanced',neet:'NEET UG',eapcet:'TG & AP EAPCET','career-guidance':'Career and admission pathways','parent-guidance':'Parent guidance'});
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const link=(path,label)=>'<a href="'+esc(path)+'">'+esc(label)+'</a>';
+const p=x=>'<p>'+esc(x)+'</p>';
+const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
+const file=path=>path.slice(1)+'index.html';
+function crumbs(path,items){return {'@type':'BreadcrumbList','@id':origin+path+'#breadcrumbs',itemListElement:items.map(([u,n],i)=>({'@type':'ListItem',position:i+1,name:n,item:origin+u}))};}
+const institution={'@type':'EducationalOrganization','@id':origin+'/sri-raama/#institution',name:'Sri Raama Educational Institutions',url:origin+'/sri-raama/'};
+function generic(path,title,description,kind,items,extra=[]){return {'@context':'https://schema.org','@graph':[institution,{'@type':kind,'@id':origin+path+'#page',url:origin+path,name:title,description,inLanguage:'en-IN',about:{'@id':institution['@id']}},crumbs(path,items),...extra]};}
+const rootCrumbs=[['/','Admissions'],['/sri-raama/','Sri Raama'],[hub,'Academic Insights']];
+function render({path,title,description,graph,body,crumbItems,type='website'}){
+ const url=origin+path;
+ return '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="'+type+'"><script type="application/ld+json">'+json(graph)+'</script><link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#content">Skip to content</a><header class="wrap"><nav aria-label="Editorial navigation">'+link('/sri-raama/','Sri Raama')+' · '+link(hub,'Academic Insights')+'</nav></header><nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol>'+crumbItems.map(([u,n],i)=>'<li>'+(i===crumbItems.length-1?'<span aria-current="page">'+esc(n)+'</span>':link(u,n))+'</li>').join('')+'</ol></nav><main id="content" class="wrap content"><h1>'+esc(title)+'</h1>'+body+'</main><footer class="wrap">'+link('/sri-raama/','Sri Raama Educational Institutions')+'</footer></body></html>';
+}
+export function planEditorialCandidate(records,{asOf}={}){
+ assert.ok(Array.isArray(records),'Records required');
+ assert.ok(typeof asOf==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&!Number.isNaN(Date.parse(asOf))&&new Date(asOf).toISOString().slice(0,10)===asOf,'Valid release date required');
+ if(!records.length)return {mode:'LOCAL_CANDIDATE_ONLY',routes:[],files:[],sitemapUrls:[]};
+ const paths=new Set(),authors=new Map(),topics=new Map(),articles=[];
+ for(const r of records){
+  const release=releaseCandidate(r,asOf);
+  assert.equal(release.mode,'LOCAL_CANDIDATE_ONLY');
+  const a=r.article,author=r.author,e=r.evidence;
+  assert.ok(Object.hasOwn(titles,a.topic),'Unknown topic');
+  // Rebuild from reviewed fields rather than trusting metadata supplied in a saved record.
+  const approved={...a,status:'published',authorId:author.id,reviewerId:r.review.actorId,approvedAt:r.approval.date,publishedAt:release.preparedAt,modifiedAt:release.preparedAt};
+  const m=publicationMetadata(approved,author,e,asOf);
+  const path=new URL(m.canonical).pathname,authorPath=profileRoot+author.slug+'/';
+  assert.ok(!paths.has(path),'Duplicate article path');paths.add(path);
+  if(authors.has(authorPath))assert.deepEqual(authors.get(authorPath),author,'Conflicting author profile');
+  else authors.set(authorPath,author);
+  const entries=topics.get(a.topic)||[];entries.push({path,title:a.title});topics.set(a.topic,entries);
+  const facts=r.examScope.mode==='year-specific'?r.examScope.factIds.map(id=>{const f=usableFact(id,{year:r.examScope.year,asOf});assert.ok(f,'Expired exam fact');return f;}):[];
+  articles.push({path,authorPath,a,author,e,m,facts});
+ }
+ const pages=[];
+ function add(x){assert.ok(!pages.some(y=>y.path===x.path),'Duplicate route');pages.push({...x,html:render(x)});}
+ const cards=rows=>'<ul>'+rows.map(({path,title})=>'<li>'+link(path,title)+'</li>').join('')+'</ul>';
+ const hubTitle='Academic Insights',hubDescription='Research-supported academic perspectives and guidance from Sri Raama.';
+ add({path:hub,title:hubTitle,description:hubDescription,graph:generic(hub,hubTitle,hubDescription,'CollectionPage',rootCrumbs),crumbItems:rootCrumbs,body:p(hubDescription)+'<h2>Academic topics</h2>'+cards([...topics.keys()].map(t=>({path:hub+t+'/',title:titles[t]})))+'<h2>Academic contributors</h2>'+cards([...authors].map(([path,a])=>({path,title:a.name})))});
+ for(const [topic,entries] of topics){
+  const path=hub+topic+'/',title=titles[topic],description='Academic articles on '+title+'.',crumbItems=[...rootCrumbs,[path,title]];
+  add({path,title,description,graph:generic(path,title,description,'CollectionPage',crumbItems),crumbItems,body:p(description)+cards(entries)});
+ }
+ for(const [path,author] of authors){
+  const title=author.name+' — Academic leadership',description=author.designation+' · '+author.name,crumbItems=[...rootCrumbs,[path,author.name]];
+  const graph=articles.find(x=>x.authorPath===path).m.authorProfileSchema;
+  add({path,title,description,graph:{'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':origin+path+'#page',url:origin+path,mainEntity:graph.mainEntity},crumbs(path,crumbItems),institution]},crumbItems,body:p(author.designation)+p(author.bio)+'<h2>Academic articles</h2>'+cards(articles.filter(x=>x.authorPath===path).map(x=>({path:x.path,title:x.a.title})))});
+ }
+ for(const {path,authorPath,a,author,e,m,facts} of articles){
+  const crumbItems=[...rootCrumbs,[hub+a.topic+'/',titles[a.topic]],[path,a.title]];
+  const graph=structuredClone(m.schema);graph['@graph']=graph['@graph'].filter(x=>x['@type']!=='BreadcrumbList');graph['@graph'].push(crumbs(path,crumbItems),institution);
+  const article=graph['@graph'].find(x=>x['@type']==='BlogPosting');article.publisher={'@id':institution['@id']};article.citation=[...new Set([...article.citation,...facts.map(f=>f.sourceUrl)])];
+  const refs='<ul>'+e.sourceIds.map(id=>{const s=sources[id];return '<li>'+link(s.url,s.title)+p(s.publisher+' · '+s.year+' · source checked '+s.checkedOn)+p(s.finding)+'</li>';}).join('')+'</ul>';
+  const factBlock=facts.length?'<h2>Official examination evidence</h2>'+facts.map(f=>p(f.statement)+'<p>'+link(f.sourceUrl,f.sourceTitle)+'</p>'+p('Exam year '+f.year+' · verified '+f.verifiedAt+' · recheck by '+f.recheckBy)).join(''):'';
+  const questions=Array.isArray(e.questions)?e.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'';
+  add({path,title:a.title,description:a.summary,type:'article',graph,crumbItems,body:'<p>By '+link(authorPath,author.name)+' · Reviewed '+esc(article.datePublished)+'</p>'+p(a.summary)+'<h2>In brief</h2>'+p(e.answer)+a.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>Research references</h2>'+refs+'<h2>Practical application</h2>'+p(e.application)+'<h2>Evidence limitations</h2>'+p(e.limitations)+factBlock+(questions?'<h2>Common questions</h2>'+questions:'')});
+ }
+ const known=new Set(pages.map(x=>x.path));
+ for(const x of pages){
+  assert.equal((x.html.match(/<h1>/g)||[]).length,1);
+  assert.ok(x.html.includes('rel="canonical" href="'+origin+x.path+'"'));
+  assert.doesNotMatch(x.html,/<form\b|<script\b(?! type="application\/ld\+json">)/i);
+  for(const [,href] of x.html.matchAll(/href="([^"]+)"/g))if(href.startsWith('/sri-raama/insights/')||href.startsWith(profileRoot))assert.ok(known.has(href),'Unresolved editorial link '+href);
+ }
+ return {mode:'LOCAL_CANDIDATE_ONLY',routes:pages.map(({path})=>({path,indexable:true,hold:null})),files:pages.map(({path,html})=>({path:file(path),html})),sitemapUrls:pages.map(x=>origin+x.path)};
+}
+// The production release builder calls this guard. No editorial material can be included until
+// a future authenticated approval registry, route manifest and full release review are implemented.
+export function assertEditorialHold(out,{routes,sitemap}){
+ assert.ok(Array.isArray(routes)&&typeof sitemap==='string','Release evidence required');
+ const forbidden=p=>typeof p==='string'&&(/^\/sri-raama\/(?:insights|leadership)(?:\/|$)/.test(p)||/^\/sri-rama\/(?:insights|leadership)(?:\/|$)/.test(p));
+ assert.ok(!routes.some(r=>forbidden(r.path)),'Unapproved editorial route');
+ for(const [,url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g))assert.ok(!forbidden(new URL(url).pathname),'Unapproved editorial sitemap entry');
+ for(const prefix of ['sri-raama','sri-rama'])for(const dir of ['insights','leadership'])assert.ok(!existsSync(resolve(out,prefix,dir)),'Unapproved editorial artifact');
+ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]);
+ for(const f of walk(out).filter(f=>f.endsWith('.html'))){
+  const html=readFileSync(f,'utf8');
+  assert.doesNotMatch(html,/href=["'](?:https:\/\/admissions\.tinystepslearning\.com)?\/sri-raa?ma\/(?:insights|leadership)(?:\/|["'])/i,'Unapproved editorial inbound link');
+  assert.doesNotMatch(html,/Synthetic author — rehearsal only|LOCAL REHEARSAL ONLY|Editorial draft · not approved|Local editorial preview — not published/i,'Editorial rehearsal leaked into Hosting');
+ }
+ return {mode:'HOLD_NO_APPROVED_EDITORIAL_REGISTRY',routes:0,files:0,sitemapUrls:0};
+}
