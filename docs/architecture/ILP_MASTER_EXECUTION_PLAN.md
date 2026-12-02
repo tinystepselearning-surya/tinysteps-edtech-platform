@@ -79,8 +79,8 @@ All 29 increments are initially Planned except ILP00 Audit in progress (prelimin
 | ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Prototype in progress; prerequisite gates open |
 | ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Prototype in progress; prerequisite gates open |
 | ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Prototype in progress; prerequisite gates open |
-| ILP05 | 02–04 | Activity registry, scaffolding, hints, scoring, challenge contract | Schema checks, learning feedback, accessible controls, content/review gating | Planned |
-| ILP06 | 05 | Block and shape construction, balance | Free build and constraint challenge; valid connections, reset and alternative controls; model assumptions | Planned |
+| ILP05 | 02–04 | Activity registry, scaffolding, hints, scoring, challenge contract | Schema checks, learning feedback, accessible controls, content/review gating | Prototype in progress; prerequisite gates open |
+| ILP06 | 05 | Block and shape construction, balance | Free build and constraint challenge; valid connections, reset and alternative controls; model assumptions | Block Builder preview implemented; full scope pending |
 | ILP07 | 06 | Early STEM patterns, sorting, spatial play, magnets and number grouping | Age-band reviews and short guided real-world extensions; no timers required | Planned |
 | ILP08 | 05 | English adapters, spelling/word/sentence pilot | Version-pinned integration PR in English; canonical/guest/audio-free/access/regression tests; no deployment coupling | Planned |
 | ILP09 | 05 | Reconcile quadratic, projectile, dilution, existing school models | Old vs new golden outputs and UI/route regressions; preserve prior features | Planned |
@@ -198,3 +198,7 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Added bounded immutable construction model, placement/rotation/collision and symbolic joints, deterministic history/replay and validated versioned import/export, drag preview and pointer lifecycle adapter, focused tests. No production integration or dependency changes. CI pending; full phase acceptance remains open; no public lab counted.
 
 - ILP03/04 integrated fixture: temporary Vite build with Canvas and DOM controls; Chromium/WebKit desktop/compact pointer, keyboard and touch-button checks, invalid-drop/cancel/history/reset/cleanup, CSP and network guards added to existing unified CI. No public activity or phase acceptance yet. Candidate verification pending.
+
+### ILP05-A / ILP06-A checkpoint — activity framework and first playable preview (2026-12-02)
+- [Activity and Block Builder implementation](ILP05_06_BLOCK_BUILDER.md): versioned preview registry with academic review gate, reusable React workspace using shared model/history/Canvas/pointer, free exploration and two guided challenges with hints/feedback; three draft activity definitions, no published activities.
+- Added actual isolated preview app (apps/ilp-preview), unit tests and Chromium/WebKit desktop/compact learning journeys in existing non-deploy CI. No changes to existing public routes, dependencies, hosting or English. Prior 347c371 unit/build and unified build/search steps passed, Admissions success; full latest verification pending. Full ILP05/06 scope and prior gates remain open, 0/29 formal accepted. No merge/deployment.
