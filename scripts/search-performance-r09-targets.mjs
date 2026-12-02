@@ -28,7 +28,7 @@ export const campusSlugs=Object.freeze(campuses.filter(g=>g.slug!=='directory').
 assert.equal(campusSlugs.length,6);
 const localities={kukatpally:['Kukatpally','KPHB','Moosapet','Vivek Nagar'],nizampet:['Nizampet','Bachupally','Pragathi Nagar','Hydernagar'],mehdipatnam:['Mehdipatnam','Tolichowki','Humayun Nagar','Masab Tank'],gudimalkapur:['Gudimalkapur','Attapur','Karwan','Asif Nagar'],'miyapur-ac':['Miyapur','Hafeezpet','Mathrusree Nagar'],'miyapur-girls':['Miyapur','Chandanagar','Calvary Road']};
 const actualCampusPaths=campuses.filter(g=>g.slug!=='directory').map(g=>g.path);
-for(const noun of ['junior','intermediate'])for(const prefix of ['','best '])add('admissions',prefix+noun+' colleges near me',[directory,...actualCampusPaths],'R06-near-me');
+for(const noun of ['junior','intermediate'])for(const prefix of ['','best '])for(const form of ['college','colleges'])add('admissions',prefix+noun+' '+form+' near me',[directory,...actualCampusPaths],'R06-near-me');
 for(const g of campuses){
  for(const row of g.rows)add('admissions',row.query,[g.path],'R06-campus-decision');
  if(g.slug==='directory')continue;

@@ -24,6 +24,7 @@ test('R09 watches the exact four regional priorities and distinct real campus an
  const miyapur=targets.find(t=>t.query==='best junior colleges in miyapur');
  assert.equal(miyapur.expectedDestinations.length,2);
  assert.ok(targets.some(t=>t.query==='junior colleges near me'&&t.expectedDestinations.length===7));
+ assert.ok(targets.some(t=>t.query==='best junior college near me'&&t.expectedDestinations.length===7));
  assert.ok(targets.some(t=>t.families.includes('R04-STEM')));
  assert.ok(pageTargets.some(t=>t.url.endsWith('/learning-lab/')));
  assert.ok(!pageTargets.some(t=>/\/insights\/|\/fees\/|gokul/.test(t.url)));
@@ -44,6 +45,7 @@ test('Comparison preserves observed zero, omitted rows, property/page separation
  assert.equal(report.gsc.admissions.pages.find(t=>t.url===url).impressions.current,20);
  const missing=current({omit:true}),z=compareSnapshots(x,collectSnapshot(missing.d,missing.read)).gsc.admissions.queries.find(t=>t.query===query);
  assert.equal(z.currentStatus,'NOT_OBSERVED');assert.equal(z.clicks.current,null);assert.equal(z.clicks.change,null);
+ assert.equal(report.regionalPriorities.length,4);assert.equal(report.coverage.admissions.queryTargetsObservedInBoth,1);assert.equal(report.coverage.admissions.pageTargetsObservedInBoth,1);
  assert.equal(report.gapDays,2);assert.equal(report.ga4.admissions.status,'NOT_COLLECTED');
 });
 test('rejects incomplete periods, inconsistent scopes, duplicate rows and invalid metrics',()=>{
