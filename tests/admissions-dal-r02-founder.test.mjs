@@ -10,7 +10,7 @@ const tenantId=id(1),organisationId=id(2),personId=id(3),authIdentityId=id(4),or
 const scope={tenantId,organisationId},g={...scope,personId,authIdentityId,organisationMembershipId,tenantMembershipId,role:'founder',status:'active',revision:1,effectiveStartAt:start,effectiveEndAt:null};
 function reviewed(authorId=personId){
  let r=createEditorialRecord(drafts[0],evidenceByArticle[drafts[0].slug]);const go=(action,role,extra={})=>r=transition(r,{action,...extra},{id:'fixture-'+role,role},{expectedVersion:r.version,asOf:date});
- go('assign-author','owner',{author:{id:authorId,name:'Synthetic author',designation:'Fixture',bio:'Fixture',slug:'fixture',approved:true,approvedAt:date}});go('submit','editor');go('review','reviewer',{note:'Checked',confirmEvidence:true});return r;
+ go('assign-author','platform-admin',{author:{id:authorId,name:'Synthetic author',designation:'Fixture',bio:'Fixture',slug:'fixture',approved:true,approvedAt:date}});go('submit','platform-admin',{note:'Checked',confirmEvidence:true});return r;
 }
 function setup(){
  const state=new Map(),grantPath=collections.grants+'/'+founderGrantKey(uid),p=collections.articles+'/'+articleId;
@@ -56,7 +56,7 @@ test('return with feedback clears review and does not publish; inactive membersh
  const fresh=setup();fresh.token.auth_time-=901;await assert.rejects(fresh.service.list('valid'));await assert.rejects(service.list('bad'));
  assert.throws(()=>createFounderQueueService({projectId:'tiny-steps-admissions',verifyToken:()=>{},transaction:()=>{}}));
 });
-test('ordinary platform owner cannot substitute for founder; different founder cannot approve',()=>{
+test('platform admin cannot substitute for founder; different founder cannot approve',()=>{
  const r=reviewed(),c={action:'approve',confirmAttribution:true};
- for(const actor of [{id:personId,role:'owner'},{id:id(20),role:'founder'}])assert.throws(()=>transition(r,c,actor,{expectedVersion:r.version,asOf:date}));
+ for(const actor of [{id:personId,role:'platform-admin'},{id:id(20),role:'founder'}])assert.throws(()=>transition(r,c,actor,{expectedVersion:r.version,asOf:date}));
 });

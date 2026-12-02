@@ -8,22 +8,22 @@ import {approveLeadershipProfile,approveLeadershipMedia,checkedLeadershipMedia} 
 import {createEditorialTracker} from '../scripts/admissions-dal08-measurement.mjs';
 const asOf='2026-12-02',author={id:'fixture-author',name:'Synthetic',designation:'Test',bio:'Fixture',slug:'fixture',approved:true,approvedAt:asOf};
 const go=(r,action,role,extra={})=>transition(r,{action,...extra},{id:role==='founder'?'fixture-author':'fixture-'+role,role},{expectedVersion:r.version,asOf});
-const submit=r=>go(go(go(go(r,'submit','editor'),'review','reviewer',{note:'Checked',confirmEvidence:true}),'approve','founder',{confirmAttribution:true}),'prepare-release','publisher');
-const ready=()=>submit(go(createEditorialRecord(drafts[0],evidenceByArticle[drafts[0].slug]),'assign-author','owner',{author}));
+const submit=r=>go(go(go(r,'submit','platform-admin',{note:'Checked',confirmEvidence:true}),'approve','founder',{confirmAttribution:true}),'prepare-release','platform-admin');
+const ready=()=>submit(go(createEditorialRecord(drafts[0],evidenceByArticle[drafts[0].slug]),'assign-author','platform-admin',{author}));
 test('a reopened and reapproved unchanged article requires a fresh translation approval',()=>{
- const r=ready(),tr=approveTranslation(r,sampleTranslation,{asOf,reviewer:{id:'tr-review',role:'reviewer'},owner:{id:'tr-owner',role:'owner'},confirmMeaning:true,confirmAttribution:true});
- const reopened=go(r,'reopen','owner',{note:'Review again'}),next=submit(reopened);
+ const r=ready(),tr=approveTranslation(r,sampleTranslation,{asOf,admin:{id:'tr-admin',role:'platform-admin'},founder:{id:author.id,role:'founder'},confirmMeaning:true,confirmAttribution:true});
+ const reopened=go(r,'reopen','platform-admin',{note:'Review again'}),next=submit(reopened);
  assert.notEqual(next.release.digest,r.release.digest);
  assert.throws(()=>checkedTranslation(next,tr,asOf),/Source revision changed/);
 });
 test('candidate metadata is regenerated; corrupt dates, roles and evidence questions are rejected',()=>{
  const r=ready(),bad=structuredClone(r);bad.release.metadata={wrong:true};assert.equal(releaseCandidate(bad,asOf).metadata.title,r.article.title);
  const chronology=structuredClone(r);chronology.review.date='2026-12-03';assert.throws(()=>releaseCandidate(chronology,asOf),/chronology/);
- const roles=structuredClone(r);roles.release.actorId=roles.review.actorId;assert.throws(()=>releaseCandidate(roles,asOf),/identities/);
- const open=go(r,'reopen','owner',{note:'Edit evidence'});assert.throws(()=>go(open,'edit','editor',{evidence:{...r.evidence,questions:[{q:'Only a question'}]}}),/Invalid article questions/);
+ const roles=structuredClone(r);roles.release.actorId=roles.approval.actorId;assert.throws(()=>releaseCandidate(roles,asOf),/identities/);
+ const open=go(r,'reopen','platform-admin',{note:'Edit evidence'});assert.throws(()=>go(open,'edit','platform-admin',{evidence:{...r.evidence,questions:[{q:'Only a question'}]}}),/Invalid article questions/);
 });
 test('media approval is bound to the exact profile approval, not just a matching author',()=>{
- const actor={id:'fixture-owner',role:'owner'},profile={authorId:author.id,name:author.name,designation:author.designation,slug:author.slug,bio:author.bio,areas:['Study'],references:[{url:'https://sriraama.in/about-us/',checkedOn:asOf}],socialProfiles:[]};
+ const actor={id:author.id,role:'founder'},profile={authorId:author.id,name:author.name,designation:author.designation,slug:author.slug,bio:author.bio,areas:['Study'],references:[{url:'https://sriraama.in/about-us/',checkedOn:asOf}],socialProfiles:[]};
  const p=approveLeadershipProfile(profile,author,actor,{asOf,confirmIdentity:true});
  const media={slug:'fixture',kind:'interview',authorId:author.id,title:'Fixture',summary:'Fixture',recordedOn:asOf,transcript:[{speaker:'Fixture',text:'Fixture'}],recording:null,references:[{url:'https://ies.ed.gov/ncee/wwc/PracticeGuide/1',checkedOn:asOf}],rightsConfirmed:true,participantConsentConfirmed:true};
  const m=approveLeadershipMedia(media,p,author,actor,{asOf,confirmTranscript:true});

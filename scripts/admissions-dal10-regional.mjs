@@ -37,10 +37,10 @@ function validateTranslation(record,content,asOf){
  check(Array.isArray(content.questions)&&content.questions.length===questions.length&&content.questions.every(q=>exact(q,['q','a'])&&telugu(q.q)&&telugu(q.a)),'Translate every question');
  return release.digest;
 }
-export function approveTranslation(record,content,{asOf,reviewer,owner,confirmMeaning=false,confirmAttribution=false}={}){
+export function approveTranslation(record,content,{asOf,admin,founder,confirmMeaning=false,confirmAttribution=false}={}){
  const sourceDigest=validateTranslation(record,content,asOf);
- check(reviewer?.role==='reviewer'&&owner?.role==='owner'&&typeof reviewer.id==='string'&&reviewer.id.trim()&&typeof owner.id==='string'&&owner.id.trim()&&reviewer.id!==owner.id&&reviewer.id!==record.author.id&&confirmMeaning===true&&confirmAttribution===true,'Independent translation review and owner approval required');
- const payload={sourceDigest,language:'te-IN',content:structuredClone(content),reviewerId:reviewer.id,ownerId:owner.id,approvedAt:asOf};
+ check(admin?.role==='platform-admin'&&founder?.role==='founder'&&typeof admin.id==='string'&&admin.id.trim()&&founder.id===record.author.id&&admin.id!==founder.id&&confirmMeaning===true&&confirmAttribution===true,'Independent admin translation review and founder approval required');
+ const payload={sourceDigest,language:'te-IN',content:structuredClone(content),reviewerId:admin.id,ownerId:founder.id,approvedAt:asOf};
  return {mode:'LOCAL_CANDIDATE_ONLY',payload,digest:digest(payload)};
 }
 export function checkedTranslation(record,candidate,asOf){
@@ -48,7 +48,7 @@ export function checkedTranslation(record,candidate,asOf){
  check(candidate?.mode==='LOCAL_CANDIDATE_ONLY'&&p&&candidate.digest===digest(p)&&date(p.approvedAt)&&p.approvedAt<=asOf&&p.language==='te-IN','Invalid translation approval');
  check(p.sourceDigest===validateTranslation(record,p.content,asOf),'Source revision changed; translation requires review');
  check(p.sourceDigest===validateTranslation(record,p.content,p.approvedAt),'Source approval chronology invalid');
- check(typeof p.reviewerId==='string'&&p.reviewerId.trim()&&typeof p.ownerId==='string'&&p.ownerId.trim()&&p.reviewerId!==p.ownerId&&p.reviewerId!==record.author.id,'Invalid translation review identities');
+ check(typeof p.reviewerId==='string'&&p.reviewerId.trim()&&typeof p.ownerId==='string'&&p.ownerId.trim()&&p.reviewerId!==p.ownerId&&p.ownerId===record.author.id,'Invalid translation review identities');
  return structuredClone(p);
 }
 export function languageAlternates(paths){

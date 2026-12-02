@@ -31,7 +31,7 @@ function profileShape(profile,author,asOf){
  requireThat(Array.isArray(profile.socialProfiles)&&profile.socialProfiles.length<=8&&profile.socialProfiles.every(r=>checked(r,asOf,socialHosts))&&new Set(profile.socialProfiles.map(r=>r.url)).size===profile.socialProfiles.length,'Invalid social profile reference');
 }
 function confirmApproval(record,actor,asOf,confirmation){
- requireThat(actor?.role==='owner'&&text(actor.id,160)&&confirmation===true&&date(asOf),'Explicit owner approval required');
+ requireThat(actor?.role==='founder'&&actor.id===record.authorId&&text(actor.id,160)&&confirmation===true&&date(asOf),'Explicit assigned founder approval required');
  return {mode:'LOCAL_CANDIDATE_ONLY',record:clone(record),approval:{actorId:actor.id,approvedAt:asOf,digest:digest(record)}};
 }
 function approvalRecord(candidate,asOf){
@@ -45,6 +45,7 @@ export function approveLeadershipProfile(profile,author,actor,{asOf,confirmIdent
 export function checkedLeadershipProfile(candidate,author,asOf){
  const approvedAt=approvalRecord(candidate,asOf);
  profileShape(candidate.record,author,approvedAt);
+ requireThat(candidate.approval.actorId===author.id,'Assigned founder approval required');
  return clone(candidate.record);
 }
 function mediaShape(media,profile,asOf){
@@ -68,5 +69,6 @@ export function checkedLeadershipMedia(candidate,profileCandidate,author,asOf){
  const approvedAt=approvalRecord({...candidate,approval:{...candidate.approval,digest:digest(candidate.record)}},asOf);
  const profile=checkedLeadershipProfile(profileCandidate,author,approvedAt);
  mediaShape(candidate.record,profile,approvedAt);
+ requireThat(candidate.approval.actorId===author.id,'Assigned founder approval required');
  return clone(candidate.record);
 }

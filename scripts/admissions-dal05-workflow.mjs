@@ -35,7 +35,7 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
  const r=clone(record),action=command?.action;
  const from=r.status;
  if(action==='edit'){
-  role(actor,'editor');requireThat(['draft','changes-requested'].includes(r.status),'Reopen before editing');
+  role(actor,'platform-admin');requireThat(['draft','changes-requested'].includes(r.status),'Reopen before editing');
   const patch=command.patch||{};
   requireThat(Object.keys(patch).every(k=>['title','summary','sections'].includes(k)),'Unsupported article edit');
   Object.assign(r.article,clone(patch));
@@ -43,15 +43,14 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   if(command.examScope!==undefined)r.examScope=clone(command.examScope);
   validateContent(r,asOf);r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
  }else if(action==='assign-author'){
-  role(actor,'owner');requireThat(['draft','changes-requested'].includes(r.status),'Author assignment requires draft');
+  role(actor,'platform-admin');requireThat(['draft','changes-requested'].includes(r.status),'Author assignment requires draft');
   r.author=clone(command.author);requireThat(authorValid(r,asOf),'Author approval required');r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
  }else if(action==='submit'){
-  role(actor,'editor');requireThat(r.status==='draft','Only draft may be submitted');validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');r.status='in-review';
- }else if(action==='request-changes'){
-  role(actor,'reviewer');requireThat(r.status==='in-review'&&text(command.note),'Review note required');r.review=null;r.approval=null;r.release=null;r.status='changes-requested';
- }else if(action==='review'){
-  role(actor,'reviewer');requireThat(r.status==='in-review'&&text(command.note)&&command.confirmEvidence===true,'Explicit evidence review required');
-  requireThat(actor.id!==r.author?.id,'Author cannot review own work');validateContent(r,asOf);r.review={actorId:actor.id,date:asOf,digest:digest(r),note:command.note};r.status='reviewed';
+  role(actor,'platform-admin');requireThat(r.status==='draft','Only draft may be submitted');
+  validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');
+  requireThat(actor.id!==r.author.id,'Author cannot review own work');
+  requireThat(text(command.note)&&command.note.length<=1000&&command.confirmEvidence===true,'Explicit admin evidence review required');
+  r.review={actorId:actor.id,date:asOf,digest:digest(r),note:command.note};r.status='reviewed';
  }else if(action==='approve'){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&command.confirmAttribution===true,'Assigned founder approval of reviewed revision required');
   requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);r.approval={actorId:actor.id,date:asOf,digest:digest(r)};r.status='approved';
@@ -59,13 +58,13 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&text(command.note)&&command.note.length<=1000,'Assigned founder feedback required');
   r.review=null;r.approval=null;r.release=null;r.status='changes-requested';
  }else if(action==='prepare-release'){
-  role(actor,'publisher');requireThat(r.status==='approved'&&r.approval?.digest===digest(r)&&r.review?.digest===digest(r)&&actor.id!==r.review.actorId&&actor.id!==r.approval.actorId,'Independent release of approved revision required');
+  role(actor,'platform-admin');requireThat(r.status==='approved'&&r.approval?.digest===digest(r)&&r.review?.digest===digest(r)&&actor.id!==r.approval.actorId,'Founder-approved revision required for release');
   validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');
   const article={...r.article,status:'published',authorId:r.author.id,reviewerId:r.review.actorId,approvedAt:r.approval.date,publishedAt:asOf,modifiedAt:asOf};
   const metadata=publicationMetadata(article,r.author,r.evidence,asOf);
   r.release={mode:'LOCAL_CANDIDATE_ONLY',preparedAt:asOf,digest:digest(r),actorId:actor.id,metadata};r.status='release-ready';
  }else if(action==='reopen'){
-  role(actor,'owner');requireThat(['in-review','reviewed','approved','release-ready'].includes(r.status)&&text(command.note),'Reopen note required');
+  role(actor,'platform-admin');requireThat(['reviewed','approved','release-ready'].includes(r.status)&&text(command.note),'Reopen note required');
   r.status='draft';r.review=null;r.approval=null;r.release=null;r.revision++;
  }else throw Error('Unknown action');
  r.version++;r.audit.push({version:r.version,revision:r.revision,action,from,to:r.status,actorId:actor.id,role:actor.role,date:asOf,note:text(command.note)?command.note:null,digest:digest(r)});
@@ -73,7 +72,7 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
 }
 export function releaseCandidate(record,asOf){
  requireThat(validDate(asOf)&&record.status==='release-ready'&&record.release?.digest===digest(record)&&record.review?.digest===digest(record)&&record.approval?.digest===digest(record)&&record.release.preparedAt<=asOf,'No valid release candidate');
- requireThat(record.release.mode==='LOCAL_CANDIDATE_ONLY'&&validDate(record.review.date)&&validDate(record.approval.date)&&validDate(record.release.preparedAt)&&record.review.date<=record.approval.date&&record.approval.date<=record.release.preparedAt&&record.author.approvedAt<=record.review.date&&text(record.review.actorId)&&text(record.approval.actorId)&&text(record.release.actorId)&&new Set([record.review.actorId,record.approval.actorId,record.release.actorId]).size===3&&record.review.actorId!==record.author.id&&record.approval.actorId===record.author.id,'Invalid editorial decision chronology or identities');
+ requireThat(record.release.mode==='LOCAL_CANDIDATE_ONLY'&&validDate(record.review.date)&&validDate(record.approval.date)&&validDate(record.release.preparedAt)&&record.review.date<=record.approval.date&&record.approval.date<=record.release.preparedAt&&record.author.approvedAt<=record.review.date&&text(record.review.actorId)&&text(record.approval.actorId)&&text(record.release.actorId)&&record.release.actorId!==record.approval.actorId&&record.review.actorId!==record.author.id&&record.approval.actorId===record.author.id,'Invalid editorial decision chronology or identities');
  validateContent(record,asOf);requireThat(authorValid(record,asOf),'Author approval required');
  const article={...record.article,status:'published',authorId:record.author.id,reviewerId:record.review.actorId,approvedAt:record.approval.date,publishedAt:record.release.preparedAt,modifiedAt:record.release.preparedAt};
  return {...clone(record.release),metadata:publicationMetadata(article,record.author,record.evidence,asOf)};
