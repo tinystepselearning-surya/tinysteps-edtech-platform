@@ -27,6 +27,11 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const pendingQueue=await call('crm-list',{...queue,leadState:'received'});
  assert.ok(!pendingQueue.records.some(x=>x.leadId===lead.leadId));assert.ok(pendingQueue.records.every(x=>x.state==='received'));
  await call('crm-list',{...queue,leadState:'received',after:lead.leadId},403);
+ const filtered=await call('crm-list',{...queue,leadState:'review-ready',leadInterest:'mpc'});
+ const match=filtered.records.find(x=>x.leadId===lead.leadId);assert.ok(match);assert.equal(match.inquiryCount,2);
+ assert.ok(filtered.records.every(x=>x.state==='review-ready'&&x.interestTrack==='mpc'));
+ const noMatch=await call('crm-list',{...queue,leadState:'review-ready',leadInterest:'neet'});assert.ok(!noMatch.records.some(x=>x.leadId===lead.leadId));
+ await call('crm-list',{...queue,leadInterest:'neet',after:lead.leadId},403);
  assert.equal(leadDetail.record.leadId,lead.leadId);assert.equal(leadDetail.record.revision,q.revision);
  assert.equal(caseDetail.record.admissionCaseId,ac.admissionCaseId);assert.equal(caseDetail.record.actualAdmission,false);
  for(const [kind,detail,recordId] of [['lead',leadDetail,lead.leadId],['case',caseDetail,ac.admissionCaseId]]){
@@ -55,5 +60,5 @@ export async function verifyCrmLifecycle({post,handle,scope,other,config,campusI
  const history=await call('crm-guidance',{...base,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page});assert.equal(history.records.length,1);
  await call('crm-guidance',{...otherBase,admissionCaseId:ac.admissionCaseId,kind:'readiness',...page},403);
  const board=await call('crm-board',{...base,...page});assert.equal(board.records.length,1);assert.equal(board.records[0].admissionCaseId,ac.admissionCaseId);
- return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
+ return {channel:scope.channel,intake:true,exactReplay:true,duplicateCandidate:true,repeatEnquiry:true,contactAndMarketingHeld:true,crossScopeDenied:true,recordDetailVerified:true,leadQueueFilterVerified:true,leadInterestFilterVerified:true,repeatInquiryCountVerified:true,qualification:true,heldCase:true,counsellor:true,task:true,taskRescheduleVerified:true,staleTaskRevisionDenied:true,openTaskTransitionGuards:true,pageTaskProjectionVerified:true,recommendation:true,visit:scope.channel==='physical'?'RESOLVED_REVIEW':'NOT_APPLICABLE',readiness:'review-held',applicationSubmitted:false,seatsReserved:false};
 }
