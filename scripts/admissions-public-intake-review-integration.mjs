@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createSyntheticIntakeQueue,noticeVersion,centralNoticeVersion} from './admissions-public-intake-review.mjs';
+import {campusReviewEnvelope} from './admissions-campus-enquiry-form-review.mjs';
 export async function verifyPublicIntakeReview({post,handle,physical}){
  const scope={organisationId:physical.organisationId,channel:'physical'},refs={familyReference:randomUUID(),prospectReference:randomUUID()};
  let authorized=false,lost=true,writeAttempts=0,firstCommand=null;
@@ -13,7 +14,7 @@ export async function verifyPublicIntakeReview({post,handle,physical}){
   return result;
  };
  const q=createSyntheticIntakeQueue({scope,call});
- const req=(extra={})=>({version:1,requestId:randomUUID(),fixtureTicket:q.issueFixtureTicket(refs),landingPath:'/sri-rama/apply/',campus:null,programme:'mpc',intent:'counselling',adultAttested:true,noticeVersion,callbackRequested:true,marketingOptIn:false,...extra});
+ const req=(extra={})=>campusReviewEnvelope({version:1,requestId:randomUUID(),landingPath:'/sri-raama/apply/',adultName:'Synthetic Review',mobile:'9999999999',campus:'undecided',programme:'mpc',intent:'counselling',adultAttested:true,callbackRequested:true,...extra},q.issueFixtureTicket(refs));
  const newLead={action:'new',leadId:null,expectedRevision:null};
  try{
   const first=req();assert.deepEqual(q.submit(first),q.submit(first));await assert.rejects(()=>q.review(first.requestId,newLead),/authority/);assert.equal(writeAttempts,0);
@@ -26,7 +27,7 @@ export async function verifyPublicIntakeReview({post,handle,physical}){
   const profile=await call('crm-profile',{...scope,leadId:candidate.leadId});assert.equal(profile.inquiryCount,2);assert.equal(profile.marketingAuthorized,false);assert.equal(profile.contactVerified,false);assert.equal(profile.consentVerified,false);
   for(const extra of [{campus:'kukatpally'},{programme:'mec'}]){const held=req(extra);q.submit(held);await assert.rejects(()=>q.review(held.requestId,newLead));}
   assert.equal(writeAttempts,3);
-  return {mode:'EMULATOR_ONLY',reviewQueueVerified:true,operatorAuthorityRequired:true,exactRetryVerified:true,duplicateRequiresExplicitLink:true,unmappedPreferencesHeld:true,contactVerified:false,consentVerified:false,marketingAuthorized:false,publicIntakeEnabled:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',reviewQueueVerified:true,campusFormEnvelopeVerified:true,operatorAuthorityRequired:true,exactRetryVerified:true,duplicateRequiresExplicitLink:true,unmappedPreferencesHeld:true,contactVerified:false,consentVerified:false,marketingAuthorized:false,publicIntakeEnabled:false,productionAuthorized:false};
  }finally{q.clear();}
 }
 

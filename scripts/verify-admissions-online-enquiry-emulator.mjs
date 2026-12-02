@@ -12,6 +12,8 @@ import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastr
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
 import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
+import {campusReviewPaths,renderCampusEnquiryFormReview,campusReviewEnvelope,bindCampusEnquiryReview} from './admissions-campus-enquiry-form-review.mjs';
+import {createSyntheticIntakeQueue} from './admissions-public-intake-review.mjs';
 const project='demo-tiny-steps-admissions';
 assert.equal(process.env.GCLOUD_PROJECT,project);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
 for(const k of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_TOKEN'])assert.ok(!process.env[k]);
@@ -38,6 +40,9 @@ const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinys
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
 let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
 const outside=[],proxyDenied=[];
+const campusQueue=createSyntheticIntakeQueue({scope:{organisationId:randomUUID(),channel:'physical'},call:async()=>{throw Error('No operator in browser fixture');}});
+const campusTicket=campusQueue.issueFixtureTicket({familyReference:randomUUID(),prospectReference:randomUUID()});
+const campusRequests=[];let campusLost=true;
 const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
 const reply=(res,status,body,type='text/plain; charset=utf-8')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src "+apiOrigin+"; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});res.end(body);};
 try{
@@ -47,6 +52,8 @@ try{
    if(req.method==='GET'){
     if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
     if(reviews.has(req.url))return reply(res,200,reviews.get(req.url),'text/html; charset=utf-8');
+    if(campusReviewPaths.includes(req.url))return reply(res,200,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/review.css"><script type="module" src="/campus-review.mjs"></script></head><body>'+renderCampusEnquiryFormReview(req.url)+'</body></html>','text/html; charset=utf-8');
+    if(req.url==='/campus-review.mjs')return reply(res,200,bindCampusEnquiryReview.toString()+"; bindCampusEnquiryReview(document.getElementById('campus-enquiry-review'),{submit:async data=>{const r=await fetch('"+apiOrigin+"/fixture-campus-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('No receipt');return r.json();}});",'text/javascript');
     if(req.url==='/review.css')return reply(res,200,css,'text/css');
     if(req.url==='/review.mjs')return reply(res,200,clientModule(),'text/javascript');
     if(modules.has(req.url))return reply(res,200,modules.get(req.url),'text/javascript');
@@ -59,7 +66,15 @@ try{
  // synthetic fixture translates its known local Academy origin to the production allowlist.
  apiServer=createServer(async(req,res)=>{
   try{
-   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host||req.url!==apiPath)return reply(res,404,'Denied');
+   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host||![apiPath,'/fixture-campus-review'].includes(req.url))return reply(res,404,'Denied');
+   if(req.url==='/fixture-campus-review'){
+    if(req.headers.origin!==origin)return reply(res,403,'Denied');
+    const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store','Content-Type':'application/json'};
+    if(req.method==='OPTIONS'){res.writeHead(204,cors);return res.end();}
+    if(req.method!=='POST')return reply(res,405,'Denied');
+    const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4096)return reply(res,413,'Too large');chunks.push(chunk);}
+    try{const data=JSON.parse(Buffer.concat(chunks).toString()),receipt=campusQueue.submit(campusReviewEnvelope(data,campusTicket));campusRequests.push({id:data.requestId,receipt:receipt.reviewReference});if(campusLost){campusLost=false;res.writeHead(503,cors);return res.end('{}');}res.writeHead(201,cors);return res.end(JSON.stringify(receipt));}catch{res.writeHead(400,cors);return res.end('{}');}
+   }
    const local=req.headers.origin===origin;
    const headers={...req.headers,origin:local?academyOrigin:'https://invalid.example'};
    const result={status:0,headers:{}};
@@ -156,6 +171,18 @@ try{
  assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Parent, guardian or adult learner name').inputValue(),'');
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
  await page.setViewportSize({width:1440,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ // Isolated Sri Raama form acceptance, all active campus and programme routes.
+ let campusLayouts=0;
+ for(const path of campusReviewPaths){const response=await page.goto(origin+path);assert.equal(response.status(),200);assert.match(response.headers()['x-robots-tag'],/noindex/);await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow');campusLayouts++;}}
+ assert.equal(campusRequests.length,0);
+ await page.goto(origin+'/sri-raama/apply/');await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
+ await page.getByLabel('Preferred programme').selectOption('jee');await page.getByLabel('Preferred campus').selectOption('undecided');
+ const campusButton=page.getByRole('button',{name:'Submit review enquiry',exact:true});
+ await campusButton.click();assert.equal(campusRequests.length,0);
+ await page.getByLabel('I am a parent, guardian or adult applicant.').check();await page.getByLabel('I agree to be contacted about this enquiry.').check();
+ await campusButton.click();await page.getByRole('status').getByText('Review not confirmed.',{exact:false}).waitFor();assert.equal(campusRequests.length,1);
+ await campusButton.click();await page.getByRole('status').getByText('Fictional enquiry received. Reference: '+campusRequests[0].receipt,{exact:true}).waitFor();
+ assert.deepEqual(campusRequests,[campusRequests[0],campusRequests[0]]);assert.ok(await campusButton.isDisabled());assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
  assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
  const x={version:1,requestId:randomUUID(),landingPath:'/online-coaching/neet-ug/',programme:'neet-ug',adultName:'Synthetic Review',mobile:'9999999999',level:'class-12',stream:null,preparationNeed:'revision-practice',adultAttested:true,callbackRequested:true,noticeVersion};
  await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);
@@ -189,10 +216,11 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={campusFormReviewLayouts:campusLayouts,campusFormReviewRetryVerified:true,campusFormReviewConsentVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
+ campusQueue.clear();
  if(browser)await browser.close();
  if(server)await new Promise(ok=>server.close(ok));
  if(apiServer)await new Promise(ok=>apiServer.close(ok));

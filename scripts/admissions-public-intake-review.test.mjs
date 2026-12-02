@@ -59,3 +59,16 @@ test('CF08 scoped online queue, conflict-safe exact replay and held mappings',as
   q.submit(held);await assert.rejects(()=>q.review(held.requestId,decision));assert.equal(commands.length,2);
  }finally{q.clear();p.clear();}
 });
+
+import {campusReviewPaths,campusEnquiryReviewContext,renderCampusEnquiryFormReview,campusReviewEnvelope} from './admissions-campus-enquiry-form-review.mjs';
+const campusInput=(extra={})=>({version:1,requestId:randomUUID(),landingPath:'/sri-raama/apply/',adultName:'Synthetic Review',mobile:'9999999999',programme:'jee',campus:'undecided',intent:'counselling',adultAttested:true,callbackRequested:true,...extra});
+test('R16 canonical campus and programme form review uses only active registry and no live transport',()=>{
+ assert.ok(campusReviewPaths.includes('/sri-raama/apply/'));assert.ok(campusReviewPaths.includes('/sri-raama/programmes/eapcet/'));
+ for(const path of campusReviewPaths){const c=campusEnquiryReviewContext(path),html=renderCampusEnquiryFormReview(path);assert.match(html,/fieldset disabled/);assert.match(html,/Submit review enquiry/);assert.equal(c.productionAuthorized,false);assert.ok(c.campusChoices.every(x=>!x.slug.startsWith('gokul-')));assert.throws(()=>renderCampusEnquiryFormReview(path,{mode:'public'}));}
+ assert.throws(()=>campusEnquiryReviewContext('/sri-rama/apply/'));
+ assert.throws(()=>campusEnquiryReviewContext('/surya/crm/'));
+ const ticket=randomUUID(),x=campusReviewEnvelope(campusInput(),ticket);assert.equal(x.landingPath,'/sri-rama/apply/');assert.equal(x.programme,'jee');assert.ok(!Object.hasOwn(x,'adultName'));assert.ok(!Object.hasOwn(x,'mobile'));
+ const e=campusReviewEnvelope(campusInput({landingPath:'/sri-raama/programmes/eapcet/',programme:'tg-eapcet'}),ticket);assert.equal(e.landingPath,'/sri-rama/programmes/tg-eapcet/');
+ assert.equal(validateReviewEnquiry(campusReviewEnvelope(campusInput({campus:'kukatpally'}),ticket)).routeState,'CAMPUS_MAPPING_HELD');
+ for(const bad of [{adultName:'Real Contact'},{mobile:'9876543210'},{studentName:'sample'},{canonicalCampusId:randomUUID()},{callbackRequested:false},{adultAttested:false},{campus:'gokul-ac'},{landingPath:'/sri-raama/campuses/kukatpally/',campus:'nizampet'},{landingPath:'/sri-raama/programmes/jee/',programme:'neet'},{intent:'campus-visit'}])assert.throws(()=>campusReviewEnvelope(campusInput(bad),ticket));
+});
