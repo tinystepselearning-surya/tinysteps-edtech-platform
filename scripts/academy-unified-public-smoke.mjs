@@ -369,7 +369,15 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    const before=await page.evaluate(()=>[localStorage.length,sessionStorage.length]);
    const url=page.url();page.on('request',record);
    try{
-    const pick=async(name,id)=>{await cta.locator('label.cf-choice-button').filter({has:cta.locator('input[name='+name+'][value='+id+']')}).click();assert.equal(await cta.locator('input[name='+name+']:checked').inputValue(),id);};
+    // Match the direct child within the label; a scoped `has` locator would
+    // incorrectly search for the entire CTA ancestor inside each label.
+    const pick=async(name,id)=>{
+     const tile=cta.locator('label.cf-choice-button:has(> input[name="'+name+'"][value="'+id+'"]) > span');
+     assert.equal(await tile.count(),1,engine+' unique enquiry choice '+name+'='+id);
+     assert.ok(await tile.isVisible(),engine+' visible enquiry choice '+name+'='+id);
+     await tile.click();
+     assert.equal(await cta.locator('input[name='+name+']:checked').inputValue(),id);
+    };
     for(const id of preselected?[ctaProgrammes.find(id=>id!==preselected),preselected]:ctaProgrammes){await pick('programme',id);assert.ok(await classes.isVisible());}
     for(const id of preselected?['class-12']:ctaLevels)await pick('level',id);
     for(const width of [390,1440]){await page.setViewportSize({width,height:900});await settle(page);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' enquiry CTA overflow '+width);}
