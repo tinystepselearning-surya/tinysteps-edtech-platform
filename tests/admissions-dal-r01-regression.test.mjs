@@ -7,8 +7,8 @@ import {approveTranslation,checkedTranslation,sampleTranslation} from '../script
 import {approveLeadershipProfile,approveLeadershipMedia,checkedLeadershipMedia} from '../scripts/admissions-dal09-leadership.mjs';
 import {createEditorialTracker} from '../scripts/admissions-dal08-measurement.mjs';
 const asOf='2026-12-02',author={id:'fixture-author',name:'Synthetic',designation:'Test',bio:'Fixture',slug:'fixture',approved:true,approvedAt:asOf};
-const go=(r,action,role,extra={})=>transition(r,{action,...extra},{id:'fixture-'+role,role},{expectedVersion:r.version,asOf});
-const submit=r=>go(go(go(go(r,'submit','editor'),'review','reviewer',{note:'Checked',confirmEvidence:true}),'approve','owner',{confirmAttribution:true}),'prepare-release','publisher');
+const go=(r,action,role,extra={})=>transition(r,{action,...extra},{id:role==='founder'?'fixture-author':'fixture-'+role,role},{expectedVersion:r.version,asOf});
+const submit=r=>go(go(go(go(r,'submit','editor'),'review','reviewer',{note:'Checked',confirmEvidence:true}),'approve','founder',{confirmAttribution:true}),'prepare-release','publisher');
 const ready=()=>submit(go(createEditorialRecord(drafts[0],evidenceByArticle[drafts[0].slug]),'assign-author','owner',{author}));
 test('a reopened and reapproved unchanged article requires a fresh translation approval',()=>{
  const r=ready(),tr=approveTranslation(r,sampleTranslation,{asOf,reviewer:{id:'tr-review',role:'reviewer'},owner:{id:'tr-owner',role:'owner'},confirmMeaning:true,confirmAttribution:true});

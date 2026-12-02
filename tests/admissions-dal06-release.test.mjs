@@ -10,9 +10,9 @@ import {planEditorialCandidate,assertEditorialHold,hub,origin} from '../scripts/
 const asOf='2026-12-02';
 const make=(draft,scope)=>{
  let r=createEditorialRecord(draft,evidenceByArticle[draft.slug],scope);
- const go=(action,role,extra={})=>r=transition(r,{action,...extra},{id:'fixture-'+role,role},{expectedVersion:r.version,asOf});
+ const go=(action,role,extra={})=>r=transition(r,{action,...extra},{id:role==='founder'?'fixture-author':'fixture-'+role,role},{expectedVersion:r.version,asOf});
  go('assign-author','owner',{author:{id:'fixture-author',name:'Synthetic Test Author',designation:'Test designation',bio:'Test-only profile',slug:'fixture-author',approved:true,approvedAt:asOf}});
- go('submit','editor');go('review','reviewer',{note:'Fixture review',confirmEvidence:true});go('approve','owner',{confirmAttribution:true});go('prepare-release','publisher');return r;
+ go('submit','editor');go('review','reviewer',{note:'Fixture review',confirmEvidence:true});go('approve','founder',{confirmAttribution:true});go('prepare-release','publisher');return r;
 };
 test('empty registry generates zero routes; draft and duplicate paths rejected',()=>{
  assert.deepEqual(planEditorialCandidate([],{asOf}).routes,[]);

@@ -9,7 +9,7 @@ import {editorialEvent} from '../scripts/admissions-dal08-measurement.mjs';
 const asOf='2026-12-02',d=drafts[0],author={id:'test-author',name:'Synthetic Author',designation:'Test',bio:'Synthetic fixture',slug:'test-author',approved:true,approvedAt:asOf};
 const reviewer={id:'translation-reviewer',role:'reviewer'},owner={id:'translation-owner',role:'owner'};
 const opts={asOf,reviewer,owner,confirmMeaning:true,confirmAttribution:true};
-function record(scope){let r=createEditorialRecord(d,evidenceByArticle[d.slug],scope);const go=(action,role,extra={})=>r=transition(r,{action,...extra},{id:'fixture-'+role,role},{expectedVersion:r.version,asOf});go('assign-author','owner',{author});go('submit','editor');go('review','reviewer',{note:'Fixture',confirmEvidence:true});go('approve','owner',{confirmAttribution:true});go('prepare-release','publisher');return r;}
+function record(scope){let r=createEditorialRecord(d,evidenceByArticle[d.slug],scope);const go=(action,role,extra={})=>r=transition(r,{action,...extra},{id:role==='founder'?author.id:'fixture-'+role,role},{expectedVersion:r.version,asOf});go('assign-author','owner',{author});go('submit','editor');go('review','reviewer',{note:'Fixture',confirmEvidence:true});go('approve','founder',{confirmAttribution:true});go('prepare-release','publisher');return r;}
 test('Telugu preview is labelled and links to English without publication metadata',()=>{
  const html=renderPreview(regionalSample),home=renderPreview(regionalRoot);
  assert.match(html,/lang="te-IN"/);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/అనువాద ముసాయిదా/);assert.doesNotMatch(html,/hreflang=|rel="canonical"/);

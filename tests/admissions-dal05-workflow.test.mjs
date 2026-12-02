@@ -4,12 +4,12 @@ import {drafts} from '../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
 import {createEditorialRecord,transition,releaseCandidate} from '../scripts/admissions-dal05-workflow.mjs';
 const date='2026-12-02',draft=drafts[0],evidence=evidenceByArticle[draft.slug];
-const actors={editor:{id:'editor',role:'editor'},reviewer:{id:'reviewer',role:'reviewer'},owner:{id:'owner',role:'owner'},publisher:{id:'publisher',role:'publisher'}};
+const actors={editor:{id:'editor',role:'editor'},reviewer:{id:'reviewer',role:'reviewer'},owner:{id:'owner',role:'owner'},publisher:{id:'publisher',role:'publisher'},founder:{id:'author',role:'founder'}};
 const author={id:'author',name:'Synthetic',designation:'Test',bio:'Test fixture',slug:'synthetic',approved:true,approvedAt:date};
 const start=(scope)=>createEditorialRecord(draft,evidence,scope);
 const go=(r,action,actor,extra={},asOf=date)=>transition(r,{action,...extra},actors[actor],{expectedVersion:r.version,asOf});
 const reviewed=r=>go(go(go(r,'assign-author','owner',{author}),'submit','editor'),'review','reviewer',{note:'Checked sources',confirmEvidence:true});
-const approved=r=>go(reviewed(r),'approve','owner',{confirmAttribution:true});
+const approved=r=>go(reviewed(r),'approve','founder',{confirmAttribution:true});
 test('full workflow is immutable, versioned, audited and produces local-only metadata',()=>{
  const original=start(),r=go(approved(original),'prepare-release','publisher');
  assert.equal(original.status,'draft');assert.equal(r.status,'release-ready');assert.equal(r.audit.length,5);
