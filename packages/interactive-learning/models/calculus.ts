@@ -26,6 +26,6 @@ export function integralModel(kind:IntegralKind,a:number,b:number,n:number){
 }
 export function complexModel(re:number,im:number){
  bound(re,-3,3,'Real part');bound(im,-3,3,'Imaginary part');
- const modulus=Math.hypot(re,im),argument=modulus===0?null:(Math.atan2(im,re)*180/Math.PI||0);
+ const modulus=Math.hypot(re,im),argument=modulus===0?null:(im===0&&re<0?180:Math.atan2(im,re)*180/Math.PI||0);
  return {re,im,modulus,argument,conjugate:[re,-im] as const,rotated:[-im,re] as const};
 }
