@@ -1,0 +1,7 @@
+# DAL-R08 — editorial persistence scaling (isolated emulator)
+- Store recent 20 events in the current article projection; immutable event records remain append-only and accessible through scoped, paginated admin history. All transitions still enforce exact version and revision.
+- Store canonical content once per persisted revision, not a full record on every audit event. Events bind the saved revision digest and compact-state digest; publication review compares the final event and immutable content snapshot. Grouped initial import events reference the final persisted snapshot; intermediate unapproved events retain their own digest.
+- Read release-ready inventory in ordered 25-row pages in one consistent transaction; fail closed on duplicates, incorrect scope or a documented 500-article safety limit. Production partitioned inventory validation remains a future requirement.
+- Current canonical public URLs are globally unique on the shared Sri Raama origin; do not silently allow per-tenant collisions or reuse deleted slugs. Scope checks still apply to articles and histories. Future institution namespaces and registry ownership need explicit approval.
+- No production schema migration is authorized; old emulator fixtures can be recreated. Production index, IAM, quota, retention and recovery design remains outstanding.
+- New unit tests cover 210 edits, deletion, pagination and fail-closed inventory bounds; actual emulator test checks revision storage and scoped history. Fresh exact-head CI required.

@@ -6,8 +6,9 @@ import {sources,evidenceByArticle} from '../../../scripts/admissions-dal02-evide
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {planEditorialCandidate} from '../../../scripts/admissions-dal06-release.mjs';
 import {readershipReview} from '../../../scripts/admissions-dal-r06-reporting.mjs';
+import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
-export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs'});
+export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
 export const founderGrantKey=uid=>hash(uid);
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
@@ -55,7 +56,6 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   need(exact(a,['id','name','designation','bio','slug','approved','approvedAt'])&&a.id===founderId&&a.approved===true&&typeof a.approvedAt==='string'&&a.approvedAt<=asOf);
   return structuredClone(a);
  }
- const snapshot=r=>{const json=JSON.stringify(r);need(Buffer.byteLength(json,'utf8')<=650000&&r.audit.length<=200);return json;};
  function boundedEdit(input){
   need(exact(input.patch,['title','summary','sections'])&&exact(input.evidence,['answer','application','limitations','sourceIds','questions']));
   const str=(x,n)=>typeof x==='string'&&x.length<=n;
@@ -64,12 +64,16 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   need(exact(input.examScope,['mode','year','factIds'])&&Array.isArray(input.examScope.factIds)&&input.examScope.factIds.length<=20&&input.examScope.factIds.every(x=>str(x,100)));
  }
  async function persist(tx,g,x,next,now,{creating=false}={}){
-  const json=snapshot(next);
   const previous=creating?0:x.record.version;
-  for(const ev of next.audit.filter(e=>e.version>previous)){
-   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotVersion:next.version,recordJson:json});
+  const {current,events,recordDigest:stateDigest,snapshotDigest,content}=compactEditorialWrite(next,previous);
+  const revisionPath=collections.revisions+'/'+revisionKey(x.articleId,current.revision);
+  if(creating||current.revision!==x.record.revision){
+   await tx.create(revisionPath,{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,revision:current.revision,contentDigest:snapshotDigest,contentJson:content,createdAt:now});
   }
-  const updated={...x,status:next.status,record:next,updatedAt:now};
+  for(const ev of events){
+   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotRevision:current.revision,snapshotDigest,stateDigest,snapshotVersion:current.version});
+  }
+  const updated={...x,status:current.status,record:current,updatedAt:now};
   if(creating)await tx.create(collections.articles+'/'+x.articleId,updated);else await tx.replace(collections.articles+'/'+x.articleId,updated);
   return {articleId:x.articleId,status:next.status,version:next.version,revision:next.revision,productionAuthorized:false};
  }
@@ -110,14 +114,15 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   },
   async publicationReview(token){
    return run(token,async(tx,g,now,asOf)=>{
-    // Hard cap; never render a partial release set without saying so.
-    const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,status:'release-ready',limit:51});
-    need(Array.isArray(rows)&&rows.length<=50&&rows.every(x=>scoped(x,g)&&x.status==='release-ready')&&new Set(rows.map(x=>x.articleId)).size===rows.length);
+    // All pages are read from the same transaction; never report a partial release inventory.
+    const rows=await collectReleaseRows(q=>tx.queue(q),{tenantId:g.tenantId,organisationId:g.organisationId},x=>scoped(x,g)&&x.status==='release-ready');
     for(const x of rows){
      const a=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
      const ev=x.record.audit.at(-1),stored=await tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version));
-     need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.recordJson===JSON.stringify(x.record));
+     const revision=await tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision));
+     need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.stateDigest===recordDigest(x.record)&&stored.snapshotRevision===x.record.revision&&stored.snapshotDigest===ev.digest);
+     need(revision?.articleId===x.articleId&&same(revision,g)&&revision.revision===x.record.revision&&revision.contentDigest===ev.digest&&revision.contentJson===JSON.stringify(revisionPayload(x.record)));
     }
     const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
@@ -157,6 +162,16 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   async adminDetail(token,articleId){
    need(uuid(articleId));
    return run(token,async(tx,g)=>{const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId);return {...recordView(x),author:structuredClone(x.record.author),approval:structuredClone(x.record.approval),audit:structuredClone(x.record.audit)};},true,'platform-admin');
+  },
+  async adminHistory(token,{articleId,limit=20,before=null}={}){
+   need(uuid(articleId)&&Number.isSafeInteger(limit)&&limit>=1&&limit<=25&&(before===null||version(before)));
+   return run(token,async(tx,g)=>{
+    const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId);
+    const rows=await tx.history({tenantId:g.tenantId,organisationId:g.organisationId,articleId,limit:limit+1,before});
+    need(Array.isArray(rows)&&rows.length<=limit+1&&rows.every((e,i)=>same(e,g)&&e.articleId===articleId&&version(e.version)&&e.version<=x.record.version&&(before===null||e.version<before)&&(i===0||rows[i-1].version>e.version)));
+    const items=rows.slice(0,limit).map(e=>({version:e.version,revision:e.articleRevision,action:e.decision,role:e.role,date:e.occurredAt.slice(0,10),note:e.note,approvalMode:e.approvalMode}));
+    return {items,nextBefore:rows.length>limit?items.at(-1).version:null,productionAuthorized:false};
+   },true,'platform-admin');
   },
   async adminCommand(token,input){
    const fields={edit:['patch','evidence','examScope'],submit:['confirmEvidence'],'approve-on-behalf':['confirmFounderConsent','confirmEvidence','note'],delete:['confirmDelete'],'prepare-release':[]};
@@ -223,6 +238,11 @@ export function createEmulatorFounderQueueService({db,auth,clock}){
   queue:async({tenantId,organisationId,assignedFounderId,status,limit,after})=>{
    let query=db.collection(collections.articles).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('status','==',status);if(assignedFounderId)query=query.where('assignedFounderId','==',assignedFounderId);query=query.orderBy('articleId');if(after)query=query.startAfter(after);query=query.limit(limit);
    const snapshot=await tx.get(query);return snapshot.docs.map(d=>{const x=decodeArticle(collections.articles+'/'+d.id,d.data());need(d.id===x.articleId);return x;});
+  },
+  history:async({tenantId,organisationId,articleId,limit,before})=>{
+   let q=db.collection(collections.audit).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('articleId','==',articleId).orderBy('version','desc');
+   if(before!==null)q=q.startAfter(before);
+   return (await tx.get(q.limit(limit))).docs.map(d=>d.data());
   },
   create:async(path,value)=>{tx.create(db.doc(path),encodeArticle(path,value));},
   replace:async(path,value)=>{tx.set(db.doc(path),encodeArticle(path,value));}

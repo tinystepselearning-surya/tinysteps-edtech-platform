@@ -25,6 +25,7 @@ export function createEditorialPortalServer(service){
   'publication-review':(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.publicationReview(t);},
   'readership-rehearsal':(t,x)=>{if(!exact(x,[]))throw Error('Invalid input');return service.readershipRehearsal(t);},
   'admin-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.adminDetail(t,x.articleId);},
+  'admin-history':(t,x)=>{if(!exact(x,['articleId','limit','before']))throw Error('Invalid input');return service.adminHistory(t,x);},
   'admin-command':(t,x)=>service.adminCommand(t,x),
   'founder-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.list(t,x);},
   'founder-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.detail(t,x.articleId);},

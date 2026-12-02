@@ -65,7 +65,15 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   assert.equal((await service.adminList(admin.token,{status:'release-ready'})).items.length,0);assert.equal((await service.list(founder.token)).items.length,0);
   await assert.rejects(command(deleted,edit));await assert.rejects(service.adminCreate(admin.token,fields));
   const audit=await db.collection(collections.audit).where('articleId','==',created.articleId).get();
-  assert.equal(audit.size,deleted.version);assert.ok(audit.docs.some(x=>x.data().approvalMode==='admin-on-behalf'&&x.data().actorPersonId===admin.personId));assert.ok(audit.docs.every(x=>typeof x.data().recordJson==='string'));
+  assert.equal(audit.size,deleted.version);assert.ok(audit.docs.some(x=>x.data().approvalMode==='admin-on-behalf'&&x.data().actorPersonId===admin.personId));assert.ok(audit.docs.every(x=>!Object.hasOwn(x.data(),'recordJson')&&typeof x.data().snapshotDigest==='string'&&typeof x.data().stateDigest==='string'));
+  const revisions=await db.collection(collections.revisions).where('articleId','==',created.articleId).get();
+  assert.ok(revisions.size<audit.size);assert.ok(revisions.docs.every(x=>typeof x.data().contentJson==='string'));
+  const history=await service.adminHistory(admin.token,{articleId:created.articleId,limit:3,before:null});
+  assert.equal(history.items.length,3);assert.equal(history.items[0].version,deleted.version);assert.ok(history.nextBefore);
+  const older=await service.adminHistory(admin.token,{articleId:created.articleId,limit:3,before:history.nextBefore});
+  assert.ok(older.items[0].version<history.items.at(-1).version);
+  await assert.rejects(service.adminHistory(founder.token,{articleId:created.articleId,limit:3,before:null}));
+  await assert.rejects(service.adminHistory(outside.token,{articleId:created.articleId,limit:3,before:null}));
   const second=await service.adminCreate(admin.token,{...fields,slug:'second-'+randomUUID()});
   const secondEdit=await command(second,edit),secondSubmit=await command(secondEdit,{action:'submit',confirmEvidence:true});
   const returned=await service.decide(founder.token,{articleId:second.articleId,expectedVersion:secondSubmit.version,decision:'return',note:'Revise examples'});assert.equal(returned.status,'changes-requested');
