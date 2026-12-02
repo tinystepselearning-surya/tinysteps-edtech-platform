@@ -39,9 +39,15 @@ async function live(){
  }
  const alias=await fetch(endpoint+'/',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});
  assert.equal(alias.status,404,'Unexpected slash alias behavior; stop, do not enable intake');
- const near=await fetch(endpoint+'-other',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(near.status,404,'Unexpected neighbouring route');
+ assert.equal(alias.redirected,false);assert.equal(alias.headers.get('location'),null);assert.equal(alias.headers.get('access-control-allow-origin'),null);
+ console.log('Trailing slash 404 verified');
+ const near=await fetch(endpoint+'-other',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(near.status,404,'Unexpected neighbouring route');assert.equal(near.redirected,false);assert.equal(near.headers.get('location'),null);assert.equal(near.headers.get('access-control-allow-origin'),null);
+ console.log('Neighbouring path 404 verified');
+ const query=await fetch(endpoint+'?routingProbe=1',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',redirect:'manual',signal:AbortSignal.timeout(20000)});
+ checkRoutingResponse({status:query.status,headers:query.headers,redirected:query.redirected,body:await query.json()},{status:404,error:'PATH_DENIED'});
+ console.log('Query-bearing target 404 verified');
  disabledProduction();
- console.log(JSON.stringify({mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0,providerCspVerified:false,trustedIngressVerified:false}));
+ console.log(JSON.stringify({mode:'OWNER_RUN_DISABLED_ROUTING_VERIFICATION',exactRewriteVerified:true,corsVerified:true,slashAliasDenied:true,nearPathDenied:true,queryTargetDenied:true,publicIntakeEnabled:false,customerRecordsCreated:0,providerCspVerified:false,trustedIngressVerified:false}));
 }
 function stage(){
  const dir='release-evidence/admissions-hosting-release',a='release-evidence/academy-unified-public',admissions=json('firebase.admissions-multibrand-public.json'),academy=json(a+'/firebase.unified-public.json');

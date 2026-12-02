@@ -66,7 +66,7 @@ try{
  // synthetic fixture translates its known local Academy origin to the production allowlist.
  apiServer=createServer(async(req,res)=>{
   try{
-   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host||req.url!==apiPath)return reply(res,404,'Denied');
+   if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==new URL(apiOrigin).host)return reply(res,404,'Denied');
    const local=req.headers.origin===origin;
    const headers={...req.headers,origin:local?academyOrigin:'https://invalid.example'};
    const result={status:0,headers:{}};
@@ -76,8 +76,8 @@ try{
    // A body-free disabled probe cannot collect data, even with the synthetic token.
    const disabled=req.method==='POST'&&body.toString()==='{}';
    if(req.method==='OPTIONS')preflights.push({local,method:req.headers['access-control-request-method'],headers:String(req.headers['access-control-request-headers']??'').toLowerCase().split(',').map(x=>x.trim()).sort()});
-   if(req.method==='POST'&&local&&!disabled)requests.push(JSON.parse(body.toString()).requestId);
-   await (disabled?disabledHandler:handler)({method:req.method,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
+   if(req.method==='POST'&&local&&!disabled&&req.url===apiPath)requests.push(JSON.parse(body.toString()).requestId);
+   await (disabled?disabledHandler:handler)({method:req.method,originalUrl:req.url,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
    if(result.headers['Access-Control-Allow-Origin']===academyOrigin)result.headers['Access-Control-Allow-Origin']=origin;
    result.headers['Content-Type']='application/json';
    if(result.status===201&&loseFirstResponse){loseFirstResponse=false;res.writeHead(503,result.headers);return res.end(JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}));}
@@ -139,7 +139,8 @@ try{
  assert.ok(preflights.some(p=>p.local&&p.method==='POST'&&p.headers.includes('content-type')&&p.headers.includes('x-firebase-appcheck')),'Native browser preflight missing');assert.equal(requests.length,0);
  const denied=await fetch(apiOrigin+apiPath,{method:'OPTIONS',headers:{Origin:'https://invalid.example','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-firebase-appcheck'}});
  assert.equal(denied.status,403);assert.equal(denied.headers.get('access-control-allow-origin'),null);
- const wrongPath=await fetch(apiOrigin+apiPath+'/');assert.equal(wrongPath.status,404);
+ for(const suffix of ['/','-other','?x=1']){const wrongPath=await fetch(apiOrigin+apiPath+suffix,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal(wrongPath.status,404);assert.deepEqual(await wrongPath.json(),{error:'PATH_DENIED'});assert.equal(wrongPath.headers.get('access-control-allow-origin'),null);}
+ assert.equal(requests.length,0);
  // Real browser CSP must deny a connection even to the page's own origin.
  const deniedConnection=await page.evaluate(async()=>{
   const violation=new Promise(resolve=>{document.addEventListener('securitypolicyviolation',event=>{if(event.effectiveDirective==='connect-src')resolve(true);},{once:true});setTimeout(()=>resolve(false),2000);});

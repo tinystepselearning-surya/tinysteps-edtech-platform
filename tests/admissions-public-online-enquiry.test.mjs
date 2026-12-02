@@ -51,9 +51,9 @@ test('default-disabled intake, transaction receipt, exact replay and scope isola
  await assert.rejects(()=>submit(request(),client),/TRY_LATER/);
  assert.equal([...fake.records.keys()].filter(k=>k.startsWith(collection+'/')).length,4);
 });
-function httpReq({origin=academyOrigin,method='POST',token='synthetic-token',body=request(),type='application/json'}={}){
+function httpReq({origin=academyOrigin,method='POST',token='synthetic-token',body=request(),type='application/json',originalUrl='/api/public-enquiry'}={}){
  const headers={'Origin':origin,'Content-Type':type,'X-Firebase-AppCheck':token};
- return {method,get:k=>headers[k],rawBody:Buffer.from(JSON.stringify(body)),ip:'fixture-ip'};
+ return {method,originalUrl,get:k=>headers[k],rawBody:Buffer.from(JSON.stringify(body)),ip:'fixture-ip'};
 }
 async function call(handler,req){const result={headers:{}};const res={set:(k,v)=>{result.headers[k]=v;return res;},status:s=>{result.status=s;return res;},json:v=>{result.body=v;return res;},end:()=>res};await handler(req,res);return result;}
 test('HTTP boundary rejects foreign origin, wrong content type, missing verification and oversized body; no false receipt',async()=>{
@@ -365,4 +365,12 @@ test('family v3 persists required student name, explicit consent, normalized con
  for(const bad of [{studentName:''},{studentName:'123'},{studentName:'<script>'},{studentName:'A'.repeat(81)},{adultAttested:false},{callbackRequested:false},{noticeVersion:simplifiedNoticeVersion},{landingPath:'/online-coaching/jee-main/'},{programme:'bitsat-preparation'},{marketingAuthorized:true}])assert.throws(()=>validateEnquiry({...x,...bad}),/INVALID_ENQUIRY/);
  const missing={...x};delete missing.studentName;assert.throws(()=>validateEnquiry(missing),/INVALID_ENQUIRY/);
  for(const landingPath of canonicalEnquiryPaths)assert.equal(validateEnquiry({...x,landingPath}).landingPath,landingPath);
+});
+
+test('exact original enquiry request target enforced even while disabled; no CORS, token or database access on aliases',async()=>{
+ let verifies=0,writes=0;const enabled=createEnquiryHandler({enabled:true,verifyClient:async()=>{verifies++;return client;},submit:async()=>{writes++;return {state:'received',receipt:randomUUID()};}});
+ for(const originalUrl of ['/api/public-enquiry/','/api/public-enquiry-other','/api/public-enquiry?x=1','/api/public-enquiry?','/api//public-enquiry','/api/%70ublic-enquiry','/api/public-enquiry%2F','/API/public-enquiry','/','',null])for(const method of ['POST','OPTIONS','GET'])for(const handler of [enabled,createEnquiryHandler()]){const response=await call(handler,httpReq({originalUrl,method}));assert.equal(response.status,404);assert.deepEqual(response.body,{error:'PATH_DENIED'});assert.equal(response.headers['Cache-Control'],'no-store');assert.equal(response.headers['Access-Control-Allow-Origin'],undefined);}
+ const missing=httpReq();delete missing.originalUrl;assert.equal((await call(enabled,missing)).status,404);
+ const forged={...httpReq({originalUrl:'/'}),get:k=>k==='X-Original-URL'?'/api/public-enquiry':httpReq().get(k)};assert.equal((await call(enabled,forged)).status,404);
+ assert.equal(verifies,0);assert.equal(writes,0);assert.equal((await call(createEnquiryHandler(),httpReq())).status,503);assert.equal((await call(enabled,httpReq({method:'OPTIONS'}))).status,204);assert.equal((await call(enabled,httpReq())).status,201);assert.equal(verifies,1);assert.equal(writes,1);
 });

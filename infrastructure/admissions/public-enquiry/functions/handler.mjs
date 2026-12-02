@@ -1,14 +1,17 @@
 // Express-compatible HTTPS adapter. Verify App Check before processing contacts.
 import {academyOrigin,EnquiryError} from './contract.mjs';
 const maxBytes=4096;
+export const canonicalIntakeRequestTarget='/api/public-enquiry';
 export function createEnquiryHandler({enabled=false,submit,verifyClient}={}){
  return async(req,res)=>{
   res.set('Cache-Control','no-store');
   res.set('X-Content-Type-Options','nosniff');
   res.set('X-Robots-Tag','noindex, nofollow');
   res.set('Vary','Origin');
-  const origin=req.get('Origin');
   const reply=(status,error)=>res.status(status).json({error});
+  // Hosting may match a slash alias. Reject noncanonical original targets before CORS, tokens or writes; never trust forwarding headers.
+  if(req.originalUrl!==canonicalIntakeRequestTarget)return reply(404,'PATH_DENIED');
+  const origin=req.get('Origin');
   if(origin!==academyOrigin)return reply(403,'ORIGIN_DENIED');
   res.set('Access-Control-Allow-Origin',academyOrigin);
   res.set('Access-Control-Allow-Methods','POST, OPTIONS');
