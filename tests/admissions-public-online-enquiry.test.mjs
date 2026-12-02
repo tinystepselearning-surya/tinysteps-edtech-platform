@@ -207,7 +207,7 @@ test('supplemental CI installs preserve the locked Rollup version and native pac
  const root=JSON.parse(readDependencyManifest(new URL('../package.json',import.meta.url),'utf8'));
  const locked=JSON.parse(readDependencyManifest(new URL('../package-lock.json',import.meta.url),'utf8'));
  const rollup=locked.packages['node_modules/rollup'];
- assert.match(root.overrides?.rollup??'',/^\\d+\\.\\d+\\.\\d+$/);
+ assert.match(root.overrides?.rollup??'',/^[0-9]+[.][0-9]+[.][0-9]+$/);
  assert.equal(root.overrides.rollup,rollup.version);
  const natives=Object.entries(rollup.optionalDependencies??{}).filter(([name])=>name.startsWith('@rollup/rollup-'));
  assert.ok(natives.length>0);
