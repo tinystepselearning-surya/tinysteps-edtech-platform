@@ -98,5 +98,8 @@ export function composeHeldAcademyEnquiryForm(html,r){
  const markup=renderOnlineEnquiryForm(r).replace('Isolated review only — use synthetic details. No live customer submission is enabled.','Online enquiry form is not yet accepting submissions. Please contact us on WhatsApp for now.');
  if(!markup.includes('<fieldset disabled>')||!markup.includes('type="submit" disabled'))throw Error('Form must remain disabled');
  const after=end+'</section>'.length;
+ const preview=renderOnlineEnquiryCta(r);
+ if(html.includes(preview))return html.replace(preview,markup);
+ if(html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA preview drift');
  return html.slice(0,after)+markup+html.slice(after);
 }

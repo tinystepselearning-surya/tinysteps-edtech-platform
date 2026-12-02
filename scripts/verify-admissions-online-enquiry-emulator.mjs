@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
-import {renderCoachingEnquiryReview} from '../packages/academy/site/online-enquiry-form.mjs';
+import {renderCoachingEnquiryReview,renderOnlineEnquiryCta} from '../packages/academy/site/online-enquiry-form.mjs';
 import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
@@ -47,6 +47,7 @@ try{
    if(req.method==='GET'){
     if(req.url==='/')return reply(res,200,pageHtml,'text/html; charset=utf-8');
     if(reviews.has(req.url))return reply(res,200,reviews.get(req.url),'text/html; charset=utf-8');
+    if(req.url==='/cta-preview/')return reply(res,200,'<!doctype html><html lang="en" data-academy-shell="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/review.css"></head><body>'+renderOnlineEnquiryCta()+'</body></html>','text/html; charset=utf-8');
     if(req.url==='/review.css')return reply(res,200,css,'text/css');
     if(req.url==='/review.mjs')return reply(res,200,clientModule(),'text/javascript');
     if(modules.has(req.url))return reply(res,200,modules.get(req.url),'text/javascript');
@@ -104,6 +105,11 @@ try{
  page.on('pageerror',()=>faults.push('browser-error'));
  // Review each full commercial page and embedded form at both sizes before the real persistence journey.
  const checked=[];
+ const cta=await page.goto(origin+'/cta-preview/');assert.equal(cta.status(),200);assert.equal(await page.locator('form').count(),0);assert.equal(await page.locator('.cf-class-choices').isVisible(),false);
+ for(const id of ['jee-main','jee-advanced','neet-ug','tg-eapcet','ap-eapcet','school-stem']){await page.locator('label.cf-choice-button').filter({has:page.locator('input[value='+id+']')}).click();assert.equal(await page.locator('input[name=programme]:checked').inputValue(),id);assert.equal(await page.locator('.cf-class-choices').isVisible(),true);}
+ for(const id of ['completed-class-12','class-11','class-12','class-8-10','class-6-7']){await page.locator('label.cf-choice-button').filter({has:page.locator('input[value='+id+']')}).click();assert.equal(await page.locator('input[name=level]:checked').inputValue(),id);}
+ for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CTA overflow '+width);}
+ assert.equal(await page.locator('input[name=adultName]').isDisabled(),true);assert.equal(await page.locator('input[name=mobile]').isDisabled(),true);assert.equal(await page.locator('button[type=submit]').isDisabled(),true);assert.equal(requests.length,0);
  for(const guide of coachingRoutes.filter(x=>x.id!=='bitsat-preparation')){
   const response=await page.goto(origin+guide.path);assert.equal(response.status(),200);
   assert.match(response.headers()['x-robots-tag'],/noindex/);
@@ -188,7 +194,7 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ const report={publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
