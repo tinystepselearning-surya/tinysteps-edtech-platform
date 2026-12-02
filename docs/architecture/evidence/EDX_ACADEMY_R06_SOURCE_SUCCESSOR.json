@@ -234,6 +234,7 @@
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "infrastructure/admissions/public-enquiry/functions/index.mjs",
     "infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs",
+    "package.json",
     "packages/academy/site/online-enquiry-firebase-bootstrap.mjs",
     "packages/academy/site/online-enquiry-firebase-entry.mjs",
     "scripts/build-academy-enquiry-browser-candidate.mjs",

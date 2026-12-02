@@ -201,3 +201,15 @@ test('diagnostic requires exact active TTL and readable ancestry',()=>{
  assert.deepEqual(assertDiagnosticAncestors(a),a.slice(1));
  for(const data of [null,[],a.slice(1),[...a,a[1]],[a[0],{type:'unknown',id:'123'}]])assert.throws(()=>assertDiagnosticAncestors(data));
 });
+
+import {readFileSync as readDependencyManifest} from 'node:fs';
+test('supplemental CI installs preserve the locked Rollup version and native packages',()=>{
+ const root=JSON.parse(readDependencyManifest(new URL('../package.json',import.meta.url),'utf8'));
+ const locked=JSON.parse(readDependencyManifest(new URL('../package-lock.json',import.meta.url),'utf8'));
+ const rollup=locked.packages['node_modules/rollup'];
+ assert.match(root.overrides?.rollup??'',/^\\d+\\.\\d+\\.\\d+$/);
+ assert.equal(root.overrides.rollup,rollup.version);
+ const natives=Object.entries(rollup.optionalDependencies??{}).filter(([name])=>name.startsWith('@rollup/rollup-'));
+ assert.ok(natives.length>0);
+ for(const [name,version] of natives){assert.equal(version,rollup.version);assert.equal(locked.packages['node_modules/'+name]?.version,rollup.version);}
+});
