@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "scope": "ACADEMY_CI_SOURCE_RECONCILIATION_NO_DEPLOYMENT",
   "historicalBaseline": "add8b36449a8127a657c529036947e3d7df53ed2",
-  "baselineMain": "e868b1abc9c912698fc54b8a37e34016bfdef5c2",
-  "baselineTree": "b05b6c895e2d8fc77a3e16a9842c95f3f263fe94",
-  "reviewedCandidate": "f28de090aba37d3f9fac50de010b0133e47846d0",
-  "reviewedCandidateTree": "37922aa9367067b91967db8b9de790b0c3524821",
+  "baselineMain": "14d04908e5a1b4b8a9a1964abc27ea0d899b2d2f",
+  "baselineTree": "101a43fdc5035c41e6ecf713308728fe2fcac916",
+  "reviewedCandidate": "33206205418df29da2063a799a5bdbeae5894743",
+  "reviewedCandidateTree": "028fb14a5606a9a608a8e4290f4f6414accc2f62",
   "upstreamChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-unified-public.yml",
@@ -23,6 +23,7 @@
     "docs/architecture/EDX_GA01_ANALYTICS_FOUNDATION.md",
     "docs/architecture/EDX_GA01_GTM_OPERATOR_CHECKLIST.md",
     "docs/architecture/EDX_GA01_REPORTING_AND_ACTIVATION.md",
+    "docs/architecture/EDX_PROGRAMME_SEARCH_LEARNING_PRIORITIES_R01.md",
     "docs/architecture/ILP00_BASELINE_AUDIT.md",
     "docs/architecture/ILP00_RUNTIME_INVENTORY.md",
     "docs/architecture/ILP00_TECHNICAL_READINESS.md",
@@ -40,6 +41,8 @@
     "docs/architecture/ILP_TOP10_SELECTION.md",
     "docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json",
     "packages/academy/site/ilp-public-route.mjs",
+    "packages/academy/site/programme-question-priorities.json",
+    "packages/academy/site/programme-question-priorities.mjs",
     "packages/analytics/ga01-browser.mjs",
     "packages/analytics/ga01-contact-boundary.mjs",
     "packages/analytics/ga01-conversion-review.mjs",
@@ -192,6 +195,7 @@
     "tests/ilp-shape-coach.test.mjs",
     "tests/ilp-waves-fields.test.mjs",
     "tests/ilp-workspace.test.mjs",
+    "tests/programme-question-priorities.test.mjs",
     "tests/student-question-standard.test.mjs"
   ],
   "candidateChanges": [
@@ -239,14 +243,16 @@
     "docs/architecture/EDX_CI_BRANCH_PROTECTION_RUNBOOK.md",
     "docs/architecture/EDX_CI_FINAL_ACCEPTANCE.md",
     "docs/architecture/EDX_CI_PERFORMANCE_OPTIMISATION.md",
-    "docs/architecture/EDX_GA01_ANALYTICS_FOUNDATION.md"
-  ],
-  "allowedFollowupPaths": [
     "docs/architecture/EDX_CI_SOURCE_RECONCILIATION.md",
+    "docs/architecture/EDX_GA01_ANALYTICS_FOUNDATION.md",
     "docs/architecture/evidence/EDX_CI_ACADEMY_SOURCE_RECONCILIATION.json",
     "scripts/academy-materialized-release.mjs",
     "scripts/academy-source-reconciliation.mjs",
     "tests/academy-source-reconciliation.test.mjs"
+  ],
+  "allowedFollowupPaths": [
+    "docs/architecture/EDX_CI_SOURCE_RECONCILIATION.md",
+    "docs/architecture/evidence/EDX_CI_ACADEMY_SOURCE_RECONCILIATION.json"
   ],
   "publicationAuthorized": false,
   "deployAuthorized": false
