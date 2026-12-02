@@ -1,0 +1,202 @@
+name: Isolated CI acceptance pilot — reusable release and artifact consumer (no deployment)
+on:
+  push:
+    branches: ['ci/acceptance-89faeda']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      head: ${{ steps.source.outputs.head }}
+      base: ${{ steps.source.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact source and current main ancestry
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          head="$(git rev-parse HEAD)"
+          [[ "$head" == "$EXPECTED_HEAD" && "$head" == "$GITHUB_SHA" ]]
+          remote_head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          base="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          [[ "$head" == "$remote_head" && "$base" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$GITHUB_REF" == "refs/heads/ci/acceptance-89faeda" && "$GITHUB_EVENT_NAME" == push ]]
+          [[ "$(git rev-parse HEAD^)" == "89faedaa414a7fc2d40fb545046fc7763680158d" ]]
+          [[ "$base" == "14d04908e5a1b4b8a9a1964abc27ea0d899b2d2f" ]]
+          expected_paths="$(printf '%s\n' '.github/workflows/ci-acceptance-pilot-release.yml' '.github/workflows/ci-acceptance-pilot-serial.yml' '.github/workflows/ci-acceptance-pilot-parallel.yml' '.github/workflows/admissions-emulator-review.yml' | sort)"
+          [[ "$(git diff --name-only --no-renames "89faedaa414a7fc2d40fb545046fc7763680158d" HEAD | sort)" == "$expected_paths" ]]
+          git merge-base --is-ancestor "$base" "$head"
+          printf 'head=%s\nbase=%s\n' "$head" "$base" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify recovery safety contracts and live read-only diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test .github/ci/prepare-recovery.test.mjs .github/ci/recover-pr-ci.test.mjs
+          node .github/ci/recover-pr-ci.mjs 231 > "$RUNNER_TEMP/recovery-diagnostic.json"
+          node --input-type=module - "$RUNNER_TEMP/recovery-diagnostic.json" <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          assert.equal(r.pr.head,'89faedaa414a7fc2d40fb545046fc7763680158d');
+          assert.equal(r.pr.base,'14d04908e5a1b4b8a9a1964abc27ea0d899b2d2f');
+          assert.equal(r.expected.length,20);
+          assert.ok(r.expected.every(x=>x.state==='successful'));
+          assert.ok(r.expected.every(x=>!x.dispatchReady));
+          assert.equal(r.releaseAuthorized,false);
+          assert.equal(r.deployAuthorized,false);
+          console.log('Exact PR recovery inventory: 20 successful; no missing or dispatch-ready workflows.');
+          NODE
+      - name: Preserve recovery diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-recovery-diagnostic
+          path: ${{ runner.temp }}/recovery-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 7
+  edx:
+    needs: preflight
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/verify.yml
+  academy:
+    needs: preflight
+    uses: ./.github/workflows/academy-unified-public.yml
+  admissions:
+    needs: preflight
+    uses: ./.github/workflows/admissions-hosting-release.yml
+  admissions-auth:
+    needs: preflight
+    uses: ./.github/workflows/admissions-emulator-review.yml
+  admissions-integrated:
+    needs: preflight
+    uses: ./.github/workflows/admissions-integrated-emulator.yml
+  admissions-review:
+    needs: preflight
+    uses: ./.github/workflows/admissions-review.yml
+  hosting-artifacts:
+    name: Reuse and independently verify same-run Hosting bundles
+    needs: [preflight, academy, admissions]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Download Academy bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-academy-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy
+      - name: Download full-learning Academy bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-academy-full-learning
+      - name: Download Admissions bundle from this workflow run
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-verified-admissions-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-admissions
+      - name: Validate Academy provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.academy.outputs.bundle_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-academy"
+          mkdir -p "$RUNNER_TEMP/ci-reuse-evidence"
+          node .github/ci/hosting-bundle.mjs verify academy "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/academy-provenance.json"
+          node scripts/search-release.mjs validate academy "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/academy-search.json"
+      - name: Validate full-learning Academy provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.academy.outputs.full_learning_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-academy-full-learning"
+          node .github/ci/hosting-bundle.mjs verify academy-full-learning "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/academy-full-learning-provenance.json"
+          node scripts/search-release.mjs validate academy "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/academy-full-learning-search.json"
+      - name: Validate Admissions provenance, file hashes and search acceptance without rebuilding
+        env:
+          CI_EXPECTED_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_BUNDLE_DIGEST: ${{ needs.admissions.outputs.bundle_digest }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/ci-verified-admissions"
+          node .github/ci/hosting-bundle.mjs verify admissions "$bundle" > "$RUNNER_TEMP/ci-reuse-evidence/admissions-provenance.json"
+          node scripts/search-release.mjs validate admissions "$bundle/site" "$bundle/manifest.json" "$bundle/hosting-config.json" "$RUNNER_TEMP/ci-reuse-evidence/admissions-search.json"
+      - name: Preserve independent artifact validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-hosting-reuse-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-reuse-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+  scoped-release-gate:
+    name: Scoped release engineering evidence gate (not deployment approval)
+    if: ${{ always() }}
+    needs: [preflight, edx, academy, admissions, admissions-auth, admissions-integrated, admissions-review, hosting-artifacts]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validate gate implementation
+        run: node --test .github/ci/release-gate.test.mjs
+      - name: Check latest source and aggregate all six verification suites
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_EXPECTED_HEAD: ${{ github.sha }}
+          CI_START_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_START_BASE: ${{ needs.preflight.outputs.base }}
+          CI_JOB_RESULTS: '${{ toJSON(needs) }}'
+        run: |
+          set -euo pipefail
+          # Missing API evidence fails the gate; keep the failure report.
+          export CI_END_HEAD="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha || true)"
+          export CI_END_BASE="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha || true)"
+          export CI_JOB_RESULTS="$(node --input-type=module -e 'console.log(JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(process.env.CI_JOB_RESULTS)).map(([key,value])=>[key,value.result]))))')"
+          node .github/ci/release-gate.mjs
+      - name: Preserve scoped gate evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-scoped-release-gate
+          path: ci-release-gate.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,110 @@
+name: Isolated CI acceptance pilot — serial emulator (no deployment)
+on:
+  push:
+    branches: ['ci/acceptance-89faeda']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      head: ${{ steps.source.outputs.head }}
+      base: ${{ steps.source.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact branch and latest main ancestry
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          head="$(git rev-parse HEAD)"
+          [[ "$head" == "$EXPECTED_HEAD" && "$head" == "$GITHUB_SHA" ]]
+          remote="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          base="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          [[ "$head" == "$remote" && "$base" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$GITHUB_REF" == "refs/heads/ci/acceptance-89faeda" && "$GITHUB_EVENT_NAME" == push ]]
+          [[ "$(git rev-parse HEAD^)" == "89faedaa414a7fc2d40fb545046fc7763680158d" ]]
+          [[ "$base" == "14d04908e5a1b4b8a9a1964abc27ea0d899b2d2f" ]]
+          expected_paths="$(printf '%s\n' '.github/workflows/ci-acceptance-pilot-release.yml' '.github/workflows/ci-acceptance-pilot-serial.yml' '.github/workflows/ci-acceptance-pilot-parallel.yml' '.github/workflows/admissions-emulator-review.yml' | sort)"
+          [[ "$(git diff --name-only --no-renames "89faedaa414a7fc2d40fb545046fc7763680158d" HEAD | sort)" == "$expected_paths" ]]
+          git merge-base --is-ancestor "$base" "$head"
+          printf 'head=%s\nbase=%s\n' "$head" "$base" >> "$GITHUB_OUTPUT"
+  serial:
+    needs: preflight
+    if: ${{ 'serial' == 'serial' }}
+    uses: ./.github/workflows/admissions-emulator-review.yml
+    with:
+      suite: all
+  backend:
+    needs: preflight
+    if: ${{ 'serial' == 'parallel' }}
+    uses: ./.github/workflows/admissions-emulator-review.yml
+    with:
+      suite: backend
+  browser:
+    needs: preflight
+    if: ${{ 'serial' == 'parallel' }}
+    uses: ./.github/workflows/admissions-emulator-review.yml
+    with:
+      suite: browser
+  benchmark-evidence:
+    name: Emulator benchmark coverage gate (not release approval)
+    if: ${{ always() }}
+    needs: [preflight, serial, backend, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirm required suites and source remain unchanged
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_MODE: ${{ 'serial' }}
+          CI_EXPECTED_HEAD: ${{ github.sha }}
+          CI_START_HEAD: ${{ needs.preflight.outputs.head }}
+          CI_START_BASE: ${{ needs.preflight.outputs.base }}
+          CI_PREFLIGHT: ${{ needs.preflight.result }}
+          CI_SERIAL: ${{ needs.serial.result }}
+          CI_BACKEND: ${{ needs.backend.result }}
+          CI_BROWSER: ${{ needs.browser.result }}
+        run: |
+          set -euo pipefail
+          end_head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha || true)"
+          end_base="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha || true)"
+          export CI_END_HEAD="$end_head" CI_END_BASE="$end_base"
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from 'node:fs';
+          const e = process.env;
+          const results = { preflight: e.CI_PREFLIGHT, serial: e.CI_SERIAL, backend: e.CI_BACKEND, browser: e.CI_BROWSER };
+          const coverage = e.CI_MODE === 'serial'
+            ? results.serial === 'success' && results.backend === 'skipped' && results.browser === 'skipped'
+            : e.CI_MODE === 'parallel' && results.serial === 'skipped' && results.backend === 'success' && results.browser === 'success';
+          const sha = /^[a-f0-9]{40}$/;
+          const identity = [e.CI_EXPECTED_HEAD,e.GITHUB_SHA,e.CI_START_HEAD,e.CI_END_HEAD,e.CI_START_BASE,e.CI_END_BASE].every(v => sha.test(v ?? ''))
+            && e.CI_EXPECTED_HEAD === e.GITHUB_SHA && e.CI_EXPECTED_HEAD === e.CI_START_HEAD
+            && e.CI_EXPECTED_HEAD === e.CI_END_HEAD && e.CI_START_BASE === e.CI_END_BASE;
+          const accepted = results.preflight === 'success' && coverage && identity;
+          const report = { mode: e.CI_MODE, sourceHead: e.CI_EXPECTED_HEAD, base: e.CI_START_BASE,
+            endHead: e.CI_END_HEAD, endBase: e.CI_END_BASE, results, coverageAccepted: accepted,
+            expectedSessions: { backend: 13, browser: 5 }, releaseAuthorized: false, deployAuthorized: false };
+          writeFileSync('ci-emulator-benchmark.json', JSON.stringify(report,null,2)+'\n');
+          console.log(report);
+          if (!accepted) process.exitCode = 1;
+          NODE
+      - name: Preserve benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-emulator-benchmark-evidence-${{ github.run_attempt }}
+          path: ci-emulator-benchmark.json
+          if-no-files-found: warn
+          retention-days: 7

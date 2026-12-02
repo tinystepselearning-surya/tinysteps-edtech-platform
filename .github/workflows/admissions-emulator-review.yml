@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           case "$CI_EMULATOR_SUITE" in
             all) ;;
-            backend|browser) [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ;;
+            backend|browser) [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ( "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == "refs/heads/ci/acceptance-89faeda" && "$GITHUB_WORKFLOW_REF" == "$GITHUB_REPOSITORY/.github/workflows/ci-acceptance-pilot-parallel.yml@refs/heads/ci/acceptance-89faeda" ) ]] ;;
             *) echo "Unknown emulator suite" >&2; exit 1 ;;
           esac
       - name: Syntax check isolated staff workspace and tests
