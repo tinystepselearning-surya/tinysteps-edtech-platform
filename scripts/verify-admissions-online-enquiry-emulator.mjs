@@ -7,7 +7,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {coachingRoutes} from '../packages/academy/site/online-coaching-routes.mjs';
 import {renderCoachingEnquiryReview} from '../packages/academy/site/online-enquiry-form.mjs';
-import {academyOrigin,createEnquiryService,noticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
@@ -104,7 +104,7 @@ try{
  page.on('pageerror',()=>faults.push('browser-error'));
  // Review each full commercial page and embedded form at both sizes before the real persistence journey.
  const checked=[];
- for(const guide of coachingRoutes){
+ for(const guide of coachingRoutes.filter(x=>x.id!=='bitsat-preparation')){
   const response=await page.goto(origin+guide.path);assert.equal(response.status(),200);
   assert.match(response.headers()['x-robots-tag'],/noindex/);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
@@ -113,11 +113,11 @@ try{
   assert.equal(await page.locator('form').count(),1);
   assert.equal(await page.locator('form').getAttribute('data-programme'),guide.id);
   assert.equal(await page.locator('form').getAttribute('data-landing-path'),guide.path);
-  assert.equal(await page.locator('select[name=stream]').count(),guide.id.endsWith('eapcet')?1:0);
+  assert.equal(await page.locator('input[name=programme]').count(),6);assert.equal(await page.locator('input[name=level]').count(),5);assert.equal(await page.locator('select').count(),0);assert.equal(await page.locator('input[type=checkbox]').count(),1);
   assert.equal(await page.getByRole('link',{name:'Chat on WhatsApp',exact:true}).count(),1);
   for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),guide.path+' overflow '+width);checked.push([guide.path,width]);}
  }
- assert.equal(checked.length,14);assert.equal(requests.length,0,'Page views must not create enquiries');
+ assert.equal(checked.length,12);assert.equal(requests.length,0,'Page views must not create enquiries');
  // Verify actual browser preflight and disabled API before any synthetic contact is sent.
  const disabledResult=await page.evaluate(async api=>{
   const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-AppCheck':'synthetic-app-check-adapter-only'},body:'{}',credentials:'omit',redirect:'error',cache:'no-store'});
@@ -138,22 +138,21 @@ try{
  await page.setViewportSize({width:390,height:844});await page.goto(origin);const button=page.getByRole('button',{name:'Submit enquiry',exact:true});await button.waitFor();
  await page.waitForFunction(()=>!document.querySelector('button[type=submit]').disabled);
  assert.equal(await page.locator('form').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- await page.getByLabel('Parent, guardian or adult learner name').fill('Synthetic Review');
+ await page.getByLabel('Name (adult contact)').fill('Synthetic Review');
  await page.getByLabel('Mobile / WhatsApp number').fill('9999999999');
- await page.getByLabel('Current class or level').selectOption('class-12');
- await page.getByLabel('Preferred stream').selectOption('bipc');
- await page.getByLabel('Preparation preference').selectOption('revision-practice');
+ await page.locator('label.cf-choice-button').filter({has:page.locator('input[value=neet-ug]')}).click();
+ await page.locator('label.cf-choice-button').filter({has:page.locator('input[value=class-12]')}).click();
+ assert.equal(await page.locator('input[name=programme]:checked').inputValue(),'neet-ug');
  await button.click();assert.equal(requests.length,0,'Consent bypass');
- await page.getByLabel('I am a parent, guardian or adult learner.').check();
  await page.getByLabel('I agree to be contacted about this enquiry.').check();
  await button.click();await page.getByRole('status').getByText('Enquiry not confirmed.',{exact:false}).waitFor();
  assert.equal(requests.length,1);const firstId=requests[0],ref=env.db.collection(collection).doc(firstId);
- const first=(await ref.get()).data();assert.ok(first);assert.equal(first.programme,'tg-eapcet');assert.equal(first.stream,'bipc');assert.equal(first.preparationNeed,'revision-practice');assert.equal(first.mobile,'+919999999999');assert.equal(first.consent.marketingAuthorized,false);
+ const first=(await ref.get()).data();assert.ok(first);assert.equal(first.programme,'neet-ug');assert.equal(first.landingPath,r.path);assert.equal(first.level,'class-12');assert.equal(first.stream,null);assert.equal(first.preparationNeed,null);assert.equal(first.consent.adultAttested,null);assert.equal(first.consent.noticeVersion,simplifiedNoticeVersion);assert.equal(first.mobile,'+919999999999');assert.equal(first.consent.marketingAuthorized,false);
  const counterBefore=(await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort();
  await button.click();await page.getByText('Enquiry received. Reference: '+first.receipt,{exact:true}).waitFor();
  assert.deepEqual(requests,[firstId,firstId]);assert.equal((await ref.get()).data().receipt,first.receipt);
  assert.deepEqual((await env.db.collection(rateCollection).get()).docs.map(d=>[d.id,d.data().count]).sort(),counterBefore);
- assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Parent, guardian or adult learner name').inputValue(),'');
+ assert.ok(await button.isDisabled());assert.equal(await page.getByLabel('Name (adult contact)').inputValue(),'');
  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
  await page.setViewportSize({width:1440,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);await ctx.close();
@@ -175,7 +174,7 @@ try{
  assert.equal(summary.received,4);assert.equal(summary.excluded,0);assert.equal(summary.conversionRate,null);
  assert.ok(!JSON.stringify(summary).includes(first.mobile));assert.ok(!JSON.stringify(summary).includes(firstId));
  const expiredSubmit=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret,now:()=>first.expiresAt.toMillis()});
- await assert.rejects(()=>expiredSubmit({version:1,requestId:firstId,landingPath:first.landingPath,programme:first.programme,adultName:first.adultName,mobile:first.mobile,level:first.level,stream:first.stream,preparationNeed:first.preparationNeed,adultAttested:true,callbackRequested:true,noticeVersion},client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
+ await assert.rejects(()=>expiredSubmit({version:2,requestId:firstId,landingPath:first.landingPath,programme:first.programme,adultName:first.adultName,mobile:first.mobile,level:first.level,callbackRequested:true,noticeVersion:simplifiedNoticeVersion},client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
  assert.equal((await ref.get()).data().receipt,first.receipt);
  assert.equal((await env.db.collection(collection).get()).size,4);
  const counters=await env.db.collection(rateCollection).get();assert.equal(counters.size,2);assert.ok(counters.docs.every(d=>d.data().count===4&&d.data().expiresAt.toMillis()>0));

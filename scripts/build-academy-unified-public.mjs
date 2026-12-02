@@ -14,6 +14,7 @@ import {candidateRoutes,routeById,children} from '../packages/academy/advanced/p
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
 import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,coachingContext,coachingPageSchema} from '../packages/academy/site/online-coaching-routes.mjs';
+import {composeOnlineEnquiryCta} from '../packages/academy/site/online-enquiry-form.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
@@ -102,7 +103,7 @@ try{
  // Owner-directed indexing is applied only to the final assembled student artifact.
  const advancedByPath=new Map(candidateRoutes.map(r=>[r.path,r]));
  // Add substantive discovery guides through the existing unified route and publication pass.
- const guidancePages=[[coachingHub,renderCoachingHub()],...coachingRoutes.map(r=>[r.path,renderCoachingGuide(r)])];
+ const guidancePages=[[coachingHub,composeOnlineEnquiryCta(renderCoachingHub())],...coachingRoutes.map(r=>[r.path,r.id==='bitsat-preparation'?renderCoachingGuide(r):composeOnlineEnquiryCta(renderCoachingGuide(r),r)])];
  for(const [path,html] of guidancePages){const dest=join(site,path.slice(1),'index.html');assert.ok(!existsSync(dest),'Coaching route collision: '+path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);}
  const allPages=scan(site).filter(f=>f.path.endsWith('index.html'));
  const indexable=allPages.map(f=>origin+route(f.path)).sort();
