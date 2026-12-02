@@ -1,5 +1,7 @@
 // R02: assemble informational Hosting candidate only. Never calls Firebase or enables enterprise authority.
 import assert from 'node:assert/strict';
+import {buildAdmissionsAnalyticsReview} from './ga01-admissions-release-candidate.mjs';
+assert.ok(process.argv.length===2||(process.argv.length===3&&process.argv[2]==='--ga01-review-candidate'),'Unknown release option');
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,relative,sep} from 'node:path';
@@ -148,3 +150,6 @@ const campusReadiness=campusPublicationEvidence().map(r=>({...r,path:migrateUrl(
 const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 34 public pages, 33 eligible, one held, existing admin files and rewrite preserved. No deployment.');
+
+// Opt-in review stage only; the standard build and production config stay unchanged.
+if(process.argv[2]==='--ga01-review-candidate')buildAdmissionsAnalyticsReview({source:out,manifest:result,config,destination:resolve(root,'release-evidence/ga01-admissions-integrated-review')});
