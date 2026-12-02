@@ -5,6 +5,7 @@ import {resolve,join,relative,sep,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {build} from 'vite';
+import {ilpPublicBundleGuard} from './ilp-public-bundle-guard.mjs';
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const scan=root=>{const files=[];function walk(dir){for(const name of readdirSync(dir).sort()){const p=join(dir,name),s=lstatSync(p);assert.ok(!s.isSymbolicLink(),'Symlink in candidate');if(s.isDirectory())walk(p);else{assert.ok(s.isFile());files.push({path:relative(root,p).split(sep).join('/'),sha256:hash(p)});}}}walk(root);return files;};
 const entries=[
@@ -62,7 +63,7 @@ export async function buildProgrammeSubtrees({root,out,student=false}){
  const apps=join(root,'apps'),temp=mkdtempSync(join(apps,'owner-preview-generated-'));
  const buildApp=async(app,namespace,plugins=[])=>{
   const dest=join(out,namespace);assert.ok(!existsSync(dest),'Review namespace collision: '+namespace);
-  await build({root:app,configFile:false,publicDir:false,base:'/'+namespace+'/',mode:'production',esbuild:{jsx:'automatic'},logLevel:'warn',plugins:student?[studentCopyPlugin(),...plugins]:plugins,build:{outDir:dest,emptyOutDir:true,sourcemap:false}});
+  await build({root:app,configFile:false,publicDir:false,base:'/'+namespace+'/',mode:'production',esbuild:{jsx:'automatic'},logLevel:'warn',plugins:student?[ilpPublicBundleGuard(),studentCopyPlugin(),...plugins]:plugins,build:{outDir:dest,emptyOutDir:true,sourcemap:false}});
   assert.ok(existsSync(join(dest,'index.html')));
  };
  const makeEntry=(name,source,title)=>{
