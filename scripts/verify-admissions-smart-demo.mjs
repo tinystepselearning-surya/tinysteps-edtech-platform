@@ -36,7 +36,7 @@ try{
    }
    const guide=origin+'/sri-raama/apply/';
    await page.goto(origin+'/sri-raama/');
-   const guidance=page.locator('a[href="/sri-raama/apply/"]').first();assert.ok(await guidance.count());
+   const guidance=page.locator('main a[href="/sri-raama/apply/"]:visible').first();assert.ok(await guidance.isVisible());
    await guidance.click();await page.waitForURL(guide);assert.equal(await page.locator('#admissions-enquiry').count(),1);
    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
   }

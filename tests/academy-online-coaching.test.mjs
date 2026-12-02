@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,enquiryHref,coachingContext,academyContact,preparationNeeds,preparationOptions} from '../packages/academy/site/online-coaching-routes.mjs';
+import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,enquiryHref,coachingContext,academyContact,preparationNeeds,preparationOptions,coachingDecisionContent,coachingPageSchema} from '../packages/academy/site/online-coaching-routes.mjs';
 import {publishStudentPage,verifyIndexablePage} from '../scripts/academy-public-indexing.mjs';
 test('CF01 distinct public preparation guidance, not invented course inventory',()=>{
  assert.equal(coachingPageCount,8);assert.equal(new Set(coachingRoutes.map(r=>r.path)).size,7);
@@ -40,4 +40,23 @@ test('CF05 need-based guidance is distinct, anonymous and produces contextual em
   }
   assert.throws(()=>enquiryHref(r,'unknown'),/Unknown preparation need/);
  }
+});
+
+test('commercial answer coverage, real resource links and truthful page entities',()=>{
+ const questions=new Set();
+ for(const r of coachingRoutes){
+  const html=renderCoachingGuide(r),d=coachingDecisionContent(r);
+  assert.equal(d.questions.length,2);assert.ok(d.resources.length>=1);
+  for(const [q,a] of d.questions){assert.ok(!questions.has(q));questions.add(q);assert.ok(q.length>20&&a.length>100);assert.ok(html.includes(q));}
+  for(const [path] of d.resources){assert.ok(path.startsWith('/'));assert.ok(html.includes('href="'+path+'"'));}
+  const schema=coachingPageSchema(r.path),published=publishStudentPage(html,r.path,{schema}).html;verifyIndexablePage(published,r.path);
+  assert.equal((published.match(/type="application\/ld\+json"/g)||[]).length,1);
+  const graph=schema['@graph'],page=graph.find(n=>n['@type']==='WebPage');
+  for(const k of ['isPartOf','publisher','breadcrumb'])assert.ok(graph.some(n=>n['@id']===page[k]['@id']));
+  assert.equal(graph.find(n=>n['@type']==='BreadcrumbList').itemListElement.at(-1).item,page.url);
+  assert.ok(graph.every(n=>!['Course','Offer','AggregateRating','FAQPage'].includes(n['@type'])));
+ }
+ assert.equal(questions.size,14);
+ assert.ok(coachingPageSchema(coachingHub)['@graph'].some(n=>n['@type']==='BreadcrumbList'));
+ assert.throws(()=>coachingPageSchema('/surya/'));
 });

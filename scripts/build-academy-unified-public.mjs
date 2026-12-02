@@ -13,7 +13,7 @@ import {programmeRegistry} from '../packages/academy/site/programme-registry.ts'
 import {candidateRoutes,routeById,children} from '../packages/academy/advanced/programme-routes.ts';
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
-import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,coachingContext} from '../packages/academy/site/online-coaching-routes.mjs';
+import {coachingHub,coachingRoutes,coachingPageCount,renderCoachingHub,renderCoachingGuide,coachingContext,coachingPageSchema} from '../packages/academy/site/online-coaching-routes.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
 import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
@@ -113,7 +113,7 @@ try{
  const routePayloads=[];
  for(const f of allPages){
   const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
-  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:path.startsWith(coachingHub)?{schema:coachingPageSchema(path)}:undefined;
   const result=publishStudentPage(read(file),path,details);
   result.html=result.html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg"></head>');
   if(!result.html.includes('href="/academy-navigation.css"'))result.html=result.html.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>');

@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {verifyIndexablePage} from './academy-public-indexing.mjs';
-import {coachingHub,coachingRoutes,coachingPageCount,enquiryHref,preparationOptions} from '../packages/academy/site/online-coaching-routes.mjs';
+import {coachingHub,coachingRoutes,coachingPageCount,enquiryHref,preparationOptions,coachingDecisionContent} from '../packages/academy/site/online-coaching-routes.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-unified-public'),manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
 const origin='http://127.0.0.1:5097';
 assert.equal(manifest.mode,'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT');
@@ -241,7 +241,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   const verifyNav=async(active)=>{const nav=globalNav();await nav.waitFor();assert.equal(await page.locator('body > .academy-shell-fixed:visible').count(),1,engine+' shared header');assert.equal(await page.locator('.academy-shared-header .academy-brand-mark:visible').count(),1,engine+' shared logo');assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/assets/tiny-steps-icon.svg');assert.equal(await nav.locator('[data-programme-nav] a').count(),6);for(const p of manifest.programmes)assert.equal(await nav.locator('[data-programme-nav="'+p.id+'"] a').getAttribute('href'),p.path);if(active){assert.equal(await nav.locator('[data-active="true"]').count(),1);assert.equal(await nav.locator('[data-active="true"]').getAttribute('data-programme-nav'),active);}else assert.equal(await nav.locator('[data-active="true"]').count(),0);};
   const verifyRenderedIndex=async()=>{await page.locator('.academy-static-fallback').waitFor({state:'detached'});await settle(page);const path=new URL(page.url()).pathname;const m=await page.evaluate(()=>({robots:[...document.head.querySelectorAll('meta[name="robots"]')].map(e=>e.content),canonical:[...document.head.querySelectorAll('link[rel="canonical"]')].map(e=>e.href),title:document.title,description:document.head.querySelector('meta[name="description"]')?.content??'',fallback:document.querySelector('.academy-static-fallback')!==null}));assert.deepEqual(m.robots,['index,follow'],engine+' runtime robots '+path);assert.deepEqual(m.canonical,['https://academy.tinystepslearning.com'+path],engine+' runtime canonical '+path);assert.ok(m.title&&m.description,engine+' runtime metadata '+path);assert.equal(m.fallback,false,engine+' application failed to replace static fallback '+path);renderedIndexChecks.push({engine,path});};
   await verifyRenderedIndex();
-  await verifyNav(null);for(const width of [1200,1440,1920]){await page.setViewportSize({width,height:900});await verifyCompactHeader();}assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).count(),0);assert.equal(await page.locator('.premium-hero .hero-secondary').getAttribute('href'),'#academy-learning-method');
+  await verifyNav(null);for(const width of [1200,1440,1920]){await page.setViewportSize({width,height:900});await verifyCompactHeader();}assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).count(),0);assert.equal(await page.locator('.premium-hero .hero-secondary').getAttribute('href'),coachingHub);
   await overflow('Academy homepage');
   for(const width of [390,1440]){await page.setViewportSize({width,height:844});await verifyStickyHeader(page,'body > .academy-shell-fixed',engine+' Academy homepage '+width);}
   await page.setViewportSize({width:390,height:844});const mobileNav=globalNav();const lastTab=mobileNav.locator('a').last();await lastTab.focus();assert.ok(await lastTab.evaluate(a=>{const b=a.getBoundingClientRect(),n=a.closest('nav').getBoundingClientRect();return b.left>=n.left-1&&b.right<=n.right+1&&b.height>=44;}),engine+' mobile last tab reachable by keyboard');await mobileNav.evaluate(e=>{e.scrollLeft=0;});await page.locator('body > .academy-shell-fixed .academy-shared-brand').focus();
@@ -347,6 +347,10 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    await page.goto(origin+r.path);await page.getByRole('heading',{level:1,name:r.title,exact:true}).waitFor();await verifyRenderedIndex();
    assert.equal(await page.getByRole('link',{name:'Prepare online coaching enquiry',exact:true}).getAttribute('href'),enquiryHref(r).replaceAll('&amp;','&'));
    assert.equal(await page.locator('main form,main input').count(),0);
+   const decision=coachingDecisionContent(r);
+   for(const [path,label] of decision.resources)assert.equal(await page.locator('#free-learning').getByRole('link',{name:label,exact:true}).getAttribute('href'),path);
+   for(const [q] of decision.questions)assert.ok(await page.locator('#coaching-questions').getByRole('heading',{name:q,exact:true}).isVisible());
+   const schema=await page.locator('script[data-academy-schema]').textContent();assert.ok(JSON.parse(schema)['@graph'].some(n=>n['@type']==='BreadcrumbList'));
    const options=preparationOptions(r);
    for(const option of options){
     const choice=page.locator('details.cf-choice').filter({has:page.getByText(option.title,{exact:true})});

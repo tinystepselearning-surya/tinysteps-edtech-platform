@@ -32,7 +32,8 @@ export function publishStudentPage(html,path,routeDetails){
  // only the published page and its existing site/publisher, not course approval.
  if(!tagList(head,'script').some(t=>attr(t,'type')==='application/ld+json')){
   const url=publicOrigin+path,siteId=publicOrigin+'/#website',publisherId=publicOrigin+'/#publisher';
-  const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage',url,name:detail?.heading??title,description,inLanguage:'en',isPartOf:{'@id':siteId},publisher:{'@id':publisherId}}]};
+  const graph=detail?.schema??{'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage',url,name:detail?.heading??title,description,inLanguage:'en',isPartOf:{'@id':siteId},publisher:{'@id':publisherId}}]};
+  if(detail?.schema){assert.equal(graph['@context'],'https://schema.org');assert.ok(graph['@graph'].some(n=>n['@type']==='WebPage'&&n.url===url));}
   const json=JSON.stringify(graph).replaceAll('<','\\u003c');
   result=result.replace('</head>',()=>'<script type="application/ld+json" data-academy-schema="true">'+json+'</script></head>');
  }

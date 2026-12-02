@@ -3,7 +3,7 @@ import {readFileSync,existsSync,statSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
-import {discoveryRoutes,origin,base} from './admissions-college-discovery.mjs';
+import {discoveryRoutes,origin,base,discoveryContact} from './admissions-college-discovery.mjs';
 import {checkHtml,checkPublicContent,sitemapUrls} from './search-release.mjs';
 const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
@@ -36,6 +36,9 @@ try{
    assert.equal((await page.goto(local+r.path,{waitUntil:'load'})).status(),200,r.path);
    assert.ok(await page.locator('h1').isVisible());assert.equal(await page.locator('h1').count(),1);
    assert.ok(await page.getByRole('heading',{name:'Frequently asked questions'}).isVisible());
+   const contact=discoveryContact(r);
+   assert.equal(await page.getByRole('link',{name:'Call admissions',exact:true}).getAttribute('href'),contact.phone);
+   assert.equal(await page.getByRole('link',{name:'Prepare email enquiry',exact:true}).getAttribute('href'),contact.email);
    const cta=page.locator('main a[href="'+base+'apply/"]').first();assert.ok(await cta.isVisible());
    await cta.focus();assert.ok(await cta.evaluate(e=>document.activeElement===e),r.path+' keyboard focus');
    await cta.press('Enter');await page.waitForURL(local+base+'apply/');assert.equal(await page.locator('h1').count(),1,r.path+' admission destination');
