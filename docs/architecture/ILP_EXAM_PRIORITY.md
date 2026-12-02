@@ -127,3 +127,5 @@ Primary Main/NEET represented units now 29/54 and 28/50; no full syllabus claim.
 ## 08F — Mathematics expansion
 
 - 08F (2026-12-02): implemented five Mathematics labs (matrix transformations, Bayes tree, counting, restricted 3D lines and binomial coefficients). 62 total labs, 702 practice slots, 234 associations including 47 provisional TG. Binomial upgraded from proposed guided practice to interactive coefficient explorer. NEET inventory unchanged. Source pages checked Main 2027, Advanced/AP 2026 and TG mirror 2026. Models, guides, pathway-specific predictions/format extensions, browser and unit tests added. Main primary represented units 34/54. Exact CI/academic/device review pending; no deployment.
+
+08F refinement: coefficient explorer includes a toggle between bars and Pascal's triangle, highlighting the chosen coefficient and its two parent positions. Browser regression verifies the toggle. Exact latest CI required.
