@@ -1,0 +1,168 @@
+# ILP — Tiny Steps Interactive Learning Platform: master execution plan and living ledger
+
+Version 1.0 | 2026-12-02 | Status: proposed execution baseline; planning only
+Canonical home: tinystepselearning-surya/tinysteps-edtech-platform
+Development branch: feature/interactive-learning-platform
+Scope: Academy, School STEM, Engineering/Robotics, JEE Main/Advanced, NEET UG, TG/AP EAPCET and versioned English Learning integration. Admissions is regression-only, not an ILP product surface.
+
+## 1. Purpose and product boundaries
+
+Create an original, age-appropriate browser-based learning ecosystem in which learners manipulate, construct, predict, programme, simulate, observe, correct, apply and explain. Use interaction to teach concepts rather than decorative animation or repetitive quizzes. Reuse validated engines across topics, but retain independent curricula, age bands, examples and assessment. Complement (not replace) physical experimentation, tactile play, oral reading and teacher-led learning. Especially for ages 3–6, use brief, adult-supported activities paired with real-world play. No exam-result guarantees, false lab fidelity, unverified curriculum alignment or claims of speaking assessment from silent games.
+
+First delivery: no new paid backend, no AI API, no compulsory public login, no new Firebase project, no broad deployment, no migration of English production into the EdTech monorepo. Keep existing commercial, admissions, scheduling, billing, attendance, authorisation and parent/teacher systems intact. Never treat a preview as authenticated merely because it is noindex. No public student information, internal evidence, secrets or credentials in source, previews or telemetry. The GitHub metadata currently reports this repository public despite README describing a private monorepo; verify visibility policy with owner before storing anything non-public. This plan contains no private data.
+
+## 2. Evidence-based baseline and audit limitations
+
+Observed in repository source/history on 2026-12-02; this is not a live deployment or exhaustive browser audit. GitHub recent-commit search returned 192b0cf0e4b6674bf31d50b8321176f3dcd5ca2c (PR #187 sticky header merge); it is a reported recent commit, not a verified immutable snapshot of every file. ILP00 must record actual main SHAs of both repositories, inventory at those SHAs and establish reproducible test baselines.
+
+| Evidence | Observed | Required action |
+| --- | --- | --- |
+| EdTech package.json | React ~19.2, TS 5.9.3, Vite 7.3.7, Node 22.22.1; build/test scripts | Retain existing stack, evaluate libraries against SSR/CSP, lockfile and release pipeline |
+| apps/academy-public/src/InteractiveLab.tsx and stem-models.ts | Quadratic, ideal projectile, dilution controls/SVG, local state | Preserve formulas, reset, accessible controls, links; compare before migration |
+| tests/academy-interactive-models.test.mjs | Formula tests for quadratic, projectile and solute conservation | Run baseline, add unit boundaries, replay, browser and accessibility tests |
+| docs/architecture/EDX_17_2_INTERACTIVE_ACADEMY.md | Prior lab scope and session-only assumptions; no backend | Supersede only through approved decision record; no claim of faculty review |
+| packages/academy/content/school-stem.ts | Grades 6–10, 6 subject/reasoning pathways, typed model keys, proposed mapping; expansions imported | Enumerate all actual lessons/models, reconcile existing IDs; verify grade/edition/source and academic approval before alignment claims |
+| packages/academy/site/review-routes.ts; scripts/build-academy-public-routes.mjs | Static route allowlists, public prerender, sitemap, 404, review-only exclusions and build checks | Preserve separate review and full-release gates; add routes through actual registry/release assembly only |
+| README.md and docs/EDX_HOSTING_RELEASE_RUNBOOK.md | Separate Academy/Admissions builds and deployment scope; English production excluded | Keep independent deployment and identities; reconcile older preview-only runbook with current approved full-release procedure |
+| English package.json (tinysteps-react-v1) | Existing React/Vite project, dnd-kit, Capacitor iOS/Android, Vitest, public bundle max-gzip check, SEO and emulator checks | No unrelated upgrades; validate actual version and adapters; preserve app compatibility and budget |
+| English src/lib/publicEnglishGames.ts | Public game registry, canonical paths, local progress, enabled and disabled game tiles | Inventory playable vs landing-only; retain IDs and canonical URLs |
+| English src/pages/public/FreeEnglishGameLandingPage.tsx | One canonical spelling page with distinct query-only play modes; Spelling Adventure ages approx. 5–8 and Spelling Puzzle Lab ages approx. 8–10+ | Enhance in place, no duplicate keyword pages or changing query/canonical contract |
+| English src/pages/public/PublicEnglishGamePlayer.tsx | Lazy visual spelling puzzle, anonymous player modes, disableAudio on spelling adventure, existing sentence/grammar/reading player mappings | Preserve guest mode and audio flags; test no audio side effects and separate authenticated access |
+| English commit e2085576ce6ddb180b7e2f796069b6e3e1400acd | Spelling discovery/navigation merge #921 | Reuse existing search equity |
+| English commit 0ad680a449fc903d147c465f2ae68a3715618ba3 | Canonical Admin authorisation and child-scoped game results | Do not alter security semantics; no access broadening |
+
+Source references: https://github.com/tinystepselearning-surya/tinysteps-edtech-platform and https://github.com/tinystepselearning-surya/tinysteps-react-v1 (file paths above). Previous STEM commits fb3abdeac782c080ffd23e9aa6a5230178a0b97a, cbb10fcfcae41395393e122359240e1d105aae9c and d3a281b9bbea87e411113968ccf243a227eaa296 establish prior work, not new ILP completion.
+
+Unknowns to resolve in ILP00: full public/review routes and release assembler; all actual models and content counts; existing visual game implementations and scoring; actual base SHAs and concurrent PRs; mobile/device/browser matrix and performance baseline; dependencies/license/security; approved curriculum editions and exam cycles; faculty review ownership; current live hosting provenance and rollback procedure. No CI, browser run or production verification performed for this planning change.
+
+## 3. Architecture and decisions
+
+Proposed package boundary: packages/interactive-learning/{core,interaction,renderers,models,activities,ui,adapters}. Refine using real monorepo conventions before creating directories. Core pure TypeScript: immutable state transitions, explicit commands, stable IDs, validated/versioned serialization, deterministic or seeded simulation, undo/redo where meaningful, bounded resources, separate derived state, no browser or cloud imports. Renderers consume models; they do not determine scientific correctness or score. UI: accessible HTML for semantic controls and English tiles; SVG for precision, graphs and diagrams; Canvas for many animated objects; lazy WebGL/Three.js for justified 3D. React handles lifecycle and application integration. Do not use Canvas as entire site; preserve meaningful server-rendered HTML. Use requestAnimationFrame only while active, stop on unmount/hidden tab, handle resize, pixel ratio, context loss, reduced motion and fallback. Avoid uncontrolled global loops.
+
+Interactions: pointer events, capture/release/cancel, coordinate transforms, touch pan/zoom separate from object dragging, keyboard/select-and-place alternatives, snap and valid connection rules, focus management, accessible announcements, reset, undo/redo, clear error feedback. Engine must support mobile drawers and small screens. DOM/dnd-kit already in English; evaluate reuse rather than force one implementation. Model boundaries: units, valid input ranges, conservation/invariants, step size and documented approximations; no implied real engineering certification.
+
+Candidates (not yet selected or installed): Matter.js for 2D rigid bodies, Three.js/React Three Fiber for 3D, Rapier if justified for 3D physics, Blockly for visual programming, Web Workers for expensive calculations, IndexedDB for local projects. Verify official compatibility, license and attribution, transitive dependencies, lockfile, CSP, SSR, bundle impact, browser/device support, teardown and alternatives. Prefer dependency-free implementations when simple. No external asset CDN/runtime calls by default. Robotics uses a restricted instruction interpreter, bounded loops/instruction count/time/memory, stop/reset, deterministic sensor models; never eval or Function, unrestricted JS, network or host APIs. Electronics initially low-voltage ideal DC; graph connectivity and circuit solver are distinct from rendered wires. Mechanical and structural simulation must label simplifying assumptions. Chemistry uses reviewed bounded rules; no unvalidated prediction of arbitrary reactions or lab safety. Biology labelled anatomical models and curated specimen images, not clinical advice. Third-party assets must be licensed and credited; no cloning competitor content/branding.
+
+Activity contract (draft): stable id, version, engine/version range, title, age/grade band, subject, topic, objective, prerequisites, locale, content source/edition, author/reviewer status, assumptions/units, input schema and initial state, interaction/render type, instructions, free exploration, challenges (constraints/success criteria), hints, error and misconception feedback, assessment and explain/transfer prompt, accessibility alternative, asset provenance, storage policy, visibility/release status. Distinguish activity template, model, challenge variant and published lesson; do not inflate catalogue by counting identical variants. Support data-driven content and stable IDs across upgrades.
+
+Integration: Academy owns shared package initially. English consumes a pinned reviewed version (evaluate packaged artifact/internal registry or vendored release with provenance; no live dependency on mutable branch, cross-repo symlink or duplicated uncontrolled forks). Preserve independent builds, lockfiles, release schedules, auth and data. Version semantically, document breaking changes and migrate/rollback with tests. No automatic deployment from package update. Academy routing integrates with actual public registry, grade/STEM pages, programme workspaces and build manifests. Public labs are local/session-only initially; persistent projects later after schema, privacy and data lifecycle review. Public games must not create child records or transmit typed content; authenticated results use existing scoped contracts and separate rules acceptance. No analytics until reviewed; aggregate only necessary non-identifying events, no ads, public leaderboards or coercive timers.
+
+## 4. Educational scope and activity catalogue
+
+Age/grade bands are approximate and overlapping: ages 3–4 Little Explorers (sort, match, stack); 4–6 Little Builders (patterns, balance, cause/effect); grades 1–2 Junior Inventors (direction, construction, simple circuits); grades 3–5 Young Engineers (gears, bridges, algorithms); grades 6–8 STEM Innovators (variables, sensors, models); grades 9–10 Advanced Engineers (quantitative models, automation); grades 11–12 Applied STEM (advanced mathematics/science, exam applications). Do not infer mastery from age; offer scaffolding and optional advanced challenges. For older learners expose units, assumptions, graphs, equations, uncertainties and examination-style transfer. Sequence: learn → explore → predict → build/test → improve → apply/explain. Free build and challenge mode where meaningful; not every lab needs both. Feedback must explain reasoning, not merely award points.
+
+| Domain | Planned model/activity families (non-exhaustive; actual release inventory is ledger-driven) | Long-term unique activity target |
+| --- | --- | ---: |
+| Early childhood STEM | Block stacking, shapes/tangrams, patterns, colour, sorting, number grouping, balance, magnetism, floating/sinking, cause/effect, directional robot, creative construction | 40 |
+| Engineering & robotics | Construction, structural stability, bridges, gear ratios, levers/pulleys, vehicles, robot assembly, navigation, sensor logic, coding, traffic lights, automation, circuits, digital logic, energy, microcontrollers | 70 |
+| Mathematics | Number line, fractions, operations, algebra/equation balance, geometry, coordinate geometry/conics, trig/unit circle, functions, sequences, probability, statistics, derivatives/integration, vectors, matrices, complex plane, 3D geometry | 100 |
+| Physics | Kinematics/projectiles, forces/friction, energy, momentum, rotation, gravity, fluids, heat, gases, oscillation/waves, sound visualisation, charges/fields, circuits, magnetism, induction, optics, photoelectric model, semiconductors | 100 |
+| Chemistry | Atomic models/orbitals, periodic trends, bonding, molecule geometry, stoichiometry, mole concept, particle models, solutions/dilution, pH/indicators, equilibrium, kinetics, energetics, electrochemistry, organic structures/isomerism, mechanisms, selected virtual techniques | 70 |
+| Biology | Cells/organelles, mitosis/meiosis, anatomy, circulation, respiration, digestion, neurons, plant transport/photosynthesis, genetics, DNA/RNA/protein, biotechnology, ecology, evolution, classification, microscopy | 60 |
+| Scientific reasoning | Patterns, experiment variables, evidence, prediction, logic, algorithms, graphs, design constraints and argumentation | 30 |
+| English learning | Spelling, letter tiles, word families, syllables, compound words, affixes/roots, vocabulary/context, grammar sorting, sentence building, tense, punctuation, articles, prepositions, agreement, conjunctions, voice, reported speech, sequencing, paragraphs, comprehension | 100 |
+| Integrated projects | Design-test-improve challenges linking sciences, math, technology and engineering (bridges, vehicles, energy, irrigation, environmental systems) | 30 |
+| **Total** | Distinct, academically meaningful playable activities; planning target only | **600** |
+
+Do not promise all 600 before validated scope and academic capacity. Maintain one record per distinct learning objective/activity; reuse base engines. If targets change record rationale and revised denominator. Existing games and models not automatically counted as ILP-complete. Every exam programme maps to its currently supported subject pathway (JEE PCM, NEET PCB, TG/AP EAPCET relevant engineering/agriculture/pharmacy subjects as applicable); verify official current syllabus before publishing mapping. School STEM grades 6–10 already registered; ages 3–5 and grades 1–5/11–12 expansion requires new age/grade content validation. Do not imply physical robotics hardware is delivered.
+
+English: maintain Spelling Adventure and Spelling Puzzle Lab, expand selected sound-free games first. No speech/listening assessment via visual-only tasks. For phonemic awareness, oral fluency, pronunciation and public speaking, retain existing audio/teacher modes or offer supplementary non-audio preparation clearly described. Use multiple valid sentence answers when appropriate, curated language rules and context; avoid rote, arbitrary single-answer scoring. Audio-free acceptance includes no autoplay, no speech synthesis/microphone request and no hidden audio call.
+
+## 5. Execution ledger (single source of truth)
+
+All 29 increments are initially Planned except ILP00 Audit in progress (preliminary source review only). Dependencies below are minimum prerequisites; all relevant cross-cutting gates apply. Parallelise subject content after shared contract stabilises, not conflicting edits to same files. IDs are permanent. Split increments into ILPxxA/B/... when needed without redefining original acceptance.
+
+| ID | Depends on | Deliverable | Acceptance evidence | Status |
+| --- | --- | --- | --- | --- |
+| ILP00 | — | Exact-SHA inventory, baseline tests, gap/risk register; Academy & English | Two pinned inventories with route, model, game, data/access, dependency, deployment and CI baselines; missing evidence explicit | Audit in progress |
+| ILP01 | 00 | Architecture decisions, package/API boundaries, integration and rollback | Reviewed ADRs; dependency/license/CSP/SSR/bundle evaluation; no cross-app data coupling | Planned |
+| ILP02 | 01 | DOM/SVG/2D Canvas renderer shell, animation lifecycle | Resize/DPR/context/teardown/reduced-motion tests; SSR-safe HTML fallback | Planned |
+| ILP03 | 02 | Drag/drop/snap/connect/select/rotate | Touch, mouse, keyboard, cancel, focus, invalid-drop, zoom and responsive tests | Planned |
+| ILP04 | 01,02 | Model state, command history, seed, reset/undo/redo, serialization | Deterministic replay, state validation, version migration and resource-bound tests | Planned |
+| ILP05 | 02–04 | Activity registry, scaffolding, hints, scoring, challenge contract | Schema checks, learning feedback, accessible controls, content/review gating | Planned |
+| ILP06 | 05 | Block and shape construction, balance | Free build and constraint challenge; valid connections, reset and alternative controls; model assumptions | Planned |
+| ILP07 | 06 | Early STEM patterns, sorting, spatial play, magnets and number grouping | Age-band reviews and short guided real-world extensions; no timers required | Planned |
+| ILP08 | 05 | English adapters, spelling/word/sentence pilot | Version-pinned integration PR in English; canonical/guest/audio-free/access/regression tests; no deployment coupling | Planned |
+| ILP09 | 05 | Reconcile quadratic, projectile, dilution, existing school models | Old vs new golden outputs and UI/route regressions; preserve prior features | Planned |
+| ILP10 | 05,09 | Mathematics families | Unit and boundary tests, representative grade/exam challenge review | Planned |
+| ILP11 | 05,09 | Physics families | Units, invariants, expected trajectories/limits, misconceptions and assumptions | Planned |
+| ILP12 | 05,09 | Chemistry families | Conservation/valid rules, reviewed model limits, educational safety | Planned |
+| ILP13 | 05 | Biology families | Accurate labels, sequences, sources/assets, accessible representations | Planned |
+| ILP14 | 05 | Scientific reasoning/logic | Meaningful variable/evidence/transfer tasks with multiple valid strategies | Planned |
+| ILP15 | 10–14 | Exam and grade integration | Verified subject/chapter mappings; shared engines not duplicated; syllabus cycle evidence; no unsupported claims | Planned |
+| ILP16 | 05,11 | Mechanical engineering; gears/pulleys | Ratio, direction and conservation tests; justified simplified mechanics | Planned |
+| ILP17 | 06,11,16 | Structural engineering; bridge/load tests | Explicit idealised constraints, repeatable load/failure tests, no real-world certification | Planned |
+| ILP18 | 05,11 | Electronics; circuit builder and logic | Connectivity, open/closed circuit, invalid/short cases, ideal DC calculations and accessibility | Planned |
+| ILP19 | 03–05,16,18 | Visual coding, robot navigation then assembly/sensors | Restricted interpreter, bounded loops, stop/reset, sensor and collision tests, keyboard alternatives | Planned |
+| ILP20 | 02–05,12,16–19 | Selective 3D assembly/molecules/engineering | Lazy GPU loading, camera/touch, context loss, 2D fallback, resource and device tests | Planned |
+| ILP21 | 04,05 | Projects, local save/export/import/versioning; optional sync | Validated bounded import, schema migrations, storage isolation and delete; backend only after separate approval | Planned |
+| ILP22 | 05,15,21 | Progression, prerequisites and assessments | Stable activity IDs, transparent mastery criteria, no misleading learning inference | Planned |
+| ILP23 | 21,22 | Teacher assignment/review integration | Separate role/ownership design and emulator acceptance; no auth, attendance or billing regressions | Planned |
+| ILP24 | 05,06,08,09 | Discovery, SEO/AEO/GEO, internal links and publishing | Real playable content, canonical/render/sitemap/robots/404 checks; repeat per release | Planned |
+| ILP25 | 15–24 | Production hardening and final reconciliation | Full CI, exact candidate, accessibility/performance/security, rollback and post-deploy evidence | Planned |
+| ILP26 | 22,25 | Rule-based adaptive challenges | Explainable progression, tests for fairness and predictable behaviour; opt out | Planned |
+| ILP27 | 26 | Optional AI guided hints | Separate consent/privacy/safety/academic reliability and cost approval, deterministic fallback | Planned |
+| ILP28 | 25 | Continuous improvement | Approved minimal aggregate measurement, review cadence, prioritized issue/quality ledger | Planned |
+
+Dependency refinement: ILP24 and all cross-cutting quality gates start with first public candidate and recur for every release; ILP25 is final consolidation, not permission to defer security, accessibility or tests. ILP28 can run without AI; ILP26–27 are optional future scope, not launch blockers. Bridge/circuit/robot prototypes may be delivered as bounded pilot slices before full ILP17–19, but cannot count those full phases complete. Gear Explorer may similarly be a pilot of ILP16; molecule/cell pilots of ILP12–13. No production dependency on unapproved prototype code.
+
+### Release slices and priority
+
+- R00 Audit/architecture: ILP00–01, pinned inventories, decisions, ledger, no product changes.
+- R01a Foundation and representative pilot: ILP02–06, selected ILP09 model migration; Block Builder, Fraction Builder, Projectile Lab, basic visual Gear Explorer. Verify mobile and keyboard before public approval.
+- R01b Cross-subject pilot: ILP08 English Word/Sentence Builder or enhancement of existing game, ILP12 Molecule Builder pilot, ILP13 Cell Explorer pilot, ILP18 Circuit Builder pilot, ILP19 Robot Navigation pilot (simple commands, no arbitrary code). These are cross-section demonstrations; full phases stay open. Each independently reviewed and releasable. English PR separately approved. Do not block foundation on 3D or cloud.
+- R02 Academic expansion: ILP07,09–15 with subject-wise meaningful releases, curriculum/academic review.
+- R03 Engineering: ILP16–20 progressively; 2D before 3D, navigation before assembly, simple DC before complex electronics.
+- R04 Integrated platform: ILP21–25, projects and progression, teacher integrations only after privacy/auth approvals.
+- R05 Optional intelligent experiences: ILP26–28; separate business decision for AI.
+No promised calendar dates; size estimates only after ILP00 and actual implementation evidence.
+
+## 6. Definition of done, CI and release governance
+
+For each increment record exact scope and acceptance, affected files, related PR(s), tested SHA, workflow run links/results, browser/device evidence, academic review evidence (or unresolved), risk/rollback note, merged SHA, deployed target/version and live verification. Do not store tokens or children's data. Status taxonomy: Planned → Audit in progress / In progress → Implemented (PR exists) → Verified (all applicable required checks and reviews passed on exact candidate) → Merged → Deployed → Accepted (live verification recorded). Blocked is explicit with reason; deferred scope separate. Documentation acceptance does not equal implementation. Report counts separately by status and denominator; implementation percentage = increments at Implemented or later / 29, verified percentage = Verified or later / 29, release acceptance = Accepted / applicable launch scope. If optional scope removed, retain full-roadmap denominator and show launch denominator separately. Activities tracked by unique ID, not inflated route count.
+
+Minimum cross-cutting checks per increment:
+1. Academic correctness: independently review learning goal, examples, scientific formula/units/bounds, age suitability, misconceptions, answer equivalence, limitations and transfer. Faculty/curriculum owner sign-off before public claims; record reviewer/date/version and source edition, no student data.
+2. Unit/model: deterministic output, known analytic cases, boundaries, invalid inputs, numerical tolerance, invariants; property tests where useful. State reset/history and import/migration checks. Distinguish visual plausibility from correct physical model.
+3. Integration: routes, canonical metadata, navigation/header, browser hydration, no review-only routes or placeholders in index; existing model IDs, English games, guest mode and authenticated access preserved. Admissions build/route isolation regression. No unsolicited SDK, rules, leads or backend changes.
+4. Interaction: mouse/touch/keyboard, pointer cancel, pan/zoom, focus, reduced motion, resize/orientation, reset/stop, error paths, offline/disconnect fallback where local; no inaccessible drag-only tasks. WCAG 2.2 AA as design target; verify actual compliance instead of claiming by default. Test keyboard and screen-reader representation of object/state/results.
+5. Performance: measure before/after on representative low/mid Android, iOS/Safari, tablets and desktop Chrome/Firefox/Edge; target fluid interaction (aim 60fps desktop, usable 30fps low-end), bounded scene complexity, no growing memory or active offscreen loops, lazy chunks. Preserve existing public bundle gate (English max-gzip 150 script; confirm meaning and baseline); define Academy route budgets at ILP00, report p75 lab/device data and any approved exceptions. No heavyweight renderer on unrelated commercial landing pages.
+6. Security/privacy: strict CSP compatibility; no arbitrary execution, network from child code, unsafe HTML, unbounded input, child PII, public auth bypass. Review licensing/dependency audit, storage and data deletion; separate Firebase rules/identity change with emulators and approval. No personal input in URLs/analytics. Anonymous initial activity state local.
+7. Verification: run existing pinned Node/npm CI, typecheck, relevant model/unit tests, production builds, browser smoke and existing public/SEO/integrity release gates. EdTech package lists npm test, npm run typecheck, npm run build, npm run build:academy-public; exact full student release command and workflow must be reconciled with current repo, not guessed. English package lists npm run typecheck, npm test, npm run build, npm run seo:public-games-navigation, npm run bundle:public-check; use scoped browser and emulator suites as applicable. Install dependencies via lockfile only and use reviewed scripts. CI success on stale SHA does not count; synchronize without force pushing unrelated work.
+8. Deployment: preview/noindex until ready, review screenshots and interactive runs; use approved exact artifact/manifest/hash, target-specific hosting config and project; never broad Firebase deploy. Academy project tiny-steps-academy-7a886; English tinysteps-react-v1 only in separate English release; Admissions tiny-steps-admissions unchanged. Verify actual current runbook/config before release. Record pre-release rollback reference, owner approval, smoke and live canonical/404/sitemap/HTTPS/interaction checks, compare candidate; rollback if critical regression. No automatic deployment from a planning PR.
+
+## 7. Discovery and information architecture
+
+Proposed Academy hub /stem-labs/ with age and domain navigation, construction, robotics, electronics, math, physics, chemistry, biology, projects; exact paths to be determined by existing route contracts at ILP00/24. Reuse labs inside school lessons and programme workspaces (JEE/NEET/EAPCET), avoiding duplicate canonical URLs for identical resources. A public lab landing has a stable URL, meaningful server-rendered title/description/learning goal/age/instructions/concept/explanation/related resources, an actual working interaction, fallback text and truthful structured data. Canonical/indexing only for useful verified resources; draft labs stay non-indexed; query-only play modes canonical to existing landing. No auto-generated thin pages, fabricated ratings, unverified curriculum mapping or guaranteed AI citations. Existing English /free-english-games-for-kids and /free-spelling-game-for-kids routes (including play query contract) must retain canonical and discovery. Add new navigation only after verified route registry and actual content. Track Search Console/Bing indexation and organic queries separately from learning performance; AI visibility is not guaranteed.
+
+## 8. Risks, decisions and ownership
+
+| Risk | Mitigation / release decision |
+| --- | --- |
+| Scope creep / building 600 before validation | Representative pilots first; unique activity ledger; incremental releases |
+| Shared package breaks English prod | Pin versions, adapter contract tests, independent PRs/deployments, rollback |
+| Canvas inaccessible or slow | DOM/SVG when sufficient, alternative controls, lazy load, device budgets and fallback |
+| Physics/chemistry visually convincing but wrong | Pure models, invariants, assumptions and independent academic review |
+| 3D bundle, GPU or CSP problems | Dependency spikes, 2D fallback, no initial page cost |
+| Child code executes indefinitely | Restricted bounded interpreter, stop/reset and worker isolation if needed |
+| Child privacy and persistence | Local-first; no new collection by default; separate privacy/auth approval before cloud sync |
+| Content licenses or competitor copying | Original content, licensed assets and attribution inventory |
+| Preview indexing / search duplication | Existing allowlist and canonical guards, meaningful HTML, draft noindex |
+| Concurrent Academy/Admissions work | Dedicated branch, rebase/merge safely, no unrelated code, exact-SHA CI |
+| Misleading educational claims | No unsupported outcomes or alignment; age/content review; physical activity complement |
+| Repo visibility inconsistency | Owner verify actual visibility; only public-safe docs and assets committed |
+| Unsupported AI or analytics assumptions | Optional later phase, approval, bounded costs and privacy-by-design |
+
+Proposed ownership (roles, not assignment to specific people): product owner approves scope, launch and budget; technical owner approves architecture, security, performance and release; academic reviewer validates age/grade, content and model correctness; QA verifies browser/device and release evidence. Single reviewer may cover multiple roles but independent academic review required for scientific claims. No merge/deploy authorisation inferred from documentation request.
+
+## 9. Tracking protocol and initial checkpoint
+
+Update this file or linked child ledgers in the same PR as each increment. Use append-only evidence entries with date, ID, old/new status, candidate SHA, PR, checks, reviewer/limitations, remaining tasks and rollback. If evidence unavailable write Pending, not pass. Never overwrite original plan silently; increment version and add change log. Review dependency graph and backlog at each release. Reconcile existing work from both repositories before assigning completion. At each user status request report total 29, implementation/verified/merged/deployed/accepted separately, release slice, activity count verified vs proposed, blockers, next unblocked increments. Keep ongoing audit refinements independent.
+
+### Initial checkpoint (2026-12-02)
+- ILP00: preliminary source-level review recorded above; full pinned inventory/test execution still pending.
+- ILP01–28: planned. No new runtime implementation, tests, deployments, academic sign-off or activity completions claimed.
+- Implementation: 0/29; verified: 0/29; accepted: 0/29. Existing capabilities remain pre-existing, not scored.
+- Next: establish exact main SHAs and route/model/game inventory, run current baseline checks in both repos, capture production release provenance and accessibility/performance baselines; complete ILP00; then ILP01 architecture ADRs and R01a.
+- Decision: single documentation source of truth in EdTech repo; English remains separate. Targets, dependencies, package layout, technology candidates, release slices and acceptance metrics are proposals requiring validation.
+- Change log v1.0: consolidated previous STL and ILP proposals into ILP00–28, retained age 3–Grade 12 scope, integrated existing English games, corrected pilot dependencies, added security/privacy, curriculum, SEO, release and evidence gates. This plan is documentation-only.
