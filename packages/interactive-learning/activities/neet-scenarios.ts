@@ -1,3 +1,4 @@
+import {expansionChemistryScenarios} from './chemistry-expansion-scenarios.ts';
 import {expansionPhysicsScenarios} from './physics-expansion-scenarios.ts';
 import type {Question} from './exam-practice.ts';
 export type PhysiologyLab='circulation'|'respiration'|'digestion'|'excretion'|'neural-coordination';
@@ -27,7 +28,7 @@ export const biologyLabs=[
 type Item={focus:string;question:Question;hint:string};
 const q=(focus:string,question:string,options:string[],answer:number,explanation:string,hint:string):Item=>({focus,question:{question,options,answer,explanation},hint});
 export const neetScenarios={
- ...expansionPhysicsScenarios['NEET UG'],
+ ...expansionPhysicsScenarios['NEET UG'],...expansionChemistryScenarios['NEET UG'],
 'physics':q('Resolve velocity at the highest point of a projectile.','Ignoring air resistance, which component of projectile velocity is zero at maximum height?',['Horizontal','Vertical','Both'],1,'Vertical velocity becomes zero at the turning point; horizontal velocity stays constant.','Separate horizontal and vertical components.'),
 'chemistry':q('Conserve solute amount during dilution.','50 mL of 2 M solution is diluted to 200 mL. Final molarity?',['0.5 M','1 M','4 M'],0,'M₁V₁=M₂V₂ gives 2×50/200=0.5 M.','Use the initial and final volumes in the same units.'),
 'friction':q('Distinguish maximum static friction from actual static friction.','A block remains at rest under a 10 N horizontal force. Its static friction magnitude is:',['0 N','10 N','Always the maximum'],1,'Static friction balances the applied force until the limiting value is exceeded.','At rest the net horizontal force is zero.'),
