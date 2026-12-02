@@ -1,5 +1,5 @@
 // Non-deployable CF-R13 routing proposal. Production configuration is deliberately untouched.
-import {canonicalEnquiryEntries,coachingRedirects} from './canonical-enquiry-experience.mjs';
+import {canonicalEnquiryEntries,coachingRedirects,renderCanonicalEnquiry} from './canonical-enquiry-experience.mjs';
 import {enquiryEndpoint} from './online-enquiry-firebase-bootstrap.mjs';
 const endpoint=new URL(enquiryEndpoint),source=endpoint.pathname;
 const cspKey='content-security-policy';
@@ -84,4 +84,22 @@ export function compareFamilyIntakeInventory(normal,family,sdk){
  for(const p of allowed){if(!base.has(p)||!candidate.has(p)||base.get(p)===candidate.get(p))throw Error('Missing family entry change: '+p);}
  for(const p of ['sitemap.xml','robots.txt'])if(!base.has(p)||candidate.get(p)!==base.get(p))throw Error('Search inventory changed');
  return {canonicalDocuments:canonicalEnquiryEntries.length,canonicalPayloads:canonicalEnquiryEntries.length,sdkFiles:sdkFiles.size,unchangedPublicInventory:true,indexNowKeyRestored:!!key};
+}
+
+// CF-R28: overlay the identical tested enquiry dialog onto the full-learning
+// candidate without re-rendering any learning page, question section or router.
+export function overlayFamilyIntakeDialog(path,source,{payload=false}={}){
+ if(!canonicalEnquiryEntries.includes(path)||typeof source!=='string')throw Error('Canonical enquiry entry required');
+ const normal=renderCanonicalEnquiry(path),family=renderCanonicalEnquiry(path,{familyIntakeCandidate:true});
+ if(normal.band!==family.band||normal.dialog===family.dialog)throw Error('Unexpected enquiry renderer change');
+ const replace=html=>{
+  if(typeof html!=='string'||html.split(normal.dialog).length!==2||html.includes(family.dialog))throw Error('Exact single public dialog required: '+path);
+  return html.replace(normal.dialog,family.dialog);
+ };
+ if(!payload)return replace(source);
+ if(!source.startsWith('export default ')||!source.endsWith(';\n'))throw Error('Invalid shell payload');
+ const data=JSON.parse(source.slice('export default '.length,-2));
+ if(data.path!==path)throw Error('Shell payload route mismatch');
+ data.body=replace(data.body);
+ return 'export default '+JSON.stringify(data)+';\n';
 }

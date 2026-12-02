@@ -375,7 +375,7 @@ test('exact original enquiry request target enforced even while disabled; no COR
  assert.equal(verifies,0);assert.equal(writes,0);assert.equal((await call(createEnquiryHandler(),httpReq())).status,503);assert.equal((await call(enabled,httpReq({method:'OPTIONS'}))).status,204);assert.equal((await call(enabled,httpReq())).status,201);assert.equal(verifies,1);assert.equal(writes,1);
 });
 
-import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory,isFamilyProviderProbeDestination} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory,isFamilyProviderProbeDestination,overlayFamilyIntakeDialog} from '../packages/academy/site/online-enquiry-release-plan.mjs';
 test('family provider policy is explicit, candidate-only, and retains strict baseline controls',()=>{
  const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
  academy.hosting.public='site';academy.hosting.redirects=coachingRedirects.map(x=>({...x}));
@@ -429,3 +429,21 @@ test('owner activation preflight preserves disabled staging; denies stale, misma
 import {createHash} from 'node:crypto';
 
 // CF-R24: retain exact request-target regression coverage.
+
+// The full-learning overlay must not replace programme questions, assets or navigation.
+test('full-learning family dialog overlay preserves all non-enquiry HTML and payload fields',()=>{
+ for(const path of canonicalEnquiryPaths){
+  const normal=renderCanonicalEnquiry(path).dialog,family=renderCanonicalEnquiry(path,{familyIntakeCandidate:true}).dialog;
+  const before='<main>Learning content</main>'+normal+'<section data-priority-path="'+path+'">Questions</section>';
+  const expected=before.replace(normal,family);
+  assert.equal(overlayFamilyIntakeDialog(path,before),expected);
+  const data={path,body:before,styles:['/learning-lab/assets/programme-question-priorities.css'],scripts:['/assets/learning.js'],title:'Programme',schema:['{}']};
+  const source='export default '+JSON.stringify(data)+';\n';
+  assert.deepEqual(JSON.parse(overlayFamilyIntakeDialog(path,source,{payload:true}).slice('export default '.length,-2)),{...data,body:expected});
+  for(const invalid of ['missing',before+normal,expected])assert.throws(()=>overlayFamilyIntakeDialog(path,invalid));
+  assert.throws(()=>overlayFamilyIntakeDialog(path,'export default '+JSON.stringify({...data,path:'/wrong/'})+';\n',{payload:true}));
+ }
+ assert.throws(()=>overlayFamilyIntakeDialog('/learning-lab/','not an entry'));
+});
+
+import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
