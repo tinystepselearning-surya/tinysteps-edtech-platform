@@ -291,3 +291,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - 07A follow-up: 06C exact CI 3/3 verified; temporary hint-use history corrected and invalid numeric browser check added. Exact 07A CI pending.
 
 - Academic depth 07B: all 11 Mathematics labs now enhanced (ten new guides and three-question sequences), 16/52 enhanced labs and 311 eligible programme-question slots. Stacked on 07A while its final browser workflow runs; exact verification and academic approval pending. No deployment.
+
+- Academic depth 07C (2026-12-02): 13 new Physics investigations and two additional exercises per eligible pathway/lab pair. All 15 Physics and 11 Mathematics labs enhanced; 29/52 overall, 441 cumulative question slots (+130, 26 exercise families). Simulations unchanged; numerical checks and browser journeys added. Exact CI, academic review, syllabus mapping and device acceptance pending; no deployment.
