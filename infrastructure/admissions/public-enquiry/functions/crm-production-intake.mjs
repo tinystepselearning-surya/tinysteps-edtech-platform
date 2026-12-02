@@ -4,6 +4,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {validatePersistedCrmSource} from './crm-source.mjs';
 import {collection as sourceCollection} from './firestore-store.mjs';
+import {expiryMillis} from './lifecycle.mjs';
 export const bindingPath='config/admissions-crm-online-acquisition-v1';
 const bindingId=bindingPath.split('/')[1];
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
@@ -25,6 +26,7 @@ function approvedBinding(doc,principal,expectedRevision,registryCommit){
  return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision};
 }
 const inputKeys=['sourceRequestId','expectedBindingRevision'];
+const leadStatuses=['received','qualified','closed'];
 const sameScope=(r,s)=>r&&['tenantId','organisationId','channel','campusId','scopeKey'].every(k=>r[k]===s[k]);
 const sourceLink=(r,source)=>r?.sourceRequestId===source.requestId&&r.sourceReceipt===source.receipt&&r.sourceExpiresAt===source.expiresAt;
 const validDelivery=d=>exact(d,['version','tenantId','organisationId','channel','campusId','scopeKey','sourceRequestId','sourceReceipt','sourceExpiresAt','leadId','inquiryId','programmeId','interestTrack'])&&d.version===1&&uuid(d.leadId)&&uuid(d.inquiryId)&&d.leadId!==d.inquiryId;
@@ -46,8 +48,8 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   need(org?.organisationId===b.scope.organisationId&&org.tenantId===b.scope.tenantId&&org.status==='active');
   return b;
  }
- async function resolve(tx,token,input){
-  const read=readFrom(tx),b=await currentBinding(tx,token,input.expectedBindingRevision);
+ async function resolve(tx,token,input,binding=null){
+  const read=readFrom(tx),b=binding??await currentBinding(tx,token,input.expectedBindingRevision);
   const sourceRef=db.doc(sourceCollection+'/'+input.sourceRequestId),raw=(await tx.get(sourceRef)).data();
   const source=validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
   need(Object.hasOwn(b.programmes,source.programme));
@@ -69,7 +71,41 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source']};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads']};
+   },{readOnly:true});
+  },
+  // Production directory uses the same canonical candidates and authority as intake.
+  // No unscoped fallback, cross-scope aggregation or contact data. Composite index
+  // scopeKey/status/lastInquiryAt DESC remains subject to storage approval.
+  async listLeads(token,input){
+   guard(token);need(exact(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&leadStatuses.includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
+    need(Number.isSafeInteger(asOf)&&asOf>=0);
+    let query=db.collection('leads').where('scopeKey','==',b.scope.scopeKey).where('status','==',input.status).orderBy('lastInquiryAt','desc').orderBy('__name__','desc');
+    const validateRow=(row,id)=>need(sameScope(row,b.scope)&&row.leadId===id&&uuid(id)&&row.status===input.status&&Number.isFinite(expiryMillis(row.lastInquiryAt))&&rev(row.revision));
+    if(input.after!==null){
+     const cursor=await tx.get(db.doc('leads/'+input.after));validateRow(cursor.data(),input.after);
+     query=query.startAfter(cursor);
+    }
+    const page=await tx.get(query.limit(input.limit+1));
+    need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
+    const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
+    for(const doc of window){
+     const row=doc.data();validateRow(row,doc.id);
+     // TTL cleanup is eventual; expired rows must not be returned. A missing,
+     // revoked or altered source cannot authorize contact or lead visibility.
+     if(!Number.isFinite(expiryMillis(row.expiresAt))||expiryMillis(row.expiresAt)<=asOf){excluded++;continue;}
+     need(uuid(row.sourceRequestId));
+     const raw=(await tx.get(db.doc(sourceCollection+'/'+row.sourceRequestId))).data();
+     if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
+     const resolved=await resolve(tx,token,{sourceRequestId:row.sourceRequestId,expectedBindingRevision:b.revision},b);
+     need(resolved.existing?.leadId===doc.id&&resolved.existing.status===input.status&&resolved.existing.revision===row.revision&&row.inquiryCount===1&&expiryMillis(row.expiresAt)===Date.parse(resolved.source.expiresAt));
+     const first=expiryMillis(row.firstInquiryAt),last=expiryMillis(row.lastInquiryAt);
+     need(Number.isFinite(first)&&first<=last&&last<=asOf);
+     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,inquiryCount:row.inquiryCount,firstInquiryAt:new Date(first).toISOString(),lastInquiryAt:new Date(last).toISOString(),level:resolved.source.level,contactVerified:false,marketingAuthorized:false});
+    }
+    return {bindingRevision:b.revision,status:input.status,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
    },{readOnly:true});
   },
   async inspect(token,input){
