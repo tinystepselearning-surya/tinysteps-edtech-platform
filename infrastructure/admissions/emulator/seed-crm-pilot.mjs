@@ -27,6 +27,9 @@ export async function seedCrmPilot(env,{password}){
    const permission='application-'+s.channel+'-review',application=ref('reviewApplicationGrants',hash([a.personId,a.tenantId,s.organisationId,permission]));
    if((await tx.get(application)).exists)throw Error('Existing application grant conflict');
    entries.push([application,{kind:'application-review',permission,status:'active',actorPersonId:a.personId,tenantId:a.tenantId,organisationId:s.organisationId,staffGrantRevision:a.revision,guidanceGrantRevision:1,revision:1}]);
+   const eligibilityPermission='eligibility-'+s.channel+'-review',eligibility=ref('reviewApplicationGrants',hash([a.personId,a.tenantId,s.organisationId,eligibilityPermission]));
+   if((await tx.get(eligibility)).exists)throw Error('Existing eligibility grant conflict');
+   entries.push([eligibility,{kind:'eligibility-review',permission:eligibilityPermission,status:'active',actorPersonId:a.personId,tenantId:a.tenantId,organisationId:s.organisationId,staffGrantRevision:a.revision,applicationGrantRevision:1,revision:1}]);
    for(const [name,campusId] of s.channel==='physical'?[['Sample Counsellor Alpha',campuses[0].campusId],['Sample Counsellor Beta',campuses[1].campusId]]:[['Sample Counsellor Online',null]]){
     const counsellorId=randomUUID(),r=ref('reviewCrmCounsellorRoster',counsellorId);
     entries.push([r,{counsellorId,name,campusId,tenantId:a.tenantId,organisationId:s.organisationId,channel:s.channel,scopeKey:hash([a.tenantId,s.organisationId,s.channel]),status:'active',syntheticOnly:true,personId:null}]);
@@ -36,7 +39,7 @@ export async function seedCrmPilot(env,{password}){
   tx.create(marker,{tenantId:a.tenantId,staffGrantRevision:a.revision,schoolId:fixture.organisationId,companyId:a.organisationId});
  });
  const context=await svc.crmWorkspaceContext(fixture.idToken,{});
- if(context.scopes.length!==2||context.scopes.some(s=>['acquisitionRevision','caseRevision','pipelineRevision','guidanceRevision','applicationRevision'].some(k=>s[k]!==1)))throw Error('Fixture unavailable; no automatic regrant');
+ if(context.scopes.length!==2||context.scopes.some(s=>['acquisitionRevision','caseRevision','pipelineRevision','guidanceRevision','applicationRevision','eligibilityRevision'].some(k=>s[k]!==1)))throw Error('Fixture unavailable; no automatic regrant');
  return {...fixture,scopes:context.scopes};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

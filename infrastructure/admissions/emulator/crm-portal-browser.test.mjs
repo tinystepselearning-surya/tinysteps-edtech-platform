@@ -95,6 +95,13 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
   const app=(await svc.applicationDraftOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId})).draft;
   assert.equal(app.state,'draft-held');assert.equal(app.actualAdmission,false);assert.equal(app.seatReserved,false);assert.equal(app.currentEligibilityVerified,false);
+  await wait('eligibilityCap','Review');await choose('entryLevel','inter-first-year');await choose('previousBoard','sample-state-board');
+  await click('Record fictional information');await wait('history','information reviewed');
+  assert.equal(await p.getByRole('button',{name:'Record held eligibility review',exact:true}).count(),0);
+  await click('Require corrections');await wait('history','correction required');
+  for(const k of ['academic-record','identity-evidence','guardian-evidence'])await choose('doc-'+k,'sample-present');
+  await click('Record fictional information');await click('Record held eligibility review');await wait('history','eligibility held');await wait('history','Application revision history');
+  await choose('applicationWithdrawalReason','sample-withdrawn');await click('Withdraw held draft');await wait('history','withdrawn review');assert.equal(await p.getByRole('button',{name:'Withdraw held draft',exact:true}).count(),0);
   const applicationKey=createHash('sha256').update(JSON.stringify([fixture.actorPersonId,(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data().tenantId,physical.organisationId,'application-physical-review'])).digest('hex');
   await env.db.collection('reviewApplicationGrants').doc(applicationKey).update({status:'inactive',revision:2});
   assert.equal((await post('crm-application-detail',{...s,admissionCaseId:ac.admissionCaseId},fixture.idToken)).status,403);

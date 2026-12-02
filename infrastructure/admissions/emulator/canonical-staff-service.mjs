@@ -1584,7 +1584,12 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
      const permission='application-'+v.channel+'-review',p=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,v.organisationId,permission])));
      if(p?.kind==='application-review'&&p.permission===permission&&p.status==='active'&&p.actorPersonId===a.personId&&p.tenantId===a.tenantId&&p.organisationId===v.organisationId&&p.staffGrantRevision===a.revision&&p.guidanceGrantRevision===guidanceRevision&&revision(p.revision))applicationRevision=p.revision;
     }
-    scopes.push({organisationId:v.organisationId,channel:v.channel,name:org.name,acquisitionRevision:v.acquisition?.revision??null,caseRevision,pipelineRevision,guidanceRevision,applicationRevision});
+    let eligibilityRevision=null;
+    if(applicationRevision!==null){
+     const permission='eligibility-'+v.channel+'-review',g=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,v.organisationId,permission])));
+     if(g?.kind==='eligibility-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.organisationId===v.organisationId&&g.staffGrantRevision===a.revision&&g.applicationGrantRevision===applicationRevision&&revision(g.revision))eligibilityRevision=g.revision;
+    }
+    scopes.push({organisationId:v.organisationId,channel:v.channel,name:org.name,acquisitionRevision:v.acquisition?.revision??null,caseRevision,pipelineRevision,guidanceRevision,applicationRevision,eligibilityRevision});
    }
    return {scopes,truncated:rows.size>40||groups.size>10,productionAuthorized:false};
   },{readOnly:true});
