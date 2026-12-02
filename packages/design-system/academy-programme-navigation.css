@@ -395,3 +395,12 @@ html[data-academy-shell] .academy-family-phone{grid-column:1/-1}
 html[data-academy-shell] .academy-compact-form .academy-enquiry-after[hidden]{display:none!important}
 html[data-academy-shell] .academy-compact-form .academy-enquiry-after{display:block;margin-top:10px;padding:10px;text-align:center;font-size:.85rem;border:1px solid #c6d8e2;border-radius:10px}
 @media(max-width:360px){html[data-academy-shell] .academy-compact-form .academy-family-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Approved compact heading: brand and title share one row; the close control stays in flow. */
+html[data-academy-shell] .academy-enquiry-heading{display:flex;align-items:center;gap:10px;min-width:0;border:0;padding:0;background:transparent;position:static}
+html[data-academy-shell] .academy-enquiry-heading .academy-enquiry-brand{flex:0 1 auto;min-width:0;padding:0;gap:6px;line-height:1.2;font-size:.66rem;letter-spacing:.08em}
+html[data-academy-shell] .academy-enquiry-heading .academy-enquiry-mark{flex:none;width:26px;height:26px;font-size:1rem}
+html[data-academy-shell] .academy-enquiry-heading .academy-enquiry-brand>span:last-child{overflow-wrap:normal}
+html[data-academy-shell] .academy-enquiry-heading h2{flex:1 1 auto;min-width:0;margin:0;padding:0 0 0 10px;border-left:1px solid #d7e3ed;font-size:clamp(.92rem,2.8vw,1.16rem);line-height:1.2}
+html[data-academy-shell] .academy-enquiry-heading .academy-enquiry-close{position:static;flex:none;width:34px;height:34px}
+@media(max-width:390px){html[data-academy-shell] .academy-enquiry-heading{gap:6px}html[data-academy-shell] .academy-enquiry-heading h2{padding-left:6px}html[data-academy-shell] .academy-enquiry-heading .academy-enquiry-brand{font-size:.61rem;letter-spacing:.03em}}
