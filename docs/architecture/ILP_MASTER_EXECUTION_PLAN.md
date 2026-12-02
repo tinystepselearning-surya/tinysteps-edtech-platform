@@ -243,3 +243,5 @@ Update this file or linked child ledgers in the same PR as each increment. Use a
 - Exam-first 02C: compact viewport-fit workspace with dedicated lab browser, experiment/practice/precision views, previous/next navigation, portrait/landscape responsive scene and metrics. Added eight-size seven-lab browser layout assertions; exact CI and hands-on review pending. Very short/zoomed views use accessible internal scrolling; no deployment.
 
 - 02C follow-up: essential parameter values visible in experiment view; previous unified exam smoke selector narrowed to the actual 6 m result. Separate Block Builder row-feedback timeout remains open. Latest exact CI pending.
+
+- 02D owner screenshot review: fixed confirmed exam root content-box overflow, bounded practice panel and compacted construction workspace. Added viewport and row placement diagnostics; previous exact EDX passed, unified failed on documented overflow and separate row feedback, Admissions R06 missing. Latest CI pending; no deployment.

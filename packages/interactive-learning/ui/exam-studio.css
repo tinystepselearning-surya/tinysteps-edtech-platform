@@ -87,3 +87,19 @@
 /* Extremely short or enlarged-text layouts may scroll; do not clip content
    or make the accessible controls too small just to force one screen. */
 @media(max-height:300px){.exam-viewport{height:auto;min-height:100dvh;overflow:visible}.exam-viewport .exam-lab-content,.exam-viewport .exam-stage,.exam-viewport .exam-browser{overflow:visible}.exam-viewport .exam-stage svg{height:180px;min-height:180px}}
+
+/* Owner viewport review 02D: include padding in the viewport itself. */
+.exam-viewport{box-sizing:border-box;max-width:100%;min-width:0;min-height:0;margin:0}
+.exam-viewport .exam-header>div{min-width:0}
+.exam-viewport .exam-back{flex:none}
+.exam-viewport .exam-header h1{overflow-wrap:anywhere}
+.exam-viewport .exam-view-nav,.exam-viewport .exam-location{min-width:0}
+.exam-viewport .exam-grid{grid-template-rows:minmax(0,1fr)}
+.exam-viewport .exam-library button{overflow-wrap:anywhere}
+.exam-viewport .exam-predict{width:100%;max-width:820px;align-self:center;flex:0 1 auto;padding:clamp(14px,3vw,28px)}
+.exam-viewport .exam-predict .exam-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.exam-viewport .exam-predict .exam-options button{min-height:52px;overflow-wrap:anywhere}
+.exam-viewport .exam-predict .exam-primary{margin-top:6px}
+.exam-view-practice .exam-lab-content{justify-content:center;overflow:auto;padding:3px}
+@media(max-width:760px){.exam-view-practice .exam-lab-content{justify-content:flex-start}.exam-viewport .exam-predict .exam-options{grid-template-columns:1fr}}
+@media(max-height:540px){.exam-view-practice .exam-lab-content{justify-content:flex-start}}

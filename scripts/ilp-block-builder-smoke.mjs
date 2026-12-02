@@ -39,6 +39,8 @@ try{
     const press=async name=>{const b=button(name);await b.focus();await b.press('Enter');};
     const canvas=page.locator('canvas');
     await page.waitForFunction(()=>document.querySelector('canvas').width>300);
+    const fit=async()=>{const v=await page.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return {w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,vw:innerWidth,vh:innerHeight,canvas:{x:c.x,y:c.y,right:c.right,bottom:c.bottom,height:c.height}};});assert.ok(v.w<=v.vw+1&&v.h<=v.vh+1,JSON.stringify(v));assert.ok(v.canvas.x>=0&&v.canvas.y>=0&&v.canvas.right<=v.vw+1&&v.canvas.bottom<=v.vh+1&&v.canvas.height>=125,JSON.stringify(v));};
+    await fit();
     const cell=async(x,y)=>{await canvas.scrollIntoViewIfNeeded();const b=await canvas.boundingBox();const s=Math.min(b.width/10,b.height/7);return {x:b.x+(b.width-10*s)/2+x*s,y:b.y+(b.height-7*s)/2+y*s};};
     const tapCell=async(x,y)=>{const p=await cell(x,y);if(width===390)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);};
     await press('Need a hint?');await feedback.getByText('A beam covers two spaces. How many beams cover six spaces?',{exact:true}).waitFor();
@@ -87,7 +89,11 @@ try{
     };
     await press('Check my build');await feedback.getByText('Use exactly three small square blocks.',{exact:true}).waitFor();
     await press('Need a hint?');await feedback.getByText('Choose square blocks, not beams or plates.',{exact:true}).waitFor();
-    await place(0,0);await place(1,0);await place(3,0);
+    await place(0,0);await page.getByRole('heading',{name:'Blocks on the board (1)',exact:true}).waitFor();
+    await place(1,0);await page.getByRole('heading',{name:'Blocks on the board (2)',exact:true}).waitFor();
+    await place(3,0);await page.getByRole('heading',{name:'Blocks on the board (3)',exact:true}).waitFor();
+    const placed=await page.locator('.ilp-block-list button').allTextContents();
+    assert.deepEqual(placed.map(s=>s.match(/column (\d+), row (\d+)/)?.slice(1)),[['1','1'],['2','1'],['4','1']],JSON.stringify(placed));
     await press('Check my build');await feedback.getByText('Move the squares into the same row with no gaps.',{exact:true}).waitFor();
     await press('Move left');
     await feedback.getByText('You made a row of three touching squares with no gaps.',{exact:true}).waitFor();

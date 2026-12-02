@@ -61,7 +61,8 @@ try{
      }
      await page.setViewportSize({width,height});await selectLab(/Quadratic roots/);
     }else await fit();
-    await press('Practice');
+    const fitView=async()=>{const sizes=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,vw:innerWidth,vh:innerHeight}));assert.ok(sizes.w<=sizes.vw+1&&sizes.h<=sizes.vh+1,JSON.stringify(sizes));};
+    await press('Practice');await fitView();
     await page.getByRole('button',{name:'4',exact:true}).click();await press('Check prediction');
     await page.getByText(/Correct\. Equal roots require/).waitFor();
     // Exam selection changes real question content and resets selected answer.
@@ -73,7 +74,7 @@ try{
     await press('Mathematics');assert.equal(await page.getByRole('navigation',{name:'Concept laboratory'}).getByRole('button').count(),1);
     await press('All subjects');await press('Experiment');
     assert.equal(await page.locator('.exam-controls').isVisible(),false);
-    await precision();assert.equal(await page.locator('.exam-controls').isVisible(),true);await press('Experiment');
+    await precision();assert.equal(await page.locator('.exam-controls').isVisible(),true);await fitView();await browse();await fitView();await press('Experiment');
     const dragHandle=async(label,dx,dy)=>{
      const handle=page.locator('[data-handle="'+label+'"]');await handle.scrollIntoViewIfNeeded();
      const start=await handle.locator('circle').first().evaluate(el=>{const p=new DOMPoint(Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))).matrixTransform(el.ownerSVGElement.getScreenCTM());return {x:p.x,y:p.y};});
