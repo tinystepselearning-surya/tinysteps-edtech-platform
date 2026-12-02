@@ -1,5 +1,10 @@
 name: Admissions informational Hosting release verification (no deployment)
 on:
+  workflow_call:
+    outputs:
+      bundle_digest:
+        description: SHA-256 of the verified Hosting provenance descriptor
+        value: ${{ jobs.candidate.outputs.bundle_digest }}
   pull_request:
     paths:
       - 'apps/**'
@@ -15,23 +20,60 @@ on:
       - 'AGENTS.md'
       - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
       - '.github/workflows/**'
+      - '.github/ci/hosting-bundle*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   candidate:
+    outputs:
+      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-admissions-multibrand.mjs
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs --ga01-review-candidate
@@ -70,7 +112,7 @@ jobs:
           npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-ga01-admissions --config release-evidence/ga01-admissions-integrated-review/firebase.local-emulator.json "node scripts/ga01-admissions-integrated-browser.mjs"
       - name: Independent exact-head analytics release acceptance
         env:
-          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          GA01_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/ga01-release-acceptance.mjs admissions
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
@@ -91,3 +133,18 @@ jobs:
             release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
             release-evidence/admissions-hosting-release/r06-screenshots/
           if-no-files-found: error
+      - name: Prepare exact-source verified Hosting bundle
+        id: bundle
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node --test .github/ci/hosting-bundle.test.mjs
+          node .github/ci/hosting-bundle.mjs pack admissions release-evidence/admissions-hosting-release firebase.admissions-multibrand-public.json "$RUNNER_TEMP/ci-verified-admissions"
+      - name: Upload reusable Hosting bundle (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verified-admissions-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-verified-admissions/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

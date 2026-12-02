@@ -1,0 +1,72 @@
+name: CI development impact preview (advisory, no deployment)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact 40-character development commit to verify
+        required: true
+        type: string
+      expected_base:
+        description: Exact current main commit for impact comparison
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  impact-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+          CI_MANUAL_EXPECTED_BASE: ${{ github.event.inputs.expected_base }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          [[ "$CI_MANUAL_EXPECTED_BASE" =~ ^[a-f0-9]{40}$ ]]
+          git merge-base --is-ancestor "$CI_MANUAL_EXPECTED_BASE" "$CI_MANUAL_EXPECTED_HEAD"
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Validate CI control-plane helpers
+        run: node --test .github/ci/change-impact.test.mjs .github/ci/prepare-firestore-emulator.test.mjs .github/ci/routing-plan.test.mjs .github/ci/release-gate.test.mjs .github/ci/hosting-bundle.test.mjs .github/ci/concurrency-policy.test.mjs .github/ci/merge-gate.test.mjs
+      - name: Report exact-head impact without altering release checks
+        id: impact
+        shell: bash
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.inputs.expected_base }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          node .github/ci/routing-plan.mjs | tee "$RUNNER_TEMP/ci-impact.json"
+      - name: Install existing locked dependencies for fast enquiry checks
+        if: steps.impact.outputs.profile == 'enquiry-boundary'
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Run focused enquiry contract and boundary tests
+        if: steps.impact.outputs.profile == 'enquiry-boundary'
+        run: node --test tests/admissions-public-online-enquiry.test.mjs
+      - name: Run focused owner authorization and staff release-hold tests
+        if: steps.impact.outputs.profile == 'owner-session'
+        run: node --test tests/admissions-owner-session.test.mjs tests/admissions-staff-release-preparation.test.mjs
+      - name: Preserve impact evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-impact-preview
+          path: ${{ runner.temp }}/ci-impact.json
+          if-no-files-found: ignore

@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join,sep} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
+import {verifySourceReconciliation} from './academy-source-reconciliation.mjs';
 const root=process.cwd(),dest=resolve(process.argv[2]??'');
 assert.equal(process.argv.length,3,'Usage: node scripts/academy-materialized-release.mjs NEW_OUTPUT_DIRECTORY');
 assert.ok(dest!==root&&!dest.startsWith(root+sep)&&!existsSync(dest),'Use a new external output directory');
@@ -32,7 +33,12 @@ try{
  const r06Path='docs/architecture/evidence/EDX_ACADEMY_R06_SOURCE_SUCCESSOR.json';
  const successorPath=existsSync(r06Path)?r06Path:'docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json';
  const successor=existsSync(successorPath)?json(successorPath):null;
- assert.equal(main,successor?.baselineMain??manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
+ const reconciliationPath='docs/architecture/evidence/EDX_CI_ACADEMY_SOURCE_RECONCILIATION.json';
+ const reconciliation=existsSync(reconciliationPath)?json(reconciliationPath):null;
+ if(reconciliation){
+  report.ciSourceReconciliation=verifySourceReconciliation({git,successor,reconciliation,main,head});
+  save();
+ }else assert.equal(main,successor?.baselineMain??manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
  if(successor){
   assert.equal(successor.scope,successorPath===r06Path?'ACADEMY_R06_SOURCE_SUCCESSOR_NO_DEPLOYMENT':'ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT');
   assert.equal(successor.publicationAuthorized,false);assert.equal(successor.deployAuthorized,false);
@@ -41,8 +47,8 @@ try{
   assert.equal(git(['rev-parse',successor.baselineMain+'^{tree}']),successor.baselineTree);
   const changedBetween=(a,b)=>git(['diff','--name-only','--no-renames','-z',a,b]).split('\0').filter(Boolean).sort();
   assert.deepEqual(changedBetween(successor.priorAcceptedSource,successor.baselineMain),[...successor.priorAcceptedChanges].sort(),'Unexpected accepted baseline delta');
-  assert.deepEqual(changedBetween(successor.baselineMain,head),[...successor.allowedCandidateChanges].sort(),'Unexpected successor candidate delta');
-  report.successorSource={baselineMain:main,baselineTree:successor.baselineTree,priorAcceptedSource:successor.priorAcceptedSource,changedPaths:successor.allowedCandidateChanges};save();
+  if(!reconciliation)assert.deepEqual(changedBetween(successor.baselineMain,head),[...successor.allowedCandidateChanges].sort(),'Unexpected successor candidate delta');
+  report.successorSource={baselineMain:successor.baselineMain,baselineTree:successor.baselineTree,priorAcceptedSource:successor.priorAcceptedSource,changedPaths:changedBetween(successor.baselineMain,head)};save();
  }
  assert.equal(git(['rev-parse','HEAD']),head);
  // A materialized release is not a disposable historical merge. Verify the frozen
