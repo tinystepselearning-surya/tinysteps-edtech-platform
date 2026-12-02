@@ -184,3 +184,20 @@ test('owner diagnostic preflight refuses public IAM, mismatched service or enabl
  assertDiagnosticResult(200,{state:'verified',appCheckConsumed:true,firestore:{created:true,read:true,updated:true,ttlHours:1}});
  assert.throws(()=>assertDiagnosticResult(503,{}));
 });
+
+import {assertOwnerInvocationPolicy,assertDiagnosticTtl,assertDiagnosticAncestors} from '../scripts/run-admissions-private-enquiry-diagnostic.mjs';
+test('diagnostic requires nominated owner and rejects other direct invokers',()=>{
+ const owner='owner@example.com',binding={role:'roles/run.invoker',members:['user:'+owner]};
+ assert.doesNotThrow(()=>assertOwnerInvocationPolicy(owner,owner,{bindings:[binding]}));
+ for(const p of [{bindings:[]},{bindings:[{...binding,condition:{expression:'true'}}]},{bindings:[{...binding,members:[...binding.members,'group:other@example.com']}]},{bindings:[binding,{role:'roles/run.servicesInvoker',members:['allUsers']}]}])assert.throws(()=>assertOwnerInvocationPolicy(owner,owner,p));
+ assert.throws(()=>assertOwnerInvocationPolicy(owner,'different@example.com',{bindings:[binding]}));
+});
+test('diagnostic requires exact active TTL and readable ancestry',()=>{
+ const name='projects/'+enquiryWebConfig.projectId+'/databases/(default)/collectionGroups/publicEnquiryRateLimits/fields/expiresAt';
+ const field={name,ttlConfig:{state:'ACTIVE'}};
+ assert.doesNotThrow(()=>assertDiagnosticTtl([field]));
+ for(const data of [null,[],[field,field],[{...field,ttlConfig:{state:'CREATING'}}],[{...field,name:name+'Other'}],[{...field,ttlConfig:{state:'ACTIVE',expirationOffset:'3600s'}}]])assert.throws(()=>assertDiagnosticTtl(data));
+ const a=[{type:'project',id:'123'},{type:'folder',id:'456'},{type:'organization',id:'789'}];
+ assert.deepEqual(assertDiagnosticAncestors(a),a.slice(1));
+ for(const data of [null,[],a.slice(1),[...a,a[1]],[a[0],{type:'unknown',id:'123'}]])assert.throws(()=>assertDiagnosticAncestors(data));
+});

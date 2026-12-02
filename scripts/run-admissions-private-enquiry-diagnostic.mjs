@@ -34,6 +34,39 @@ export function assertDiagnosticDeployment(diag,intake,run,policies){
  assert.equal(new URL(run.status.url).origin,url.origin);
  return url.origin;
 }
+// Explicit owner and direct invoker binding; inherited permissions are reviewed separately.
+export function assertOwnerInvocationPolicy(owner,active,policy){
+ assert.match(owner,/^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,'Explicit owner email required');
+ assert.equal(active,owner,'Active gcloud account differs from nominated owner');
+ assert.ok(Array.isArray(policy?.bindings),'Direct invocation policy unavailable');
+ const bindings=policy.bindings.filter(b=>['roles/run.invoker','roles/run.servicesInvoker'].includes(b.role));
+ assert.ok(bindings.some(b=>!b.condition&&b.members?.includes('user:'+owner)),'Unconditional direct owner invocation grant missing');
+ for(const b of bindings){
+  assert.ok(Array.isArray(b.members)&&b.members.length>0,'Malformed invoker binding');
+  assert.ok(b.members.every(m=>m==='user:'+owner),'Unexpected direct invocation principal');
+ }
+}
+export function assertDiagnosticTtl(fields){
+ assert.ok(Array.isArray(fields),'Firestore TTL policy unavailable');
+ const name='projects/'+project+'/databases/(default)/collectionGroups/publicEnquiryRateLimits/fields/expiresAt';
+ const matches=fields.filter(f=>f.name===name);
+ assert.equal(matches.length,1,'Exact rate-limit expiration policy missing');
+ assert.equal(matches[0].ttlConfig?.state,'ACTIVE','Rate-limit TTL not active');
+ const offset=matches[0].ttlConfig.expirationOffset;
+ assert.ok(offset===undefined||offset==='0s','Unexpected TTL expiration offset');
+}
+// Require ancestry metadata and check public grants at every reachable ancestor.
+export function assertDiagnosticAncestors(ancestors){
+ assert.ok(Array.isArray(ancestors)&&ancestors.length>0,'Project ancestry unavailable');
+ assert.equal(ancestors[0]?.type,'project');
+ const seen=new Set();
+ for(const a of ancestors){
+  assert.ok(['project','folder','organization'].includes(a.type)&&typeof a.id==='string'&&/^[A-Za-z0-9-]+$/.test(a.id),'Invalid ancestor');
+  assert.ok(!seen.has(a.type+':'+a.id),'Duplicate ancestor');seen.add(a.type+':'+a.id);
+ }
+ assert.ok(ancestors.slice(1).every(a=>a.type!=='project'),'Unexpected project ancestor');
+ return ancestors.slice(1);
+}
 export function assertDiagnosticResult(status,body){
  assert.equal(status,200,'Live verification failed; check protected function configuration and runtime IAM');
  assert.equal(body?.state,'verified');assert.equal(body?.appCheckConsumed,true);
@@ -92,9 +125,20 @@ async function browserToken(){
   try{return await result;}finally{clearTimeout(timer);}
  }finally{await browser.close();}
 }
+let stage='argument validation';
+function enterStage(label){stage=label;console.log('Diagnostic stage: '+label);}
 async function main(){
  if(process.argv.length!==3||process.argv[2]!=='--run-live-diagnostic')throw Error('Explicit --run-live-diagnostic required; never run in CI');
  if(process.env.CI||process.env.GITHUB_ACTIONS||process.env.FIRESTORE_EMULATOR_HOST||process.env.FUNCTIONS_EMULATOR)throw Error('Owner workstation only');
+ const owner=process.env.ADMISSIONS_DIAGNOSTIC_OWNER_EMAIL??'';
+ const review=process.env.ADMISSIONS_DIAGNOSTIC_EFFECTIVE_IAM_REVIEWED;
+ assert.equal(review,'true','Effective IAM review acknowledgement required');
+ assert.match(owner,/^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,'Explicit owner email required');
+ enterStage('active account and function metadata');
+ const active=gcloud(['config','get-value','account','--quiet']);
+ assert.equal(active,owner);
+ const impersonation=gcloud(['config','get-value','auth/impersonate_service_account','--quiet']);
+ assert.ok(!impersonation||impersonation==='(unset)','Impersonation is not permitted');
  const args=['--gen2','--region='+region,'--project='+project];
  const diag=json(['functions','describe',diagnosticName,...args]);
  const intake=json(['functions','describe',publicName,...args]);
@@ -104,25 +148,37 @@ async function main(){
  const run=json(['run','services','describe',service,...runArgs]);
  const runIam=json(['run','services','get-iam-policy',service,...runArgs]);
  const projectIam=json(['projects','get-iam-policy',project]);
- const url=assertDiagnosticDeployment(diag,intake,run,[runIam,projectIam]);
+ enterStage('direct and inherited IAM policy checks');
+ assertOwnerInvocationPolicy(owner,active,runIam);
+ const ancestors=assertDiagnosticAncestors(json(['projects','get-ancestors',project]));
+ const inherited=ancestors.map(a=>json([a.type==='folder'?'resource-manager':'organizations',...(a.type==='folder'?['folders','get-iam-policy',a.id]:['get-iam-policy',a.id])]));
+ const url=assertDiagnosticDeployment(diag,intake,run,[runIam,projectIam,...inherited]);
+ enterStage('Firestore rate-limit TTL');
+ assertDiagnosticTtl(json(['firestore','fields','ttls','list','--collection-group=publicEnquiryRateLimits','--database=(default)','--project='+project]));
+ enterStage('anonymous invocation denial');
  const anonymous=await readResponse(url,{method:'GET'});
  assert.ok([401,403].includes(anonymous.status),'Unauthenticated invocation not denied by Cloud Run');
  assert.notEqual(anonymous.body?.error,'METHOD_DENIED');
- const identity=gcloud(['auth','print-identity-token','--quiet']);
+ enterStage('nominated owner invocation');
+ const identity=gcloud(['auth','print-identity-token','--account='+owner,'--quiet']);
  assert.ok(identity.split('.').length===3,'Google identity token unavailable');
  const authenticated=await readResponse(url,{method:'GET',identity});
  assert.equal(authenticated.status,405,'Owner invoker access not verified');assert.equal(authenticated.body?.error,'METHOD_DENIED');
+ enterStage('missing App Check denial');
  const missing=await readResponse(url,{identity});
  assert.equal(missing.status,403);assert.equal(missing.body?.error,'VERIFICATION_REQUIRED');
  console.log('Private IAM access and disabled public intake verified. Starting local browser token test.');
+ enterStage('local browser limited-use token');
  const token=await browserToken();
+ enterStage('production App Check and Firestore transaction');
  const first=await readResponse(url,{identity,token});
  assertDiagnosticResult(first.status,first.body);
+ enterStage('consumed token replay denial');
  const repeat=await readResponse(url,{identity,token});
  assert.equal(repeat.status,403,'Reused token was not rejected');assert.equal(repeat.body?.error,'VERIFICATION_REQUIRED');
- console.log(JSON.stringify({mode:'OWNER_RUN_LIVE_DIAGNOSTIC',project,region,privateInvokerVerified:true,registeredAppCheckConsumed:true,replayDenied:true,firestoreCreateReadUpdate:true,syntheticRecordTtlHours:1,publicIntakeEnabled:false,customerRecordsCreated:0},null,2));
+ console.log(JSON.stringify({mode:'OWNER_RUN_LIVE_DIAGNOSTIC',project,region,privateInvokerVerified:true,nominatedOwnerInvocationVerified:true,ancestorPublicBindingsChecked:true,effectiveIamReviewAcknowledged:true,rateLimitTtlActive:true,registeredAppCheckConsumed:true,replayDenied:true,firestoreCreateReadUpdate:true,syntheticRecordTtlHours:1,publicIntakeEnabled:false,customerRecordsCreated:0},null,2));
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  // Avoid printing response bodies, request headers, assertion operands or tokens on failure.
- main().catch(()=>{console.error('Diagnostic stopped. Check the last completed stage and cloud/browser configuration. No credentials or token values are printed.');process.exitCode=1;});
+ main().catch(()=>{console.error('Diagnostic stopped at stage: '+stage+'. Check cloud/browser configuration. No credentials or token values are printed.');process.exitCode=1;});
 }
