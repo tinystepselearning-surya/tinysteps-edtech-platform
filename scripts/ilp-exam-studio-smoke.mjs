@@ -221,7 +221,7 @@ try{
     await browse();await press('NEET UG');await press('Chemistry');await selectLab(/Acid-base titration/);await press('Practice');await press('Next question');await press('Next question');await practicePanel.getByText(/Single correct answer/).waitFor();await practicePanel.locator('.exam-options button').nth(1).click();await press('Check prediction');await practicePanel.getByText(/^Correct\./).waitFor();
     // 08A: programme-specific syllabus source, year and pending-state checks.
     await browse();await press('JEE Main');await press('Mathematics');await library.getByRole('button',{name:/Quadratic roots/}).click();await library.getByText('JEE Main 2027 topic link',{exact:true}).waitFor();
-    await press('JEE Advanced');await library.getByText('Syllabus mapping pending',{exact:true}).waitFor();
+    await press('JEE Advanced');await library.getByText('JEE Advanced 2026 topic link',{exact:true}).waitFor();await library.getByText(/PDF p\. 9/).waitFor();await press('AP EAPCET');await library.getByText('AP EAPCET 2026 topic link',{exact:true}).waitFor();await library.getByText(/PDF p\. 1/).waitFor();await press('TG EAPCET');await library.getByText('Syllabus mapping pending',{exact:true}).waitFor();
     await press('NEET UG');await press('Physics');await library.getByRole('button',{name:/Projectile motion/}).click();await library.getByText('NEET UG 2026 topic link',{exact:true}).waitFor();
     // 07E: every new Biology guide and both NEET single-correct exercises.
     await browse();await press('NEET UG');await press('Biology');
