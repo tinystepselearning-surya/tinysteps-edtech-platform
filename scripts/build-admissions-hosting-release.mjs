@@ -15,6 +15,7 @@ import {institutionalCopy,institutionalCopyAudit} from './admissions-institution
 import {redesignAchievements,achievementCss,excellenceCss} from './admissions-achievements-experience.mjs';
 import {redirects,migrateUrl,migrateFile,migrateArtifact,publicCopy,eapcetCss} from './admissions-sri-raama-public-migration.mjs';
 import {campusPublication,eligibleForHosting,expandCampusSitemap,campusPublicationEvidence,publicCampusAudit} from './admissions-campus-publication.mjs';
+import {publishCampusSearchPriorities} from './admissions-campus-search-priorities.mjs';
 import {publishDiscovery,discoveryRoutes} from './admissions-college-discovery.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
@@ -130,6 +131,7 @@ assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[JSON.parse(mig
 assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 const legacyPublicRoutes=audit.routes.map(r=>({path:migrateUrl(r.path),indexable:eligibleForHosting(r),hold:eligibleForHosting(r)?null:r.hold}));
 const discovery=publishDiscovery(out,legacyPublicRoutes,migrateUrl(expandCampusSitemap(sitemap)));
+const campusSearchRelease=publishCampusSearchPriorities(out,legacyPublicRoutes);
 writeFileSync(resolve(out,'sitemap.xml'),discovery.sitemap);
 writeFileSync(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya'));
@@ -146,7 +148,7 @@ const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).t
 const publicRoutes=[...legacyPublicRoutes,...discovery.routes];
 assert.equal(publicRoutes.filter(r=>r.indexable).length,25+discoveryRoutes.length);assert.equal(publicRoutes.filter(r=>!r.indexable).length,1);
 const campusReadiness=campusPublicationEvidence().map(r=>({...r,path:migrateUrl(r.path)}));
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,campusSearchRelease,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 34 public pages, 33 eligible, one held, existing admin files and rewrite preserved. No deployment.');
 
