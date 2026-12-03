@@ -20,7 +20,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   assert.equal((await post('crm-context',{},initial.idToken,'https://example.invalid')).status,403);
   const tooling=process.env.EDX_BROWSER_TOOL_DIR;assert.ok(tooling);
   const {chromium}=await import(pathToFileURL(resolve(tooling,'node_modules/playwright/index.mjs')).href);
-  browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'Asia/Kolkata'});
+  browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'UTC'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   const wait=async(id,part)=>{try{await p.waitForFunction(({id,part})=>document.querySelector('main').getAttribute('aria-busy')!=='true'&&document.getElementById(id)?.textContent.includes(part),{id,part});}catch(e){throw Error('Expected '+id+': '+part+'; status '+await p.locator('#status').textContent(),{cause:e});}};
@@ -33,7 +33,10 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   const fixture=await seedCrmPilot(env,{password}),physical=fixture.scopes.find(s=>s.channel==='physical'),online=fixture.scopes.find(s=>s.channel==='online'),s={organisationId:physical.organisationId,channel:'physical'};
   const cmd=extra=>({...s,version:1,requestId:randomUUID(),expectedGrantRevision:1,...extra});
   await p.locator('#refresh').click();await wait('guidanceCap','Review');await choose('scope',physical.organisationId+':physical');await wait('scopeNote','physical');
-  await nav('intake','Enquiry intake');
+  await nav('overview','Operations centre');await wait('opsMetrics','Awaiting qualification');assert.equal(await p.locator('#recordWorkspace').isVisible(),false);assert.equal(await p.locator('#opsCanvas').isVisible(),true);assert.equal(await p.locator('.ops-map .note').filter({hasText:'Illustrative movement only'}).count(),1);assert.equal(await p.locator('.ops-map .note').filter({hasText:'Animated roles represent workflow stations'}).count(),1);
+  await p.locator('#opsMotion').click();assert.equal(await p.locator('#opsMotion').getAttribute('aria-pressed'),'true');await p.locator('#opsMotion').click();
+  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.getElementById('opsMotion').disabled);await p.emulateMedia({reducedMotion:'no-preference'});
+  await nav('intake','Enquiry intake');assert.equal(await p.locator('#operationsCentre').isVisible(),false);
   // Simulate a committed request whose HTTP response is lost. Retry must reuse the frozen payload even after rebuilding the form.
   const family=await p.locator('#family').inputValue(),prospect=await p.locator('#prospect').inputValue();
   const lost=async route=>{const response=await route.fetch();assert.equal(response.status(),200);await route.abort();};
@@ -46,15 +49,61 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await click('Retry exact request');assert.equal(await p.locator('#family').inputValue(),family);assert.equal(await p.locator('#prospect').inputValue(),prospect);
   assert.equal((await svc.crmOverview(fixture.idToken,{...s,kind:'lead',leadId:null,limit:10,after:null})).records[0].inquiryCount,1);
   await choose('source','whatsapp');await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await p.getByRole('button',{name:'New prospect in this family',exact:true}).click();assert.equal(await p.getByRole('button',{name:/same synthetic prospect/}).count(),0);await fill('prospect',prospect);await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await click('Save fictional enquiry');
-  await nav('leads','Lead directory');await pick();await wait('history','whatsapp');await click('Ready for case review');await click('Open held admission case');
-  await nav('board','Admissions pipeline');await pick();await wait('board','unassigned');
+  await nav('leads','Lead directory');
+  await choose('leadState','review-closed');await wait('rows','No records');
+  await choose('leadState','received');await wait('rows','Lead');
+  assert.equal(await p.locator('#rows button').count(),1);
+  await choose('leadInterest','neet');await wait('rows','No records');
+  await choose('leadInterest','mpc');await wait('rows','Repeat enquiry');assert.equal(await p.locator('#rows button').count(),1);
+  await choose('leadInterest','');await wait('rows','Lead');
+  await choose('leadState','');await wait('rows','Lead');
+  // Stale queue row must not drive the selected record's actions or revision.
+  let detailReads=0;const observeDetail=route=>{detailReads++;return route.continue();};
+  await p.route('**/surya/api/crm-detail',observeDetail);
+  await pick();assert.equal(detailReads,1);await wait('history','whatsapp');
+  await p.unroute('**/surya/api/crm-detail',observeDetail);
+  await click('Ready for case review');
+  await choose('leadState','received');await wait('rows','No records');
+  await choose('leadState','review-ready');await wait('rows','Lead');await pick();
+  await click('Open held admission case');await choose('leadState','');await wait('rows','Lead');await pick();await wait('actions','Open existing case');assert.equal(await p.getByRole('button',{name:'Open held admission case',exact:true}).count(),0);
+// Existing-case navigation is read-only; assert the exact selected case and scoped point read.
+  const beforeNavigation=(await svc.crmOverview(fixture.idToken,{...s,kind:'case',leadId:null,limit:10,after:null})).records;
+  assert.equal(beforeNavigation.length,1);
+  const existingCase=beforeNavigation[0],navigationRequests=[];
+  const observeNavigation=req=>{if(req.method()==='POST'&&req.url().startsWith(origin+'/surya/api/'))navigationRequests.push({path:new URL(req.url()).pathname.split('/').pop(),body:req.postDataJSON()});};
+  p.on('request',observeNavigation);
+  try{
+   await p.getByRole('button',{name:'Open existing case',exact:true}).click();
+   await wait('heading','Admission cases');
+   await wait('selected','Case '+existingCase.admissionCaseId.slice(0,8));
+  }finally{p.off('request',observeNavigation);}
+  assert.deepEqual(navigationRequests.map(x=>x.path),['crm-context','crm-list','crm-detail']);
+  assert.deepEqual(navigationRequests[2].body,{...s,kind:'case',recordId:existingCase.admissionCaseId});
+  assert.equal(await p.locator('#selected').textContent(),'Case '+existingCase.admissionCaseId.slice(0,8));
+  assert.deepEqual((await svc.crmOverview(fixture.idToken,{...s,kind:'case',leadId:null,limit:10,after:null})).records,beforeNavigation);
+  await nav('board','Admissions pipeline');await wait('allocationSummary','Unassigned: 1');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
-  await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await click('Begin counselling');
+  await choose('counsellor',roster.counsellorId);await click('Assign counsellor');await wait('allocationSummary','Unassigned: 0');
+  await choose('boardCounsellor',roster.counsellorId);await wait('rows','Case');await pick();await click('Begin counselling');
+  await choose('boardCounsellor','');await wait('rows','Case');await pick();
+  // The browser is UTC, but the operator enters an IST wall-clock value.
+  assert.equal(await p.evaluate(()=>Intl.DateTimeFormat().resolvedOptions().timeZone),'UTC');
   const local=new Date(Date.now()+86400000+19800000).toISOString().slice(0,16);
+  const expectedDue=new Date(local+':00+05:30').toISOString();
+  const istLabel=iso=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso))+' IST';
   await choose('taskType','counselling-review');await fill('dueAt',local);await click('Schedule task');
   const ac=(await svc.crmBoardPage(fixture.idToken,{...s,limit:10,after:null})).records[0];
   const t=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'tasks',admissionCaseId:ac.admissionCaseId,limit:10,after:null})).records[0];
-  await choose('outcome-'+t.taskId,'sample-completed');await click('Complete review task');await click('Move to recommendation review');
+  assert.equal(t.dueAt,expectedDue);await wait('history',istLabel(expectedDue));
+  await nav('tasks','Counsellor & tasks');await wait('followupRows','counselling review');await wait('followupNote','1 tasks on this page');
+  await p.locator('#followupRows button').first().click();await wait('history','Task history');
+  const revisedLocal=new Date(Date.now()+2*86400000+19800000).toISOString().slice(0,16),revisedDue=new Date(revisedLocal+':00+05:30').toISOString();
+  await fill('due-'+t.taskId,revisedLocal);await click('Reschedule task');
+  const revisedTask=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'tasks',admissionCaseId:ac.admissionCaseId,limit:10,after:null})).records[0];
+  assert.equal(revisedTask.taskId,t.taskId);assert.equal(revisedTask.revision,t.revision+1);assert.equal(revisedTask.dueAt,revisedDue);await wait('history',istLabel(revisedDue));
+  await choose('outcome-'+t.taskId,'sample-completed');await click('Complete review task');await wait('followupRows','No tasks');
+  await choose('taskQueueState','completed');await wait('followupRows','Completed');await wait('followupNote','1 completed tasks');
+  await p.locator('#followupRows button').first().click();await wait('history','Task history');await click('Move to recommendation review');
   const pr=await svc.createAcademicDraft(fixture.idToken,cmd({kind:'programme',name:'Sample Programme CRM',programmeDraftId:null}));
   const co=await svc.createAcademicDraft(fixture.idToken,cmd({kind:'course',name:'Sample Course CRM',programmeDraftId:pr.draftId}));
   const plan=(kind,data)=>svc.createPlanningDraft(fixture.idToken,cmd({kind,data}));
@@ -67,15 +116,43 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await nav('guidance','Recommendations');await choose('offering',offering.draftId);await choose('intakeRef',intake.draftId);await choose('fee',fee.draftId);await fill('referenceDay','2027-02-01');await choose('reason','sample-interest-aligned');await click('Record recommendation');await wait('history','9,000');
   await nav('visits','Campus visits');await fill('visitDue',local);await click('Request review visit');
   const visit=(await svc.guidanceOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId,kind:'visits',limit:10,after:null})).records[0];
+  assert.equal(visit.dueAt,expectedDue);await wait('history',istLabel(expectedDue));
   await choose('visitOutcome-'+visit.visitId,'sample-completed');await click('Resolve review visit');
   await nav('readiness','Application readiness');for(const id of ['academicPathReviewed','feeTermsReviewed','informationRequirementsReviewed'])await p.locator('#'+id).check();await choose('disposition','sample-visit-completed');await click('Record held readiness');await wait('history','Held readiness');
+  await wait('applicationCap','Review');await click('Create held application draft');await wait('history','Held application draft');
+  assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
+  const app=(await svc.applicationDraftOverview(fixture.idToken,{...s,admissionCaseId:ac.admissionCaseId})).draft;
+  assert.equal(app.state,'draft-held');assert.equal(app.actualAdmission,false);assert.equal(app.seatReserved,false);assert.equal(app.currentEligibilityVerified,false);
+  await wait('eligibilityCap','Review');await choose('entryLevel','inter-first-year');await choose('previousBoard','sample-state-board');
+  await click('Record fictional information');await wait('history','information reviewed');
+  assert.equal(await p.getByRole('button',{name:'Record held eligibility review',exact:true}).count(),0);
+  await click('Require corrections');await wait('history','correction required');
+  for(const k of ['academic-record','identity-evidence','guardian-evidence'])await choose('doc-'+k,'sample-present');
+  await click('Record fictional information');await click('Record held eligibility review');await wait('history','eligibility held');await wait('history','Application revision history');
+  await choose('applicationWithdrawalReason','sample-withdrawn');await click('Withdraw held draft');await wait('history','withdrawn review');assert.equal(await p.getByRole('button',{name:'Withdraw held draft',exact:true}).count(),0);
+  const applicationKey=createHash('sha256').update(JSON.stringify([fixture.actorPersonId,(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data().tenantId,physical.organisationId,'application-physical-review'])).digest('hex');
+  await env.db.collection('reviewApplicationGrants').doc(applicationKey).update({status:'inactive',revision:2});
+  assert.equal((await post('crm-application-detail',{...s,admissionCaseId:ac.admissionCaseId},fixture.idToken)).status,403);
+  await p.locator('#refresh').click();await wait('applicationCap','Held');await pick();await wait('actions','Independent application permission held');assert.equal(await p.getByRole('button',{name:'Create held application draft',exact:true}).count(),0);
   for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [tab,title] of [['intake','Enquiry intake'],['leads','Lead directory'],['cases','Admission cases'],['board','Admissions pipeline'],['tasks','Counsellor & tasks'],['guidance','Recommendations'],['visits','Campus visits'],['readiness','Application readiness']]){await nav(tab,title);await pick();const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+tab+' '+width);}}
-  await choose('scope',online.organisationId+':online');await wait('rows','No records');await choose('scope',physical.organisationId+':physical');await wait('rows','Case');
+  await nav('overview','Operations centre');await wait('opsMetrics','Active cases');assert.match(await p.locator('#opsFreshness').innerText(),/1 leads/);
+  for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations centre overflow '+width);}
+  await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
+  await wait('opsActivity','Last recorded enquiry');await wait('opsSignals','Qualification backlog');await choose('opsActivityKind','tasks');await wait('opsActivity','Scheduled follow-ups');assert.equal(await p.getByText('Recorded enquiries',{exact:true}).count(),0);await choose('opsActivityKind','all');
+  await choose('opsCompareScope',online.organisationId+':online');await p.locator('#opsCompare').click();await wait('opsCompareNote','Separate bounded snapshots');assert.equal(await p.locator('#opsComparison .ops-compare-card').count(),2);assert.match(await p.locator('#opsComparison .ops-compare-card').nth(1).innerText(),/Loaded leads \/ cases \/ tasks: 0 \/ 0 \/ 0/);
+  await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');assert.equal(await p.locator('#opsComparison .ops-compare-card').count(),0);await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
+  await p.locator('#opsReportRun').click();await wait('opsReportNote','Report v1');assert.match(await p.locator('#opsReport').innerText(),/Traversal ended — completeness unverified/);assert.match(await p.locator('#opsReport').innerText(),/All recorded enquiries on loaded leads/);assert.equal(await p.locator('#opsReport .ops-report-section').count(),4);
+  await choose('scope',online.organisationId+':online');await wait('opsFreshness','0 leads');assert.equal(await p.locator('#opsReport .ops-report-section').count(),0);await choose('scope',physical.organisationId+':physical');await wait('opsFreshness','1 leads');
+  await nav('readiness','Application readiness');await wait('rows','Case');
   const a=(await env.db.collection(reviewCollections.grant).doc(reviewGrantKey((await env.auth.getUserByEmail(email)).uid)).get()).data(),key=createHash('sha256').update(JSON.stringify([a.personId,a.tenantId,physical.organisationId,'crm-guidance-physical-review'])).digest('hex');
   await env.db.collection('reviewCrmGrants').doc(key).update({status:'inactive',revision:2});
   assert.equal((await post('crm-guidance',{...s,admissionCaseId:ac.admissionCaseId,kind:'readiness',limit:10,after:null},fixture.idToken)).status,403);
   await p.locator('#refresh').click();await wait('guidanceCap','Held');await wait('rows','Permission held');assert.equal(await p.locator('#actions button').count(),0);
-  await nav('leads','Lead directory');await pick();await p.route('**/surya/api/crm-context',route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'Review context unavailable'})}));await p.locator('#refresh').click();await wait('status','Review context unavailable');assert.equal(await p.locator('#scope option').count(),0);assert.equal(await p.locator('#actions button').count(),0);assert.equal(await p.locator('#selected').textContent(),'No record selected');await wait('scopeNote','unavailable');
+  await nav('leads','Lead directory');await pick();
+  await p.route('**/surya/api/crm-detail',route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'Record unavailable'})}));
+  await p.locator('#rows button').first().click();await wait('status','Record unavailable');assert.equal(await p.locator('#scope option').count(),0);assert.equal(await p.locator('#actions button').count(),0);assert.equal(await p.locator('#selected').textContent(),'No record selected');
+  await p.unroute('**/surya/api/crm-detail');await p.locator('#refresh').click();await wait('status','Current review permissions refreshed');await choose('scope',physical.organisationId+':physical');await wait('scopeNote','physical');await pick();
+  await p.route('**/surya/api/crm-context',route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'Review context unavailable'})}));await p.locator('#refresh').click();await wait('status','Review context unavailable');assert.equal(await p.locator('#scope option').count(),0);assert.equal(await p.locator('#actions button').count(),0);assert.equal(await p.locator('#selected').textContent(),'No record selected');await wait('scopeNote','unavailable');
   for(const collection of ['leads','admissionCases','academicRecommendations','applications','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','notificationIntents','outboxEvents'])assert.equal((await env.db.collection(collection).get()).size,0);
   await p.locator('#logout').click();await p.locator('#login').waitFor({state:'visible'});assert.deepEqual(errors,[]);
  }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await env.close();}

@@ -7,6 +7,12 @@ on:
       - 'scripts/*admissions-multibrand*'
       - 'scripts/*admissions-enterprise-local*'
       - 'scripts/admissions-enterprise-crm-local.mjs'
+      - 'scripts/prepare-academy-family-intake-release.mjs'
+      - 'scripts/run-academy-family-intake-csp-probe.mjs'
+      - 'packages/academy/site/online-enquiry-release-plan.mjs'
+      - 'scripts/build-admissions-crm-production-runtime.mjs'
+      - 'tests/admissions-production-crm-*.test.mjs'
+      - 'tests/admissions-production-owner-authority.test.mjs'
       - 'scripts/admissions-public-intake-review*.mjs'
       - 'scripts/admissions-crm-operations-insights*.mjs'
       - 'scripts/admissions-enterprise-release-preflight*.mjs'
@@ -17,9 +23,6 @@ on:
       - 'packages/academy/site/online-enquiry-form.mjs'
       - 'packages/academy/site/online-enquiry-firebase-*.mjs'
       - 'scripts/build-academy-enquiry-browser-candidate.mjs'
-      - 'scripts/prepare-academy-family-intake-release.mjs'
-      - 'scripts/run-academy-family-intake-csp-probe.mjs'
-      - 'packages/academy/site/online-enquiry-release-plan.mjs'
       - 'scripts/build-academy-unified-public.mjs'
       - 'scripts/ga01-academy-isolation.mjs'
       - 'scripts/ga01-release-acceptance.mjs'
@@ -69,7 +72,7 @@ jobs:
           printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
       - uses: actions/checkout@v4
         with:
-          ref: 0aa806ba4ffd28df95cb23853d41e49ac6a3e34f
+          ref: 5f141d386d53a00cff892dc6b90177a748e6e3df
           path: admin
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -100,7 +103,8 @@ jobs:
         working-directory: public
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
-          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs scripts/admissions-crm-operations-insights.test.mjs tests/admissions-public-online-enquiry.test.mjs
+          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs scripts/admissions-crm-operations-insights.test.mjs tests/admissions-public-online-enquiry.test.mjs tests/admissions-production-owner-authority.test.mjs tests/admissions-production-crm-intake.test.mjs tests/admissions-production-crm-http.test.mjs
+          node scripts/build-admissions-crm-production-runtime.mjs
           node scripts/build-admissions-multibrand.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2 firebase@13.4.0
           node scripts/build-academy-enquiry-browser-candidate.mjs
@@ -152,6 +156,7 @@ jobs:
             public/release-evidence/admissions-multibrand/enterprise-security-acceptance.json
             public/release-evidence/admissions-multibrand/enterprise-release-preflight.json
             public/release-evidence/admissions-multibrand/crm-integration.json
+            public/release-evidence/admissions-crm-production/runtime-manifest.json
             public/release-evidence/admissions-multibrand/online-enquiry-emulator.json
             public/release-evidence/admissions-multibrand/online-enquiry-browser-candidate/
             public/release-evidence/academy-family-intake-candidate/manifest.json

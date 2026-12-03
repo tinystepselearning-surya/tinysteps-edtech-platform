@@ -56,7 +56,7 @@ test('P09B application information, eligibility review, refresh and retained evi
   const pg=await applicationGrant(physical);await applicationGrant(online);
   const rec=await svc.recordReviewRecommendation(token,p.op(5,p.selection)),ready=await svc.markReviewApplicationReadiness(token,p.op(6,{recommendationId:rec.recommendationId,visitDisposition:'sample-visit-not-required',checklist}));
   const created=await svc.createReviewApplicationDraft(token,p.op(7,{recommendationId:rec.recommendationId,readinessId:ready.readinessId}));
-  const op=(revision,action,data,workflowRevision=7)=>p.op(workflowRevision,{applicationDraftId:created.applicationDraftId,expectedDraftRevision:revision,action,data});
+  const op=(revision,action,data,workflowRevision=7,eligibilityRevision=1)=>p.op(workflowRevision,{applicationDraftId:created.applicationDraftId,expectedDraftRevision:revision,action,data,...(action==='review-eligibility'?{expectedEligibilityRevision:eligibilityRevision}:{})});
   const docs=['academic-record','identity-evidence','guardian-evidence'].map(kind=>({kind,scenario:'sample-present',reference:randomUUID()}));
   const info={entryLevel:'inter-first-year',previousBoard:'sample-state-board',completionYear:2027,documents:docs};
   await assert.rejects(()=>svc.reviseReviewApplication(token,op(1,'record-information',{...info,name:'not permitted'})),/unavailable/);
@@ -67,10 +67,15 @@ test('P09B application information, eligibility review, refresh and retained evi
   const permission='eligibility-physical-review',eg=db.collection('reviewApplicationGrants').doc(hash([a.personId,a.tenantId,physical.organisationId,permission]));
   await eg.create({kind:'eligibility-review',permission,status:'active',actorPersonId:a.personId,tenantId:a.tenantId,organisationId:physical.organisationId,staffGrantRevision:a.revision,applicationGrantRevision:1,revision:1});
   await assert.rejects(()=>svc.reviseReviewApplication(token,op(2,'review-eligibility',{decision:'sample-ready-for-decision'})),/unavailable/);
-  const correction=await svc.reviseReviewApplication(token,op(2,'review-eligibility',{decision:'sample-correction-required'}));assert.equal(correction.state,'correction-required');
+  const original=op(2,'review-eligibility',{decision:'sample-correction-required'});
+  const {expectedEligibilityRevision,...missingFence}=original;await assert.rejects(()=>svc.reviseReviewApplication(token,missingFence),/unavailable/);
+  await eg.update({status:'inactive',revision:2});await assert.rejects(()=>svc.reviseReviewApplication(token,original),/unavailable/);
+  await eg.update({status:'active',revision:3});await assert.rejects(()=>svc.reviseReviewApplication(token,original),/unavailable/);
+  const fresh={...original,requestId:randomUUID(),expectedEligibilityRevision:3},correction=await svc.reviseReviewApplication(token,fresh);assert.equal(correction.state,'correction-required');assert.deepEqual(await svc.reviseReviewApplication(token,fresh),correction);
+  await eg.update({revision:4});await assert.rejects(()=>svc.reviseReviewApplication(token,fresh),/unavailable/);await assert.rejects(()=>svc.reviseReviewApplication(token,{...fresh,expectedEligibilityRevision:4}),/unavailable/);
   await svc.reviseReviewApplication(token,op(3,'record-information',info));
   await assert.rejects(()=>svc.reviseReviewApplication(token,op(3,'record-information',info)),/unavailable/);
-  const held=await svc.reviseReviewApplication(token,op(4,'review-eligibility',{decision:'sample-ready-for-decision'}));assert.equal(held.state,'eligibility-held');
+  const held=await svc.reviseReviewApplication(token,op(4,'review-eligibility',{decision:'sample-ready-for-decision'},7,4));assert.equal(held.state,'eligibility-held');
   await assert.rejects(()=>svc.reviseReviewApplication(token,op(5,'record-information',info)),/unavailable/);
   await svc.reviewPlanningDraft(token,cmd(physical,{kind:'intake',draftId:p.i.draftId,expectedRevision:1,action:'revise-capacity',proposedCapacity:180}));
   await assert.rejects(()=>svc.reviseReviewApplication(token,op(5,'refresh-handover',{recommendationId:rec.recommendationId,readinessId:ready.readinessId})),/unavailable/);

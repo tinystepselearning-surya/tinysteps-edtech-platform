@@ -4,8 +4,9 @@ import {randomUUID,createHash} from 'node:crypto';
 import {openStaffEmulator} from './staff-service.mjs';
 import {createCanonicalStaffService,reviewCollections,reviewGrantKey} from './canonical-staff-service.mjs';
 import {seedAcademicPilot} from './seed-academic-pilot.mjs';
+import {createCanonicalPortalServer} from './canonical-portal-server.mjs';
 test('CRM foundation: distinct receipts, scoped leads, independent case authority and no student creation',async()=>{
- const env=openStaffEmulator(),{db,auth}=env;
+ const env=openStaffEmulator(),{db,auth}=env;let freshEnv,server;
  try{
   const fixture=await seedAcademicPilot(env,{password:randomUUID()}),svc=createCanonicalStaffService(env);
   const a=(await db.collection(reviewCollections.grant).doc(reviewGrantKey((await auth.getUserByEmail('sample-canonical-owner@example.invalid')).uid)).get()).data(),idToken=fixture.idToken;
@@ -61,14 +62,66 @@ test('CRM foundation: distinct receipts, scoped leads, independent case authorit
   const onlineLead=await svc.receiveReviewInquiry(idToken,receive(online,{submissionReference:initial.submissionReference}));
   assert.notEqual(onlineLead.leadId,first.leadId);
   assert.equal((await list(online,'lead')).records.length,1);
+  // A new SDK instance uses the same emulator database, not the first service's memory.
+  // Exercise the existing protected HTTP boundary and direct record lookup without a list scan.
+  freshEnv=openStaffEmulator();const fresh=createCanonicalStaffService(freshEnv);
+  server=createCanonicalPortalServer(fresh);
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4178,'127.0.0.1',resolve);});
+  const origin='http://127.0.0.1:4178';
+  const post=(path,input,token=idToken,requestOrigin=origin)=>fetch(origin+'/surya/api/'+path,{method:'POST',headers:{origin:requestOrigin,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input)});
+  const queue={...physical,kind:'lead',leadId:null,limit:1,after:null};
+  const filter=async(state,extra={})=>{const r=await post('crm-list',{...queue,leadState:state,...extra});assert.equal(r.status,200);return r.json();};
+  assert.deepEqual((await filter('review-ready')).records.map(x=>x.leadId),[first.leadId]);
+  assert.deepEqual((await filter('review-closed')).records.map(x=>x.leadId),[undecided.leadId]);
+  const extraLead=await svc.receiveReviewInquiry(idToken,receive(physical));
+  const received=await filter('received');assert.ok(received.nextCursor);
+  const next=await filter('received',{after:received.nextCursor});assert.equal(next.records.length,1);
+  assert.notEqual(received.records[0].leadId,next.records[0].leadId);assert.equal(next.nextCursor,null);
+  assert.ok([...received.records,...next.records].some(x=>x.leadId===extraLead.leadId));
+  for(const extra of [{leadState:'unknown'},{after:first.leadId},{after:onlineLead.leadId},{kind:'case'},{kind:'inquiry',leadId:first.leadId},{limit:11}])assert.equal((await post('crm-list',{...queue,leadState:'received',...extra})).status,403);
+  assert.equal((await post('crm-list',{...queue,leadState:'received'},null)).status,403);
+  const interest=async(extra)=>{const r=await post('crm-list',{...queue,...extra});assert.equal(r.status,200);return r.json();};
+  const readyMpc=await interest({leadState:'review-ready',leadInterest:'mpc'});
+  assert.deepEqual(readyMpc.records.map(x=>x.leadId),[first.leadId]);assert.equal(readyMpc.records[0].inquiryCount,2);
+  assert.deepEqual((await interest({leadInterest:'undecided'})).records.map(x=>x.leadId),[undecided.leadId]);
+  assert.deepEqual((await interest({leadState:'received',leadInterest:'undecided'})).records,[]);
+  const mpcFirst=await interest({leadState:'received',leadInterest:'mpc'});assert.ok(mpcFirst.nextCursor);
+  const mpcNext=await interest({leadState:'received',leadInterest:'mpc',after:mpcFirst.nextCursor});assert.equal(mpcNext.records.length,1);assert.equal(mpcNext.nextCursor,null);assert.notEqual(mpcFirst.records[0].leadId,mpcNext.records[0].leadId);
+  for(const extra of [{leadInterest:'unknown'},{leadInterest:null},{leadInterest:'mpc',after:undecided.leadId},{leadInterest:'mpc',after:onlineLead.leadId},{leadInterest:'mpc',kind:'case'},{leadInterest:'mpc',kind:'inquiry',leadId:first.leadId},{leadInterest:'mpc',leadState:'unknown'},{leadInterest:'mpc',unexpected:true}])assert.equal((await post('crm-list',{...queue,...extra})).status,403);
+  const leadInput={...physical,kind:'lead',recordId:first.leadId},caseInput={...physical,kind:'case',recordId:admission.admissionCaseId};
+  const replay=await post('crm-intake',initial); // HTTP crm-intake is v2 only; existing v1 remains service-only.
+  assert.equal(replay.status,403);
+  assert.deepEqual(await fresh.receiveReviewInquiry(idToken,initial),first);
+  assert.deepEqual(await (await post('crm-qualify',q)).json(),ready);
+  assert.deepEqual(await (await post('crm-case',command)).json(),admission);
+  for(const [input,expected] of [[leadInput,(await list(physical,'lead',null,10)).records.find(x=>x.leadId===first.leadId)],[caseInput,(await list(physical,'case')).records[0]]]){
+   const response=await post('crm-detail',input);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+   const detail=await response.json();assert.deepEqual(detail,{record:expected,grantRevision:1,productionAuthorized:false});
+   for(const key of ['familyKey','prospectKey','scopeKey','tenantId','phone','email'])assert.equal(Object.hasOwn(detail.record,key),false);
+   assert.equal((await post('crm-detail',input,null)).status,403);
+   assert.equal((await post('crm-detail',input,idToken,'https://example.invalid')).status,403);
+   assert.equal((await post('crm-detail',{...input,...online})).status,403);
+   assert.equal((await post('crm-detail',{...input,recordId:randomUUID()})).status,403);
+   assert.equal((await post('crm-detail',{...input,tenantId:a.tenantId})).status,403);
+  }
+  assert.equal((await post('crm-detail',{...leadInput,kind:'inquiry'})).status,403);
+  const relation={...leadInput,kind:'lead-case'},linked=await post('crm-detail',relation);assert.equal(linked.status,200);assert.equal((await linked.json()).record.admissionCaseId,admission.admissionCaseId);
+  const none=await post('crm-detail',{...relation,recordId:undecided.leadId});assert.equal(none.status,200);assert.equal((await none.json()).record,null);
+  assert.equal((await post('crm-detail',{...relation,...online})).status,403);
+  assert.equal((await db.collection('reviewCrmInquiries').where('leadId','==',first.leadId).get()).size,2);
+  assert.equal((await db.collection('reviewCrmCases').get()).size,1);
   await pg.update({status:'inactive',revision:2});
   await assert.rejects(()=>list(physical,'lead'),/unavailable/);await assert.rejects(()=>svc.receiveReviewInquiry(idToken,initial),/unavailable/);
   assert.equal((await list(physical,'case')).records.length,1);
+  assert.equal((await post('crm-detail',leadInput)).status,403);
+  assert.equal((await post('crm-detail',caseInput)).status,200);
   await caseGrant.update({status:'inactive',revision:2});await assert.rejects(()=>svc.openReviewAdmissionCase(idToken,command),/unavailable/);
+  assert.equal((await post('crm-detail',caseInput)).status,403);assert.equal((await post('crm-detail',relation)).status,403);
+  assert.equal((await post('crm-case',command)).status,403);
   assert.equal((await db.collection('people').get()).size,beforePeople);
   for(const collection of ['leads','admissionCases','personContacts','learnerProfiles','consentRecords','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','outboxEvents'])assert.equal((await db.collection(collection).get()).size,0);
   assert.equal((await db.collection('reviewCrmQualificationEvidence').get()).size,2);
   assert.equal((await db.collection('reviewCrmCases').get()).size,1);
   const audit=await db.collection('auditLogs').where('entityReference','==',admission.admissionCaseId).get();assert.equal(audit.size,1);
- }finally{await env.close();}
+ }finally{if(server?.listening)await new Promise(resolve=>server.close(resolve));if(freshEnv)await freshEnv.close();await env.close();}
 });

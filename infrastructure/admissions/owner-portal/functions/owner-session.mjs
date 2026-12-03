@@ -5,7 +5,10 @@ export const origin='https://admissions.tinystepslearning.com';
 export const project='tiny-steps-admissions';
 export const markerPath='config/admissions-owner-bootstrap-v1';
 const links={tenantId:'tenants',organisationId:'organisations',personId:'people',authIdentityId:'authIdentities',organisationMembershipId:'organisationMemberships',tenantMembershipId:'tenantMemberships',grantId:'admissionsAdministrationGrants'};
-export async function authorizeOwner({token,verify,readTransaction}){
+// Server-only verified owner identity boundary. The callback runs inside the same
+// read transaction as the authority checks. This does not grant CRM permissions.
+export async function withVerifiedOwnerRead({token,verify,readTransaction},use){
+ require(typeof use==='function');
  const t=await verify(token);
  require(t?.aud===project&&t.email_verified===true&&typeof t.uid==='string'&&t.uid.length>0&&t.firebase?.sign_in_provider==='password');
  return readTransaction(async read=>{
@@ -20,8 +23,12 @@ export async function authorizeOwner({token,verify,readTransaction}){
   require(mem.personId===v.personId&&mem.organisationId===v.organisationId&&mem.role==='member'&&mem.status==='active'&&mem.effectiveEndAt===null&&tm.personId===v.personId&&tm.tenantId===v.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null);
   require(g.kind==='owner'&&g.permission==='staff-administration'&&g.status==='active'&&g.personId===v.personId&&g.authIdentityId===v.authIdentityId&&g.tenantId===v.tenantId&&g.organisationId===v.organisationId&&Number.isSafeInteger(g.revision)&&g.revision>=1);
   require(typeof person.displayName==='string'&&person.displayName.length>0&&person.displayName.length<=100);
-  return {displayName:person.displayName,role:'Platform owner',capabilities:['owner-session'],staffManagementEnabled:false};
+  const principal=Object.freeze({personId:v.personId,authIdentityId:v.authIdentityId,tenantId:v.tenantId,organisationId:v.organisationId,grantId:v.grantId,grantRevision:g.revision,displayName:person.displayName});
+  return use(principal,read);
  });
+}
+export async function authorizeOwner(input){
+ return withVerifiedOwnerRead(input,principal=>({displayName:principal.displayName,role:'Platform owner',capabilities:['owner-session'],staffManagementEnabled:false}));
 }
 export async function handleOwnerSession(req,res,service){
  res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer'});

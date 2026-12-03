@@ -1,0 +1,149 @@
+// Production-only client. Only a tab-scoped, non-contact mutation recovery reference is stored. No tokens, analytics or contact caching.
+const buckets=['new','contacted','follow-up','interested','closed'];
+const labels={'new':'New','contacted':'Contacted','follow-up':'Follow-up','interested':'Interested','closed':'Closed','received':'Received','qualified':'Qualified','not-interested':'Not interested','not-proceeding':'Not proceeding','duplicate-enquiry':'Duplicate enquiry','other':'Other','qualification-closed':'Qualification closed','jee-main':'JEE Main','jee-advanced':'JEE Advanced','neet-ug':'NEET UG','tg-eapcet':'TG EAPCET','ap-eapcet':'AP EAPCET','school-stem':'School STEM'};
+const label=x=>labels[x]??x??'—';
+const dateKey=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+export function followUpBucket(iso,now=Date.now()){
+ if(!iso||!Number.isFinite(Date.parse(iso)))return null;
+ const due=Date.parse(iso);return due<now?'overdue':dateKey(due)===dateKey(now)?'today':'upcoming';
+}
+export function pageMetrics(rows,now=Date.now()){
+ const m=Object.fromEntries([...buckets,'overdue','today','upcoming'].map(x=>[x,0]));
+ for(const r of rows){if(!buckets.includes(r.workflow?.bucket))throw Error('Invalid lead');m[r.workflow.bucket]++;if(r.workflow.bucket==='follow-up'){const k=followUpBucket(r.workflow.nextFollowUpAt,now);if(k)m[k]++;}}
+ return m;
+}
+export function istToUtc(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))throw Error('Choose a valid IST time');
+ const d=new Date(value+':00.000Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,16)!==value)throw Error('Choose a valid IST time');
+ return new Date(value+':00+05:30').toISOString();
+}
+const journalKey='admissions-crm-pending-v1';
+const uuid=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v);
+export function recoveryReference(p){
+ if(!p||!['online','physical'].includes(p.channel))throw Error('Invalid recovery reference');
+ const d=p.data??{},base={expectedBindingRevision:d.expectedBindingRevision};
+ if(!Number.isSafeInteger(base.expectedBindingRevision)||base.expectedBindingRevision<1)throw Error('Invalid recovery revision');
+ if(p.op==='create-physical-lead'&&p.channel==='physical'&&uuid(d.requestId))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId}};
+ if(p.op==='deliver-online-source'&&p.channel==='online'&&uuid(d.sourceRequestId))return {channel:p.channel,op:p.op,data:{...base,sourceRequestId:d.sourceRequestId}};
+ if(p.op==='update-online-lead-workflow'&&uuid(d.requestId)&&uuid(d.leadId)&&Number.isSafeInteger(d.expectedWorkflowRevision)&&buckets.includes(d.bucket)&&(d.nextFollowUpAt===null||typeof d.nextFollowUpAt==='string')&&(d.closureReason===null||['not-interested','not-proceeding','duplicate-enquiry','other'].includes(d.closureReason)))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId,leadId:d.leadId,expectedWorkflowRevision:d.expectedWorkflowRevision,bucket:d.bucket,nextFollowUpAt:d.nextFollowUpAt,closureReason:d.closureReason}};
+ if(p.op==='qualify-online-lead'&&uuid(d.requestId)&&uuid(d.leadId)&&Number.isSafeInteger(d.expectedRevision)&&['qualified','closed'].includes(d.decision)&&['ready-for-counselling','not-proceeding','unsuitable-for-counselling'].includes(d.reason))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId,leadId:d.leadId,expectedRevision:d.expectedRevision,decision:d.decision,reason:d.reason}};
+ throw Error('Invalid recovery reference');
+}
+const localIst=iso=>new Date(Date.parse(iso)+19800000).toISOString().slice(0,16);
+const format=iso=>iso?new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(iso))+' IST':'—';
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id),root='/surya/api/crm-production/';
+let context=null,scopes=[],csrf=null,rows=[],selected=null,cursor=null,nextCursor=null,historyCursor=null,view='leads',busy=false,pending=null;
+let journalUnavailable=false;
+try{const saved=sessionStorage.getItem(journalKey);if(saved)pending=recoveryReference(JSON.parse(saved));}catch{journalUnavailable=true;}
+const msg=t=>{$('message').textContent=t;};
+function savePending(p){
+ const safe=recoveryReference(p);
+ // Do not send a write if the non-contact recovery reference cannot be stored.
+ try{sessionStorage.setItem(journalKey,JSON.stringify(safe));}catch{throw Error('Recovery storage unavailable. No update sent.');}
+ pending=p;
+}
+function clearPending(){sessionStorage.removeItem(journalKey);pending=null;}
+function resetPhysicalForm(){
+ const entry=$('physical-entry');if(entry.parentElement!==$('controls'))$('controls').insertBefore(entry,$('records'));
+ $('physical-form').reset();entry.hidden=context?.scope.channel!=='physical'||!context?.operations.includes('create-physical-lead');
+}
+function reenterPhysical(){
+ const entry=$('physical-entry');$('recovery').append(entry);entry.hidden=false;$('physical-form').reset();
+ msg('Original request not found. Re-enter the same details; the original request ID will be reused.');
+}
+const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;};
+const button=(parent,text,fn)=>{const b=el('button',text,parent);b.type='button';b.addEventListener('click',()=>run(fn));return b;};
+function clearDetail(){selected=null;historyCursor=null;$('detail').hidden=true;$('contact').replaceChildren();$('history').replaceChildren();$('history-next').hidden=true;$('update-form').reset();$('lead-title').textContent='Lead details';$('lead-summary').textContent='';}
+function clearSession(){if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
+async function api(op,data){
+ if(context?.scope.channel==='physical')op=op.replace('-online-','-physical-');
+ const headers={'Content-Type':'application/json'};if(csrf)headers['X-CRM-CSRF']=csrf;
+ const r=await fetch(root+op,{method:'POST',headers,body:JSON.stringify(data),credentials:'same-origin',cache:'no-store',redirect:'error'});
+ if(!r.ok){if(r.status===401){clearSession();throw Error('Session expired. Sign in again to recover the original request.');}const e=Error(r.status===503?'Operation unavailable or outcome unconfirmed.':'Access or record unavailable.');if(r.status===409){const body=await r.json().catch(()=>null);if(body?.error==='COMMAND_REJECTED'){e.code='COMMAND_REJECTED';e.message='Update rejected. Refresh the lead and check its current revision.';}}throw e;}
+ return r.json();
+}
+function acceptSession(data){if(!data?.context||!['online','physical'].includes(data.context.scope?.channel)||!Array.isArray(data.context.operations)||!/^[a-f0-9]{64}$/.test(data.csrf??''))throw Error('CRM session unavailable');scopes=data.context.availableScopes??[data.context];context=scopes.find(c=>c.scope.channel===pending?.channel)??scopes[0];csrf=data.csrf;$('scope-select').replaceChildren();for(const c of scopes){const o=el('option',c.scope.channel==='physical'?'Physical Sri Raama':'Online Academy',$('scope-select'));o.value=c.scope.channel;}$('scope-select').value=context.scope.channel;$('login').hidden=true;$('workspace').hidden=false;setScope();recovery();}
+const base=()=>({expectedBindingRevision:context.bindingRevision});
+function recovery(){ $('recovery').hidden=!pending&&!journalUnavailable;$('controls').disabled=busy||!!pending||journalUnavailable;$('retry').disabled=busy||journalUnavailable||!pending||context?.scope.channel!==pending.channel;$('reconcile').disabled=busy||journalUnavailable||!pending||context?.scope.channel!==pending.channel;$('logout').disabled=busy;$('scope-select').disabled=busy||!!pending||journalUnavailable;}
+async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=true;recovery();try{await fn();}catch(e){$('contact').replaceChildren();msg(e instanceof Error?e.message:'Operation unavailable.');}finally{busy=false;$('sign-in-button').disabled=false;recovery();}}
+function render(){
+ $('metrics').replaceChildren();$('records').replaceChildren();
+ if(view==='leads'){
+  const m=pageMetrics(rows);for(const [key,count] of Object.entries(m)){const box=el('div',null,$('metrics'),'metric');el('strong',String(count),box);el('span',label(key),box);}
+  const q=$('search').value.trim().toLowerCase(),bucket=$('bucket-filter').value,due=$('due-filter').value,now=Date.now();
+  const filtered=rows.filter(r=>(bucket==='all'||r.workflow.bucket===bucket)&&(due==='all'||(r.workflow.bucket==='follow-up'&&followUpBucket(r.workflow.nextFollowUpAt,now)===due))&&(!q||[r.leadId,r.interestTrack,label(r.interestTrack),r.level].some(x=>String(x??'').toLowerCase().includes(q))));
+  filtered.sort((a,b)=>{const ad=a.workflow.nextFollowUpAt?Date.parse(a.workflow.nextFollowUpAt):Infinity,bd=b.workflow.nextFollowUpAt?Date.parse(b.workflow.nextFollowUpAt):Infinity;return ad===bd?0:ad<bd?-1:1;});
+  for(const r of filtered){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.interestTrack)+' · '+r.level,info);el('p','Lead '+r.leadId.slice(0,8)+' · '+label(r.status),info);el('span',label(r.workflow.bucket),info,'tag');if(r.workflow.nextFollowUpAt)el('p',format(r.workflow.nextFollowUpAt)+' · '+label(followUpBucket(r.workflow.nextFollowUpAt)),info,followUpBucket(r.workflow.nextFollowUpAt)==='overdue'?'urgent':'');button(card,'Manage lead',()=>openLead(r.leadId));}
+  if(!filtered.length)el('p','No matching leads on this page.',$('records'));
+ }else{
+  for(const r of rows){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.programme)+' · '+r.level,info);el('p','Received '+format(r.receivedAt),info);button(card,'Import lead',()=>mutate('deliver-online-source',{...base(),sourceRequestId:r.sourceRequestId}));}
+  if(!rows.length)el('p','No eligible undelivered enquiries on this page.',$('records'));
+ }
+}
+async function loadPage(reset=true){
+ if(!context)return;clearDetail();if(reset)cursor=null;rows=[];nextCursor=null;$('next').hidden=true;$('records').replaceChildren();$('metrics').replaceChildren();$('page-info').textContent='Loading…';
+ const queue=view==='leads'&&$('due-filter').value!=='all'&&context.operations.includes(context.scope.channel==='physical'?'list-physical-follow-ups':'list-online-follow-ups'),op=queue?'list-online-follow-ups':view==='leads'?'list-online-leads':'list-online-inbox';
+ const data=await api(op,{...base(),limit:10,after:cursor,...(queue?{queue:$('due-filter').value}:view==='leads'?{status:$('qualification-filter').value}:{})});
+ if(!Array.isArray(data.records)||data.pageOnly!==true)throw Error('Invalid directory response');
+ rows=data.records;nextCursor=data.nextCursor;$('next').hidden=!nextCursor;$('page-info').textContent=rows.length+' visible source records · '+(data.excluded??0)+' excluded · page only';render();msg('Page refreshed.');
+}
+function toggleFields(){const b=$('new-bucket').value;$('due-label').hidden=b!=='follow-up';$('due').required=b==='follow-up';$('closure-label').hidden=b!=='closed';$('closure').required=b==='closed';}
+async function openLead(id){
+ clearDetail();const r=await api('get-online-lead',{...base(),leadId:id});if(r.leadId!==id||!buckets.includes(r.workflow?.bucket))throw Error('Lead unavailable');selected=r;
+ $('detail').hidden=false;$('lead-title').textContent=label(r.interestTrack)+' · '+r.leadId.slice(0,8);$('lead-summary').textContent=label(r.status)+' · '+label(r.workflow.bucket)+(r.workflow.nextFollowUpAt?' · '+format(r.workflow.nextFollowUpAt):'')+(r.workflow.closureReason?' · '+label(r.workflow.closureReason):'')+(r.campusPreference?' · Campus preference: '+r.campusPreference:'')+(r.captureMethod?' · '+r.captureMethod:'');
+ $('new-bucket').value=r.workflow.bucket;$('due').value=r.workflow.nextFollowUpAt?localIst(r.workflow.nextFollowUpAt):'';$('closure').value=r.workflow.closureReason??'';toggleFields();
+ $('update-form').hidden=r.workflow.bucket==='closed';$('contact-panel').hidden=r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'get-physical-lead-contact':'get-online-lead-contact');$('qualification-actions').hidden=r.status!=='received'||r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'qualify-physical-lead':'qualify-online-lead');
+ await loadHistory(null);$('detail').scrollIntoView({block:'nearest'});msg('Lead loaded.');
+}
+async function loadHistory(after){
+ if(!selected)return;const h=await api('list-online-lead-history',{...base(),leadId:selected.leadId,limit:10,after});
+ if(!after)$('history').replaceChildren();for(const e of h.records)el('p',format(e.occurredAt)+' · '+label(e.bucket)+(e.nextFollowUpAt?' · Follow-up '+format(e.nextFollowUpAt):'')+(e.closureReason?' · '+label(e.closureReason):''),$('history'));
+ if(!$('history').children.length)el('p','No workflow activity on this page.',$('history'));historyCursor=h.nextCursor;$('history-next').hidden=!historyCursor;
+}
+async function mutate(op,data){
+ if(pending||journalUnavailable)throw Error('Resolve the pending request first');savePending({channel:context.scope.channel,op,data});recovery();await retry();
+}
+async function retry(){
+ if(!pending)return;const p=pending;if(context?.scope.channel!==p.channel)throw Error('Original scope unavailable; no replacement update allowed.');
+ let result;
+ try{
+  if(p.op==='create-physical-lead'&&!Object.hasOwn(p.data,'adultName')){
+   const recovered=await api('inspect-physical-source',{expectedBindingRevision:p.data.expectedBindingRevision,sourceRequestId:p.data.requestId});
+   if(recovered.deliveryState==='not-found'){reenterPhysical();return;}
+   if(recovered.deliveryState!=='delivered'||!recovered.lead?.leadId)throw Error('Original request cannot be confirmed.');result=recovered.lead;
+  }else result=await api(p.op,p.data);
+ }catch(e){if(e.code==='COMMAND_REJECTED'&&p.op!=='create-physical-lead'){clearPending();recovery();await loadPage();msg('Update rejected before write. Review current status and try again.');return;}throw e;}
+ clearPending();resetPhysicalForm();recovery();msg('Update confirmed. Refreshing records…');
+ const id=p.data.leadId??result.leadId;view='leads';setTab();await loadPage();if(id)await openLead(id);msg('Update confirmed.');
+}
+function setScope(){const physical=context?.scope.channel==='physical';$('scope-note').textContent=physical?'Administrator-recorded physical enquiries.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical;$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view='leads';setTab();}
+function setTab(){const lead=view==='leads';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
+$('sign-in').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
+ try{const cfg=await fetch('/__/firebase/init.json',{cache:'no-store',redirect:'error'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
+ if(cfg.projectId!=='tiny-steps-admissions'||cfg.appId!=='1:528333125571:web:ab049091470bbdf383ef76'||typeof cfg.apiKey!=='string')throw Error('Configuration unavailable');
+ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value,returnSecureToken:true}),cache:'no-store',redirect:'error'});
+ if(!r.ok)throw Error('Sign-in unavailable');const token=(await r.json()).idToken;acceptSession(await api('login',{idToken:token}));$('sign-in').reset();await loadPage();
+ }finally{$('password').value='';}
+});});
+$('logout').addEventListener('click',()=>run(async()=>{try{await api('logout',{});msg('Signed out.');}catch{msg('Server sign-out could not be confirmed.');}finally{clearSession();}}));
+$('scope-select').addEventListener('change',()=>run(async()=>{if(pending)throw Error('Resolve the pending request first');const next=scopes.find(c=>c.scope.channel===$('scope-select').value);if(!next)throw Error('Scope unavailable');context=next;clearDetail();$('due-filter').value='all';$('qualification-filter').value='all';$('bucket-filter').value='all';$('search').value='';setScope();await loadPage();}));
+$('physical-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(context?.scope.channel!=='physical'||!context.operations.includes('create-physical-lead'))throw Error('Scope unavailable');const recovering=pending?.op==='create-physical-lead'&&pending.channel==='physical'&&!Object.hasOwn(pending.data,'adultName');if(pending&&!recovering)throw Error('Resolve the pending request first');const data={...(recovering?{expectedBindingRevision:pending.data.expectedBindingRevision}:base()),requestId:recovering?pending.data.requestId:crypto.randomUUID(),programme:$('physical-programme').value,adultName:$('physical-adult').value,studentName:$('physical-student').value,mobile:$('physical-mobile').value,level:$('physical-level').value,campusPreference:$('physical-campus').value||null,captureMethod:$('physical-method').value,callbackRequested:$('physical-consent').checked};$('physical-form').reset();if(recovering){savePending({channel:'physical',op:'create-physical-lead',data});resetPhysicalForm();await retry();}else await mutate('create-physical-lead',data);});});
+$('leads-tab').addEventListener('click',()=>run(async()=>{view='leads';setTab();await loadPage();}));
+$('inbox-tab').addEventListener('click',()=>run(async()=>{view='inbox';setTab();await loadPage();}));
+$('refresh').addEventListener('click',()=>run(()=>loadPage()));
+$('next').addEventListener('click',()=>run(async()=>{cursor=nextCursor;await loadPage(false);}));
+for(const id of ['search','bucket-filter'])$(id).addEventListener(id==='search'?'input':'change',render);
+$('due-filter').addEventListener('change',()=>run(async()=>{if($('due-filter').value!=='all')$('bucket-filter').value='all';await loadPage();}));
+$('qualification-filter').addEventListener('change',()=>run(async()=>{$('due-filter').value='all';await loadPage();}));
+$('dismiss').addEventListener('click',clearDetail);
+$('new-bucket').addEventListener('change',toggleFields);
+$('history-next').addEventListener('click',()=>run(()=>loadHistory(historyCursor)));
+$('reveal-contact').addEventListener('click',()=>run(async()=>{if(!selected)return;const c=await api('get-online-lead-contact',{...base(),leadId:selected.leadId});$('contact').replaceChildren();el('p','Parent: '+c.adultName,$('contact'));el('p','Student: '+c.studentName,$('contact'));el('p','Callback number: '+c.mobile,$('contact'));el('p','Callback requested; contact not independently verified.',$('contact'));}));
+$('update-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(!selected)return;const bucket=$('new-bucket').value;await mutate('update-online-lead-workflow',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedWorkflowRevision:selected.workflow.revision,bucket,nextFollowUpAt:bucket==='follow-up'?istToUtc($('due').value):null,closureReason:bucket==='closed'?$('closure').value:null});});});
+for(const [id,decision,reason] of [['qualify','qualified','ready-for-counselling'],['close-qualification','closed','not-proceeding']])$(id).addEventListener('click',()=>run(async()=>{if(selected)await mutate('qualify-online-lead',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedRevision:selected.revision,decision,reason});}));
+$('retry').addEventListener('click',()=>run(retry));
+$('reconcile').addEventListener('click',()=>run(async()=>{if(!pending)return;const p=pending;if(p.op==='create-physical-lead'){pending=recoveryReference(p);await retry();return;}const id=p.data.leadId;if(id){await openLead(id);msg('Current state loaded. Exact retry remains available; no replacement mutation submitted.');}else{const v=await api('inspect-online-source',{...base(),sourceRequestId:p.data.sourceRequestId??p.data.requestId});msg(v.deliveryState==='delivered'?'Source already delivered. Retry to recover the result.':'Source still pending. Retry the same request.');}}));
+window.addEventListener('pagehide',()=>{$('contact').replaceChildren();$('physical-form').reset();if(pending)pending=recoveryReference(pending);});
+run(async()=>{try{acceptSession(await api('session',{}));await loadPage();if(journalUnavailable)msg('Recovery storage unavailable. Updates are blocked.');else if(pending)msg('An earlier update needs recovery. Retry the original request.');}catch{if(!context)msg('Sign in to manage enquiries.');else msg('Directory unavailable. Refresh to retry.');}});
+}
