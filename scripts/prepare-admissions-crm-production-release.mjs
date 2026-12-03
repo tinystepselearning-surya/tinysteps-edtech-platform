@@ -58,3 +58,43 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  write(resolve(out,'firebase-config-proposal.json'),config);
 write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
 console.log('Production-target CRM Hosting and Functions candidate assembled; public search bytes preserved. No deployment or live authority.');
+
+ // Hosting-only dashboard review, derived from the exact production UI.
+ // No deployed CRM function, credentials, fixture contact data or live data access.
+ const reviewDir=resolve(out,'review'),reviewSite=resolve(reviewDir,'site');
+ rmSync(reviewDir,{recursive:true,force:true});mkdirSync(reviewDir,{recursive:true});cpSync(site,reviewSite,{recursive:true});
+ const reviewJs=resolve(reviewSite,'surya/crm/crm.js');
+ let js=readFileSync(reviewJs,'utf8');
+ const replace=(a,b)=>{assert.equal(js.split(a).length,2,'Review transform anchor changed: '+a.slice(0,80));js=js.replace(a,b);};
+ const apiStart=js.indexOf('async function api(op,data){'),apiEnd=js.indexOf('function acceptSession(data)',apiStart);
+ assert.ok(apiStart>=0&&apiEnd>apiStart);
+ js=js.slice(0,apiStart)+`const reviewApi=createReviewApi();
+ async function api(op,data){return reviewApi(op,data,context?.scope.channel??'online');}
+ `+js.slice(apiEnd);
+ replace("try{const saved=sessionStorage.getItem(journalKey);if(saved)pending=recoveryReference(JSON.parse(saved));}catch{journalUnavailable=true;}","// Review never loads a production mutation journal.");
+ replace("if(pending||journalUnavailable)throw Error('Resolve the pending request first');savePending({channel:context.scope.channel,op,data});recovery();await retry();","throw Error('Review mode: no customer-data operation is available.');");
+ replace("b.type='button';b.addEventListener","b.type='button';if(text==='Import lead')b.disabled=true;b.addEventListener");
+ replace("$('update-form').hidden=r.workflow.bucket==='closed';","$('update-form').hidden=r.workflow.bucket==='closed';$('save').disabled=true;");
+ replace("$('physical-form').reset();view='leads';setTab();","$('physical-form').reset();for(const e of $('physical-form').elements)e.disabled=true;view='leads';setTab();");
+ replace("msg('Page refreshed.');","msg('Illustrative records only · live CRM operations disabled.');");
+ replace("msg('Sign in to manage enquiries.');","msg('Sign in to review the dashboard.');");
+ const adapter=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/review-adapter.js'),'utf8');
+ writeFileSync(reviewJs,adapter+'\n'+js);
+ execFileSync(process.execPath,['--check',reviewJs],{stdio:'inherit'});
+ const reviewHtml=resolve(reviewSite,'surya/crm/index.html');
+ let html=readFileSync(reviewHtml,'utf8');
+ const banner='<p>Administrator workspace</p>';
+ assert.equal(html.split(banner).length,2);
+ html=html.replace(banner,'<p>Administrator workspace · read-only review</p><p role="note"><strong>Review mode:</strong> illustrative records only. No customer records, submissions or workflow changes.</p>');
+ html=html.replace('<p>Use your existing Admissions account.</p>','<p>Use your existing Admissions account to review the interface. Live CRM operations are disabled.</p>');
+ writeFileSync(reviewHtml,html);
+ const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
+ const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
+ for(const f of files)if(!['surya/crm/index.html','surya/crm/crm.js'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);
+ const reviewManifest={...manifest,mode:'ADMIN_CRM_READ_ONLY_REVIEW',existingRewrite:reviewConfig.hosting.rewrites,files:reviewFiles,customerDataEnabled:false,productionAuthorized:false,deployAuthorized:false};
+ const reviewSearch=validateArtifact('admissions',reviewSite,reviewManifest,reviewConfig);
+ assert.deepEqual(reviewSearch.urls,previous.urls);assert.equal(reviewSearch.sitemapHash,previous.sitemapHash);assert.equal(reviewSearch.robotsHash,previous.robotsHash);
+ write(resolve(reviewDir,'firebase.json'),reviewConfig);
+ write(resolve(reviewDir,'manifest.json'),reviewManifest);
+ write(resolve(reviewDir,'search-report.json'),reviewSearch);
+ console.log('CRM visual review Hosting candidate prepared; existing public enquiry rewrite retained; no CRM network operations.');
