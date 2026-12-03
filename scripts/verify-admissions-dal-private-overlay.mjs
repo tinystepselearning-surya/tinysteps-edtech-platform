@@ -24,6 +24,7 @@ const h=Object.fromEntries(report.headers.map(x=>[x.key,x.value]));
 assert.equal(h['Cache-Control'],'no-store');assert.match(h['X-Robots-Tag'],/noindex/);assert.equal(h['Referrer-Policy'],'no-referrer');assert.match(h['Content-Security-Policy'],/frame-ancestors 'none'/);assert.deepEqual(report.headers,config.hosting.headers.find(x=>x.source==='/surya/**').headers);
 const assets=new Map(report.files.map(f=>['/'+f.path.replace(/index\.html$/,''),f.path]));let externalRequests=0,unexpectedRequests=0;
 const server=createServer((req,res)=>{
+ if(req.method==='GET'&&req.url==='/favicon.ico'){res.writeHead(204,h);res.end();return;}
  if(req.method!=='GET'||!assets.has(req.url)){unexpectedRequests++;res.writeHead(404,h);res.end();return;}
  const path=assets.get(req.url);res.writeHead(200,{...h,'Content-Type':path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'});res.end(readFileSync(join(overlay,path)));
 });

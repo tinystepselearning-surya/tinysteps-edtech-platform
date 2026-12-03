@@ -41,5 +41,5 @@ export function auditAcademicResources({manifest,expectedHead,readArtifact}){
   }
  }
  assert.deepEqual([...programmes].sort(),['ap-eapcet','jee-advanced','jee-main','neet','school-stem','tg-eapcet']);
- return {mode:'DAL_R10C_CANDIDATE_LINK_ACCEPTANCE_ONLY',sourceHead:expectedHead,articles:drafts.length,mappings:rows.length,distinctCanonicalTargets:checkedPaths.size,programmeCount:programmes.size,programmes:[...programmes].sort(),actualLiveReachabilityVerified:false,facultyApproved:false,publicationAuthorized:false,deployAuthorized:false,rows};
+ return {mode:'DAL_R10C_CANDIDATE_LINK_ACCEPTANCE_ONLY',sourceHead:expectedHead,articles:drafts.length,mappings:rows.length,distinctCanonicalTargets:checkedPaths.size,programmeCount:programmes.size,programmes:[...programmes].sort(),actualLiveReachabilityVerified:false,facultyApproved:false,publicationAuthorized:false,productionAuthorized:false,deployAuthorized:false,rows};
 }
