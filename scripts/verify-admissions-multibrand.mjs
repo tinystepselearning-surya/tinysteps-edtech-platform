@@ -326,6 +326,12 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
 
  await motionTab.goto(origin+'/sri-rama/');
  assert.equal(await motionTab.locator('#institution-at-a-glance li').count(),5);
+ assert.equal(await motionTab.locator('.sr-audience-card').count(),2);
+ assert.equal(await motionTab.locator('#parent-checklist .sr-family-card').count(),4);
+ assert.equal(await motionTab.locator('#institution-faq details').count(),5);
+ assert.equal(await motionTab.locator('.sr-audience-choices a[href="/sri-rama/fees/"]').count(),1);
+ for(const href of await motionTab.locator('.sr-audience-choices a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await motionTab.locator(href).count(),1);
+ assert.equal(await motionTab.locator('.sr-undecided a[href="/sri-rama/programmes/"]').count(),1);
  assert.equal(await motionTab.locator('#campuses .sr-finder-locality').count(),5);
  assert.equal(await motionTab.locator('.sr-values-gallery .sr-value-visual').count(),6);
  assert.equal(await motionTab.locator('.sr-value-jumps a').count(),6);

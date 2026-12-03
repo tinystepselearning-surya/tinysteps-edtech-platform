@@ -1,0 +1,23 @@
+# Sri Raama: research-led website audit (3 Dec 2026)
+
+Scope: prospective Class 10 / Intermediate students and parents for 2027–28, Hyderabad. Secondary research and source-code review; no primary interviews, analytics, or live usability tests. The design hypotheses must be tested locally. No claim of measured conversion lift.
+
+| Evidence | Scope and limitation | Design response |
+|---|---|---|
+| [Bharat Career Aspirations Report 2025](https://idreamcareer.com/bharat-career-aspirations-report/) | 21,239 surveyed students, grades 9–12; not representative of every Hyderabad family. | Present course choice as exploration, include undecided path; avoid framing marks or peer choice as destiny. |
+| [IC3/CISCE Student Well-being Pulse, October 2026 reporting](https://www.indiatoday.in/education-today/latest-studies/story/student-mental-health-report-59-of-grade-12-students-report-low-school-satisfaction-3024252-2026-10-24) | 8,515 respondents; reported 59% low satisfaction among Grade 12 respondents. Not a Sri Raama prevalence estimate. | Student life, well-being and practical routine questions; no promises of clinical outcomes. |
+| [MoSPI Comprehensive Modular Survey Education 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2160863&lang=2&reg=48) | Household expenditure survey; among students with spending, 95% reported household members as primary funding source. National/urban aggregates are not local tuition rates. | Direct fees route, written fee breakdown, separate hostel cost, no invented fees. |
+| [Hyderabad board-switch reporting, May 29 2026](https://timesofindia.indiatimes.com/city/hyderabad/students-switch-boards-pick-inter-colleges-to-gain-competitive-edge/amp_articleshow/131384610.cms) | Local reporting on integrated coaching, affordability and proximity; not a representative survey. | Explain board transition, integrated programme questions, campus search and visit. |
+| [Nielsen Norman Group teenager usability research](https://www.nngroup.com/articles/usability-of-websites-for-teenagers/) | Older qualitative usability work, not current Telangana-specific data. | Mobile-first readable type, clear links, restrained motion, keyboard access, no forced scroll. |
+
+## Design decisions
+- Preserve approved institutional tagline and six values, existing historical result links, programme routes, enquiry workflow, campus map holds and local owner-only scholarship boundary.
+- Two entry paths, student and parent, no tracking or profiling. Students explore pathways or student life; parents can go directly to costs and campus-visit questions.
+- Keep academic pathway choices and historical proof before the existing visual gallery. Add an undecided student route. Do not imply a particular stream is compulsory or guarantee exam outcomes.
+- Present four actionable parent checks: teaching, routine, residential/day scholar, cost. These are questions, not unverified assertions about facilities. Use concise answers to common board-transition, coaching, fees and campus questions.
+- Avoid deceptive urgency, pressure, unsupported rank claims, artificial testimonials or fake photos represented as authentic. Scholarship stays closed in owner review.
+- Preserve server-rendered accessible content and native navigation; no new third-party runtime. Telugu-language and video usability are future research questions, not assumptions.
+## Primary validation proposal (not conducted)
+Recruit 12–16 Class 10 students (guardian consent and student assent) and 12–16 parents across day/residential, different boards, localities, streams and budget ranges; include students undecided between subjects. Interview separately, then observe pairs on their own phones. Tasks: find suitable stream, find campus, locate fee inclusions, explain daily routine, distinguish historical outcomes from promises, identify how to enquire, explain scholarship terms in offline review. Measure success, time, wrong turns, confidence and unresolved questions; ask why, not whether they like the design. Collect minimal non-identifying notes, no exam scores, no pressure, no recordings without consent. Confirm actual schedules, fee inclusions, hostel procedures and student-support policies with the owner before publishing. 
+## Proposed acceptance
+At least 80% of recruited users complete core tasks without assistance; aim for 90% correct understanding of fee/scholarship boundaries, no critical accessibility or mobile overflow issues, no loss of existing working links. These are targets, not achieved results. After release evaluate aggregate enquiry conversion, qualified enquiries and scheduled/attended campus visits, segmented by route/device where privacy permits. No individual teen profiling or behavioural targeting.
