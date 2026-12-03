@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildOwnerRecords} from '../infrastructure/admissions/production/owner-bootstrap-plan.mjs';
 import {project,origin} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
-import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,libraryFilters,filterLibrary,libraryPageSize,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
+import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,validateChapters,validateTranslations,timestampOffset,videoObject,libraryFilters,filterLibrary,libraryPageSize,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
 const now=()=>new Date('2026-12-03T10:00:00Z');
 const input={url:'https://youtu.be/4UbnfQrZCCo',title:'Synthetic student experience',summary:'Synthetic summary for a test only.',category:'Student testimonial',tags:['JEE','Hyderabad'],placements:['homepage','jee'],publishedAt:'2026-01-01T09:30:00+05:30',durationSeconds:135,language:'en',speakerLabel:'',transcript:'Synthetic transcript',rightsConfirmed:true,metadataVerified:true,publicPlayableVerified:true,consentReference:'PRIVATE-REFERENCE'};
 function fixture(publicationEnabled=true){
@@ -99,4 +99,34 @@ test('public library filters have read-only GET form policy and noindex; withdra
  res=response();await serve({...q,query:{page:'2'}},res);assert.equal(res.statusCode,404);
  res=response();await serve({...q,query:{language:'invalid'}},res);assert.equal(res.statusCode,400);
  await f.service('valid',{op:'unpublish',id,revision:2});res=response();await serve(q,res);assert.match(res.body,/0 videos found/);
+});
+
+test('VL-04 reviewed key moments use the same canonical watch path and real embed offsets',async()=>{
+ const chapters=[{startSeconds:0,endSeconds:25,title:'Introduction'},{startSeconds:25,endSeconds:80,title:'Learning experience & doubts'}];
+ const translations=[{language:'te',title:'విద్యార్థి అనుభవం',summary:'విద్యార్థి తన చదువు అనుభవాన్ని ఈ వీడియోలో వివరిస్తారు.'}];
+ const f=fixture(),id=youtubeId(input.url),video={...input,chapters,translations,metadataLanguage:'en'};
+ await f.service('valid',{op:'save',video,revision:0});
+ await f.service('valid',{op:'publish',id,revision:1});
+ const row=publicProjection(f.docs.get(publicPath(id))),schema=videoObject(row);
+ assert.equal(schema.hasPart.length,2);assert.equal(schema.hasPart[1].startOffset,25);assert.equal(schema.hasPart[1].endOffset,80);assert.equal(schema.hasPart[1].url,schema.url+'?t=25');
+ assert.equal(videoObject({...row,durationSeconds:25,chapters:[chapters[0]]}).hasPart,undefined);
+ assert.equal(timestampOffset('25',135),25);assert.equal(timestampOffset(undefined,135),null);
+ for(const value of ['135','-1','1.5','1e2','0001',['1']])assert.throws(()=>timestampOffset(value,135));
+ const serve=createPublicVideoHandler({db:f.db,enabled:true}),q={method:'GET',path:'/videos/sri-raama/'+id+'/',query:{t:'25'}};
+ let res=response();await serve(q,res);assert.equal(res.statusCode,200);assert.match(res.body,/embed\/4UbnfQrZCCo\?start=25/);assert.match(res.body,/rel="canonical" href="https:\/\/admissions.tinystepslearning.com\/videos\/sri-raama\/4UbnfQrZCCo\/"/);assert.match(res.body,/lang="te"/);assert.match(res.body,/Learning experience &amp; doubts/);assert.match(res.body,/విద్యార్థి అనుభవం/);assert.doesNotMatch(res.body,/PRIVATE-REFERENCE/);
+ const structured=JSON.parse(res.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert.deepEqual(structured,schema);
+ res=response();await serve({...q,query:{t:'999'}},res);assert.equal(res.statusCode,400);
+ assert.equal(filterLibrary([row],libraryFilters({q:'విద్యార్థి'})).length,1);
+ const sitemap=renderVideoSitemap([row]);assert.equal((sitemap.match(/<url>/g)||[]).length,1);assert.ok(sitemap.includes('<loc>'+schema.url+'</loc>'));assert.doesNotMatch(sitemap,/\?t=|PRIVATE-REFERENCE/);assert.throws(()=>renderVideoSitemap([row,row]));
+ await f.service('valid',{op:'unpublish',id,revision:2});
+ res=response();await serve(q,res);assert.equal(res.statusCode,404);
+ res=response();await serve({method:'GET',path:'/videos/sri-raama/sitemap.xml',query:{}},res);assert.doesNotMatch(res.body,new RegExp(id));
+});
+test('VL-04 metadata validation, safe defaults and no inaccurate clips',()=>{
+ const good={startSeconds:0,endSeconds:10,title:'Opening'};
+ for(const chapters of [[{...good,endSeconds:136}],[good,{startSeconds:5,endSeconds:20,title:'Overlap'}],[{...good,startSeconds:-1}],[{...good,endSeconds:0}],[{...good,title:''}],Array(21).fill(good)])assert.throws(()=>validateChapters(chapters,135));
+ assert.deepEqual(validateChapters(undefined,135),[]);assert.deepEqual(validateTranslations(undefined,'en'),[]);
+ for(const translations of [[{language:'en',title:'Duplicate',summary:input.summary}],[{language:'xx',title:'Invalid',summary:input.summary}],[{language:'te',title:'Missing summary',summary:''}]])assert.throws(()=>validateTranslations(translations,'en'));
+ const legacy=validateVideo(input,now());assert.equal(legacy.metadataLanguage,'en');assert.deepEqual(legacy.chapters,[]);assert.deepEqual(legacy.translations,[]);
+ const row=publicProjection({...legacy,title:'A & B <review>',updatedAt:now().toISOString()});assert.match(renderVideoSitemap([row]),/A &amp; B &lt;review&gt;/);assert.doesNotMatch(renderWatch(row),/hasPart/);
 });
