@@ -310,8 +310,16 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   }
  }
 
+ // Verify each commercial journey carries all six values, with no scholarship publication.
+ for(const route of previewPages.filter(p=>p.campus||p.programme||['programmes','directory','guidance','fees','special-programmes'].includes(p.kind)).map(p=>p.path)){
+  await motionTab.goto(origin+route);
+  const block=motionTab.locator('#whole-student-life');assert.equal(await block.count(),1,route);
+  assert.equal(await block.locator('.sr-value-card').count(),6,route);
+  assert.match(await block.innerText(),/Digitally equipped classrooms/);
+  assert.match(await block.innerText(),/respect for different beliefs/);
+ }
  // The proposed scholarship programme remains offline; public pages must not advertise it.
- for(const route of ['/sri-rama/','/sri-rama/about-us/','/sri-rama/apply/']){
+ for(const route of previewPages.filter(p=>p.path!=='/').map(p=>p.path)){
   await motionTab.goto(origin+route);
   assert.equal(await motionTab.locator('#merit-scholarships').count(),0,route);
   assert.equal(await motionTab.locator('a[href*="merit-scholarships"]').count(),0,route);
