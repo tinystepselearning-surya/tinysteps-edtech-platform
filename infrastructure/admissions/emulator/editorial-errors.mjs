@@ -23,6 +23,7 @@ const validationMessages=Object.freeze({
  'Founder-approved revision required for release':'The current revision requires founder approval before release preparation.',
  'Invalid draft article':'Check the draft title, summary and section lengths.',
  'Unsupported article edit':'Only the supported article fields can be edited.',
+ 'Evidence registry changed; submit a fresh article review':'Official or research source evidence has changed. Save a new revision and submit it for review again.',
  'Translation workflow unavailable':'Check the current English revision and translation status before continuing.',
  'Translation content too large':'Shorten the translation to fit the safe content limit.',
  'Complete Telugu fields required':'Complete all Telugu article fields before submission.',

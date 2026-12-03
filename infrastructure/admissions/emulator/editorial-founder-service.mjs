@@ -13,6 +13,7 @@ import {compareFoundationalSource,selectedFoundationalUpdate} from '../../../scr
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows,guardEditorialTransaction,editorialRecordByteLimit} from './editorial-history.mjs';
 import {translationKey,translationDigest,translationSource,currentTranslation,blankTranslation,transitionTranslation,verifyApprovedTranslation} from './editorial-translation.mjs';
 import {articleLanguagePaths} from '../../../scripts/admissions-dal10-regional.mjs';
+import {academicReviewPacket,evidenceRenewalInventory} from '../../../scripts/admissions-dal-l2-academic-governance.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -109,7 +110,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
  async function verifyDecisionEvents(tx,g,x,{approval=false,release=false}={}){
   const r=x.record,review=r.review,c=r.consent,a=r.approval,digest=r.review?.digest;
   need(review&&version(review.version)&&typeof digest==='string'&&digest===hash(JSON.stringify(revisionPayload(r)))&&review.actorId!==x.assignedFounderId);
-  const checks=[{v:review.version,action:'submit',actor:review.actorId,role:'platform-admin',date:review.date,from:'draft',to:'reviewed',note:review.note}];
+  const checks=[{v:review.version,action:'submit',actor:review.actorId,role:'platform-admin',date:review.date,from:'draft',to:'reviewed',note:review.note,registryDigest:review.registryDigest}];
   if(c){
    need(c.mode==='founder-authenticated-delegation'&&c.founderId===x.assignedFounderId&&c.adminId===review.actorId&&c.revision===r.revision&&c.digest===digest&&c.version===review.version+1&&c.date>=review.date);
    checks.push({v:c.version,action:'authorize-delegation',actor:c.founderId,role:'founder',date:c.date,from:'reviewed',to:'reviewed',consent:c});
@@ -130,6 +131,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    const e=checks[i],stored=docs[i];
    need(stored?.articleId===x.articleId&&same(stored,g)&&stored.version===e.v&&stored.snapshotVersion===e.v&&stored.articleRevision===r.revision&&stored.snapshotRevision===r.revision&&stored.revisionDigest===digest&&stored.snapshotDigest===digest&&stored.decision===e.action&&stored.actorPersonId===e.actor&&stored.role===e.role&&stored.from===e.from&&stored.to===e.to&&stored.founderId===x.assignedFounderId&&version(stored.grantRevision)&&instant(stored.occurredAt)&&stored.occurredAt.slice(0,10)===e.date&&(i===0||docs[i-1].occurredAt<=stored.occurredAt));
    if(e.note!==undefined)need(stored.note===e.note);
+   if(e.action==='submit')need(typeof e.registryDigest==='string'&&/^[a-f0-9]{64}$/.test(e.registryDigest)&&stored.registryDigest===e.registryDigest);
    if(e.consent)need(stored.consent&&Object.keys(stored.consent).length===Object.keys(e.consent).length&&Object.keys(e.consent).every(k=>stored.consent[k]===e.consent[k]));
    if(e.mode)need(stored.approvalMode===e.mode&&stored.consentVersion===e.consentVersion);
   }
@@ -157,7 +159,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    await tx.create(revisionPath,{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,revision:current.revision,contentDigest:snapshotDigest,contentJson:content,createdAt:now});
   }
   for(const ev of events){
-   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,from:ev.from,to:ev.to,consent:ev.consent??null,consentVersion:ev.consentVersion??null,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotRevision:current.revision,snapshotDigest,stateDigest,snapshotVersion:current.version});
+   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,registryDigest:ev.registryDigest??null,from:ev.from,to:ev.to,consent:ev.consent??null,consentVersion:ev.consentVersion??null,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotRevision:current.revision,snapshotDigest,stateDigest,snapshotVersion:current.version});
   }
   const updated={...x,status:current.status,record:current,updatedAt:now};
   if(creating)await tx.create(collections.articles+'/'+x.articleId,updated);else await tx.replace(collections.articles+'/'+x.articleId,updated);
@@ -219,8 +221,10 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
      }
     }
     const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf,translations});
+    const byPath=new Map(translations.map(x=>[x.path,x.candidate]));
+    const academicReviews=rows.map(x=>{const p=academicReviewPacket(x.record,{asOf,translation:byPath.get(articleLanguagePaths(x.record.article.topic,x.record.article.slug).en)});return {articleId:x.articleId,packetDigest:p.packetDigest,languages:p.languages,reviewStatus:p.reviewStatus};});
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
-    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,translationCount:translations.length,routeCount:plan.routes.length,capacity:{...tx.capacitySnapshot(),distinctValidatedAuthors:authors.size},resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
+    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,translationCount:translations.length,routeCount:plan.routes.length,academicAcceptance:{status:'INDEPENDENT_FACULTY_REVIEW_REQUIRED',reviews:academicReviews,reviewerRegistryVerified:false,productionAuthorized:false},evidenceRenewal:evidenceRenewalInventory(asOf),capacity:{...tx.capacitySnapshot(),distinctValidatedAuthors:authors.size},resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
    },true,'platform-admin');
   },
   async readershipRehearsal(token){

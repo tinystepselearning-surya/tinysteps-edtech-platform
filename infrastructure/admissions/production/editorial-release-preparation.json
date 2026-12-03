@@ -96,7 +96,7 @@
     },
     {
       "id": "approval-registry",
-      "requiredEvidence": "Authenticated exact-revision author and translation approval evidence; no fixture import",
+      "requiredEvidence": "Authenticated exact-revision author and translation approval evidence, independently verified faculty qualifications and revision-bound English/Telugu review evidence, current official and research source registry; no fixture import",
       "status": "held",
       "evidenceRef": null
     },
