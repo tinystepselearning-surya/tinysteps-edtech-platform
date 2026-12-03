@@ -30,9 +30,12 @@ const files=walk(site).sort().map(path=>({path,sha256:sha(resolve(site,path))}))
 const additions=['surya/crm/index.html','surya/crm/crm.css','surya/crm/crm.js'];
 assert.deepEqual(files.map(x=>x.path),[...prior.files.map(x=>x.path),...additions].sort());
 for(const f of prior.files)if(f.path!=='surya/index.html')assert.equal(sha(resolve(site,f.path)),f.sha256,'Existing Hosting bytes changed: '+f.path);
-const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:owner.functions.map(f=>({...f,source:'functions'}))};
+const publicEnquiryRewrite={source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}};
+const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:owner.functions.map(f=>({...f,source:'functions'}))};
 assert.equal(config.functions.length,1);assert.equal(config.functions[0].codebase,'admissions-owner');
-assert.equal(config.hosting.rewrites.length,1+productionCrmRoutes.length);
+assert.equal(config.hosting.rewrites.length,2+productionCrmRoutes.length);
+assert.equal(new Set(config.hosting.rewrites.map(x=>x.source)).size,config.hosting.rewrites.length);
+assert.deepEqual(config.hosting.rewrites.find(x=>x.source==='/api/public-enquiry'),publicEnquiryRewrite);
 const manifest={...prior,mode:'PRODUCTION_CRM_CANDIDATE_ONLY',adminFiles:[...prior.adminFiles,...additions],existingRewrite:config.hosting.rewrites,files,productionAuthorized:false,enterprisePublicationAuthorized:false,deployAuthorized:false,cloudDeploymentAuthorized:false};
 const search=validateArtifact('admissions',site,manifest,config);
 assert.deepEqual(search.urls,previous.urls);assert.equal(search.sitemapHash,previous.sitemapHash);assert.equal(search.robotsHash,previous.robotsHash);
@@ -56,7 +59,7 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  {collectionGroup:'auditLogs',field:'crmExpiresAt'}
  ],sourceExpiryInherited:true,sharedAuditEventsWithoutCrmExpiryUnaffected:true,requiresCollectionGroupImpactReview:true});
  write(resolve(out,'firebase-config-proposal.json'),config);
-write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
+write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,existingPublicEnquiryRewritePreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
 console.log('Production-target CRM Hosting and Functions candidate assembled; public search bytes preserved. No deployment or live authority.');
 
  // Hosting-only dashboard review, derived from the exact production UI.
@@ -118,7 +121,7 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  assert.ok(sharedStart>=0);
  const reviewCss=resolve(reviewSite,'surya/crm/crm.css');
  writeFileSync(reviewCss,readFileSync(reviewCss,'utf8')+'\n'+sharedCss.slice(sharedStart));
- const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
+ const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite]}};
  const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
  for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);
  const reviewManifest={...manifest,mode:'ADMIN_CRM_READ_ONLY_REVIEW',existingRewrite:reviewConfig.hosting.rewrites,files:reviewFiles,customerDataEnabled:false,unifiedAdminReview:true,sessionPersistence:'same-document-memory-only',productionAuthorized:false,deployAuthorized:false};
