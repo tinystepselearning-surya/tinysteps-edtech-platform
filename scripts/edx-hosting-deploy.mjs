@@ -10,7 +10,7 @@ import {writeIndexNowKey} from './indexnow-key.mjs';
 const siteIds={academy:'tiny-steps-academy-7a886',admissions:'tiny-steps-admissions'};
 const domains={academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'};
 const sha=s=>/^[a-f0-9]{40}$/.test(s??'');
-const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:32*1024*1024,timeout:60000}).trim();
+const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:32*1024*1024,timeout:cmd==='firebase'?600000:60000}).trim();
 const git=args=>run('git',args);
 const gh=args=>JSON.parse(run('gh',['api',...args]));
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -62,7 +62,7 @@ function prEvidence(){
  const candidates=prs.filter(p=>p.merged_at&&p.merge_commit_sha===e.GITHUB_SHA&&p.base.ref==='main'&&p.head.repo?.full_name===e.GITHUB_REPOSITORY);
  assert.equal(candidates.length,1,'Require a unique merged internal PR for this main revision');
  const pr=candidates[0],head=pr.head.sha;assert.ok(sha(head));
- assert.equal(git(['rev-parse',head+'^{tree}']),git(['rev-parse','HEAD^{tree}']),'Merged tree differs from CI source');
+ assert.equal(gh([root+'/git/commits/'+head]).tree.sha,git(['rev-parse','HEAD^{tree}']),'Merged tree differs from CI source');
  const pages=gh([root+'/actions/runs?event=pull_request&head_sha='+head+'&per_page=100','--paginate','--slurp']);
  assert.ok(Array.isArray(pages)&&pages.every(p=>Array.isArray(p.workflow_runs)));
  const runs=pages.flatMap(p=>p.workflow_runs).filter(r=>r.event==='pull_request'&&r.head_sha===head&&r.head_repository?.full_name===e.GITHUB_REPOSITORY&&r.pull_requests?.some(p=>p.number===pr.number&&p.base.ref==='main'));
