@@ -30,6 +30,10 @@ export async function verifyPublicSourceCrmJourney({db,rateSecret,online,physica
    for(const k of ['adultName','studentName','mobile','fingerprint'])assert.equal(Object.hasOwn(row,k),false);
    assert.ok(!(await other.listInbox(token,page)).records.some(v=>v.sourceRequestId===x.source.id));
    await assert.rejects(()=>svc.listInbox('invalid',page));await assert.rejects(()=>other.deliver(token,input));
+   const filter={...base,programme:x.source.programme};
+   const before=await svc.summarizeLeads(token,filter);assert.equal(before.total,0);assert.equal(before.incoming.total,1);assert.equal(before.countType,'validated-leads');assert.equal(before.complete,true);
+   await assert.rejects(()=>svc.summarizeLeads('invalid',filter));await assert.rejects(()=>svc.summarizeLeads(token,{...base,programme:'not-an-approved-programme'}));
+   assert.ok((await svc.listInbox(token,{...page,programme:x.source.programme})).records.some(v=>v.sourceRequestId===x.source.id));
    const pair=await Promise.all([svc.deliver(token,input),svc.deliver(token,input)]);
    assert.equal(pair[0].leadId,pair[1].leadId);assert.equal(pair[0].inquiryId,pair[1].inquiryId);assert.deepEqual(pair.map(v=>v.replayed).sort(),[false,true]);
    const lead=pair[0];imports.push(lead);
@@ -44,11 +48,13 @@ export async function verifyPublicSourceCrmJourney({db,rateSecret,online,physica
    const requestId=randomUUID();updates.push(requestId);
    const command={...ref,requestId,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(Date.now()+3600000).toISOString(),closureReason:null};
    const move=await svc.updateWorkflow(token,command),retry=await svc.updateWorkflow(token,command);assert.equal(move.replayed,false);assert.equal(retry.replayed,true);
+   const report=await svc.summarizeLeads(token,filter);assert.equal(report.total,1);assert.equal(report.incoming.total,0);assert.equal(report.metrics['follow-up'],1);assert.equal(report.programmes[x.source.programme],1);
+   assert.ok((await svc.listLeads(token,{...page,programme:x.source.programme,status:'all'})).records.some(r=>r.leadId===lead.leadId));
    const detail=await svc.getLead(token,ref);assert.equal(detail.workflow.bucket,'follow-up');assert.equal(detail.workflow.nextFollowUpAt,command.nextFollowUpAt);
    const history=await svc.listLeadHistory(token,{...ref,limit:10,after:null});assert.equal(history.records.length,1);assert.equal(history.records[0].eventId,requestId);
    if(x.channel==='physical'){assert.equal(detail.campusPreference,raw.campusPreference);assert.equal(detail.stream,raw.stream);}
   }
-  return {mode:'REAL_DEMO_FIRESTORE_SYNTHETIC_OWNER_ADAPTER',channels:['online','physical'],incomingInboxVerified:true,concurrentImportExactlyOnce:true,scopeIsolationVerified:true,privateContactVerified:true,revokedFixtureAccessDenied:true,followUpAndAuditVerified:true,productionAuthorized:false};
+  return {mode:'REAL_DEMO_FIRESTORE_SYNTHETIC_OWNER_ADAPTER',channels:['online','physical'],incomingInboxVerified:true,concurrentImportExactlyOnce:true,scopeIsolationVerified:true,privateContactVerified:true,revokedFixtureAccessDenied:true,followUpAndAuditVerified:true,scopedCountsAndProgrammeFiltersVerified:true,productionAuthorized:false};
  }finally{
   // Remove only exact synthetic fixtures and generated records; the enclosing
   // public-intake emulator test owns and removes the two original source rows.

@@ -50,7 +50,11 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  idx('leads',[['scopeKey',asc],['status',asc],['lastInquiryAt',desc]]),
  idx('leads',[['scopeKey',asc],['workflow.bucket',asc],['workflow.nextFollowUpAt',asc]]),
  idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['receivedAt',desc]]),
- idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]])
+ idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]]),
+ idx('leads',[['scopeKey',asc],['interestTrack',asc],['lastInquiryAt',desc]]),
+ idx('leads',[['scopeKey',asc],['status',asc],['interestTrack',asc],['lastInquiryAt',desc]]),
+ idx('leads',[['scopeKey',asc],['workflow.bucket',asc],['interestTrack',asc],['workflow.nextFollowUpAt',asc]]),
+ idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['programme',asc],['receivedAt',desc]])
 ],fieldOverrides:[]});
 // TTL is eventual; source and every CRM descendant have independent expiry.
  // Use a CRM-specific field on shared auditLogs so existing audit events are unaffected.
