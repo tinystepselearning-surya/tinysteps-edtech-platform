@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildOwnerRecords} from '../infrastructure/admissions/production/owner-bootstrap-plan.mjs';
 import {project,origin} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
-import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
+import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
 const now=()=>new Date('2026-12-03T10:00:00Z');
 const input={url:'https://youtu.be/4UbnfQrZCCo',title:'Synthetic student experience',summary:'Synthetic summary for a test only.',category:'Student testimonial',tags:['JEE','Hyderabad'],placements:['homepage','jee'],publishedAt:'2026-01-01T09:30:00+05:30',durationSeconds:135,language:'en',speakerLabel:'',transcript:'Synthetic transcript',rightsConfirmed:true,metadataVerified:true,publicPlayableVerified:true,consentReference:'PRIVATE-REFERENCE'};
 function fixture(publicationEnabled=true){
@@ -50,4 +50,31 @@ test('HTTP auth boundary and public drafts never returned',async()=>{
  await f.service('valid',{op:'publish',id,revision:1});const live=response();await serve(q,live);assert.equal(live.statusCode,200);assert.match(live.body,/VideoObject/);assert.doesNotMatch(live.body,/PRIVATE-REFERENCE/);
  const gated=response();await createPublicVideoHandler({db:f.db,enabled:false})(q,gated);assert.equal(gated.statusCode,404);
  await f.service('valid',{op:'unpublish',id,revision:2});const gone=response();await serve(q,gone);assert.equal(gone.statusCode,404);
+});
+
+test('per-page priority, featured ordering and atomic remap/unpublish feeds',async()=>{
+ const f=fixture(),first=youtubeId(input.url),second='kdQp5HEaKQI';
+ const firstSettings=[{placement:'homepage',featured:false,priority:10},{placement:'jee',featured:true,priority:20}];
+ const secondSettings=[{placement:'homepage',featured:true,priority:99}];
+ assert.throws(()=>validatePlacementSettings(['jee'],[{placement:'jee',featured:true,priority:0}]));
+ assert.throws(()=>validatePlacementSettings(['jee'],[{placement:'neet',featured:true,priority:1}]));
+ assert.throws(()=>validatePlacementSettings(['jee','neet'],[{placement:'jee',featured:true,priority:1},{placement:'jee',featured:false,priority:2}]));
+ await f.service('valid',{op:'save',video:{...input,placementSettings:firstSettings},revision:0});
+ assert.equal(f.docs.has(placementPath('homepage')),false);
+ await f.service('valid',{op:'publish',id:first,revision:1});
+ await f.service('valid',{op:'save',video:{...input,url:'https://youtu.be/'+second,placements:['homepage'],placementSettings:secondSettings},revision:0});
+ await f.service('valid',{op:'publish',id:second,revision:1});
+ const feed=()=>f.docs.get(placementPath('homepage')).cards;
+ assert.deepEqual(feed().map(x=>x.id),[second,first]);assert.equal(feed()[0].consentReference,undefined);assert.equal(feed()[0].transcript,undefined);
+ const serve=createPublicVideoHandler({db:f.db,enabled:true}),q={method:'GET',path:'/videos/sri-raama/feed.json',query:{placement:'homepage'}},res=response();
+ await serve(q,res);assert.deepEqual(res.body.cards.map(x=>x.id),[second,first]);assert.equal(res.headers['X-Robots-Tag'],'noindex, nofollow');
+ await assert.rejects(f.service('valid',{op:'remap',id:first,revision:2,placements:['neet'],placementSettings:[{placement:'neet',featured:true,priority:1}],title:'Unauthorized change'}));
+ await f.service('valid',{op:'remap',id:first,revision:2,placements:['neet'],placementSettings:[{placement:'neet',featured:true,priority:1}]});
+ assert.deepEqual(feed().map(x=>x.id),[second]);assert.deepEqual(f.docs.get(placementPath('jee')).cards,[]);assert.equal(f.docs.get(placementPath('neet')).cards[0].id,first);
+ assert.equal(f.docs.get(privatePath(f.tenant,first)).title,input.title);
+ await assert.rejects(f.service('valid',{op:'remap',id:first,revision:2,placements:['jee']}),/Record changed/);
+ await f.service('valid',{op:'unpublish',id:first,revision:3});assert.deepEqual(f.docs.get(placementPath('neet')).cards,[]);
+ const many=Array.from({length:12},(_,i)=>({...validateVideo(input,now()),id:String(i).padStart(11,'0'),placementSettings:firstSettings}));assert.equal(placementCards(many,'homepage').length,8);
+ const invalid=response();await serve({...q,query:{placement:'../../private'}},invalid);assert.equal(invalid.statusCode,400);
+ const gated=response();await createPublicVideoHandler({db:f.db,enabled:false})(q,gated);assert.equal(gated.statusCode,404);
 });

@@ -1,5 +1,6 @@
 // Build-only overlay on exact-head CRM candidate; never calls cloud or deploys.
 import assert from 'node:assert/strict';
+import {addPlacementSection,allowPlacementDelivery,placementAsset,placementStyle,placementClient,placementCss} from './admissions-video-placement.mjs';
 import {readFileSync,writeFileSync,cpSync,rmSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -19,7 +20,17 @@ config.hosting.rewrites.push(rewrite('/surya/api/videos','admissionsVideoAdmin')
 config.functions.push({source:'video-functions',codebase:'admissions-video',runtime:'nodejs22',ignore:['node_modules','.git','.env*','firebase-debug*.log']});
 const map=[['','homepage'],...['jee','neet','eapcet','mpc','bipc','mec','cec'].map(x=>['programmes/'+x,x]),['campus-life','campus-life'],['digital-learning','digital-learning'],['about-us','leadership'],['achievements','achievements'],...['kukatpally','nizampet','mehdipatnam','gudimalkapur','miyapur-ac','miyapur-girls'].map(x=>['campuses/'+x,x])];
 const linked=[];
-if(publicationReady)for(const [route,label] of map){const path=resolve(out,'site/sri-raama',route,'index.html');if(!existsSync(path))continue;let html=readFileSync(path,'utf8');assert.equal(html.split('</main>').length,2);const link='/videos/sri-raama/'+(label==='homepage'?'':'?placement='+label);html=html.replace('</main>','<div class="wrap content"><p><a href="'+link+'">Explore Sri Raama videos and testimonials</a></p></div></main>');writeFileSync(path,html);linked.push(route);}
+if(publicationReady){
+ allowPlacementDelivery(config);
+ writeFileSync(resolve(out,'site'+placementAsset),placementClient);writeFileSync(resolve(out,'site'+placementStyle),placementCss);
+ for(const [route,label] of map){
+  const path=resolve(out,'site/sri-raama',route,'index.html');if(!existsSync(path))continue;
+  const html=readFileSync(path,'utf8');
+  if(!/<meta name="robots" content="index,follow">/.test(html))continue;
+  writeFileSync(path,addPlacementSection(html,label));linked.push(route);
+ }
+ assert.ok(linked.includes(''),'Homepage not mapped');
+}
 const robots=resolve(out,'site/robots.txt');if(publicationReady)writeFileSync(robots,readFileSync(robots,'utf8').trimEnd()+'\nSitemap: https://admissions.tinystepslearning.com/videos/sri-raama/sitemap.xml\n');
 write(resolve(out,'firebase-config-proposal.json'),config);
 write(resolve(out,'release-review.json'),{mode:'VIDEO_LIBRARY_CANDIDATE_ONLY',sourceHead:head,project:'tiny-steps-admissions',deployAuthorized:false,publicationEnabled:false,publicationLinksPrepared:publicationReady,linkedRoutes:linked,requires:['exact-head acceptance','reconcile against deployed CRM/Hosting config','provision separate service accounts','verify Firestore and owner authentication','enable admin draft saving independently','verify consent policy and public watch pages before enabling publication']});
