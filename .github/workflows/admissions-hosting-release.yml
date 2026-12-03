@@ -100,6 +100,8 @@ jobs:
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
+      - name: Reconcile tracked and editorial destinations against exact search artifact
+        run: node scripts/verify-edx-priority-destinations.mjs admissions release-evidence/admissions-hosting-release/search-report.json release-evidence/admissions-hosting-release/priority-destination-audit.json
       - run: node --test tests/admissions-smart-demo.test.mjs
       - run: node scripts/verify-admissions-smart-demo.mjs --hosting
       - run: node scripts/verify-admissions-campus-publication.mjs
@@ -123,6 +125,7 @@ jobs:
             release-evidence/admissions-hosting-release/editorial-hold.json
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
+            release-evidence/admissions-hosting-release/priority-destination-audit.json
             release-evidence/admissions-hosting-release/institutional-copy-audit.json
             release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
             release-evidence/admissions-hosting-release/r06-screenshots/
