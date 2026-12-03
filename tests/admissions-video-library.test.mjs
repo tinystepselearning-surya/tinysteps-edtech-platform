@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildOwnerRecords} from '../infrastructure/admissions/production/owner-bootstrap-plan.mjs';
 import {project,origin} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
-import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
+import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,libraryFilters,filterLibrary,libraryPageSize,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
 const now=()=>new Date('2026-12-03T10:00:00Z');
 const input={url:'https://youtu.be/4UbnfQrZCCo',title:'Synthetic student experience',summary:'Synthetic summary for a test only.',category:'Student testimonial',tags:['JEE','Hyderabad'],placements:['homepage','jee'],publishedAt:'2026-01-01T09:30:00+05:30',durationSeconds:135,language:'en',speakerLabel:'',transcript:'Synthetic transcript',rightsConfirmed:true,metadataVerified:true,publicPlayableVerified:true,consentReference:'PRIVATE-REFERENCE'};
 function fixture(publicationEnabled=true){
@@ -77,4 +77,26 @@ test('per-page priority, featured ordering and atomic remap/unpublish feeds',asy
  const many=Array.from({length:12},(_,i)=>({...validateVideo(input,now()),id:String(i).padStart(11,'0'),placementSettings:firstSettings}));assert.equal(placementCards(many,'homepage').length,8);
  const invalid=response();await serve({...q,query:{placement:'../../private'}},invalid);assert.equal(invalid.statusCode,400);
  const gated=response();await createPublicVideoHandler({db:f.db,enabled:false})(q,gated);assert.equal(gated.statusCode,404);
+});
+
+test('public library search, category, language and placement filters, safe pagination',()=>{
+ const rows=Array.from({length:15},(_,i)=>publicProjection({...validateVideo({...input,title:'Synthetic JEE experience '+i,language:i===0?'te':'en',category:i===0?'Alumni testimonial':'Student testimonial'},now()),id:String(i).padStart(11,'0'),updatedAt:now().toISOString()}));
+ const f=libraryFilters({q:'  JEE  ',language:'te',category:'Alumni testimonial',placement:'jee'});
+ assert.equal(filterLibrary(rows,f).length,1);
+ assert.throws(()=>libraryFilters({q:['x','y']}));assert.throws(()=>libraryFilters({page:'0'}));assert.throws(()=>libraryFilters({placement:'private'}));assert.throws(()=>libraryFilters({q:'x'.repeat(121)}));
+ const all=renderLibrary(rows);assert.equal((all.match(/class="video-library-card"/g)||[]).length,libraryPageSize);assert.match(all,/15 videos found/);assert.match(all,/\?page=2/);assert.match(all,/index,follow,max-image-preview:large/);
+ const filtered=renderLibrary(rows,null,f);assert.equal((filtered.match(/class="video-library-card"/g)||[]).length,1);assert.match(filtered,/noindex,follow/);assert.match(filtered,/value="te" selected/);
+ const second=renderLibrary(rows,null,libraryFilters({page:'2'}));assert.equal((second.match(/class="video-library-card"/g)||[]).length,3);assert.match(second,/Page 2 of 2/);
+ const hostile=renderLibrary(rows,null,libraryFilters({q:'"><script>alert(1)</script>'}));assert.doesNotMatch(hostile,/<script>/);assert.match(hostile,/No videos match/);
+ assert.match(renderWatch(rows[0]),/class="video-player"/);assert.match(renderWatch(rows[0]),/\/sri-raama\/programmes\/jee\//);assert.match(renderWatch(rows[0]),/Read the video transcript/);assert.doesNotMatch(renderWatch(rows[0]),/autoplay/);
+});
+test('public library filters have read-only GET form policy and noindex; withdrawn videos stay absent',async()=>{
+ const f=fixture(),id=youtubeId(input.url),serve=createPublicVideoHandler({db:f.db,enabled:true}),q={method:'GET',path:'/videos/sri-raama/',query:{q:'student',language:'en'}};
+ await f.service('valid',{op:'save',video:input,revision:0});
+ let res=response();await serve(q,res);assert.match(res.body,/0 videos found/);
+ await f.service('valid',{op:'publish',id,revision:1});
+ res=response();await serve(q,res);assert.equal(res.statusCode,200);assert.match(res.body,/1 video found/);assert.equal(res.headers['X-Robots-Tag'],'noindex, follow');assert.match(res.headers['Content-Security-Policy'],/form-action 'self'/);assert.doesNotMatch(res.body,/PRIVATE-REFERENCE/);
+ res=response();await serve({...q,query:{page:'2'}},res);assert.equal(res.statusCode,404);
+ res=response();await serve({...q,query:{language:'invalid'}},res);assert.equal(res.statusCode,400);
+ await f.service('valid',{op:'unpublish',id,revision:2});res=response();await serve(q,res);assert.match(res.body,/0 videos found/);
 });

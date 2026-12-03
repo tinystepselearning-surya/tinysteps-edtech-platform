@@ -81,6 +81,7 @@ jobs:
       - run: node scripts/build-admissions-crm-production-runtime.mjs
       - run: node scripts/prepare-admissions-crm-production-release.mjs
       - run: node --test tests/admissions-video-library.test.mjs tests/admissions-video-placement.test.mjs
+      - run: node scripts/verify-admissions-video-experience-browser.mjs
       - run: node scripts/prepare-admissions-video-release.mjs --publication-ready
       - run: node scripts/prepare-admissions-video-release.mjs
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
