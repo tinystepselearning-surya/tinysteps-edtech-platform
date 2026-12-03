@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {assets,approvedBlobs,prefix,compactHomepageIds,compactHomepageGallery,css,client,integrity} from '../../scripts/sri-raama-approved-gallery.mjs';
+import {valuesControls,valuesClient,valuesIntegrity,valuesCss} from './values-carousel.mjs';
 const dir=new URL('../../content/sri-raama/approved-gallery/',import.meta.url);
 const selected=assets.filter(a=>compactHomepageIds.includes(a.id));
 const extra=`
@@ -15,9 +16,10 @@ export function withHomepagePolish(extension){
  return {...extension,
  async handle(req,res,headers){
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  if(path===prefix+'owner-compact.css'||path===prefix+'gallery.js'||selected.some(a=>path===prefix+a.file)){
+  if(path===prefix+'owner-compact.css'||path===prefix+'gallery.js'||path===prefix+'owner-values.js'||selected.some(a=>path===prefix+a.file)){
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,headers);res.end();return true;}
-   if(path===prefix+'owner-compact.css')serve(res,headers,'text/css; charset=utf-8',css+extra,req.method==='HEAD');
+   if(path===prefix+'owner-compact.css')serve(res,headers,'text/css; charset=utf-8',css+extra+valuesCss,req.method==='HEAD');
+   else if(path===prefix+'owner-values.js')serve(res,headers,'text/javascript; charset=utf-8',valuesClient,req.method==='HEAD');
    else if(path===prefix+'gallery.js')serve(res,headers,'text/javascript; charset=utf-8',client,req.method==='HEAD');
    else{const a=selected.find(a=>path===prefix+a.file),bytes=readFileSync(new URL(a.file,dir));if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==approvedBlobs[a.file])throw Error('Approved image integrity mismatch');serve(res,headers,'image/webp',bytes,req.method==='HEAD');}
    return true;
@@ -27,10 +29,12 @@ export function withHomepagePolish(extension){
  render(html,path){
   let output=extension.render(html,path);
   if(path!=='/sri-rama/')return output;
+  output=output.replace(/<nav\b[^>]*class="breadcrumbs"[^>]*>[\s\S]*?<\/nav>/,'');
+  output=output.replace(/(<div class="sr-experience-grid sr-values-grid sr-values-gallery"[^>]*>)/,valuesControls+'$1');
   const result=/<section id="achievements"[^>]*>[\s\S]*?<\/section>/;
   if(!result.test(output))throw Error('Missing homepage results section');
   output=output.replace(result,()=>'<section id="achievements" class="content-section sr-editorial-section"><div class="sr-editorial-heading"><p class="sr-kicker">ACADEMIC JOURNEYS</p><h2>See where our students have gone.</h2></div>'+compactHomepageGallery()+'</section>');
-  output=output.replace('</head>','<link rel="stylesheet" href="'+prefix+'owner-compact.css"><script defer src="'+prefix+'gallery.js" integrity="'+integrity+'"></script></head>');
+  output=output.replace('</head>','<link rel="stylesheet" href="'+prefix+'owner-compact.css"><script defer src="'+prefix+'gallery.js" integrity="'+integrity+'"></script><script defer src="'+prefix+'owner-values.js" integrity="'+valuesIntegrity+'"></script></head>');
   const leaders=/<section id="leadership"[^>]*>[\s\S]*?<\/section>/;
   if(!leaders.test(output))throw Error('Missing leadership section');
   output=output.replace(leaders,()=>'<section id="leadership" class="content-section sr-editorial-section sr-leadership-section"><div class="sr-editorial-heading"><p class="sr-kicker">OUR LEADERSHIP</p><h2>Who shapes your learning?</h2></div><div class="sr-owner-leaders"><article class="sr-owner-leader"><img src="/assets/founder-vijay-vardhan.webp" alt="V. Vijay Vardhan" width="92" height="112" loading="lazy" decoding="async"><div><h3>V. Vijay Vardhan</h3><p>Founder &amp; Managing Director</p></div></article><article class="sr-owner-leader"><img src="/assets/academic-director-hari-prasad.webp" alt="K. Hari Prasad" width="92" height="112" loading="lazy" decoding="async"><div><h3>K. Hari Prasad</h3><p>Academic Director · IIT Mumbai &amp; IIM Lucknow</p></div></article></div><a class="sr-text-link" href="/sri-rama/about-us/">Meet our leadership →</a></section>');
