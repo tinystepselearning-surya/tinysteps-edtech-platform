@@ -20,7 +20,7 @@ function copy(source,destination){
 }
 for(const name of ['package.json','package-lock.json','owner-session.mjs','crm-production-http.mjs','crm-production-runtime.mjs'])copy(resolve(owner,name),name);
 copy(resolve(owner,'index.mjs'),'owner-index.mjs');
-for(const name of ['crm-production-intake.mjs','crm-source.mjs','firestore-store.mjs','contract.mjs','lifecycle.mjs'])copy(resolve(intake,name),'intake/'+name);
+for(const name of ['crm-production-intake.mjs','crm-source.mjs','crm-physical-source.mjs','firestore-store.mjs','contract.mjs','lifecycle.mjs'])copy(resolve(intake,name),'intake/'+name);
 const entry=`// Generated, production-target candidate. Existing owner endpoint retained.
 export {admissionsOwnerSession} from './owner-index.mjs';
 import {initializeApp} from 'firebase-admin/app';

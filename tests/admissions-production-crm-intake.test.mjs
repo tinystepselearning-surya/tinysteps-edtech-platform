@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
-import {bindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
+import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {withVerifiedOwnerRead,markerPath,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
 async function fixture(){
  const rows=new Map(),now=Date.UTC(2026,11,3),rateSecret=randomUUID()+randomUUID(),sourceRequestId=randomUUID(),receipt=randomUUID();
@@ -191,4 +191,28 @@ test('contact point read is independently approved, current and never persisted 
  await assert.rejects(()=>svc.getLeadContact('invalid',base));
  await svc.updateWorkflow('valid',{...base,requestId:randomUUID(),expectedWorkflowRevision:0,bucket:'closed',nextFollowUpAt:null,closureReason:'not-interested'});
  await assert.rejects(()=>svc.getLeadContact('valid',base));
+});
+
+test('physical admin entry is atomic, separate from online, idempotent and requires approved contact access',async()=>{
+ const f=await fixture(),online=f.service(),original=await online.deliver('valid',f.input);
+ const b=structuredClone(f.rows.get(bindingPath));b.configurationEntryId=b.configurationKey=physicalBindingPath.split('/')[1];b.value.scope.channel='physical';b.value.programmeBindings={mpc:f.programmeId};b.value.contactAccessApproved=true;b.value.qualificationApproved=true;f.rows.set(physicalBindingPath,b);
+ const svc=f.service({channel:'physical',physicalRetentionDays:30}),base={expectedBindingRevision:1};
+ const input={...base,requestId:randomUUID(),programme:'mpc',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:'kukatpally',captureMethod:'telephone',callbackRequested:true};
+ const ctx=await svc.context('valid',{});assert.equal(ctx.scope.channel,'physical');assert.ok(ctx.operations.includes('create-physical-lead'));
+ await assert.rejects(()=>svc.createPhysicalLead('invalid',input));
+ await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,callbackRequested:false}));
+ await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,requestId:f.input.sourceRequestId}));
+ const [a,b2]=await Promise.all([svc.createPhysicalLead('valid',input),svc.createPhysicalLead('valid',input)]);
+ assert.equal(a.replayed,false);assert.equal(b2.replayed,true);assert.deepEqual({...b2,replayed:false},a);assert.notEqual(a.leadId,original.leadId);
+ const raw=f.rows.get('publicEnquiries/'+input.requestId);assert.equal(raw.channel,'physical');assert.equal(raw.campusPreference,'kukatpally');assert.equal(raw.crmDelivery.channel,'physical');
+ const lead=f.rows.get('leads/'+a.leadId);assert.equal(lead.channel,'physical');assert.equal(lead.campusId,null);assert.equal(Object.hasOwn(lead,'mobile'),false);
+ assert.equal((await svc.getLead('valid',{...base,leadId:a.leadId})).campusPreference,'kukatpally');
+ assert.equal((await svc.getLeadContact('valid',{...base,leadId:a.leadId})).mobile,input.mobile);
+ await assert.rejects(()=>online.getLead('valid',{...base,leadId:a.leadId}));await assert.rejects(()=>svc.getLead('valid',{...base,leadId:original.leadId}));
+ await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,programme:'bipc'}));
+ await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,studentName:'Different Learner'}));
+ const update={...base,requestId:randomUUID(),leadId:a.leadId,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(f.now+3600000).toISOString(),closureReason:null};
+ await svc.updateWorkflow('valid',update);assert.equal((await svc.getLead('valid',{...base,leadId:a.leadId})).workflow.bucket,'follow-up');
+ f.rows.get(physicalBindingPath).value.contactAccessApproved=false;
+ await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,requestId:randomUUID()}));await assert.rejects(()=>svc.getLeadContact('valid',{...base,leadId:a.leadId}));
 });

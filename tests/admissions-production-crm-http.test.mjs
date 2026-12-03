@@ -4,7 +4,7 @@ import {createProductionCrmHandler,productionCrmRoutes} from '../infrastructure/
 import {createCrmRuntime} from '../infrastructure/admissions/owner-portal/functions/crm-production-runtime.mjs';
 import {origin,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
 const prefix='/surya/api/crm-production/',idToken='aaa.bbb.ccc',sessionCookie='ddd.eee.fff',now=Date.UTC(2026,11,3);
-function fixture(){
+function fixture(physicalSessionService=null){
  let revoked=false,issued=0,deliveries=0,uncertain=false,authTime=now/1000;
  const auth={
   async verifyIdToken(token,check){assert.equal(token,idToken);assert.equal(check,true);return {aud:project,auth_time:authTime};},
@@ -29,7 +29,7 @@ function fixture(){
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
   async deliver(t,v){await auth.verifySessionCookie(t,true);deliveries++;if(uncertain)throw Error('Uncertain');return {leadId:'fictional-lead',replayed:false};}
  };
- const handler=createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,csrfSecret:'s'.repeat(32),now:()=>now});
+ const handler=createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,physicalSessionService,csrfSecret:'s'.repeat(32),now:()=>now});
  return {handler,auth,context,state:()=>({revoked,issued,deliveries}),stale:()=>{authTime-=301;},uncertain:()=>{uncertain=true;}};
 }
 async function call(handler,op,input={},opts={}){
@@ -63,7 +63,7 @@ test('production session uses fresh verified Firebase identity, secure forwarded
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,15);
+ assert.equal(productionCrmRoutes.length,24);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
@@ -96,4 +96,14 @@ test('runtime is unavailable without exact production environment and approvals'
   assert.equal((await call(handler,'login',{idToken})).status,503);
  }
  assert.equal(created,0);
+});
+
+test('physical routes require a session, CSRF and separately configured physical service',async()=>{
+ let writes=0;const f=fixture({async createPhysicalLead(t,v){assert.equal(t,sessionCookie);assert.equal(v.callbackRequested,true);writes++;return {leadId:'fictional-physical'};}});
+ const l=await call(f.handler,'login',{idToken}),headers={cookie:'__session='+sessionCookie,'x-crm-csrf':l.body.csrf};
+ assert.equal((await call(f.handler,'create-physical-lead',{callbackRequested:true})).status,401);
+ assert.equal((await call(f.handler,'create-physical-lead',{callbackRequested:true},{headers:{cookie:headers.cookie}})).status,403);
+ assert.equal((await call(f.handler,'create-physical-lead',{callbackRequested:true},{headers})).status,200);assert.equal(writes,1);
+ const off=fixture(),login=await call(off.handler,'login',{idToken});
+ assert.equal((await call(off.handler,'create-physical-lead',{callbackRequested:true},{headers:{cookie:headers.cookie,'x-crm-csrf':login.body.csrf}})).status,503);
 });

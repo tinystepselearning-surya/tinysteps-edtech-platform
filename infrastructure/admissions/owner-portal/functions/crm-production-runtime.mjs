@@ -10,7 +10,17 @@ export function createCrmRuntime({env=process.env,auth,db,createIntake,rateSecre
  if(!enabled)return createProductionCrmHandler();
  const currentOwner=verify=>({token,read})=>withVerifiedOwnerRead({token,verify,readTransaction:fn=>fn(read)},principal=>principal);
  const make=verify=>createIntake({db,authorize:currentOwner(verify),rateSecret,registryCommit,enabled:true});
- const idTokenService=make(token=>auth.verifyIdToken(token,true)),sessionService=make(token=>auth.verifySessionCookie(token,true));
+ const physicalEnabled=env.ADMISSIONS_CRM_PHYSICAL_ENABLED==='true'&&env.ADMISSIONS_CRM_PHYSICAL_PRIVACY_APPROVED==='true';
+ const createPhysical=verify=>physicalEnabled?createIntake({db,authorize:currentOwner(verify),rateSecret,registryCommit,enabled:true,channel:'physical',physicalRetentionDays:Number(env.ADMISSIONS_CRM_PHYSICAL_RETENTION_DAYS)}):null;
+ const idVerify=token=>auth.verifyIdToken(token,true),sessionVerify=token=>auth.verifySessionCookie(token,true);
+ const physicalSessionService=createPhysical(sessionVerify);
+ const combine=(online,physical)=>({...online,async context(token,input){
+  // Each scope is independently checked against the same current verified admin.
+  const scopes=[];for(const svc of [online,physical])if(svc)try{scopes.push(await svc.context(token,input));}catch{}
+  if(!scopes.length)throw Error('CRM unavailable');
+  return {...scopes[0],availableScopes:scopes};
+ }});
+ const idTokenService=combine(make(idVerify),createPhysical(idVerify)),sessionService=combine(make(sessionVerify),physicalSessionService);
  const csrfSecret=createHmac('sha256',rateSecret).update('tiny-steps-admissions/crm-csrf/key/v1').digest('hex');
- return createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,csrfSecret});
+ return createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,physicalSessionService,csrfSecret});
 }

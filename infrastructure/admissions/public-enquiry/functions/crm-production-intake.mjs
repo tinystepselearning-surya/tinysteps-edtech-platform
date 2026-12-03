@@ -3,17 +3,19 @@
 // Existing publicEnquiries is the unique source reservation; no parallel raw-contact store.
 import {createHash,randomUUID} from 'node:crypto';
 import {validatePersistedCrmSource} from './crm-source.mjs';
+import {physicalNormalized,newPhysicalSource,validatePhysicalSource,physicalProgrammes} from './crm-physical-source.mjs';
 import {collection as sourceCollection} from './firestore-store.mjs';
-import {expiryMillis} from './lifecycle.mjs';
+import {expiryMillis,validRetentionDays} from './lifecycle.mjs';
 export const bindingPath='config/admissions-crm-online-acquisition-v1';
-const bindingId=bindingPath.split('/')[1];
+export const physicalBindingPath='config/admissions-crm-physical-acquisition-v1';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
 const rev=v=>Number.isSafeInteger(v)&&v>=1;
 const exact=(o,k)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const need=(ok,message='CRM intake unavailable')=>{if(!ok)throw Error(message);};
-const scopeHash=s=>createHash('sha256').update(JSON.stringify([1,s.tenantId,s.organisationId,'online',null])).digest('hex');
+const scopeHash=s=>createHash('sha256').update(JSON.stringify([1,s.tenantId,s.organisationId,s.channel,null])).digest('hex');
 const principalFields=['personId','authIdentityId','tenantId','organisationId','grantId','grantRevision'];
-function approvedBinding(doc,principal,expectedRevision,registryCommit){
+function approvedBinding(doc,principal,expectedRevision,registryCommit,channel){
+ const bindingId=(channel==='physical'?physicalBindingPath:bindingPath).split('/')[1];
  need(doc?.configurationEntryId===bindingId&&doc.configurationKey===bindingId&&doc.scopeType==='platform'&&doc.tenantId===null&&rev(doc.revision)&&doc.revision===expectedRevision);
  const v=doc.value;
  const keys=['status','registryCommit','storageApproved','privacyApproved','retentionVerified','principal','scope','programmeBindings'];
@@ -25,7 +27,7 @@ function approvedBinding(doc,principal,expectedRevision,registryCommit){
  need(exact(v.principal,principalFields)&&principal&&principalFields.every(k=>v.principal[k]===principal[k]));
  need(principalFields.every(k=>k==='grantRevision'?rev(principal[k]):uuid(principal[k])));
  const s=v.scope;
- need(exact(s,['tenantId','organisationId','channel','campusId'])&&s.tenantId===principal.tenantId&&uuid(s.organisationId)&&s.channel==='online'&&s.campusId===null);
+ need(exact(s,['tenantId','organisationId','channel','campusId'])&&s.tenantId===principal.tenantId&&uuid(s.organisationId)&&s.channel===channel&&s.campusId===null);
  need(v.programmeBindings&&Object.getPrototypeOf(v.programmeBindings)===Object.prototype);
  return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true,casePolicy:v.casePolicy??null,contactAccessApproved:v.contactAccessApproved===true};
 }
@@ -45,14 +47,14 @@ function checkExisting({delivery:d,source:s,scope,programmeId,lead,inquiry}){
  need(leadStatuses.includes(lead.status)&&lead.inquiryCount===1&&expiryMillis(lead.expiresAt)===Date.parse(s.expiresAt)&&expiryMillis(inquiry.expiresAt)===Date.parse(s.expiresAt)&&expiryMillis(lead.firstInquiryAt)===Date.parse(s.receivedAt)&&expiryMillis(lead.lastInquiryAt)===Date.parse(s.receivedAt)&&expiryMillis(inquiry.receivedAt)===Date.parse(s.receivedAt));
  return {leadId:d.leadId,inquiryId:d.inquiryId,revision:lead.revision,status:lead.status,sourceReceipt:s.receipt};
 }
-export function createProductionCrmIntake({db,authorize,rateSecret,registryCommit,enabled=false,now=Date.now,newId=randomUUID}={}){
+export function createProductionCrmIntake({db,authorize,rateSecret,registryCommit,enabled=false,channel='online',physicalRetentionDays,now=Date.now,newId=randomUUID}={}){
  // authorize is a server-owned port: verify revoked Firebase ID token and all current
  // owner links in this same transaction, not a client-provided principal or cached grant.
- const guard=token=>need(enabled===true&&typeof authorize==='function'&&db&&typeof db.runTransaction==='function'&&typeof token==='string'&&token.length>0&&token.length<=8192);
+ const guard=token=>need(['online','physical'].includes(channel)&&enabled===true&&typeof authorize==='function'&&db&&typeof db.runTransaction==='function'&&typeof token==='string'&&token.length>0&&token.length<=8192);
  const readFrom=tx=>async path=>(await tx.get(db.doc(path))).data();
  async function currentBinding(tx,token,expectedRevision){
-  const read=readFrom(tx),principal=await authorize({token,read}),marker=await read(bindingPath);
-  const b=approvedBinding(marker,principal,expectedRevision??marker?.revision,registryCommit);
+  const read=readFrom(tx),principal=await authorize({token,read}),marker=await read(channel==='physical'?physicalBindingPath:bindingPath);
+  const b=approvedBinding(marker,principal,expectedRevision??marker?.revision,registryCommit,channel);
   const org=await read('organisations/'+b.scope.organisationId);
   need(org?.organisationId===b.scope.organisationId&&org.tenantId===b.scope.tenantId&&org.status==='active');
   return b;
@@ -60,9 +62,9 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  async function resolve(tx,token,input,binding=null){
   const read=readFrom(tx),b=binding??await currentBinding(tx,token,input.expectedBindingRevision);
   const sourceRef=db.doc(sourceCollection+'/'+input.sourceRequestId),raw=(await tx.get(sourceRef)).data();
-  const source=validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
-  need(Object.hasOwn(b.programmes,source.programme));
-  const programmeId=b.programmes[source.programme];need(uuid(programmeId));
+  const key=raw?.programme;need(typeof key==='string'&&Object.hasOwn(b.programmes,key));
+  const programmeId=b.programmes[key];need(uuid(programmeId));
+  const source=channel==='physical'?validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId}):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
   const programme=await read('programmes/'+programmeId);
   need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
   let existing=null,leadRecord=null;
@@ -77,7 +79,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  // First release: the verified administrator manages the whole workflow. No staff assignment.
  // Cycle and programme-course relationship remain explicit configuration proposals.
  function casePolicy(b){
-  const p=b.casePolicy;
+  need(channel==='online');const p=b.casePolicy;
   need(exact(p,['openApproved','offerings'])&&p.openApproved===true&&p.offerings&&Object.getPrototypeOf(p.offerings)===Object.prototype);
   return p;
  }
@@ -140,6 +142,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
+    if(channel==='physical')return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes).filter(x=>physicalProgrammes.includes(x)),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source',...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
     return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
@@ -211,7 +214,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // approved acquisition binding determines eligibility; never expose foreign
   // reservations, unapproved programmes, expired sources or contact data here.
   async listInbox(token,input){
-   guard(token);need(exact(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   guard(token);need(channel==='online');need(exact(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     let query=db.collection(sourceCollection).where('origin','==','https://academy.tinystepslearning.com').where('version','==',3).where('state','==','new').orderBy('receivedAt','desc').orderBy('__name__','desc');
@@ -264,7 +267,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
-    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
+    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){
@@ -354,6 +357,34 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,['admissionCaseId','expectedBindingRevision'])&&uuid(input.admissionCaseId)&&rev(input.expectedBindingRevision));
    return db.runTransaction(async tx=>{const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);const {c,lead}=await loadCase(tx,token,b,input.admissionCaseId);return {...caseView(c),workflow:workflowView(lead.row)};},{readOnly:true});
   },
+  async createPhysicalLead(token,input){
+   guard(token);need(channel==='physical'&&validRetentionDays(physicalRetentionDays)&&exact(input,['expectedBindingRevision','requestId','programme','adultName','studentName','mobile','level','campusPreference','captureMethod','callbackRequested'])&&rev(input.expectedBindingRevision));
+   const {expectedBindingRevision,...capture}=input,leadId=newId(),inquiryId=newId(),receipt=newId();
+   need([leadId,inquiryId,receipt].every(uuid)&&new Set([leadId,inquiryId,receipt,input.requestId]).size===4);
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,expectedBindingRevision);need(b.contactAccessApproved&&Object.hasOwn(b.programmes,capture.programme));
+    const programmeId=b.programmes[capture.programme];need(uuid(programmeId));
+    const programme=await readFrom(tx)('programmes/'+programmeId);need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
+    const n=physicalNormalized(capture,{scope:b.scope,actorPersonId:b.principal.personId,programmeId}),asOf=now();
+    const raw=newPhysicalSource(n,{rateSecret,receipt,now:asOf,retentionDays:physicalRetentionDays});
+    const sourceRef=db.doc(sourceCollection+'/'+n.requestId),old=(await tx.get(sourceRef)).data();
+    if(old!==undefined){
+     // Same request is reserved across both channels; conflicting content or scope is denied.
+     need(old.fingerprint===raw.fingerprint);
+     const result=await resolve(tx,token,{sourceRequestId:n.requestId,expectedBindingRevision},b);need(result.existing);
+     return {...result.existing,replayed:true};
+    }
+    const source=validatePhysicalSource({id:n.requestId,record:raw,rateSecret,asOf,scope:b.scope,programmeId});
+    const link={sourceRequestId:source.requestId,sourceReceipt:source.receipt,sourceExpiresAt:source.expiresAt},partition={...b.scope,...link,programmeId,interestTrack:source.programme};
+    const receivedAt=new Date(source.receivedAt),expiresAt=new Date(source.expiresAt);
+    const lead={...partition,leadId,status:'received',revision:1,firstInquiryAt:receivedAt,lastInquiryAt:receivedAt,inquiryCount:1,expiresAt};
+    const inquiry={...partition,inquiryId,leadId,source:n.captureMethod,campaignId:null,receivedAt,expiresAt};
+    tx.create(sourceRef,{...raw,crmDelivery:{version:1,...partition,leadId,inquiryId}});
+    tx.create(db.doc('leads/'+leadId),lead);
+    tx.create(db.doc('leads/'+leadId+'/inquiries/'+inquiryId),inquiry);
+    return {leadId,inquiryId,revision:1,status:'received',sourceReceipt:source.receipt,replayed:false};
+   });
+  },
   async inspect(token,input){
    guard(token);validateInput(input);
    return db.runTransaction(async tx=>{
@@ -362,7 +393,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    },{readOnly:true});
   },
   async deliver(token,input){
-   guard(token);validateInput(input);
+   guard(token);need(channel==='online');validateInput(input);
    const leadId=newId(),inquiryId=newId();
    need(uuid(leadId)&&uuid(inquiryId)&&leadId!==inquiryId);
    return db.runTransaction(async tx=>{
