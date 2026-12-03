@@ -53,7 +53,7 @@ function createReviewApi(){
   function show(view,push=false){
    if(!authorized)return;
    if(push&&location.pathname+location.hash!==paths[view])history.pushState(null,'',paths[view]);
-   if(current==='crm'&&view!=='crm')onHideCrm();
+   if(view!=='crm')onHideCrm();
    for(const [key,panel] of Object.entries(panels))panel.hidden=key!==view;
    nav.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
    if(view==='crm'&&current!=='crm')onShowCrm();

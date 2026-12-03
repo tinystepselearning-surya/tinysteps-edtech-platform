@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 const root=new URL('../release-evidence/admissions-crm-production/review/',import.meta.url),origin='https://admissions.tinystepslearning.com';
 const assets={'/surya/':['surya/index.html','text/html'],'/surya/crm/':['surya/crm/index.html','text/html'],'/surya/crm/crm.js':['surya/crm/crm.js','text/javascript'],'/surya/crm/crm.css':['surya/crm/crm.css','text/css'],'/surya/portal.js':['surya/portal.js','text/javascript']};
 const portal=readFileSync(new URL('site/surya/index.html',root),'utf8');
-assert.match(portal,/<article id="crm-module"><h2>CRM<\/h2>/);
+assert.match(portal,/<article id="crm-module" class="overview-module">[\s\S]*?<h2>CRM<\/h2>/);
 assert.match(portal,/<a class="module-link" href="\/surya\/crm\/" data-view="crm">Open CRM<\/a>/);
 assert.equal(portal,readFileSync(new URL('site/surya/crm/index.html',root),'utf8'));
 const browser=await chromium.launch({headless:true}),results=[];
