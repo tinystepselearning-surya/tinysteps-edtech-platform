@@ -181,3 +181,10 @@ export const approvedBlobs=Object.freeze({
   "sri-raama-neet-achievers-2024.webp": "7c3558fee7a3d9795352f6923e4d467677feab65"
 });
 export function writeApprovedGallery(root,out){const dest=resolve(out,'.'+prefix);mkdirSync(dest,{recursive:true});for(const a of assets){const bytes=readFileSync(resolve(root,assetDir,a.file));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),approvedBlobs[a.file],a.file+' approved blob mismatch');writeFileSync(resolve(dest,a.file),bytes,{flag:'wx'});}writeFileSync(resolve(dest,'gallery.css'),css,{flag:'wx'});writeFileSync(resolve(dest,'gallery.js'),client,{flag:'wx'});return [...assets.map(a=>prefix.slice(1)+a.file),prefix.slice(1)+'gallery.css',prefix.slice(1)+'gallery.js'];}
+
+// Owner-review homepage rail; existing production gallery behavior is unchanged.
+export const compactHomepageIds=Object.freeze(['jee-rank','engineering24','neet24','ipe24','engineering23','neet23']);
+export function compactHomepageGallery(){
+ const cards=compactHomepageIds.map(id=>{assert.ok(!withheld.has(id));return assets.find(a=>a.id===id)});
+ return '<div class="srvg srvg-compact" id="visual-achievements" aria-label="Selected historical student achievements">'+rail(cards,'IIT-JEE · NEET · Intermediate',false)+'<div class="srvg-compact-footer"><p class="srvg-intro">Historical institutional results and brochure panels. Select any image to view the original. Past results do not guarantee future outcomes.</p><a class="srvg-all" href="'+canonical+'">Explore all achievements →</a></div></div>';
+}
