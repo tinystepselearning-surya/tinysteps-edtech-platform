@@ -5,7 +5,25 @@ const idPattern=/^[A-Za-z0-9_-]{11}$/;
 const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
 const text=(v,max,min=1)=>{if(typeof v!=='string'||v.trim().length<min||v.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v))fail('Invalid text field');return v.trim();};
 export function youtubeId(value){let u;try{u=new URL(text(value,500));}catch{fail('Enter a valid YouTube link');}if(u.protocol!=='https:'||u.username||u.password||u.port)fail('Use an HTTPS YouTube link');let id;if(u.hostname==='youtu.be')id=u.pathname.slice(1);else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname))id=u.pathname==='/watch'?u.searchParams.get('v'): /^\/(?:shorts|embed|live)\/[^/]+\/?$/.test(u.pathname)?u.pathname.split('/')[2]:null;if(!idPattern.test(id??''))fail('Invalid YouTube video ID');return id;}
-const keys=['url','title','summary','category','tags','placements','publishedAt','durationSeconds','language','speakerLabel','transcript','rightsConfirmed','metadataVerified','publicPlayableVerified','consentReference'];
+const keys=['url','title','summary','category','tags','placements','publishedAt','durationSeconds','language','speakerLabel','transcript','rightsConfirmed','metadataVerified','publicPlayableVerified','consentReference','placementSettings'];
+// Lower priority number appears first; featured always precedes ordinary cards.
+export function validatePlacementSettings(mapped,settings){
+ if(!Array.isArray(mapped)||mapped.length>placements.length||mapped.some(x=>!placements.includes(x)))fail('Invalid placements');
+ const unique=[...new Set(mapped)];
+ if(settings===undefined)return unique.map(placement=>({placement,featured:false,priority:100}));
+ if(!Array.isArray(settings)||settings.length!==unique.length)fail('Each selected placement needs one display setting');
+ const seen=new Set();
+ for(const x of settings){if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).sort().join(',')!=='featured,placement,priority'||!unique.includes(x.placement)||seen.has(x.placement)||typeof x.featured!=='boolean'||!Number.isInteger(x.priority)||x.priority<1||x.priority>999)fail('Invalid placement display setting');seen.add(x.placement);}
+ return unique.map(placement=>({...settings.find(x=>x.placement===placement)}));
+}
+export const placementPath=placement=>'admissionsVideoPlacements/'+placement;
+export function placementCards(rows,placement){
+ if(!placements.includes(placement))fail('Invalid placement');
+ return rows.filter(r=>r.placements.includes(placement)).map(r=>{
+  const setting=validatePlacementSettings(r.placements,r.placementSettings).find(x=>x.placement===placement);
+  return {id:r.id,title:r.title,summary:r.summary.slice(0,240),category:r.category,durationSeconds:r.durationSeconds,publishedAt:r.publishedAt,featured:setting.featured,priority:setting.priority};
+ }).sort((a,b)=>Number(b.featured)-Number(a.featured)||a.priority-b.priority||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||a.id.localeCompare(b.id)).slice(0,8);
+}
 export function validateVideo(input,now=new Date()){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!keys.includes(k)))fail('Invalid video fields');
  const id=youtubeId(input.url),title=text(input.title,150),summary=text(input.summary,2000,20),category=text(input.category,80);
@@ -17,25 +35,25 @@ export function validateVideo(input,now=new Date()){
  const durationSeconds=input.durationSeconds;if(!Number.isInteger(durationSeconds)||durationSeconds<1||durationSeconds>28800)fail('Duration must be 1–28800 seconds');
  const language=text(input.language,20);if(!['en','te','hi','mul'].includes(language))fail('Choose a language');
  for(const k of ['rightsConfirmed','metadataVerified','publicPlayableVerified'])if(typeof input[k]!=='boolean')fail('Invalid verification field');
- return {id,url:'https://www.youtube.com/watch?v='+id,title,summary,category,tags,placements:mapped,publishedAt,durationSeconds,language,speakerLabel:text(input.speakerLabel??'',100,0),transcript:text(input.transcript??'',16000,0),rightsConfirmed:input.rightsConfirmed,metadataVerified:input.metadataVerified,publicPlayableVerified:input.publicPlayableVerified,consentReference:text(input.consentReference??'',250,0)};
+ return {id,url:'https://www.youtube.com/watch?v='+id,title,summary,category,tags,placements:mapped,placementSettings:validatePlacementSettings(mapped,input.placementSettings),publishedAt,durationSeconds,language,speakerLabel:text(input.speakerLabel??'',100,0),transcript:text(input.transcript??'',16000,0),rightsConfirmed:input.rightsConfirmed,metadataVerified:input.metadataVerified,publicPlayableVerified:input.publicPlayableVerified,consentReference:text(input.consentReference??'',250,0)};
 }
 export const privatePath=(tenant,id)=>'tenants/'+tenant+'/admissionsVideos/'+id;
 export const publicPath=id=>'admissionsPublishedVideos/'+id;
-export function publicProjection(r){return Object.fromEntries(['id','url','title','summary','category','tags','placements','publishedAt','durationSeconds','language','speakerLabel','transcript','updatedAt'].map(k=>[k,r[k]]));}
+export function publicProjection(r){return {...Object.fromEntries(['id','url','title','summary','category','tags','placements','publishedAt','durationSeconds','language','speakerLabel','transcript','updatedAt'].map(k=>[k,r[k]])),placementSettings:validatePlacementSettings(r.placements,r.placementSettings)};}
 export function createVideoService({auth,db,publicationEnabled=false,now=()=>new Date()}){
  // The authorization callback does not pass the transaction itself; bind it in the adapter without sharing mutable state.
  const transaction=(token,use)=>withVerifiedOwnerRead({token,verify:t=>auth.verifyIdToken(t,true),readTransaction:fn=>db.runTransaction(tx=>fn(Object.assign(path=>tx.get(db.doc(path)).then(s=>s.data()),{tx})))},(principal,read)=>use(principal,read,read.tx));
  return async(token,input)=>{
   if(!input||typeof input!=='object'||Array.isArray(input))fail('Invalid request');
   if(input.op==='list')return transaction(token,async(p,read,tx)=>{const snap=await tx.get(db.collection('tenants/'+p.tenantId+'/admissionsVideos').limit(501));if(snap.size>500)fail('Catalogue limit reached',409);return {rows:snap.docs.map(d=>d.data()).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),publicationEnabled};});
-  if(!['save','publish','unpublish'].includes(input.op))fail('Unknown action');
+  if(!['save','publish','unpublish','remap'].includes(input.op))fail('Unknown action');
   const row=input.op==='save'?validateVideo(input.video,now()):null,id=row?.id??input.id;
   if(!idPattern.test(id??'')||!Number.isInteger(input.revision)||input.revision<0)fail('Invalid video revision');
   return transaction(token,async(p,read,tx)=>{
    const path=privatePath(p.tenantId,id),existing=await read(path),shared=await read(publicPath(id));
    if((existing?.revision??0)!==input.revision)fail('Record changed; reload before saving',409);
    if(shared&&shared.tenantId!==p.tenantId)fail('Video already belongs to another catalogue',409);
-   const stamp=now().toISOString();let next;
+   const stamp=now().toISOString();let next,publicNext=null,changePublic=false;
    if(input.op==='save'){
     if(existing?.status==='published')fail('Unpublish before editing',409);
     if(!existing){const count=await tx.get(db.collection('tenants/'+p.tenantId+'/admissionsVideos').limit(500));if(count.size>=500)fail('Catalogue limit reached',409);}
@@ -44,14 +62,29 @@ export function createVideoService({auth,db,publicationEnabled=false,now=()=>new
     if(!existing)fail('Video not found',404);
     if(input.op==='publish'){
      if(!publicationEnabled)fail('Public publishing is not enabled',409);
-     if(!shared){const count=await tx.get(db.collection('admissionsPublishedVideos').limit(500));if(count.size>=500)fail('Public catalogue limit reached',409);}
      if(!existing.rightsConfirmed||!existing.metadataVerified||!existing.publicPlayableVerified||!existing.consentReference||!existing.placements.length)fail('Confirm metadata, playability, publication rights, consent and placements before publishing',409);
      next={...existing,status:'published',revision:existing.revision+1,updatedAt:stamp,updatedBy:p.personId};
-     tx.set(db.doc(publicPath(id)),{...publicProjection(next),tenantId:p.tenantId});
+     publicNext=publicProjection(next);changePublic=true;
+    }else if(input.op==='remap'){
+     if(Object.keys(input).some(k=>!['op','id','revision','placements','placementSettings'].includes(k)))fail('Only placement fields may be changed');
+     const settings=validatePlacementSettings(input.placements,input.placementSettings),mapped=settings.map(x=>x.placement);
+     if(existing.status==='published'&&(!publicationEnabled||!mapped.length))fail('Unpublish before removing all placements or changing a disabled publication',409);
+     next={...existing,placements:mapped,placementSettings:settings,revision:existing.revision+1,updatedAt:stamp,updatedBy:p.personId};
+     if(existing.status==='published'){if(!shared)fail('Public record unavailable',409);publicNext=publicProjection(next);changePublic=true;}
     }else{
      next={...existing,status:'draft',revision:existing.revision+1,updatedAt:stamp,updatedBy:p.personId};
-     if(shared)tx.delete(db.doc(publicPath(id)));
+     changePublic=!!shared;
     }
+   }
+   if(changePublic){
+    // Read catalogue once before writes; atomically maintain small per-placement feeds.
+    const snap=await tx.get(db.collection('admissionsPublishedVideos').limit(501));
+    if(snap.size>500||(!shared&&publicNext&&snap.size>=500))fail('Public catalogue limit reached',409);
+    const rows=snap.docs.map(d=>publicProjection(d.data())).filter(r=>r.id!==id);
+    if(publicNext)rows.push(publicNext);
+    const affected=new Set([...(shared?.placements??[]),...(publicNext?.placements??[])]);
+    for(const label of affected){const cards=placementCards(rows,label);tx.set(db.doc(placementPath(label)),{version:1,placement:label,cards,updatedAt:stamp});}
+    if(publicNext)tx.set(db.doc(publicPath(id)),{...publicNext,tenantId:p.tenantId});else tx.delete(db.doc(publicPath(id)));
    }
    tx.set(db.doc(path),next);
    return {row:next};
@@ -85,6 +118,12 @@ export function createPublicVideoHandler({db,enabled=false}){
   if(!enabled||!['GET','HEAD'].includes(req.method))return missing();
   try{
    const path=req.path;
+   if(path===videoRoot+'feed.json'){
+    res.set('X-Robots-Tag','noindex, nofollow');
+    const label=req.query?.placement;if(typeof label!=='string'||!placements.includes(label))return res.status(400).json({error:'Invalid placement'});
+    const snap=await db.doc(placementPath(label)).get(),data=snap.data();
+    return res.json({placement:label,cards:data?.version===1&&data.placement===label?data.cards:[]});
+   }
    if(path===videoRoot+'style.css')return res.type('text/css').send('main.wrap{max-width:1050px;margin:auto;padding:24px}iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#122d48}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.video-grid article{padding:14px;border:1px solid #dce5ef;border-radius:12px}.video-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}h1{overflow-wrap:anywhere}p{white-space:pre-wrap;overflow-wrap:anywhere}');
    if(path===videoRoot||path===videoRoot.slice(0,-1)||path===videoRoot+'sitemap.xml'){
     const snap=await db.collection('admissionsPublishedVideos').limit(501).get();if(snap.size>500)throw Error('Catalogue limit');
