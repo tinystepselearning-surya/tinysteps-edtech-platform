@@ -4,7 +4,8 @@ import {foundationalDrafts} from './admissions-dal07-foundational.mjs';
 import {refineDraft} from './admissions-dal-r04-refinements.mjs';
 import {enrichAcademicDraft,academicPreviewResources} from './admissions-dal-r10-academic.mjs';
 import {founderSnapshot,mediaBriefs} from './admissions-dal09-leadership.mjs';
-import {regionalRoot,sampleTranslation} from './admissions-dal10-regional.mjs';
+import {regionalRoot,sampleTranslation,sampleResourceTranslations,translatedResourceRows,teluguResourceHeading,teluguResourceNotice} from './admissions-dal10-regional.mjs';
+import {suggestedEditorialResources} from './admissions-dal-r10d-editorial-resources.mjs';
 import {authorities,checkedOn,usableFact} from './admissions-dal04-authorities.mjs';
 export const base='/sri-raama/insights/';
 export const leadership='/sri-raama/leadership/';
@@ -79,7 +80,8 @@ export function renderPreview(path,{asOf=new Date().toISOString().slice(0,10)}={
   body='<p class="dal-label">సంపాదకీయ నమూనా · ప్రచురణకు ఆమోదం లేదు</p><h1>'+esc(title)+'</h1><p class="dal-intro">'+esc(description)+'</p>'+section('అభ్యాస మార్గదర్శకం','<article class="dal-card"><h3>'+link(regionalSample,sampleTranslation.title)+'</h3>'+para(sampleTranslation.summary)+'</article>')+link(base,'English Academic Insights');
  }else if(path===regionalSample){
   const tr=sampleTranslation;title=tr.title;description=tr.summary;
-  body='<p class="dal-label">అనువాద ముసాయిదా · సమీక్ష అవసరం</p><article class="dal-reading" lang="te-IN"><h1>'+esc(title)+'</h1>'+para(tr.summary)+'<div class="dal-answer"><h2>సంక్షిప్తంగా</h2>'+para(tr.answer)+'</div>'+tr.sections.map(([h,t])=>section(h,para(t))).join('')+section('పరిశోధన ఆధారాలు',evidenceByArticle['weekly-error-review'].sourceIds.map(id=>'<p>'+link(sources[id].url,sources[id].title)+'</p>').join(''))+section('ఆచరణలో',para(tr.application))+section('పరిశోధన పరిమితులు',para(tr.limitations))+section('సాధారణ ప్రశ్నలు',tr.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+para(q.a)).join(''))+'<p>'+link(base+'jee/weekly-error-review/','English draft')+' · '+link(regionalRoot,'తెలుగు వ్యాసాలు')+'</p></article>';
+  const regionalResources=translatedResourceRows(suggestedEditorialResources('weekly-error-review'),sampleResourceTranslations);
+  body='<p class="dal-label">అనువాద ముసాయిదా · సమీక్ష అవసరం</p><article class="dal-reading" lang="te-IN"><h1>'+esc(title)+'</h1>'+para(tr.summary)+'<div class="dal-answer"><h2>సంక్షిప్తంగా</h2>'+para(tr.answer)+'</div>'+tr.sections.map(([h,t])=>section(h,para(t))).join('')+section('పరిశోధన ఆధారాలు',evidenceByArticle['weekly-error-review'].sourceIds.map(id=>'<p>'+link(sources[id].url,sources[id].title)+'</p>').join(''))+section('ఆచరణలో',para(tr.application))+section('పరిశోధన పరిమితులు',para(tr.limitations))+section('సాధారణ ప్రశ్నలు',tr.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+para(q.a)).join(''))+section(teluguResourceHeading,para(teluguResourceNotice)+'<ul>'+regionalResources.map(x=>'<li><strong>'+esc(x.stageLabel)+'</strong> · '+link(x.url,x.label)+para(x.reason)+'</li>').join('')+'</ul>')+'<p>'+link(base+'jee/weekly-error-review/','English draft')+' · '+link(regionalRoot,'తెలుగు వ్యాసాలు')+'</p></article>';
  }else if(path===library){
   title='Academic article library';description='Browse editorial drafts by academic topic and study intent.';
   body='<p class="dal-label">Knowledge library</p><h1>'+esc(title)+'</h1><p class="dal-intro">'+esc(description)+'</p><nav aria-label="Browse articles by topic" class="dal-topic-nav">'+topics.map(t=>link('#group-'+t.slug,t.title)).join('')+'</nav>'+topics.map(t=>'<section id="group-'+t.slug+'"><h2>'+link(base+t.slug+'/',t.title)+'</h2>'+ (drafts.some(d=>d.topic===t.slug)?articleGrid(drafts.filter(d=>d.topic===t.slug)):para('No editorial draft in this topic yet.'))+'</section>').join('')+link(research,'Explore the research desk');

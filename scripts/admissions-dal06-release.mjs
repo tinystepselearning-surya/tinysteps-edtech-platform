@@ -7,7 +7,7 @@ import {releaseCandidate} from './admissions-dal05-workflow.mjs';
 import {publicationMetadata,sources} from './admissions-dal02-evidence.mjs';
 import {usableFact} from './admissions-dal04-authorities.mjs';
 import {checkedLeadershipProfile,checkedLeadershipMedia} from './admissions-dal09-leadership.mjs';
-import {checkedTranslation,articleLanguagePaths,languageAlternates,sharingLinks,regionalRoot} from './admissions-dal10-regional.mjs';
+import {checkedTranslation,articleLanguagePaths,languageAlternates,sharingLinks,regionalRoot,translatedResourceRows,teluguResourceHeading,teluguResourceNotice} from './admissions-dal10-regional.mjs';
 import {editorialShell,editorialCards} from './admissions-dal-r03-design.mjs';
 import {validateEditorialResources,resourceStageLabels} from './admissions-dal-r10d-editorial-resources.mjs';
 import {reconcileApprovedResources} from './admissions-dal-l1-resource-acceptance.mjs';
@@ -112,8 +112,10 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
    const teGraph=structuredClone(graph),teArticle=teGraph['@graph'].find(x=>x['@type']==='BlogPosting');
    Object.assign(teArticle,{'@id':origin+tePath+'#article',mainEntityOfPage:origin+tePath,headline:c.title,description:c.summary,inLanguage:'te-IN',datePublished:tr.approvedAt,dateModified:tr.approvedAt,translationOfWork:{'@id':origin+path+'#article'}});
    teGraph['@graph']=teGraph['@graph'].filter(x=>x['@type']!=='BreadcrumbList');teGraph['@graph'].push(crumbs(tePath,teCrumbs));
+   const teResources=translatedResourceRows(resources,c.resources);
+   const teResourceBlock=teResources.length?'<h2>'+esc(teluguResourceHeading)+'</h2>'+p(teluguResourceNotice)+'<ul>'+teResources.map(x=>'<li><strong>'+esc(x.stageLabel)+'</strong> · '+link(x.url,x.label)+p(x.reason)+'</li>').join('')+'</ul>':'';
    const teRefs='<ul>'+e.sourceIds.map(id=>'<li><a href="'+esc(sources[id].url)+'" data-dal-source="'+esc(id)+'">'+esc(sources[id].title)+'</a></li>').join('')+'</ul>';
-   add({path:tePath,title:c.title,description:c.summary,type:'article',language:'te-IN',alternates,graph:teGraph,crumbItems:teCrumbs,body:'<p>'+link(authorPath,author.name)+' · '+esc(tr.approvedAt)+'</p>'+p(c.summary)+'<h2>సంక్షిప్తంగా</h2>'+p(c.answer)+c.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>పరిశోధన ఆధారాలు</h2>'+teRefs+'<h2>ఆచరణలో</h2>'+p(c.application)+'<h2>పరిశోధన పరిమితులు</h2>'+p(c.limitations)+ (c.questions.length?'<h2>సాధారణ ప్రశ్నలు</h2>'+c.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'')+'<p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">ప్రవేశ మార్గదర్శకం</a></p><p>'+link(path,'English')+'</p>'+shareBlock(tePath,c.title,true)});
+   add({path:tePath,title:c.title,description:c.summary,type:'article',language:'te-IN',alternates,graph:teGraph,crumbItems:teCrumbs,body:'<p>'+link(authorPath,author.name)+' · '+esc(tr.approvedAt)+'</p>'+p(c.summary)+'<h2>సంక్షిప్తంగా</h2>'+p(c.answer)+c.sections.map(([h,t])=>'<section><h2>'+esc(h)+'</h2>'+p(t)+'</section>').join('')+'<h2>పరిశోధన ఆధారాలు</h2>'+teRefs+'<h2>ఆచరణలో</h2>'+p(c.application)+'<h2>పరిశోధన పరిమితులు</h2>'+p(c.limitations)+ (c.questions.length?'<h2>సాధారణ ప్రశ్నలు</h2>'+c.questions.map(q=>'<h3>'+esc(q.q)+'</h3>'+p(q.a)).join(''):'')+teResourceBlock+'<p><a href="/sri-raama/apply/" data-dal-action="admission-guidance">ప్రవేశ మార్గదర్శకం</a></p><p>'+link(path,'English')+'</p>'+shareBlock(tePath,c.title,true)});
   }
  }
  const known=new Set(pages.map(x=>x.path));

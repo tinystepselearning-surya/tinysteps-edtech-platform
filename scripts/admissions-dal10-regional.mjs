@@ -1,6 +1,7 @@
 // DAL10: local-only translation approval contract. No authenticated identity or production publication.
 import {createHash} from 'node:crypto';
 import {releaseCandidate} from './admissions-dal05-workflow.mjs';
+import {validateEditorialResources} from './admissions-dal-r10d-editorial-resources.mjs';
 export const regionalRoot='/sri-raama/insights/te/';
 export const origin='https://admissions.tinystepslearning.com';
 const slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
@@ -31,6 +32,27 @@ export const sampleTranslation=Object.freeze({
 {"q":"తప్పు సరిచేసిన తర్వాత పురోగతిని ఎలా చూడాలి?","a":"నోట్స్ లేకుండా మారిన ప్రశ్నను సాధించి, వివరణను మునుపటి తర్కంతో పోల్చండి."},
 {"q":"తదుపరి వారంలో ఏమి పునశ్చరణ చేయాలి?","a":"ఇంకా పరిష్కారం కాని తప్పులతో పాటు ముందుగా సరిచేసిన కొన్ని భావనలను మళ్లీ పరీక్షించండి."}]
 });
+// L1-05: translated presentation only. URLs, programme and learning stage always come from the approved English revision.
+export const teluguResourceStageLabels=Object.freeze({explore:'పరిశీలించండి',learn:'అర్థం చేసుకోండి',practise:'అభ్యాసం చేయండి',assess:'అంచనా వేసుకోండి',revise:'పునశ్చరణ చేయండి'});
+export const teluguResourceHeading='అకాడమీ వనరులతో అభ్యాసాన్ని కొనసాగించండి';
+export const teluguResourceNotice='ఈ లింకులు అకాడమీ అభ్యాస వనరులకు తీసుకెళ్తాయి. గమ్యపేజీలలో ఉపయోగించే భాష మారవచ్చు.';
+export const sampleResourceTranslations=Object.freeze([
+ Object.freeze({id:'force',label:'న్యూటన్ గమన నియమాలు',reason:'నికర బలానికి సంబంధించిన సమీకరణాన్ని మళ్లీ పరిశీలించండి. త్వరణాన్ని కనుగొనడానికి F = ma ను మార్చి, విలువలను ప్రతిక్షేపించే ముందు ప్రమాణాలను సరిచూసుకోండి.'}),
+ Object.freeze({id:'bank',label:'JEE Main ప్రశ్నల నిధి',reason:'ఇంతకు ముందు సాధించని ఒక ప్రశ్నను ఎంచుకోండి. మీ ప్రయత్నంలో సరిచేయాల్సిన మొదటి దశను గుర్తించండి.'})
+]);
+export function translatedResourceRows(approvedResources,translations){
+ const source=validateEditorialResources(approvedResources);
+ if(translations===undefined&&source.length===0)return [];
+ check(Array.isArray(translations)&&translations.length===source.length,'Translate every selected Academy resource');
+ const seen=new Set();
+ for(let i=0;i<source.length;i++){
+  const item=translations[i];
+  check(exact(item,['id','label','reason'])&&item.id===source[i].id&&!seen.has(item.id),'Translation resource identity or order mismatch');
+  check(telugu(item.label,180)&&telugu(item.reason,600),'Complete Telugu resource labels and explanations required');
+  seen.add(item.id);
+ }
+ return source.map((x,i)=>({...x,label:translations[i].label,reason:translations[i].reason,stageLabel:teluguResourceStageLabels[x.stage]}));
+}
 export function articleLanguagePaths(topic,id){
  check(slug(topic)&&slug(id)&&['intermediate','jee','neet','eapcet','career-guidance','parent-guidance'].includes(topic),'Invalid editorial identity');
  return {en:'/sri-raama/insights/'+topic+'/'+id+'/',te:regionalRoot+topic+'/'+id+'/'};
@@ -38,7 +60,9 @@ export function articleLanguagePaths(topic,id){
 function validateTranslation(record,content,asOf){
  const release=releaseCandidate(record,asOf);
  check(record.examScope.mode==='evergreen','Year-specific translations require a separate official-fact translation review');
- check(exact(content,['title','summary','answer','sections','application','limitations','questions']),'Unexpected translation fields');
+ const fields=['title','summary','answer','sections','application','limitations','questions'];
+ check(exact(content,fields)||exact(content,[...fields,'resources']),'Unexpected translation fields');
+ translatedResourceRows(record.evidence.resources,content.resources);
  check(telugu(content.title,180)&&telugu(content.summary,500)&&telugu(content.answer)&&telugu(content.application)&&telugu(content.limitations),'Complete Telugu fields required');
  check(Array.isArray(content.sections)&&content.sections.length===record.article.sections.length&&content.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(v=>telugu(v))),'Translate every article section');
  const questions=record.evidence.questions||[];
