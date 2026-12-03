@@ -38,8 +38,12 @@ async function request(path,method='GET',body){
  token??=gcloud(['auth','print-access-token']);assert.ok(token.length>20,'No gcloud access token');
  const url=path.startsWith('https://')?path:api+path;
  assert.ok(url.startsWith(api)||url.startsWith('https://upload-firebasehosting.googleapis.com/upload/sites/'+project+'/versions/'),'Unexpected API origin');
- const res=await fetch(url,{method,redirect:'error',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':Buffer.isBuffer(body)?'application/octet-stream':'application/json'})},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});
- if(!res.ok)throw Error('Hosting API '+method+' '+new URL(url).pathname+' failed: '+res.status);
+ const res=await fetch(url,{method,redirect:'error',headers:{Authorization:'Bearer '+token,'x-goog-user-project':project,...(body===undefined?{}:{'Content-Type':Buffer.isBuffer(body)?'application/octet-stream':'application/json'})},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(60000)});
+ if(!res.ok){
+  // Keep credentials and request bodies out of diagnostic output.
+  let reason='';try{const payload=await res.json();const detail=payload.error?.details?.find(d=>d['@type']==='type.googleapis.com/google.rpc.ErrorInfo');const candidate=detail?.reason??payload.error?.status;if(typeof candidate==='string'&&/^[A-Z_]{1,80}$/.test(candidate))reason=' ('+candidate+')';}catch{}
+  throw Error('Hosting API '+method+' '+new URL(url).pathname+' failed: '+res.status+reason+'; quota project: '+project);
+ }
  const raw=await res.text();return raw?JSON.parse(raw):{};
 }
 const live=()=>request(site+'/channels/live').then(x=>{const name=x.release?.version?.name;assert.match(name??'',/^sites\/tiny-steps-admissions\/versions\/[A-Za-z0-9_-]+$/);return name;});
