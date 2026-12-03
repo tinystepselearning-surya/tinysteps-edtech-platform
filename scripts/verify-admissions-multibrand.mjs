@@ -286,6 +286,27 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
  }
  await motionTab.goto(origin+'/sri-rama/');assert.equal(await motionTab.locator('.sr-campus-tile,.w77-leader-profile,.sr-pathway').count(),0);assert.equal(await motionTab.locator('#leadership a[href="/sri-rama/about-us/"]').count(),1);assert.equal(await motionTab.locator('#campuses a[href="/sri-rama/campuses/"]').count(),1);assert.match(await motionTab.locator('#academic-pathways').innerText(),/EAPCET \(TG & AP\)/);
 
+ // Whole-student positioning and the verified institutional video links.
+ for(const [route,leadership,videos] of [['/sri-rama/',true,true],['/sri-rama/about-us/',true,true],['/sri-rama/campus-life/',false,false]]){
+  await motionTab.goto(origin+route);
+  const values=motionTab.locator('#whole-student-life');
+  assert.equal(await values.count(),1,route);
+  assert.equal(await values.locator('.sr-feature').count(),6,route);
+  assert.match(await values.innerText(),/Yoga, meditation/);
+  assert.match(await values.innerText(),/Sports days, sports meets/);
+  assert.match(await values.innerText(),/respect for different beliefs/);
+  assert.match(await values.innerText(),/day scholar/);
+  assert.match(await values.innerText(),/vary by campus/);
+  assert.equal(await motionTab.locator('#curriculum-leadership').count(),leadership?1:0,route);
+  if(leadership)assert.match(await motionTab.locator('#curriculum-leadership').innerText(),/K\. Hari Prasad.*IIT Mumbai/s);
+  const media=motionTab.locator('#voices-of-sri-raama');
+  assert.equal(await media.count(),videos?1:0,route);
+  if(videos){
+   assert.deepEqual(await media.locator('a[href^="https://www.youtube.com/"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['https://www.youtube.com/watch?v=4UbnfQrZCCo','https://www.youtube.com/watch?v=kdQp5HEaKQI']);
+   assert.equal(await media.locator('iframe').count(),0);
+  }
+ }
+
  // Page-specific decorative programme illustrations: deterministic animation sampling,
  // static reduced-motion fallback, and keyboard-operated pause controls.
  const heroMotionCases=[
