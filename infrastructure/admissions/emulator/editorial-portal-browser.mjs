@@ -34,6 +34,19 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   await a.locator('#summary').fill('Unsaved recovery fixture');
   let intercepted=0;
   const saveRoute='**/surya/blogs/api/admin-command';
+  let signalRequest,releaseRequest,uncertainAttempts=0;
+  const arrived=new Promise(resolve=>{signalRequest=resolve;}),pending=new Promise(resolve=>{releaseRequest=resolve;});
+  const uncertain=async route=>{uncertainAttempts++;signalRequest();await pending;await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({code:'REQUEST_UNCONFIRMED',error:'The request could not be confirmed. Check the saved revision before retrying.'})});};
+  await a.route(saveRoute,uncertain);
+  try{
+   await a.locator('#save').click();await arrived;
+   assert.equal(await a.locator('#summary').isDisabled(),true);assert.equal(await a.locator('#examMode').isDisabled(),true);
+   assert.equal(await a.locator('#main').evaluate(el=>el.inert),true);
+  }finally{releaseRequest();}
+  await wait(a,'status','could not be confirmed');await a.unroute(saveRoute,uncertain);
+  assert.equal(await a.locator('#summary').isDisabled(),false);assert.equal(await a.locator('#summary').inputValue(),'Unsaved recovery fixture');assert.equal(uncertainAttempts,1);
+  assert.equal(await a.locator('#main').evaluate(el=>el.inert),false);
+  report.steps.push('Pending save freezes fields and navigation; uncertain outcome preserves draft without replay');
   const expired=async route=>{intercepted++;await route.fulfill({status:401,contentType:'application/json',body:JSON.stringify({code:'REAUTH_REQUIRED',error:'Sign in again to continue.'})});};
   await a.route(saveRoute,expired);await a.locator('#save').click();await wait(a,'status','Sign in again');
   assert.equal(await a.locator('#workspace').isVisible(),false);

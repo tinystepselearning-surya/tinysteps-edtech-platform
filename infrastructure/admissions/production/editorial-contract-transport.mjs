@@ -1,5 +1,5 @@
 // L1-06B held production-compatible HTTP contract. Pure dispatcher; not a Cloud Function or listener.
-import {EditorialAuthenticationRequired,EditorialVersionConflict} from '../emulator/editorial-founder-service.mjs';
+import {editorialErrorResponse} from '../emulator/editorial-errors.mjs';
 export const editorialOrigin='https://admissions.tinystepslearning.com';
 export const editorialPrefix='/surya/blogs/api/';
 const headers=Object.freeze({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
@@ -35,10 +35,7 @@ export function createEditorialContractDispatcher(service){
   if(op!=='session'&&(typeof request.sessionKey!=='string'||!/^[a-f0-9]{64}$/.test(request.sessionKey)))return reply(401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
   try{return reply(200,await execute(op==='session'?match[1]:{token:match[1],sessionKey:request.sessionKey},input));}
   catch(e){
-   if(e instanceof EditorialAuthenticationRequired)return reply(401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
-   if(e instanceof EditorialVersionConflict)return reply(409,{code:'VERSION_CONFLICT',error:'The saved blog changed. Review the latest revision before retrying.'});
-   // No raw errors, identifiers, tokens or data from unauthorized operations.
-   return reply(403,{error:'Operation unavailable'});
+   const failure=editorialErrorResponse(e);return reply(failure.status,failure.body);
   }
  };
 }

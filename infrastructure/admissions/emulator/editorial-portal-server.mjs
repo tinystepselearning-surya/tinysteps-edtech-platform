@@ -6,7 +6,8 @@ import {pathToFileURL} from 'node:url';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore} from 'firebase-admin/firestore';
-import {createEmulatorFounderQueueService,reviewProject,EditorialAuthenticationRequired,EditorialVersionConflict} from './editorial-founder-service.mjs';
+import {createEmulatorFounderQueueService,reviewProject} from './editorial-founder-service.mjs';
+import {editorialErrorResponse} from './editorial-errors.mjs';
 const base='/surya/blogs/';
 export const origin='http://127.0.0.1:4183';
 const assets={[base]:['editorial-portal.html','text/html'],[base+'portal.js']:['editorial-portal.js','text/javascript'],[base+'portal.css']:['editorial-portal.css','text/css']};
@@ -14,26 +15,6 @@ const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noa
 const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 function local(){if(process.env.GCLOUD_PROJECT!==reviewProject||process.env.FIREBASE_AUTH_EMULATOR_HOST!=='127.0.0.1:9099'||process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8080'||process.env.GOOGLE_APPLICATION_CREDENTIALS||['GOOGLE_CLOUD_PROJECT','GCP_PROJECT'].some(k=>process.env[k]&&process.env[k]!==reviewProject))throw Error('Isolated editorial emulator required');}
 // Only known, non-sensitive validation messages are exposed after a scoped operation fails.
-const validationMessages=Object.freeze({
- 'Incomplete article':'Complete the title, summary and article sections before approval.',
- 'Editorial record too large':'The saved article exceeds the safe content size. Shorten or split the content before saving.',
- 'Editorial transaction write capacity exceeded':'This change exceeds the safe transaction budget. No partial update was saved.',
- 'Editorial transaction read capacity exceeded':'This review exceeds the safe transaction budget. No partial review is available.',
- 'Publication review exceeds safe payload capacity; partitioned release validation required':'The publication inventory is too large for one consistent review. Partitioned review is required before release.',
- 'Publication review exceeds safe single-transaction capacity; partitioned release validation required':'The publication inventory exceeds the article count limit. Partitioned review is required before release.',
- 'Unresolved research evidence':'Add valid research references, a direct answer, practical application and limitations.',
- 'Invalid article questions':'Complete each question and answer or remove the unfinished entry.',
- 'Foundational comparison has changed':'The saved article or foundational source has changed. Compare again before applying corrections.',
- 'Select valid foundational corrections':'Select one or more current differences before applying corrections.',
- 'Foundational article requires ten questions':'This foundational article requires exactly ten completed questions before review or approval. You can save incomplete drafts.',
- 'Duplicate or empty editorial question':'Use distinct, meaningful questions and answers; remove duplicated questions before review.',
- 'Foundational questions require distinct answers and question marks':'Each foundational question needs its own answer and a question mark.' ,
- 'Invalid Academy resource selections':'Choose up to eight distinct Academy resources and complete their learning explanations before approval.',
- 'Unresolved Academy resource selection':'A selected Academy resource is no longer in the current catalogue. Remove it or select its current version, then save and review again.',
- 'Exam facts missing, stale, unverified or wrong examination year':'Select current official evidence for the stated examination year.',
- 'Invalid draft evidence scope':'Select a valid year and registered official evidence, or choose evergreen.',
- 'Evergreen scope cannot carry exam facts':'Remove examination-year facts from evergreen articles.'
-});
 const send=(res,code,data)=>{res.writeHead(code,{...headers,'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));};
 async function body(req){if(req.headers['content-type']!=='application/json'||req.headers['content-encoding'])throw Error('Invalid input');let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>650000)throw Error('Body too large');chunks.push(chunk);}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));}
 export function createEditorialPortalServer(service){
@@ -74,10 +55,8 @@ export function createEditorialPortalServer(service){
     const match=/^Bearer ([^\s]{1,8192})$/.exec(req.headers.authorization??'');if(!match)throw Error('Denied');
     return send(res,200,await ops[op](match[1],x));
    }catch(e){
-    if(op!=='login'&&e instanceof EditorialAuthenticationRequired)return send(res,401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
-    if(op!=='login'&&e instanceof EditorialVersionConflict)return send(res,409,{code:'VERSION_CONFLICT',error:'The saved blog changed. Review the latest revision before retrying; your unsaved edits have not been submitted.'});
-    if(op!=='login'&&Object.hasOwn(validationMessages,e?.message))return send(res,422,{code:'VALIDATION',error:validationMessages[e.message]});
-    return send(res,403,{error:'Operation unavailable. Check access, required fields or refresh the saved blog before retrying.'});
+    if(op==='login')return send(res,403,{error:'Operation unavailable. Check access, required fields or refresh the saved blog before retrying.'});
+    const failure=editorialErrorResponse(e);return send(res,failure.status,failure.body);
    }
    finally{inflight--;}
   }catch{if(!res.headersSent)send(res,400,{error:'Request unavailable'});else res.end();}

@@ -118,3 +118,13 @@ test('revoked founder profile blocks workspace, login grant and attribution rema
  profile.status='active';f.state.get(C.grants+'/'+founderGrantKey(f.founder.uid)).status='revoked';await assert.rejects(s.session(f.founder.uid));
  assert.ok((await s.session(f.admin.uid)).founders.some(x=>x.id===f.founder.personId));
 });
+
+test('production transport shares actionable validation, conflict and uncertain-outcome error policy without backend leakage',async()=>{
+ const f=fixture(),s=f.service,d=drafts[0],e=evidenceByArticle[d.slug],dispatch=createEditorialContractDispatcher(s);
+ const a=await s.session(f.admin.uid),credential={token:f.admin.uid,sessionKey:a.sessionKey};
+ const row=await s.adminCreate(credential,{title:d.title,slug:'validation-fixture',topic:d.topic,founderId:f.founder.personId});
+ const req={method:'POST',origin:editorialOrigin,path:editorialPrefix+'admin-command',authorization:'Bearer '+f.admin.uid,sessionKey:a.sessionKey,contentType:'application/json',rawBody:Buffer.from(JSON.stringify({articleId:row.articleId,expectedVersion:row.version,action:'submit',confirmEvidence:true}))};
+ const invalid=await dispatch(req);assert.equal(invalid.status,422);assert.equal(invalid.body.code,'VALIDATION');assert.match(invalid.body.error,/title, summary and article sections/);
+ const stale=await dispatch({...req,rawBody:Buffer.from(JSON.stringify({articleId:row.articleId,expectedVersion:1,action:'submit',confirmEvidence:true}))});assert.equal(stale.status,409);
+ assert.equal((await s.adminDetail(credential,row.articleId)).version,row.version);
+});

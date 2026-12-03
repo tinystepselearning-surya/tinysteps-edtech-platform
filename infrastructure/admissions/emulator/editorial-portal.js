@@ -18,12 +18,33 @@ function scheduleExpiry(){
  expiryTimer=setTimeout(check,Math.max(0,session.expiresAt-Date.now()));
 }
 async function api(op,input){
- const r=await fetch('/surya/blogs/api/'+op,{method:'POST',headers:{'Content-Type':'application/json',...(op!=='login'&&token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input),cache:'no-store'});
- const v=await r.json();
+ let r,v;
+ try{
+  r=await fetch('/surya/blogs/api/'+op,{method:'POST',headers:{'Content-Type':'application/json',...(op!=='login'&&token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input),cache:'no-store'});
+  v=await r.json();
+  if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid response');
+ }catch{
+  // A network or response failure may follow a successful server write. Never replay automatically.
+  throw Error('The request could not be confirmed. Check the saved revision before retrying. Unsaved work remains in this tab.');
+ }
  if(!r.ok){if(op!=='login'&&r.status===401&&v.code==='REAUTH_REQUIRED')lockSession();const e=Error(v.error||'Operation unavailable');e.status=r.status;throw e;}
  return v;
 }
-async function task(fn){if(busy)return;busy=true;$('main').setAttribute('aria-busy','true');for(const b of document.querySelectorAll('button'))b.disabled=true;try{await fn();}catch(e){status(e.message||'Operation unavailable');}finally{busy=false;$('main').setAttribute('aria-busy','false');for(const b of document.querySelectorAll('button'))b.disabled=false;}}
+async function task(fn){
+ if(busy)return;
+ busy=true;
+ const main=$('main'),wasInert=main.inert;
+ // Include inputs/selects/textarea, and prevent interaction with dynamically rendered controls.
+ // Restore original disabled states, not a blanket enable (including held sign-in).
+ const controls=[...main.querySelectorAll('button,input,select,textarea')].map(control=>({control,disabled:control.disabled}));
+ main.setAttribute('aria-busy','true');main.inert=true;
+ for(const {control} of controls)control.disabled=true;
+ try{await fn();}catch(e){status(e.message||'Operation unavailable');}
+ finally{
+  for(const {control,disabled} of controls)if(control.isConnected)control.disabled=disabled;
+  main.inert=wasInert;busy=false;main.setAttribute('aria-busy','false');
+ }
+}
 function click(id,fn){$(id).addEventListener('click',()=>task(fn));}
 function clearDetail(){selected=null;dirty=false;historyBefore=null;sourceComparison=null;$('sourceDifferences').replaceChildren();show('applySource',false);$('sourcePanel').open=false;show('olderHistory',false);show('returnedFeedback',false);$('returnedFeedback').textContent='';show('reassignPanel',false);$('assignedFounder').replaceChildren();$('examMode').value='evergreen';$('examYear').value='';$('examFacts').replaceChildren();$('examHint').textContent='';show('examFields',false);show('detail',false);$('preview').replaceChildren();$('sections').replaceChildren();$('questions').replaceChildren();$('questionHint').textContent='';$('resourceSelections').replaceChildren();$('resourcePicker').replaceChildren();$('history').replaceChildren();$('feedback').value='';for(const id of ['title','summary','answer','application','limitations'])$(id).value='';$('articleTitle').textContent='';$('articleMeta').textContent='';$('approvalLabel').textContent='';$('references').replaceChildren();$('editPanel').open=false;}
 function reset(){clearTimeout(expiryTimer);expiryTimer=null;locked=false;token=null;session=null;$('loginHeading').textContent='Sign in';show('loginNote',false);$('loginNote').textContent='';rows=[];cursor=null;clearDetail();show('workspace',false);show('login',true);show('signout',false);show('createPanel',false);$('list').replaceChildren();$('email').value='';$('password').value='';$('newFounder').replaceChildren();$('importFounder').replaceChildren();$('releaseReview').replaceChildren();$('readershipReport').replaceChildren();show('adminTools',false);$('newTitle').value='';$('newSlug').value='';}

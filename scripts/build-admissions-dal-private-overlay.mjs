@@ -19,8 +19,8 @@ export function privateEditorialOverlay(){
  js=once(js,"const r=await api('login',{email:$('email').value.trim().toLowerCase(),password:$('password').value});","if(!editorialWorkspaceEnabled)throw Error('Editorial workspace activation pending');\n  const r=await requestEditorialSession({email:$('email').value.trim().toLowerCase(),password:$('password').value});");
  js=once(js,"cache:'no-store'});","cache:'no-store',redirect:'error'});");
  js=once(js,"{Authorization:'Bearer '+token}","{Authorization:'Bearer '+token,'X-Editorial-Session':session.sessionKey}");
- // Existing event handlers and DOM remain shared. Ensure task cleanup cannot re-enable held sign-in.
- js=once(js,"for(const b of document.querySelectorAll('button'))b.disabled=false;","for(const b of document.querySelectorAll('button'))b.disabled=b.id==='signin'&&!editorialWorkspaceEnabled;");
+ // Shared task restores each original disabled state, including held sign-in.
+ assert.match(js,/if\(control\.isConnected\)control\.disabled=disabled/);
  js="import {editorialWorkspaceEnabled,requestEditorialSession} from './signin.js';\n"+js;
  const files={'surya/blogs/index.html':html,'surya/blogs/portal.js':js,'surya/blogs/portal.css':read(dir+'editorial-portal.css'),'surya/blogs/signin.js':read('infrastructure/admissions/production/editorial-browser-signin.mjs')};
  assert.match(html,/noindex,nofollow,noarchive/);assert.doesNotMatch(js,/api\('login'/);assert.match(files['surya/blogs/signin.js'],/editorialWorkspaceEnabled=false/);
