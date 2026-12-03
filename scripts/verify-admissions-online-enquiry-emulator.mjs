@@ -253,13 +253,49 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const campus={version:5,requestId:randomUUID(),landingPath:'/sri-raama/apply/',programme:'mpc',campusPreference:'kukatpally',adultName:'Synthetic Campus Parent',studentName:'Synthetic Campus Learner',mobile:'9999999998',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion};
+ // Actual campus form and HTTP adapter against the isolated Firestore emulator.
+ const campusOrigin='https://admissions.tinystepslearning.com';
+ const campusModule=readFileSync(new URL('packages/admissions/campus-enquiry-form.mjs',root),'utf8');
+ const {renderCampusEnquiryCandidate}=await import('../packages/admissions/campus-enquiry-form.mjs');
  const campusSubmit=createEnquiryService({enabled:true,channel:'physical',store,retentionDays:30,rateSecret});
  const campusClient={...client,rateSubject:'fixture-campus-browser'};
- const campusReceipt=await campusSubmit(campus,campusClient);assert.deepEqual(await campusSubmit(campus,campusClient),campusReceipt);
- const campusRow=(await env.db.collection(collection).doc(campus.requestId).get()).data();assert.equal(campusRow.source,'sri-raama-website');assert.equal(campusRow.version,5);assert.equal(campusRow.channel,'physical');assert.equal(campusRow.scope.canonicalCampusId,null);assert.equal(campusRow.campusPreference,'kukatpally');assert.equal(campusRow.contactVerified,false);assert.equal((await env.db.collection(collection).get()).size,5);
+ const campusHandler=createEnquiryHandler({channel:'physical',enabled:true,submit:campusSubmit,verifyClient:async token=>token==='synthetic-campus-token'?campusClient:null});
+ const campusRequests=[];let campusReceipt=null;
+ const campusBrowser=await browser.newContext({viewport:{width:390,height:844}}),campusPage=await campusBrowser.newPage(),campusErrors=[];
+ campusPage.on('pageerror',e=>campusErrors.push(e.message));
+ try{
+ await campusPage.route('**/*',async route=>{
+  const q=route.request(),u=new URL(q.url());
+  if(u.origin!==campusOrigin){await route.abort();return;}
+  if(u.pathname==='/sri-raama/apply/'&&q.method()==='GET')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1">'+renderCampusEnquiryCandidate()+'<script type="module" src="/fixture-entry.mjs"></script></html>'});
+  if(u.pathname==='/campus-enquiry-form.mjs')return route.fulfill({contentType:'text/javascript',body:campusModule});
+  if(u.pathname==='/fixture-entry.mjs')return route.fulfill({contentType:'text/javascript',body:"import {bindCampusEnquiryCandidate,createCampusEnquiryTransport} from '/campus-enquiry-form.mjs';bindCampusEnquiryCandidate(document.querySelector('form'),{submit:createCampusEnquiryTransport({getAppCheckToken:async()=> 'synthetic-campus-token'})});"});
+  if(u.pathname!=='/api/campus-enquiry'||q.method()!=='POST'){await route.abort();return;}
+  const body=q.postDataJSON();campusRequests.push(body);
+  const req={method:'POST',originalUrl:u.pathname,get:k=>q.headers()[k.toLowerCase()],rawBody:Buffer.from(q.postData())},out={headers:{}};
+  const res={set(k,v){out.headers[k]=v;return this;},status(n){out.status=n;return this;},json(v){out.body=v;return this;},end(){return this;}};
+  await campusHandler(req,res);assert.equal(out.status,201);
+  if(campusRequests.length===1){campusReceipt=out.body;await route.abort();return;}
+  assert.deepEqual(body,campusRequests[0]);assert.deepEqual(out.body,campusReceipt);return route.fulfill({status:out.status,headers:out.headers,json:out.body});
+ });
+ await campusPage.goto(campusOrigin+'/sri-raama/apply/');
+ await campusPage.locator('[name=adultName]').fill('Synthetic Campus Parent');
+ await campusPage.locator('[name=studentName]').fill('Synthetic Campus Learner');
+ await campusPage.locator('[name=mobile]').fill('9999999998');
+ await campusPage.locator('[name=programme]').selectOption('mpc');
+ await campusPage.locator('[name=campusPreference]').selectOption('kukatpally');
+ await campusPage.locator('[name=adultAttested]').check();await campusPage.locator('[name=callbackRequested]').check();
+ await campusPage.getByRole('button',{name:'Submit enquiry'}).click();
+ await campusPage.getByText('Submission not confirmed. Retry the same enquiry.',{exact:true}).waitFor();
+ await campusPage.getByRole('button',{name:'Retry enquiry'}).click();
+ await campusPage.getByText('Enquiry received. Reference: '+campusReceipt.receipt,{exact:true}).waitFor();
+ assert.equal(campusRequests.length,2);assert.deepEqual(campusErrors,[]);
+ assert.equal(await campusPage.locator('[name=adultName]').inputValue(),'');
+ const campus=campusRequests[0],campusRow=(await env.db.collection(collection).doc(campus.requestId).get()).data();
+ assert.equal(campusRow.source,'sri-raama-website');assert.equal(campusRow.version,5);assert.equal(campusRow.channel,'physical');assert.equal(campusRow.scope.canonicalCampusId,null);assert.equal(campusRow.campusPreference,'kukatpally');assert.equal(campusRow.contactVerified,false);assert.equal((await env.db.collection(collection).get()).size,5);
  await assert.rejects(()=>campusSubmit({...campus,studentName:'Other Learner'},campusClient),/REQUEST_CONFLICT/);
- const report={campusWebReceiptVerified:true,campusWebSameStoreVerified:true,campusWebSourceIsolationVerified:true,campusWebProductionAuthorized:false,sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ }finally{await campusBrowser.close();}
+ const report={campusWebReceiptVerified:true,campusWebBrowserRetryVerified:true,campusWebSameStoreVerified:true,campusWebSourceIsolationVerified:true,campusWebProductionAuthorized:false,sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

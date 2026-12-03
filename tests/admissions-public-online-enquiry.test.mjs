@@ -478,3 +478,18 @@ test('campus browser form uses exact endpoint, explicit consent and preserves re
  let tokens=0;const bodies=[];const send=createCampusEnquiryTransport({getAppCheckToken:async()=>String(++tokens),fetcher:async(url,opts)=>{assert.equal(url,campusOrigin+'/api/campus-enquiry');assert.equal(opts.credentials,'omit');assert.equal(opts.headers['X-Firebase-AppCheck'],String(tokens));bodies.push(opts.body);return {ok:true,json:async()=>({state:'received',receipt:randomUUID()})};}});
  const input={version:5,requestId:randomUUID()};await send(input);await send(input);assert.equal(tokens,2);assert.equal(bodies[0],bodies[1]);
 });
+
+test('campus endpoint denies Academy origin, path aliases and unverified requests before storage',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,channel:'physical',store:createFirestoreEnquiryStore(fake.db)});let verified=0;
+ const handler=createEnquiryHandler({channel:'physical',enabled:true,submit,verifyClient:async token=>{verified++;return token==='synthetic-token'?client:null;}});
+ const data={version:5,requestId:randomUUID(),landingPath:'/sri-raama/apply/',programme:'mpc',campusPreference:null,adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'9999999999',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion};
+ const req=extra=>httpReq({origin:campusOrigin,originalUrl:'/api/campus-enquiry',body:data,...extra});
+ for(const originalUrl of ['/api/public-enquiry','/api/campus-enquiry/','/api/campus-enquiry?x=1'])assert.equal((await call(handler,req({originalUrl}))).status,404);
+ assert.equal((await call(handler,req({origin:academyOrigin}))).status,403);
+ assert.equal((await call(createEnquiryHandler({channel:'physical'}),req())).status,503);
+ const preflight=await call(handler,req({method:'OPTIONS'}));assert.equal(preflight.status,204);assert.equal(preflight.headers['Access-Control-Allow-Origin'],campusOrigin);
+ assert.equal(verified,0);assert.equal(fake.writes(),0);
+ assert.equal((await call(handler,req({token:'unverified'}))).status,403);assert.equal(fake.writes(),0);
+ const response=await call(handler,req());assert.equal(response.status,201);assert.equal(response.body.state,'received');assert.equal(fake.writes(),3);
+ assert.equal((await call(createEnquiryHandler(),req())).status,404);
+});
