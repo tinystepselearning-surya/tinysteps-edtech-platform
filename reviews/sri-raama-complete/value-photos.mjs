@@ -28,7 +28,7 @@ export function withValuePhotos(extension,dir){
    let output=extension.render(html,path);
    if(!available.length||!output.includes('sr-values-gallery'))return output;
    output=output.replace(/<div class="sr-value-visual" data-value-photo="([a-z]+)" aria-hidden="true">/g,(tag,name)=>available.includes(name)?tag+'<img src="/__owner-values/'+name+'.webp" width="960" height="540" alt="" loading="lazy" decoding="async">':tag);
-   return output.replace('<div class="sr-values-hint">','<p class="sr-illustrative-caption">AI-generated illustrative imagery · Not photographs of Sri Raama students or facilities.</p><div class="sr-values-hint">');
+   return output;
   }
  };
 }
