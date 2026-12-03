@@ -316,7 +316,7 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   const scholarship=motionTab.locator('#merit-scholarships');
   assert.equal(await scholarship.count(),1,route);
   assert.match(await scholarship.innerText(),/institution-funded merit scholarship/);
-  assert.match(await scholarship.innerText(),/Class 10 board examination performance/);
+  assert.match(await scholarship.innerText(),/Class 10 board examination performance and available academic evidence will inform the initial scholarship application review/);
   assert.match(await scholarship.innerText(),/applications are not yet open/);
   assert.equal(await scholarship.locator('form,input,iframe').count(),0);
   if(route.endsWith('/apply/')){
