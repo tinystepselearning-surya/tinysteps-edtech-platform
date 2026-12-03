@@ -35,3 +35,5 @@ test('activation binds current scope, expires and disables without publication p
  const off=planEditorialDeactivation(active,1);assert.equal(off.next.status,'disabled');assert.equal(off.next.revision,2);assert.equal(off.productionAuthorized,false);assert.equal(active.status,'active');assert.throws(()=>verifyEditorialActivation(off.next,f.scope,now));assert.throws(()=>planEditorialDeactivation(active,2));assert.equal(planEditorialDeactivation(off.next,2).changed,false);
  f.scope.revision++;assert.throws(()=>verifyEditorialActivation(active,f.scope,now));
 });
+
+test('finite delegation allowed, expired delegation rejected',async()=>{const f=fixture();f.scope.effectiveEndAt=end;f.state.get('schoolPartnerships/'+f.scope.partnershipId).effectiveEndAt=end;assert.equal((await f.run()).applyAuthorized,false);f.scope.effectiveEndAt=now;await assert.rejects(f.run());});

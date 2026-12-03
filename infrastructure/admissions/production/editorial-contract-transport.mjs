@@ -32,7 +32,8 @@ export function createEditorialContractDispatcher(service){
   try{input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(request.rawBody));}catch{return reply(400,{error:'Invalid request'});}
   const [keys,execute]=ops[op];
   if(!input||Object.getPrototypeOf(input)!==Object.prototype||(keys!==null&&!exact(input,keys)))return reply(400,{error:'Invalid request'});
-  try{return reply(200,await execute(match[1],input));}
+  if(op!=='session'&&(typeof request.sessionKey!=='string'||!/^[a-f0-9]{64}$/.test(request.sessionKey)))return reply(401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
+  try{return reply(200,await execute(op==='session'?match[1]:{token:match[1],sessionKey:request.sessionKey},input));}
   catch(e){
    if(e instanceof EditorialAuthenticationRequired)return reply(401,{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'});
    if(e instanceof EditorialVersionConflict)return reply(409,{code:'VERSION_CONFLICT',error:'The saved blog changed. Review the latest revision before retrying.'});

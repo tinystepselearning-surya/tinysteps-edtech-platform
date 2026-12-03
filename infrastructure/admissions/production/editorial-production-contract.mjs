@@ -45,8 +45,12 @@ export async function verifyProposedEditorialScope(tx,grant,now){
  // Partnership direction follows the proposed institution binding; must be independently approved before live use.
  requireThat(partnership?.schoolPartnershipId===marker.partnershipId&&partnership.tenantId===marker.tenantId&&partnership.providerOrganisationId===marker.platformOrganisationId&&partnership.customerOrganisationId===marker.institutionOrganisationId&&active(partnership,now));
  requireThat(platform?.organisationId===marker.platformOrganisationId&&platform.tenantId===marker.tenantId&&platform.status==='active'&&platform.type==='company');
- const activationRevision=verifyEditorialActivation(await tx.read(editorialActivationPath),marker,now);
- return [marker.revision,marker.partnershipId,marker.institutionOrganisationId,marker.platformOrganisationId,marker.effectiveStartAt,marker.effectiveEndAt,partnership.effectiveStartAt,partnership.effectiveEndAt,activationRevision];
+ const activation=await tx.read(editorialActivationPath);
+ const activationRevision=verifyEditorialActivation(activation,marker,now);
+ // A reactivation must advance effectiveStartAt. Round up to the Firebase auth_time resolution.
+ const minimumAuthTime=Math.ceil(Math.max(...[marker.effectiveStartAt,partnership.effectiveStartAt,activation.effectiveStartAt].map(Date.parse))/1000);
+ const expiresAt=Math.min(...[marker.effectiveEndAt,partnership.effectiveEndAt,activation.effectiveEndAt].filter(x=>x!==null).map(Date.parse));
+ return {revisions:[marker.revision,marker.partnershipId,marker.institutionOrganisationId,marker.platformOrganisationId,marker.effectiveStartAt,marker.effectiveEndAt,partnership.effectiveStartAt,partnership.effectiveEndAt,activationRevision,activation.effectiveStartAt,activation.effectiveEndAt],minimumAuthTime,expiresAt};
 }
 export function createProductionEditorialContractService({verifyToken,transaction,clock}){
  // Deliberately no Firebase Admin SDK construction or production credentials.

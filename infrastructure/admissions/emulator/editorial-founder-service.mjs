@@ -48,14 +48,19 @@ export function createEditorialContractRehearsalCore({verifyToken,transaction,cl
 }
 function createScopedEditorialService({verifyToken,transaction,clock=()=>new Date(),projectId,authorizeScope}){
  need(typeof verifyToken==='function'&&typeof transaction==='function');
- async function run(token,work,readOnly,role='founder'){
+ async function run(credential,work,readOnly,role='founder'){
+  const protectedRequest=!!authorizeScope&&role!==null;
+  if(protectedRequest&&(!exact(credential,['token','sessionKey'])||typeof credential.sessionKey!=='string'||!/^[a-f0-9]{64}$/.test(credential.sessionKey)))throw new EditorialAuthenticationRequired();
+  const token=protectedRequest?credential.token:credential;
   need(typeof token==='string'&&token.length>0&&token.length<=8192);
-  let t;try{t=await verifyToken(token,true);}catch{throw new EditorialAuthenticationRequired();}
+  const verify=async()=>{try{return await verifyToken(token,true);}catch{throw new EditorialAuthenticationRequired();}};
+  let t=await verify(),attempt=0;
+  return transaction(async raw=>{
+   if(attempt++>0)t=await verify();
   const clockValue=clock();need(clockValue instanceof Date&&Number.isFinite(clockValue.getTime()));
   const now=clockValue.toISOString(),asOf=now.slice(0,10);
   need(t?.aud===projectId&&t.email_verified===true&&t.firebase?.sign_in_provider==='password'&&typeof t.uid==='string'&&t.uid.length>0&&t.uid.length<=128&&Number.isSafeInteger(t.auth_time)&&t.auth_time<=Math.floor(clockValue.getTime()/1000));
   if(Math.floor(clockValue.getTime()/1000)-t.auth_time>900)throw new EditorialAuthenticationRequired();
-  return transaction(async raw=>{
    // Budgets are new for every transaction attempt; no cross-request read or authorization cache.
    const tx=guardEditorialTransaction(raw,{encode:(path,value)=>value===undefined||value===null?value:encodeArticle(path,value)});
    const g=await tx.read(collections.grants+'/'+founderGrantKey(t.uid));
@@ -65,9 +70,12 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    need(p?.personId===g.personId&&p.kind==='adult'&&p.status==='active'&&i?.authIdentityId===g.authIdentityId&&i.personId===g.personId&&i.provider==='firebase'&&i.providerSubject===t.uid&&i.status==='active');
    need(m?.organisationMembershipId===g.organisationMembershipId&&m.personId===g.personId&&m.organisationId===g.organisationId&&m.role==='member'&&m.status==='active'&&m.effectiveEndAt===null&&current(m.effectiveStartAt,now));
    need(tm?.tenantMembershipId===g.tenantMembershipId&&tm.personId===g.personId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&current(tm.effectiveStartAt,now));
-   const scopeRevision=authorizeScope?await authorizeScope(tx,g,now):null;
-   const sessionKey=hash(JSON.stringify([projectId,t.uid,g.personId,g.tenantId,g.organisationId,g.authIdentityId,g.organisationMembershipId,g.tenantMembershipId,g.role,g.revision,...(authorizeScope?[scopeRevision]:[])]));
-   return work(tx,g,now,asOf,{sessionKey,expiresAt:(t.auth_time+901)*1000});
+   if(g.role==='founder')await authorFor(tx,g,g.personId,now,asOf);
+   const scopeBinding=authorizeScope?await authorizeScope(tx,g,now):null;
+   if(scopeBinding&&t.auth_time<scopeBinding.minimumAuthTime)throw new EditorialAuthenticationRequired();
+   const sessionKey=hash(JSON.stringify([projectId,t.uid,g.personId,g.tenantId,g.organisationId,g.authIdentityId,g.organisationMembershipId,g.tenantMembershipId,g.role,g.revision,...(authorizeScope?[scopeBinding.revisions]:[])]));
+   if(protectedRequest&&credential.sessionKey!==sessionKey)throw new EditorialAuthenticationRequired();
+   return work(tx,g,now,asOf,{sessionKey,expiresAt:Math.min((t.auth_time+901)*1000,scopeBinding?.expiresAt??Infinity)});
   },{readOnly});
  }
  function scoped(x,g){return x&&uuid(x.articleId)&&same(x,g)&&x.status===x.record?.status&&uuid(x.assignedFounderId)&&x.record.author?.id===x.assignedFounderId;}
@@ -83,7 +91,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
   need(m?.organisationMembershipId===profile.organisationMembershipId&&m.personId===founderId&&m.organisationId===g.organisationId&&m.status==='active'&&m.effectiveEndAt===null&&m.role==='member'&&current(m.effectiveStartAt,now));
   need(tm?.tenantMembershipId===profile.tenantMembershipId&&tm.personId===founderId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&current(tm.effectiveStartAt,now));
   const a=profile.author;
-  need(exact(a,['id','name','designation','bio','slug','approved','approvedAt'])&&a.id===founderId&&a.approved===true&&typeof a.approvedAt==='string'&&a.approvedAt<=asOf);
+  need(exact(a,['id','name','designation','bio','slug','approved','approvedAt'])&&a.id===founderId&&a.approved===true&&typeof a.approvedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.approvedAt)&&instant(a.approvedAt+'T00:00:00.000Z')&&a.approvedAt<=asOf&&typeof a.name==='string'&&a.name.trim()&&a.name.length<=180&&typeof a.designation==='string'&&a.designation.trim()&&a.designation.length<=180&&typeof a.bio==='string'&&a.bio.trim()&&a.bio.length<=8000&&typeof a.slug==='string'&&a.slug.length<=100&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug));
   return structuredClone(a);
  }
  function boundedEdit(input){

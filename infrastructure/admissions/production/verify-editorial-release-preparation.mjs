@@ -54,7 +54,7 @@ export function evaluateEditorialRelease(m=manifest,indexes=proposal){
  assert.match(editorial,/reviewProject='demo-edx-admissions-dal'/);
  assert.match(editorial,/projectId===reviewProject/);
  assert.match(runtime,/db\?\.projectId===reviewProject/);assert.match(runtime,/FIRESTORE_EMULATOR_HOST==='127\.0\.0\.1:8080'/);
- assert.match(contract,/verifyEditorialActivation\(await tx\.read\(editorialActivationPath\),marker,now\)/);
+ assert.match(contract,/verifyEditorialActivation\(activation,marker,now\)/);assert.match(contract,/minimumAuthTime/);assert.match(editorial,/credential\.sessionKey!==sessionKey/);
  assert.match(activation,/record\.publicPublicationEnabled===false/);assert.match(browser,/editorialWorkspaceEnabled=false/);
  assert.match(hold,/HOLD_NO_APPROVED_EDITORIAL_REGISTRY/);assert.match(builder,/assertEditorialHold\(out,/);
  // Preserve uncertainty, do not infer delegated authority from owner identity or source-only proposals.

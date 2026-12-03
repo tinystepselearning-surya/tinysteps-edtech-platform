@@ -158,14 +158,16 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
    // Test harness ONLY executes the reviewed proposal in the isolated demo database.
    const batch=db.batch();for(const item of plan.creates)batch.create(db.doc(item.path),item.value);await batch.commit();
   }
-  const runtime=createFirebaseEditorialRuntimeRehearsal({db,auth}),req=(account,op,input)=>runtime.dispatch({method:'POST',origin:editorialOrigin,path:editorialPrefix+op,authorization:'Bearer '+account.token,contentType:'application/json',rawBody:Buffer.from(JSON.stringify(input))});
-  assert.equal((await req(admin,'session',{})).body.role,'platform-admin');
+  const runtime=createFirebaseEditorialRuntimeRehearsal({db,auth}),sessionKeys=new Map(),req=(account,op,input,key=sessionKeys.get(account.uid))=>runtime.dispatch({method:'POST',origin:editorialOrigin,path:editorialPrefix+op,authorization:'Bearer '+account.token,sessionKey:key,contentType:'application/json',rawBody:Buffer.from(JSON.stringify(input))});
+  const adminSession=await req(admin,'session',{}),founderSession=await req(founder,'session',{});assert.equal(adminSession.body.role,'platform-admin');assert.equal(founderSession.body.role,'founder');
+  sessionKeys.set(admin.uid,adminSession.body.sessionKey);sessionKeys.set(founder.uid,founderSession.body.sessionKey);
+  assert.equal((await req(admin,'publication-review',{},null)).status,401);
   assert.equal((await req(outside,'session',{})).status,403);
   const pc=await req(admin,'admin-create',{title:d.title,slug:'runtime-'+randomUUID(),topic:d.topic,founderId:founder.personId});assert.equal(pc.status,200);
   const pcommand=(row,action,extra={})=>req(admin,'admin-command',{articleId:row.articleId,expectedVersion:row.version,action,...extra});
   const pe=await pcommand(pc.body,'save-draft',{patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}});assert.equal(pe.status,200);
   const pr=await pcommand(pe.body,'submit',{confirmEvidence:true});assert.equal(pr.status,200);
-  assert.equal((await req(peer,'founder-detail',{articleId:pr.body.articleId})).status,403);
+  assert.equal((await req(peer,'founder-detail',{articleId:pr.body.articleId},founderSession.body.sessionKey)).status,403);
   const pa=await req(founder,'founder-decide',{articleId:pr.body.articleId,expectedVersion:pr.body.version,decision:'approve',confirmAttribution:true});assert.equal(pa.status,200);
   const pp=await pcommand(pa.body,'prepare-release');assert.equal(pp.status,200);
   const pv=await req(admin,'publication-review',{});assert.equal(pv.status,200);assert.equal(pv.body.articleCount,1);assert.equal(pv.body.productionAuthorized,false);
@@ -174,8 +176,15 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   assert.ok((await db.collection(productionC.revisions).where('articleId','==',pp.body.articleId).get()).size>=2);
   assert.equal((await req(admin,'admin-history',{articleId:pp.body.articleId,limit:2,before:null})).status,200);
   const disabled=planEditorialDeactivation(activationRecord,1);await db.doc(editorialActivationPath).set(disabled.next);assert.equal((await req(admin,'publication-review',{})).status,403);
-  await db.doc(editorialActivationPath).set({...activationRecord,revision:3});assert.equal((await req(admin,'publication-review',{})).status,200);
-  await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(admin,'publication-review',{})).status,403);
+  const oldAuthTime=(await auth.verifyIdToken(admin.token,true)).auth_time,epoch=new Date((oldAuthTime+1)*1000).toISOString();
+  await db.doc(editorialActivationPath).set({...activationRecord,revision:3,effectiveStartAt:epoch});
+  const waitMs=Math.max(0,Date.parse(epoch)-Date.now()+100);if(waitMs)await new Promise(resolve=>setTimeout(resolve,waitMs));
+  assert.equal((await req(admin,'publication-review',{})).status,401);assert.equal((await req(admin,'session',{})).status,401);
+  const signed=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:admin.email,password:admin.password,returnSecureToken:true})});
+  assert.equal(signed.status,200);const freshAdmin={...admin,token:(await signed.json()).idToken};
+  const freshSession=await req(freshAdmin,'session',{});assert.equal(freshSession.status,200);assert.notEqual(freshSession.body.sessionKey,adminSession.body.sessionKey);
+  assert.equal((await req(freshAdmin,'publication-review',{},adminSession.body.sessionKey)).status,401);sessionKeys.set(admin.uid,freshSession.body.sessionKey);assert.equal((await req(freshAdmin,'publication-review',{})).status,200);
+  await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(freshAdmin,'publication-review',{})).status,403);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
   // Record only aggregate test evidence after all assertions, never tokens, account IDs or article data.

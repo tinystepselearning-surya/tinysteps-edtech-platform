@@ -18,6 +18,7 @@ export function privateEditorialOverlay(){
  html=once(html,'<button id="readershipReview">Preview readership report</button>','<button id="readershipReview" hidden>Readership reporting unavailable</button>');
  js=once(js,"const r=await api('login',{email:$('email').value.trim().toLowerCase(),password:$('password').value});","if(!editorialWorkspaceEnabled)throw Error('Editorial workspace activation pending');\n  const r=await requestEditorialSession({email:$('email').value.trim().toLowerCase(),password:$('password').value});");
  js=once(js,"cache:'no-store'});","cache:'no-store',redirect:'error'});");
+ js=once(js,"{Authorization:'Bearer '+token}","{Authorization:'Bearer '+token,'X-Editorial-Session':session.sessionKey}");
  // Existing event handlers and DOM remain shared. Ensure task cleanup cannot re-enable held sign-in.
  js=once(js,"for(const b of document.querySelectorAll('button'))b.disabled=false;","for(const b of document.querySelectorAll('button'))b.disabled=b.id==='signin'&&!editorialWorkspaceEnabled;");
  js="import {editorialWorkspaceEnabled,requestEditorialSession} from './signin.js';\n"+js;
