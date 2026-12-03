@@ -1,6 +1,7 @@
 // L1-06B proposed scope contract. No actual scope binding, registry allocation or authority is created.
 import {collections as logical,createEditorialProductionContractCore,createEditorialContractRehearsalCore} from '../emulator/editorial-founder-service.mjs';
 import {readFileSync} from 'node:fs';
+import {editorialActivationPath,verifyEditorialActivation} from './editorial-activation-contract.mjs';
 const config=JSON.parse(readFileSync(new URL('./editorial-release-preparation.json',import.meta.url),'utf8'));
 const names=Object.freeze({...config.proposedCollections});
 export const productionEditorialCollections=names;
@@ -15,7 +16,7 @@ const mapped=new Map(Object.keys(logical).map(k=>[logical[k],names[k]]));
 const writable=new Set([logical.articles,logical.audit,logical.slugs,logical.revisions]);
 function mappedPath(path,write=false){
  requireThat(typeof path==='string');
- if(!write&&path===proposedScopePath)return path;
+ if(!write&&(path===proposedScopePath||path===editorialActivationPath))return path;
  const parts=path.split('/');requireThat(parts.length===2&&/^[a-z0-9-]{1,128}$/i.test(parts[1]));
  const [collection,id]=parts;
  if(write)requireThat(writable.has(collection));
@@ -44,7 +45,8 @@ export async function verifyProposedEditorialScope(tx,grant,now){
  // Partnership direction follows the proposed institution binding; must be independently approved before live use.
  requireThat(partnership?.schoolPartnershipId===marker.partnershipId&&partnership.tenantId===marker.tenantId&&partnership.providerOrganisationId===marker.platformOrganisationId&&partnership.customerOrganisationId===marker.institutionOrganisationId&&active(partnership,now));
  requireThat(platform?.organisationId===marker.platformOrganisationId&&platform.tenantId===marker.tenantId&&platform.status==='active'&&platform.type==='company');
- return [marker.revision,marker.partnershipId,marker.institutionOrganisationId,marker.platformOrganisationId,marker.effectiveStartAt,marker.effectiveEndAt,partnership.effectiveStartAt,partnership.effectiveEndAt];
+ const activationRevision=verifyEditorialActivation(await tx.read(editorialActivationPath),marker,now);
+ return [marker.revision,marker.partnershipId,marker.institutionOrganisationId,marker.platformOrganisationId,marker.effectiveStartAt,marker.effectiveEndAt,partnership.effectiveStartAt,partnership.effectiveEndAt,activationRevision];
 }
 export function createProductionEditorialContractService({verifyToken,transaction,clock}){
  // Deliberately no Firebase Admin SDK construction or production credentials.

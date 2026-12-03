@@ -12,6 +12,8 @@ import {suggestedEditorialResources} from '../../../scripts/admissions-dal-r10d-
 import {createFirebaseEditorialRuntimeRehearsal} from '../production/editorial-firebase-runtime.mjs';
 import {productionEditorialCollections as productionC,proposedScopePath} from '../production/editorial-production-contract.mjs';
 import {editorialOrigin,editorialPrefix} from '../production/editorial-contract-transport.mjs';
+import {editorialActivationPath,scopeBindingDigest,planEditorialDeactivation} from '../production/editorial-activation-contract.mjs';
+import {planEditorialGrant} from '../production/editorial-grant-planner.mjs';
 test('actual Firebase Auth and Firestore: two roles, direct and delegated approvals, revision conflicts, deletion and deny-all clients',{timeout:180000},async()=>{
  assert.equal(process.env.GCLOUD_PROJECT,reviewProject);
  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.ok(!process.env.GOOGLE_APPLICATION_CREDENTIALS);
@@ -143,8 +145,17 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   await db.doc('organisations/'+platformId).create({tenantId:scope.tenantId,organisationId:platformId,type:'company',status:'active'});
   await db.doc('schoolPartnerships/'+partnershipId).create({schoolPartnershipId:partnershipId,tenantId:scope.tenantId,providerOrganisationId:platformId,customerOrganisationId:scope.organisationId,status:'active',effectiveStartAt:start,effectiveEndAt:null});
   await db.doc(proposedScopePath).create({schemaVersion:1,status:'active',revision:1,tenantId:scope.tenantId,institutionOrganisationId:scope.organisationId,platformOrganisationId:platformId,partnershipId,permission:'academic-editorial',effectiveStartAt:start,effectiveEndAt:null});
-  for(const account of [admin,founder])await db.doc(productionC.grants+'/'+founderGrantKey(account.uid)).create((await db.doc(collections.grants+'/'+founderGrantKey(account.uid)).get()).data());
-  await db.doc(productionC.profiles+'/'+founder.personId).create((await db.doc(collections.profiles+'/'+founder.personId).get()).data());
+  const scopeRecord=(await db.doc(proposedScopePath).get()).data();
+  const activationRecord={schemaVersion:1,status:'active',revision:1,scopeDigest:scopeBindingDigest(scopeRecord),effectiveStartAt:start,effectiveEndAt:'2100-01-01T00:00:00.000Z',publicPublicationEnabled:false};
+  await db.doc(editorialActivationPath).create(activationRecord);
+  for(const account of [admin,founder]){
+   const old=(await db.doc(collections.grants+'/'+founderGrantKey(account.uid)).get()).data();
+   const author=old.role==='founder'?(await db.doc(collections.profiles+'/'+founder.personId).get()).data().author:null;
+   const plan=await db.runTransaction(async tx=>planEditorialGrant({input:{uid:account.uid,role:old.role,personId:old.personId,authIdentityId:old.authIdentityId,organisationMembershipId:old.organisationMembershipId,tenantMembershipId:old.tenantMembershipId,author,confirmExplicitGrant:true},account:await auth.getUser(account.uid),read:async p=>(await tx.get(db.doc(p))).data(),now:new Date().toISOString()}),{readOnly:true});
+   assert.equal(plan.productionAuthorized,false);
+   // Test harness ONLY executes the reviewed proposal in the isolated demo database.
+   const batch=db.batch();for(const item of plan.creates)batch.create(db.doc(item.path),item.value);await batch.commit();
+  }
   const runtime=createFirebaseEditorialRuntimeRehearsal({db,auth}),req=(account,op,input)=>runtime.dispatch({method:'POST',origin:editorialOrigin,path:editorialPrefix+op,authorization:'Bearer '+account.token,contentType:'application/json',rawBody:Buffer.from(JSON.stringify(input))});
   assert.equal((await req(admin,'session',{})).body.role,'platform-admin');
   assert.equal((await req(outside,'session',{})).status,403);
@@ -160,6 +171,8 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   assert.ok(!(await db.doc(collections.articles+'/'+pp.body.articleId).get()).exists);
   assert.ok((await db.collection(productionC.revisions).where('articleId','==',pp.body.articleId).get()).size>=2);
   assert.equal((await req(admin,'admin-history',{articleId:pp.body.articleId,limit:2,before:null})).status,200);
+  const disabled=planEditorialDeactivation(activationRecord,1);await db.doc(editorialActivationPath).set(disabled.next);assert.equal((await req(admin,'publication-review',{})).status,403);
+  await db.doc(editorialActivationPath).set({...activationRecord,revision:3});assert.equal((await req(admin,'publication-review',{})).status,200);
   await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(admin,'publication-review',{})).status,403);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));

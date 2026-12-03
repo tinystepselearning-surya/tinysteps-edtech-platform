@@ -323,7 +323,7 @@ jobs:
           java-version: '21'
       - name: Verify DAL source syntax and unit tests
         run: |
-          for file in scripts/admissions-dal*.mjs scripts/verify-admissions-dal*.mjs infrastructure/admissions/emulator/editorial-*.mjs infrastructure/admissions/emulator/editorial-portal.js tests/admissions-dal*.test.mjs; do
+          for file in scripts/admissions-dal*.mjs scripts/verify-admissions-dal*.mjs infrastructure/admissions/emulator/editorial-*.mjs infrastructure/admissions/production/editorial-*.mjs infrastructure/admissions/production/verify-editorial-release-preparation.mjs infrastructure/admissions/emulator/editorial-portal.js scripts/build-admissions-dal-private-overlay.mjs tests/admissions-dal*.test.mjs; do
             node --check "$file" || exit 1
           done
           node --test tests/admissions-dal*.test.mjs

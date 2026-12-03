@@ -4,6 +4,7 @@ import {createProductionEditorialContractService,productionEditorialCollections 
 import {createEditorialContractDispatcher,editorialOrigin,editorialPrefix} from '../infrastructure/admissions/production/editorial-contract-transport.mjs';
 import {founderGrantKey,collections as reviewCollections,createFounderQueueService} from '../infrastructure/admissions/emulator/editorial-founder-service.mjs';
 import {drafts} from '../scripts/admissions-dal01-preview.mjs';
+import {editorialActivationPath,scopeBindingDigest} from '../infrastructure/admissions/production/editorial-activation-contract.mjs';
 import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
 const now=new Date('2026-12-03T12:00:00.000Z'),start='2026-12-01T00:00:00.000Z',day=now.toISOString().slice(0,10),project='tiny-steps-admissions';
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),tenantId=id(1),organisationId=id(2),platformId=id(3),partnershipId=id(4);
@@ -12,6 +13,7 @@ function fixture(){
  put('tenants/'+tenantId,{tenantId,status:'active'});put('organisations/'+organisationId,{tenantId,organisationId,status:'active',type:'school'});put('organisations/'+platformId,{tenantId,organisationId:platformId,type:'company',status:'active'});
  put('schoolPartnerships/'+partnershipId,{schoolPartnershipId:partnershipId,tenantId,providerOrganisationId:platformId,customerOrganisationId:organisationId,status:'active',effectiveStartAt:start,effectiveEndAt:null});
  put(proposedScopePath,{schemaVersion:1,status:'active',revision:1,tenantId,institutionOrganisationId:organisationId,platformOrganisationId:platformId,partnershipId,permission:'academic-editorial',effectiveStartAt:start,effectiveEndAt:null});
+ put(editorialActivationPath,{schemaVersion:1,status:'active',revision:1,scopeDigest:scopeBindingDigest(state.get(proposedScopePath)),effectiveStartAt:start,effectiveEndAt:'2026-12-04T00:00:00.000Z',publicPublicationEnabled:false});
  function actor(uid,n,role,org=organisationId,grant=true){
   const personId=id(n),authIdentityId=id(n+1),organisationMembershipId=id(n+2),tenantMembershipId=id(n+3),scope={tenantId,organisationId:org};
   const g={...scope,personId,authIdentityId,organisationMembershipId,tenantMembershipId,role,status:'active',revision:1,effectiveStartAt:start,effectiveEndAt:null};
@@ -63,7 +65,7 @@ test('production-shaped contract uses same workflow, explicit scoped grants and 
 test('current scope/partnership required on every transaction; invalid audience, revoked grant and changed scope rejected',async()=>{
  const f=fixture(),s=f.service,token=f.tokens.get(f.admin.uid),marker=f.state.get(proposedScopePath),partner=f.state.get('schoolPartnerships/'+partnershipId);
  const first=await s.session(f.admin.uid);
- marker.revision++;assert.notEqual((await s.session(f.admin.uid)).sessionKey,first.sessionKey);
+ marker.revision++;await assert.rejects(s.session(f.admin.uid));f.state.get(editorialActivationPath).scopeDigest=scopeBindingDigest(marker);assert.notEqual((await s.session(f.admin.uid)).sessionKey,first.sessionKey);
  for(const [obj,key,bad] of [[marker,'status','revoked'],[marker,'permission','owner-session'],[marker,'institutionOrganisationId',platformId],[marker,'effectiveEndAt',start],[partner,'status','inactive'],[partner,'providerOrganisationId',organisationId],[partner,'effectiveEndAt',start],[token,'aud','demo-edx-admissions-dal'],[token,'email_verified',false],[f.state.get(C.grants+'/'+founderGrantKey(f.admin.uid)),'status','revoked']]){
   const old=obj[key];obj[key]=bad;await assert.rejects(s.session(f.admin.uid));obj[key]=old;
  }

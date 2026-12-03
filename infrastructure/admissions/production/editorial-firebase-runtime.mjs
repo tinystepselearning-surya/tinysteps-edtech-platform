@@ -4,13 +4,14 @@ import {createProductionEditorialContractRehearsal,productionEditorialCollection
 import {createEditorialContractDispatcher} from './editorial-contract-transport.mjs';
 import {reviewProject} from '../emulator/editorial-founder-service.mjs';
 import {editorialRecordByteLimit} from '../emulator/editorial-history.mjs';
+import {editorialActivationPath} from './editorial-activation-contract.mjs';
 const need=ok=>{if(!ok)throw Error('Editorial runtime unavailable');};
 const canonical=new Set(['tenants','organisations','people','authIdentities','organisationMemberships','tenantMemberships','schoolPartnerships']);
 const editorial=new Set(Object.values(C)),writable=new Set([C.articles,C.audit,C.slugs,C.revisions]);
 function allowed(path,write=false){
  const [col,id,...rest]=typeof path==='string'?path.split('/'):[];
  need(!rest.length&&typeof id==='string'&&/^[a-z0-9-]{1,128}$/i.test(id));
- need(write?writable.has(col):editorial.has(col)||canonical.has(col)||path===proposedScopePath);
+ need(write?writable.has(col):editorial.has(col)||canonical.has(col)||path===proposedScopePath||path===editorialActivationPath);
  return col;
 }
 function encode(path,value){
@@ -35,7 +36,7 @@ function isolated(db,auth){
 function physicalPort(db,tx){
  return {
   read:async path=>{allowed(path);return decode(path,(await tx.get(db.doc(path))).data());},
-  queue:async(collection,{tenantId,organisationId,status,assignedFounderId,limit,after}){
+  queue:async(collection,{tenantId,organisationId,status,assignedFounderId,limit,after})=>{
    need(collection===C.articles&&Number.isSafeInteger(limit)&&limit>=1&&limit<=26);
    let q=db.collection(collection).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('status','==',status);
    if(assignedFounderId)q=q.where('assignedFounderId','==',assignedFounderId);
@@ -47,7 +48,7 @@ function physicalPort(db,tx){
    const snap=await tx.get(db.collection(collection).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('status','==','active').limit(limit));
    return snap.docs.map(d=>{const p=d.data();need(p.personId===d.id);return p;});
   },
-  history:async(collection,{tenantId,organisationId,articleId,limit,before}){
+  history:async(collection,{tenantId,organisationId,articleId,limit,before})=>{
    need(collection===C.audit&&Number.isSafeInteger(limit)&&limit>=1&&limit<=26);
    let q=db.collection(collection).where('tenantId','==',tenantId).where('organisationId','==',organisationId).where('articleId','==',articleId).orderBy('version','desc');
    if(before!==null)q=q.startAfter(before);return (await tx.get(q.limit(limit))).docs.map(d=>d.data());
