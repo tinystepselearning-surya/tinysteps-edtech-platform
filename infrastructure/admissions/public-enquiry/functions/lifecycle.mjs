@@ -23,5 +23,10 @@ export function privacyReleaseApproved(env,noticeVersion,retentionDays){
 // A syntactically valid different App Check app must not activate public intake.
 export const registeredAcademyEnquiryAppId='1:528333125571:web:67e757ca3889b49683ef76';
 export function familyIntakeActivationApproved(env,{noticeVersion,retentionDays,production}={}){
- return production===true&&env?.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='true'&&env?.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID===registeredAcademyEnquiryAppId&&env?.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true'&&privacyReleaseApproved(env,noticeVersion,retentionDays);
+ return (env?.ADMISSIONS_PUBLIC_ENQUIRY_MODE===undefined||env.ADMISSIONS_PUBLIC_ENQUIRY_MODE==='app-check')&&production===true&&env?.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='true'&&env?.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID===registeredAcademyEnquiryAppId&&env?.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true'&&privacyReleaseApproved(env,noticeVersion,retentionDays);
+}
+
+// Explicit owner-selected unauthenticated public intake, not verified caller identity.
+export function basicFamilyIntakeActivationApproved(env,{noticeVersion,retentionDays,production}={}){
+ return production===true&&env?.ADMISSIONS_PUBLIC_ENQUIRY_MODE==='basic'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true'&&privacyReleaseApproved(env,noticeVersion,retentionDays);
 }
