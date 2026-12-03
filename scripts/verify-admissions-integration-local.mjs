@@ -81,7 +81,27 @@ try{
   await tab.goto(origin+'/surya/');assert.ok(await tab.locator('#login').isVisible());assert.ok(!(await tab.locator('#workspace').isVisible()));
   const enter=async()=>{await tab.locator('#email').fill('sample-owner@example.invalid');await tab.locator('#password').fill('fictional-local-test-password');await tab.locator('#submit').click();};
   await enter();await tab.waitForFunction(()=>document.querySelector('#message').textContent.includes('Sign-in unavailable'));assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#password').inputValue(),'');
-  allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');assert.equal(await tab.locator('#workspace .modules article').count(),3);
+  allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');// Compact overview deliberately groups staff and institutions into one disclosure.
+  assert.equal(await tab.locator('#workspace .modules > article').count(),2);
+  const nav=tab.getByRole('navigation',{name:'Administration'});
+  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Overview','CRM','Search intelligence']);
+  assert.equal(await nav.getByRole('link',{name:'Overview',exact:true}).getAttribute('aria-current'),'page');
+  assert.equal(await nav.getByRole('link',{name:'CRM',exact:true}).getAttribute('href'),'#crm-module');
+  await nav.getByRole('link',{name:'CRM',exact:true}).click();
+  assert.ok(await tab.locator('#crm-module').isVisible());
+  assert.match(await tab.locator('#crm-module').innerText(),/Admissions enquiries[\s\S]*Not yet available in this release/);
+  // This isolated legacy integration artifact intentionally excludes the CRM.
+  assert.equal(await tab.locator('#crm-module a[href="/surya/crm/"]').count(),0);
+  const held=tab.locator('#workspace .modules > article details');
+  assert.equal(await held.count(),1);
+  assert.equal(await held.evaluate(e=>e.open),false);
+  await held.locator('summary').click();
+  assert.equal(await held.evaluate(e=>e.open),true);
+  assert.match(await held.innerText(),/Staff and permissions, institutions and campuses are not yet available/);
+  await held.locator('summary').click();
+  assert.equal(await held.evaluate(e=>e.open),false);
+  assert.equal(await nav.getByRole('link',{name:'Search intelligence'}).getAttribute('href'),'#search-intelligence');
+  await nav.getByRole('link',{name:'Search intelligence'}).click();
   assert.ok(await tab.locator('#search-intelligence').isVisible());
   assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
   const example={version:1,source:'Google Search Console',searchType:'web',from:'2026-11-01',to:'2026-11-27',rows:[{host:'academy.tinystepslearning.com',clicks:2,impressions:10,position:4}]};
@@ -95,7 +115,7 @@ try{
   await tab.locator('#search-clear').click();assert.match(await tab.locator('#search-metrics').innerText(),/unavailable/i);
   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Owner portal overflow '+width);
   await tab.locator('#sign-out').click();assert.ok(await tab.locator('#login').isVisible());assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#display-name').textContent(),'');assert.equal(sessionRequests,2);assert.deepEqual(blocked,[]);
-  observations.push({width,publicNavigation:true,mockedDenial:true,mockedOwnerSession:true,logout:true,noOverflow:true});
+  observations.push({width,publicNavigation:true,mockedDenial:true,mockedOwnerSession:true,compactAdminNavigation:true,heldModulesDisclosure:true,logout:true,noOverflow:true});
   await context.close();
  }
  const result={mode:'LOCAL_FIXTURE_ONLY',publicCommit:manifest.commit,publicRoutes:26,publicFilesPreserved:manifest.entries.length,ownerFiles,observations,ownerRewrite:original.hosting.rewrites[0],productionAuthorized:false,hostedReviewVerified:false,administrationActivation:false,limitations:['Mocked identity and owner-session response; no live session verification','P05–P07 emulator workspaces excluded','No production hosting configuration generated','Actual deployed inventory, rollback and management acceptance pending']};
