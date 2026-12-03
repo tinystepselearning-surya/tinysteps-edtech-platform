@@ -17,7 +17,7 @@ export function normalizePublicPhysical(input){
 }
 const hash=(secret,value)=>createHmac('sha256',secret).update(value).digest('hex');
 export function physicalPublicActivationApproved(env,{production,retentionDays}={}){
- return production===true&&validRetentionDays(retentionDays)&&env?.ADMISSIONS_PUBLIC_ENQUIRY_MODE==='basic'&&env.ADMISSIONS_PUBLIC_PHYSICAL_ENABLED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_PRIVACY_APPROVED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_FAMILY_CONSENT_VERIFIED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_APPROVED_NOTICE_VERSION===physicalPublicNotice&&env.ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED==='true';
+ return production===true&&validRetentionDays(retentionDays)&&env?.ADMISSIONS_PUBLIC_ENQUIRY_MODE==='basic'&&env.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_ENABLED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_PRIVACY_APPROVED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_FAMILY_CONSENT_VERIFIED==='true'&&env.ADMISSIONS_PUBLIC_PHYSICAL_APPROVED_NOTICE_VERSION===physicalPublicNotice&&env.ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED==='true';
 }
 export function createPublicPhysicalService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID}={}){
  return async input=>{
