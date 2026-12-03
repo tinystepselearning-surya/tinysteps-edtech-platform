@@ -36,7 +36,7 @@ async function api(op,data){
 }
 function acceptSession(data){if(!data?.context||!['online','physical'].includes(data.context.scope?.channel)||!Array.isArray(data.context.operations)||!/^[a-f0-9]{64}$/.test(data.csrf??''))throw Error('CRM session unavailable');scopes=data.context.availableScopes??[data.context];context=scopes[0];csrf=data.csrf;$('scope-select').replaceChildren();for(const c of scopes){const o=el('option',c.scope.channel==='physical'?'Physical Sri Raama':'Online Academy',$('scope-select'));o.value=c.scope.channel;}$('scope-select').value=context.scope.channel;$('login').hidden=true;$('workspace').hidden=false;setScope();}
 const base=()=>({expectedBindingRevision:context.bindingRevision});
-function recovery(){ $('recovery').hidden=!pending;$('controls').disabled=busy||!!pending;$('retry').disabled=busy;$('reconcile').disabled=busy;$('logout').disabled=busy;}
+function recovery(){ $('recovery').hidden=!pending;$('controls').disabled=busy||!!pending;$('retry').disabled=busy;$('reconcile').disabled=busy;$('logout').disabled=busy;$('scope-select').disabled=busy||!!pending;}
 async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=true;recovery();try{await fn();}catch(e){$('contact').replaceChildren();msg(e instanceof Error?e.message:'Operation unavailable.');}finally{busy=false;$('sign-in-button').disabled=false;recovery();}}
 function render(){
  $('metrics').replaceChildren();$('records').replaceChildren();
@@ -90,7 +90,7 @@ $('sign-in').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  }finally{$('password').value='';}
 });});
 $('logout').addEventListener('click',()=>run(async()=>{try{await api('logout',{});msg('Signed out.');}catch{msg('Server sign-out could not be confirmed.');}finally{clearSession();}}));
-$('scope-select').addEventListener('change',()=>run(async()=>{const next=scopes.find(c=>c.scope.channel===$('scope-select').value);if(!next)throw Error('Scope unavailable');context=next;clearDetail();$('due-filter').value='all';$('qualification-filter').value='all';$('bucket-filter').value='all';$('search').value='';setScope();await loadPage();}));
+$('scope-select').addEventListener('change',()=>run(async()=>{if(pending)throw Error('Resolve the pending request first');const next=scopes.find(c=>c.scope.channel===$('scope-select').value);if(!next)throw Error('Scope unavailable');context=next;clearDetail();$('due-filter').value='all';$('qualification-filter').value='all';$('bucket-filter').value='all';$('search').value='';setScope();await loadPage();}));
 $('physical-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(context?.scope.channel!=='physical'||!context.operations.includes('create-physical-lead'))throw Error('Scope unavailable');const data={...base(),requestId:crypto.randomUUID(),programme:$('physical-programme').value,adultName:$('physical-adult').value,studentName:$('physical-student').value,mobile:$('physical-mobile').value,level:$('physical-level').value,campusPreference:$('physical-campus').value||null,captureMethod:$('physical-method').value,callbackRequested:$('physical-consent').checked};$('physical-form').reset();await mutate('create-physical-lead',data);});});
 $('leads-tab').addEventListener('click',()=>run(async()=>{view='leads';setTab();await loadPage();}));
 $('inbox-tab').addEventListener('click',()=>run(async()=>{view='inbox';setTab();await loadPage();}));
@@ -107,6 +107,6 @@ $('update-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
 for(const [id,decision,reason] of [['qualify','qualified','ready-for-counselling'],['close-qualification','closed','not-proceeding']])$(id).addEventListener('click',()=>run(async()=>{if(selected)await mutate('qualify-online-lead',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedRevision:selected.revision,decision,reason});}));
 $('retry').addEventListener('click',()=>run(retry));
 $('reconcile').addEventListener('click',()=>run(async()=>{if(!pending)return;const p=pending;const id=p.data.leadId;if(id){await openLead(id);msg('Current state loaded. Exact retry remains available; no replacement mutation submitted.');}else{const v=await api('inspect-online-source',{...base(),sourceRequestId:p.data.sourceRequestId??p.data.requestId});msg(v.deliveryState==='delivered'?'Source already delivered. Retry to recover the result.':'Source still pending. Retry the same request.');}}));
-window.addEventListener('pagehide',()=>{$('contact').replaceChildren();});
+window.addEventListener('pagehide',()=>{$('contact').replaceChildren();$('physical-form').reset();});
 run(async()=>{try{acceptSession(await api('session',{}));await loadPage();}catch{if(!context)msg('Sign in to manage enquiries.');else msg('Directory unavailable. Refresh to retry.');}});
 }

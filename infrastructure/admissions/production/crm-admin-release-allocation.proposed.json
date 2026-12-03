@@ -122,6 +122,62 @@
         "value.contactAccessApproved",
         "value.casePolicy"
       ]
+    },
+    {
+      "family": "CFG",
+      "path": "config/admissions-crm-physical-acquisition-v1",
+      "fields": [
+        "value.status",
+        "value.registryCommit",
+        "value.storageApproved",
+        "value.privacyApproved",
+        "value.retentionVerified",
+        "value.principal",
+        "value.scope",
+        "value.programmeBindings",
+        "value.qualificationApproved",
+        "value.contactAccessApproved"
+      ]
+    },
+    {
+      "family": "existing-public-enquiry-source",
+      "path": "publicEnquiries/{requestId}",
+      "discriminator": {
+        "version": 4,
+        "channel": "physical",
+        "source": "admin-manual-physical"
+      },
+      "fields": [
+        "version",
+        "requestId",
+        "origin",
+        "source",
+        "channel",
+        "funnel",
+        "programme",
+        "adultName",
+        "studentName",
+        "mobile",
+        "level",
+        "campusPreference",
+        "captureMethod",
+        "callbackRequested",
+        "noticeVersion",
+        "marketingAuthorized",
+        "contactVerified",
+        "tenantId",
+        "organisationId",
+        "programmeId",
+        "actorPersonId",
+        "receipt",
+        "state",
+        "receivedAt",
+        "expiresAt",
+        "fingerprint",
+        "consent",
+        "crmDelivery"
+      ],
+      "purpose": "Administrator-recorded callback request from telephone/email/walk-in; no public web ingestion or campus assignment."
     }
   ],
   "rules": {
@@ -131,7 +187,9 @@
     "serverOnly": true,
     "ttlOnAllDerivedDocuments": true,
     "sharedAuditTtlField": "crmExpiresAt",
-    "optionalCases": true
+    "optionalCases": true,
+    "physicalIntakeRequiresSeparateApprovedBinding": true,
+    "physicalPublicWebForm": false
   },
   "approvalRequired": [
     "central registry allocation and compatibility",

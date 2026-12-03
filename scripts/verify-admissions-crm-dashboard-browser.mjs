@@ -6,12 +6,14 @@ import {chromium} from 'playwright';
 const origin='https://admissions.tinystepslearning.com',prefix='/surya/api/crm-production/',root=new URL('../release-evidence/admissions-crm-production/',import.meta.url);
 const assets={'/surya/crm/':['index.html','text/html'],'/surya/crm/crm.js':['crm.js','text/javascript'],'/surya/crm/crm.css':['crm.css','text/css']};
 const id='11111111-1111-4111-8111-111111111111',sourceId='22222222-2222-4222-8222-222222222222';
-const ctx={context:{bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact','list-online-follow-ups']},csrf:'a'.repeat(64)};
+const physical={bindingRevision:1,scope:{channel:'physical'},programmes:['mpc'],operations:['list-physical-leads','get-physical-lead','create-physical-lead','list-physical-lead-history']};
+const online={bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact','list-online-follow-ups']};
+const ctx={context:{...online,availableScopes:[online,physical]},csrf:'a'.repeat(64)};
 const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
   const page=await browser.newPage({viewport:{width,height:900},timezoneId:'UTC'});
-  const errors=[],attempts=[];let lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
+  const errors=[],attempts=[];let physicalLead=null,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
   const row=()=>({leadId:id,status:'received',revision:1,interestTrack:'neet-ug',level:'class-12',workflow:{...workflow}});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{
@@ -24,6 +26,10 @@ try{
    if(op!=='session')assert.equal(req.headers()['x-crm-csrf'],ctx.csrf);
    let data;
    if(op==='session')data=ctx;
+   else if(op==='list-physical-leads')data={records:physicalLead?[physicalLead]:[],nextCursor:null,pageOnly:true,excluded:0};
+   else if(op==='create-physical-lead'){assert.equal(body.programme,'mpc');assert.equal(body.callbackRequested,true);assert.equal(body.captureMethod,'telephone');physicalLead={leadId:sourceId,status:'received',revision:1,interestTrack:'mpc',level:'class-10',campusPreference:'kukatpally',workflow:{bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null}};data={leadId:sourceId,replayed:false};}
+   else if(op==='get-physical-lead'){assert.equal(body.leadId,sourceId);data=physicalLead;}
+   else if(op==='list-physical-lead-history')data={records:[],nextCursor:null,pageOnly:true};
    else if(op==='list-online-leads')data={records:[row()],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-online-follow-ups')data={records:workflow.bucket==='follow-up'?[row()]:[],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-online-inbox')data={records:[{sourceRequestId:sourceId,programme:'neet-ug',level:'class-12',receivedAt:new Date().toISOString()}],nextCursor:null,pageOnly:true,excluded:0};
@@ -43,16 +49,19 @@ try{
   await page.getByRole('button',{name:'Lead directory'}).click();await page.getByRole('button',{name:'Manage lead'}).click();
   await page.getByRole('button',{name:'Show callback contact'}).click();await page.getByText('Parent: Fictional Parent').waitFor();
   await page.locator('#new-bucket').selectOption('follow-up');await page.locator('#due').fill('2027-01-02T10:30');
-  await page.getByRole('button',{name:'Save update'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();
+  await page.getByRole('button',{name:'Save update'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();assert.equal(await page.locator('#scope-select').isDisabled(),true);
   await page.getByRole('button',{name:'Retry exact request'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();
   await page.locator('#due-filter').selectOption('upcoming');await page.getByText('Page refreshed.',{exact:true}).waitFor();
   assert.equal(attempts.length,2);assert.equal(attempts[0].nextFollowUpAt,'2027-01-02T05:00:00.000Z');
   assert.equal(await page.getByText('Parent: Fictional Parent').count(),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.locator('#scope-select').selectOption('physical');await page.getByRole('heading',{name:'Record physical enquiry'}).waitFor();await page.getByText('Page refreshed.',{exact:true}).waitFor();
+  await page.locator('#physical-adult').fill('Fictional Parent');await page.locator('#physical-student').fill('Fictional Learner');await page.locator('#physical-mobile').fill('+919999999998');await page.locator('#physical-campus').selectOption('kukatpally');await page.locator('#physical-consent').check();await page.getByRole('button',{name:'Create physical lead'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();assert.equal(await page.locator('#physical-adult').inputValue(),'');assert.match(await page.locator('#lead-summary').textContent(),/Campus preference: kukatpally/);
+  await page.locator('#scope-select').selectOption('online');await page.getByText('Page refreshed.',{exact:true}).waitFor();assert.equal(await page.locator('#physical-entry').isVisible(),false);
   assert.deepEqual(errors,[]);
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Manage lead'}).count(),0);
-  results.push({width,exactRetry:true,ist:true,contactCleared:true,signOut:true});
+  results.push({width,exactRetry:true,ist:true,contactCleared:true,physicalScopeAndEntry:true,signOut:true});
   await page.close();
  }
 }finally{await browser.close();}
