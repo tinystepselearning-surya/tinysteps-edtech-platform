@@ -296,6 +296,9 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   assert.match(await values.innerText(),/Sports days, sports meets/);
   assert.match(await values.innerText(),/respect for different beliefs/);
   assert.match(await values.innerText(),/day scholar/);
+  assert.match(await values.innerText(),/Digitally equipped classrooms/);
+  assert.match(await values.innerText(),/during classroom instruction|into live lessons/);
+  assert.doesNotMatch(await values.innerText(),/Keep exploring after class/);
   assert.match(await values.innerText(),/vary by campus/);
   assert.equal(await motionTab.locator('#curriculum-leadership').count(),leadership?1:0,route);
   if(leadership)assert.match(await motionTab.locator('#curriculum-leadership').innerText(),/K\. Hari Prasad.*IIT Mumbai/s);
@@ -307,6 +310,9 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   }
  }
 
+ await motionTab.goto(origin+'/sri-rama/digital-learning/');
+ assert.match(await motionTab.locator('main').innerText(),/Our classrooms are well equipped for digital teaching/);
+ assert.match(await motionTab.locator('main').innerText(),/into live lessons/);
  // Page-specific decorative programme illustrations: deterministic animation sampling,
  // static reduced-motion fallback, and keyboard-operated pause controls.
  const heroMotionCases=[
