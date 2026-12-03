@@ -15,6 +15,7 @@ import {agricultureGroups,agricultureRoots,agriculturePaths,attachAgriculturePri
 import {stemPath,attachStemPriorities,enrichStemPayload,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
 import {commercialGroups,commercialPaths,enrichCommercialCatalogue,enrichCommercialPayload,commercialPrioritySummary} from '../packages/academy/site/commercial-question-priorities.mjs';
 import {reviewInventory} from '../packages/interactive-learning/assessment/concept-review.ts';
+import {priorityAccessCss,attachPriorityAccess,enrichPriorityAccessRouter} from '../packages/academy/site/priority-access.mjs';
 import {stemLessonFromHash} from '../packages/academy/content/school-stem-student-navigation.ts';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
@@ -81,9 +82,11 @@ for(const path of commercialPaths){
  const html=enrichCommercialCatalogue(read(file),path);verifyIndexablePage(html,path);writeFileSync(file,html);
  writeFileSync(payload,enrichCommercialPayload(read(payload),path));
 }
-writeFileSync(join(site,priorityCssPath.slice(1)),priorityCss+'\n'+subjectCss);
+const priorityAccessPaths=Object.fromEntries([...agriculturePaths.map(path=>[path,'academy-agriculture-priority-start']),...subjectMarkupPaths.map(path=>[path,'academy-subject-priority-start']),[stemPath,'academy-stem-priority-start'],...programmeQuestions.map(g=>[g.path,'academy-programme-priority-start'])]);
+for(const [path,id] of Object.entries(priorityAccessPaths)){const file=join(site,path.slice(1),'index.html');const html=attachPriorityAccess(read(file),id);verifyIndexablePage(html,path);writeFileSync(file,html);}
+writeFileSync(join(site,priorityCssPath.slice(1)),priorityCss+'\n'+subjectCss+'\n'+priorityAccessCss);
 writeFileSync(join(site,subjectFragmentPath.slice(1)),subjectFragmentModule());
-const router=join(site,'academy-shell-router.js');writeFileSync(router,enrichSubjectRouter(enrichPriorityRouter(read(router))));
+const router=join(site,'academy-shell-router.js');writeFileSync(router,enrichPriorityAccessRouter(enrichSubjectRouter(enrichPriorityRouter(read(router))),priorityAccessPaths));
 const sitemap=join(site,'sitemap.xml'),xml=read(sitemap),url=publicOrigin+ilpPublicRoute.path;
 assert.ok(!xml.includes(url)&&xml.includes('</urlset>'));writeFileSync(sitemap,xml.replace('</urlset>','  <url><loc>'+url+'</loc></url>\n</urlset>'));
 const files=[];function scan(dir){for(const name of readdirSync(dir).sort()){const p=join(dir,name),st=lstatSync(p);assert.ok(!st.isSymbolicLink());if(st.isDirectory())scan(p);else{assert.ok(st.isFile());files.push({path:relative(site,p).split(sep).join('/'),sha256:hash(readFileSync(p))});}}}scan(site);

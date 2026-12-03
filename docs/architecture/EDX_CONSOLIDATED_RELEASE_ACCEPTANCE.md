@@ -11,3 +11,6 @@ The R09 programme sequence and R07/DAL sequence are integrated on a dedicated br
 
 ## Outstanding acceptance
 Independent academic and syllabus review, current campus/GBP evidence, real baseline exports, live SEO comparison, primary landmark and error-recovery browser investigation, commercial conversion and accessibility acceptance. Existing tests already cover same-document JEE navigation, direct/back/forward STEM routes and static commercial destinations; retain those checks. No approval, analytics changes, new tracking, production deployment or activation is authorized. Draft editorial routes remain held. Review fresh exact-head CI, then independently audit the integrated artifact before merge.
+
+## Layer 2 correction
+Reconciled main CF-R27–R29, preserving provider review and candidate test steps. Supplementary learning sections remain independent of React-owned DOM; each has a focusable labelled section and a route-aware keyboard shortcut. Fragment-load failures present a normal full-page retry link, not a forced reload. Existing production SEO baseline, academic approval and held-content intent remain evidence checks; no live activation is authorized.

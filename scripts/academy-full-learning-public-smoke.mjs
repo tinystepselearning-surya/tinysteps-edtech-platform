@@ -30,6 +30,8 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
     assert.equal(await section.getAttribute('data-priority-path'),group.path);
     assert.equal(await section.locator('[data-priority-question]').count(),10);
     assert.ok(await section.isVisible(),'Programme question section hidden: '+group.path);
+    const shortcut=page.locator('.academy-priority-skip');assert.equal(await shortcut.count(),1);assert.equal(await shortcut.getAttribute('href'),'#academy-programme-priority-start');
+    await shortcut.focus();await shortcut.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),'academy-programme-priority-start');
     await page.waitForFunction(p=>[...document.styleSheets].some(s=>s.href&&new URL(s.href).pathname===p&&(!s.media.mediaText||matchMedia(s.media.mediaText).matches)),priorityCssPath);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Programme priority section overflow: '+group.path);
    };
@@ -70,6 +72,7 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
    await page.locator('[data-r02-path="'+subjectPath+'"]').waitFor();
    assert.equal(await page.locator('[data-r02-question]').count(),10);
    assert.equal(await page.evaluate(()=>window.__r02NavigationProbe),'same-document');
+   const subjectSkip=page.locator('.academy-priority-skip');assert.equal(await subjectSkip.getAttribute('href'),'#academy-subject-priority-start');await subjectSkip.focus();await subjectSkip.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),'academy-subject-priority-start');
    await page.goBack();await page.waitForURL(origin+'/jee/');
    await page.locator('[data-r02-path="/jee/"]').waitFor();
    assert.equal(await page.locator('[data-r02-question]').count(),0);

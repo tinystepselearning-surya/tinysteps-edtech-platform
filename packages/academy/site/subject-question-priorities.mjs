@@ -34,7 +34,7 @@ export function renderSubjectPriorities(path){
  const rootGroups=subjectGroups.filter(g=>g.root===path),answerGroups=subjectGroups.filter(g=>g.path===path);
  if(!rootGroups.length&&!answerGroups.length)return '';
  const nav=rootGroups.length?'<nav class="subject-nav" aria-label="Subject practice priorities">'+rootGroups.map(g=>'<a href="'+escape(g.path===path?'#'+g.anchor:g.path+'#'+g.anchor)+'">'+escape(g.subject)+' — 10 concept questions</a>').join('')+'</nav>':'';
- return '<section class="academy-subject-priorities" data-r02-path="'+escape(path)+'" aria-label="Subject learning priorities">'+(nav?'<h2>Explore subject-wise concept practice</h2>'+nav:'')+answerGroups.map(renderGroup).join('')+'</section>';
+ return '<section class="academy-subject-priorities" id="academy-subject-priority-start" tabindex="-1" data-r02-path="'+escape(path)+'" aria-label="Subject learning priorities">'+(nav?'<h2>Explore subject-wise concept practice</h2>'+nav:'')+answerGroups.map(renderGroup).join('')+'</section>';
 }
 export function attachSubjectPriorities(html,path){
  assert.ok(!html.includes('data-r02-path='));assert.equal(html.split('</body>').length,2);assert.ok(html.includes('href="'+priorityCssPath+'"'));
@@ -58,6 +58,7 @@ export function enrichSubjectRouter(source){
  const paths=JSON.stringify(jeePaths);
  const sync=`  const subjectPriorityPaths=new Set(${paths});
   function syncSubjectView(path){
+    clearPriorityFailure('subject');
     const existing=document.querySelector('[data-r02-path]');
     if(existing?.dataset.r02Path===path)return;
     existing?.remove();
@@ -67,7 +68,7 @@ export function enrichSubjectRouter(source){
       if(!fragments[path])throw new Error('Missing subject fragment');
       const template=document.createElement('template');template.innerHTML=fragments[path];
       document.body.append(template.content);
-    }).catch(()=>{if(location.pathname===path)location.reload();});
+    }).catch(()=>showPriorityFailure('subject',path));
   }
 `;
  const before='  function syncCourseView(path){';
