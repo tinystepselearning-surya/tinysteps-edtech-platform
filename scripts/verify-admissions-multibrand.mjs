@@ -47,6 +47,20 @@ for(const name of ['founder-vijay-vardhan.webp','academic-director-hari-prasad.w
 assert.equal(existsSync(new URL('assets/founder-vijay-vardhan.jpeg',out)),!newPortraits);
 assert.equal(pages.length,25);assert.equal(pages.filter(p=>p.campus).length,6);assert.equal(pages.filter(p=>p.programme).length,7);
 assert.ok(!existsSync(new URL('sitemap.xml',out)));assert.match(readFileSync(new URL('robots.txt',out),'utf8'),/Disallow: \//);
+// Synthetic fragment verifies the local boundary without committing private programme copy.
+assert.throws(()=>startPreview(0,'hosting-demo','<section id="merit-scholarships">Test</section>'),/Invalid offline/);
+assert.throws(()=>startPreview(0,'multibrand','<section id="merit-scholarships"><form></form></section>'),/Invalid offline/);
+const ownerServer=await startPreview(0,'multibrand','<section id="merit-scholarships">Synthetic local review</section>');
+try{
+ const ownerOrigin='http://127.0.0.1:'+ownerServer.address().port;
+ for(const route of previewPages.filter(p=>p.campus||p.programme||['institution','leadership','campus-life','programmes','directory','guidance','fees','special-programmes'].includes(p.kind)).map(p=>p.path)){
+  const res=await fetch(ownerOrigin+route);assert.equal(res.status,200,route);assert.equal(res.headers.get('cache-control'),'no-store');
+  const html=await res.text();assert.equal((html.match(/id="merit-scholarships"/g)||[]).length,1,route);assert.match(html,/href="\/__owner-review.css"/);
+  const disk=readFileSync(new URL(route.slice(1)+'index.html',out),'utf8');assert.doesNotMatch(disk,/id="merit-scholarships"/);
+ }
+ assert.equal((await fetch(ownerOrigin+'/__owner-review.css')).status,200);
+ assert.doesNotMatch(await (await fetch(ownerOrigin+'/')).text(),/id="merit-scholarships"/);
+}finally{await new Promise(ok=>ownerServer.close(ok));}
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
 let browser;const labRows=[];
 try{
