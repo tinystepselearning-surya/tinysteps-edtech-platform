@@ -8,14 +8,14 @@ const assets={'/surya/':['surya/index.html','text/html'],'/surya/crm/':['surya/c
 assert.equal(readFileSync(new URL('site/surya/index.html',root),'utf8'),readFileSync(new URL('site/surya/crm/index.html',root),'utf8'));
 assert.doesNotMatch(readFileSync(new URL('site/surya/crm/crm.js',root),'utf8'),/createReviewApi|Preview import/);
 const id='11111111-1111-4111-8111-111111111111',sourceId='22222222-2222-4222-8222-222222222222';
-const physical={bindingRevision:1,scope:{channel:'physical'},programmes:['mpc'],operations:['list-physical-leads','get-physical-lead','create-physical-lead','list-physical-lead-history']};
-const online={bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact','list-online-follow-ups']};
+const physical={bindingRevision:1,scope:{channel:'physical'},programmes:['mpc'],operations:['summarize-physical-leads','list-physical-inbox','deliver-physical-source','list-physical-leads','get-physical-lead','create-physical-lead','list-physical-lead-history']};
+const online={bindingRevision:1,scope:{channel:'online'},programmes:['neet-ug','jee-main'],operations:['summarize-online-leads','list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact','list-online-follow-ups']};
 const ctx={context:{...online,owner:{displayName:'Verified Owner'},availableScopes:[online,physical]},csrf:'a'.repeat(64)};
 const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
   const page=await browser.newPage({viewport:{width,height:900},timezoneId:'UTC'});
-  const errors=[],attempts=[];let signedIn=false,loginCount=0,sessionCount=0,identityCount=0,forceUnavailable=false,physicalLead=null,physicalRequest=null,physicalLost=true,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
+  const errors=[],attempts=[];let signedIn=false,loginCount=0,sessionCount=0,identityCount=0,forceUnavailable=false,reportMode='complete',physicalLead=null,physicalRequest=null,physicalLost=true,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
   const row=()=>({leadId:id,status:'received',revision:1,interestTrack:'neet-ug',level:'class-12',workflow:{...workflow}});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{
@@ -34,12 +34,14 @@ try{
    if(forceUnavailable&&op==='list-online-leads')return route.fulfill({status:503,json:{error:'CRM_UNAVAILABLE'}});
    let data;
    if(op==='noop')throw Error('unexpected request');
+   else if(op==='summarize-online-leads'){assert.equal(body.programme,'neet-ug');if(reportMode==='unavailable')return route.fulfill({status:503,json:{error:'SUMMARY_UNAVAILABLE'}});data={countType:'validated-leads',programme:body.programme,total:reportMode==='complete'?1:50,complete:reportMode==='complete',scanned:reportMode==='complete'?1:50,excluded:0,limit:50,asOf:new Date().toISOString(),metrics:{new:reportMode==='complete'?1:50},programmes:{'neet-ug':reportMode==='complete'?1:50},incoming:{total:2,complete:reportMode==='complete',scanned:reportMode==='complete'?2:50,excluded:0}};}
+   else if(op==='list-physical-inbox')data={records:[{sourceRequestId:sourceId,programme:'mpc',level:'class-10',campusPreference:'kukatpally',receivedAt:new Date().toISOString()}],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-physical-leads')data={records:physicalLead?[physicalLead]:[],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='create-physical-lead'){assert.equal(body.programme,'mpc');assert.equal(body.callbackRequested,true);assert.equal(body.captureMethod,'telephone');physicalLead={leadId:sourceId,status:'received',revision:1,interestTrack:'mpc',level:'class-10',campusPreference:'kukatpally',workflow:{bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null}};physicalRequest=body.requestId;if(physicalLost){physicalLost=false;await route.abort();return;}data={leadId:sourceId,replayed:true};}
    else if(op==='inspect-physical-source'){assert.equal(body.sourceRequestId,physicalRequest);data={deliveryState:'delivered',lead:{leadId:sourceId}};}
    else if(op==='get-physical-lead'){assert.equal(body.leadId,sourceId);data=physicalLead;}
    else if(op==='list-physical-lead-history')data={records:[],nextCursor:null,pageOnly:true};
-   else if(op==='list-online-leads')data={records:[row()],nextCursor:null,pageOnly:true,excluded:0};
+   else if(op==='list-online-leads')data={records:body.programme==='jee-main'?[]:[row()],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-online-follow-ups')data={records:workflow.bucket==='follow-up'?[row()]:[],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-online-inbox')data={records:[{sourceRequestId:sourceId,programme:'neet-ug',level:'class-12',receivedAt:new Date().toISOString()}],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='get-online-lead'){assert.equal(body.leadId,id);data=row();}
@@ -70,12 +72,16 @@ try{
   await page.locator('#scope-select').selectOption('physical');await page.getByRole('heading',{name:'Record physical enquiry'}).waitFor();await page.getByText('Page refreshed.',{exact:true}).waitFor();
   await page.locator('#physical-adult').fill('Fictional Parent');await page.locator('#physical-student').fill('Fictional Learner');await page.locator('#physical-mobile').fill('+919999999998');await page.locator('#physical-campus').selectOption('kukatpally');await page.locator('#physical-consent').check();await page.getByRole('button',{name:'Create physical lead'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();const saved=await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1'));assert.ok(saved.includes(physicalRequest));assert.ok(!saved.includes('Fictional Parent')&&!saved.includes('9999999998'));await page.reload();await page.getByRole('button',{name:'Retry exact request'}).waitFor();await page.getByRole('button',{name:'Retry exact request'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1')),null);assert.equal(await page.locator('#physical-adult').inputValue(),'');assert.match(await page.locator('#lead-summary').textContent(),/Campus preference: kukatpally/);
   await page.locator('#scope-select').selectOption('online');await page.getByText('Page refreshed.',{exact:true}).waitFor();assert.equal(await page.locator('#physical-entry').isVisible(),false);
+  await page.locator('#programme-filter').selectOption('jee-main');await page.getByText('No matching leads on this page.',{exact:true}).waitFor();await page.locator('#programme-filter').selectOption('neet-ug');await page.getByRole('button',{name:'Manage lead'}).waitFor();
+  await page.getByRole('button',{name:'Calculate lead counts'}).click();await page.getByText(/Verified total: 1 leads/).waitFor();assert.equal(await page.locator('#scope-report .metric').count(),3);
+  reportMode='capped';await page.getByRole('button',{name:'Calculate lead counts'}).click();await page.getByText(/At least 50 leads/).waitFor();assert.match(await page.locator('#scope-report').innerText(),/≥ 50/);
+  reportMode='unavailable';await page.getByRole('button',{name:'Calculate lead counts'}).click();await page.getByText('Report unavailable. Refresh to retry.',{exact:true}).waitFor();assert.equal(await page.locator('#scope-report .metric').count(),0);
   forceUnavailable=true;await page.getByRole('button',{name:'Refresh',exact:true}).click();await page.getByText('Operation unavailable or outcome unconfirmed.',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Manage lead'}).count(),0);assert.equal(await page.locator('#metrics').locator('button').count(),0);forceUnavailable=false;
   await page.getByRole('button',{name:'Refresh',exact:true}).click();await page.getByRole('button',{name:'Manage lead'}).waitFor();assert.equal(loginCount,1);assert.equal(identityCount,1);assert.ok(sessionCount>=2);
   assert.deepEqual(errors,[]);
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Manage lead'}).count(),0);
-  results.push({width,unifiedProductionNavigation:true,oneLogin:true,cookieSessionRestore:true,unavailableNeverShowsSamples:true,exactRetry:true,ist:true,contactCleared:true,physicalScopeAndEntry:true,signOut:true});
+  results.push({width,unifiedProductionNavigation:true,oneLogin:true,cookieSessionRestore:true,unavailableNeverShowsSamples:true,programmeFilter:true,completeAndCappedReport:true,failedReportCleared:true,exactRetry:true,ist:true,contactCleared:true,physicalScopeAndEntry:true,signOut:true});
   await page.close();
  }
 }finally{await browser.close();}

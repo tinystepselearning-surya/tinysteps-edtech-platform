@@ -155,7 +155,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  const validateInput=input=>need(exact(input,inputKeys)&&uuid(input.sourceRequestId)&&rev(input.expectedBindingRevision));
  const inboxOrigin=channel==='physical'?'https://admissions.tinystepslearning.com':'https://academy.tinystepslearning.com',inboxVersion=channel==='physical'?5:3;
  const validateWeb=(id,raw,asOf)=>(channel==='physical'?validatePersistedCampusSource:validatePersistedCrmSource)({id,record:raw,rateSecret,asOf});
- const programmeFilter=(input,b)=>{const p=input.programme??'all';need(p==='all'||(typeof p==='string'&&Object.hasOwn(b.programmes,p)));return p;};
+ const programmeFilter=(input,b)=>{const p=Object.hasOwn(input,'programme')?input.programme:'all';need(p==='all'||(typeof p==='string'&&Object.hasOwn(b.programmes,p)));return p;};
  const queryKeys=(input,keys)=>exact(input,Object.hasOwn(input??{},'programme')?[...keys,'programme']:keys);
  const fitProgramme=(row,p,key='interestTrack')=>p==='all'||row?.[key]===p;
  return Object.freeze({
@@ -282,7 +282,24 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      total++;metrics[workflow.bucket]++;programmes[row.interestTrack]=(programmes[row.interestTrack]??0)+1;
      if(workflow.bucket==='follow-up'){const due=Date.parse(workflow.nextFollowUpAt);metrics[due<asOf?'overdue':due<end?'today':'upcoming']++;}
     }
-    return {total,metrics,programmes,scanned:Math.min(limit,result.docs.length),excluded,complete:result.docs.length<=limit,limit,programme:p,asOf:new Date(asOf).toISOString(),countType:'validated-leads'};
+    let incoming=null;
+    if(channel==='online'||b.campusWebApproved){
+     let inbox=db.collection(sourceCollection).where('origin','==',inboxOrigin).where('version','==',inboxVersion).where('state','==','new');
+     if(p!=='all')inbox=inbox.where('programme','==',p);
+     const sourcePage=await tx.get(inbox.orderBy('receivedAt','desc').orderBy('__name__','desc').limit(limit+1));
+     need(Array.isArray(sourcePage.docs)&&sourcePage.docs.length<=limit+1);
+     let eligible=0,skipped=0;
+     for(const doc of sourcePage.docs.slice(0,limit)){
+      const raw=doc.data();let source;
+      try{source=validateWeb(doc.id,raw,asOf);}catch{skipped++;continue;}
+      if(Object.hasOwn(raw,'crmDelivery')||!fitProgramme(raw,p,'programme')||!Object.hasOwn(b.programmes,source.programme)){skipped++;continue;}
+      const id=b.programmes[source.programme];need(uuid(id));const programme=await readFrom(tx)('programmes/'+id);
+      if(programme?.programmeId!==id||programme.ownerTenantId!==b.scope.tenantId||programme.status!=='active'){skipped++;continue;}
+      eligible++;
+     }
+     incoming={total:eligible,complete:sourcePage.docs.length<=limit,scanned:Math.min(limit,sourcePage.docs.length),excluded:skipped};
+    }
+    return {total,metrics,programmes,incoming,scanned:Math.min(limit,result.docs.length),excluded,complete:result.docs.length<=limit,limit,programme:p,asOf:new Date(asOf).toISOString(),countType:'validated-leads'};
    },{readOnly:true});
   },
   async getLeadContact(token,input){
