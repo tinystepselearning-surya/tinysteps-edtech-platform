@@ -36,12 +36,12 @@ function appendR02(html,id,title,body){
 }
 export const datasetName='Sri Raama historical academic brochure facts';
 export const datasetDescription='Historical brochure panel counts, selected displayed marks and institution destination examples; not unique student totals, success rates or online course results.';
-export function datasetSchema(){return {'@type':'Dataset','@id':origin+primary+'#academic-dataset',name:datasetName,description:datasetDescription,url:origin+primary,creator:{'@type':'Organization',name:'Sri Raama Educational Institutions'},citation:brochureFacts.sources.map(s=>s.url),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:origin+datasetPath}};}
+
 export function enrichAggregate(path,html,layout='baseline'){
  assert.ok(['baseline','r02'].includes(layout));
  const insert=layout==='r02'?appendR02:append;
  if(path===primary){
-  const title='Academic results: source and data access';
+  const title='Academic results: sources and definitions';
   // Results-first R02 already has the single provenance section. Reuse it
   // instead of appending another brochure-first section after counselling.
   const existing=/<section class="content-section sr-results-section" id="section-5">[\s\S]*?<\/section>/;
@@ -49,7 +49,10 @@ export function enrichAggregate(path,html,layout='baseline'){
   if(hasResults){assert.match(html,existing);assert.ok(!html.includes('id="academic-data-access"'));}
   const result=hasResults?html.replace(existing,block=>'<div id="academic-data-access">'+block+'</div>'):insert(html,'academic-data-access',title,'<p><strong>'+esc(datasetName)+'</strong></p><p>'+esc(datasetDescription)+'</p><p>'+esc(historical)+'</p><p>Source: '+brochureFacts.sources.map(s=>link(s.url,s.edition+' brochure (PDF)')).join(' · ')+'</p>');
   const pattern=/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;const matches=[...result.matchAll(pattern)];assert.equal(matches.length,1);
-  return result.replace(pattern,(_,raw)=>{const graph=JSON.parse(raw);assert.ok(Array.isArray(graph['@graph']));graph['@graph'].push(datasetSchema());return '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>';});
+  const graph=JSON.parse(matches[0][1]);assert.ok(Array.isArray(graph['@graph']));
+  assert.ok(!graph['@graph'].some(x=>x['@type']==='Dataset'),'Unexpected public dataset schema');
+  assert.ok(!result.includes('academic-results.v1.json'),'Public dataset reference');
+  return result;
  }
  if(insightCards(path).length){
   const body='<p>'+esc(historical)+'</p>'+cards(path)+'<p>'+link(primary,'Explore the complete historical achievements')+'</p>';

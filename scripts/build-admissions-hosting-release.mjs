@@ -9,7 +9,7 @@ import {demoPages} from './build-admissions-smart-demo.mjs';
 import {enrichPublicContactNavigation} from './admissions-enquiry-handoff.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {aggregateRelease,enrichAggregate,primary,datasetPath,datasetSchema,insightCards} from './admissions-academic-publication.mjs';
+import {aggregateRelease,enrichAggregate,primary,insightCards} from './admissions-academic-publication.mjs';
 import {routes as galleryRoutes,assets as galleryAssets,enrich as enrichGallery,writeApprovedGallery,integrity as galleryIntegrity,assetCommit as gallerySource} from './sri-raama-approved-gallery.mjs';
 import {institutionalCopy,institutionalCopyAudit} from './admissions-institutional-copy.mjs';
 import {redesignAchievements,achievementCss,excellenceCss} from './admissions-achievements-experience.mjs';
@@ -71,7 +71,8 @@ const sitemap=read('release-evidence/admissions-multibrand/production-sitemap-ca
 const expected=audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate);
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);assert.equal(new Set(expected).size,23);
 // Only previously public historical aggregates are added after reviewed preview checks.
-const academicData=aggregateRelease(),academicChanged=[],galleryChanged=[],institutionalCopyRows=[],contactRoutes=[];
+aggregateRelease(); // retain the named-record publication guard; do not export data
+const academicChanged=[],galleryChanged=[],institutionalCopyRows=[],contactRoutes=[];
 const demoCatalogue=new Map(demoPages.map(p=>[p.path,p]));
 assert.ok(galleryRoutes.every(path=>audit.routes.some(r=>r.path===path&&!r.hold)));
 assert.equal(audit.routes.filter(r=>r.path===primary&&!r.hold).length,1);
@@ -123,12 +124,12 @@ assert.ok(academicChanged.includes(primary));
 for(const {path} of audit.routes.filter(r=>r.path.startsWith('/sri-rama/'))){for(const alias of [path,path.replace(/\/$/,'')]){const matches=redirects.filter(r=>r.regex&&new RegExp(r.regex).test(alias));assert.equal(matches.length,1,alias);assert.equal(matches[0].type,301,alias);assert.equal(matches[0].destination,migrateUrl(path),alias);}}
 const migrated=migrateArtifact(out,files);for(const f of migrated.retiredBundles)rmSync(resolve(out,f));
 const extraFile='images/sri-raama/eapcet-achievements.css';writeFileSync(resolve(out,extraFile),eapcetCss,{flag:'wx'});
-const datasetFile=migrateFile(datasetPath.slice(1));
-writeFileSync(resolve(out,datasetFile),migrateUrl(JSON.stringify(academicData,null,2))+'\n',{flag:'wx'});
+
+
 const academicHtml=readFileSync(resolve(out,migrateFile(primary.slice(1)+'index.html')),'utf8');
-assert.ok(!academicHtml.includes('href="'+migrateUrl(datasetPath)+'"'),'Raw JSON must not appear as a visitor-facing download link');
+assert.ok(!academicHtml.includes('academic-results.v1.json'),'Retired public dataset reference');
 const academicGraph=JSON.parse(academicHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[JSON.parse(migrateUrl(JSON.stringify(datasetSchema())))]);
+assert.equal(academicGraph.filter(x=>x['@type']==='Dataset').length,0);
 assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 const legacyPublicRoutes=audit.routes.map(r=>({path:migrateUrl(r.path),indexable:eligibleForHosting(r),hold:eligibleForHosting(r)?null:r.hold}));
 const discovery=publishDiscovery(out,legacyPublicRoutes,migrateUrl(expandCampusSitemap(sitemap)));
@@ -141,7 +142,9 @@ assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofol
 assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
 const indexNowKeyFile=writeIndexNowKey('admissions',out);
 const all=walk(out);
-assert.deepEqual(all,[...migrated.files,...discovery.files,...galleryFiles,...homepageFiles,extraFile,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
+assert.ok(!all.some(p=>p.endsWith('academic-results.v1.json')),'Retired dataset file in Hosting');
+for(const path of all.filter(p=>/\.(?:html|xml|js|json)$/.test(p)))assert.ok(!readFileSync(resolve(out,path),'utf8').includes('academic-results.v1.json'),'Retired dataset reference '+path);
+assert.deepEqual(all,[...migrated.files,...discovery.files,...galleryFiles,...homepageFiles,extraFile,'sitemap.xml',...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
@@ -151,7 +154,7 @@ const editorialHold=assertEditorialHold(out,{routes:publicRoutes,sitemap:discove
 writeFileSync(resolve(out,'../editorial-hold.json'),JSON.stringify(editorialHold,null,2)+'\n');
 assert.equal(publicRoutes.filter(r=>r.indexable).length,25+discoveryRoutes.length);assert.equal(publicRoutes.filter(r=>!r.indexable).length,1);
 const campusReadiness=campusPublicationEvidence().map(r=>({...r,path:migrateUrl(r.path)}));
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),publicDataset:null,changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 34 public pages, 33 eligible, one held, existing admin files and rewrite preserved. No deployment.');
 
