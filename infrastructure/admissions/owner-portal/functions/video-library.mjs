@@ -37,11 +37,13 @@ export function createVideoService({auth,db,publicationEnabled=false,now=()=>new
    const stamp=now().toISOString();let next;
    if(input.op==='save'){
     if(existing?.status==='published')fail('Unpublish before editing',409);
+    if(!existing){const count=await tx.get(db.collection('tenants/'+p.tenantId+'/admissionsVideos').limit(500));if(count.size>=500)fail('Catalogue limit reached',409);}
     next={...row,status:'draft',revision:input.revision+1,createdAt:existing?.createdAt??stamp,updatedAt:stamp,createdBy:existing?.createdBy??p.personId,updatedBy:p.personId};
    }else{
     if(!existing)fail('Video not found',404);
     if(input.op==='publish'){
      if(!publicationEnabled)fail('Public publishing is not enabled',409);
+     if(!shared){const count=await tx.get(db.collection('admissionsPublishedVideos').limit(500));if(count.size>=500)fail('Public catalogue limit reached',409);}
      if(!existing.rightsConfirmed||!existing.metadataVerified||!existing.publicPlayableVerified||!existing.consentReference||!existing.placements.length)fail('Confirm metadata, playability, publication rights, consent and placements before publishing',409);
      next={...existing,status:'published',revision:existing.revision+1,updatedAt:stamp,updatedBy:p.personId};
      tx.set(db.doc(publicPath(id)),{...publicProjection(next),tenantId:p.tenantId});
@@ -71,9 +73,9 @@ const watch=r=>origin+videoRoot+r.id+'/';
 const duration=r=>'PT'+r.durationSeconds+'S';
 const json=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 export function videoObject(r){return {'@context':'https://schema.org','@type':'VideoObject',name:r.title,description:r.summary,thumbnailUrl:[thumb(r)],uploadDate:r.publishedAt,duration:duration(r),embedUrl:embed(r),url:watch(r),inLanguage:r.language,keywords:r.tags.join(', '),...(r.transcript?{transcript:r.transcript}:{})};}
-const page=(title,description,canonical,body,meta='')=>'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+esc(canonical)+'"><link rel="stylesheet" href="/assets/site.css">'+meta+'</head><body><main class="wrap content"><p><a href="/sri-raama/">Sri Raama Educational Institutions</a> · <a href="'+videoRoot+'">Video library</a></p>'+body+'</main></body></html>';
+const page=(title,description,canonical,body,meta='')=>'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+esc(canonical)+'"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/videos/sri-raama/style.css">'+meta+'</head><body><main class="wrap content"><p><a href="/sri-raama/">Sri Raama Educational Institutions</a> · <a href="'+videoRoot+'">Video library</a></p>'+body+'</main></body></html>';
 export function renderWatch(r){return page(r.title+' | Sri Raama',r.summary,watch(r),'<h1>'+esc(r.title)+'</h1><iframe title="'+esc(r.title)+'" src="'+embed(r)+'" width="960" height="540" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="'+esc(r.url)+'">Watch on YouTube</a></p><p>'+esc(r.summary)+'</p><p>'+esc(r.category)+' · '+esc(r.speakerLabel)+' · <time datetime="'+esc(r.publishedAt)+'">'+esc(r.publishedAt)+'</time> · '+Math.floor(r.durationSeconds/60)+' min '+r.durationSeconds%60+' sec</p><p>'+esc(r.tags.join(' · '))+'</p>'+(r.transcript?'<details><summary>Video transcript</summary><p>'+esc(r.transcript)+'</p></details>':'')+'<p><a href="/sri-raama/apply/">Explore admissions</a></p>','<meta property="og:title" content="'+esc(r.title)+'"><meta property="og:description" content="'+esc(r.summary)+'"><meta property="og:image" content="'+thumb(r)+'"><meta property="og:type" content="video.other"><script type="application/ld+json">'+json(videoObject(r))+'</script>');}
-export function renderLibrary(rows){return page('Student testimonials & videos | Sri Raama','Explore reviewed student experiences, academic videos and campus life.',origin+videoRoot,'<h1>Voices of Sri Raama</h1><div class="grid">'+rows.map(r=>'<article><a href="'+watch(r)+'"><img src="'+thumb(r)+'" alt="'+esc(r.title)+'" width="480" height="360" loading="lazy"><h2>'+esc(r.title)+'</h2></a><p>'+esc(r.category)+' · '+esc(r.summary)+'</p></article>').join('')+'</div>');}
+export function renderLibrary(rows,placement=null){return page('Student testimonials & videos | Sri Raama','Explore reviewed student experiences, academic videos and campus life.',origin+videoRoot,'<h1>Voices of Sri Raama</h1>'+ (placement?'<p><a href="'+videoRoot+'">View all videos</a> · '+esc(placement)+'</p>':'')+'<div class="video-grid">'+rows.map(r=>'<article><a href="'+watch(r)+'"><img src="'+thumb(r)+'" alt="'+esc(r.title)+'" width="480" height="360" loading="lazy"><h2>'+esc(r.title)+'</h2></a><p>'+esc(r.category)+' · '+esc(r.summary)+'</p></article>').join('')+'</div>');}
 export function renderVideoSitemap(rows){return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'+rows.map(r=>'<url><loc>'+xml(watch(r))+'</loc><lastmod>'+xml(r.updatedAt)+'</lastmod><video:video><video:thumbnail_loc>'+xml(thumb(r))+'</video:thumbnail_loc><video:title>'+xml(r.title)+'</video:title><video:description>'+xml(r.summary)+'</video:description><video:player_loc>'+xml(embed(r))+'</video:player_loc><video:duration>'+r.durationSeconds+'</video:duration><video:publication_date>'+xml(r.publishedAt)+'</video:publication_date></video:video></url>').join('')+'</urlset>';}
 export function createPublicVideoHandler({db,enabled=false}){
  return async(req,res)=>{
@@ -82,10 +84,14 @@ export function createPublicVideoHandler({db,enabled=false}){
   if(!enabled||!['GET','HEAD'].includes(req.method))return missing();
   try{
    const path=req.path;
+   if(path===videoRoot+'style.css')return res.type('text/css').send('main.wrap{max-width:1050px;margin:auto;padding:24px}iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#122d48}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.video-grid article{padding:14px;border:1px solid #dce5ef;border-radius:12px}.video-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}h1{overflow-wrap:anywhere}p{white-space:pre-wrap;overflow-wrap:anywhere}');
    if(path===videoRoot||path===videoRoot.slice(0,-1)||path===videoRoot+'sitemap.xml'){
     const snap=await db.collection('admissionsPublishedVideos').limit(501).get();if(snap.size>500)throw Error('Catalogue limit');
     const rows=snap.docs.map(d=>publicProjection(d.data())).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
-    return path.endsWith('sitemap.xml')?res.type('application/xml').send(renderVideoSitemap(rows)):res.type('html').send(renderLibrary(rows));
+    if(path.endsWith('sitemap.xml'))return res.type('application/xml').send(renderVideoSitemap(rows));
+    const placement=typeof req.query?.placement==='string'&&placements.includes(req.query.placement)?req.query.placement:null;
+    if(placement)res.set('X-Robots-Tag','noindex, follow');
+    return res.type('html').send(renderLibrary(placement?rows.filter(r=>r.placements.includes(placement)):rows,placement));
    }
    const match=/^\/videos\/sri-raama\/([A-Za-z0-9_-]{11})\/?$/.exec(path);if(!match)return missing();
    const snap=await db.doc(publicPath(match[1])).get();if(!snap.exists)return missing();
