@@ -31,8 +31,18 @@ const current=(x,now)=>instant(x)&&x<=now;
 const recordView=x=>({articleId:x.articleId,version:x.record.version,revision:x.record.revision,title:x.record.article.title,summary:x.record.article.summary,topic:x.record.article.topic,questionStandard:editorialQuestionStandard(x.record.article.slug),status:x.record.status,sections:structuredClone(x.record.article.sections),evidence:structuredClone(x.record.evidence),examScope:structuredClone(x.record.examScope),review:x.record.review?{date:x.record.review.date,note:x.record.review.note}:null});
 // Repository adapter: transaction(read/write callback), read(path), queue(scope, founderId, limit),
 // replace(path, record), create(path, record). The trusted server injects verified identity and time.
-export function createFounderQueueService({verifyToken,transaction,clock=()=>new Date(),projectId}){
- need(projectId===reviewProject&&typeof verifyToken==='function'&&typeof transaction==='function');
+export function createFounderQueueService(options){
+ need(options?.projectId===reviewProject);
+ return createScopedEditorialService({...options,authorizeScope:null});
+}
+// Dependency-injected contract only. No SDK initialization, production endpoint, or activation.
+// The production contract wrapper supplies the fixed audience, scoped repository and delegation validator.
+export function createEditorialProductionContractCore({verifyToken,transaction,clock,authorizeScope}){
+ need(typeof authorizeScope==='function');
+ return createScopedEditorialService({verifyToken,transaction,clock,projectId:'tiny-steps-admissions',authorizeScope});
+}
+function createScopedEditorialService({verifyToken,transaction,clock=()=>new Date(),projectId,authorizeScope}){
+ need(typeof verifyToken==='function'&&typeof transaction==='function');
  async function run(token,work,readOnly,role='founder'){
   need(typeof token==='string'&&token.length>0&&token.length<=8192);
   let t;try{t=await verifyToken(token,true);}catch{throw new EditorialAuthenticationRequired();}
@@ -50,7 +60,8 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    need(p?.personId===g.personId&&p.kind==='adult'&&p.status==='active'&&i?.authIdentityId===g.authIdentityId&&i.personId===g.personId&&i.provider==='firebase'&&i.providerSubject===t.uid&&i.status==='active');
    need(m?.organisationMembershipId===g.organisationMembershipId&&m.personId===g.personId&&m.organisationId===g.organisationId&&m.role==='member'&&m.status==='active'&&m.effectiveEndAt===null&&current(m.effectiveStartAt,now));
    need(tm?.tenantMembershipId===g.tenantMembershipId&&tm.personId===g.personId&&tm.tenantId===g.tenantId&&tm.status==='active'&&tm.effectiveEndAt===null&&current(tm.effectiveStartAt,now));
-   const sessionKey=hash(JSON.stringify([projectId,t.uid,g.personId,g.tenantId,g.organisationId,g.authIdentityId,g.organisationMembershipId,g.tenantMembershipId,g.role,g.revision]));
+   const scopeRevision=authorizeScope?await authorizeScope(tx,g,now):null;
+   const sessionKey=hash(JSON.stringify([projectId,t.uid,g.personId,g.tenantId,g.organisationId,g.authIdentityId,g.organisationMembershipId,g.tenantMembershipId,g.role,g.revision,...(authorizeScope?[scopeRevision]:[])]));
    return work(tx,g,now,asOf,{sessionKey,expiresAt:(t.auth_time+901)*1000});
   },{readOnly});
  }
