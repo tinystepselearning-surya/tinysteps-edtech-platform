@@ -85,14 +85,15 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  replace("msg('Page refreshed.');","msg('');");
  replace("msg('Sign in to manage enquiries.');","msg('Sign in to review the dashboard.');");
  const adapter=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/review-adapter.js'),'utf8');
- replace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst reviewShell=createReviewShell({mountSearch,onShowCrm:()=>commandCentre.show(context.scope.channel),onHideCrm:()=>commandCentre.hide(),onSignOut:()=>{reviewApi('logout',{});clearSession();}});");
+ replace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst reviewShell=createAdminShell({mountSearch,onShowCrm:()=>commandCentre.show(context.scope.channel),onHideCrm:()=>commandCentre.hide(),onSignOut:()=>{reviewApi('logout',{});clearSession();}});");
  replace('function clearSession(){commandCentre.hide();','function clearSession(){reviewShell.leave();commandCentre.hide();');
  replace('setScope();recovery();}', 'setScope();recovery();reviewShell.enter(data.owner);}');
  replace("try{const cfg=await fetch('/__/firebase/init.json'", "try{$('auth-progress').hidden=false;$('auth-stage').textContent='Connecting securely…';$('sign-in').setAttribute('aria-busy','true');$('sign-in-button').textContent='Signing in…';msg('');const cfg=await fetch('/__/firebase/init.json'");
  replace("const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='", "$('auth-stage').textContent='Signing in…';const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='");
  replace("const token=(await r.json()).idToken;acceptSession(await api('login',{idToken:token}));", "const token=(await r.json()).idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';acceptSession(await api('login',{idToken:token}));");
  replace("}finally{$('password').value='';}","}finally{$('password').value='';$('auth-progress').hidden=true;$('sign-in').removeAttribute('aria-busy');$('sign-in-button').textContent='Sign in';}");
- writeFileSync(reviewJs,"import {mountSearch} from '/surya/portal.js';\n"+adapter+'\n'+js);
+ const sharedShell=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/admin-shell.js'),'utf8');
+ writeFileSync(reviewJs,"import {mountSearch} from '/surya/portal.js';\n"+sharedShell+'\n'+adapter+'\n'+js);
  execFileSync(process.execPath,['--check',reviewJs],{stdio:'inherit'});
  const reviewHtml=resolve(reviewSite,'surya/crm/index.html');
  let html=readFileSync(reviewHtml,'utf8');
@@ -131,3 +132,38 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  write(resolve(reviewDir,'manifest.json'),reviewManifest);
  write(resolve(reviewDir,'search-report.json'),reviewSearch);
  console.log('CRM visual review Hosting candidate prepared; existing public enquiry rewrite retained; no CRM network operations.');
+
+ // CRM-L03: promote the verified responsive shell to the production candidate
+ // without promoting the fictional transport, or enabling any production flags.
+ const productionHtml=html.replace('<span id="admin-mode" class="page-label">Preview · sample data only</span>','<span id="admin-mode" class="page-label">Admin · secure CRM</span>')
+  .replace('<p>Use your existing Admissions account to review the interface. Live CRM operations are disabled.</p>','<p>Use your existing Admissions account to access the secure workspace.</p>')
+  .replace('<span>Enquiry intake</span><strong>Not enabled</strong><small>Production intake remains disabled</small>','<span>CRM access</span><strong>Authorized</strong><small>Website intake status is not measured here</small>');
+ assert.ok(!productionHtml.includes('Preview · sample data only')&&!productionHtml.includes('Production intake remains disabled'));
+ writeFileSync(resolve(site,'surya/index.html'),productionHtml);
+ writeFileSync(resolve(crm,'index.html'),productionHtml);
+ cpSync(reviewCss,resolve(crm,'crm.css'));
+ let productionJs=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/crm.js'),'utf8');
+ const productionReplace=(a,b)=>{assert.equal(productionJs.split(a).length,2,'Production shell anchor changed: '+a.slice(0,90));productionJs=productionJs.replace(a,b);};
+ productionReplace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst adminShell=createAdminShell({mountSearch,onShowCrm:()=>{commandCentre.show(context.scope.channel);if(!busy)run(()=>loadPage());},onHideCrm:()=>{commandCentre.hide();clearDetail();$('physical-form').reset();},onSignOut:()=>{clearSession();run(restoreSession);}});");
+ productionReplace('function clearSession(){commandCentre.hide();','function clearSession(){adminShell.leave();commandCentre.hide();');
+ productionReplace('function acceptSession(data){if(!data?.context',"function acceptSession(data){const owner=data?.context?.owner;if(typeof owner?.displayName!=='string'||!owner.displayName.trim()||owner.displayName.length>100)throw Error('Administrator authorization unavailable.');if(!data?.context");
+ productionReplace('setScope();recovery();}', 'setScope();recovery();adminShell.enter(owner);}');
+ productionReplace("const e=Error(r.status===503?", "if(r.status===403&&!['login','session','logout'].includes(op)){try{await api('session',{});}catch{clearSession();throw Error('Administrator access could not be revalidated. Sign in again.');}}const e=Error(r.status===503?");
+ productionReplace("finally{busy=false;$('sign-in-button').disabled=false;recovery();}", "finally{busy=false;$('sign-in-button').disabled=false;if($('crm-view').hidden){$('contact').replaceChildren();$('physical-form').reset();}recovery();}");
+ productionReplace("try{const cfg=await fetch('/__/firebase/init.json'", "try{$('auth-progress').hidden=false;$('auth-stage').textContent='Connecting securely…';$('sign-in').setAttribute('aria-busy','true');$('sign-in-button').textContent='Signing in…';msg('');const cfg=await fetch('/__/firebase/init.json'");
+ productionReplace("const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='", "$('auth-stage').textContent='Signing in…';const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='");
+ productionReplace("const token=(await r.json()).idToken;acceptSession(await api('login',{idToken:token}));$('sign-in').reset();await loadPage();", "const token=(await r.json()).idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';acceptSession(await api('login',{idToken:token}));$('sign-in').reset();if(!$('crm-view').hidden)await loadPage();");
+ productionReplace("}finally{$('password').value='';}","}finally{$('password').value='';$('auth-progress').hidden=true;$('sign-in').removeAttribute('aria-busy');$('sign-in-button').textContent='Sign in';}");
+ productionReplace("run(async()=>{try{acceptSession(await api('session',{}));await loadPage();if(journalUnavailable)msg('Recovery storage unavailable. Updates are blocked.');else if(pending)msg('An earlier update needs recovery. Retry the original request.');}catch{if(!context)msg('Sign in to manage enquiries.');else msg('Directory unavailable. Refresh to retry.');}});", "async function restoreSession(){ $('auth-progress').hidden=false;$('auth-stage').textContent='Checking secure session…';try{acceptSession(await api('session',{}));if(!$('crm-view').hidden)await loadPage();if(journalUnavailable)msg('Recovery storage unavailable. Updates are blocked.');else if(pending)msg('An earlier update needs recovery. Retry the original request.');}catch(e){if(!context){clearSession();msg(e?.message?.includes('unavailable')?'CRM service unavailable. Check connection or try signing in again.':'Sign in to manage enquiries.');}else msg('Directory unavailable. Refresh to retry.');}finally{$('auth-progress').hidden=true;}}\nrun(restoreSession);");
+ const productionClient="import {mountSearch} from '/surya/portal.js';\n"+sharedShell+'\n'+productionJs;
+ assert.doesNotMatch(productionClient,/createReviewApi|fictional-token|Preview import/);
+ writeFileSync(resolve(crm,'crm.js'),productionClient);
+ execFileSync(process.execPath,['--check',resolve(crm,'crm.js')],{stdio:'inherit'});
+ const unifiedFiles=files.map(f=>({...f,sha256:sha(resolve(site,f.path))}));
+ for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(site,f.path)),f.sha256);
+ const unifiedManifest={...manifest,files:unifiedFiles,unifiedAdminProductionCandidate:true,sessionPersistence:'secure-http-only-firebase-cookie',productionAuthorized:false,deployAuthorized:false};
+ const unifiedSearch=validateArtifact('admissions',site,unifiedManifest,config);
+ assert.deepEqual(unifiedSearch.urls,previous.urls);assert.equal(unifiedSearch.sitemapHash,previous.sitemapHash);assert.equal(unifiedSearch.robotsHash,previous.robotsHash);
+ write(resolve(out,'hosting-manifest.json'),unifiedManifest);write(resolve(out,'search-report.json'),unifiedSearch);
+ const releaseReview=json(resolve(out,'release-review.json'));write(resolve(out,'release-review.json'),{...releaseReview,unifiedAdminProductionCandidate:true,secureSessionCookie:true,fixtureFallback:false});
+ console.log('Unified production CRM candidate assembled with real API transport; activation remains disabled.');

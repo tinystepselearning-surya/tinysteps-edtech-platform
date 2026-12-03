@@ -41,7 +41,7 @@ async function fixture(){
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
- const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups']});
+ const ctx=await service.context('valid',{});assert.deepEqual(ctx,{owner:{displayName:'Fictional Owner'},bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups']});
  const pending=await service.inspect('valid',f.input);assert.equal(pending.deliveryState,'pending');assert.equal(pending.lead,null);assert.equal(pending.programme,'neet-ug');assert.equal(Object.hasOwn(pending,'mobile'),false);
  const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
  const delivered=await service.inspect('valid',f.input);assert.equal(delivered.deliveryState,'delivered');assert.equal(delivered.lead.leadId,first.leadId);
