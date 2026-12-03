@@ -114,7 +114,9 @@ function fillMapping(row){for(const x of vboxes()){x.checked=row.placements.incl
 async function videoApi(data){
  if(!videoToken)throw Error('Sign in again');
  const generation=videoGeneration;
- const res=await fetch('/surya/api/videos',{method:'POST',headers:{Authorization:'Bearer '+videoToken,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
+ const token=typeof videoToken==='function'?await videoToken():videoToken;
+ if(generation!==videoGeneration)throw Error('Session ended');
+ const res=await fetch('/surya/api/videos',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
  if(generation!==videoGeneration)throw Error('Session ended');
  let j;try{j=await res.json();}catch{throw Error('Video service is not deployed or available');}
  if(generation!==videoGeneration)throw Error('Session ended');if(!res.ok)throw Error(j.error||'Video service unavailable');return j;
@@ -138,5 +140,48 @@ $('video-load').onclick=async()=>{if(videoBusy)return;videoBusy=true;const gener
 $('video-reset').onclick=resetVideo;
 $('video-form').addEventListener('submit',async e=>{e.preventDefault();if(videoBusy)return;videoBusy=true;const generation=videoGeneration;try{const placementSettings=readMapping();if(mappingOnly){await videoApi({op:'remap',id:videoEditing,revision:videoRevision,placements:placementSettings.map(x=>x.placement),placementSettings});resetVideo();await refreshVideos();vstatus('Placement changes saved.');return;}const video=Object.fromEntries(videoFields.map(k=>[k,$('video-'+k).value]));video.durationSeconds=Number(video.durationSeconds);video.tags=$('video-tags').value.split(',').map(x=>x.trim()).filter(Boolean);video.placements=placementSettings.map(x=>x.placement);video.placementSettings=placementSettings;Object.assign(video,readSearchDetails());for(const k of videoChecks)video[k]=$('video-'+k).checked;await videoApi({op:'save',video,revision:videoRevision});resetVideo();await refreshVideos();vstatus('Draft saved in Firestore.');}catch(e){if(generation===videoGeneration)vstatus(e.message);}finally{videoBusy=false;}});
 
- return {enter(token){if(typeof token!=='string'||!token)throw Error('Video session unavailable');videoToken=token;videoGeneration++;},leave(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';}};
+ return {enter(token){if((typeof token!=='string'&&typeof token!=='function')||!token)throw Error('Video session unavailable');videoToken=token;videoGeneration++;},leave(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';}};
+}
+
+// First-party persistent owner authentication for the unified admin workspace.
+// Persist only the Firebase refresh credential in IndexedDB, never the password or ID token.
+export function createPersistentOwnerSession({onInvalid=()=>{},onRemoteSignOut=()=>{}}={}){
+ const database='admissions-owner-auth-v1',store='session',key='owner';
+ let dbPromise,active=null,cached=null,inflight=null,generation=0;
+ const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(database):null;
+ function db(){return dbPromise??=new Promise((resolve,reject)=>{const req=indexedDB.open(database,1);req.onupgradeneeded=()=>req.result.createObjectStore(store);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Browser session storage unavailable'));});}
+ async function transaction(mode,operation){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction(store,mode),s=tx.objectStore(store);let value;const req=s.get(key);req.onsuccess=()=>{try{value=operation(req.result,s);}catch(e){tx.abort();}};tx.oncomplete=()=>resolve(value);tx.onerror=tx.onabort=()=>reject(Error('Browser session storage unavailable'));});}
+ const read=()=>transaction('readonly',v=>v);
+ const valid=r=>r&&typeof r.id==='string'&&typeof r.refreshToken==='string'&&r.refreshToken.length>0;
+ async function config(){const r=await fetch('/__/firebase/init.json',{cache:'no-store',redirect:'error'});if(!r.ok)throw Error('Configuration unavailable');const c=await r.json();if(c.projectId!=='tiny-steps-admissions'||c.appId!=='1:528333125571:web:ab049091470bbdf383ef76'||typeof c.apiKey!=='string'||!c.apiKey)throw Error('Configuration unavailable');return c;}
+ function clearMemory(){generation++;active=null;cached=null;inflight=null;}
+ async function clear(id=null){clearMemory();await transaction('readwrite',(v,s)=>{if(!id||v?.id===id)s.delete(key);});channel?.postMessage({type:'signed-out',id});}
+ async function invalidate(id){await clear(id);onInvalid();}
+ if(channel)channel.onmessage=e=>{if(e.data?.type==='signed-out'&&(!e.data.id||active===e.data.id)){clearMemory();onRemoteSignOut();}};
+ async function remember(result){
+  if(typeof result.idToken!=='string'||typeof result.refreshToken!=='string'||!result.refreshToken)throw Error('Firebase did not return a renewable session');
+  const id=crypto.randomUUID(),seconds=Number(result.expiresIn)||3600;
+  await transaction('readwrite',(_,s)=>{s.put({id,refreshToken:result.refreshToken},key);});
+  clearMemory();active=id;cached={token:result.idToken,until:Date.now()+Math.max(0,seconds-60)*1000};
+ }
+ async function getToken({force=false}={}){
+  const record=await read();if(!valid(record)||active&&active!==record.id){clearMemory();onRemoteSignOut();throw Error('Sign in again');}
+  active=record.id;if(!force&&cached&&cached.until>Date.now())return cached.token;if(inflight)return inflight;
+  const epoch=generation,id=record.id;
+  const work=(async()=>{
+   const cfg=await config();
+   const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:record.refreshToken}),cache:'no-store',redirect:'error'});
+   const data=await r.json().catch(()=>({}));if(!r.ok){
+    const code=String(data.error?.message??'').split(' : ')[0];
+    if(['TOKEN_EXPIRED','USER_DISABLED','USER_NOT_FOUND','INVALID_REFRESH_TOKEN','INVALID_GRANT','INVALID_USER_TOKEN'].includes(code)||r.status===401){await invalidate(id);throw Error('Session no longer valid. Sign in again.');}
+    throw Error('Session refresh unavailable. Refresh this page to retry.');
+   }
+   if(typeof data.id_token!=='string'||typeof data.refresh_token!=='string'||data.project_id!=='528333125571')throw Error('Invalid session response');
+   if(generation!==epoch)throw Error('Session ended');
+   const saved=await transaction('readwrite',(v,s)=>{if(v?.id!==id)return false;if(v.refreshToken===record.refreshToken)s.put({id,refreshToken:data.refresh_token},key);return true;});
+   if(!saved||generation!==epoch)throw Error('Session ended');
+   cached={token:data.id_token,until:Date.now()+Math.max(0,(Number(data.expires_in)||3600)-60)*1000};return cached.token;
+  })();inflight=work;try{return await work;}finally{if(inflight===work)inflight=null;}
+ }
+ return {remember,getToken,async hasSession(){return valid(await read());},signOut:()=>clear(),invalidate:()=>invalidate(active),forgetMemory:clearMemory};
 }

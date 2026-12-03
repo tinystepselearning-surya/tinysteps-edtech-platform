@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {patchUnifiedVideoPortal} from './admissions-unified-video-portal.mjs';
+import {patchUnifiedVideoPortal,patchUnifiedPersistentSession} from './admissions-unified-video-portal.mjs';
 import {addPlacementSection,placementAsset,placementStyle,placementClient,placementCss,placementIntegrity} from './admissions-video-placement.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),project='tiny-steps-admissions',site='sites/'+project,region='asia-south1',host='https://admissions.tinystepslearning.com',api='https://firebasehosting.googleapis.com/v1beta1/';
 const owner='infrastructure/admissions/owner-portal/',out=resolve(root,'release-evidence/admissions-video-live');
@@ -55,6 +55,12 @@ async function liveText(path){
 const rewrite=(glob,fn)=>({glob,function:fn,functionRegion:region});
 function patchConfig(config,publication){
  const next=structuredClone(config);assert.ok(Array.isArray(next.rewrites));
+ for(const pattern of ['/surya','/surya/**']){
+  const rule=next.headers.find(r=>r.glob===pattern);assert.ok(rule,'Missing admin CSP '+pattern);
+  const key=Object.keys(rule.headers).find(k=>k.toLowerCase()==='content-security-policy');assert.ok(key);
+  const policy=rule.headers[key];assert.match(policy,/connect-src 'self' https:\/\/identitytoolkit.googleapis.com/);
+  if(!policy.includes('https://securetoken.googleapis.com'))rule.headers[key]=policy.replace('https://identitytoolkit.googleapis.com','https://identitytoolkit.googleapis.com https://securetoken.googleapis.com');
+ }
  // Preserve existing rewrites and their order, including CRM and enquiry endpoints.
  assert.ok(next.rewrites.some(r=>r.glob==='/surya/api/session'),'Missing existing owner session route');
  for(const rule of [rewrite('/surya/api/videos','admissionsVideoAdmin'),rewrite('/videos/sri-raama','admissionsPublicVideos'),rewrite('/videos/sri-raama/**','admissionsPublicVideos')]){
@@ -93,7 +99,7 @@ async function prepare(publication){
    for(const path of ['/surya/crm/index.html','/surya/crm/crm.js','/surya/crm/crm.css'])assert.ok(inventory[path],'Missing live CRM asset '+path);
    const patched=patchUnifiedVideoPortal({html,js:crmJs,css:crmCss,video,videoCss});
    changes['/surya/index.html']=patched.html;changes['/surya/crm/index.html']=patched.html;
-   changes['/surya/crm/crm.js']=patched.js;changes['/surya/crm/crm.css']=patched.css;changes['/surya/portal.js']=sourceJs;
+   changes['/surya/crm/crm.js']=patchUnifiedPersistentSession(patched.js);changes['/surya/crm/crm.css']=patched.css;changes['/surya/portal.js']=sourceJs;
   }else{
    assert.ok(js===oldPortal||js===newPortal,'Live portal JS has diverged; stop and reconcile');
    if(js===oldPortal)assert.ok(!html.includes('id="portal-root"'),'Old portal HTML mismatch');else assert.ok(html.includes('id="portal-root"'),'New portal HTML mismatch');
@@ -103,8 +109,13 @@ async function prepare(publication){
    changes['/surya/portal.css']=css+videoCss;
   }
  }else{
-  assert.ok(js===sourceJs||js===oldWithVideos,'Already deployed video portal differs from current source; reconcile before release');
-  if(unified){assert.equal(await liveText('/surya/crm/'),html);assert.ok((await liveText('/surya/crm/crm.js')).includes('mountVideos'));assert.ok(html.includes('data-view="videos"'));}
+  const deployedVideoPortal=historical('b8b03a95c327f93b547fa84cb9ed6738fa80d42a');
+  assert.ok(js===sourceJs||js===oldWithVideos||js===deployedVideoPortal,'Already deployed video portal differs from current source; reconcile before release');
+  if(unified){
+   assert.equal(await liveText('/surya/crm/'),html);const crmJs=await liveText('/surya/crm/crm.js');assert.ok(crmJs.includes('mountVideos'));assert.ok(html.includes('data-view="videos"'));
+   if(js===deployedVideoPortal){assert.ok(!crmJs.includes('createPersistentOwnerSession'));changes['/surya/crm/crm.js']=patchUnifiedPersistentSession(crmJs);changes['/surya/portal.js']=sourceJs;}
+   else assert.ok(js===sourceJs&&crmJs.includes('createPersistentOwnerSession'),'Persistent session baseline mismatch');
+  }
  }
 
  if(publication){
@@ -145,7 +156,7 @@ async function activate(publication){
   const r=await request(version.name+':populateFiles','POST',{files:Object.fromEntries(entries.slice(i,i+1000))});
   for(const hash of r.uploadRequiredHashes??[]){assert.ok(compressed.has(hash),'Existing live file unexpectedly requires upload; stop');await request(r.uploadUrl+'/'+hash,'POST',compressed.get(hash));}
  }
- const finalized=await request(version.name+'?updateMask=status','PATCH',{status:'FINALIZED'});assert.equal(finalized.status,'FINALIZED');assert.equal(Number(finalized.fileCount),entries.length);
+ const finalized=await request(version.name+'?updateMask=status','PATCH',{status:'FINALIZED'});assert.equal(finalized.status,'FINALIZED');const confirmed=await request(version.name);assert.equal(confirmed.status,'FINALIZED');const verifiedFiles=await filesOf(version.name);assert.deepEqual(verifiedFiles,files,'Finalized Hosting inventory mismatch');console.log('Verified all '+Object.keys(verifiedFiles).length+' Hosting files and SHA-256 hashes.');
  assert.equal(await live(),p.baseline,'Live Hosting changed; do not overwrite it');
  const release=await request(site+'/channels/live/releases?versionName='+encodeURIComponent(version.name),'POST',{message:'Video library '+head.slice(0,12)});
  save('live-release.json',{...plan,newVersion:version.name,release:release.name});assert.equal(await live(),version.name);
