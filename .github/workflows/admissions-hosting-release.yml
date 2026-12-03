@@ -100,6 +100,11 @@ jobs:
       - run: node --test tests/admissions-production-crm-dashboard.test.mjs tests/admissions-crm-owner-inventory.test.mjs
       - run: node scripts/build-admissions-crm-production-runtime.mjs
       - run: node scripts/prepare-admissions-crm-production-release.mjs
+      - run: node --test tests/admissions-video-library.test.mjs tests/admissions-video-placement.test.mjs
+      - run: node --check scripts/admissions-video-live-release.mjs
+      - run: node scripts/verify-admissions-video-experience-browser.mjs
+      - run: node scripts/prepare-admissions-video-release.mjs --publication-ready
+      - run: node scripts/prepare-admissions-video-release.mjs
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
       - run: node scripts/verify-admissions-crm-review-browser.mjs
       - run: node --test tests/search-release.test.mjs
@@ -141,6 +146,9 @@ jobs:
             release-evidence/admissions-crm-production/index-proposal.json
             release-evidence/admissions-crm-production/retention-proposal.json
             release-evidence/admissions-crm-production/review/manifest.json
+            release-evidence/admissions-crm-production/review/firebase.json
+            release-evidence/admissions-crm-production/review/search-report.json
+            release-evidence/admissions-video-release/release-review.json
             release-evidence/admissions-crm-production/review/browser-review-acceptance.json
           if-no-files-found: error
       - name: Prepare exact-source verified Hosting bundle
