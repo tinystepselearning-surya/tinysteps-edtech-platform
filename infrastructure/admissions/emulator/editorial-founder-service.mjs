@@ -41,6 +41,11 @@ export function createEditorialProductionContractCore({verifyToken,transaction,c
  need(typeof authorizeScope==='function');
  return createScopedEditorialService({verifyToken,transaction,clock,projectId:'tiny-steps-admissions',authorizeScope});
 }
+// Production-shaped collections and delegation may be rehearsed using genuine demo tokens.
+export function createEditorialContractRehearsalCore({verifyToken,transaction,clock,authorizeScope}){
+ assertLocal();need(typeof authorizeScope==='function');
+ return createScopedEditorialService({verifyToken,transaction,clock,projectId:reviewProject,authorizeScope});
+}
 function createScopedEditorialService({verifyToken,transaction,clock=()=>new Date(),projectId,authorizeScope}){
  need(typeof verifyToken==='function'&&typeof transaction==='function');
  async function run(token,work,readOnly,role='founder'){

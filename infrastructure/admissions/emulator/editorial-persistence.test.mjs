@@ -9,6 +9,9 @@ import {collections,founderGrantKey,reviewProject,createEmulatorFounderQueueServ
 import {drafts} from '../../../scripts/admissions-dal01-preview.mjs';
 import {evidenceByArticle} from '../../../scripts/admissions-dal02-evidence.mjs';
 import {suggestedEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
+import {createFirebaseEditorialRuntimeRehearsal} from '../production/editorial-firebase-runtime.mjs';
+import {productionEditorialCollections as productionC,proposedScopePath} from '../production/editorial-production-contract.mjs';
+import {editorialOrigin,editorialPrefix} from '../production/editorial-contract-transport.mjs';
 test('actual Firebase Auth and Firestore: two roles, direct and delegated approvals, revision conflicts, deletion and deny-all clients',{timeout:180000},async()=>{
  assert.equal(process.env.GCLOUD_PROJECT,reviewProject);
  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');assert.ok(!process.env.GOOGLE_APPLICATION_CREDENTIALS);
@@ -134,6 +137,30 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const resetApproval=await command(readyDraft,{action:'adopt-source-corrections',comparisonDigest:approvedDiff.comparisonDigest,changeIds:['article:summary'],confirmReplacement:true});
   assert.equal(resetApproval.status,'draft');assert.equal((await service.adminDetail(admin.token,chosen.articleId)).approval,null);assert.equal((await service.publicationReview(admin.token)).articleCount,0);
   await command(resetApproval,{action:'delete',confirmDelete:true});assert.equal((await service.publicationReview(admin.token)).articleCount,0);
+  // Actual SDK parity using the same real demo tokens, separately scoped proposed collection names.
+  // This is emulator-only fixture setup; no live account or scope migration.
+  const platformId=randomUUID(),partnershipId=randomUUID();
+  await db.doc('organisations/'+platformId).create({tenantId:scope.tenantId,organisationId:platformId,type:'company',status:'active'});
+  await db.doc('schoolPartnerships/'+partnershipId).create({schoolPartnershipId:partnershipId,tenantId:scope.tenantId,providerOrganisationId:platformId,customerOrganisationId:scope.organisationId,status:'active',effectiveStartAt:start,effectiveEndAt:null});
+  await db.doc(proposedScopePath).create({schemaVersion:1,status:'active',revision:1,tenantId:scope.tenantId,institutionOrganisationId:scope.organisationId,platformOrganisationId:platformId,partnershipId,permission:'academic-editorial',effectiveStartAt:start,effectiveEndAt:null});
+  for(const account of [admin,founder])await db.doc(productionC.grants+'/'+founderGrantKey(account.uid)).create((await db.doc(collections.grants+'/'+founderGrantKey(account.uid)).get()).data());
+  await db.doc(productionC.profiles+'/'+founder.personId).create((await db.doc(collections.profiles+'/'+founder.personId).get()).data());
+  const runtime=createFirebaseEditorialRuntimeRehearsal({db,auth}),req=(account,op,input)=>runtime.dispatch({method:'POST',origin:editorialOrigin,path:editorialPrefix+op,authorization:'Bearer '+account.token,contentType:'application/json',rawBody:Buffer.from(JSON.stringify(input))});
+  assert.equal((await req(admin,'session',{})).body.role,'platform-admin');
+  assert.equal((await req(outside,'session',{})).status,403);
+  const pc=await req(admin,'admin-create',{title:d.title,slug:'runtime-'+randomUUID(),topic:d.topic,founderId:founder.personId});assert.equal(pc.status,200);
+  const pcommand=(row,action,extra={})=>req(admin,'admin-command',{articleId:row.articleId,expectedVersion:row.version,action,...extra});
+  const pe=await pcommand(pc.body,'save-draft',{patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}});assert.equal(pe.status,200);
+  const pr=await pcommand(pe.body,'submit',{confirmEvidence:true});assert.equal(pr.status,200);
+  assert.equal((await req(peer,'founder-detail',{articleId:pr.body.articleId})).status,403);
+  const pa=await req(founder,'founder-decide',{articleId:pr.body.articleId,expectedVersion:pr.body.version,decision:'approve',confirmAttribution:true});assert.equal(pa.status,200);
+  const pp=await pcommand(pa.body,'prepare-release');assert.equal(pp.status,200);
+  const pv=await req(admin,'publication-review',{});assert.equal(pv.status,200);assert.equal(pv.body.articleCount,1);assert.equal(pv.body.productionAuthorized,false);
+  const storedRuntime=(await db.doc(productionC.articles+'/'+pp.body.articleId).get()).data();assert.equal(typeof storedRuntime.recordJson,'string');assert.ok(!Object.hasOwn(storedRuntime,'record'));assert.equal(JSON.parse(storedRuntime.recordJson).status,'release-ready');
+  assert.ok(!(await db.doc(collections.articles+'/'+pp.body.articleId).get()).exists);
+  assert.ok((await db.collection(productionC.revisions).where('articleId','==',pp.body.articleId).get()).size>=2);
+  assert.equal((await req(admin,'admin-history',{articleId:pp.body.articleId,limit:2,before:null})).status,200);
+  await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(admin,'publication-review',{})).status,403);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
  }finally{await db.terminate();await deleteApp(app);}

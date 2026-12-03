@@ -1,5 +1,5 @@
 // L1-06B proposed scope contract. No actual scope binding, registry allocation or authority is created.
-import {collections as logical,createEditorialProductionContractCore} from '../emulator/editorial-founder-service.mjs';
+import {collections as logical,createEditorialProductionContractCore,createEditorialContractRehearsalCore} from '../emulator/editorial-founder-service.mjs';
 import {readFileSync} from 'node:fs';
 const config=JSON.parse(readFileSync(new URL('./editorial-release-preparation.json',import.meta.url),'utf8'));
 const names=Object.freeze({...config.proposedCollections});
@@ -51,4 +51,9 @@ export function createProductionEditorialContractService({verifyToken,transactio
  // Only dependency-injected contract rehearsal, never a deployment entry point.
  requireThat(config.status==='BLOCKED'&&config.productionAuthorized===false&&typeof verifyToken==='function'&&typeof transaction==='function');
  return createEditorialProductionContractCore({verifyToken,clock,authorizeScope:verifyProposedEditorialScope,transaction:(work,options)=>transaction(physical=>work(productionEditorialRepository(physical)),options)});
+}
+
+export function createProductionEditorialContractRehearsal({verifyToken,transaction,clock}){
+ requireThat(config.status==='BLOCKED'&&config.productionAuthorized===false&&typeof verifyToken==='function'&&typeof transaction==='function');
+ return createEditorialContractRehearsalCore({verifyToken,clock,authorizeScope:verifyProposedEditorialScope,transaction:(work,options)=>transaction(physical=>work(productionEditorialRepository(physical)),options)});
 }
