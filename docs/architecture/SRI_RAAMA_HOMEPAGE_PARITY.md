@@ -1,0 +1,5 @@
+# Sri Raama homepage parity correction (2026-12-03)
+
+Approved reference: owner-review commit 8b500f1b6ff4b06c3b14b017e4e2c9379e604b76; prior production commit d38b3b67e6e87e6660bce484b66909837f7e71eb. The two user-supplied PDFs identify the section order and missing design components. This release uses the reviewed overview function and styling rather than recreating selected cards on the old overview. The public finalizer adds the six bundled pictures, approved scholarship publication copy and accessible carousel. Historical score content and discovery links remain in expandable supplementary content; canonical URLs, sitemap, CRM review and enquiry configuration are unchanged. Local-only video manager, scholarship review flags and private server are not published. Public scholarship application dates remain unannounced. PDF print layout is not identical to interactive desktop layout; acceptance includes screen/browser checks.
+
+Fresh CI and visual review of the production artifact are required before merge or deployment. No deployment performed by this change.
