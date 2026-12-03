@@ -123,7 +123,7 @@ const embed=r=>'https://www.youtube.com/embed/'+r.id;
 const watch=r=>origin+videoRoot+r.id+'/';
 const duration=r=>'PT'+r.durationSeconds+'S';
 const clipUrl=(r,seconds)=>watch(r)+'?t='+seconds;
-export function timestampOffset(value,duration){if(value===undefined)return null;if(typeof value!=='string'||!/^(?:0|[1-9]\\d{0,4})$/.test(value)||Number(value)>=duration)fail('Invalid video timestamp');return Number(value);}
+export function timestampOffset(value,duration){if(value===undefined)return null;if(typeof value!=='string'||!/^(?:0|[1-9]\d{0,4})$/.test(value)||Number(value)>=duration)fail('Invalid video timestamp');return Number(value);}
 const json=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 export function videoObject(r){return {'@context':'https://schema.org','@type':'VideoObject',name:r.title,description:r.summary,thumbnailUrl:[thumb(r)],uploadDate:r.publishedAt,duration:duration(r),embedUrl:embed(r),url:watch(r),inLanguage:r.language,keywords:r.tags.join(', '),...(r.transcript?{transcript:r.transcript}:{}),...(r.durationSeconds>=30&&r.chapters?.length?{hasPart:r.chapters.map(c=>({'@type':'Clip',name:c.title,startOffset:c.startSeconds,endOffset:c.endSeconds,url:clipUrl(r,c.startSeconds)}))}:{})};}
 const placementLabels={homepage:'Sri Raama overview',jee:'IIT-JEE',neet:'NEET-UG',eapcet:'EAPCET (TG & AP)',mpc:'MPC',bipc:'BiPC',mec:'MEC',cec:'CEC','campus-life':'Campus life','digital-learning':'Digital learning',leadership:'Leadership',achievements:'Achievements',kukatpally:'Kukatpally',nizampet:'Nizampet',mehdipatnam:'Mehdipatnam',gudimalkapur:'Gudimalkapur','miyapur-ac':'Miyapur AC','miyapur-girls':'Miyapur Girls'};
