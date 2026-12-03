@@ -52,11 +52,16 @@ test('native exact app-bound merge gate and administrator enforcement required',
 test('affected artifact producers preserve full profile and exact UI scope guards',()=>{
  for(const [file,profile,opposite] of [['academy-unified-public.yml','academy-ui','admissions-ui'],['admissions-hosting-release.yml','admissions-ui','academy-ui']]){
   const text=readFileSync(new URL('../workflows/'+file,import.meta.url),'utf8');
-  const guard="(steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == '"+profile+"')";
+  const guards=["(steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == '"+profile+"')","(needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == '"+profile+"')"];
   assert.ok(text.includes('Require valid CI routing decision'));
-  const conditions=text.split('\n').filter(l=>/if:.*steps\.selective\.outputs\.profile/.test(l));
+  const conditions=text.split('\n').filter(l=>/if:.*(?:steps\.selective|needs\.prepare)\.outputs\.profile/.test(l));
   assert.ok(conditions.length>=20);
-  assert.ok(conditions.every(l=>l.includes(guard)&&!l.includes(opposite)));
+  assert.ok(conditions.every(l=>guards.some(g=>l.includes(g))&&!l.includes(opposite)));
+  if(profile==='academy-ui'){
+   assert.match(text,/lane: \[public, chromium, webkit\]/);
+   assert.match(text,/needs: \[prepare, browser\]/);
+   assert.ok(text.includes('Require and combine every browser lane before publication evidence'));
+  }
   assert.ok(text.includes('workflow_call:')&&text.includes('workflow_dispatch:'));
  }
 });
