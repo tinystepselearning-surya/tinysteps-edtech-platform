@@ -75,8 +75,28 @@ jobs:
             fi
           fi
       - run: node_modules/.bin/playwright install --with-deps chromium
+      - name: DAL editorial unit regression (all ten batches)
+        run: node --test tests/admissions-dal*.test.mjs
+      - name: DAL local browser and synthetic editorial acceptance (no deployment)
+        run: node scripts/verify-admissions-dal-r01.mjs
+      - name: Capture DAL acceptance evidence (local only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r01-local-acceptance
+          path: release-evidence/admissions-dal-r01/
+          if-no-files-found: ignore
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - name: DAL final editorial design and institutional navigation rehearsal
+        run: node scripts/verify-admissions-dal-r03.mjs
+      - name: Capture DAL final design evidence (local only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r03-design-acceptance
+          path: release-evidence/admissions-dal-r03/
+          if-no-files-found: ignore
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
@@ -100,6 +120,7 @@ jobs:
           name: admissions-hosting-release-candidate
           path: |
             release-evidence/admissions-hosting-release/manifest.json
+            release-evidence/admissions-hosting-release/editorial-hold.json
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
             release-evidence/admissions-hosting-release/institutional-copy-audit.json

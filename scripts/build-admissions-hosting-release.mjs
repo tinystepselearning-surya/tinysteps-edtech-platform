@@ -18,6 +18,7 @@ import {campusPublication,eligibleForHosting,expandCampusSitemap,campusPublicati
 import {publishCampusSearchPriorities} from './admissions-campus-search-priorities.mjs';
 import {localIntentSummary} from './admissions-regional-search-intents.mjs';
 import {publishDiscovery,discoveryRoutes} from './admissions-college-discovery.mjs';
+import {assertEditorialHold} from './admissions-dal06-release.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const source=resolve(root,'release-evidence/admissions-multibrand/site');
@@ -147,6 +148,8 @@ const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const publicRoutes=[...legacyPublicRoutes,...discovery.routes];
+const editorialHold=assertEditorialHold(out,{routes:publicRoutes,sitemap:discovery.sitemap});
+writeFileSync(resolve(out,'../editorial-hold.json'),JSON.stringify(editorialHold,null,2)+'\n');
 assert.equal(publicRoutes.filter(r=>r.indexable).length,25+discoveryRoutes.length);assert.equal(publicRoutes.filter(r=>!r.indexable).length,1);
 const campusReadiness=campusPublicationEvidence().map(r=>({...r,path:migrateUrl(r.path)}));
 const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:publicRoutes,indexable:25+discoveryRoutes.length,held:1,discoveryRoutes:discovery.routes,campusReadiness,campusSearchRelease,regionalSearchRelease:localIntentSummary,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,publicEnquiry:{mode:'NATIVE_CONTACT_HANDOFF_ONLY',routes:contactRoutes,localDemoPublished:false,networkSubmission:false,firestoreWrites:false,whatsappDelivery:false},urlMigration:{oldPrefix:'/sri-rama/',canonicalPrefix:'/sri-raama/',redirects,oldRoutes:audit.routes.filter(r=>r.path.startsWith('/sri-rama/')).map(r=>({from:r.path,to:migrateUrl(r.path),indexable:eligibleForHosting(r)}))},academicPublication:{mode:'AGGREGATE_ONLY',primary:migrateUrl(primary),datasetPath:migrateUrl(datasetPath),changedRoutes:academicChanged.map(migrateUrl).sort(),namedRecords:0,firestoreReads:0},visualGallery:{mode:'INSTITUTION_APPROVED_HISTORICAL_BROCHURE_IMAGES',sourceCommit:gallerySource,approvedImageCount:galleryAssets.length,routes:galleryChanged.map(migrateUrl).sort(),files:galleryFiles.sort(),scriptIntegrity:galleryIntegrity,approval:'Owner confirmed institutional publication permission on 2026-11-30; limited to nine existing panels'},files:entries,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};

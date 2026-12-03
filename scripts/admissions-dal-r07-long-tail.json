@@ -1,0 +1,492 @@
+{
+  "version": "PROGRAMME-R07",
+  "selectionDate": "2026-12-03",
+  "measuredSearchDemand": false,
+  "scope": "Existing DAL draft article identities; no publication approval",
+  "entries": [
+    {
+      "slug": "weekly-error-review",
+      "topic": "jee",
+      "queries": [
+        "how to analyse JEE mistakes weekly",
+        "JEE error log example",
+        "how to correct conceptual errors in JEE"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee/",
+          "label": "JEE Main study workspace",
+          "reason": "Choose a fresh problem to check whether a corrected method transfers."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Learning methodology",
+          "reason": "Compare how feedback and independent practice are organised."
+        }
+      ]
+    },
+    {
+      "slug": "spaced-revision-plan",
+      "topic": "intermediate",
+      "queries": [
+        "Intermediate spaced revision timetable",
+        "how to revise old chapters after class",
+        "retrieval practice revision calendar"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee-main/mathematics/",
+          "label": "Mathematics study guides",
+          "reason": "Choose a previously taught topic for a delayed retrieval task."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/",
+          "label": "Intermediate academic pathways",
+          "reason": "Compare subject groups before choosing the scope of revision."
+        }
+      ]
+    },
+    {
+      "slug": "biology-active-recall",
+      "topic": "neet",
+      "queries": [
+        "how to use active recall for NEET biology",
+        "NEET biology diagram revision method",
+        "how to remember biology processes without rote learning"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/neet/",
+          "label": "NEET UG self-study workspace",
+          "reason": "Explore relevant Biology examples after checking the exact release and syllabus scope."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/neet/",
+          "label": "BiPC with NEET preparation",
+          "reason": "Discuss how diagram explanations and revision fit Intermediate study."
+        }
+      ]
+    },
+    {
+      "slug": "board-and-entrance-study-plan",
+      "topic": "intermediate",
+      "queries": [
+        "how to balance IPE and entrance exam preparation",
+        "Intermediate board and JEE study plan",
+        "how to study board and entrance topics together"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee/",
+          "label": "JEE Main study workspace",
+          "reason": "Try shared concepts, while checking the separate board response format."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/integrated-junior-colleges-in-hyderabad/",
+          "label": "Integrated Intermediate college guide",
+          "reason": "Compare written board practice and entrance preparation schedules."
+        }
+      ]
+    },
+    {
+      "slug": "curriculum-coverage-tracker",
+      "topic": "intermediate",
+      "queries": [
+        "how to track Intermediate syllabus coverage",
+        "chapter progress tracker for intermediate students",
+        "how to check independent understanding of a chapter"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee-main/mathematics/",
+          "label": "Mathematics study guides",
+          "reason": "Use a taught concept for an independent application record."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Learning methodology",
+          "reason": "Discuss how demonstrated understanding is reviewed."
+        }
+      ]
+    },
+    {
+      "slug": "written-answer-practice",
+      "topic": "intermediate",
+      "queries": [
+        "how to improve written answers in IPE",
+        "Intermediate physics numerical answer steps",
+        "how to practise board exam explanations"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee-main/physics/",
+          "label": "Physics concept resources",
+          "reason": "Use a numerical concept to practise explaining units and steps; this is not an official board mark scheme."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/",
+          "label": "Intermediate programmes",
+          "reason": "Discuss subject-specific written-answer feedback."
+        }
+      ]
+    },
+    {
+      "slug": "two-year-jee-learning-roadmap",
+      "topic": "jee",
+      "queries": [
+        "two year JEE preparation roadmap for class 11",
+        "JEE class 11 and 12 concept study plan",
+        "how to build JEE prerequisites"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee/",
+          "label": "JEE Main learning pathway",
+          "reason": "Explore foundations before adding multi-concept practice."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/jee/",
+          "label": "Integrated MPC and JEE pathway",
+          "reason": "Compare the Intermediate and entrance preparation timetable."
+        }
+      ]
+    },
+    {
+      "slug": "worked-examples-to-independent-solving",
+      "topic": "jee",
+      "queries": [
+        "how to learn from JEE worked examples",
+        "JEE physics solve without looking at solution",
+        "how to move from examples to independent problems"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee-main/physics/kinematics/",
+          "label": "Kinematics study guide",
+          "reason": "Try a changed motion condition without consulting the original solution."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Academic learning approach",
+          "reason": "Ask how guidance is reduced as independence develops."
+        }
+      ]
+    },
+    {
+      "slug": "mixed-mathematics-practice",
+      "topic": "jee",
+      "queries": [
+        "how to practise mixed JEE maths questions",
+        "JEE mathematics method selection practice",
+        "how to distinguish quadratic and sequence problems"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/jee-main/mathematics/",
+          "label": "JEE mathematics guide",
+          "reason": "Select contrasting taught topics and explain the method choice."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/jee/",
+          "label": "JEE preparation pathway",
+          "reason": "Discuss practice feedback and method-selection support."
+        }
+      ]
+    },
+    {
+      "slug": "physics-concept-to-calculation",
+      "topic": "neet",
+      "queries": [
+        "how to improve NEET physics numericals",
+        "NEET physics concept to calculation method",
+        "how to check units in NEET physics questions"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/neet/",
+          "label": "NEET UG study workspace",
+          "reason": "Select related Physics practice after confirming release scope."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/neet/",
+          "label": "BiPC and NEET preparation",
+          "reason": "Discuss numerical explanations and independent practice."
+        }
+      ]
+    },
+    {
+      "slug": "chemistry-revision-three-types",
+      "topic": "neet",
+      "queries": [
+        "how to revise physical organic inorganic chemistry for NEET",
+        "NEET chemistry recall and numerical practice",
+        "how to plan chemistry revision by concept"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/neet/",
+          "label": "NEET UG study workspace",
+          "reason": "Choose relevant Chemistry resources after checking release and syllabus coverage."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/neet/",
+          "label": "NEET preparation pathway",
+          "reason": "Discuss how calculation, reaction and conceptual revision are supported."
+        }
+      ]
+    },
+    {
+      "slug": "eapcet-topic-practice",
+      "topic": "eapcet",
+      "queries": [
+        "how to prepare topic wise for TG and AP EAPCET",
+        "EAPCET chapter practice strategy",
+        "how to compare TG AP EAPCET syllabi"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/tg-eapcet/",
+          "label": "Telangana EAPCET study workspace",
+          "reason": "Check the Telangana stream and available chapter resources."
+        },
+        {
+          "site": "academy",
+          "path": "/ap-eapcet/",
+          "label": "Andhra Pradesh EAPCET study workspace",
+          "reason": "Check the Andhra Pradesh stream separately."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/eapcet/",
+          "label": "Integrated EAPCET pathway",
+          "reason": "Discuss the appropriate state and stream preparation."
+        }
+      ]
+    },
+    {
+      "slug": "mock-test-feedback",
+      "topic": "eapcet",
+      "queries": [
+        "how to analyse EAPCET mock test mistakes",
+        "EAPCET mock test feedback study plan",
+        "how to improve EAPCET practice accuracy"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/tg-eapcet/",
+          "label": "TG EAPCET learning workspace",
+          "reason": "Choose a relevant practice topic and diagnose recurring errors."
+        },
+        {
+          "site": "academy",
+          "path": "/ap-eapcet/",
+          "label": "AP EAPCET learning workspace",
+          "reason": "Use the matching state resources and verify exam scope."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Learning methodology",
+          "reason": "Discuss how feedback leads to a fresh practice task."
+        }
+      ]
+    },
+    {
+      "slug": "accuracy-before-speed",
+      "topic": "eapcet",
+      "queries": [
+        "how to improve EAPCET speed without losing accuracy",
+        "entrance exam accuracy before timing",
+        "how to practise timed EAPCET questions"
+      ],
+      "resources": [
+        {
+          "site": "academy",
+          "path": "/ap-eapcet/",
+          "label": "AP EAPCET study workspace",
+          "reason": "Start with an appropriate topic and introduce timing gradually."
+        },
+        {
+          "site": "academy",
+          "path": "/tg-eapcet/",
+          "label": "TG EAPCET study workspace",
+          "reason": "Confirm the relevant state examination and stream."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/eapcet/",
+          "label": "EAPCET preparation pathway",
+          "reason": "Discuss manageable practice and error review."
+        }
+      ]
+    },
+    {
+      "slug": "exploring-mpc-bipc-pathways",
+      "topic": "career-guidance",
+      "queries": [
+        "how to choose MPC or BiPC after class 10",
+        "MPC BiPC subject interest comparison",
+        "which intermediate stream fits my learning interests"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/guides/mpc-vs-bipc/",
+          "label": "MPC versus BiPC comparison",
+          "reason": "Compare subject demands and check official degree requirements."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/",
+          "label": "Intermediate streams",
+          "reason": "Explore MPC, BiPC, MEC and CEC before counselling."
+        }
+      ]
+    },
+    {
+      "slug": "engineering-seat-choice-framework",
+      "topic": "career-guidance",
+      "queries": [
+        "how to compare engineering college seat options",
+        "engineering college choice checklist after entrance exam",
+        "how to evaluate engineering seat fit and cost"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/jee/",
+          "label": "JEE academic pathway",
+          "reason": "Connect future degree interests with the subject foundation; verify counselling rules officially."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/eapcet/",
+          "label": "EAPCET academic pathway",
+          "reason": "Check which state entrance pathway is relevant."
+        }
+      ]
+    },
+    {
+      "slug": "medical-admission-decision-framework",
+      "topic": "career-guidance",
+      "queries": [
+        "how to evaluate medical education options after NEET",
+        "medical admission decision checklist",
+        "how to compare medical career interest and eligibility"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/programmes/neet/",
+          "label": "BiPC and NEET academic pathway",
+          "reason": "Discuss subject preparation without inferring admission eligibility."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/guides/mpc-vs-bipc/",
+          "label": "Intermediate stream comparison",
+          "reason": "Consider the learner’s actual interests and future requirements."
+        }
+      ]
+    },
+    {
+      "slug": "weekly-parent-student-conversation",
+      "topic": "parent-guidance",
+      "queries": [
+        "weekly study conversation with teenage student",
+        "how parents can discuss intermediate academic progress",
+        "how to support a teenager without monitoring every study session"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Learning methodology",
+          "reason": "Ask how feedback can support independent learning."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/campus-life/",
+          "label": "Campus life and study formats",
+          "reason": "Discuss family contact and a sustainable daily routine."
+        }
+      ]
+    },
+    {
+      "slug": "academic-progress-beyond-marks",
+      "topic": "parent-guidance",
+      "queries": [
+        "how to measure academic progress beyond marks",
+        "how to check independent learning in intermediate",
+        "how parents can understand recurring study errors"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/learning-methodology/",
+          "label": "Learning methodology",
+          "reason": "Compare examples of student work and feedback."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/guides/choosing-a-junior-college/",
+          "label": "College selection checklist",
+          "reason": "Evaluate teaching support alongside academic results."
+        }
+      ]
+    },
+    {
+      "slug": "choosing-study-support",
+      "topic": "parent-guidance",
+      "queries": [
+        "how to evaluate intermediate teaching support",
+        "questions parents should ask about junior college learning support",
+        "how to compare concept teaching and feedback"
+      ],
+      "resources": [
+        {
+          "site": "admissions",
+          "path": "/sri-raama/junior-colleges-in-hyderabad/",
+          "label": "Hyderabad junior and Intermediate college comparison",
+          "reason": "Compare academic evidence, locations and student support."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/junior-colleges-in-telangana/",
+          "label": "Telangana junior and Intermediate college comparison",
+          "reason": "Compare local and residential options using the same checklist."
+        },
+        {
+          "site": "admissions",
+          "path": "/sri-raama/campuses/",
+          "label": "Sri Raama campus directory",
+          "reason": "Choose an actual campus and verify current arrangements."
+        }
+      ]
+    }
+  ]
+}

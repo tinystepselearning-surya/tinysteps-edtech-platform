@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAdminDraft,transition,releaseCandidate} from '../scripts/admissions-dal05-workflow.mjs';
+import {drafts} from '../scripts/admissions-dal01-preview.mjs';
+import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
+const asOf='2026-12-02',admin={id:'admin',role:'platform-admin'},founder={id:'founder',role:'founder'},d=drafts[0],e=evidenceByArticle[d.slug];
+const author={id:founder.id,name:'Synthetic',designation:'Test',bio:'Fixture',slug:'fixture',approved:true,approvedAt:asOf};
+const go=(r,action,extra={},actor=admin)=>transition(r,{action,...extra},actor,{expectedVersion:r.version,asOf});
+test('partial saves persist work without permitting incomplete submission, delegated approval or release',()=>{
+ let r=createAdminDraft({title:d.title,slug:d.slug,topic:d.topic},admin,{asOf});r=go(r,'assign-author',{author});
+ const partial=go(r,'save-draft',{patch:{title:'',summary:'',sections:[['','']]},evidence:{answer:'',application:'',limitations:'',sourceIds:[],questions:[{q:'',a:''}]}});
+ assert.equal(partial.status,'draft');assert.equal(partial.article.title,'');assert.ok(partial.version>r.version);
+ assert.throws(()=>go(partial,'submit',{confirmEvidence:true,note:'Checked'}),/Incomplete/);
+ assert.throws(()=>go(partial,'approve-on-behalf',{confirmEvidence:true,confirmFounderConsent:true}),/Incomplete/);
+ assert.throws(()=>releaseCandidate(partial,asOf),/No valid release/);
+ assert.throws(()=>go(partial,'save-draft',{evidence:{...partial.evidence,sourceIds:['unknown']}}),/Unresolved/);
+ const complete=go(partial,'save-draft',{patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e});
+ const reviewed=go(complete,'submit',{confirmEvidence:true,note:'Checked'});
+ const approved=go(reviewed,'approve',{confirmAttribution:true},founder);
+ const changed=go(approved,'save-draft',{patch:{summary:''}});
+ assert.equal(changed.status,'draft');assert.equal(changed.approval,null);assert.equal(changed.review,null);
+});
+test('returned draft can be reassigned and requires a new approval',()=>{
+ let r=createAdminDraft({title:d.title,slug:d.slug,topic:d.topic},admin,{asOf});r=go(r,'assign-author',{author});
+ r=go(r,'edit',{patch:{summary:d.summary,sections:d.sections},evidence:e});
+ r=go(r,'submit',{confirmEvidence:true,note:'Checked'});
+ assert.throws(()=>go(r,'assign-author',{author:{...author,id:'other'}}),/requires draft/);
+ const returned=go(r,'founder-request-changes',{note:'Clarify example'},founder);
+ const reassigned=go(returned,'assign-author',{author:{...author,id:'other'}});
+ assert.equal(reassigned.status,'draft');assert.equal(reassigned.author.id,'other');assert.equal(reassigned.approval,null);
+ assert.throws(()=>go(reassigned,'approve',{confirmAttribution:true},founder),/Assigned founder/);
+});
