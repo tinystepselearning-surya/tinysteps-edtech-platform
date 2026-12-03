@@ -13,6 +13,7 @@ export function validateVideo(input,now=new Date()){
  if(!Array.isArray(input.tags)||input.tags.length>15||!Array.isArray(input.placements)||input.placements.length>placements.length||input.placements.some(x=>!placements.includes(x)))fail('Invalid tags or placements');
  const tags=[...new Set(input.tags.map(x=>text(x,60)))],mapped=[...new Set(input.placements)];
  const publishedAt=text(input.publishedAt,35);if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(publishedAt)||!Number.isFinite(Date.parse(publishedAt))||Date.parse(publishedAt)>now.getTime())fail('Enter the original YouTube publication time with timezone');
+ const [y,m,d]=publishedAt.slice(0,10).split('-').map(Number);const day=new Date(Date.UTC(y,m-1,d));if(day.getUTCFullYear()!==y||day.getUTCMonth()!==m-1||day.getUTCDate()!==d||Number(publishedAt.slice(11,13))>23||Number(publishedAt.slice(14,16))>59)fail('Invalid publication date or time');
  const durationSeconds=input.durationSeconds;if(!Number.isInteger(durationSeconds)||durationSeconds<1||durationSeconds>28800)fail('Duration must be 1–28800 seconds');
  const language=text(input.language,20);if(!['en','te','hi','mul'].includes(language))fail('Choose a language');
  for(const k of ['rightsConfirmed','metadataVerified','publicPlayableVerified'])if(typeof input[k]!=='boolean')fail('Invalid verification field');

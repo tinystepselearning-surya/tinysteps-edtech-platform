@@ -79,7 +79,7 @@ async function videoApi(data){
  const res=await fetch('/surya/api/videos',{method:'POST',headers:{Authorization:'Bearer '+videoToken,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
  if(generation!==videoGeneration)throw Error('Session ended');
  let j;try{j=await res.json();}catch{throw Error('Video service is not deployed or available');}
- if(!res.ok)throw Error(j.error||'Video service unavailable');return j;
+ if(generation!==videoGeneration)throw Error('Session ended');if(!res.ok)throw Error(j.error||'Video service unavailable');return j;
 }
 async function refreshVideos(){const j=await videoApi({op:'list'});videoRows=j.rows;videoPublish=j.publicationEnabled;drawVideos();}
 function drawVideos(){
