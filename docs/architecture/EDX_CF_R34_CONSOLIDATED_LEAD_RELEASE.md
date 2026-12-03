@@ -21,3 +21,7 @@ All review manifests must match the tested HEAD; verify both Hosting inventories
 6. If acceptance fails, turn the master intake flag off (both public channels stop), preserve all already accepted records, restore the previous WhatsApp-capable Hosting releases as necessary, and verify existing owner session/API routing after rollback. Do not disable or reset the database, existing users or entire Firebase project.
 
 This handover is not evidence of production activation. A single shared 300/hour aggregate cap is a deliberate basic-mode default, with contact cap 4/hour; it does not authenticate callers. Manual WhatsApp sender is determined by the operator's signed-in Business account. Public family self-attestation is not independent identity verification. No new provider confirmation or deployment framework is required.
+
+## CF-R35 — integrated CRM transaction acceptance
+
+The integrated emulator now reuses the actual browser-created Academy source and HTTP-created campus source and exercises the existing production CRM service against the same real demo Firestore: both inboxes, concurrent exact-once imports, cross-channel denial, authorized contact point reads, revoked synthetic grant denial, follow-up and audited replay. The owner adapter is synthetic, not actual Firebase Auth or production access proof. Test cleans only its created fixtures and generated records; the enclosing intake test removes its own sources. The evidence is included in the existing `online-enquiry-emulator.json`; no additional provider gate or cloud operation.
