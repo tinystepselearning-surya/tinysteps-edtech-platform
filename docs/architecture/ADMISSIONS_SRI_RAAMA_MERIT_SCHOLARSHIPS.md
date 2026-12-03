@@ -1,0 +1,16 @@
+# Sri Raama merit scholarships — 2027–28
+## Confirmed direction
+The institution owner has agreed in principle to fund scholarships or fee-waived admissions for high-achieving Class 10 students. Support is intended for Intermediate education with integrated JEE or NEET preparation at participating Sri Raama campuses. This is institutional philanthropy, not a promotional discount or a government scholarship.
+## Decisions required before applications open
+- Owner-approved total annual award budget and seat/funding capacity. The discussion of 5% or 10% is exploratory; determine whether this means a share of intake, a share of fee revenue, or another funding measure. Do not advertise it as an approved allocation.
+- Accepted examination boards, examination year, evidence, subject requirements, and comparable merit methodology. Percentage of maximum marks is not percentile rank. Only use official percentile data where available or a clearly defined, board-specific reference population; an applicant-pool percentile is not a statewide rank. Do not convert GPA to marks without an authorized method.
+- Transparent award tiers, tie-breaks, minimum qualifications, review and appeal rules, full/partial fee coverage, included/excluded coaching, accommodation, food, materials and statutory fees; duration, renewal and withdrawal conditions.
+- Current TGBIE admission rules, affiliation, sanctioned intake, reservation requirements, and lawful timing. Reporting of the 2026–27 rules indicates qualifying-exam merit and prohibition of separate admission tests; obtain the 2027–28 rules before release. Scholarship review is separate from an admission or seat guarantee.
+## Proposed secure portal (not implemented)
+1. Public policy and application window; accessible parent/guardian-led form with board, result year, stream and preferred campus. Accept application only during approved window.
+2. Restricted document verification with parent/guardian authorization, minimal collection, private storage, no public marksheets or Aadhaar collection at initial enquiry, retention/deletion policy and role-based access.
+3. Admin verifies results and computes reproducible merit within approved comparison rules. No automatic cross-board percentile or financial award before the board-specific methodology is approved.
+4. Admin reviews candidates against funding and capacity, records rationale and issues a conditional written offer following owner-approved authorization. Track offered, accepted, declined, withdrawn and funded amounts separately. Prevent overspending or awarding outside approved capacity.
+5. Student/parent receives private decision and written terms; admission team confirms board eligibility and completes admission through existing workflow. Do not publicly identify applicants.
+## Current implementation
+Informational sections on institutional homepage, About Us and admissions guidance. Applications closed; no new intake, marksheet collection, automated ranking, allocation, award, or payment. Existing general admissions contact remains available for information only. No new public route or production deployment. Before activation, test access controls, duplicate submissions, cross-board scoring, ties, auditability, budget limits, document retention, and all policy gates.
