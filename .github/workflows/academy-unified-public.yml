@@ -101,8 +101,8 @@ jobs:
               echo "Official archive probe failed; retaining runner default mirror."
             fi
           fi
-      - run: |
-        if: steps.selective.outputs.profile == 'full'
+      - if: steps.selective.outputs.profile == 'full'
+        run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
           "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
