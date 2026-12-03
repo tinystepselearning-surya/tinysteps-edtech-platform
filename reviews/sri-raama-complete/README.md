@@ -14,3 +14,11 @@ Do not merge this review branch or promote its proposal before explicit owner an
 Open http://127.0.0.1:4176/surya/videos/ from the owner launcher. The manager saves the reviewed catalogue to ~/.tinysteps/sri-raama-video-review.json (mode 0600; outside Git). Enter actual YouTube publication time with timezone, duration, title, summary, category, permitted page placements and rights confirmation; verify the metadata with YouTube before publication. Mark a record for preview to insert it into selected pages. Each preview record has a dedicated local watch page with draft VideoObject metadata. Thumbnail availability and embeddability must be verified before production. JSON export is for local handoff only. No production authentication, Firebase persistence or public indexing is enabled. Avoid simultaneous edits in multiple tabs.
 
 Local checks: node --test reviews/sri-raama-complete/video-review.test.mjs
+
+## Homepage visual review
+The six-value gallery has native horizontal scroll snapping, labelled jump links, keyboard access, responsive cards and optional scroll-driven motion with a reduced-motion fallback. No additional React or animation runtime is required. The six generated illustrative WebP images can be installed from the separately supplied asset archive using:
+```sh
+mkdir -p "$HOME/.tinysteps/sri-raama-value-photos"
+unzip -o "$HOME/Downloads/sri-raama-value-photos.zip" -d "$HOME/.tinysteps/sri-raama-value-photos"
+```
+Restart the review server. It will load only the six expected filenames from this folder and display an explicit AI-generated imagery notice. Without these assets the gallery has designed gradient artwork, not broken image URLs. Images are not included in the public Hosting build. Use authentic approved photographs for eventual public media.
