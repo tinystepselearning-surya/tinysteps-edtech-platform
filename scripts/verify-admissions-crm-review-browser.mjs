@@ -4,6 +4,9 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 const root=new URL('../release-evidence/admissions-crm-production/review/',import.meta.url),origin='https://admissions.tinystepslearning.com';
 const assets={'/surya/crm/':['index.html','text/html'],'/surya/crm/crm.js':['crm.js','text/javascript'],'/surya/crm/crm.css':['crm.css','text/css']};
+const portal=readFileSync(new URL('site/surya/index.html',root),'utf8');
+assert.match(portal,/<article id="crm-module"><h2>CRM<\/h2>/);
+assert.match(portal,/<a class="module-link" href="\/surya\/crm\/">Open CRM<\/a>/);
 const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
