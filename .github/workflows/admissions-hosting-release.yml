@@ -166,3 +166,14 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+      - name: Pack DAL provenance reports
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/verify-admissions-dal-l2-provenance.mjs pack hosting "$RUNNER_TEMP/dal-acceptance-hosting"
+      - name: Upload DAL provenance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dal-acceptance-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dal-acceptance-hosting/
+          if-no-files-found: error
+          retention-days: 7

@@ -351,3 +351,14 @@ jobs:
           name: admissions-dal-r02e-authenticated-workspace
           path: release-evidence/admissions-dal-r02e/
           if-no-files-found: ignore
+      - name: Pack DAL provenance reports
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/verify-admissions-dal-l2-provenance.mjs pack runtime "$RUNNER_TEMP/dal-acceptance-runtime"
+      - name: Upload DAL provenance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dal-acceptance-runtime-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dal-acceptance-runtime/
+          if-no-files-found: error
+          retention-days: 7
