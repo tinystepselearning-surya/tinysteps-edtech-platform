@@ -1,7 +1,7 @@
 // Actual isolated canonical CRM delivery test. All inputs fictional and no public endpoint.
 import assert from 'node:assert/strict';
 import {createHmac,randomUUID} from 'node:crypto';
-import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createEnquiryService,familyNoticeVersion,campusNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {validatePersistedCrmSource} from '../infrastructure/admissions/public-enquiry/functions/crm-source.mjs';
 import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
@@ -283,6 +283,18 @@ async function verifyPhysicalProductionTransaction({db,rateSecret}){
   assert.equal((await svc.listLeadHistory(t,{...base,leadId:a.leadId,limit:10,after:null})).records[0].bucket,'follow-up');
   await assert.rejects(()=>svc.updateWorkflow(t,{...move,requestId:randomUUID()}),e=>e.code==='CRM_COMMAND_REJECTED');
   assert.equal((await svc.updateWorkflow(t,move)).replayed,true);
+  const webRequest=randomUUID();
+  const webSubmit=createEnquiryService({enabled:true,channel:'physical',store:createFirestoreEnquiryStore(db),retentionDays:30,rateSecret});
+  const webInput={version:5,requestId:webRequest,landingPath:'/sri-raama/apply/',programme:'mpc',campusPreference:'kukatpally',adultName:'Synthetic Campus Parent',studentName:'Synthetic Learner',mobile:'9999999997',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion};
+  await webSubmit(webInput,{verified:true,appId:'synthetic-campus',rateSubject:'synthetic-campus-'+webRequest});created.push(collection+'/'+webRequest);
+  await assert.rejects(()=>svc.listInbox(t,{...base,limit:10,after:null}));
+  await db.doc(physicalBindingPath).update({'value.campusWebApproved':true});
+  const inbox=await svc.listInbox(t,{...base,limit:10,after:null,programme:'mpc'});assert.equal(inbox.records.length,1);assert.equal(inbox.records[0].sourceRequestId,webRequest);assert.equal(inbox.records[0].campusPreference,'kukatpally');
+  const imported=await svc.deliver(t,{...base,sourceRequestId:webRequest});created.push('leads/'+imported.leadId,'leads/'+imported.leadId+'/inquiries/'+imported.inquiryId);
+  assert.equal((await svc.deliver(t,{...base,sourceRequestId:webRequest})).replayed,true);assert.equal((await svc.listInbox(t,{...base,limit:10,after:null})).records.length,0);
+  const webDetail=await svc.getLead(t,{...base,leadId:imported.leadId});assert.equal(webDetail.captureMethod,'website');assert.equal(webDetail.campusPreference,'kukatpally');
+  const report=await svc.summarizeLeads(t,{...base,programme:'mpc'});assert.equal(report.complete,true);assert.equal(report.total,2);assert.equal(report.metrics.new,1);assert.equal(report.metrics['follow-up'],1);assert.equal(report.programmes.mpc,2);
+  assert.equal((await svc.listLeads(t,{...page,programme:'mpc'})).records.length,2);await assert.rejects(()=>svc.listLeads(t,{...page,programme:'foreign'}));
   const onlineMarker={...marker,configurationEntryId:bindingPath.split('/')[1],configurationKey:bindingPath.split('/')[1],value:{...marker.value,scope:{...scope,channel:'online'}}};
   await db.doc(bindingPath).create(onlineMarker);created.push(bindingPath);
   const online=createProductionCrmIntake(args);await assert.rejects(()=>online.getLead(t,{...base,leadId:a.leadId}));
