@@ -41,7 +41,7 @@ async function fixture(){
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
- const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow']});
+ const ctx=await service.context('valid',{});assert.deepEqual(ctx,{bindingRevision:1,scope:{organisationId:f.scope.organisationId,channel:'online'},programmes:['neet-ug'],operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history']});
  const pending=await service.inspect('valid',f.input);assert.equal(pending.deliveryState,'pending');assert.equal(pending.lead,null);assert.equal(pending.programme,'neet-ug');assert.equal(Object.hasOwn(pending,'mobile'),false);
  const [first,second]=await Promise.all([service.deliver('valid',f.input),service.deliver('valid',f.input)]);
  const delivered=await service.inspect('valid',f.input);assert.equal(delivered.deliveryState,'delivered');assert.equal(delivered.lead.leadId,first.leadId);
@@ -180,4 +180,15 @@ test('administrator manages received leads directly, with audited status, schedu
  f.rows.get(f.sourcePath).consent.callbackRequested=false;await assert.rejects(()=>svc.getLead('valid',base));await assert.rejects(()=>svc.updateWorkflow('valid',closed));
  assert.equal([...f.rows.keys()].filter(k=>k.startsWith('auditLogs/')).length,4);
  assert.equal([...f.rows.keys()].filter(k=>k.startsWith('admissionCases/')||k.startsWith('roleAssignments/')).length,0);
+});
+
+test('contact point read is independently approved, current and never persisted in CRM records',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input),base={leadId:lead.leadId,expectedBindingRevision:1};
+ await assert.rejects(()=>svc.getLeadContact('valid',base));
+ f.rows.get(bindingPath).value.contactAccessApproved=true;
+ const c=await svc.getLeadContact('valid',base);assert.equal(c.adultName,'Fictional Parent');assert.equal(c.studentName,'Fictional Learner');assert.equal(c.mobile,'+919999999998');assert.equal(c.marketingAuthorized,false);
+ assert.equal(Object.hasOwn(f.rows.get('leads/'+lead.leadId),'mobile'),false);
+ await assert.rejects(()=>svc.getLeadContact('invalid',base));
+ await svc.updateWorkflow('valid',{...base,requestId:randomUUID(),expectedWorkflowRevision:0,bucket:'closed',nextFollowUpAt:null,closureReason:'not-interested'});
+ await assert.rejects(()=>svc.getLeadContact('valid',base));
 });

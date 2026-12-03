@@ -19,14 +19,15 @@ function approvedBinding(doc,principal,expectedRevision,registryCommit){
  const keys=['status','registryCommit','storageApproved','privacyApproved','retentionVerified','principal','scope','programmeBindings'];
  if(v&&Object.hasOwn(v,'qualificationApproved'))keys.push('qualificationApproved');
  if(v&&Object.hasOwn(v,'casePolicy'))keys.push('casePolicy');
- need(exact(v,keys)&&(!Object.hasOwn(v,'qualificationApproved')||typeof v.qualificationApproved==='boolean'));
+ if(v&&Object.hasOwn(v,'contactAccessApproved'))keys.push('contactAccessApproved');
+ need(exact(v,keys)&&(!Object.hasOwn(v,'qualificationApproved')||typeof v.qualificationApproved==='boolean')&&(!Object.hasOwn(v,'contactAccessApproved')||typeof v.contactAccessApproved==='boolean'));
  need(v.status==='approved'&&typeof registryCommit==='string'&&/^[a-f0-9]{40}$/.test(registryCommit)&&v.registryCommit===registryCommit&&v.storageApproved===true&&v.privacyApproved===true&&v.retentionVerified===true);
  need(exact(v.principal,principalFields)&&principal&&principalFields.every(k=>v.principal[k]===principal[k]));
  need(principalFields.every(k=>k==='grantRevision'?rev(principal[k]):uuid(principal[k])));
  const s=v.scope;
  need(exact(s,['tenantId','organisationId','channel','campusId'])&&s.tenantId===principal.tenantId&&uuid(s.organisationId)&&s.channel==='online'&&s.campusId===null);
  need(v.programmeBindings&&Object.getPrototypeOf(v.programmeBindings)===Object.prototype);
- return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true,casePolicy:v.casePolicy??null};
+ return {scope:{...s,scopeKey:scopeHash(s)},programmes:v.programmeBindings,revision:doc.revision,principal:v.principal,qualificationApproved:v.qualificationApproved===true,casePolicy:v.casePolicy??null,contactAccessApproved:v.contactAccessApproved===true};
 }
 const inputKeys=['sourceRequestId','expectedBindingRevision'];
 const leadStatuses=['received','qualified','closed'];
@@ -71,7 +72,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    const [lead,inquiry]=await Promise.all([read('leads/'+delivery.leadId),read('leads/'+delivery.leadId+'/inquiries/'+delivery.inquiryId)]);
    existing=checkExisting({delivery,source,scope:b.scope,programmeId,lead,inquiry});leadRecord=lead;
   }
-  return {b,sourceRef,source,programmeId,existing,leadRecord};
+  return {b,sourceRef,source,programmeId,existing,leadRecord,raw};
  }
  // First release: the verified administrator manages the whole workflow. No staff assignment.
  // Cycle and programme-course relationship remain explicit configuration proposals.
@@ -139,19 +140,21 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow',...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
   // Production directory uses the same canonical candidates and authority as intake.
   // No unscoped fallback, cross-scope aggregation or contact data. Composite index
   // scopeKey/status/lastInquiryAt DESC remains subject to storage approval.
   async listLeads(token,input){
-   guard(token);need(exact(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&leadStatuses.includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   guard(token);need(exact(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&['all',...leadStatuses].includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     need(Number.isSafeInteger(asOf)&&asOf>=0);
-    let query=db.collection('leads').where('scopeKey','==',b.scope.scopeKey).where('status','==',input.status).orderBy('lastInquiryAt','desc').orderBy('__name__','desc');
-    const validateRow=(row,id)=>need(sameScope(row,b.scope)&&row.leadId===id&&uuid(id)&&row.status===input.status&&Number.isFinite(expiryMillis(row.lastInquiryAt))&&rev(row.revision));
+    let query=db.collection('leads').where('scopeKey','==',b.scope.scopeKey);
+    if(input.status!=='all')query=query.where('status','==',input.status);
+    query=query.orderBy('lastInquiryAt','desc').orderBy('__name__','desc');
+    const validateRow=(row,id)=>need(sameScope(row,b.scope)&&row.leadId===id&&uuid(id)&&leadStatuses.includes(row.status)&&(input.status==='all'||row.status===input.status)&&Number.isFinite(expiryMillis(row.lastInquiryAt))&&rev(row.revision));
     if(input.after!==null){
      const cursor=await tx.get(db.doc('leads/'+input.after));validateRow(cursor.data(),input.after);
      query=query.startAfter(cursor);
@@ -168,12 +171,63 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      const raw=(await tx.get(db.doc(sourceCollection+'/'+row.sourceRequestId))).data();
      if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
      const resolved=await resolve(tx,token,{sourceRequestId:row.sourceRequestId,expectedBindingRevision:b.revision},b);
-     need(resolved.existing?.leadId===doc.id&&resolved.existing.status===input.status&&resolved.existing.revision===row.revision&&row.inquiryCount===1&&expiryMillis(row.expiresAt)===Date.parse(resolved.source.expiresAt));
+     need(resolved.existing?.leadId===doc.id&&resolved.existing.status===row.status&&resolved.existing.revision===row.revision&&row.inquiryCount===1&&expiryMillis(row.expiresAt)===Date.parse(resolved.source.expiresAt));
      const first=expiryMillis(row.firstInquiryAt),last=expiryMillis(row.lastInquiryAt);
      need(Number.isFinite(first)&&first<=last&&last<=asOf);
      records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,inquiryCount:row.inquiryCount,firstInquiryAt:new Date(first).toISOString(),lastInquiryAt:new Date(last).toISOString(),level:resolved.source.level,workflow:workflowView(row),admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
     }
     return {bindingRevision:b.revision,status:input.status,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
+   },{readOnly:true});
+  },
+  // Incoming v3 Academy sources are unallocated until delivery. The single
+  // approved acquisition binding determines eligibility; never expose foreign
+  // reservations, unapproved programmes, expired sources or contact data here.
+  async listInbox(token,input){
+   guard(token);need(exact(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
+    let query=db.collection(sourceCollection).where('origin','==','https://academy.tinystepslearning.com').where('version','==',3).where('state','==','new').orderBy('receivedAt','desc').orderBy('__name__','desc');
+    const eligible=raw=>raw?.origin==='https://academy.tinystepslearning.com'&&raw.version===3&&raw.state==='new'&&raw.channel==='online'&&Number.isFinite(expiryMillis(raw.receivedAt));
+    if(input.after!==null){const snap=await tx.get(db.doc(sourceCollection+'/'+input.after));need(eligible(snap.data()));query=query.startAfter(snap);}
+    const page=await tx.get(query.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
+    const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
+    for(const doc of window){
+     const raw=doc.data();let source;
+     try{source=validatePersistedCrmSource({id:doc.id,record:raw,rateSecret,asOf});}catch{excluded++;continue;}
+     if(!Object.hasOwn(b.programmes,source.programme)||Object.hasOwn(raw,'crmDelivery')){excluded++;continue;}
+     const programmeId=b.programmes[source.programme];need(uuid(programmeId));
+     const programme=await readFrom(tx)('programmes/'+programmeId);
+     if(programme?.programmeId!==programmeId||programme.ownerTenantId!==b.scope.tenantId||programme.status!=='active'){excluded++;continue;}
+     records.push({sourceRequestId:source.requestId,programme:source.programme,level:source.level,receivedAt:source.receivedAt});
+    }
+    return {records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
+   },{readOnly:true});
+  },
+  async getLeadContact(token,input){
+   guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);need(b.contactAccessApproved);
+    const {raw,workflow,source}=await operationalLead(tx,token,b,input.leadId);
+    need(workflow.bucket!=='closed'&&source.callbackRequested===true);
+    // No copying to lead records, history, logs, browser storage or marketing.
+    return {leadId:input.leadId,adultName:raw.adultName,studentName:raw.studentName,mobile:raw.mobile,callbackRequested:true,contactVerified:false,marketingAuthorized:false};
+   },{readOnly:true});
+  },
+  async listLeadHistory(token,input){
+   guard(token);need(exact(input,['leadId','expectedBindingRevision','limit','after'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),{workflow}=await operationalLead(tx,token,b,input.leadId);
+    let q=db.collection('auditLogs').where('tenantId','==',b.scope.tenantId).where('entityReference','==',input.leadId).orderBy('occurredAt','desc').orderBy('__name__','desc');
+    const eligible=v=>v?.scopeType==='tenant'&&v.tenantId===b.scope.tenantId&&v.entityReference===input.leadId&&Number.isFinite(expiryMillis(v.occurredAt));
+    if(input.after!==null){const cursor=await tx.get(db.doc('auditLogs/'+input.after));need(eligible(cursor.data()));q=q.startAfter(cursor);}
+    const page=await tx.get(q.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
+    const window=page.docs.slice(0,input.limit),records=[];
+    for(const doc of window){
+     const v=doc.data(),w=v.crmWorkflowReceipt;
+     if(!eligible(v)||v.auditEventId!==doc.id||!w||w.scopeKey!==b.scope.scopeKey||!workflowBuckets.includes(w.bucket)||v.action!=='crm-admin-workflow-'+w.bucket||!rev(w.resultRevision)||w.resultRevision>workflow.revision||expiryMillis(w.recordedAt)!==expiryMillis(v.occurredAt))continue;
+     records.push({eventId:doc.id,bucket:w.bucket,revision:w.resultRevision,nextFollowUpAt:w.nextFollowUpAt,closureReason:w.closureReason,occurredAt:new Date(expiryMillis(v.occurredAt)).toISOString()});
+    }
+    return {records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,pageOnly:true};
    },{readOnly:true});
   },
   // The same admin can follow up directly from the lead directory, with no
@@ -194,7 +248,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const result={leadId:input.leadId,bucket:input.bucket,revision:input.expectedWorkflowRevision+1,nextFollowUpAt:input.nextFollowUpAt,closureReason:input.closureReason};
     if(old!==undefined){
      const receipt=old.crmWorkflowReceipt;
-     need(receipt&&receipt.fingerprint===fp&&receipt.sourceRevision===input.expectedWorkflowRevision&&receipt.resultRevision===result.revision&&receipt.bucket===result.bucket&&receipt.nextFollowUpAt===result.nextFollowUpAt&&receipt.closureReason===result.closureReason&&auditMatches(old,input.requestId,b,b.principal.personId,action,input.leadId,receipt.recordedAt)&&workflow.revision>=result.revision);
+     need(receipt&&receipt.scopeKey===b.scope.scopeKey&&receipt.fingerprint===fp&&receipt.sourceRevision===input.expectedWorkflowRevision&&receipt.resultRevision===result.revision&&receipt.bucket===result.bucket&&receipt.nextFollowUpAt===result.nextFollowUpAt&&receipt.closureReason===result.closureReason&&auditMatches(old,input.requestId,b,b.principal.personId,action,input.leadId,receipt.recordedAt)&&workflow.revision>=result.revision);
      return {...result,replayed:true};
     }
     // Closure is terminal for this first slice; reopening requires a deliberate
@@ -207,7 +261,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const next={bucket:result.bucket,revision:result.revision,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,updatedAt:at,lastRequestId:input.requestId};
     // Existing audit boundary reserves the request globally and retains a
     // minimal historical receipt, so exact retries survive later bucket moves.
-    tx.create(auditRef,{...auditRecord(input.requestId,b,action,input.leadId,at),crmWorkflowReceipt:{fingerprint:fp,sourceRevision:input.expectedWorkflowRevision,resultRevision:result.revision,bucket:result.bucket,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,recordedAt:at}});
+    tx.create(auditRef,{...auditRecord(input.requestId,b,action,input.leadId,at),crmWorkflowReceipt:{scopeKey:b.scope.scopeKey,fingerprint:fp,sourceRevision:input.expectedWorkflowRevision,resultRevision:result.revision,bucket:result.bucket,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,recordedAt:at}});
     tx.update(db.doc('leads/'+input.leadId),{workflow:next});
     return {...result,replayed:false};
    });

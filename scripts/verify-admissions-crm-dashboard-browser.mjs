@@ -1,0 +1,57 @@
+// Static dashboard browser verification using intercepted fictional responses only.
+// No network, live Firebase, credentials or contact records.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {chromium} from 'playwright';
+const origin='https://admissions.tinystepslearning.com',prefix='/surya/api/crm-production/',root=new URL('../release-evidence/admissions-crm-production/',import.meta.url);
+const assets={'/surya/crm/':['index.html','text/html'],'/surya/crm/crm.js':['crm.js','text/javascript'],'/surya/crm/crm.css':['crm.css','text/css']};
+const id='11111111-1111-4111-8111-111111111111',sourceId='22222222-2222-4222-8222-222222222222';
+const ctx={context:{bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact']},csrf:'a'.repeat(64)};
+const browser=await chromium.launch({headless:true}),results=[];
+try{
+ for(const width of [1440,768,390]){
+  const page=await browser.newPage({viewport:{width,height:900},timezoneId:'UTC'});
+  const errors=[],attempts=[];let lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
+  const row=()=>({leadId:id,status:'received',revision:1,interestTrack:'neet-ug',level:'class-12',workflow:{...workflow}});
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',async route=>{
+   const req=route.request(),u=new URL(req.url());
+   if(u.origin!==origin){await route.abort();return;}
+   const asset=assets[u.pathname];
+   if(asset){await route.fulfill({status:200,contentType:asset[1],body:readFileSync(new URL('site/surya/crm/'+asset[0],root))});return;}
+   if(!u.pathname.startsWith(prefix)||req.method()!=='POST'){await route.abort();return;}
+   const op=u.pathname.slice(prefix.length),body=req.postDataJSON();
+   if(op!=='session')assert.equal(req.headers()['x-crm-csrf'],ctx.csrf);
+   let data;
+   if(op==='session')data=ctx;
+   else if(op==='list-online-leads')data={records:[row()],nextCursor:null,pageOnly:true,excluded:0};
+   else if(op==='list-online-inbox')data={records:[{sourceRequestId:sourceId,programme:'neet-ug',level:'class-12',receivedAt:new Date().toISOString()}],nextCursor:null,pageOnly:true,excluded:0};
+   else if(op==='get-online-lead'){assert.equal(body.leadId,id);data=row();}
+   else if(op==='list-online-lead-history')data={records:workflow.revision?[{bucket:workflow.bucket,occurredAt:workflow.updatedAt,nextFollowUpAt:workflow.nextFollowUpAt,closureReason:workflow.closureReason}]:[],nextCursor:null,pageOnly:true};
+   else if(op==='get-online-lead-contact')data={adultName:'Fictional Parent',studentName:'Fictional Student',mobile:'+919999999998'};
+   else if(op==='update-online-lead-workflow'){
+    attempts.push(body);
+    if(lost){lost=false;workflow={bucket:body.bucket,revision:1,nextFollowUpAt:body.nextFollowUpAt,closureReason:body.closureReason,updatedAt:new Date().toISOString()};await route.abort();return;}
+    assert.deepEqual(body,attempts[0]);data={leadId:id,...workflow,replayed:true};
+   }else if(op==='logout')data={signedOut:true};else{await route.abort();return;}
+   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
+  });
+  await page.goto(origin+'/surya/crm/');await page.getByRole('button',{name:'Manage lead'}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+width);
+  await page.getByRole('button',{name:'Incoming enquiries'}).click();await page.getByRole('button',{name:'Import lead'}).waitFor();
+  await page.getByRole('button',{name:'Lead directory'}).click();await page.getByRole('button',{name:'Manage lead'}).click();
+  await page.getByRole('button',{name:'Show callback contact'}).click();await page.getByText('Parent: Fictional Parent').waitFor();
+  await page.locator('#new-bucket').selectOption('follow-up');await page.locator('#due').fill('2027-01-02T10:30');
+  await page.getByRole('button',{name:'Save update'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();
+  await page.getByRole('button',{name:'Retry exact request'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();
+  assert.equal(attempts.length,2);assert.equal(attempts[0].nextFollowUpAt,'2027-01-02T05:00:00.000Z');
+  assert.equal(await page.getByText('Parent: Fictional Parent').count(),0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.deepEqual(errors,[]);
+  await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'Manage lead'}).count(),0);
+  results.push({width,exactRetry:true,ist:true,contactCleared:true,signOut:true});
+  await page.close();
+ }
+}finally{await browser.close();}
+writeFileSync(new URL('dashboard-browser-acceptance.json',root),JSON.stringify({mode:'INTERCEPTED_FICTIONAL_BROWSER_ONLY',productionAuthorized:false,results},null,2)+'\n');

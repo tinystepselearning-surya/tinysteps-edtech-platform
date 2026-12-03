@@ -18,7 +18,7 @@ const csrfFor=(secret,cookie)=>createHmac('sha256',secret).update('admissions-cr
 function validCsrf(value,expected){
  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)&&timingSafeEqual(Buffer.from(value,'hex'),Buffer.from(expected,'hex'));
 }
-export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','logout'].map(x=>root+x));
+export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','get-online-lead-contact','logout'].map(x=>root+x));
 export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,csrfSecret,now=Date.now}={}){
  const configured=enabled===true&&auth&&typeof auth.verifyIdToken==='function'&&typeof auth.createSessionCookie==='function'&&typeof auth.verifySessionCookie==='function'&&typeof auth.revokeRefreshTokens==='function'&&idTokenService&&sessionService&&typeof csrfSecret==='string'&&csrfSecret.length>=32;
  return async(req,res)=>{
@@ -80,6 +80,18 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
   if(op==='get-online-case'){
    try{return res.status(200).json(await sessionService.getCase(session,input));}
    catch{return reply(403,'CASE_UNAVAILABLE');}
+  }
+  if(op==='list-online-inbox'){
+   try{return res.status(200).json(await sessionService.listInbox(session,input));}
+   catch{return reply(403,'INBOX_UNAVAILABLE');}
+  }
+  if(op==='list-online-lead-history'){
+   try{return res.status(200).json(await sessionService.listLeadHistory(session,input));}
+   catch{return reply(403,'HISTORY_UNAVAILABLE');}
+  }
+  if(op==='get-online-lead-contact'){
+   try{return res.status(200).json(await sessionService.getLeadContact(session,input));}
+   catch{return reply(403,'CONTACT_UNAVAILABLE');}
   }
   if(op==='get-online-lead'){
    try{return res.status(200).json(await sessionService.getLead(session,input));}

@@ -77,6 +77,10 @@ jobs:
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - run: node --test tests/admissions-production-crm-dashboard.test.mjs
+      - run: node scripts/build-admissions-crm-production-runtime.mjs
+      - run: node scripts/prepare-admissions-crm-production-release.mjs
+      - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
@@ -104,6 +108,11 @@ jobs:
             release-evidence/admissions-hosting-release/institutional-copy-audit.json
             release-evidence/admissions-hosting-release/r06-commercial-acceptance.json
             release-evidence/admissions-hosting-release/r06-screenshots/
+            release-evidence/admissions-crm-production/release-review.json
+            release-evidence/admissions-crm-production/dashboard-browser-acceptance.json
+            release-evidence/admissions-crm-production/runtime-manifest.json
+            release-evidence/admissions-crm-production/hosting-manifest.json
+            release-evidence/admissions-crm-production/index-proposal.json
           if-no-files-found: error
       - name: Prepare exact-source verified Hosting bundle
         id: bundle
