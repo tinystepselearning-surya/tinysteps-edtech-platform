@@ -2,7 +2,7 @@
 import {academyOrigin,EnquiryError} from './contract.mjs';
 const maxBytes=4096;
 export const canonicalIntakeRequestTarget='/api/public-enquiry';
-export function createEnquiryHandler({enabled=false,submit,verifyClient,mode='app-check'}={}){
+export function createEnquiryHandler({enabled=false,submit,verifyClient,mode='app-check',allowedOrigin=academyOrigin}={}){
  return async(req,res)=>{
   res.set('Cache-Control','no-store');
   res.set('X-Content-Type-Options','nosniff');
@@ -12,8 +12,8 @@ export function createEnquiryHandler({enabled=false,submit,verifyClient,mode='ap
   // Hosting may match a slash alias. Reject noncanonical original targets before CORS, tokens or writes; never trust forwarding headers.
   if(req.originalUrl!==canonicalIntakeRequestTarget)return reply(404,'PATH_DENIED');
   const origin=req.get('Origin');
-  if(origin!==academyOrigin)return reply(403,'ORIGIN_DENIED');
-  res.set('Access-Control-Allow-Origin',academyOrigin);
+  if(origin!==allowedOrigin)return reply(403,'ORIGIN_DENIED');
+  res.set('Access-Control-Allow-Origin',allowedOrigin);
   res.set('Access-Control-Allow-Methods','POST, OPTIONS');
   res.set('Access-Control-Allow-Headers','Content-Type, X-Firebase-AppCheck');
   if(req.method==='OPTIONS')return res.status(204).end();
