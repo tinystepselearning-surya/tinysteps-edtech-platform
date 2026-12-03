@@ -375,19 +375,23 @@ test('exact original enquiry request target enforced even while disabled; no COR
  assert.equal(verifies,0);assert.equal(writes,0);assert.equal((await call(createEnquiryHandler(),httpReq())).status,503);assert.equal((await call(enabled,httpReq({method:'OPTIONS'}))).status,204);assert.equal((await call(enabled,httpReq())).status,201);assert.equal(verifies,1);assert.equal(writes,1);
 });
 
-import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {planFamilyIntakeBrowserPolicy,compareFamilyIntakeInventory,isFamilyProviderProbeDestination,overlayFamilyIntakeDialog} from '../packages/academy/site/online-enquiry-release-plan.mjs';
 test('family provider policy is explicit, candidate-only, and retains strict baseline controls',()=>{
  const academy=JSON.parse(readDependencyManifest(new URL('../firebase.academy-public.json',import.meta.url),'utf8')),admissions=JSON.parse(readDependencyManifest(new URL('../firebase.admissions-multibrand-public.json',import.meta.url),'utf8'));
  academy.hosting.public='site';academy.hosting.redirects=coachingRedirects.map(x=>({...x}));
  const before=JSON.stringify(academy),p=planFamilyIntakeBrowserPolicy(academy,admissions);
  assert.equal(JSON.stringify(academy),before);assert.equal(p.deployAuthorized,false);assert.equal(p.providerCspVerified,false);
  assert.match(p.providerCsp,/script-src 'self' https:\/\/www.google.com\/recaptcha\/ https:\/\/www.gstatic.com\/recaptcha\//);
- assert.match(p.providerCsp,/connect-src https:\/\/admissions.tinystepslearning.com\/api\/public-enquiry https:\/\/www.google.com\/recaptcha\/ https:\/\/firebaseappcheck.googleapis.com\//);
+ assert.equal(p.providerCsp.split('; ').find(x=>x.startsWith('connect-src ')),'connect-src https://admissions.tinystepslearning.com/api/public-enquiry https://www.google.com/recaptcha/ https://firebaseappcheck.googleapis.com/ https://content-firebaseappcheck.googleapis.com/');
  assert.match(p.providerCsp,/frame-src https:\/\/www.google.com\/recaptcha\/ https:\/\/recaptcha.google.com\/recaptcha\//);
  for(const directive of ["object-src 'none'","form-action 'none'","frame-ancestors 'none'","base-uri 'none'","style-src 'self'"])assert.ok(p.providerCsp.includes(directive));
  assert.doesNotMatch(p.providerCsp,/unsafe-inline|unsafe-eval|\*/);
  const restored=structuredClone(p.config);restored.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value=p.baselineCsp;assert.deepEqual(restored,academy);
  for(const change of [a=>a.hosting.public='wrong',a=>a.hosting.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value+="; img-src *",a=>a.hosting.redirects.pop()]){const x=structuredClone(academy);change(x);assert.throws(()=>planFamilyIntakeBrowserPolicy(x,admissions));}
+});
+test('owner provider probe permits only the exact API and declared HTTPS provider sources',()=>{
+ for(const url of ['https://admissions.tinystepslearning.com/api/public-enquiry','https://firebaseappcheck.googleapis.com/v1/example','https://content-firebaseappcheck.googleapis.com/v1/example','https://www.google.com/recaptcha/enterprise.js','https://www.gstatic.com/recaptcha/example','https://recaptcha.google.com/recaptcha/example'])assert.equal(isFamilyProviderProbeDestination(new URL(url)),true,url);
+ for(const url of ['https://admissions.tinystepslearning.com/api/public-enquiry/','https://admissions.tinystepslearning.com/api/public-enquiry?q=1','http://content-firebaseappcheck.googleapis.com/v1/example','https://content-firebaseappcheck.googleapis.com.evil.example/v1/example','https://content-firebaseappcheck.googleapis.com:8443/v1/example','https://other.googleapis.com/v1/example','https://www.google.com/search','https://x@content-firebaseappcheck.googleapis.com/v1/example'])assert.equal(isFamilyProviderProbeDestination(new URL(url)),false,url);
 });
 test('family release inventory refuses unrelated changes, missing files and mixed source',()=>{
  const hash='a'.repeat(64),updated='b'.repeat(64),sourceHead='c'.repeat(40),file=(path,sha256=hash)=>({path,sha256});
@@ -425,3 +429,21 @@ test('owner activation preflight preserves disabled staging; denies stale, misma
 import {createHash} from 'node:crypto';
 
 // CF-R24: retain exact request-target regression coverage.
+
+// The full-learning overlay must not replace programme questions, assets or navigation.
+test('full-learning family dialog overlay preserves all non-enquiry HTML and payload fields',()=>{
+ for(const path of canonicalEnquiryPaths){
+  const normal=renderCanonicalEnquiry(path).dialog,family=renderCanonicalEnquiry(path,{familyIntakeCandidate:true}).dialog;
+  const before='<main>Learning content</main>'+normal+'<section data-priority-path="'+path+'">Questions</section>';
+  const expected=before.replace(normal,family);
+  assert.equal(overlayFamilyIntakeDialog(path,before),expected);
+  const data={path,body:before,styles:['/learning-lab/assets/programme-question-priorities.css'],scripts:['/assets/learning.js'],title:'Programme',schema:['{}']};
+  const source='export default '+JSON.stringify(data)+';\n';
+  assert.deepEqual(JSON.parse(overlayFamilyIntakeDialog(path,source,{payload:true}).slice('export default '.length,-2)),{...data,body:expected});
+  for(const invalid of ['missing',before+normal,expected])assert.throws(()=>overlayFamilyIntakeDialog(path,invalid));
+  assert.throws(()=>overlayFamilyIntakeDialog(path,'export default '+JSON.stringify({...data,path:'/wrong/'})+';\n',{payload:true}));
+ }
+ assert.throws(()=>overlayFamilyIntakeDialog('/learning-lab/','not an entry'));
+});
+
+import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';

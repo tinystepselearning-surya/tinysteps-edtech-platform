@@ -11,6 +11,7 @@ import {registeredAcademyEnquiryAppId,validRetentionDays,familyIntakeActivationA
 import {verifyDisabledLiveRouting,disabledProduction} from './admissions-enquiry-routing-stage.mjs';
 import {validateArtifact} from './search-release.mjs';
 import {planFamilyIntakeBrowserPolicy} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {verifyFullFamilyReview,verifyProviderStage,validateLiveProviderEvidence} from './full-family-intake-readiness.mjs';
 const project='tiny-steps-admissions',region='asia-south1',maxAgeMs=24*3600000;
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const exact=(o,keys)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
@@ -43,8 +44,10 @@ export function assertDisabledFamilyFunction(f){
  assert.ok(f.serviceConfig.revision&&typeof f.serviceConfig.revision==='string','Cloud Function revision unavailable');
  return {revision:f.serviceConfig.revision,uri:f.serviceConfig.uri};
 }
-export function planFamilyActivation({approval,sourceHead,providerCsp,probe,fields,functionDescription,routing,now}){
- const policy=validateFamilyReleaseApprovals(approval,sourceHead);validateProviderProbe(probe,{sourceHead,providerCsp,now});verifyFamilyTtlPolicies(fields);const deployment=assertDisabledFamilyFunction(functionDescription);
+export function planFamilyActivation({approval,sourceHead,providerCsp,probe,fields,functionDescription,routing,now,fullStage=null}){
+ const policy=validateFamilyReleaseApprovals(approval,sourceHead);verifyFamilyTtlPolicies(fields);const deployment=assertDisabledFamilyFunction(functionDescription);
+ if(fullStage)validateLiveProviderEvidence(probe,{...fullStage,sourceHead,providerCsp,now,functionRevision:deployment.revision});
+ else validateProviderProbe(probe,{sourceHead,providerCsp,now});
  assert.equal(routing?.mode,'OWNER_RUN_DISABLED_ROUTING_VERIFICATION');
  for(const key of ['exactRewriteVerified','corsVerified','slashAliasDenied','nearPathDenied','queryTargetDenied'])assert.equal(routing[key],true,key);
  assert.equal(routing.publicIntakeEnabled,false);assert.equal(routing.customerRecordsCreated,0);
@@ -53,20 +56,31 @@ export function planFamilyActivation({approval,sourceHead,providerCsp,probe,fiel
  const expectedActivationEnvironment={ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'true',ADMISSIONS_ACADEMY_APP_CHECK_APP_ID:registeredAcademyEnquiryAppId,ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:policy.noticeVersion,ADMISSIONS_PUBLIC_ENQUIRY_RETENTION_DAYS:String(policy.retentionDays)};
  const stagingEnvironment={...expectedActivationEnvironment,ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false',ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED:'false'};
  assert.equal(familyIntakeActivationApproved(stagingEnvironment,{noticeVersion:policy.noticeVersion,retentionDays:policy.retentionDays,production:true}),false);
- return {mode:'OWNER_FAMILY_ACTIVATION_PREFLIGHT_ONLY',sourceHead,verifiedAt:new Date(now).toISOString(),functionRevision:deployment.revision,providerCspSha256:sha(providerCsp),retentionDays:policy.retentionDays,noticeVersion:policy.noticeVersion,ownerReviewReferencesPresent:true,ownerReviewsIndependentlyVerified:false,localProviderCspVerified:true,liveExactRoutingVerified:true,customerTtlActive:true,rateTtlActive:true,publicIntakeEnabled:false,liveHostingCspVerified:false,trustedIngressIndependentlyVerified:false,deployAuthorized:false,activationAuthorized:false,customerRecordsCreated:0,stagingEnvironment,expectedActivationEnvironment,rollbackEnvironment:{ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false'},remaining:['independently validate referenced family consent, privacy, effective ingress and operator access reviews','verify staged Academy Hosting CSP using real browser and exact artifact','explicit owner activation decision and controlled production acceptance','rollback on any failed acceptance check']};
+ return {mode:'OWNER_FAMILY_ACTIVATION_PREFLIGHT_ONLY',sourceHead,verifiedAt:new Date(now).toISOString(),functionRevision:deployment.revision,providerCspSha256:sha(providerCsp),retentionDays:policy.retentionDays,noticeVersion:policy.noticeVersion,ownerReviewReferencesPresent:true,ownerReviewsIndependentlyVerified:false,localProviderCspVerified:!fullStage,liveExactRoutingVerified:true,customerTtlActive:true,rateTtlActive:true,publicIntakeEnabled:false,liveHostingCspVerified:!!fullStage,trustedIngressIndependentlyVerified:false,deployAuthorized:false,activationAuthorized:false,customerRecordsCreated:0,stagingEnvironment,expectedActivationEnvironment,rollbackEnvironment:{ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'false',ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED:'false'},remaining:['independently validate referenced family consent, privacy, effective ingress and operator access reviews',...(fullStage?['publish exact full-learning family form only after explicit approval and verify combined browser journey']:['verify staged Academy Hosting CSP using real browser and exact artifact']),'explicit owner activation decision and controlled production acceptance','rollback on any failed acceptance check']};
 }
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 function cloud(args){return JSON.parse(execFileSync('gcloud',[...args,'--project='+project,'--billing-project='+project,'--format=json'],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000}));}
 async function main(){
- assert.equal(process.argv.length,4);assert.equal(process.argv[2],'--review-disabled-release');assert.ok(!process.env.CI&&!process.env.GITHUB_ACTIONS&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FUNCTIONS_EMULATOR,'Owner workstation only');
+ assert.equal(process.argv.length,4);assert.ok(['--review-disabled-release','--review-full-disabled-release'].includes(process.argv[2]));const full=process.argv[2]==='--review-full-disabled-release';assert.ok(!process.env.CI&&!process.env.GITHUB_ACTIONS&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FUNCTIONS_EMULATOR,'Owner workstation only');
  const approval=json(resolve(process.argv[3])),head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();validateFamilyReleaseApprovals(approval,head);
- const out=resolve('release-evidence/academy-family-intake-release-review'),normal=json('release-evidence/academy-unified-public/firebase.unified-public.json'),admissions=json('firebase.admissions-multibrand-public.json'),{config,providerCsp}=planFamilyIntakeBrowserPolicy(normal,admissions),manifest=json(join(out,'manifest.json'));
- assert.equal(manifest.sourceHead,head);assert.equal(manifest.mode,'FAMILY_INTAKE_RELEASE_REVIEW_NO_DEPLOYMENT');assert.deepEqual(json(join(out,'firebase.family-intake.review.json')),config);validateArtifact('academy',join(out,'site'),manifest,config);
- const probe=json(join(out,'local-provider-csp.json'));validateProviderProbe(probe,{sourceHead:head,providerCsp,now:Date.now()});
+ const out=resolve(full?'release-evidence/academy-full-family-intake-release-review':'release-evidence/academy-family-intake-release-review');
+ let config,providerCsp,fullStage=null,probe;
+ if(full){
+  const reviewed=verifyFullFamilyReview({head});
+  ({config,providerCsp}=reviewed);
+  const stage=verifyProviderStage(reviewed);
+  fullStage={stageManifestSha256:stage.manifestSha256,familyManifestSha256:reviewed.familyManifestSha256};
+  probe=json(join(stage.dir,'live-provider-csp.json'));
+ }else{
+  const normal=json('release-evidence/academy-unified-public/firebase.unified-public.json'),admissions=json('firebase.admissions-multibrand-public.json');
+  ({config,providerCsp}=planFamilyIntakeBrowserPolicy(normal,admissions));const manifest=json(join(out,'manifest.json'));
+  assert.equal(manifest.sourceHead,head);assert.equal(manifest.mode,'FAMILY_INTAKE_RELEASE_REVIEW_NO_DEPLOYMENT');assert.deepEqual(json(join(out,'firebase.family-intake.review.json')),config);validateArtifact('academy',join(out,'site'),manifest,config);
+  probe=json(join(out,'local-provider-csp.json'));validateProviderProbe(probe,{sourceHead:head,providerCsp,now:Date.now()});
+ }
  disabledProduction();const f=cloud(['functions','describe','admissionsPublicEnquiry','--gen2','--region='+region]);assertDisabledFamilyFunction(f);
  const fields=['publicEnquiryRateLimits','publicEnquiries'].flatMap(group=>cloud(['firestore','fields','ttls','list','--collection-group='+group,'--database=(default)']));verifyFamilyTtlPolicies(fields);
  const routing=await verifyDisabledLiveRouting();const after=cloud(['functions','describe','admissionsPublicEnquiry','--gen2','--region='+region]);assert.deepEqual(assertDisabledFamilyFunction(after),assertDisabledFamilyFunction(f));
- const report=planFamilyActivation({approval,sourceHead:head,providerCsp,probe,fields,functionDescription:after,routing,now:Date.now()});
- writeFileSync(join(out,'activation-preflight.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({mode:report.mode,sourceHead:head,localProviderCspVerified:true,liveExactRoutingVerified:true,customerTtlActive:true,rateTtlActive:true,publicIntakeEnabled:false,activationAuthorized:false}));
+ const report=planFamilyActivation({approval,sourceHead:head,providerCsp,probe,fields,functionDescription:after,routing,now:Date.now(),fullStage});
+ writeFileSync(join(out,'activation-preflight.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({mode:report.mode,sourceHead:head,localProviderCspVerified:report.localProviderCspVerified,liveHostingCspVerified:report.liveHostingCspVerified,liveExactRoutingVerified:true,customerTtlActive:true,rateTtlActive:true,publicIntakeEnabled:false,activationAuthorized:false}));
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{await main();}catch{console.error('Activation preflight stopped. No cloud mutation or intake activation performed. Check review references, exact artifacts, CSP probe, disabled function, TTL and routing.');process.exitCode=1;}}
