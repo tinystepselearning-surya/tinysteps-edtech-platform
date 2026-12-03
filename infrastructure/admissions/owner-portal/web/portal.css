@@ -25,3 +25,8 @@ main:has(#workspace:not([hidden])){width:min(100%,1120px);padding:clamp(18px,3vw
 #video-library{margin:24px 0;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}#video-form{display:grid;gap:12px}#video-form textarea,#video-form select{display:block;width:100%;padding:9px;border:1px solid #94a3b8;border-radius:6px;font:inherit;color:inherit}#video-form input[type=checkbox]{width:auto;display:inline-block;margin:6px}#video-placements{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}#video-list article{border-top:1px solid #dbe3ec;padding:12px 0}#video-list button{margin:4px 8px 4px 0}#video-form button,#video-load{width:fit-content}
 
 #video-placements>div{border:1px solid #dbe4ef;border-radius:8px;padding:8px;min-width:0}#video-placements input[type=number]{max-width:100px}#video-placements input:disabled{opacity:.55}#video-placements label{font-size:.85rem}
+
+/* Four-module navigation: keep every tab inside its available track, including 320px phones. */
+.unified-admin #admin-navigation a>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:650px){.unified-admin #admin-navigation a{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;max-width:100%;padding-inline:3px}.unified-admin #admin-navigation a svg{max-width:100%}}
+#video-library{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}#video-form,#video-editor,#video-form fieldset,#video-placements{min-width:0;max-width:100%;box-sizing:border-box}#video-form input:not([type=checkbox]),#video-form textarea,#video-form select{box-sizing:border-box;max-width:100%;min-width:0}#video-form fieldset{margin-inline:0}#video-placements{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
