@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {createPublicPhysicalService,physicalPublicNotice,physicalPublicActivationApproved,validatePublicPhysicalSource} from '../infrastructure/admissions/public-enquiry/functions/physical-public-source.mjs';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {withVerifiedOwnerRead,markerPath,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
@@ -37,7 +38,7 @@ async function fixture({mode='app-check'}={}){
  }};
  const authorize=({token,read})=>withVerifiedOwnerRead({token,verify:async t=>{if(t!=='valid')throw Error('Denied');return {aud:project,email_verified:true,uid,firebase:{sign_in_provider:'password'}};},readTransaction:fn=>fn(read)},p=>p);
  const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,registryCommit:'a'.repeat(40),now:()=>now,enabled:true,...extra});
- return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,readCounts,fail:()=>{failWrite=true;}};
+ return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,rateSecret,readCounts,fail:()=>{failWrite=true;}};
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
@@ -253,4 +254,23 @@ test('basic public family enquiry is importable once and supports authorized cal
  await assert.rejects(()=>svc.getLeadContact('invalid',base));
  const update={...base,requestId:randomUUID(),expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(f.now+86400000).toISOString(),closureReason:null};
  await svc.updateWorkflow('valid',update);assert.equal((await svc.getLead('valid',base)).workflow.bucket,'follow-up');assert.equal((await svc.inspect('valid',f.input)).deliveryState,'delivered');
+});
+
+test('public Sri Raama source remains separate from manual physical and online sources, imports once with campus and stream',async()=>{
+ const f=await fixture(),binding=structuredClone(f.rows.get(bindingPath));binding.configurationEntryId=binding.configurationKey=physicalBindingPath.split('/')[1];binding.value.scope.channel='physical';binding.value.programmeBindings={jee:f.programmeId};binding.value.contactAccessApproved=true;f.rows.set(physicalBindingPath,binding);
+ const requestId=randomUUID(),x={version:5,requestId,landingPath:'/sri-raama/campuses/kukatpally/',programme:'jee',stream:'mpc',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:'kukatpally',adultAttested:true,callbackRequested:true,noticeVersion:physicalPublicNotice};
+ // Use the same fixture secret as the real CRM service; synthetic fixture adapter only.
+ const rateSecret=f.rateSecret,store={async accept(a){const path='publicEnquiries/'+a.id,old=f.rows.get(path);if(old){assert.equal(old.fingerprint,a.fingerprint);return {receipt:old.receipt};}f.rows.set(path,{...a.record,fingerprint:a.fingerprint});return {receipt:a.record.receipt};}};
+ const submit=createPublicPhysicalService({enabled:true,store,retentionDays:30,rateSecret,now:()=>f.now});
+ await assert.rejects(()=>submit({...x,callbackRequested:false}));await assert.rejects(()=>submit({...x,campusPreference:'unknown'}));await assert.rejects(()=>submit({...x,actorPersonId:randomUUID()}));
+ const receipt=await submit(x);assert.deepEqual(await submit(x),receipt);
+ const raw=f.rows.get('publicEnquiries/'+requestId);assert.equal(raw.source,'sri-raama-website');assert.equal(raw.captureMethod,'website');assert.equal(raw.actorPersonId,undefined);assert.equal(raw.tenantId,undefined);
+ assert.equal(validatePublicPhysicalSource({id:requestId,record:raw,rateSecret,asOf:f.now}).stream,'mpc');
+ const p=f.service({channel:'physical',physicalRetentionDays:30}),input={sourceRequestId:requestId,expectedBindingRevision:1};
+ await assert.rejects(()=>f.service().deliver('valid',input));await assert.rejects(()=>p.deliver('invalid',input));
+ const first=await p.deliver('valid',input),retry=await p.deliver('valid',input);assert.equal(first.leadId,retry.leadId);assert.equal(retry.replayed,true);
+ const detail=await p.getLead('valid',{leadId:first.leadId,expectedBindingRevision:1});assert.equal(detail.campusPreference,'kukatpally');assert.equal(detail.captureMethod,'website');
+ const contact=await p.getLeadContact('valid',{leadId:first.leadId,expectedBindingRevision:1});assert.equal(contact.studentName,'Fictional Learner');assert.equal(contact.contactVerified,false);
+ const flags={ADMISSIONS_PUBLIC_ENQUIRY_MODE:'basic',ADMISSIONS_PUBLIC_PHYSICAL_ENABLED:'true',ADMISSIONS_PUBLIC_PHYSICAL_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_PHYSICAL_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_PHYSICAL_APPROVED_NOTICE_VERSION:physicalPublicNotice,ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true'};
+ assert.equal(physicalPublicActivationApproved(flags,{production:true,retentionDays:30}),true);for(const k of Object.keys(flags))assert.equal(physicalPublicActivationApproved({...flags,[k]:undefined},{production:true,retentionDays:30}),false);
 });
