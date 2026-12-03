@@ -49,6 +49,12 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['receivedAt',desc]]),
  idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]])
 ],fieldOverrides:[]});
-write(resolve(out,'firebase-config-proposal.json'),config);
+// TTL is eventual; source and every CRM descendant have independent expiry.
+ // Use a CRM-specific field on shared auditLogs so existing audit events are unaffected.
+ write(resolve(out,'retention-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',policies:[
+ ...['publicEnquiries','publicEnquiryRateLimits','leads','inquiries','admissionCases'].map(collectionGroup=>({collectionGroup,field:'expiresAt'})),
+ {collectionGroup:'auditLogs',field:'crmExpiresAt'}
+ ],sourceExpiryInherited:true,sharedAuditEventsWithoutCrmExpiryUnaffected:true,requiresCollectionGroupImpactReview:true});
+ write(resolve(out,'firebase-config-proposal.json'),config);
 write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,adminOnly:true,physicalIntakeConnected:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
 console.log('Production-target CRM Hosting and Functions candidate assembled; public search bytes preserved. No deployment or live authority.');

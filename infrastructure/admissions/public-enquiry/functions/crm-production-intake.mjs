@@ -104,7 +104,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  function auditMatches(a,id,b,actor,action,entity,recordedAt){
   return a?.auditEventId===id&&a.scopeType==='tenant'&&a.tenantId===b.scope.tenantId&&a.actorPersonId===actor&&a.action===action&&a.entityReference===entity&&expiryMillis(a.occurredAt)===expiryMillis(recordedAt);
  }
- function auditRecord(id,b,action,entity,at){return {auditEventId:id,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:b.principal.personId,action,entityReference:entity,occurredAt:at};}
+ function auditRecord(id,b,action,entity,at,source){return {auditEventId:id,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:b.principal.personId,action,entityReference:entity,occurredAt:at,crmExpiresAt:new Date(source.expiresAt)};}
  function fingerprint(b,action,input,source){return createHash('sha256').update(JSON.stringify([1,b.scope.scopeKey,b.revision,b.principal.grantId,b.principal.grantRevision,b.principal.personId,action,input,source.receipt])).digest('hex');}
  function workflowView(row){
   const w=row.workflow;
@@ -289,7 +289,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const next={bucket:result.bucket,revision:result.revision,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,updatedAt:at,lastRequestId:input.requestId};
     // Existing audit boundary reserves the request globally and retains a
     // minimal historical receipt, so exact retries survive later bucket moves.
-    tx.create(auditRef,{...auditRecord(input.requestId,b,action,input.leadId,at),crmWorkflowReceipt:{scopeKey:b.scope.scopeKey,fingerprint:fp,sourceRevision:input.expectedWorkflowRevision,resultRevision:result.revision,bucket:result.bucket,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,recordedAt:at}});
+    tx.create(auditRef,{...auditRecord(input.requestId,b,action,input.leadId,at,source),crmWorkflowReceipt:{scopeKey:b.scope.scopeKey,fingerprint:fp,sourceRevision:input.expectedWorkflowRevision,resultRevision:result.revision,bucket:result.bucket,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,recordedAt:at}});
     tx.update(db.doc('leads/'+input.leadId),{workflow:next});
     return {...result,replayed:false};
    });
@@ -322,7 +322,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const asOf=now();need(Number.isSafeInteger(asOf)&&asOf>=Date.parse(source.receivedAt)&&asOf<Date.parse(source.expiresAt));
     const recordedAt=new Date(asOf);
     const qualification={decisionId:input.requestId,decision:input.decision,reason:input.reason,sourceRevision:row.revision,resultRevision:result.revision,actorPersonId:actor,recordedAt,fingerprint};
-    tx.create(auditRef,{auditEventId:input.requestId,scopeType:'tenant',tenantId:b.scope.tenantId,actorPersonId:actor,action,entityReference:input.leadId,occurredAt:recordedAt});
+    tx.create(auditRef,auditRecord(input.requestId,b,action,input.leadId,recordedAt,source));
     tx.update(leadRef,{status:result.status,revision:result.revision,qualification});
     return {...result,replayed:false};
    });
@@ -344,7 +344,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     need(workflowView(lead.row).bucket!=='closed');
     const at=new Date(now());need(at.getTime()<Date.parse(lead.source.expiresAt)&&at.getTime()>=expiryMillis(lead.row.qualification.recordedAt));
     const c={...b.scope,admissionCaseId:id,leadId:input.leadId,programmeId:lead.programmeId,offeringId:input.offeringId,cycleId:input.cycleId,qualificationDecisionId:lead.row.qualification.decisionId,leadRevision:lead.row.revision,sourceRequestId:lead.source.requestId,sourceReceipt:lead.source.receipt,sourceExpiresAt:lead.source.expiresAt,expiresAt:new Date(lead.source.expiresAt),openedAt:at,learnerProfileId:null,assignedPersonId:null,actualAdmission:false,status:'opened',revision:1,openEvidence:{requestId:input.requestId,actorPersonId:actor,fingerprint:fp,recordedAt:at}};
-    tx.create(db.doc('admissionCases/'+id),c);tx.create(db.doc('auditLogs/'+input.requestId),auditRecord(input.requestId,b,'crm-case-opened',id,at));
+    tx.create(db.doc('admissionCases/'+id),c);tx.create(db.doc('auditLogs/'+input.requestId),auditRecord(input.requestId,b,'crm-case-opened',id,at,lead.source));
     // Immutable one-case reservation. Qualification revision is independent of case revision.
     tx.update(db.doc('leads/'+input.leadId),{admissionCaseId:id});
     return {...caseView(c),replayed:false};

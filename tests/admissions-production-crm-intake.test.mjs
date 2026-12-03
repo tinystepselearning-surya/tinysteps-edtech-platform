@@ -104,7 +104,7 @@ test('qualification requires explicit permission; records one revision and immut
  assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.deepEqual({...b,replayed:false},a);
  assert.deepEqual(a,{leadId:lead.leadId,decisionId:request.requestId,status:'qualified',revision:2,contactVerified:false,admissionConfirmed:false,marketingAuthorized:false,replayed:false});
  const row=f.rows.get('leads/'+lead.leadId),audit=f.rows.get('auditLogs/'+request.requestId);
- assert.equal(row.qualification.reason,'ready-for-counselling');assert.equal(row.qualification.resultRevision,2);assert.equal(row.status,'qualified');assert.equal(audit.entityReference,lead.leadId);assert.equal(audit.action,'crm-lead-qualified');
+ assert.equal(row.qualification.reason,'ready-for-counselling');assert.equal(row.qualification.resultRevision,2);assert.equal(row.status,'qualified');assert.equal(audit.entityReference,lead.leadId);assert.equal(audit.action,'crm-lead-qualified');assert.equal(audit.crmExpiresAt.toISOString(),f.rows.get(f.sourcePath).expiresAt.toISOString());
  assert.equal((await svc.inspect('valid',f.input)).lead.status,'qualified');
  await assert.rejects(()=>svc.qualify('valid',{...request,decision:'closed',reason:'not-proceeding'}));
  await assert.rejects(()=>svc.qualify('valid',{...request,requestId:randomUUID(),expectedRevision:2}));
