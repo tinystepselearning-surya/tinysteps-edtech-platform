@@ -181,6 +181,34 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const pa=await req(founder,'founder-decide',{articleId:pr.body.articleId,expectedVersion:pr.body.version,decision:'approve',confirmAttribution:true});assert.equal(pa.status,200);
   const pp=await pcommand(pa.body,'prepare-release');assert.equal(pp.status,200);
   const pv=await req(admin,'publication-review',{});assert.equal(pv.status,200);assert.equal(pv.body.articleCount,1);assert.equal(pv.body.productionAuthorized,false);
+  // Structural Telugu fixtures only: no actual translation or academic review claim.
+  const tv=(await req(admin,'admin-detail',{articleId:pp.body.articleId})).body.translation;assert.equal(tv.status,'not-started');
+  const fill=v=>typeof v==='string'?'పరీక్ష కోసం నమూనా వాక్యం':Array.isArray(v)?v.map(fill):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,k==='id'?x:fill(x)]));
+  const tc=fill(tv.content);
+  const tr=(account,role,expectedTranslationVersion,action,extra={})=>req(account,role+'-translation',{articleId:pp.body.articleId,expectedVersion:pp.body.version,expectedTranslationVersion,action,...extra});
+  assert.equal((await tr(admin,'admin',0,'save',{content:tc})).status,200);
+  assert.equal((await tr(admin,'admin',0,'save',{content:tc})).status,409);
+  assert.equal((await tr(admin,'admin',1,'submit',{confirmMeaning:true})).status,200);
+  assert.equal((await req(founder,'founder-translation-list',{limit:20,after:null})).body.items[0].articleId,pp.body.articleId);
+  assert.equal((await req(peer,'founder-translation-detail',{articleId:pp.body.articleId},founderSession.body.sessionKey)).status,403);
+  assert.equal((await tr(admin,'founder',2,'approve',{confirmMeaning:true,confirmAttribution:true})).status,403);
+  assert.equal((await tr(founder,'founder',2,'return',{note:'Synthetic review correction'})).status,200);
+  const rv=(await req(admin,'admin-detail',{articleId:pp.body.articleId})).body.translation;
+  assert.equal(rv.status,'returned');assert.equal(rv.note,'Synthetic review correction');
+  assert.equal((await tr(admin,'admin',3,'save',{content:tc})).status,200);
+  assert.equal((await tr(admin,'admin',4,'submit',{confirmMeaning:true})).status,200);
+  assert.equal((await tr(founder,'founder',5,'approve',{confirmMeaning:true,confirmAttribution:true})).status,200);
+  const translated=await req(admin,'publication-review',{});assert.equal(translated.status,200);assert.equal(translated.body.translationCount,1);
+  assert.equal(translated.body.academicAcceptance.status,'INDEPENDENT_FACULTY_REVIEW_REQUIRED');
+  assert.equal(translated.body.academicAcceptance.reviews[0].languages.length,2);
+  assert.equal(translated.body.academicAcceptance.reviewerRegistryVerified,false);
+  const persistedTranslations=(await db.collection(productionC.revisions).where('articleId','==',pp.body.articleId).get()).docs.filter(x=>x.data().kind==='translation-te-IN');
+  assert.equal(persistedTranslations.length,6);
+  const submittedProof=persistedTranslations.find(x=>x.data().translationVersion===5),proofData=submittedProof.data();
+  await submittedProof.ref.delete();assert.equal((await req(admin,'publication-review',{})).status,403);await submittedProof.ref.create(proofData);
+  const runtimeAgain=createFirebaseEditorialRuntimeRehearsal({db,auth});
+  const restoredTranslation=await runtimeAgain.dispatch({method:'POST',origin:editorialOrigin,path:editorialPrefix+'admin-detail',authorization:'Bearer '+admin.token,sessionKey:adminSession.body.sessionKey,contentType:'application/json',rawBody:Buffer.from(JSON.stringify({articleId:pp.body.articleId}))});
+  assert.equal(restoredTranslation.body.translation.status,'approved');assert.equal(restoredTranslation.body.translation.version,6);
   const storedRuntime=(await db.doc(productionC.articles+'/'+pp.body.articleId).get()).data();assert.equal(typeof storedRuntime.recordJson,'string');assert.ok(!Object.hasOwn(storedRuntime,'record'));assert.equal(JSON.parse(storedRuntime.recordJson).status,'release-ready');
   assert.ok(!(await db.doc(collections.articles+'/'+pp.body.articleId).get()).exists);
   assert.ok((await db.collection(productionC.revisions).where('articleId','==',pp.body.articleId).get()).size>=2);
@@ -194,11 +222,14 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   assert.equal(signed.status,200);const freshAdmin={...admin,token:(await signed.json()).idToken};
   const freshSession=await req(freshAdmin,'session',{});assert.equal(freshSession.status,200);assert.notEqual(freshSession.body.sessionKey,adminSession.body.sessionKey);
   assert.equal((await req(freshAdmin,'publication-review',{},adminSession.body.sessionKey)).status,401);sessionKeys.set(admin.uid,freshSession.body.sessionKey);assert.equal((await req(freshAdmin,'publication-review',{})).status,200);
+  const resetSource=await req(freshAdmin,'admin-command',{articleId:pp.body.articleId,expectedVersion:pp.body.version,action:'save-draft',patch:{title:'Changed English source',summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}});
+  assert.equal(resetSource.status,200);assert.equal((await req(freshAdmin,'admin-detail',{articleId:pp.body.articleId})).body.translation.status,'stale');
+  assert.equal((await req(freshAdmin,'publication-review',{})).body.translationCount,0);
   await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(freshAdmin,'publication-review',{})).status,403);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
   // Record only aggregate test evidence after all assertions, never tokens, account IDs or article data.
   const output='release-evidence/admissions-dal-r02e';await mkdir(output,{recursive:true});
-  await writeFile(output+'/production-runtime-rehearsal.json',JSON.stringify({mode:'ISOLATED_FIREBASE_REHEARSAL',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceTree:execFileSync('git',['rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),result:'PASS',checks:['actual-demo-auth','grant-planning','scoped-firestore-persistence','founder-approval','immutable-revision-history','activation-disable','delegation-revoke','legacy-workspace-regression'],productionAuthorized:false,deployAuthorized:false},null,2)+'\n');
+  await writeFile(output+'/production-runtime-rehearsal.json',JSON.stringify({mode:'ISOLATED_FIREBASE_REHEARSAL',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceTree:execFileSync('git',['rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),result:'PASS',checks:['actual-demo-auth','grant-planning','scoped-firestore-persistence','founder-approval','immutable-revision-history','activation-disable','delegation-revoke','legacy-workspace-regression','telugu-authenticated-browser','telugu-sdk-persistence','telugu-immutable-review','telugu-source-invalidation','academic-faculty-hold'],productionAuthorized:false,deployAuthorized:false},null,2)+'\n');
  }finally{await db.terminate();await deleteApp(app);}
 });

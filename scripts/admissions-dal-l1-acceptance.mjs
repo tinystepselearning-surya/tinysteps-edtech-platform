@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 const digest=x=>createHash('sha256').update(x).digest('hex');
 export const heldGateIds=Object.freeze(["identity-scope","registry-binding","account-grants","runtime-iam","indexes","runtime-security","operations","hosting","approval-registry","explicit-release"]);
-const runtimeChecks=['actual-demo-auth','grant-planning','scoped-firestore-persistence','founder-approval','immutable-revision-history','activation-disable','delegation-revoke','legacy-workspace-regression'];
+const runtimeChecks=['actual-demo-auth','grant-planning','scoped-firestore-persistence','founder-approval','immutable-revision-history','activation-disable','delegation-revoke','legacy-workspace-regression','telugu-authenticated-browser','telugu-sdk-persistence','telugu-immutable-review','telugu-source-invalidation','academic-faculty-hold'];
 const hostingChecks=['public-manifest-byte-parity','private-overlay-byte-parity','publication-hold','private-header-policy','held-browser-desktop','held-browser-mobile','no-signin-network'];
 export const acceptanceChecks=Object.freeze({runtime:Object.freeze(runtimeChecks),hosting:Object.freeze(hostingChecks)});
 export function reconcileHeldEditorialEvidence({sourceHead,sourceTree,runtime,hosting,academy,preparation}){
