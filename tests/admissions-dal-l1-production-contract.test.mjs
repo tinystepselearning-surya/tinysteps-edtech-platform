@@ -128,3 +128,29 @@ test('production transport shares actionable validation, conflict and uncertain-
  const stale=await dispatch({...req,rawBody:Buffer.from(JSON.stringify({articleId:row.articleId,expectedVersion:1,action:'submit',confirmEvidence:true}))});assert.equal(stale.status,409);
  assert.equal((await s.adminDetail(credential,row.articleId)).version,row.version);
 });
+
+test('authenticated Telugu revision storage, founder review, immutable candidate and stale source rejection',async()=>{
+ const f=fixture(),s=f.service,d=drafts[0],e=evidenceByArticle[d.slug];
+ const ac={token:f.admin.uid,sessionKey:(await s.session(f.admin.uid)).sessionKey},fc={token:f.founder.uid,sessionKey:(await s.session(f.founder.uid)).sessionKey},oc={token:f.other.uid,sessionKey:(await s.session(f.other.uid)).sessionKey};
+ const c=await s.adminCreate(ac,{title:d.title,slug:'translation-fixture',topic:d.topic,founderId:f.founder.personId});
+ const cmd=(row,action,extra={})=>s.adminCommand(ac,{articleId:row.articleId,expectedVersion:row.version,action,...extra});
+ const edited=await cmd(c,'save-draft',{patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}});
+ const reviewed=await cmd(edited,'submit',{confirmEvidence:true}),approved=await s.decide(fc,{articleId:c.articleId,expectedVersion:reviewed.version,decision:'approve',confirmAttribution:true}),ready=await cmd(approved,'prepare-release');
+ const {sampleTranslation}=await import('../scripts/admissions-dal10-regional.mjs');
+ const view=(await s.adminDetail(ac,c.articleId)).translation;
+ assert.equal(view.version,0);assert.equal(view.status,'not-started');
+ const content={...sampleTranslation,sections:d.sections.map((_,i)=>sampleTranslation.sections[i%sampleTranslation.sections.length]),questions:e.questions.map((_,i)=>sampleTranslation.questions[i%sampleTranslation.questions.length]),resources:[]};
+ const tc=(credential,role,v,action,extra={})=>s.translationCommand(credential,{articleId:c.articleId,expectedVersion:ready.version,expectedTranslationVersion:v,action,...extra},role);
+ const saved=await tc(ac,'platform-admin',0,'save',{content});assert.equal(saved.translationVersion,1);
+ await assert.rejects(tc(ac,'platform-admin',0,'save',{content}));
+ const submitted=await tc(ac,'platform-admin',1,'submit',{confirmMeaning:true});
+ assert.equal((await s.translationList(fc)).items.length,1);assert.equal((await s.translationList(oc)).items.length,0);
+ await assert.rejects(s.translationDetail(oc,c.articleId));await assert.rejects(tc(ac,'founder',2,'approve',{confirmMeaning:true,confirmAttribution:true}));
+ const accepted=await tc(fc,'founder',2,'approve',{confirmMeaning:true,confirmAttribution:true});assert.equal(accepted.translationVersion,3);
+ const plan=await s.publicationReview(ac);assert.equal(plan.translationCount,1);assert.equal(plan.productionAuthorized,false);assert.ok(plan.routes.includes('/sri-raama/insights/te/'+d.topic+'/translation-fixture/'));
+ const revisions=[...f.state].filter(([p,v])=>p.startsWith(C.revisions+'/')&&v.kind==='translation-te-IN');assert.equal(revisions.length,3);
+ const [p,v]=revisions.find(([,v])=>v.translationVersion===2);f.state.delete(p);await assert.rejects(s.publicationReview(ac));f.state.set(p,v);
+ const changed=await cmd(ready,'save-draft',{patch:{title:'Changed source',summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'evergreen',year:null,factIds:[]}});
+ assert.equal((await s.adminDetail(ac,c.articleId)).translation.status,'stale');assert.equal((await s.publicationReview(ac)).translationCount,0);
+ await assert.rejects(tc(fc,'founder',3,'approve',{confirmMeaning:true,confirmAttribution:true}));
+});

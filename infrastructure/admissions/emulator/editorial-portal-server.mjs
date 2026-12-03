@@ -30,6 +30,10 @@ export function createEditorialPortalServer(service){
   'admin-source-comparison':(t,x)=>{if(!exact(x,['articleId','expectedVersion']))throw Error('Invalid input');return service.adminSourceComparison(t,x);},
   'admin-history':(t,x)=>{if(!exact(x,['articleId','limit','before']))throw Error('Invalid input');return service.adminHistory(t,x);},
   'admin-command':(t,x)=>service.adminCommand(t,x),
+  'admin-translation':(t,x)=>service.translationCommand(t,x,'platform-admin'),
+  'founder-translation-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.translationList(t,x);},
+  'founder-translation-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.translationDetail(t,x.articleId);},
+  'founder-translation':(t,x)=>service.translationCommand(t,x,'founder'),
   'founder-list':(t,x)=>{if(!exact(x,['limit','after']))throw Error('Invalid input');return service.list(t,x);},
   'founder-detail':(t,x)=>{if(!exact(x,['articleId']))throw Error('Invalid input');return service.detail(t,x.articleId);},
   'founder-decide':(t,x)=>service.decide(t,x)

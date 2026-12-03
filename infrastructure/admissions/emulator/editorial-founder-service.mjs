@@ -11,6 +11,8 @@ import {editorialResourceCatalogue,suggestedEditorialResources,validateEditorial
 import {editorialQuestionStandard} from '../../../scripts/admissions-dal-l1-question-standard.mjs';
 import {compareFoundationalSource,selectedFoundationalUpdate} from '../../../scripts/admissions-dal-l1-foundational-sync.mjs';
 import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows,guardEditorialTransaction,editorialRecordByteLimit} from './editorial-history.mjs';
+import {translationKey,translationDigest,translationSource,currentTranslation,blankTranslation,transitionTranslation,verifyApprovedTranslation} from './editorial-translation.mjs';
+import {articleLanguagePaths} from '../../../scripts/admissions-dal10-regional.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -133,6 +135,20 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
   }
   need(docs.at(-1).stateDigest===recordDigest(r));
  }
+ async function readTranslation(tx,g,x,v=x.translationVersion??0){
+  if(v===0)return null;
+  need(version(v));
+  const row=await tx.read(collections.revisions+'/'+translationKey(x.articleId,v));
+  need(row&&same(row,g)&&row.articleId===x.articleId&&row.kind==='translation-te-IN'&&row.translationVersion===v&&typeof row.contentJson==='string'&&Buffer.byteLength(row.contentJson,'utf8')<=650000);
+  const t=JSON.parse(row.contentJson);
+  need(t.version===v&&translationDigest(t)===row.contentDigest&&row.createdAt===t.occurredAt);
+  if(v===x.translationVersion)need(row.contentDigest===x.translationDigest);
+  return t;
+ }
+ async function translationView(tx,g,x){
+  const t=await readTranslation(tx,g,x),active=!!t&&currentTranslation(x.record,t);
+  return {available:x.status==='release-ready'&&x.record.examScope.mode==='evergreen',version:t?.version??0,status:t?(active?t.status:'stale'):'not-started',content:active?t.content:blankTranslation(x.record),note:active?t.note:null,source:translationSource(x.record)};
+ }
  async function persist(tx,g,x,next,now,{creating=false}={}){
   const previous=creating?0:x.record.version;
   const {current,events,recordDigest:stateDigest,snapshotDigest,content}=compactEditorialWrite(next,previous);
@@ -186,7 +202,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    return run(token,async(tx,g,now,asOf)=>{
     // All pages are read from the same transaction; never report a partial release inventory.
     const rows=await collectReleaseRows(q=>tx.queue(q),{tenantId:g.tenantId,organisationId:g.organisationId},x=>scoped(x,g)&&x.status==='release-ready');
-    const authors=new Map();
+    const authors=new Map(),translations=[];
     for(const x of rows){
      if(!authors.has(x.assignedFounderId))authors.set(x.assignedFounderId,await authorFor(tx,g,x.assignedFounderId,now,asOf));
      const a=authors.get(x.assignedFounderId);
@@ -196,10 +212,15 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
      const revision=await tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision));
      need(ev?.action==='prepare-release'&&ev.digest===x.record.release.digest);
      need(revision?.articleId===x.articleId&&same(revision,g)&&revision.revision===x.record.revision&&revision.contentDigest===ev.digest&&revision.contentJson===JSON.stringify(revisionPayload(x.record)));
+     const t=await readTranslation(tx,g,x);
+     if(t?.status==='approved'&&currentTranslation(x.record,t)){
+      const prior=await readTranslation(tx,g,x,t.version-1);
+      translations.push({path:articleLanguagePaths(x.record.article.topic,x.record.article.slug).en,candidate:verifyApprovedTranslation(x.record,t,prior,asOf)});
+     }
     }
-    const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
+    const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf,translations});
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
-    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,capacity:{...tx.capacitySnapshot(),distinctValidatedAuthors:authors.size},resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
+    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,translationCount:translations.length,routeCount:plan.routes.length,capacity:{...tx.capacitySnapshot(),distinctValidatedAuthors:authors.size},resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
    },true,'platform-admin');
   },
   async readershipRehearsal(token){
@@ -234,7 +255,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
   },
   async adminDetail(token,articleId){
    need(uuid(articleId));
-   return run(token,async(tx,g)=>{const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId);return {...recordView(x),author:structuredClone(x.record.author),approval:structuredClone(x.record.approval),audit:structuredClone(x.record.audit)};},true,'platform-admin');
+   return run(token,async(tx,g)=>{const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId);return {...recordView(x),author:structuredClone(x.record.author),approval:structuredClone(x.record.approval),audit:structuredClone(x.record.audit),translation:await translationView(tx,g,x)};},true,'platform-admin');
   },
   async adminSourceComparison(token,{articleId,expectedVersion}){
    need(uuid(articleId)&&version(expectedVersion));
@@ -287,6 +308,46 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
     const next=transition(x.record,command,{id:g.personId,role:g.role},{expectedVersion:input.expectedVersion,asOf});
     return persist(tx,g,action==='assign-author'?{...x,assignedFounderId:input.founderId}:x,next,now);
    },false,'platform-admin');
+  },
+  async translationList(token,{limit=20,after=null}={}){
+   need(Number.isSafeInteger(limit)&&limit>=1&&limit<=25&&(after===null||uuid(after)));
+   return run(token,async(tx,g)=>{
+    const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:g.personId,status:'release-ready',limit:limit+1,...(after?{after}:{})});
+    need(Array.isArray(rows)&&rows.length<=limit+1&&rows.every(x=>scoped(x,g)&&x.assignedFounderId===g.personId&&x.status==='release-ready'));
+    const items=[];
+    for(const x of rows.slice(0,limit)){
+     const t=await readTranslation(tx,g,x);
+     if(t?.status==='submitted'&&currentTranslation(x.record,t))items.push({articleId:x.articleId,title:x.record.article.title,topic:x.record.article.topic,revision:x.record.revision,version:x.record.version,translationVersion:t.version});
+    }
+    return {items,nextCursor:rows.length>limit?rows[limit-1].articleId:null,productionAuthorized:false};
+   },true);
+  },
+  async translationDetail(token,articleId){
+   need(uuid(articleId));
+   return run(token,async(tx,g)=>{
+    const x=await tx.read(collections.articles+'/'+articleId);need(scoped(x,g)&&x.articleId===articleId&&x.assignedFounderId===g.personId&&x.status==='release-ready');
+    const t=await translationView(tx,g,x);need(t.available&&t.status==='submitted');
+    return {...recordView(x),translation:t};
+   },true);
+  },
+  async translationCommand(token,input,role){
+   const action=input?.action,admin=role==='platform-admin';
+   const fields=admin?{save:['content'],submit:['confirmMeaning']}:{approve:['confirmMeaning','confirmAttribution'],return:['note']};
+   need(['platform-admin','founder'].includes(role)&&Object.hasOwn(fields,action)&&exact(input,['articleId','expectedVersion','expectedTranslationVersion','action',...fields[action]])&&uuid(input.articleId)&&version(input.expectedVersion)&&Number.isSafeInteger(input.expectedTranslationVersion)&&input.expectedTranslationVersion>=0);
+   return run(token,async(tx,g,now,asOf)=>{
+    const x=await tx.read(collections.articles+'/'+input.articleId);
+    need(scoped(x,g)&&x.articleId===input.articleId&&x.status==='release-ready'&&(admin||x.assignedFounderId===g.personId));
+    if(x.record.version!==input.expectedVersion||(x.translationVersion??0)!==input.expectedTranslationVersion)throw new EditorialVersionConflict();
+    const a=await authorFor(tx,g,x.assignedFounderId,now,asOf);need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
+    await verifyDecisionEvents(tx,g,x,{approval:true,release:true});
+    const prev=await readTranslation(tx,g,x);
+    const next=transitionTranslation(x.record,prev,input,{id:g.personId,role:g.role,grantRevision:g.revision},now);
+    const digest=translationDigest(next),contentJson=JSON.stringify(next);
+    if(Buffer.byteLength(contentJson,'utf8')>650000)throw Error('Translation content too large');
+    await tx.create(collections.revisions+'/'+translationKey(x.articleId,next.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,kind:'translation-te-IN',translationVersion:next.version,contentDigest:digest,contentJson,createdAt:now});
+    await tx.replace(collections.articles+'/'+x.articleId,{...x,translationVersion:next.version,translationDigest:digest});
+    return {articleId:x.articleId,version:x.record.version,translationVersion:next.version,status:next.status,productionAuthorized:false};
+   },false,role);
   },
   async list(token,{limit=20,after=null}={}){
    need(Number.isSafeInteger(limit)&&limit>=1&&limit<=25&&(after===null||uuid(after)));

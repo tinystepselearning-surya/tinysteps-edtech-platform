@@ -22,7 +22,15 @@ const validationMessages=Object.freeze({
  'Explicit founder consent for this reviewed revision and reviewing administrator required':'The assigned founder must authorize delegation for this saved revision and its reviewing administrator.',
  'Founder-approved revision required for release':'The current revision requires founder approval before release preparation.',
  'Invalid draft article':'Check the draft title, summary and section lengths.',
- 'Unsupported article edit':'Only the supported article fields can be edited.'
+ 'Unsupported article edit':'Only the supported article fields can be edited.',
+ 'Translation workflow unavailable':'Check the current English revision and translation status before continuing.',
+ 'Translation content too large':'Shorten the translation to fit the safe content limit.',
+ 'Complete Telugu fields required':'Complete all Telugu article fields before submission.',
+ 'Translate every article section':'Translate every English section in its saved order.',
+ 'Translate every question':'Translate every saved question and answer.',
+ 'Translate every selected Academy resource':'Translate all selected Academy resource labels and explanations.',
+ 'Complete Telugu resource labels and explanations required':'Complete the Telugu labels and explanations for every learning resource.',
+ 'Translation resource identity or order mismatch':'Keep the original English resource identities and order.'
 });
 export function editorialErrorResponse(e){
  if(e instanceof EditorialAuthenticationRequired)return {status:401,body:{code:'REAUTH_REQUIRED',error:'Sign in again to continue.'}};

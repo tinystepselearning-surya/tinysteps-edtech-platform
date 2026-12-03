@@ -57,7 +57,7 @@ export function articleLanguagePaths(topic,id){
  check(slug(topic)&&slug(id)&&['intermediate','jee','neet','eapcet','career-guidance','parent-guidance'].includes(topic),'Invalid editorial identity');
  return {en:'/sri-raama/insights/'+topic+'/'+id+'/',te:regionalRoot+topic+'/'+id+'/'};
 }
-function validateTranslation(record,content,asOf){
+export function validateTranslation(record,content,asOf){
  const release=releaseCandidate(record,asOf);
  check(record.examScope.mode==='evergreen','Year-specific translations require a separate official-fact translation review');
  const fields=['title','summary','answer','sections','application','limitations','questions'];
