@@ -19,7 +19,7 @@ export function withHomepagePolish(extension){
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,headers);res.end();return true;}
    if(path===prefix+'owner-compact.css')serve(res,headers,'text/css; charset=utf-8',css+extra,req.method==='HEAD');
    else if(path===prefix+'gallery.js')serve(res,headers,'text/javascript; charset=utf-8',client,req.method==='HEAD');
-   else{const a=selected.find(a=>path===prefix+a.file),bytes=readFileSync(new URL(a.file,dir));if(createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex')!==approvedBlobs[a.file])throw Error('Approved image integrity mismatch');serve(res,headers,'image/webp',bytes,req.method==='HEAD');}
+   else{const a=selected.find(a=>path===prefix+a.file),bytes=readFileSync(new URL(a.file,dir));if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==approvedBlobs[a.file])throw Error('Approved image integrity mismatch');serve(res,headers,'image/webp',bytes,req.method==='HEAD');}
    return true;
   }
   return extension.handle(req,res,headers);
@@ -27,17 +27,17 @@ export function withHomepagePolish(extension){
  render(html,path){
   let output=extension.render(html,path);
   if(path!=='/sri-rama/')return output;
-  const result=/<section id="achievements"[^>]*>[\\s\\S]*?<\\/section>/;
+  const result=/<section id="achievements"[^>]*>[\s\S]*?<\/section>/;
   if(!result.test(output))throw Error('Missing homepage results section');
   output=output.replace(result,()=>'<section id="achievements" class="content-section sr-editorial-section"><div class="sr-editorial-heading"><p class="sr-kicker">ACADEMIC JOURNEYS</p><h2>See where our students have gone.</h2></div>'+compactHomepageGallery()+'</section>');
   output=output.replace('</head>','<link rel="stylesheet" href="'+prefix+'owner-compact.css"><script defer src="'+prefix+'gallery.js" integrity="'+integrity+'"></script></head>');
-  const leaders=/<section id="leadership"[^>]*>[\\s\\S]*?<\\/section>/;
+  const leaders=/<section id="leadership"[^>]*>[\s\S]*?<\/section>/;
   if(!leaders.test(output))throw Error('Missing leadership section');
   output=output.replace(leaders,()=>'<section id="leadership" class="content-section sr-editorial-section sr-leadership-section"><div class="sr-editorial-heading"><p class="sr-kicker">OUR LEADERSHIP</p><h2>Who shapes your learning?</h2></div><div class="sr-owner-leaders"><article class="sr-owner-leader"><img src="/assets/founder-vijay-vardhan.webp" alt="V. Vijay Vardhan" width="92" height="112" loading="lazy" decoding="async"><div><h3>V. Vijay Vardhan</h3><p>Founder &amp; Managing Director</p></div></article><article class="sr-owner-leader"><img src="/assets/academic-director-hari-prasad.webp" alt="K. Hari Prasad" width="92" height="112" loading="lazy" decoding="async"><div><h3>K. Hari Prasad</h3><p>Academic Director · IIT Mumbai &amp; IIM Lucknow</p></div></article></div><a class="sr-text-link" href="/sri-rama/about-us/">Meet our leadership →</a></section>');
   output=output.replace('What is Sri Raama Educational Institutions?</h2>','Sri Raama at a glance.</h2>');
   // Keep server-rendered answer, sources and internal links; collapse repetitive supplementary material for visitors.
-  output=output.replace(/<section id="search-answer"[^>]*>[\\s\\S]*?<\\/section>/,block=>'<details class="sr-owner-guide"><summary>More about programmes, campus choices and admissions</summary>'+block+'</details>');
-  output=output.replace(/<section id="contact"[^>]*>[\\s\\S]*?<\\/section>/,block=>'<details class="sr-owner-contact"><summary>Corporate office address and additional contact details</summary>'+block+'</details>');
+  output=output.replace(/<section id="search-answer"[^>]*>[\s\S]*?<\/section>/,block=>'<details class="sr-owner-guide"><summary>More about programmes, campus choices and admissions</summary>'+block+'</details>');
+  output=output.replace(/<section id="contact"[^>]*>[\s\S]*?<\/section>/,block=>'<details class="sr-owner-contact"><summary>Corporate office address and additional contact details</summary>'+block+'</details>');
   output=output.replace('Sri Raama Educational Institutions in partnership with Tiny Steps Learning.','Powered by Tiny Steps Academy · Learning without limits.');
   output=output.replace('<div class="wrap content"><a href="/surya/videos/" class="sr-text-link">Video manager · local admin</a></div>','<div class="wrap sr-owner-admin"><a href="/surya/videos/">Video manager · local admin</a></div>');
   return output;

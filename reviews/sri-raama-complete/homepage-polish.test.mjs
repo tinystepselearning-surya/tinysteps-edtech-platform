@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 test('six original approved panels, right to left rail and no withheld evidence',()=>{
  const html=compactHomepageGallery();assert.equal((html.match(/data-gallery-card/g)||[]).length,6);assert.match(html,/data-reverse="false"/);assert.match(html,/NEET/);assert.doesNotMatch(html,/ipe-2025|eapcet-state-rank-174|extended-gallery/);
- for(const a of assets.filter(a=>compactHomepageIds.includes(a.id))){const bytes=readFileSync(new URL('../../content/sri-raama/approved-gallery/'+a.file,import.meta.url));assert.equal(createHash('sha1').update('blob '+bytes.length+'\\0').update(bytes).digest('hex'),approvedBlobs[a.file]);}
+ for(const a of assets.filter(a=>compactHomepageIds.includes(a.id))){const bytes=readFileSync(new URL('../../content/sri-raama/approved-gallery/'+a.file,import.meta.url));assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),approvedBlobs[a.file]);}
 });
 test('homepage-only insertion, keeps guides and native contacts',()=>{
  const ext=withHomepagePolish({handle:async()=>false,render:html=>html});
