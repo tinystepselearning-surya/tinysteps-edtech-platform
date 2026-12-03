@@ -118,9 +118,11 @@ jobs:
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
       - name: Student question coverage and selection evidence
-        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs
+        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs tests/subject-question-priorities.test.mjs tests/agriculture-question-priorities.test.mjs tests/stem-question-priorities.test.mjs tests/commercial-question-priorities.test.mjs tests/ilp-concept-review.test.mjs
       - name: Compose and validate full-learning public candidate
         run: node scripts/build-academy-full-learning-public.mjs
+      - name: Reconcile tracked and editorial destinations against exact search artifact
+        run: node scripts/verify-edx-priority-destinations.mjs academy release-evidence/academy-full-learning-public/search-report.json release-evidence/academy-full-learning-public/priority-destination-audit.json
       - name: Verify full-learning public Hosting (no deployment)
         env:
           CI: "true"
@@ -136,6 +138,7 @@ jobs:
           path: |
             release-evidence/academy-full-learning-public/manifest.json
             release-evidence/academy-full-learning-public/search-report.json
+            release-evidence/academy-full-learning-public/priority-destination-audit.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
           if-no-files-found: ignore
       - name: Compose full-learning family intake review (no deployment)

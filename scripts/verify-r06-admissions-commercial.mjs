@@ -4,12 +4,13 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {chromium} from 'playwright';
 import {startPreview} from './serve-admissions-multibrand.mjs';
+import {campusSearchGroups,campusSearchSummary} from './admissions-campus-search-priorities.mjs';
 const root=resolve('release-evidence/admissions-hosting-release');
 const manifest=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8'));
 const search=JSON.parse(readFileSync(join(root,'search-report.json'),'utf8'));
 assert.equal(search.sourceHead,manifest.sourceHead);
 assert.equal(manifest.deployAuthorized,false);
-assert.equal(manifest.routes.length,34);
+assert.equal(manifest.routes.length,34);assert.deepEqual(manifest.campusSearchRelease,campusSearchSummary);
 assert.equal(search.linkQuality.reachableFromHomepage,33);
 assert.deepEqual(search.linkQuality.missingArtifactTargets,[]);
 assert.deepEqual(search.linkQuality.noncanonicalTargets,[]);
@@ -34,6 +35,18 @@ try{
     const response=await page.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);
     await page.locator('h1').first().waitFor({state:'visible'});
     assert.equal(await page.locator('h1').count(),1,path+' heading');
+    const campusGroup=campusSearchGroups.find(g=>g.path===path);
+    if(campusGroup){
+     const section=page.locator('[data-r06-campus="'+campusGroup.slug+'"]');await section.waitFor();
+     assert.equal(await section.locator('[data-r06-question]').count(),10);
+     for(const row of campusGroup.rows){
+      const card=section.locator('[data-r06-question="'+row.id+'"]');
+      assert.equal(await card.locator('h3').textContent(),row.question);
+      assert.equal(await card.locator('a').getAttribute('href'),row.href);
+      assert.ok((await card.textContent()).includes(row.answer));
+     }
+     assert.equal(await page.locator('#admissions-enquiry').count(),1);
+    }else assert.equal(await page.locator('[data-r06-campus]').count(),0);
     const metrics=await page.evaluate(()=>{
      const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource'),fcp=performance.getEntriesByName('first-contentful-paint')[0];
      const ids=new Map();for(const e of document.querySelectorAll('[id]'))ids.set(e.id,(ids.get(e.id)??0)+1);
@@ -45,14 +58,14 @@ try{
     });
     assert.ok(metrics.documentWidth<=width+2,path+' horizontal overflow at '+width);
     if(indexable)assert.deepEqual(metrics.uncrawlableAnchors,[],path+' rendered uncrawlable anchors');
-    rows.push({path,indexable,...metrics});
+    rows.push({path,indexable,...metrics,campusSearchQuestions:campusGroup?10:0});
     if(width!==768&&['/','/sri-raama/','/sri-raama/programmes/jee/','/sri-raama/programmes/neet/','/sri-raama/programmes/eapcet/','/sri-raama/campuses/miyapur-ac/','/sri-raama/campuses/miyapur-girls/','/sri-raama/apply/','/sri-raama/junior-colleges-in-hyderabad/'].includes(path)){
      await page.screenshot({path:join(shots,(path==='/'?'admissions':path.slice(1,-1).replaceAll('/','-'))+'-'+width+'.png'),animations:'allow',caret:'initial'});
     }
    }
   }finally{await context.close();}
  }
- assert.equal(rows.length,102);
+ assert.equal(rows.length,102);assert.equal(rows.reduce((n,r)=>n+r.campusSearchQuestions,0),210);
  writeFileSync(join(root,'r06-commercial-acceptance.json'),JSON.stringify({mode:'LOCAL_CHROMIUM_DIAGNOSTICS_NO_DEPLOYMENT',sourceHead:manifest.sourceHead,rows,fieldCoreWebVitalsVerified:false,wcagConformanceVerified:false,manualVisualAcceptanceRequired:true,deployAuthorized:false},null,2)+'\n');
  const findings=rows.filter(r=>r.mainCount!==1||!r.language||r.duplicateIds.length||r.imagesMissingAlt||r.skip.some(s=>!s.targetExists)).map(r=>({path:r.path,width:r.width,mainCount:r.mainCount,language:r.language,duplicateIds:r.duplicateIds,imagesMissingAlt:r.imagesMissingAlt,invalidSkipTargets:r.skip.filter(s=>!s.targetExists)}));
  console.log('R08 Admissions structural accessibility '+JSON.stringify({sourceHead:manifest.sourceHead,checked:rows.length,findings,manualReviewRequired:true,wcagConformanceVerified:false}));

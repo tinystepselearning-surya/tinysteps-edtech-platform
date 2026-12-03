@@ -1,0 +1,9 @@
+# DAL-R02B — Two-role editorial workflow (owner decision)
+
+Supersedes the earlier multi-role DAL rehearsal proposals (DAL05, DAL-R01, DAL-R02A, including older role descriptions in their historical docs). Only Platform Admin and assigned Founder are editorial roles. This does not change existing Admissions operational roles or owner bootstrap.
+
+Admin creates/edits drafts, assigns an approved author profile, performs academic and source review, submits to founder in one explicit review-and-submit action, reopens for changes, and prepares the approved release. Founder sees only their assigned reviewed articles in the institution-scoped queue; approves attribution or returns with feedback. Admin cannot approve on founder's behalf. No separate editor, academic reviewer or publisher login. The same admin may review and prepare release; actor must remain distinct from the assigned founder. Revision binding, version conflicts, evidence freshness, chronology, audit and hold remain. Founder consent also required for their profile, media and translations; translation review is by admin.
+
+Local synthetic UI and server-side decision contract updated; existing live owner portal is still read-only. No live Firebase grants, credentials, endpoints, registry or deployment. Future authenticated integration must derive roles from trusted server grants, not caller input. Current user asked for simplification, not production activation. Exact-head unit/browser/emulator and overall CI pending.
+
+State: Draft / Changes requested → admin checks and submits → Awaiting founder (internal reviewed) → approved or returned → admin prepares release-ready candidate. Only approved revision may prepare release; reopening invalidates approvals. No real publishing until production gates and explicit authorization. 

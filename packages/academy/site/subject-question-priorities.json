@@ -1,0 +1,1045 @@
+{
+  "version": "r02",
+  "selectionDate": "2026-12-03",
+  "market": "India",
+  "volumeStatus": "unavailable",
+  "keywordDifficultyStatus": "unavailable",
+  "facultyReview": "pending",
+  "groups": [
+    {
+      "programme": "JEE Main",
+      "root": "/jee/",
+      "path": "/jee-main/mathematics/",
+      "subject": "Mathematics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "math",
+          "title": "Quadratic roots",
+          "query": "jee main quadratic equations discriminant questions",
+          "bankId": "JEE Main:math:1"
+        },
+        {
+          "lab": "matrix-transform",
+          "title": "Matrix transformations and determinants",
+          "query": "jee main matrices and determinants questions",
+          "bankId": "JEE Main:matrix-transform:1"
+        },
+        {
+          "lab": "counting-arrangements",
+          "title": "Permutations and combinations explorer",
+          "query": "jee main permutations and combinations questions",
+          "bankId": "JEE Main:counting-arrangements:1"
+        },
+        {
+          "lab": "binomial-coefficients",
+          "title": "Binomial coefficients and Pascal triangle",
+          "query": "jee main binomial theorem coefficients questions",
+          "bankId": "JEE Main:binomial-coefficients:1"
+        },
+        {
+          "lab": "conics",
+          "title": "Conic sections",
+          "query": "jee main conic sections questions",
+          "bankId": "JEE Main:conics:1"
+        },
+        {
+          "lab": "differentiation",
+          "title": "Tangents and differentiation",
+          "query": "jee main differentiation and tangents questions",
+          "bankId": "JEE Main:differentiation:1"
+        },
+        {
+          "lab": "integration",
+          "title": "Definite integration",
+          "query": "jee main definite integration questions",
+          "bankId": "JEE Main:integration:1"
+        },
+        {
+          "lab": "space-lines",
+          "title": "Three-dimensional lines and shortest distance",
+          "query": "jee main 3d geometry shortest distance questions",
+          "bankId": "JEE Main:space-lines:1"
+        },
+        {
+          "lab": "vectors",
+          "title": "Vector addition",
+          "query": "jee main vector addition questions",
+          "bankId": "JEE Main:vectors:1"
+        },
+        {
+          "lab": "probability-tree",
+          "title": "Conditional probability and Bayes tree",
+          "query": "jee main conditional probability Bayes theorem questions",
+          "bankId": "JEE Main:probability-tree:1"
+        }
+      ]
+    },
+    {
+      "programme": "JEE Main",
+      "root": "/jee/",
+      "path": "/jee-main/physics/",
+      "subject": "Physics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "electrostatics",
+          "title": "Coulomb force and electric field",
+          "query": "jee main electrostatics electric field questions",
+          "bankId": "JEE Main:electrostatics:1"
+        },
+        {
+          "lab": "capacitors",
+          "title": "Parallel plate capacitors",
+          "query": "jee main capacitance and capacitors questions",
+          "bankId": "JEE Main:capacitors:1"
+        },
+        {
+          "lab": "circuit",
+          "title": "Series and parallel circuits",
+          "query": "jee main current electricity circuits questions",
+          "bankId": "JEE Main:circuit:1"
+        },
+        {
+          "lab": "magnetic-motion",
+          "title": "Magnetic force and charge motion",
+          "query": "jee main magnetic force on moving charge questions",
+          "bankId": "JEE Main:magnetic-motion:1"
+        },
+        {
+          "lab": "induction",
+          "title": "Electromagnetic induction",
+          "query": "jee main electromagnetic induction questions",
+          "bankId": "JEE Main:induction:1"
+        },
+        {
+          "lab": "ac-resonance",
+          "title": "AC series RLC resonance",
+          "query": "jee main alternating current resonance questions",
+          "bankId": "JEE Main:ac-resonance:1"
+        },
+        {
+          "lab": "ray-optics",
+          "title": "Thin lens and image formation",
+          "query": "jee main ray optics lens formula questions",
+          "bankId": "JEE Main:ray-optics:1"
+        },
+        {
+          "lab": "wave-interference",
+          "title": "Young double-slit interference",
+          "query": "jee main young double slit experiment questions",
+          "bankId": "JEE Main:wave-interference:1"
+        },
+        {
+          "lab": "photoelectric",
+          "title": "Photoelectric effect",
+          "query": "jee main photoelectric effect questions",
+          "bankId": "JEE Main:photoelectric:1"
+        },
+        {
+          "lab": "diode-iv",
+          "title": "Semiconductor diode and rectification",
+          "query": "jee main semiconductor diode questions",
+          "bankId": "JEE Main:diode-iv:1"
+        }
+      ]
+    },
+    {
+      "programme": "JEE Main",
+      "root": "/jee/",
+      "path": "/jee-main/chemistry/",
+      "subject": "Chemistry",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "stoichiometry",
+          "title": "Limiting reagent and mole balance",
+          "query": "jee main mole concept limiting reagent questions",
+          "bankId": "JEE Main:stoichiometry:1"
+        },
+        {
+          "lab": "electron-orbitals",
+          "title": "Electron configuration",
+          "query": "jee main electronic configuration questions",
+          "bankId": "JEE Main:electron-orbitals:1"
+        },
+        {
+          "lab": "periodic-properties",
+          "title": "Periodic properties",
+          "query": "jee main periodic properties ionization energy questions",
+          "bankId": "JEE Main:periodic-properties:1"
+        },
+        {
+          "lab": "molecular-geometry",
+          "title": "Molecular geometry and VSEPR",
+          "query": "jee main VSEPR molecular geometry questions",
+          "bankId": "JEE Main:molecular-geometry:1"
+        },
+        {
+          "lab": "chemical-equilibrium",
+          "title": "Chemical equilibrium",
+          "query": "jee main chemical equilibrium questions",
+          "bankId": "JEE Main:chemical-equilibrium:1"
+        },
+        {
+          "lab": "acid-base",
+          "title": "Acid-base titration",
+          "query": "jee main ionic equilibrium pH questions",
+          "bankId": "JEE Main:acid-base:1"
+        },
+        {
+          "lab": "chemical-kinetics",
+          "title": "First-order reaction kinetics",
+          "query": "jee main chemical kinetics first order questions",
+          "bankId": "JEE Main:chemical-kinetics:1"
+        },
+        {
+          "lab": "electrochemistry",
+          "title": "Galvanic cell and Nernst equation",
+          "query": "jee main electrochemistry nernst equation questions",
+          "bankId": "JEE Main:electrochemistry:1"
+        },
+        {
+          "lab": "stereochemistry",
+          "title": "Organic stereochemistry explorer",
+          "query": "jee main organic stereochemistry questions",
+          "bankId": "JEE Main:stereochemistry:1"
+        },
+        {
+          "lab": "coordination",
+          "title": "Coordination compounds and ligands",
+          "query": "jee main coordination compounds questions",
+          "bankId": "JEE Main:coordination:1"
+        }
+      ]
+    },
+    {
+      "programme": "JEE Advanced",
+      "root": "/jee-advanced/",
+      "path": "/jee-advanced/mathematics/",
+      "subject": "Mathematics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "math",
+          "title": "Quadratic roots",
+          "query": "jee advanced quadratic equations discriminant questions",
+          "bankId": "JEE Advanced:math:1"
+        },
+        {
+          "lab": "complex",
+          "title": "Complex number plane",
+          "query": "jee advanced complex numbers modulus questions",
+          "bankId": "JEE Advanced:complex:1"
+        },
+        {
+          "lab": "limits",
+          "title": "Limits and continuity",
+          "query": "jee advanced limits and continuity questions",
+          "bankId": "JEE Advanced:limits:1"
+        },
+        {
+          "lab": "differentiation",
+          "title": "Tangents and differentiation",
+          "query": "jee advanced differentiation and tangents questions",
+          "bankId": "JEE Advanced:differentiation:1"
+        },
+        {
+          "lab": "integration",
+          "title": "Definite integration",
+          "query": "jee advanced definite integration questions",
+          "bankId": "JEE Advanced:integration:1"
+        },
+        {
+          "lab": "conics",
+          "title": "Conic sections",
+          "query": "jee advanced conic sections questions",
+          "bankId": "JEE Advanced:conics:1"
+        },
+        {
+          "lab": "matrix-transform",
+          "title": "Matrix transformations and determinants",
+          "query": "jee advanced matrices and determinants questions",
+          "bankId": "JEE Advanced:matrix-transform:1"
+        },
+        {
+          "lab": "probability-tree",
+          "title": "Conditional probability and Bayes tree",
+          "query": "jee advanced conditional probability Bayes theorem questions",
+          "bankId": "JEE Advanced:probability-tree:1"
+        },
+        {
+          "lab": "counting-arrangements",
+          "title": "Permutations and combinations explorer",
+          "query": "jee advanced permutations and combinations questions",
+          "bankId": "JEE Advanced:counting-arrangements:1"
+        },
+        {
+          "lab": "space-lines",
+          "title": "Three-dimensional lines and shortest distance",
+          "query": "jee advanced 3d geometry shortest distance questions",
+          "bankId": "JEE Advanced:space-lines:1"
+        }
+      ]
+    },
+    {
+      "programme": "JEE Advanced",
+      "root": "/jee-advanced/",
+      "path": "/jee-advanced/physics/",
+      "subject": "Physics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "friction",
+          "title": "Forces and friction",
+          "query": "jee advanced laws of motion friction questions",
+          "bankId": "JEE Advanced:friction:1"
+        },
+        {
+          "lab": "energy",
+          "title": "Work and energy",
+          "query": "jee advanced work energy power questions",
+          "bankId": "JEE Advanced:energy:1"
+        },
+        {
+          "lab": "collision",
+          "title": "Momentum and collisions",
+          "query": "jee advanced conservation of momentum collision questions",
+          "bankId": "JEE Advanced:collision:1"
+        },
+        {
+          "lab": "rotation",
+          "title": "Torque and rotational motion",
+          "query": "jee advanced rotational motion torque questions",
+          "bankId": "JEE Advanced:rotation:1"
+        },
+        {
+          "lab": "gravitation",
+          "title": "Gravitation and circular orbits",
+          "query": "jee advanced gravitation circular orbit questions",
+          "bankId": "JEE Advanced:gravitation:1"
+        },
+        {
+          "lab": "shm",
+          "title": "Spring simple harmonic motion",
+          "query": "jee advanced simple harmonic motion questions",
+          "bankId": "JEE Advanced:shm:1"
+        },
+        {
+          "lab": "fluid-flow",
+          "title": "Fluid pressure and flow",
+          "query": "jee advanced fluid mechanics pressure and flow questions",
+          "bankId": "JEE Advanced:fluid-flow:1"
+        },
+        {
+          "lab": "capacitors",
+          "title": "Parallel plate capacitors",
+          "query": "jee advanced capacitance and capacitors questions",
+          "bankId": "JEE Advanced:capacitors:1"
+        },
+        {
+          "lab": "induction",
+          "title": "Electromagnetic induction",
+          "query": "jee advanced electromagnetic induction questions",
+          "bankId": "JEE Advanced:induction:1"
+        },
+        {
+          "lab": "wave-interference",
+          "title": "Young double-slit interference",
+          "query": "jee advanced young double slit experiment questions",
+          "bankId": "JEE Advanced:wave-interference:1"
+        }
+      ]
+    },
+    {
+      "programme": "JEE Advanced",
+      "root": "/jee-advanced/",
+      "path": "/jee-advanced/chemistry/",
+      "subject": "Chemistry",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "stoichiometry",
+          "title": "Limiting reagent and mole balance",
+          "query": "jee advanced mole concept limiting reagent questions",
+          "bankId": "JEE Advanced:stoichiometry:1"
+        },
+        {
+          "lab": "chemical-equilibrium",
+          "title": "Chemical equilibrium",
+          "query": "jee advanced chemical equilibrium questions",
+          "bankId": "JEE Advanced:chemical-equilibrium:1"
+        },
+        {
+          "lab": "acid-base",
+          "title": "Acid-base titration",
+          "query": "jee advanced ionic equilibrium pH questions",
+          "bankId": "JEE Advanced:acid-base:1"
+        },
+        {
+          "lab": "chemical-kinetics",
+          "title": "First-order reaction kinetics",
+          "query": "jee advanced chemical kinetics first order questions",
+          "bankId": "JEE Advanced:chemical-kinetics:1"
+        },
+        {
+          "lab": "electrochemistry",
+          "title": "Galvanic cell and Nernst equation",
+          "query": "jee advanced electrochemistry nernst equation questions",
+          "bankId": "JEE Advanced:electrochemistry:1"
+        },
+        {
+          "lab": "colligative",
+          "title": "Colligative properties of solutions",
+          "query": "jee advanced colligative properties questions",
+          "bankId": "JEE Advanced:colligative:1"
+        },
+        {
+          "lab": "thermodynamics",
+          "title": "Heat exchange and calorimetry",
+          "query": "jee advanced calorimetry heat exchange questions",
+          "bankId": "JEE Advanced:thermodynamics:1"
+        },
+        {
+          "lab": "molecular-geometry",
+          "title": "Molecular geometry and VSEPR",
+          "query": "jee advanced VSEPR molecular geometry questions",
+          "bankId": "JEE Advanced:molecular-geometry:1"
+        },
+        {
+          "lab": "stereochemistry",
+          "title": "Organic stereochemistry explorer",
+          "query": "jee advanced organic stereochemistry questions",
+          "bankId": "JEE Advanced:stereochemistry:1"
+        },
+        {
+          "lab": "coordination",
+          "title": "Coordination compounds and ligands",
+          "query": "jee advanced coordination compounds questions",
+          "bankId": "JEE Advanced:coordination:1"
+        }
+      ]
+    },
+    {
+      "programme": "NEET UG",
+      "root": "/neet/",
+      "path": "/neet/",
+      "subject": "Biology",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "cell-structure",
+          "title": "Plant and animal cell structure",
+          "query": "neet ug cell structure organelles questions",
+          "bankId": "NEET UG:cell-structure:1"
+        },
+        {
+          "lab": "meiosis",
+          "title": "Meiosis and chromosome number",
+          "query": "neet ug meiosis chromosome number questions",
+          "bankId": "NEET UG:meiosis:1"
+        },
+        {
+          "lab": "mendelian-genetics",
+          "title": "Mendelian monohybrid inheritance",
+          "query": "neet ug mendelian genetics questions",
+          "bankId": "NEET UG:mendelian-genetics:1"
+        },
+        {
+          "lab": "gene-expression",
+          "title": "DNA to RNA to protein",
+          "query": "neet ug transcription and translation questions",
+          "bankId": "NEET UG:gene-expression:1"
+        },
+        {
+          "lab": "circulation",
+          "title": "Heart and double circulation",
+          "query": "neet ug human heart circulation questions",
+          "bankId": "NEET UG:circulation:1"
+        },
+        {
+          "lab": "photosynthesis",
+          "title": "Photosynthesis and limiting factors",
+          "query": "neet ug photosynthesis limiting factors questions",
+          "bankId": "NEET UG:photosynthesis:1"
+        },
+        {
+          "lab": "immune-response",
+          "title": "Primary and recall immune response",
+          "query": "neet ug primary secondary immune response questions",
+          "bankId": "NEET UG:immune-response:1"
+        },
+        {
+          "lab": "recombinant-dna",
+          "title": "Recombinant DNA concepts",
+          "query": "neet ug recombinant DNA technology questions",
+          "bankId": "NEET UG:recombinant-dna:1"
+        },
+        {
+          "lab": "ecosystem-energy",
+          "title": "Ecosystem energy transfer",
+          "query": "neet ug ecosystem energy flow questions",
+          "bankId": "NEET UG:ecosystem-energy:1"
+        },
+        {
+          "lab": "endocrine-feedback",
+          "title": "Hormonal negative feedback",
+          "query": "neet ug endocrine hormonal feedback questions",
+          "bankId": "NEET UG:endocrine-feedback:1"
+        }
+      ]
+    },
+    {
+      "programme": "NEET UG",
+      "root": "/neet/",
+      "path": "/neet/",
+      "subject": "Physics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "physics",
+          "title": "Projectile motion",
+          "query": "neet ug projectile motion questions",
+          "bankId": "NEET UG:physics:1"
+        },
+        {
+          "lab": "friction",
+          "title": "Forces and friction",
+          "query": "neet ug laws of motion friction questions",
+          "bankId": "NEET UG:friction:1"
+        },
+        {
+          "lab": "energy",
+          "title": "Work and energy",
+          "query": "neet ug work energy power questions",
+          "bankId": "NEET UG:energy:1"
+        },
+        {
+          "lab": "circuit",
+          "title": "Series and parallel circuits",
+          "query": "neet ug current electricity circuits questions",
+          "bankId": "NEET UG:circuit:1"
+        },
+        {
+          "lab": "electrostatics",
+          "title": "Coulomb force and electric field",
+          "query": "neet ug electrostatics electric field questions",
+          "bankId": "NEET UG:electrostatics:1"
+        },
+        {
+          "lab": "capacitors",
+          "title": "Parallel plate capacitors",
+          "query": "neet ug capacitance and capacitors questions",
+          "bankId": "NEET UG:capacitors:1"
+        },
+        {
+          "lab": "magnetic-motion",
+          "title": "Magnetic force and charge motion",
+          "query": "neet ug magnetic force on moving charge questions",
+          "bankId": "NEET UG:magnetic-motion:1"
+        },
+        {
+          "lab": "ray-optics",
+          "title": "Thin lens and image formation",
+          "query": "neet ug ray optics lens formula questions",
+          "bankId": "NEET UG:ray-optics:1"
+        },
+        {
+          "lab": "photoelectric",
+          "title": "Photoelectric effect",
+          "query": "neet ug photoelectric effect questions",
+          "bankId": "NEET UG:photoelectric:1"
+        },
+        {
+          "lab": "diode-iv",
+          "title": "Semiconductor diode and rectification",
+          "query": "neet ug semiconductor diode questions",
+          "bankId": "NEET UG:diode-iv:1"
+        }
+      ]
+    },
+    {
+      "programme": "NEET UG",
+      "root": "/neet/",
+      "path": "/neet/",
+      "subject": "Chemistry",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "stoichiometry",
+          "title": "Limiting reagent and mole balance",
+          "query": "neet ug mole concept limiting reagent questions",
+          "bankId": "NEET UG:stoichiometry:1"
+        },
+        {
+          "lab": "atom-builder",
+          "title": "Atom and isotope builder",
+          "query": "neet ug atomic structure isotopes questions",
+          "bankId": "NEET UG:atom-builder:1"
+        },
+        {
+          "lab": "electron-orbitals",
+          "title": "Electron configuration",
+          "query": "neet ug electronic configuration questions",
+          "bankId": "NEET UG:electron-orbitals:1"
+        },
+        {
+          "lab": "periodic-properties",
+          "title": "Periodic properties",
+          "query": "neet ug periodic properties ionization energy questions",
+          "bankId": "NEET UG:periodic-properties:1"
+        },
+        {
+          "lab": "molecular-geometry",
+          "title": "Molecular geometry and VSEPR",
+          "query": "neet ug VSEPR molecular geometry questions",
+          "bankId": "NEET UG:molecular-geometry:1"
+        },
+        {
+          "lab": "chemical-equilibrium",
+          "title": "Chemical equilibrium",
+          "query": "neet ug chemical equilibrium questions",
+          "bankId": "NEET UG:chemical-equilibrium:1"
+        },
+        {
+          "lab": "acid-base",
+          "title": "Acid-base titration",
+          "query": "neet ug ionic equilibrium pH questions",
+          "bankId": "NEET UG:acid-base:1"
+        },
+        {
+          "lab": "chemical-kinetics",
+          "title": "First-order reaction kinetics",
+          "query": "neet ug chemical kinetics first order questions",
+          "bankId": "NEET UG:chemical-kinetics:1"
+        },
+        {
+          "lab": "electrochemistry",
+          "title": "Galvanic cell and Nernst equation",
+          "query": "neet ug electrochemistry nernst equation questions",
+          "bankId": "NEET UG:electrochemistry:1"
+        },
+        {
+          "lab": "coordination",
+          "title": "Coordination compounds and ligands",
+          "query": "neet ug coordination compounds questions",
+          "bankId": "NEET UG:coordination:1"
+        }
+      ]
+    },
+    {
+      "programme": "TG EAPCET",
+      "root": "/tg-eapcet/",
+      "path": "/tg-eapcet/mathematics/",
+      "subject": "Mathematics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "trigonometry",
+          "title": "Unit circle and trigonometry",
+          "query": "tg eapcet trigonometry unit circle questions",
+          "bankId": "TG EAPCET:trigonometry:1"
+        },
+        {
+          "lab": "circles",
+          "title": "Circle geometry",
+          "query": "tg eapcet circle equations questions",
+          "bankId": "TG EAPCET:circles:1"
+        },
+        {
+          "lab": "straight-lines",
+          "title": "Straight lines",
+          "query": "tg eapcet straight line slope questions",
+          "bankId": "TG EAPCET:straight-lines:1"
+        },
+        {
+          "lab": "math",
+          "title": "Quadratic roots",
+          "query": "tg eapcet quadratic equations discriminant questions",
+          "bankId": "TG EAPCET:math:1"
+        },
+        {
+          "lab": "matrix-transform",
+          "title": "Matrix transformations and determinants",
+          "query": "tg eapcet matrices and determinants questions",
+          "bankId": "TG EAPCET:matrix-transform:1"
+        },
+        {
+          "lab": "vectors",
+          "title": "Vector addition",
+          "query": "tg eapcet vector addition questions",
+          "bankId": "TG EAPCET:vectors:1"
+        },
+        {
+          "lab": "conics",
+          "title": "Conic sections",
+          "query": "tg eapcet conic sections questions",
+          "bankId": "TG EAPCET:conics:1"
+        },
+        {
+          "lab": "differentiation",
+          "title": "Tangents and differentiation",
+          "query": "tg eapcet differentiation and tangents questions",
+          "bankId": "TG EAPCET:differentiation:1"
+        },
+        {
+          "lab": "integration",
+          "title": "Definite integration",
+          "query": "tg eapcet definite integration questions",
+          "bankId": "TG EAPCET:integration:1"
+        },
+        {
+          "lab": "probability-tree",
+          "title": "Conditional probability and Bayes tree",
+          "query": "tg eapcet conditional probability Bayes theorem questions",
+          "bankId": "TG EAPCET:probability-tree:1"
+        }
+      ]
+    },
+    {
+      "programme": "TG EAPCET",
+      "root": "/tg-eapcet/",
+      "path": "/tg-eapcet/physics/",
+      "subject": "Physics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "physics",
+          "title": "Projectile motion",
+          "query": "tg eapcet projectile motion questions",
+          "bankId": "TG EAPCET:physics:1"
+        },
+        {
+          "lab": "friction",
+          "title": "Forces and friction",
+          "query": "tg eapcet laws of motion friction questions",
+          "bankId": "TG EAPCET:friction:1"
+        },
+        {
+          "lab": "energy",
+          "title": "Work and energy",
+          "query": "tg eapcet work energy power questions",
+          "bankId": "TG EAPCET:energy:1"
+        },
+        {
+          "lab": "circular-motion",
+          "title": "Uniform circular motion",
+          "query": "tg eapcet circular motion questions",
+          "bankId": "TG EAPCET:circular-motion:1"
+        },
+        {
+          "lab": "rotation",
+          "title": "Torque and rotational motion",
+          "query": "tg eapcet rotational motion torque questions",
+          "bankId": "TG EAPCET:rotation:1"
+        },
+        {
+          "lab": "circuit",
+          "title": "Series and parallel circuits",
+          "query": "tg eapcet current electricity circuits questions",
+          "bankId": "TG EAPCET:circuit:1"
+        },
+        {
+          "lab": "electrostatics",
+          "title": "Coulomb force and electric field",
+          "query": "tg eapcet electrostatics electric field questions",
+          "bankId": "TG EAPCET:electrostatics:1"
+        },
+        {
+          "lab": "magnetic-motion",
+          "title": "Magnetic force and charge motion",
+          "query": "tg eapcet magnetic force on moving charge questions",
+          "bankId": "TG EAPCET:magnetic-motion:1"
+        },
+        {
+          "lab": "ray-optics",
+          "title": "Thin lens and image formation",
+          "query": "tg eapcet ray optics lens formula questions",
+          "bankId": "TG EAPCET:ray-optics:1"
+        },
+        {
+          "lab": "diode-iv",
+          "title": "Semiconductor diode and rectification",
+          "query": "tg eapcet semiconductor diode questions",
+          "bankId": "TG EAPCET:diode-iv:1"
+        }
+      ]
+    },
+    {
+      "programme": "TG EAPCET",
+      "root": "/tg-eapcet/",
+      "path": "/tg-eapcet/chemistry/",
+      "subject": "Chemistry",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "atom-builder",
+          "title": "Atom and isotope builder",
+          "query": "tg eapcet atomic structure isotopes questions",
+          "bankId": "TG EAPCET:atom-builder:1"
+        },
+        {
+          "lab": "electron-orbitals",
+          "title": "Electron configuration",
+          "query": "tg eapcet electronic configuration questions",
+          "bankId": "TG EAPCET:electron-orbitals:1"
+        },
+        {
+          "lab": "periodic-properties",
+          "title": "Periodic properties",
+          "query": "tg eapcet periodic properties ionization energy questions",
+          "bankId": "TG EAPCET:periodic-properties:1"
+        },
+        {
+          "lab": "chemical-bonding",
+          "title": "Ionic and covalent bonding",
+          "query": "tg eapcet chemical bonding questions",
+          "bankId": "TG EAPCET:chemical-bonding:1"
+        },
+        {
+          "lab": "stoichiometry",
+          "title": "Limiting reagent and mole balance",
+          "query": "tg eapcet mole concept limiting reagent questions",
+          "bankId": "TG EAPCET:stoichiometry:1"
+        },
+        {
+          "lab": "chemical-equilibrium",
+          "title": "Chemical equilibrium",
+          "query": "tg eapcet chemical equilibrium questions",
+          "bankId": "TG EAPCET:chemical-equilibrium:1"
+        },
+        {
+          "lab": "acid-base",
+          "title": "Acid-base titration",
+          "query": "tg eapcet ionic equilibrium pH questions",
+          "bankId": "TG EAPCET:acid-base:1"
+        },
+        {
+          "lab": "chemical-kinetics",
+          "title": "First-order reaction kinetics",
+          "query": "tg eapcet chemical kinetics first order questions",
+          "bankId": "TG EAPCET:chemical-kinetics:1"
+        },
+        {
+          "lab": "redox",
+          "title": "Redox electron balance",
+          "query": "tg eapcet redox reactions questions",
+          "bankId": "TG EAPCET:redox:1"
+        },
+        {
+          "lab": "electrochemistry",
+          "title": "Galvanic cell and Nernst equation",
+          "query": "tg eapcet electrochemistry nernst equation questions",
+          "bankId": "TG EAPCET:electrochemistry:1"
+        }
+      ]
+    },
+    {
+      "programme": "AP EAPCET",
+      "root": "/ap-eapcet/",
+      "path": "/ap-eapcet/mathematics/",
+      "subject": "Mathematics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "functions",
+          "title": "Function transformations",
+          "query": "ap eapcet function graph transformations questions",
+          "bankId": "AP EAPCET:functions:1"
+        },
+        {
+          "lab": "math",
+          "title": "Quadratic roots",
+          "query": "ap eapcet quadratic equations discriminant questions",
+          "bankId": "AP EAPCET:math:1"
+        },
+        {
+          "lab": "complex",
+          "title": "Complex number plane",
+          "query": "ap eapcet complex numbers modulus questions",
+          "bankId": "AP EAPCET:complex:1"
+        },
+        {
+          "lab": "binomial-coefficients",
+          "title": "Binomial coefficients and Pascal triangle",
+          "query": "ap eapcet binomial theorem coefficients questions",
+          "bankId": "AP EAPCET:binomial-coefficients:1"
+        },
+        {
+          "lab": "matrix-transform",
+          "title": "Matrix transformations and determinants",
+          "query": "ap eapcet matrices and determinants questions",
+          "bankId": "AP EAPCET:matrix-transform:1"
+        },
+        {
+          "lab": "trigonometry",
+          "title": "Unit circle and trigonometry",
+          "query": "ap eapcet trigonometry unit circle questions",
+          "bankId": "AP EAPCET:trigonometry:1"
+        },
+        {
+          "lab": "circles",
+          "title": "Circle geometry",
+          "query": "ap eapcet circle equations questions",
+          "bankId": "AP EAPCET:circles:1"
+        },
+        {
+          "lab": "differentiation",
+          "title": "Tangents and differentiation",
+          "query": "ap eapcet differentiation and tangents questions",
+          "bankId": "AP EAPCET:differentiation:1"
+        },
+        {
+          "lab": "integration",
+          "title": "Definite integration",
+          "query": "ap eapcet definite integration questions",
+          "bankId": "AP EAPCET:integration:1"
+        },
+        {
+          "lab": "space-lines",
+          "title": "Three-dimensional lines and shortest distance",
+          "query": "ap eapcet 3d geometry shortest distance questions",
+          "bankId": "AP EAPCET:space-lines:1"
+        }
+      ]
+    },
+    {
+      "programme": "AP EAPCET",
+      "root": "/ap-eapcet/",
+      "path": "/ap-eapcet/physics/",
+      "subject": "Physics",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "physics",
+          "title": "Projectile motion",
+          "query": "ap eapcet projectile motion questions",
+          "bankId": "AP EAPCET:physics:1"
+        },
+        {
+          "lab": "collision",
+          "title": "Momentum and collisions",
+          "query": "ap eapcet conservation of momentum collision questions",
+          "bankId": "AP EAPCET:collision:1"
+        },
+        {
+          "lab": "rotation",
+          "title": "Torque and rotational motion",
+          "query": "ap eapcet rotational motion torque questions",
+          "bankId": "AP EAPCET:rotation:1"
+        },
+        {
+          "lab": "gravitation",
+          "title": "Gravitation and circular orbits",
+          "query": "ap eapcet gravitation circular orbit questions",
+          "bankId": "AP EAPCET:gravitation:1"
+        },
+        {
+          "lab": "shm",
+          "title": "Spring simple harmonic motion",
+          "query": "ap eapcet simple harmonic motion questions",
+          "bankId": "AP EAPCET:shm:1"
+        },
+        {
+          "lab": "circuit",
+          "title": "Series and parallel circuits",
+          "query": "ap eapcet current electricity circuits questions",
+          "bankId": "AP EAPCET:circuit:1"
+        },
+        {
+          "lab": "electrostatics",
+          "title": "Coulomb force and electric field",
+          "query": "ap eapcet electrostatics electric field questions",
+          "bankId": "AP EAPCET:electrostatics:1"
+        },
+        {
+          "lab": "magnetic-motion",
+          "title": "Magnetic force and charge motion",
+          "query": "ap eapcet magnetic force on moving charge questions",
+          "bankId": "AP EAPCET:magnetic-motion:1"
+        },
+        {
+          "lab": "induction",
+          "title": "Electromagnetic induction",
+          "query": "ap eapcet electromagnetic induction questions",
+          "bankId": "AP EAPCET:induction:1"
+        },
+        {
+          "lab": "photoelectric",
+          "title": "Photoelectric effect",
+          "query": "ap eapcet photoelectric effect questions",
+          "bankId": "AP EAPCET:photoelectric:1"
+        }
+      ]
+    },
+    {
+      "programme": "AP EAPCET",
+      "root": "/ap-eapcet/",
+      "path": "/ap-eapcet/chemistry/",
+      "subject": "Chemistry",
+      "selectionBasis": "Academic-priority hypothesis from existing laboratory and assessment inventory; not a measured search ranking",
+      "rows": [
+        {
+          "lab": "stoichiometry",
+          "title": "Limiting reagent and mole balance",
+          "query": "ap eapcet mole concept limiting reagent questions",
+          "bankId": "AP EAPCET:stoichiometry:1"
+        },
+        {
+          "lab": "chemistry",
+          "title": "Solution dilution",
+          "query": "ap eapcet molarity dilution questions",
+          "bankId": "AP EAPCET:chemistry:1"
+        },
+        {
+          "lab": "colligative",
+          "title": "Colligative properties of solutions",
+          "query": "ap eapcet colligative properties questions",
+          "bankId": "AP EAPCET:colligative:1"
+        },
+        {
+          "lab": "chemical-bonding",
+          "title": "Ionic and covalent bonding",
+          "query": "ap eapcet chemical bonding questions",
+          "bankId": "AP EAPCET:chemical-bonding:1"
+        },
+        {
+          "lab": "molecular-geometry",
+          "title": "Molecular geometry and VSEPR",
+          "query": "ap eapcet VSEPR molecular geometry questions",
+          "bankId": "AP EAPCET:molecular-geometry:1"
+        },
+        {
+          "lab": "chemical-equilibrium",
+          "title": "Chemical equilibrium",
+          "query": "ap eapcet chemical equilibrium questions",
+          "bankId": "AP EAPCET:chemical-equilibrium:1"
+        },
+        {
+          "lab": "chemical-kinetics",
+          "title": "First-order reaction kinetics",
+          "query": "ap eapcet chemical kinetics first order questions",
+          "bankId": "AP EAPCET:chemical-kinetics:1"
+        },
+        {
+          "lab": "electrochemistry",
+          "title": "Galvanic cell and Nernst equation",
+          "query": "ap eapcet electrochemistry nernst equation questions",
+          "bankId": "AP EAPCET:electrochemistry:1"
+        },
+        {
+          "lab": "stereochemistry",
+          "title": "Organic stereochemistry explorer",
+          "query": "ap eapcet organic stereochemistry questions",
+          "bankId": "AP EAPCET:stereochemistry:1"
+        },
+        {
+          "lab": "coordination",
+          "title": "Coordination compounds and ligands",
+          "query": "ap eapcet coordination compounds questions",
+          "bankId": "AP EAPCET:coordination:1"
+        }
+      ]
+    }
+  ]
+}
