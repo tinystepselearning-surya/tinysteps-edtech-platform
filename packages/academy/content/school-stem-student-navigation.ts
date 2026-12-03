@@ -14,3 +14,15 @@ export function searchStemLessons(grade:Grade,filters:Filters){
   return terms.every(t=>haystack.includes(t));
  });
 }
+
+// Stable, local-only lesson fragments. Reject unsupported grades and unknown IDs.
+export function stemLessonFromHash(hash:string):{grade:6|7;lessonId:string}|null{
+ const match=/^#stem-lesson=([a-z0-9-]+)$/.exec(hash);if(!match)return null;
+ for(const grade of [6,7] as const)if(lessonsFor(grade).some(l=>l.id===match[1]))return {grade,lessonId:match[1]};
+ return null;
+}
+export function stemLessonHref(lessonId:string):string{
+ const hash='#stem-lesson='+lessonId;
+ if(!stemLessonFromHash(hash))throw Error('Unknown available STEM lesson '+lessonId);
+ return hash;
+}

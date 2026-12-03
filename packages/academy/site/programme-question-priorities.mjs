@@ -14,7 +14,7 @@ export const priorityCss='.academy-priority-questions{box-sizing:border-box;max-
 export function renderProgrammeQuestions(group){
  const heading=group.programme+': 10 concept questions to practise';
  const description=group.pathway?'Explore these selected concepts through short explanations, worked examples and related practice. These are original study prompts, not official exam questions or a measured ranking.':'Explore five Class 6 and five Class 7 questions through examples and small investigations. Classes 8–10 are planned, not available in this release.';
- return '<section class="academy-priority-questions" data-priority-path="'+escape(group.path)+'" aria-labelledby="academy-priority-heading"><h2 id="academy-priority-heading">'+escape(heading)+'</h2><p>'+escape(description)+'</p><div class="priority-grid">'+group.rows.map(row=>{
+ return '<section class="academy-priority-questions" id="academy-programme-priority-start" tabindex="-1" data-priority-path="'+escape(group.path)+'" aria-labelledby="academy-priority-heading"><h2 id="academy-priority-heading">'+escape(heading)+'</h2><p>'+escape(description)+'</p><div class="priority-grid">'+group.rows.map(row=>{
   const href=resourceHref(group,row),label=row.resource==='builder'?'Explore Block Builder':row.resource?.startsWith('/')?'Explore the related study guide':'Explore the interactive concept';
   return '<article data-priority-question="'+escape(row.id)+'"><p class="priority-subject">'+escape(row.subject)+'</p><h3>'+escape(row.question)+'</h3><p>'+escape(row.answer)+'</p>'+(href?'<a href="'+escape(href)+'">'+label+'</a>':row.stemLesson?'<p>In the Class '+escape(row.subject.slice(6,7))+' workspace, choose All chapters and search for “'+escape(row.stemLesson)+'”.</p>':'<p>Try the example above; a direct lesson mapping is pending.</p>')+'</article>';
  }).join('')+'</div>'+(group.pathway?'<p><a href="/learning-lab/?lab=exam&amp;view=assessment&amp;pathway='+encodeURIComponent(group.pathway)+'">Explore available '+escape(group.pathway)+' practice questions</a></p>':'<p>Continue with the grade-specific study materials and activities on this page.</p>')+'</section>';
@@ -43,7 +43,15 @@ export function enrichProgrammePayload(source,group){
 export function enrichPriorityRouter(source){
  const replace=(a,b)=>{assert.equal(source.split(a).length,2,'Shell router drift: '+a);source=source.replace(a,b);};
  replace("return path===sharedStyle?null:groupFor(path);","return path===sharedStyle||path==='"+priorityCssPath+"'?null:groupFor(path);");
- replace("  function syncCourseView(path){",`  function syncPriorityView(path){
+ replace("  function syncCourseView(path){",`  function clearPriorityFailure(kind){document.querySelector('[data-priority-failure="'+kind+'"]')?.remove();}
+  function showPriorityFailure(kind,path){
+    if(location.pathname!==path)return;
+    clearPriorityFailure(kind);
+    const notice=document.createElement('p');notice.dataset.priorityFailure=kind;notice.className='academy-priority-recovery';notice.setAttribute('role','status');notice.append('Learning guidance could not load. ');
+    const link=document.createElement('a');link.href=path;link.textContent='Open the full page to retry';notice.append(link);document.body.append(notice);
+  }
+  function syncPriorityView(path){
+    clearPriorityFailure('programme');
     const section=document.querySelector('.academy-priority-questions');
     if(section?.dataset.priorityPath===path)return;
     section?.remove();
@@ -56,7 +64,7 @@ export function enrichPriorityRouter(source){
       const next=template.content.querySelector('.academy-priority-questions');
       if(!next)throw new Error('Missing JEE priority section');
       document.body.append(next);
-    }).catch(()=>{if(location.pathname===path)location.reload();});
+    }).catch(()=>showPriorityFailure('programme',path));
   }
   function syncCourseView(path){
     syncPriorityView(path);`);

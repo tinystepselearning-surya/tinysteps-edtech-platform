@@ -8,6 +8,15 @@ const portal=readFileSync(new URL('site/surya/index.html',root),'utf8');
 assert.match(portal,/<article id="crm-module" class="overview-module">[\s\S]*?<h2>CRM<\/h2>/);
 assert.match(portal,/<a class="module-link" href="\/surya\/crm\/" data-view="crm">Open CRM<\/a>/);
 assert.equal(portal,readFileSync(new URL('site/surya/crm/index.html',root),'utf8'));
+// Verify real Hosting routing and refresh CSP as well as intercepted browser behavior.
+const config=JSON.parse(readFileSync(new URL('firebase.json',root),'utf8'));
+const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
+assert.deepEqual(Object.keys(config),['hosting']);
+assert.equal(config.hosting.site,'tiny-steps-admissions');
+assert.deepEqual(config.hosting.rewrites,[['/surya/api/session','admissionsOwnerSession'],['/api/public-enquiry','admissionsPublicEnquiry'],['/surya/api/videos','admissionsVideoAdmin'],['/videos/sri-raama','admissionsPublicVideos'],['/videos/sri-raama/**','admissionsPublicVideos']].map(([source,functionId])=>({source,function:{functionId,region:'asia-south1'}})));
+assert.deepEqual(manifest.existingRewrite,config.hosting.rewrites);
+assert.equal(manifest.deployAuthorized,false);assert.equal(manifest.customerDataEnabled,false);
+for(const source of ['/surya','/surya/**']){const headers=config.hosting.headers.find(r=>r.source===source).headers;assert.match(headers.find(h=>h.key==='Content-Security-Policy').value,/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com;/);assert.match(headers.find(h=>h.key==='X-Robots-Tag').value,/noindex/);}
 const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]){

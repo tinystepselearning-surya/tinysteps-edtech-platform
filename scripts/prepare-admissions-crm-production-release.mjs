@@ -126,7 +126,11 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
   writeFileSync(reviewHtml,patched.html);writeFileSync(resolve(reviewSite,'surya/index.html'),patched.html);writeFileSync(reviewJs,patchUnifiedPersistentSession(patched.js));writeFileSync(reviewCss,patched.css);
   execFileSync(process.execPath,['--check',reviewJs],{stdio:'inherit'});
  }
- const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
+ // The unified review has an authenticated video module. Preserve its already-live draft-mode routes, without enabling publication or CRM mutations.
+ const videoRewrites=[['/surya/api/videos','admissionsVideoAdmin'],['/videos/sri-raama','admissionsPublicVideos'],['/videos/sri-raama/**','admissionsPublicVideos']].map(([source,functionId])=>({source,function:{functionId,region:'asia-south1'}}));
+ assert.ok(html.includes('id="video-library"'),'Video module missing from unified review');
+ const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}},...videoRewrites]}};
+ assert.equal(new Set(reviewConfig.hosting.rewrites.map(r=>r.source)).size,reviewConfig.hosting.rewrites.length);
  const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
  for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);
  const reviewManifest={...manifest,mode:'ADMIN_CRM_READ_ONLY_REVIEW',existingRewrite:reviewConfig.hosting.rewrites,files:reviewFiles,customerDataEnabled:false,unifiedAdminReview:true,sessionPersistence:'firebase-refresh-credential-indexeddb-owner-reverified',productionAuthorized:false,deployAuthorized:false};

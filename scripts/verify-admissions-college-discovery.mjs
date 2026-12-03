@@ -5,11 +5,14 @@ import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 import {discoveryRoutes,origin,base,discoveryContact} from './admissions-college-discovery.mjs';
 import {checkHtml,checkPublicContent,sitemapUrls} from './search-release.mjs';
+import {regionalGuides,neighbourhoodTargets,localIntentSummary} from './admissions-regional-search-intents.mjs';
 const root=resolve('release-evidence/admissions-hosting-release/site');
 const manifest=JSON.parse(readFileSync(resolve(root,'../manifest.json'),'utf8'));
 const read=path=>readFileSync(resolve(root,path.slice(1)+'index.html'),'utf8');
 const urls=sitemapUrls(readFileSync(resolve(root,'sitemap.xml'),'utf8'),origin);
-assert.equal(manifest.indexable,33);assert.equal(manifest.held,1);
+assert.equal(manifest.indexable,33);assert.equal(manifest.held,1);assert.deepEqual(manifest.regionalSearchRelease,localIntentSummary);
+for(const g of regionalGuides){const route=discoveryRoutes.find(r=>r.path===g.path);assert.equal(route.questions.length,10);const html=read(g.path);for(const [q] of route.questions)assert.ok(html.includes(q.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'","&#39;")),q);}
+for(const p of [...neighbourhoodTargets.map(c=>c.path),base+'campuses/'])for(const g of regionalGuides)assert.ok(read(p).includes('href="'+g.path+'"'),p+' regional backlink');
 assert.deepEqual(manifest.discoveryRoutes,discoveryRoutes.map(({path,indexable,hold})=>({path,indexable,hold})));
 const titles=new Set(),descriptions=new Set();
 for(const r of manifest.routes.filter(r=>r.indexable)){
@@ -36,6 +39,7 @@ try{
    assert.equal((await page.goto(local+r.path,{waitUntil:'load'})).status(),200,r.path);
    assert.ok(await page.locator('h1').isVisible());assert.equal(await page.locator('h1').count(),1);
    assert.ok(await page.getByRole('heading',{name:'Frequently asked questions'}).isVisible());
+   if(regionalGuides.some(g=>g.path===r.path)){for(const [q] of r.questions)assert.ok(await page.getByRole('heading',{name:q,exact:true}).isVisible(),q);}
    const contact=discoveryContact(r);
    assert.equal(await page.getByRole('link',{name:'Call admissions',exact:true}).getAttribute('href'),contact.phone);
    assert.equal(await page.getByRole('link',{name:'Prepare email enquiry',exact:true}).getAttribute('href'),contact.email);
