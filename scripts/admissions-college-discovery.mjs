@@ -9,7 +9,7 @@ const data=[
   [
     "junior-colleges-in-hyderabad",
     "Best Intermediate and junior colleges in Hyderabad: comparison guide",
-    "How to choose the best junior college in Hyderabad",
+    "How to choose the best Intermediate college in Hyderabad",
     "Compare the best-fit Intermediate and junior colleges in Hyderabad by streams, academic evidence, teaching, commute, residential options and student support. Explore six Sri Raama campuses.",
     "The best junior college for a student is the one that matches their stream, academic goals, daily routine and support needs. Compare evidence rather than relying on a ranking advertisement alone.",
     [
@@ -25,6 +25,10 @@ const data=[
         "Compare Hyderabad locations",
         "Consider travel time at college hours, transport, day-scholar and residential arrangements. Explore Sri Raama’s campus directory for individual locations, rather than assuming every facility is identical."
       ],
+      ["Sri Raama in Hyderabad: compare the six campus profiles","Sri Raama publishes day-college profiles for Kukatpally, Mehdipatnam and Gudimalkapur, day and semi-residential study in Nizampet, and separate boys and girls residential profiles in Miyapur. The published campus directory is the starting point for comparing addresses and study formats; confirm the physical entrance and current arrangements before visiting."],
+      ["MPC, BiPC, MEC and CEC: match the stream to the student","MPC provides a mathematics and physical-science foundation for engineering-oriented study, while BiPC provides a biology and physical-science foundation for medicine and life sciences. MEC and CEC offer different combinations of mathematics, economics, commerce and civics. Sri Raama lists all four streams; check the intended degree’s eligibility before selecting one."],
+      ["Read Sri Raama’s historical results in context","Sri Raama’s published 2025 prospectus includes selected 2024 Intermediate Public Examination results. Examples include 990 out of 1000 in Senior MPC, 467 out of 470 in Junior MPC and 437 out of 440 in Junior BiPC. These are selected historical results, not a current-year ranking or a college-wide success rate. Review the achievements page for the evidence and ask for current cohort-level information."],
+      ["A practical comparison method for Hyderabad parents","For each college, record the current affiliation and campus code, the intended stream, teacher availability, board and entrance assessment routines, the actual commute, total written fees and evidence of student support. Mark each item as confirmed, pending or unsuitable. Use the same criteria for Sri Raama and other institutions; a prominent rank or a short commute should not outweigh a poor academic fit."],
       [
         "Visit before choosing",
         "Meet the academic team, inspect classrooms, discuss the student’s timetable and request written information on the applicable charges and admission process."
@@ -46,7 +50,10 @@ const data=[
       "achievements/",
       "residential-junior-colleges-in-hyderabad/",
       "integrated-junior-colleges-in-hyderabad/",
-      "guides/choosing-a-junior-college/"
+      "guides/choosing-a-junior-college/",
+      "learning-methodology/",
+      "programmes/jee/",
+      "programmes/neet/"
     ]
   ],
   [
@@ -113,6 +120,9 @@ const data=[
         "Intermediate examinations matter",
         "Ask how the timetable protects board-examination preparation as well as entrance practice. Request a sample academic calendar and find out how feedback is shared with families."
       ],
+      ["Compare IIT-JEE Main and Advanced preparation","For MPC students aiming for engineering, distinguish board-oriented written practice from JEE-style numerical reasoning, timed practice and multi-step problem solving. Ask for a sample schedule that shows time for both exams and a worked example of how a teacher diagnoses a recurring error. JEE Advanced eligibility must be checked independently against the applicable official rules."],
+      ["Compare NEET UG preparation with BiPC","For medical aspirants, compare how the programme supports Botany and Zoology revision as well as Physics and Chemistry problem solving. Ask how mock-test errors are classified, whether weak concepts are revisited and how written Intermediate assessments are accommodated. A high mock-test score alone does not establish readiness for medical admission."],
+      ["Evaluate evidence from the institution","Sri Raama lists integrated MPC with JEE and BiPC with NEET pathways. Its learning-methodology and historical achievements pages provide institution-published background on teaching and selected outcomes. Use these as a starting point, then request the actual batch timetable, faculty details and current results for the campus under consideration. No college can guarantee an entrance rank."],
       [
         "Evaluate academic fit",
         "A demanding programme is not automatically better. Ask about foundation support, doubt-clearing, manageable study hours and whether students can receive help when their performance changes."
@@ -134,13 +144,14 @@ const data=[
       "programmes/eapcet/",
       "programmes/mpc/",
       "programmes/bipc/",
-      "learning-methodology/"
+      "learning-methodology/",
+      "achievements/"
     ]
   ],
   [
     "junior-colleges-in-telangana",
     "Best Intermediate and junior colleges in Telangana: comparison guide",
-    "How to choose the best junior college in Telangana",
+    "How to choose the best Intermediate college in Telangana",
     "Compare Intermediate and junior colleges across Telangana, including day study near home and Hyderabad residential options, streams, student support and admission visits.",
     "Families across Telangana can compare local day-scholar colleges with Hyderabad residential options. The decision should account for the chosen stream, travel, total cost, student wellbeing and academic support.",
     [
@@ -156,6 +167,9 @@ const data=[
         "Verify current college details",
         "Check current board affiliation and the specific campus address. Confirm the subjects, accommodation and admission arrangements with the institution before travelling."
       ],
+      ["Compare Intermediate options across Telangana on equal terms","Families in Telangana should compare the exact college and campus, not only a chain’s overall reputation. Ask whether board affiliation and the published academic results refer to that location, year and stream. For integrated JEE or NEET study, check the workload and student support against a suitable local alternative."],
+      ["When Hyderabad may be a practical option","Sri Raama’s six published campus profiles are in Hyderabad. Students who cannot reasonably commute from another district can explore the separate boys and girls residential profiles in Miyapur, subject to current eligibility and accommodation confirmation. The other districts mentioned here are student origins, not Sri Raama branches."],
+      ["Compare the full academic-year commitment","Set out the cost of tuition, entrance preparation if separately charged, accommodation or daily travel, meals, materials and travel home. Alongside this, compare how each arrangement affects sleep, revision, communication with parents and access to help. Request the current written charges and admission requirements before making a commitment."],
       [
         "Make a campus shortlist",
         "Use the Hyderabad campus directory to select actual locations and ask for a visit. Compare the student’s daily schedule and the practical implications of living away from family."
@@ -175,7 +189,10 @@ const data=[
       "campuses/",
       "residential-junior-colleges-in-hyderabad/",
       "guides/residential-vs-day-scholar/",
-      "junior-colleges-in-hyderabad/"
+      "junior-colleges-in-hyderabad/",
+      "integrated-junior-colleges-in-hyderabad/",
+      "programmes/",
+      "achievements/"
     ]
   ],
   [
