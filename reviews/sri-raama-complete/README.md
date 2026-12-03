@@ -16,12 +16,12 @@ Open http://127.0.0.1:4176/surya/videos/ from the owner launcher. The manager sa
 Local checks: node --test reviews/sri-raama-complete/video-review.test.mjs
 
 ## Homepage visual review
-The six-value gallery has native horizontal scroll snapping, labelled jump links, keyboard access, responsive cards and optional scroll-driven motion with a reduced-motion fallback. No additional React or animation runtime is required. The six generated illustrative WebP images can be installed from the separately supplied asset archive using:
+The six-value gallery has native horizontal scroll snapping, labelled jump links, keyboard access, responsive cards and optional scroll-driven motion with a reduced-motion fallback. No additional React or animation runtime is required. The six generated illustrative WebP images are now stored in `scripts/admissions-media/sri-raama-values/` and mapped automatically by the owner-review server. A Git pull and server restart is sufficient. If a repository image is missing, the legacy local folder remains a fallback (optional archive installation):
 ```sh
 mkdir -p "$HOME/.tinysteps/sri-raama-value-photos"
 unzip -o "$HOME/Downloads/sri-raama-value-photos.zip" -d "$HOME/.tinysteps/sri-raama-value-photos"
 ```
-Restart the review server. It will load only the six expected filenames from this folder and display an explicit AI-generated imagery notice. Without these assets the gallery has designed gradient artwork, not broken image URLs. Images are not included in the public Hosting build. Use authentic approved photographs for eventual public media.
+Restart the review server. It will load only the six expected filenames from this folder and display an explicit AI-generated imagery notice. Without either source the gallery has designed gradient artwork, not broken image URLs. Images are not included in the public Hosting build. Use authentic approved photographs for eventual public media.
 
 ## Final homepage acceptance (PDF audit)
 Local owner server replaces the text results banner with six approved historical original panels in one compact right-to-left rail. The existing accessible gallery client provides pause, previous/next, drag, keyboard interaction and reduced-motion fallback. Historical NEET panels are not relabelled as confirmed ranks. The three withheld unclear panels remain excluded. Reuse the verified leadership portraits. The search-answer block and office details stay present but collapsed; existing counselling panel remains unchanged. New images needed: six 16:9 lifestyle images only (academic.webp, wellbeing.webp, sports.webp, character.webp, digital.webp, confidence.webp). Do not generate student rank panels or leadership portraits. Real campus photos are preferred for campus profiles, one per campus, as a later optional step. No public Hosting integration is implied by this review-only overlay.
