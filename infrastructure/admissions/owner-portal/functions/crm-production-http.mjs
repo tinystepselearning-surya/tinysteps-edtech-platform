@@ -18,7 +18,7 @@ const csrfFor=(secret,cookie)=>createHmac('sha256',secret).update('admissions-cr
 function validCsrf(value,expected){
  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)&&timingSafeEqual(Buffer.from(value,'hex'),Buffer.from(expected,'hex'));
 }
-export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','get-online-lead-contact','list-online-follow-ups','list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','get-physical-lead-contact','qualify-physical-lead','create-physical-lead','inspect-physical-source','logout'].map(x=>root+x));
+export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','get-online-lead-contact','list-online-follow-ups','list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','get-physical-lead-contact','qualify-physical-lead','create-physical-lead','inspect-physical-source','list-physical-inbox','deliver-physical-source','logout'].map(x=>root+x));
 export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,physicalSessionService,csrfSecret,now=Date.now}={}){
  const configured=enabled===true&&auth&&typeof auth.verifyIdToken==='function'&&typeof auth.createSessionCookie==='function'&&typeof auth.verifySessionCookie==='function'&&typeof auth.revokeRefreshTokens==='function'&&idTokenService&&sessionService&&typeof csrfSecret==='string'&&csrfSecret.length>=32;
  return async(req,res)=>{
@@ -66,7 +66,7 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
     return res.status(200).json({signedOut:true,allAdmissionsSessionsRevoked:true});
    }catch{return reply(503,'REVOCATION_UNCONFIRMED');}
   }
-  const physicalRoutes={'list-physical-leads':['listLeads',false],'get-physical-lead':['getLead',false],'update-physical-lead-workflow':['updateWorkflow',true],'list-physical-lead-history':['listLeadHistory',false],'list-physical-follow-ups':['listFollowUps',false],'get-physical-lead-contact':['getLeadContact',false],'qualify-physical-lead':['qualify',true],'create-physical-lead':['createPhysicalLead',true],'inspect-physical-source':['inspect',false]};
+  const physicalRoutes={'list-physical-leads':['listLeads',false],'get-physical-lead':['getLead',false],'update-physical-lead-workflow':['updateWorkflow',true],'list-physical-lead-history':['listLeadHistory',false],'list-physical-follow-ups':['listFollowUps',false],'get-physical-lead-contact':['getLeadContact',false],'qualify-physical-lead':['qualify',true],'create-physical-lead':['createPhysicalLead',true],'inspect-physical-source':['inspect',false],'list-physical-inbox':['listInbox',false],'deliver-physical-source':['deliver',true]};
   if(Object.hasOwn(physicalRoutes,op)){
    if(!physicalSessionService)return reply(503,'PHYSICAL_SCOPE_UNAVAILABLE');
    const [method,mutation]=physicalRoutes[op];
