@@ -138,6 +138,27 @@ jobs:
             release-evidence/academy-full-learning-public/search-report.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
           if-no-files-found: ignore
+      - name: Compose full-learning family intake review (no deployment)
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund firebase@13.4.0
+          node scripts/build-academy-enquiry-browser-candidate.mjs
+          node --test tests/admissions-public-online-enquiry.test.mjs
+          node scripts/prepare-academy-full-family-intake-release.mjs
+          node --test tests/full-family-intake-readiness.test.mjs
+          node scripts/full-family-intake-readiness.mjs --prepare-provider-stage
+          node scripts/full-family-intake-readiness.mjs --verify-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-full-family-intake-review
+          path: release-evidence/academy-full-family-intake-release-review/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-full-provider-stage-review
+          path: release-evidence/academy-full-provider-stage/
+          if-no-files-found: error
+          retention-days: 7
       - name: Package full-learning public candidate
         if: success()
         run: tar -czf release-evidence/academy-full-learning-public.tar.gz -C release-evidence/academy-full-learning-public site firebase.unified-public.json manifest.json full-learning-hosting-verification.json search-report.json
