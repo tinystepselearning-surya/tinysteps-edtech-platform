@@ -28,7 +28,7 @@ const need=ok=>{if(!ok)throw Error('Founder workspace unavailable');};
 const instant=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
 const version=x=>Number.isSafeInteger(x)&&x>=1;
 const current=(x,now)=>instant(x)&&x<=now;
-const recordView=x=>({articleId:x.articleId,version:x.record.version,revision:x.record.revision,title:x.record.article.title,summary:x.record.article.summary,topic:x.record.article.topic,questionStandard:editorialQuestionStandard(x.record.article.slug),status:x.record.status,sections:structuredClone(x.record.article.sections),evidence:structuredClone(x.record.evidence),examScope:structuredClone(x.record.examScope),review:x.record.review?{date:x.record.review.date,note:x.record.review.note}:null});
+const recordView=x=>({articleId:x.articleId,version:x.record.version,revision:x.record.revision,title:x.record.article.title,summary:x.record.article.summary,topic:x.record.article.topic,questionStandard:editorialQuestionStandard(x.record.article.slug),status:x.record.status,sections:structuredClone(x.record.article.sections),evidence:structuredClone(x.record.evidence),examScope:structuredClone(x.record.examScope),review:x.record.review?{date:x.record.review.date,note:x.record.review.note}:null,consent:x.record.consent?{date:x.record.consent.date,version:x.record.consent.version,revision:x.record.consent.revision}:null});
 // Repository adapter: transaction(read/write callback), read(path), queue(scope, founderId, limit),
 // replace(path, record), create(path, record). The trusted server injects verified identity and time.
 export function createFounderQueueService(options){
@@ -103,6 +103,36 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
   const e=input.evidence;need(str(e.answer,8000)&&str(e.application,8000)&&str(e.limitations,8000)&&Array.isArray(e.sourceIds)&&e.sourceIds.length<=30&&e.sourceIds.every(x=>str(x,40))&&Array.isArray(e.questions)&&e.questions.length<=30&&e.questions.every(q=>exact(q,['q','a'])&&str(q.q,500)&&str(q.a,8000)));
   need(exact(input.examScope,['mode','year','factIds'])&&Array.isArray(input.examScope.factIds)&&input.examScope.factIds.length<=20&&input.examScope.factIds.every(x=>str(x,100)));
  }
+ // Immutable decision documents, not administrator assertions or the current projection alone.
+ async function verifyDecisionEvents(tx,g,x,{approval=false,release=false}={}){
+  const r=x.record,review=r.review,c=r.consent,a=r.approval,digest=r.review?.digest;
+  need(review&&version(review.version)&&typeof digest==='string'&&digest===hash(JSON.stringify(revisionPayload(r)))&&review.actorId!==x.assignedFounderId);
+  const checks=[{v:review.version,action:'submit',actor:review.actorId,role:'platform-admin',date:review.date,from:'draft',to:'reviewed',note:review.note}];
+  if(c){
+   need(c.mode==='founder-authenticated-delegation'&&c.founderId===x.assignedFounderId&&c.adminId===review.actorId&&c.revision===r.revision&&c.digest===digest&&c.version===review.version+1&&c.date>=review.date);
+   checks.push({v:c.version,action:'authorize-delegation',actor:c.founderId,role:'founder',date:c.date,from:'reviewed',to:'reviewed',consent:c});
+  }
+  if(approval){
+   need(a&&a.version===checks.at(-1).v+1&&a.digest===digest&&a.founderId===x.assignedFounderId&&a.date>=checks.at(-1).date);
+   const delegated=a.mode==='admin-on-behalf';
+   need(delegated?c&&a.actorId===c.adminId&&a.consentVersion===c.version&&a.founderConsentConfirmed===true:a.mode==='founder-direct'&&a.actorId===x.assignedFounderId);
+   checks.push({v:a.version,action:delegated?'approve-on-behalf':'approve',actor:a.actorId,role:delegated?'platform-admin':'founder',date:a.date,from:'reviewed',to:'approved',mode:a.mode,consentVersion:delegated?c.version:null});
+  }
+  if(release){
+   need(approval&&r.release?.digest===digest&&r.release.preparedAt>=a.date&&r.release.actorId!==x.assignedFounderId);
+   checks.push({v:a.version+1,action:'prepare-release',actor:r.release.actorId,role:'platform-admin',date:r.release.preparedAt,from:'approved',to:'release-ready'});
+  }
+  need(checks.at(-1).v===r.version);
+  const docs=await Promise.all(checks.map(e=>tx.read(collections.audit+'/'+hash(x.articleId+':'+e.v))));
+  for(let i=0;i<checks.length;i++){
+   const e=checks[i],stored=docs[i];
+   need(stored?.articleId===x.articleId&&same(stored,g)&&stored.version===e.v&&stored.snapshotVersion===e.v&&stored.articleRevision===r.revision&&stored.snapshotRevision===r.revision&&stored.revisionDigest===digest&&stored.snapshotDigest===digest&&stored.decision===e.action&&stored.actorPersonId===e.actor&&stored.role===e.role&&stored.from===e.from&&stored.to===e.to&&stored.founderId===x.assignedFounderId&&version(stored.grantRevision)&&instant(stored.occurredAt)&&stored.occurredAt.slice(0,10)===e.date&&(i===0||docs[i-1].occurredAt<=stored.occurredAt));
+   if(e.note!==undefined)need(stored.note===e.note);
+   if(e.consent)need(stored.consent&&Object.keys(stored.consent).length===Object.keys(e.consent).length&&Object.keys(e.consent).every(k=>stored.consent[k]===e.consent[k]));
+   if(e.mode)need(stored.approvalMode===e.mode&&stored.consentVersion===e.consentVersion);
+  }
+  need(docs.at(-1).stateDigest===recordDigest(r));
+ }
  async function persist(tx,g,x,next,now,{creating=false}={}){
   const previous=creating?0:x.record.version;
   const {current,events,recordDigest:stateDigest,snapshotDigest,content}=compactEditorialWrite(next,previous);
@@ -111,7 +141,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    await tx.create(revisionPath,{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,revision:current.revision,contentDigest:snapshotDigest,contentJson:content,createdAt:now});
   }
   for(const ev of events){
-   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotRevision:current.revision,snapshotDigest,stateDigest,snapshotVersion:current.version});
+   await tx.create(collections.audit+'/'+hash(x.articleId+':'+ev.version),{articleId:x.articleId,tenantId:g.tenantId,organisationId:g.organisationId,actorPersonId:g.personId,grantRevision:g.revision,role:g.role,decision:ev.action,from:ev.from,to:ev.to,consent:ev.consent??null,consentVersion:ev.consentVersion??null,occurredAt:now,articleRevision:ev.revision,version:ev.version,revisionDigest:ev.digest,note:ev.note??null,approvalMode:ev.approvalMode??null,founderId:x.assignedFounderId,snapshotRevision:current.revision,snapshotDigest,stateDigest,snapshotVersion:current.version});
   }
   const updated={...x,status:current.status,record:current,updatedAt:now};
   if(creating)await tx.create(collections.articles+'/'+x.articleId,updated);else await tx.replace(collections.articles+'/'+x.articleId,updated);
@@ -161,9 +191,10 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
      if(!authors.has(x.assignedFounderId))authors.set(x.assignedFounderId,await authorFor(tx,g,x.assignedFounderId,now,asOf));
      const a=authors.get(x.assignedFounderId);
      need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
+     await verifyDecisionEvents(tx,g,x,{approval:true,release:true});
      const ev=x.record.audit.at(-1);
-     const [stored,revision]=await Promise.all([tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version)),tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision))]);
-     need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.stateDigest===recordDigest(x.record)&&stored.snapshotRevision===x.record.revision&&stored.snapshotDigest===ev.digest);
+     const revision=await tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision));
+     need(ev?.action==='prepare-release'&&ev.digest===x.record.release.digest);
      need(revision?.articleId===x.articleId&&same(revision,g)&&revision.revision===x.record.revision&&revision.contentDigest===ev.digest&&revision.contentJson===JSON.stringify(revisionPayload(x.record)));
     }
     const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
@@ -242,6 +273,8 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
      const author=await authorFor(tx,g,x.assignedFounderId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
     }
+    if(action==='approve-on-behalf'&&x.status==='reviewed'&&x.record.consent)await verifyDecisionEvents(tx,g,x);
+    if(action==='prepare-release'&&x.status==='approved')await verifyDecisionEvents(tx,g,x,{approval:true});
     let command={action};
     if(action==='adopt-source-corrections'){
      command=selectedFoundationalUpdate(x.record,input);
@@ -260,7 +293,7 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    return run(token,async(tx,g)=>{
     const rows=await tx.queue({tenantId:g.tenantId,organisationId:g.organisationId,assignedFounderId:g.personId,status:'reviewed',limit:limit+1,...(after?{after}:{})});
     need(Array.isArray(rows)&&rows.length<=limit+1&&rows.every(x=>assigned(x,g))&&new Set(rows.map(x=>x.articleId)).size===rows.length);
-    return {role:'founder',capabilities:['review-assigned-blogs','approve-assigned-blogs','return-assigned-blogs'],items:rows.slice(0,limit).map(x=>({articleId:x.articleId,title:x.record.article.title,topic:x.record.article.topic,revision:x.record.revision,version:x.record.version,reviewedOn:x.record.review.date})),hasMore:rows.length>limit,nextCursor:rows.length>limit?rows[limit-1].articleId:null,productionAuthorized:false};
+    return {role:'founder',capabilities:['review-assigned-blogs','approve-assigned-blogs','authorize-delegation','return-assigned-blogs'],items:rows.slice(0,limit).map(x=>({articleId:x.articleId,title:x.record.article.title,topic:x.record.article.topic,revision:x.record.revision,version:x.record.version,reviewedOn:x.record.review.date})),hasMore:rows.length>limit,nextCursor:rows.length>limit?rows[limit-1].articleId:null,productionAuthorized:false};
    },true);
   },
   async detail(token,articleId){
@@ -268,18 +301,18 @@ function createScopedEditorialService({verifyToken,transaction,clock=()=>new Dat
    return run(token,async(tx,g)=>{const x=await tx.read(collections.articles+'/'+articleId);need(assigned(x,g)&&x.articleId===articleId);return recordView(x);},true);
   },
   async decide(token,input){
-   const action=input?.decision==='approve'?'approve':input?.decision==='return'?'founder-request-changes':null;
-   const keys=['articleId','expectedVersion','decision',...(action==='approve'?['confirmAttribution']:['note'])];
-   need(action&&exact(input,keys)&&uuid(input.articleId)&&version(input.expectedVersion)&&(action==='approve'?input.confirmAttribution===true:typeof input.note==='string'&&input.note.trim().length>0&&input.note.length<=1000));
+   const action=input?.decision==='approve'?'approve':input?.decision==='return'?'founder-request-changes':input?.decision==='delegate'?'authorize-delegation':null;
+   const keys=['articleId','expectedVersion','decision',...(['approve','authorize-delegation'].includes(action)?['confirmAttribution']:['note'])];
+   need(action&&exact(input,keys)&&uuid(input.articleId)&&version(input.expectedVersion)&&(['approve','authorize-delegation'].includes(action)?input.confirmAttribution===true:typeof input.note==='string'&&input.note.trim().length>0&&input.note.length<=1000));
    return run(token,async(tx,g,now,asOf)=>{
     const path=collections.articles+'/'+input.articleId,x=await tx.read(path);
     need(assigned(x,g)&&x.articleId===input.articleId);
     if(x.record.version!==input.expectedVersion)throw new EditorialVersionConflict();
-    if(action==='approve'){
+    if(['approve','authorize-delegation'].includes(action)){
      const author=await authorFor(tx,g,g.personId,now,asOf);
      need(Object.keys(author).every(k=>author[k]===x.record.author[k]));
     }
-    const command=action==='approve'?{action,confirmAttribution:true}:{action,note:input.note.trim()};
+    const command=['approve','authorize-delegation'].includes(action)?{action,confirmAttribution:true}:{action,note:input.note.trim()};
     const next=transition(x.record,command,{id:g.personId,role:'founder'},{expectedVersion:input.expectedVersion,asOf});
     return persist(tx,g,x,next,now);
    },false);

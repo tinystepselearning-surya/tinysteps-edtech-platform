@@ -77,6 +77,10 @@ try{
   await post(page.getByRole('button',{name:'Prepare local candidate · admin'}));await state('release-ready');
   assert.ok(await page.getByRole('heading',{name:'Local metadata candidate'}).isVisible());
   const edit=page.locator('form').filter({has:page.getByRole('button',{name:'Save revision · admin'})});await edit.locator('input[name=title]').fill('Revised fixture title');await post(edit.getByRole('button'));await state('draft');
+  const reReview=page.locator('form').filter({has:page.getByRole('button',{name:'Submit for founder approval'})});await reReview.locator('input[type=checkbox]').check();await post(reReview.getByRole('button'));await state('reviewed');
+  await page.getByRole('link',{name:'Open founder approval queue'}).click();
+  const delegation=page.locator('form').filter({has:page.getByRole('button',{name:'Authorize delegation · founder'})});await delegation.locator('input[type=checkbox]').check();await post(delegation.getByRole('button'));
+  await page.goto(studioOrigin+'/');await state('reviewed');
   const proxy=page.locator('form').filter({has:page.getByRole('button',{name:'Approve on behalf of founder'})});await proxy.locator('input[type=checkbox]').check();await post(proxy.getByRole('button'));await state('approved');
   await page.getByText('Approval: Recorded by admin on behalf of founder',{exact:true}).waitFor({state:'visible'});
   await post(page.getByRole('button',{name:'Prepare local candidate · admin'}));await state('release-ready');

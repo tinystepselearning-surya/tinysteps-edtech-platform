@@ -25,7 +25,7 @@ function page(id,error='',view='team'){
   if(r.status==='draft'&&r.author)controls+=form(id,r,'submit','<label><input type="checkbox" name="confirm" value="yes" required> I reviewed this blog and its evidence</label>','Submit for founder approval');
  }
  if(r.status==='reviewed')controls+='<p>Awaiting founder decision.</p><p><a href="/?view=founder&amp;id='+esc(id)+'">Open founder approval queue</a></p>';
- if(['draft','reviewed'].includes(r.status)&&r.author)controls+=form(id,r,'approve-on-behalf',confirm('I reviewed this exact version with the founder and have their approval to publish it')+'<label>Optional note<textarea name="note" maxlength="1000"></textarea></label>','Approve on behalf of founder');
+ if(r.status==='reviewed'&&r.consent&&r.author)controls+=form(id,r,'approve-on-behalf',confirm('I reviewed this exact version with the founder and have their approval to publish it')+'<label>Optional note<textarea name="note" maxlength="1000"></textarea></label>','Approve on behalf of founder');
  if(r.status!=='deleted')controls+=form(id,r,'delete',confirm('Delete this blog from the active list'),'Delete blog');
  if(r.status==='approved')controls+=form(id,r,'prepare-release','','Prepare local candidate · admin');
  let candidate='';
@@ -41,7 +41,7 @@ function founderPage(id,error=''){
  let detail='';
  if(selected){
   const a=selected.article,e=selected.evidence;
-  detail='<section class="dal-card"><h2>'+esc(a.title)+'</h2><p>Revision '+selected.revision+' · Admin review complete</p><p>'+esc(a.summary)+'</p><h3>Direct answer</h3><p>'+esc(e.answer)+'</p>'+a.sections.map(([h,t])=>'<h3>'+esc(h)+'</h3><p>'+esc(t)+'</p>').join('')+'<h3>Research references</h3><ul>'+e.sourceIds.map(id=>'<li>'+esc(sources[id].title)+'</li>').join('')+'</ul><h3>Evidence limitations</h3><p>'+esc(e.limitations)+'</p><h3>Admin review notes</h3><p>'+esc(selected.review.note)+'</p>'+form(a.slug,selected,'approve',confirm('I approve this exact revision and its attribution to me'),'Approve article · founder')+form(a.slug,selected,'founder-request-changes',note,'Return to team · founder')+'</section>';
+  detail='<section class="dal-card"><h2>'+esc(a.title)+'</h2><p>Revision '+selected.revision+' · Admin review complete</p><p>'+esc(a.summary)+'</p><h3>Direct answer</h3><p>'+esc(e.answer)+'</p>'+a.sections.map(([h,t])=>'<h3>'+esc(h)+'</h3><p>'+esc(t)+'</p>').join('')+'<h3>Research references</h3><ul>'+e.sourceIds.map(id=>'<li>'+esc(sources[id].title)+'</li>').join('')+'</ul><h3>Evidence limitations</h3><p>'+esc(e.limitations)+'</p><h3>Admin review notes</h3><p>'+esc(selected.review.note)+'</p>'+form(a.slug,selected,'approve',confirm('I approve this exact revision and its attribution to me'),'Approve article · founder')+(selected.consent?'':form(a.slug,selected,'authorize-delegation',confirm('Authorize the reviewing administrator to approve this exact revision'),'Authorize delegation · founder'))+form(a.slug,selected,'founder-request-changes',note,'Return to team · founder')+'</section>';
  }
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Founder approval queue · local rehearsal</title><link rel="stylesheet" href="/studio.css"></head><body><header><div class="dal-shell"><strong>Sri Raama · Founder workspace</strong></div></header><main class="dal-shell"><p class="dal-notice">LOCAL REHEARSAL ONLY · synthetic founder · no authentication or live publication</p><h1>Blog approval queue</h1><p><a href="/">Return to admin rehearsal</a></p>'+(error?'<p role="alert">'+esc(error)+'</p>':'')+'<div class="dal-grid"><section class="dal-card"><h2>Awaiting my approval ('+pending.length+')</h2>'+list(pending)+'</section><section class="dal-card"><h2>Approved ('+approved.length+')</h2>'+list(approved)+'</section><section class="dal-card"><h2>Returned to team ('+returned.length+')</h2>'+list(returned)+'</section></div>'+detail+'<p>Founder approval records consent to this revision. The platform admin prepares release; this workspace cannot publish a live article.</p></main></body></html>';
 }
@@ -49,7 +49,7 @@ function founderPage(id,error=''){
 const studioCss=previewCss+'\nform{margin:1rem 0;padding:1rem;border:1px solid #ded9cf;border-radius:6px}label{display:block;margin:.5rem 0}textarea,input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:.45rem;border:1px solid #8794a0}button{font:inherit;background:#142b46;color:white;border:0;padding:.6rem 1rem;border-radius:4px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}fieldset{border:1px solid #ded9cf}';
 const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const reply=(res,status,type,body)=>{res.writeHead(status,{...headers,'Content-Type':type});res.end(body);};
-const actions={create:'platform-admin',delete:'platform-admin','approve-on-behalf':'platform-admin',edit:'platform-admin','assign-author':'platform-admin',submit:'platform-admin',approve:'founder','founder-request-changes':'founder','prepare-release':'platform-admin',reopen:'platform-admin'};
+const actions={create:'platform-admin',delete:'platform-admin','approve-on-behalf':'platform-admin',edit:'platform-admin','assign-author':'platform-admin',submit:'platform-admin',approve:'founder','authorize-delegation':'founder','founder-request-changes':'founder','prepare-release':'platform-admin',reopen:'platform-admin'};
 const server=createServer(async(req,res)=>{
  if(req.headers.host!==host+':'+port)return reply(res,403,'text/plain','Invalid host');
  let url;try{url=new URL(req.url,origin);}catch{return reply(res,400,'text/plain','Invalid request URL');}
@@ -64,7 +64,7 @@ const server=createServer(async(req,res)=>{
   for await(const chunk of req){length+=chunk.length;if(length>65536){reply(res,413,'text/plain','Request too large');return;}chunks.push(chunk);}
   const f=new URLSearchParams(Buffer.concat(chunks).toString('utf8')),csrf=f.get('csrf')||'';
   if(!/^[0-9a-f]{64}$/.test(csrf)||!timingSafeEqual(Buffer.from(csrf),Buffer.from(token)))return reply(res,403,'text/plain','Invalid token');
-  id=f.get('id');const r=records.get(id),action=f.get('action');view=['approve','founder-request-changes'].includes(action)?'founder':'team';
+  id=f.get('id');const r=records.get(id),action=f.get('action');view=['approve','authorize-delegation','founder-request-changes'].includes(action)?'founder':'team';
   if(action==='create'){
    const title=f.get('title')||'',slug=(f.get('slug')||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')).slice(0,100);if(records.has(slug))throw Error('This URL slug already exists');
    const next=createAdminDraft({title,slug,topic:f.get('topic')},actors['platform-admin'],{asOf:today()});records.set(slug,next);res.writeHead(303,{...headers,Location:'/?id='+encodeURIComponent(slug)});res.end();return;

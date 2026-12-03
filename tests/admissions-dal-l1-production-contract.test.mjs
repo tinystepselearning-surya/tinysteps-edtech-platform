@@ -65,6 +65,8 @@ test('production-shaped contract uses same workflow, explicit scoped grants and 
  assert.equal(report.articleCount,1);assert.equal(report.productionAuthorized,false);assert.equal(report.articles[0].articleId,ready.articleId);
  assert.ok(f.state.has(C.articles+'/'+ready.articleId));assert.ok(f.seen.every(p=>!Object.values(reviewCollections).some(c=>p.startsWith(c+'/'))&&!p.startsWith('admissionsAdministrationGrants/')));
  assert.ok([...f.state.keys()].some(p=>p.startsWith(C.revisions+'/')));
+ const [auditPath,audit]=[...f.state].find(([p,v])=>p.startsWith(C.audit+'/')&&v.articleId===ready.articleId&&v.decision==='approve');
+ f.state.delete(auditPath);await assert.rejects(s.publicationReview(ac));f.state.set(auditPath,audit);assert.equal((await s.publicationReview(ac)).articleCount,1);
 });
 test('current scope/partnership required on every transaction; invalid audience, revoked grant and changed scope rejected',async()=>{
  const f=fixture(),s=f.service,token=f.tokens.get(f.admin.uid),marker=f.state.get(proposedScopePath),partner=f.state.get('schoolPartnerships/'+partnershipId);

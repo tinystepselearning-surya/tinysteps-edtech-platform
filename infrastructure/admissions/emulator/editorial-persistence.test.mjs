@@ -76,9 +76,19 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   assert.deepEqual((await service.adminDetail(admin.token,created.articleId)).evidence.resources,selectedResources,'Legacy edit must not erase selected resources');
   await assert.rejects(command(revised,{action:'prepare-release'}));
   await assert.rejects(command(revised,{action:'approve-on-behalf',confirmFounderConsent:false,confirmEvidence:true,note:''}));
-  const proxy=await command(revised,{action:'approve-on-behalf',confirmFounderConsent:true,confirmEvidence:true,note:'Synthetic in-person approval'});
+  await assert.rejects(command(revised,{action:'approve-on-behalf',confirmFounderConsent:true,confirmEvidence:true,note:'Unverified consent'}));
+  const proxySubmit=await command(revised,{action:'submit',confirmEvidence:true});
+  await assert.rejects(command(proxySubmit,{action:'approve-on-behalf',confirmFounderConsent:true,confirmEvidence:true,note:'Unverified consent'}));
+  await assert.rejects(service.decide(peer.token,{articleId:created.articleId,expectedVersion:proxySubmit.version,decision:'delegate',confirmAttribution:true}));
+  const delegated=await service.decide(founder.token,{articleId:created.articleId,expectedVersion:proxySubmit.version,decision:'delegate',confirmAttribution:true});
+  const proxy=await command(delegated,{action:'approve-on-behalf',confirmFounderConsent:true,confirmEvidence:true,note:'Authenticated founder delegation'});
   const approval=(await service.adminDetail(admin.token,created.articleId)).approval;assert.equal(approval.mode,'admin-on-behalf');assert.equal(approval.actorId,admin.personId);assert.equal(approval.founderId,founder.personId);
   const proxyReady=await command(proxy,{action:'prepare-release'});
+  assert.equal((await service.publicationReview(admin.token)).articleCount,1);
+  const decisions=await db.collection(collections.audit).where('articleId','==',created.articleId).get(),proof=decisions.docs.find(x=>x.data().decision==='authorize-delegation');
+  assert.ok(proof);const evidenceProof=proof.data();
+  await proof.ref.update({actorPersonId:peer.personId});await assert.rejects(service.publicationReview(admin.token));await proof.ref.set(evidenceProof);
+  assert.equal((await service.publicationReview(admin.token)).articleCount,1);
   const deleted=await command(proxyReady,{action:'delete',confirmDelete:true});assert.equal(deleted.status,'deleted');
   assert.equal((await service.adminList(admin.token,{status:'release-ready'})).items.length,0);assert.equal((await service.list(founder.token)).items.length,0);
   await assert.rejects(command(deleted,edit));await assert.rejects(service.adminCreate(admin.token,fields));
@@ -135,7 +145,7 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   const readyDraft=await command(approvedDraft,{action:'prepare-release'});const review=await service.publicationReview(admin.token);assert.equal(review.articleCount,1);assert.equal(review.routeCount,4);assert.equal(review.productionAuthorized,false);assert.equal(review.resourceAcceptance.status,'ACADEMY_CANDIDATE_EVIDENCE_PENDING');assert.equal(review.articles[0].articleId,chosen.articleId);assert.equal(review.capacity.distinctValidatedAuthors,1);assert.equal(review.capacity.writeDocuments,0);assert.ok(review.capacity.readBytes<review.capacity.limits.readBytes);
   // Second article assigned to the same founder: revalidate within the same transaction only once.
   const secondFoundation=all.items[1];const secondReviewed=await command(secondFoundation,{action:'submit',confirmEvidence:true});const secondApproved=await service.decide(founder.token,{articleId:secondFoundation.articleId,expectedVersion:secondReviewed.version,decision:'approve',confirmAttribution:true});const secondReady=await command(secondApproved,{action:'prepare-release'});
-  const two=await service.publicationReview(admin.token);assert.equal(two.articleCount,2);assert.equal(two.capacity.distinctValidatedAuthors,1);assert.equal(two.capacity.readDocuments-review.capacity.readDocuments,3);
+  const two=await service.publicationReview(admin.token);assert.equal(two.articleCount,2);assert.equal(two.capacity.distinctValidatedAuthors,1);assert.equal(two.capacity.readDocuments-review.capacity.readDocuments,5);
   await command(secondReady,{action:'delete',confirmDelete:true});
   await assert.rejects(service.publicationReview(founder.token));const readership=await service.readershipRehearsal(admin.token);assert.equal(readership.classification,'SYNTHETIC_REHEARSAL_ONLY');assert.equal(readership.rows.length,1);assert.equal(readership.rows[0].events.referenceOpenEvents,150);assert.equal(readership.rows[0].events.guidanceClickEvents,null);await assert.rejects(service.readershipRehearsal(founder.token));const approvedDiff=await service.adminSourceComparison(admin.token,{articleId:chosen.articleId,expectedVersion:readyDraft.version});
   const resetApproval=await command(readyDraft,{action:'adopt-source-corrections',comparisonDigest:approvedDiff.comparisonDigest,changeIds:['article:summary'],confirmReplacement:true});

@@ -9,7 +9,7 @@ const asOf='2026-12-03',admin={id:'admin',role:'platform-admin'},founder={id:'fo
 const go=(r,action,extra={},actor=admin)=>transition(r,{action,...extra},actor,{expectedVersion:r.version,asOf});
 const start=(article=d,evidence=e)=>go(createEditorialRecord(article,evidence),'assign-author',{author});
 const submit=r=>go(r,'submit',{confirmEvidence:true,note:'Reviewed'});
-const proxy=r=>go(r,'approve-on-behalf',{confirmEvidence:true,confirmFounderConsent:true,note:'Fixture'});
+const proxy=r=>go(go(submit(r),'authorize-delegation',{confirmAttribution:true},founder),'approve-on-behalf',{confirmEvidence:true,confirmFounderConsent:true,note:'Fixture'});
 test('foundational standards derive from trusted slug, not client claims; draft saves remain flexible',()=>{
  for(const d of drafts)assert.equal(editorialQuestionStandard(d.slug).required,10);
  assert.equal(editorialQuestionStandard('new-blog').required,null);

@@ -59,8 +59,11 @@ test('admin can record consent after personal review without impersonating found
  const r=go(start(),'assign-author','platform-admin',{author});
  assert.throws(()=>go(r,'approve-on-behalf','platform-admin',{confirmEvidence:true}),/Explicit founder consent/);
  assert.throws(()=>go(r,'approve-on-behalf','founder',{confirmEvidence:true,confirmFounderConsent:true}),/Role/);
- for(const draft of [r,reviewed(start())]){
-  const a=go(draft,'approve-on-behalf','platform-admin',{confirmEvidence:true,confirmFounderConsent:true,note:'In-person review'});
+ for(const draft of [reviewed(start())]){
+  assert.throws(()=>go(draft,'approve-on-behalf','platform-admin',{confirmEvidence:true,confirmFounderConsent:true}),/Explicit founder consent/);
+  const delegated=go(draft,'authorize-delegation','founder',{confirmAttribution:true});
+  assert.equal(delegated.consent.adminId,'admin');assert.equal(delegated.consent.version,delegated.version);
+  const a=go(delegated,'approve-on-behalf','platform-admin',{confirmEvidence:true,confirmFounderConsent:true,note:'Authenticated delegation'});
   assert.equal(a.status,'approved');assert.equal(a.approval.actorId,'admin');assert.equal(a.approval.founderId,author.id);assert.equal(a.approval.mode,'admin-on-behalf');assert.equal(a.audit.at(-1).approvalMode,'admin-on-behalf');
   const released=go(a,'prepare-release','platform-admin');assert.equal(releaseCandidate(released,date).mode,'LOCAL_CANDIDATE_ONLY');
   const changed=go(a,'edit','platform-admin',{patch:{title:'Changed after approval'}});assert.equal(changed.status,'draft');assert.equal(changed.approval,null);assert.throws(()=>go(changed,'prepare-release','platform-admin'),/Founder-approved revision/);

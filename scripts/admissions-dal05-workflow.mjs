@@ -42,15 +42,19 @@ function authorValid(r,asOf){
 }
 export function createEditorialRecord(article,evidence,{examScope={mode:'evergreen',year:null,factIds:[]}}={}){
  requireThat(article&&article.status==='draft'&&article.authorId===null&&article.approvedAt===null,'Only unattributed drafts may enter the rehearsal');
- return clone({article,evidence,examScope,author:null,status:'draft',version:1,revision:1,review:null,approval:null,release:null,audit:[]});
+ return clone({article,evidence,examScope,author:null,status:'draft',version:1,revision:1,review:null,consent:null,approval:null,release:null,audit:[]});
 }
 export function createAdminDraft({title,slug:id,topic},actor,{asOf}={}){
  role(actor,'platform-admin');requireThat(validDate(asOf)&&text(title)&&title.length<=180&&slug(id)&&id.length<=100&&categories.includes(topic),'Invalid draft details');
  const r=createEditorialRecord({slug:id,topic,title:title.trim(),summary:'',sections:[],status:'draft',authorId:null,approvedAt:null},{answer:'',application:'',limitations:'',sourceIds:[],questions:[]});
  r.audit.push({version:1,revision:1,action:'create',from:null,to:'draft',actorId:actor.id,role:actor.role,date:asOf,note:null,digest:digest(r)});return r;
 }
+function validConsent(r){
+ const c=r.consent;
+ return c&&c.mode==='founder-authenticated-delegation'&&c.founderId===r.author?.id&&c.adminId===r.review?.actorId&&c.adminId!==c.founderId&&c.revision===r.revision&&c.digest===digest(r)&&validDate(c.date)&&r.review.date<=c.date&&Number.isSafeInteger(c.version)&&c.version===r.review.version+1;
+}
 function validApproval(r){
- const a=r.approval;return a&&a.digest===digest(r)&&a.founderId===r.author?.id&&((a.mode==='founder-direct'&&a.actorId===a.founderId)||(a.mode==='admin-on-behalf'&&text(a.actorId)&&a.actorId!==a.founderId&&a.founderConsentConfirmed===true));
+ const a=r.approval;return a&&a.digest===digest(r)&&a.founderId===r.author?.id&&((a.mode==='founder-direct'&&a.actorId===a.founderId)||(a.mode==='admin-on-behalf'&&text(a.actorId)&&a.actorId!==a.founderId&&a.founderConsentConfirmed===true&&validConsent(r)&&a.actorId===r.consent.adminId&&a.consentVersion===r.consent.version));
 }
 export function transition(record,command,actor,{expectedVersion,asOf}={}){
  requireThat(validDate(asOf),'Invalid workflow date');
@@ -71,28 +75,31 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   }
   if(command.examScope!==undefined)r.examScope=clone(command.examScope);
   if(action==='save-draft')validateDraftContent(r);else validateContent(r,asOf);
-  r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
+  r.revision++;r.review=null;r.consent=null;r.approval=null;r.release=null;r.status='draft';
  }else if(action==='assign-author'){
   role(actor,'platform-admin');requireThat(['draft','changes-requested'].includes(r.status),'Author assignment requires draft');
-  r.author=clone(command.author);requireThat(authorValid(r,asOf),'Author approval required');r.revision++;r.review=null;r.approval=null;r.release=null;r.status='draft';
+  r.author=clone(command.author);requireThat(authorValid(r,asOf),'Author approval required');r.revision++;r.review=null;r.consent=null;r.approval=null;r.release=null;r.status='draft';
  }else if(action==='submit'){
   role(actor,'platform-admin');requireThat(r.status==='draft','Only draft may be submitted');
   validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');
   requireThat(actor.id!==r.author.id,'Author cannot review own work');
   requireThat(text(command.note)&&command.note.length<=1000&&command.confirmEvidence===true,'Explicit admin evidence review required');
-  r.review={actorId:actor.id,date:asOf,digest:digest(r),note:command.note};r.status='reviewed';
+  r.review={actorId:actor.id,date:asOf,digest:digest(r),note:command.note,version:r.version+1};r.consent=null;r.status='reviewed';
+ }else if(action==='authorize-delegation'){
+  role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&command.confirmAttribution===true&&!r.consent&&Number.isSafeInteger(r.review.version)&&r.review.version===r.version,'Assigned founder authorization of reviewed revision required');
+  requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);
+  r.consent={mode:'founder-authenticated-delegation',founderId:actor.id,adminId:r.review.actorId,revision:r.revision,digest:digest(r),date:asOf,version:r.version+1};
  }else if(action==='approve'){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&command.confirmAttribution===true,'Assigned founder approval of reviewed revision required');
-  requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);r.approval={actorId:actor.id,founderId:r.author.id,mode:'founder-direct',date:asOf,digest:digest(r)};r.status='approved';
+  requireThat(authorValid(r,asOf),'Author approval required');validateContent(r,asOf);r.approval={actorId:actor.id,founderId:r.author.id,mode:'founder-direct',date:asOf,digest:digest(r),version:r.version+1};r.status='approved';
  }else if(action==='approve-on-behalf'){
   role(actor,'platform-admin');requireThat(['draft','reviewed'].includes(r.status)&&authorValid(r,asOf)&&actor.id!==r.author.id&&command.confirmFounderConsent===true&&command.confirmEvidence===true,'Explicit founder consent and admin review required');
   requireThat(command.note===undefined||typeof command.note==='string'&&command.note.length<=1000,'Invalid approval note');validateContent(r,asOf);
-  if(r.status==='reviewed')requireThat(r.review?.digest===digest(r),'Reviewed revision changed');
-  else r.review={actorId:actor.id,date:asOf,digest:digest(r),note:'Admin reviewed content and evidence'};
-  r.approval={actorId:actor.id,founderId:r.author.id,mode:'admin-on-behalf',founderConsentConfirmed:true,date:asOf,digest:digest(r)};r.status='approved';
+  requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&validConsent(r)&&r.consent.adminId===actor.id&&r.consent.version===r.version,'Explicit founder consent for this reviewed revision and reviewing administrator required');
+  r.approval={actorId:actor.id,founderId:r.author.id,mode:'admin-on-behalf',founderConsentConfirmed:true,consentVersion:r.consent.version,date:asOf,digest:digest(r),version:r.version+1};r.status='approved';
  }else if(action==='founder-request-changes'){
   role(actor,'founder');requireThat(r.status==='reviewed'&&r.review?.digest===digest(r)&&actor.id===r.author?.id&&actor.id!==r.review.actorId&&text(command.note)&&command.note.length<=1000,'Assigned founder feedback required');
-  r.review=null;r.approval=null;r.release=null;r.status='changes-requested';
+  r.review=null;r.consent=null;r.approval=null;r.release=null;r.status='changes-requested';
  }else if(action==='prepare-release'){
   role(actor,'platform-admin');requireThat(r.status==='approved'&&validApproval(r)&&r.review?.digest===digest(r)&&actor.id!==r.author.id,'Founder-approved revision required for release');
   validateContent(r,asOf);requireThat(authorValid(r,asOf),'Author approval required');
@@ -101,12 +108,12 @@ export function transition(record,command,actor,{expectedVersion,asOf}={}){
   r.release={mode:'LOCAL_CANDIDATE_ONLY',preparedAt:asOf,digest:digest(r),actorId:actor.id,metadata};r.status='release-ready';
  }else if(action==='delete'){
   role(actor,'platform-admin');requireThat(r.status!=='deleted'&&command.confirmDelete===true,'Confirm deletion');
-  r.status='deleted';r.review=null;r.approval=null;r.release=null;r.revision++;
+  r.status='deleted';r.review=null;r.consent=null;r.approval=null;r.release=null;r.revision++;
  }else if(action==='reopen'){
   role(actor,'platform-admin');requireThat(['reviewed','approved','release-ready'].includes(r.status)&&text(command.note),'Reopen note required');
-  r.status='draft';r.review=null;r.approval=null;r.release=null;r.revision++;
+  r.status='draft';r.review=null;r.consent=null;r.approval=null;r.release=null;r.revision++;
  }else throw Error('Unknown action');
- r.version++;r.audit.push({version:r.version,revision:r.revision,action,from,to:r.status,actorId:actor.id,role:actor.role,date:asOf,note:text(command.note)?command.note:null,digest:digest(r),...(action==='approve'||action==='approve-on-behalf'?{approvalMode:r.approval.mode,founderId:r.approval.founderId}: {})});
+ r.version++;r.audit.push({version:r.version,revision:r.revision,action,from,to:r.status,actorId:actor.id,role:actor.role,date:asOf,note:text(command.note)?command.note:null,digest:digest(r),...(action==='authorize-delegation'?{consent:clone(r.consent)}:{}),...(action==='approve'||action==='approve-on-behalf'?{approvalMode:r.approval.mode,founderId:r.approval.founderId,...(action==='approve-on-behalf'?{consentVersion:r.consent.version}:{})}: {})});
  return r;
 }
 export function releaseCandidate(record,asOf){

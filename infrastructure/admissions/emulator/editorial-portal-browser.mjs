@@ -73,6 +73,11 @@ export async function verifyEditorialBrowser({service,admin,founder,d,e}){
   await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
   await a.locator('#editPanel > summary').click();await a.locator('#title').fill('Browser revised article');await a.locator('#resourceSelections .resourceReason').fill('Revised reason requires fresh founder approval.');await a.locator('#save').click();await wait(a,'articleMeta','Draft');
   assert.equal(await a.locator('#approvalLabel').textContent(),'');
+  assert.equal(await a.locator('#proxy').isVisible(),false);
+  await a.locator('#submit').click();await wait(a,'articleMeta','Awaiting approval');
+  await f.locator('#refresh').click();await wait(f,'list','Browser revised article');await f.locator('#list').getByRole('button',{name:/Browser revised article/}).click();await wait(f,'articleTitle','Browser revised article');
+  await f.locator('#delegate').click();await wait(f,'status','Delegated consent recorded.');
+  await a.locator('#refresh').click();await wait(a,'list','Browser revised article');await a.locator('#list').getByRole('button',{name:/Browser revised article/}).click();await wait(a,'articleMeta','Awaiting approval');
   await a.locator('#proxy').click();await wait(a,'approvalLabel','Approved on behalf of founder');await a.locator('#prepare').click();await wait(a,'articleMeta','Ready for release');
   await a.locator('#delete').click();await wait(a,'status','Blog deleted from active list.');assert.equal(await a.locator('#detail').isVisible(),false);
   report.steps.push('Approved revision edit resets approval; delegated approval, release preparation and delete');
