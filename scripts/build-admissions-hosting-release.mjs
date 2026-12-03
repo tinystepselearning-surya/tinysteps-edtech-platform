@@ -71,7 +71,9 @@ const sitemap=read('release-evidence/admissions-multibrand/production-sitemap-ca
 const expected=audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate);
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);assert.equal(new Set(expected).size,23);
 // Only previously public historical aggregates are added after reviewed preview checks.
-aggregateRelease(); // retain the named-record publication guard; do not export data
+// Validate the internal aggregate projection only; never write it into Hosting.
+const academicData=aggregateRelease();
+assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 const academicChanged=[],galleryChanged=[],institutionalCopyRows=[],contactRoutes=[];
 const demoCatalogue=new Map(demoPages.map(p=>[p.path,p]));
 assert.ok(galleryRoutes.every(path=>audit.routes.some(r=>r.path===path&&!r.hold)));
@@ -130,7 +132,6 @@ const academicHtml=readFileSync(resolve(out,migrateFile(primary.slice(1)+'index.
 assert.ok(!academicHtml.includes('academic-results.v1.json'),'Retired public dataset reference');
 const academicGraph=JSON.parse(academicHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 assert.equal(academicGraph.filter(x=>x['@type']==='Dataset').length,0);
-assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 const legacyPublicRoutes=audit.routes.map(r=>({path:migrateUrl(r.path),indexable:eligibleForHosting(r),hold:eligibleForHosting(r)?null:r.hold}));
 const discovery=publishDiscovery(out,legacyPublicRoutes,migrateUrl(expandCampusSitemap(sitemap)));
 const homepageFiles=publishPublicHomepage(root,out);
