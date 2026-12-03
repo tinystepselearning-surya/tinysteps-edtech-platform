@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {validatePersistedCrmSource} from '../infrastructure/admissions/public-enquiry/functions/crm-source.mjs';
 import {createSyntheticIntakeQueue,validateReviewEnquiry,noticeVersion,enableLiveEnquiry,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 const request=(ticket,extra={})=>({version:1,requestId:randomUUID(),fixtureTicket:ticket,landingPath:'/sri-rama/apply/',campus:null,programme:'mpc',intent:'counselling',adultAttested:true,noticeVersion,callbackRequested:true,marketingOptIn:false,...extra});
 const fresh=()=>({familyReference:randomUUID(),prospectReference:randomUUID()});
@@ -60,8 +62,24 @@ test('CF08 scoped online queue, conflict-safe exact replay and held mappings',as
  }finally{q.clear();p.clear();}
 });
 
+test('persisted CRM source boundary validates actual v3 accepted record and emits no contact data',async()=>{
+ const now=Date.UTC(2026,11,3,0),rateSecret=randomUUID()+randomUUID(),id=randomUUID(),receipt=randomUUID();
+ let record;
+ const submit=createEnquiryService({enabled:true,retentionDays:30,rateSecret,now:()=>now,receiptId:()=>receipt,store:{async accept(x){record={...x.record,fingerprint:x.fingerprint};return {receipt};}}});
+ await submit({version:3,requestId:id,landingPath:'/jee/',programme:'neet-ug',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},{verified:true,appId:'test-app',rateSubject:'test-subject'});
+ const check=(r=record,extra={})=>validatePersistedCrmSource({id,record:r,rateSecret,asOf:now,...extra});
+ const result=check();
+ assert.deepEqual(result,{requestId:id,receipt,programme:'neet-ug',level:'class-12',landingPath:'/jee/',receivedAt:new Date(now).toISOString(),expiresAt:new Date(now+30*86400000).toISOString(),callbackRequested:true,contactVerified:false,marketingAuthorized:false});
+ assert.ok(Object.isFrozen(result));
+ for(const forbidden of ['adultName','studentName','mobile','fingerprint','consent','scope'])assert.equal(Object.hasOwn(result,forbidden),false);
+ for(const patch of [{studentName:'Changed Learner'},{programme:'jee-main'},{mobile:'+919999999997'},{version:2},{state:'delivered'},{marketingAuthorized:true},{contactVerified:true},{source:'other'},{channel:'physical'},{fingerprint:'0'.repeat(64)},{receipt:'invalid'},{consent:{...record.consent,callbackRequested:false}},{scope:{...record.scope,canonicalOrganisationId:randomUUID()}},{receivedAt:new Date(now+1)}])assert.throws(()=>check({...record,...patch}));
+ assert.throws(()=>check(record,{id:randomUUID()}));
+ assert.throws(()=>check(record,{rateSecret:randomUUID()+randomUUID()}));
+ assert.throws(()=>check(record,{asOf:now+30*86400000}));
+ assert.throws(()=>check(null));
+});
+
 import {planFamilyInboxPage} from './admissions-family-inbox-review.mjs';
-import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 test('family inbox preserves exact programme and holds canonical delivery; no contact data or false authority',async()=>{
  const now=Date.parse('2027-02-01T12:00:00Z'),rows=[],scope={mode:'AUTHORIZED_SYNTHETIC_REVIEW',channel:'online',organisationId:randomUUID()};
  const submit=createEnquiryService({enabled:true,store:{accept:async({record})=>{rows.push(record);return {receipt:record.receipt};}},retentionDays:30,rateSecret:'synthetic-review-rate-secret-32-characters',now:()=>now-1000});

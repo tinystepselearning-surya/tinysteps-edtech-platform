@@ -1,7 +1,7 @@
 {
   "mode": "EMULATOR_ONLY",
-  "adminRef": "0aa806ba4ffd28df95cb23853d41e49ac6a3e34f",
-  "adminBranch": "dev/edx-admissions-p08-acceptance",
+  "adminRef": "5f141d386d53a00cff892dc6b90177a748e6e3df",
+  "adminBranch": "dev/admissions-crm-production-foundation",
   "observedP08B": "e62a1e137f1da5a5b1cae9e0a65164307148b653",
   "commonBase": "e633869cd7dd217980135127c8155c55a47b508c",
   "project": "demo-tiny-steps-admissions",
@@ -14,5 +14,5 @@
     "/surya/crm/"
   ],
   "productionAuthorized": false,
-  "previousAdminRef": "0daebcd105af4bc041de5846516460b2d85e7d31"
+  "previousAdminRef": "63e75878ab5511b32117d691460a468ece516bda"
 }
