@@ -1,8 +1,11 @@
 // Express-compatible HTTPS adapter. Verify App Check before processing contacts.
-import {academyOrigin,EnquiryError} from './contract.mjs';
+import {academyOrigin,campusOrigin,EnquiryError} from './contract.mjs';
 const maxBytes=4096;
 export const canonicalIntakeRequestTarget='/api/public-enquiry';
-export function createEnquiryHandler({enabled=false,submit,verifyClient}={}){
+export const canonicalCampusIntakeRequestTarget='/api/campus-enquiry';
+export function createEnquiryHandler({enabled=false,submit,verifyClient,channel='online'}={}){
+ if(!['online','physical'].includes(channel))throw Error('Invalid intake channel');
+ const target=channel==='physical'?canonicalCampusIntakeRequestTarget:canonicalIntakeRequestTarget,allowedOrigin=channel==='physical'?campusOrigin:academyOrigin;
  return async(req,res)=>{
   res.set('Cache-Control','no-store');
   res.set('X-Content-Type-Options','nosniff');
@@ -10,10 +13,10 @@ export function createEnquiryHandler({enabled=false,submit,verifyClient}={}){
   res.set('Vary','Origin');
   const reply=(status,error)=>res.status(status).json({error});
   // Hosting may match a slash alias. Reject noncanonical original targets before CORS, tokens or writes; never trust forwarding headers.
-  if(req.originalUrl!==canonicalIntakeRequestTarget)return reply(404,'PATH_DENIED');
+  if(req.originalUrl!==target)return reply(404,'PATH_DENIED');
   const origin=req.get('Origin');
-  if(origin!==academyOrigin)return reply(403,'ORIGIN_DENIED');
-  res.set('Access-Control-Allow-Origin',academyOrigin);
+  if(origin!==allowedOrigin)return reply(403,'ORIGIN_DENIED');
+  res.set('Access-Control-Allow-Origin',allowedOrigin);
   res.set('Access-Control-Allow-Methods','POST, OPTIONS');
   res.set('Access-Control-Allow-Headers','Content-Type, X-Firebase-AppCheck');
   if(req.method==='OPTIONS')return res.status(204).end();
