@@ -1,6 +1,6 @@
-// Owner review: progressive enhancement of the existing six real DOM cards.
+// Owner review: compact, native horizontal carousel; no duplicate cards.
 import {createHash} from 'node:crypto';
-export const valuesControls='<div class="sr-values-controls" hidden aria-label="Student life carousel controls"><button type="button" data-values-prev aria-label="Previous value">←</button><span class="sr-values-position" aria-hidden="true">01–03 / 06</span><button type="button" data-values-next aria-label="Next value">→</button><button type="button" data-values-pause aria-label="Pause automatic scrolling">Pause</button></div>';
+export const valuesControls='<div class="sr-values-controls" hidden><button type="button" data-values-prev aria-label="Previous value">‹</button><button type="button" data-values-next aria-label="Next value">›</button><button type="button" class="sr-values-accessible-pause" data-values-pause aria-label="Pause automatic scrolling">Pause scrolling</button></div>';
 export const valuesClient=String.raw`
 (()=>{
  'use strict';
@@ -9,58 +9,50 @@ export const valuesClient=String.raw`
  if(!rail||!controls)return;
  const cards=[...rail.querySelectorAll('.sr-value-card')];
  if(cards.length!==6)return;
- const prev=controls.querySelector('[data-values-prev]'),next=controls.querySelector('[data-values-next]'),pause=controls.querySelector('[data-values-pause]'),position=controls.querySelector('.sr-values-position');
+ const prev=controls.querySelector('[data-values-prev]'),next=controls.querySelector('[data-values-next]'),pause=controls.querySelector('[data-values-pause]');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=false,hover=false,focused=false,pressed=false,paused=false,timer=0,target=0;
+ let visible=false,hover=false,focused=false,pressed=false,paused=false,timer=0;
  const offset=card=>card.offsetLeft-cards[0].offsetLeft;
  const maximum=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
- const left=i=>Math.min(maximum(),offset(cards[i]));
- const nearest=()=>{let best=0;for(let i=1;i<cards.length;i++)if(Math.abs(offset(cards[i])-rail.scrollLeft)<Math.abs(offset(cards[best])-rail.scrollLeft))best=i;return best};
- const lastStart=()=>{let i=0;while(i<cards.length-1&&offset(cards[i])<maximum()-2)i++;return i};
- function update(){
-  const start=nearest(),edge=rail.scrollLeft+rail.clientWidth+2;
-  let end=start;while(end+1<cards.length&&offset(cards[end+1])+cards[end+1].offsetWidth<=edge)end++;
-  position.textContent=String(start+1).padStart(2,'0')+'–'+String(end+1).padStart(2,'0')+' / 06';
- }
- function show(i,manual=false){const max=lastStart();target=(i+max+1)%(max+1);rail.scrollTo({left:left(target),behavior:motion.matches?'instant':'smooth'});if(manual)schedule();}
+ const stops=()=>[...new Set(cards.map(c=>Math.round(Math.min(maximum(),offset(c)))))];
+ const nearest=()=>{const points=stops();return points.reduce((best,p,i)=>Math.abs(p-rail.scrollLeft)<Math.abs(points[best]-rail.scrollLeft)?i:best,0)};
+ function update(){pause.disabled=motion.matches;pause.textContent=paused?'Resume scrolling':'Pause scrolling';pause.setAttribute('aria-label',paused?'Resume automatic scrolling':'Pause automatic scrolling');}
+ function stopMotion(){rail.scrollTo({left:rail.scrollLeft,behavior:'instant'});}
+ function step(dir){const points=stops(),i=nearest(),n=(i+dir+points.length)%points.length;rail.scrollTo({left:points[n],behavior:motion.matches?'instant':'smooth'});}
  function schedule(){
-  clearTimeout(timer);
-  pause.disabled=motion.matches;
-  pause.textContent=motion.matches?'Motion off':paused?'Play':'Pause';
-  pause.setAttribute('aria-label',motion.matches?'Reduced motion enabled':paused?'Resume automatic scrolling':'Pause automatic scrolling');
+  clearTimeout(timer);update();
   if(!visible||hover||focused||pressed||paused||motion.matches||document.hidden||maximum()<2)return;
-  timer=setTimeout(()=>{show(nearest()+1);schedule()},5000);
+  timer=setTimeout(()=>{step(1);schedule()},4000);
  }
- prev.addEventListener('click',()=>show(nearest()-1,true));
- next.addEventListener('click',()=>show(nearest()+1,true));
- pause.addEventListener('click',()=>{paused=!paused;schedule()});
- section.querySelectorAll('.sr-value-jumps a').forEach(a=>a.addEventListener('click',event=>{
-  const index=cards.findIndex(c=>'#'+c.id===a.getAttribute('href'));
-  if(index<0)return;event.preventDefault();show(Math.min(index,lastStart()),true);
- }));
- rail.addEventListener('keydown',e=>{if(e.target===rail&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();show(nearest()+(e.key==='ArrowRight'?1:-1),true)}});
- rail.addEventListener('scroll',update,{passive:true});
- section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
- section.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;schedule()}});
- section.addEventListener('focusin',()=>{focused=true;schedule()});
- section.addEventListener('focusout',()=>queueMicrotask(()=>{focused=section.contains(document.activeElement);schedule()}));
- rail.addEventListener('pointerdown',()=>{pressed=true;schedule()});
+ function manual(dir){clearTimeout(timer);step(dir);schedule();}
+ prev.addEventListener('click',()=>manual(-1));next.addEventListener('click',()=>manual(1));
+ pause.addEventListener('click',()=>{paused=!paused;if(paused)stopMotion();schedule()});
+ rail.addEventListener('keydown',e=>{if(e.target===rail&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();manual(e.key==='ArrowRight'?1:-1)}});
+ // Only interaction with the actual viewport pauses movement, not the surrounding heading or section.
+ rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stopMotion();schedule()}});
+ rail.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;schedule()}});
+ const shell=rail.parentElement;
+ shell.addEventListener('focusin',()=>{focused=shell.querySelector(':focus-visible')!==null;if(focused)stopMotion();schedule()});
+ shell.addEventListener('focusout',()=>queueMicrotask(()=>{focused=shell.querySelector(':focus-visible')!==null;schedule()}));
+ rail.addEventListener('pointerdown',()=>{pressed=true;stopMotion();schedule()});
+ rail.addEventListener('wheel',()=>{clearTimeout(timer);schedule()},{passive:true});
  for(const e of ['pointerup','pointercancel'])window.addEventListener(e,()=>{pressed=false;schedule()});
- document.addEventListener('visibilitychange',schedule);
- motion.addEventListener('change',schedule);
- if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.25}).observe(rail);
- if('ResizeObserver'in window)new ResizeObserver(()=>{update();schedule()}).observe(rail);
- controls.hidden=false;update();schedule();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion();schedule()});
+ motion.addEventListener('change',()=>{if(motion.matches)stopMotion();schedule()});
+ function visibility(){const r=rail.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight&&r.width>0&&r.height>0;schedule();}
+ if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stopMotion();schedule()},{threshold:0.1}).observe(rail);
+ else{window.addEventListener('scroll',visibility,{passive:true});window.addEventListener('resize',visibility);}
+ if('ResizeObserver'in window)new ResizeObserver(schedule).observe(rail);
+ controls.hidden=false;visibility();
 })();
 `;
 export const valuesIntegrity='sha256-'+createHash('sha256').update(valuesClient).digest('base64');
 export const valuesCss=`
-/* Preserve one horizontal row on screens; all six remain in the document. */
-.sr-values-controls[hidden]{display:none!important}.sr-values-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.sr-values-controls button{font:inherit;font-size:.8rem;font-weight:650;min-width:44px;min-height:44px;padding:8px 12px;background:#fff;color:#24476c;border:1px solid #c9d8eb;border-radius:999px;cursor:pointer}.sr-values-controls button:hover{background:#e5efff}.sr-values-controls button:disabled{opacity:.75;cursor:default}.sr-values-position{font-size:.76rem;font-variant-numeric:tabular-nums;color:#48607a}.sr-values-controls button:focus-visible{outline:2px solid #245ac7;outline-offset:2px}
-@media screen{.sr-overview-content #whole-student-life .sr-editorial-heading{max-width:none;width:100%;margin-bottom:15px}.sr-overview-content #whole-student-life .sr-editorial-heading>p:last-child{max-width:none}.sr-overview-content #whole-student-life .sr-values-gallery{position:relative;display:grid;grid-template:none / none;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);grid-auto-rows:auto;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0;min-width:0;width:100%;padding:2px 0 12px}.sr-overview-content #whole-student-life .sr-value-card{scroll-snap-align:start;scroll-margin:0;min-width:0;min-height:0;height:auto}.sr-overview-content #whole-student-life .sr-value-visual{aspect-ratio:16/9}.sr-overview-content #whole-student-life .sr-values-hint{margin-bottom:8px}.sr-overview-content #whole-student-life .sr-value-card p{font-size:.9rem;line-height:1.5}.sr-overview-content #whole-student-life .sr-value-jumps{margin-bottom:9px}}
-@media screen and (min-width:1024px){.sr-overview-content #whole-student-life .sr-editorial-heading h2{white-space:nowrap;font-size:clamp(1.8rem,2.65vw,2.65rem);letter-spacing:-.04em}}
-@media screen and (min-width:681px) and (max-width:1023px){.sr-overview-content #whole-student-life .sr-values-gallery{grid-auto-columns:calc((100% - 14px)/2)}}
-@media screen and (max-width:680px){.sr-overview-content #whole-student-life .sr-editorial-heading h2{font-size:clamp(1.65rem,6vw,2.1rem);white-space:normal}.sr-overview-content #whole-student-life .sr-values-gallery{grid-auto-columns:86%;gap:10px}.sr-values-controls{gap:6px}}
+.sr-values-controls[hidden]{display:none!important}.sr-values-shell{position:relative;min-width:0;width:100%}.sr-values-controls{position:absolute;inset:0;pointer-events:none;z-index:3}.sr-values-controls button{pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #d2dbe6;border-radius:50%;background:#fffffff2;color:#173d65;font:inherit;font-size:1.65rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px #19395620;display:grid;place-items:center;padding:0}.sr-values-controls [data-values-prev]{left:7px}.sr-values-controls [data-values-next]{right:7px}.sr-values-controls button:hover{background:#e6f0ff}.sr-values-controls button:focus-visible{outline:2px solid #245ac7;outline-offset:2px}.sr-values-controls .sr-values-accessible-pause:not(:focus-visible){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}.sr-values-controls .sr-values-accessible-pause:focus-visible{top:8px;left:50%;transform:translateX(-50%);width:auto;height:auto;padding:10px 14px;font-size:.78rem;white-space:nowrap;border-radius:10px}.sr-values-note{margin:9px 0 0;font-size:.76rem;color:#486078}.sr-values-note summary{cursor:pointer;display:list-item;width:fit-content;padding:5px 0;font-weight:650}.sr-values-note p{margin:5px 0 0;font-size:.8rem;color:#486078}.sr-owner-faq{border:1px solid #dce5ef;border-radius:13px;padding:0 15px;background:#fff}.sr-owner-faq>summary{cursor:pointer;padding:13px 0;font-weight:750;color:#24476c}.sr-owner-faq .sr-editorial-heading{display:none}.sr-owner-faq .w77-faq{padding-bottom:12px}.sr-owner-faq:not([open]){margin-bottom:0}.sr-overview-content #institution-faq{margin-bottom:16px}
+@media screen{.sr-overview-content #whole-student-life{padding:clamp(14px,2.2vw,24px);background:linear-gradient(135deg,#f0f5fc,#f9f7fd);margin-bottom:clamp(22px,3vw,36px)}.sr-overview-content #whole-student-life .sr-editorial-heading{max-width:none;width:100%;margin-bottom:12px;animation:none}.sr-overview-content #whole-student-life .sr-editorial-heading h2{margin:0 0 7px}.sr-overview-content #whole-student-life .sr-editorial-heading>p:last-child{max-width:none;margin:0;font-size:.91rem;line-height:1.45}.sr-overview-content #whole-student-life .sr-values-gallery{position:relative;display:flex!important;flex-wrap:nowrap!important;align-items:stretch;gap:12px;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0;min-width:0;width:100%;padding:1px 0 4px;scrollbar-width:none}.sr-overview-content #whole-student-life .sr-values-gallery::-webkit-scrollbar{display:none}.sr-overview-content #whole-student-life .sr-value-card{flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3);scroll-snap-align:start;scroll-margin:0;min-width:0;min-height:0;height:auto;padding-bottom:12px}.sr-overview-content #whole-student-life .sr-value-visual{aspect-ratio:16/9}.sr-overview-content #whole-student-life .sr-value-card p{font-size:.87rem;line-height:1.45;margin-bottom:10px}.sr-overview-content #whole-student-life .sr-value-card>.sr-kicker{margin-top:11px}.sr-overview-content #whole-student-life .sr-value-card>h3{font-size:1.13rem;margin-bottom:7px}}
+@media screen and (min-width:1024px){.sr-overview-content #whole-student-life .sr-editorial-heading h2{white-space:nowrap;font-size:clamp(1.7rem,2.55vw,2.55rem);letter-spacing:-.04em}}
+@media screen and (min-width:681px) and (max-width:1023px){.sr-overview-content #whole-student-life .sr-value-card{flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)}}
+@media screen and (max-width:680px){.sr-overview-content #whole-student-life .sr-editorial-heading h2{font-size:clamp(1.55rem,6vw,2rem);white-space:normal}.sr-overview-content #whole-student-life .sr-values-gallery{gap:10px}.sr-overview-content #whole-student-life .sr-value-card{flex-basis:86%;width:86%}.sr-values-controls button{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.sr-values-gallery{scroll-behavior:auto!important}}
 @media print{.sr-values-controls{display:none!important}.sr-overview-content #whole-student-life{break-inside:auto!important}.sr-overview-content #whole-student-life .sr-editorial-heading{max-width:none;break-after:avoid;animation:none!important}.sr-overview-content #whole-student-life .sr-values-gallery{animation:none!important;scroll-snap-type:none}.sr-overview-content #whole-student-life .sr-value-visual img{animation:none!important;transform:none!important}}
 /* Soft institutional scholarship palette; retain exact terms and three tiers. */

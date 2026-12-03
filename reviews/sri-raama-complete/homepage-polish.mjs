@@ -30,7 +30,11 @@ export function withHomepagePolish(extension){
   let output=extension.render(html,path);
   if(path!=='/sri-rama/')return output;
   output=output.replace(/<nav\b[^>]*class="breadcrumbs"[^>]*>[\s\S]*?<\/nav>/,'');
-  output=output.replace(/(<div class="sr-experience-grid sr-values-grid sr-values-gallery"[^>]*>)/,valuesControls+'$1');
+  // Remove redundant chip navigation and swipe hint; keep the illustrative-photo disclosure.
+  output=output.replace(/<nav class="sr-value-jumps"[^>]*>[\s\S]*?<\/nav>/,'').replace(/<div class="sr-values-hint">[\s\S]*?<\/div>/,'');
+  output=output.replace(/(<div class="sr-experience-grid sr-values-grid sr-values-gallery"[^>]*>[\s\S]*?<\/article>)(\s*<\/div>)/,(_,cards,end)=>'<div class="sr-values-shell">'+cards+end+valuesControls+'</div>');
+  output=output.replace('<p>Activities and schedules vary by campus and study format. Speak with our campus team about current arrangements.</p>','<details class="sr-values-note"><summary>Campus-specific activities &amp; schedules</summary><p>Activities and schedules vary by campus and study format. Speak with our campus team about current arrangements.</p></details>');
+  output=output.replace(/(<section id="institution-faq"[^>]*>)([\s\S]*?)(<\/section>)/,(_,start,body,end)=>start+'<details class="sr-owner-faq"><summary>Frequently asked questions</summary>'+body+'</details>'+end);
   const result=/<section id="achievements"[^>]*>[\s\S]*?<\/section>/;
   if(!result.test(output))throw Error('Missing homepage results section');
   output=output.replace(result,()=>'<section id="achievements" class="content-section sr-editorial-section"><div class="sr-editorial-heading"><p class="sr-kicker">ACADEMIC JOURNEYS</p><h2>See where our students have gone.</h2></div>'+compactHomepageGallery()+'</section>');
