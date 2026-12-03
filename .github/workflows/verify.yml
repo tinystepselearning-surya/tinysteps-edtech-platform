@@ -64,6 +64,8 @@ jobs:
           name: admissions-dal-r10e-content-audit
           path: release-evidence/admissions-dal-r10e-content-audit.json
           if-no-files-found: ignore
+      - name: Verify editorial production preparation (held, offline)
+        run: node infrastructure/admissions/production/verify-editorial-release-preparation.mjs
       - run: npm test
       - run: npm run build
       - name: Dependency advisory gate
