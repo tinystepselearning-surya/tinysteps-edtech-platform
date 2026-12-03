@@ -30,9 +30,12 @@ const files=walk(site).sort().map(path=>({path,sha256:sha(resolve(site,path))}))
 const additions=['surya/crm/index.html','surya/crm/crm.css','surya/crm/crm.js'];
 assert.deepEqual(files.map(x=>x.path),[...prior.files.map(x=>x.path),...additions].sort());
 for(const f of prior.files)if(f.path!=='surya/index.html')assert.equal(sha(resolve(site,f.path)),f.sha256,'Existing Hosting bytes changed: '+f.path);
-const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:owner.functions.map(f=>({...f,source:'functions'}))};
+const publicEnquiryRewrite={source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}};
+const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:owner.functions.map(f=>({...f,source:'functions'}))};
 assert.equal(config.functions.length,1);assert.equal(config.functions[0].codebase,'admissions-owner');
-assert.equal(config.hosting.rewrites.length,1+productionCrmRoutes.length);
+assert.equal(config.hosting.rewrites.length,2+productionCrmRoutes.length);
+assert.equal(new Set(config.hosting.rewrites.map(x=>x.source)).size,config.hosting.rewrites.length);
+assert.deepEqual(config.hosting.rewrites.find(x=>x.source==='/api/public-enquiry'),publicEnquiryRewrite);
 const manifest={...prior,mode:'PRODUCTION_CRM_CANDIDATE_ONLY',adminFiles:[...prior.adminFiles,...additions],existingRewrite:config.hosting.rewrites,files,productionAuthorized:false,enterprisePublicationAuthorized:false,deployAuthorized:false,cloudDeploymentAuthorized:false};
 const search=validateArtifact('admissions',site,manifest,config);
 assert.deepEqual(search.urls,previous.urls);assert.equal(search.sitemapHash,previous.sitemapHash);assert.equal(search.robotsHash,previous.robotsHash);
@@ -47,7 +50,11 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  idx('leads',[['scopeKey',asc],['status',asc],['lastInquiryAt',desc]]),
  idx('leads',[['scopeKey',asc],['workflow.bucket',asc],['workflow.nextFollowUpAt',asc]]),
  idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['receivedAt',desc]]),
- idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]])
+ idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]]),
+ idx('leads',[['scopeKey',asc],['interestTrack',asc],['lastInquiryAt',desc]]),
+ idx('leads',[['scopeKey',asc],['status',asc],['interestTrack',asc],['lastInquiryAt',desc]]),
+ idx('leads',[['scopeKey',asc],['workflow.bucket',asc],['interestTrack',asc],['workflow.nextFollowUpAt',asc]]),
+ idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['programme',asc],['receivedAt',desc]])
 ],fieldOverrides:[]});
 // TTL is eventual; source and every CRM descendant have independent expiry.
  // Use a CRM-specific field on shared auditLogs so existing audit events are unaffected.
@@ -56,7 +63,7 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  {collectionGroup:'auditLogs',field:'crmExpiresAt'}
  ],sourceExpiryInherited:true,sharedAuditEventsWithoutCrmExpiryUnaffected:true,requiresCollectionGroupImpactReview:true});
  write(resolve(out,'firebase-config-proposal.json'),config);
-write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
+write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,existingPublicEnquiryRewritePreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
 console.log('Production-target CRM Hosting and Functions candidate assembled; public search bytes preserved. No deployment or live authority.');
 
  // Hosting-only dashboard review, derived from the exact production UI.
@@ -82,14 +89,15 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  replace("msg('Page refreshed.');","msg('');");
  replace("msg('Sign in to manage enquiries.');","msg('Sign in to review the dashboard.');");
  const adapter=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/review-adapter.js'),'utf8');
- replace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst reviewShell=createReviewShell({mountSearch,onShowCrm:()=>commandCentre.show(context.scope.channel),onHideCrm:()=>commandCentre.hide(),onSignOut:()=>{reviewApi('logout',{});clearSession();}});");
+ replace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst reviewShell=createAdminShell({mountSearch,onShowCrm:()=>commandCentre.show(context.scope.channel),onHideCrm:()=>commandCentre.hide(),onSignOut:()=>{reviewApi('logout',{});clearSession();}});");
  replace('function clearSession(){commandCentre.hide();','function clearSession(){reviewShell.leave();commandCentre.hide();');
  replace('setScope();recovery();}', 'setScope();recovery();reviewShell.enter(data.owner);}');
  replace("try{const cfg=await fetch('/__/firebase/init.json'", "try{$('auth-progress').hidden=false;$('auth-stage').textContent='Connecting securely…';$('sign-in').setAttribute('aria-busy','true');$('sign-in-button').textContent='Signing in…';msg('');const cfg=await fetch('/__/firebase/init.json'");
  replace("const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='", "$('auth-stage').textContent='Signing in…';const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='");
  replace("const token=(await r.json()).idToken;acceptSession(await api('login',{idToken:token}));", "const token=(await r.json()).idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';acceptSession(await api('login',{idToken:token}));");
  replace("}finally{$('password').value='';}","}finally{$('password').value='';$('auth-progress').hidden=true;$('sign-in').removeAttribute('aria-busy');$('sign-in-button').textContent='Sign in';}");
- writeFileSync(reviewJs,"import {mountSearch} from '/surya/portal.js';\n"+adapter+'\n'+js);
+ const sharedShell=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/admin-shell.js'),'utf8');
+ writeFileSync(reviewJs,"import {mountSearch} from '/surya/portal.js';\n"+sharedShell+'\n'+adapter+'\n'+js);
  execFileSync(process.execPath,['--check',reviewJs],{stdio:'inherit'});
  const reviewHtml=resolve(reviewSite,'surya/crm/index.html');
  let html=readFileSync(reviewHtml,'utf8');
@@ -118,7 +126,7 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  assert.ok(sharedStart>=0);
  const reviewCss=resolve(reviewSite,'surya/crm/crm.css');
  writeFileSync(reviewCss,readFileSync(reviewCss,'utf8')+'\n'+sharedCss.slice(sharedStart));
- const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
+ const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite]}};
  const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
  for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);
  const reviewManifest={...manifest,mode:'ADMIN_CRM_READ_ONLY_REVIEW',existingRewrite:reviewConfig.hosting.rewrites,files:reviewFiles,customerDataEnabled:false,unifiedAdminReview:true,sessionPersistence:'same-document-memory-only',productionAuthorized:false,deployAuthorized:false};
@@ -128,3 +136,38 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  write(resolve(reviewDir,'manifest.json'),reviewManifest);
  write(resolve(reviewDir,'search-report.json'),reviewSearch);
  console.log('CRM visual review Hosting candidate prepared; existing public enquiry rewrite retained; no CRM network operations.');
+
+ // CRM-L03: promote the verified responsive shell to the production candidate
+ // without promoting the fictional transport, or enabling any production flags.
+ const productionHtml=html.replace('<span id="admin-mode" class="page-label">Preview · sample data only</span>','<span id="admin-mode" class="page-label">Admin · secure CRM</span>')
+  .replace('<p>Use your existing Admissions account to review the interface. Live CRM operations are disabled.</p>','<p>Use your existing Admissions account to access the secure workspace.</p>')
+  .replace('<span>Enquiry intake</span><strong>Not enabled</strong><small>Production intake remains disabled</small>','<span>CRM access</span><strong>Authorized</strong><small>Website intake status is not measured here</small>');
+ assert.ok(!productionHtml.includes('Preview · sample data only')&&!productionHtml.includes('Production intake remains disabled'));
+ writeFileSync(resolve(site,'surya/index.html'),productionHtml);
+ writeFileSync(resolve(crm,'index.html'),productionHtml);
+ cpSync(reviewCss,resolve(crm,'crm.css'));
+ let productionJs=readFileSync(resolve(root,'infrastructure/admissions/owner-portal/crm/crm.js'),'utf8');
+ const productionReplace=(a,b)=>{assert.equal(productionJs.split(a).length,2,'Production shell anchor changed: '+a.slice(0,90));productionJs=productionJs.replace(a,b);};
+ productionReplace('const commandCentre=createCommandCentre();',"const commandCentre=createCommandCentre();\nconst adminShell=createAdminShell({mountSearch,onShowCrm:()=>{commandCentre.show(context.scope.channel);if(!busy)run(()=>loadPage());},onHideCrm:()=>{commandCentre.hide();clearDetail();$('physical-form').reset();},onSignOut:()=>{clearSession();run(restoreSession);}});");
+ productionReplace('function clearSession(){commandCentre.hide();','function clearSession(){adminShell.leave();commandCentre.hide();');
+ productionReplace('function acceptSession(data){if(!data?.context',"function acceptSession(data){const owner=data?.context?.owner;if(typeof owner?.displayName!=='string'||!owner.displayName.trim()||owner.displayName.length>100)throw Error('Administrator authorization unavailable.');if(!data?.context");
+ productionReplace('setScope();recovery();}', 'setScope();recovery();adminShell.enter(owner);}');
+ productionReplace("const e=Error(r.status===503?", "if([403,503].includes(r.status)&&!['login','session','logout'].includes(op)){try{const checked=await api('session',{}),active=(checked.context?.availableScopes??[checked.context]).find(c=>c?.scope?.channel===context?.scope.channel);if(!active||active.scope.organisationId!==context?.scope.organisationId||active.bindingRevision!==context?.bindingRevision)throw Error('Scope changed');}catch{clearSession();throw Error('Administrator access could not be revalidated. Sign in again.');}}const e=Error(r.status===503?");
+ productionReplace("finally{busy=false;$('sign-in-button').disabled=false;recovery();}", "finally{busy=false;$('sign-in-button').disabled=false;if($('crm-view').hidden){clearDetail();$('physical-form').reset();}recovery();}");
+ productionReplace("try{const cfg=await fetch('/__/firebase/init.json'", "try{$('auth-progress').hidden=false;$('auth-stage').textContent='Connecting securely…';$('sign-in').setAttribute('aria-busy','true');$('sign-in-button').textContent='Signing in…';msg('');const cfg=await fetch('/__/firebase/init.json'");
+ productionReplace("const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='", "$('auth-stage').textContent='Signing in…';const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='");
+ productionReplace("const token=(await r.json()).idToken;acceptSession(await api('login',{idToken:token}));$('sign-in').reset();await loadPage();", "const token=(await r.json()).idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';acceptSession(await api('login',{idToken:token}));$('sign-in').reset();if(!$('crm-view').hidden)await loadPage();");
+ productionReplace("}finally{$('password').value='';}","}finally{$('password').value='';$('auth-progress').hidden=true;$('sign-in').removeAttribute('aria-busy');$('sign-in-button').textContent='Sign in';}");
+ productionReplace("run(async()=>{try{acceptSession(await api('session',{}));await loadPage();if(journalUnavailable)msg('Recovery storage unavailable. Updates are blocked.');else if(pending)msg('An earlier update needs recovery. Retry the original request.');}catch{if(!context)msg('Sign in to manage enquiries.');else msg('Directory unavailable. Refresh to retry.');}});", "async function restoreSession(){ $('auth-progress').hidden=false;$('auth-stage').textContent='Checking secure session…';try{acceptSession(await api('session',{}));if(!$('crm-view').hidden)await loadPage();if(journalUnavailable)msg('Recovery storage unavailable. Updates are blocked.');else if(pending)msg('An earlier update needs recovery. Retry the original request.');}catch(e){if(!context){clearSession();msg(e?.message?.includes('unavailable')?'CRM service unavailable. Check connection or try signing in again.':'Sign in to manage enquiries.');}else msg('Directory unavailable. Refresh to retry.');}finally{$('auth-progress').hidden=true;}}\nrun(restoreSession);");
+ const productionClient="import {mountSearch} from '/surya/portal.js';\n"+sharedShell+'\n'+productionJs;
+ assert.doesNotMatch(productionClient,/createReviewApi|fictional-token|Preview import/);
+ writeFileSync(resolve(crm,'crm.js'),productionClient);
+ execFileSync(process.execPath,['--check',resolve(crm,'crm.js')],{stdio:'inherit'});
+ const unifiedFiles=files.map(f=>({...f,sha256:sha(resolve(site,f.path))}));
+ for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(site,f.path)),f.sha256);
+ const unifiedManifest={...manifest,files:unifiedFiles,unifiedAdminProductionCandidate:true,sessionPersistence:'secure-http-only-firebase-cookie',productionAuthorized:false,deployAuthorized:false};
+ const unifiedSearch=validateArtifact('admissions',site,unifiedManifest,config);
+ assert.deepEqual(unifiedSearch.urls,previous.urls);assert.equal(unifiedSearch.sitemapHash,previous.sitemapHash);assert.equal(unifiedSearch.robotsHash,previous.robotsHash);
+ write(resolve(out,'hosting-manifest.json'),unifiedManifest);write(resolve(out,'search-report.json'),unifiedSearch);
+ const releaseReview=json(resolve(out,'release-review.json'));write(resolve(out,'release-review.json'),{...releaseReview,unifiedAdminProductionCandidate:true,secureSessionCookie:true,fixtureFallback:false});
+ console.log('Unified production CRM candidate assembled with real API transport; activation remains disabled.');

@@ -25,3 +25,10 @@ export const registeredAcademyEnquiryAppId='1:528333125571:web:67e757ca3889b4968
 export function familyIntakeActivationApproved(env,{noticeVersion,retentionDays,production}={}){
  return production===true&&env?.ADMISSIONS_PUBLIC_ENQUIRY_ENABLED==='true'&&env?.ADMISSIONS_PUBLIC_ENQUIRY_INGRESS_VERIFIED==='true'&&env?.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID===registeredAcademyEnquiryAppId&&env?.ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED==='true'&&privacyReleaseApproved(env,noticeVersion,retentionDays);
 }
+
+ // Campus consent, provider and CRM delivery readiness must be approved separately.
+ // No Academy flag or app registration can implicitly activate this source.
+ export function campusIntakeActivationApproved(env,{noticeVersion,retentionDays,production}={}){
+ const id=env?.ADMISSIONS_CAMPUS_APP_CHECK_APP_ID;
+ return production===true&&validRetentionDays(retentionDays)&&typeof id==='string'&&/^1:528333125571:web:[a-f0-9]+$/.test(id)&&id!==registeredAcademyEnquiryAppId&&id===env.ADMISSIONS_CAMPUS_APPROVED_APP_CHECK_APP_ID&&env.ADMISSIONS_CAMPUS_ENQUIRY_ENABLED==='true'&&env.ADMISSIONS_CAMPUS_ENQUIRY_INGRESS_VERIFIED==='true'&&env.ADMISSIONS_CAMPUS_ENQUIRY_PRIVACY_APPROVED==='true'&&env.ADMISSIONS_CAMPUS_ENQUIRY_CUSTOMER_TTL_VERIFIED==='true'&&env.ADMISSIONS_CAMPUS_ENQUIRY_CRM_DELIVERY_VERIFIED==='true'&&env.ADMISSIONS_CAMPUS_ENQUIRY_APPROVED_NOTICE_VERSION===noticeVersion&&noticeVersion==='sri-raama-web-callback-v1';
+ }
