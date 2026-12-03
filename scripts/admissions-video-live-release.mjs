@@ -74,18 +74,20 @@ async function prepare(publication){
  assert.equal(Number(version.fileCount),Object.keys(inventory).length,'Live inventory count mismatch');
  const config=patchConfig(version.config,publication),changes={};
  const sourceHtml=read(owner+'web/index.html'),sourceJs=read(owner+'web/portal.js'),sourceCss=read(owner+'web/portal.css');
+ const historical=ref=>execFileSync('git',['show',ref+':'+owner+'web/portal.js'],{cwd:root,encoding:'utf8'});
+ const oldPortal=historical('e042e32c32dec235eaad710c6a4da014435fac56'),oldWithVideos=historical('6044a8817a80e034852ca0824a58779a18cacf60'),newPortal=historical('a5855ea63f7c7ffdf2fdaaa2a634d76141434f68');
  const html=await liveText('/surya/'),js=await liveText('/surya/portal.js'),css=await liveText('/surya/portal.css');
  const marker='<section id="search-intelligence"',video=sourceHtml.slice(sourceHtml.indexOf('<section id="video-library"'),sourceHtml.indexOf(marker));
  assert.ok(video.startsWith('<section id="video-library"')&&video.endsWith('</section>'));
  if(!html.includes('id="video-library"')){
   // Only change the known original portal implementation, never overwrite unknown live JS.
-  const known=execFileSync('git',['show','e042e32c32dec235eaad710c6a4da014435fac56:'+owner+'web/portal.js'],{cwd:root,encoding:'utf8'});
-  assert.equal(js,known,'Live portal JS has diverged; stop and reconcile');
+  assert.ok(js===oldPortal||js===newPortal,'Live portal JS has diverged; stop and reconcile');
+  if(js===oldPortal)assert.ok(!html.includes('id="portal-root"'),'Old portal HTML mismatch');else assert.ok(html.includes('id="portal-root"'),'New portal HTML mismatch');
   assert.equal(html.split(marker).length,2);assert.ok(inventory['/surya/index.html']&&inventory['/surya/portal.js']&&inventory['/surya/portal.css']);
   changes['/surya/index.html']=html.replace(marker,video+marker).replace('<a href="#search-intelligence">Search intelligence</a>','<a href="#video-library">Videos</a><a href="#search-intelligence">Search intelligence</a>');
-  changes['/surya/portal.js']=sourceJs;
+  changes['/surya/portal.js']=js===oldPortal?oldWithVideos:sourceJs;
   const start=sourceCss.indexOf('\n#video-library{');assert.ok(start>=0);changes['/surya/portal.css']=css+sourceCss.slice(start);
- }else{assert.equal(js,sourceJs,'Already deployed video portal differs from current source; reconcile before release');}
+ }else{assert.ok(js===sourceJs||js===oldWithVideos,'Already deployed video portal differs from current source; reconcile before release');}
  if(publication){
   assert.ok(html.includes('id="video-library"'),'Activate and test draft catalogue before publication');
   for(const [route,label] of mappings){
