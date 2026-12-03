@@ -241,3 +241,10 @@ test('transaction-local reads deduplicate repeated point reads without persistin
  await assert.rejects(()=>svc.getLead('valid',{leadId:lead.leadId,expectedBindingRevision:1}));
  assert.equal(f.readCounts.get(f.grantPath),2);
 });
+
+test('browser recovery is pinned to original organisation, channel and binding revision',async()=>{
+ const {recoveryReference,recoveryMatchesScope}=await import('../infrastructure/admissions/owner-portal/crm/crm.js');const org=randomUUID(),source=randomUUID();
+ const p={channel:'physical',organisationId:org,op:'deliver-online-source',data:{expectedBindingRevision:2,sourceRequestId:source,adultName:'Never persisted'}};
+ const safe=recoveryReference(p),ctx={scope:{channel:'physical',organisationId:org},bindingRevision:2};assert.equal(safe.organisationId,org);assert.equal(Object.hasOwn(safe.data,'adultName'),false);assert.equal(recoveryMatchesScope(safe,ctx),true);
+ assert.equal(recoveryMatchesScope(safe,{...ctx,bindingRevision:3}),false);assert.equal(recoveryMatchesScope(safe,{...ctx,scope:{...ctx.scope,organisationId:randomUUID()}}),false);assert.equal(recoveryMatchesScope(safe,{...ctx,scope:{...ctx.scope,channel:'online'}}),false);const {organisationId,...legacy}=safe;assert.equal(recoveryMatchesScope(legacy,ctx),false);
+});

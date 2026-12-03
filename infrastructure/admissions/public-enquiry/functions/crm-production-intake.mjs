@@ -315,14 +315,15 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   async listLeadHistory(token,input){
    guard(token);need(exact(input,['leadId','expectedBindingRevision','limit','after'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return run(async tx=>{
-    const b=await currentBinding(tx,token,input.expectedBindingRevision),{workflow}=await operationalLead(tx,token,b,input.leadId);
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
     let q=db.collection('auditLogs').where('tenantId','==',b.scope.tenantId).where('entityReference','==',input.leadId).orderBy('occurredAt','desc').orderBy('__name__','desc');
     const eligible=v=>v?.scopeType==='tenant'&&v.tenantId===b.scope.tenantId&&v.entityReference===input.leadId&&Number.isFinite(expiryMillis(v.occurredAt));
     if(input.after!==null){const cursor=await tx.get(db.doc('auditLogs/'+input.after));need(eligible(cursor.data()));q=q.startAfter(cursor);}
     const page=await tx.get(q.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];
     for(const doc of window){
-     const v=doc.data(),w=v.crmWorkflowReceipt;
+     const v=doc.data(),w=v.crmWorkflowReceipt,qualification=row.qualification;
+     if(eligible(v)&&qualification?.decisionId===doc.id&&qualificationReasons[qualification.decision]?.includes(qualification.reason)&&qualification.resultRevision===row.revision&&qualification.sourceRevision===row.revision-1&&row.status===qualification.decision&&uuid(qualification.actorPersonId)&&/^[a-f0-9]{64}$/.test(qualification.fingerprint??'')&&auditMatches(v,doc.id,b,qualification.actorPersonId,'crm-lead-'+qualification.decision,input.leadId,qualification.recordedAt)&&expiryMillis(v.crmExpiresAt)===Date.parse(source.expiresAt)){records.push({eventId:doc.id,eventType:'qualification',decision:qualification.decision,reason:qualification.reason,revision:qualification.resultRevision,occurredAt:new Date(expiryMillis(v.occurredAt)).toISOString()});continue;}
      if(!eligible(v)||v.auditEventId!==doc.id||!w||w.scopeKey!==b.scope.scopeKey||!workflowBuckets.includes(w.bucket)||v.action!=='crm-admin-workflow-'+w.bucket||!rev(w.resultRevision)||w.resultRevision>workflow.revision||expiryMillis(w.recordedAt)!==expiryMillis(v.occurredAt))continue;
      records.push({eventId:doc.id,bucket:w.bucket,revision:w.resultRevision,nextFollowUpAt:w.nextFollowUpAt,closureReason:w.closureReason,occurredAt:new Date(expiryMillis(v.occurredAt)).toISOString()});
     }
@@ -335,7 +336,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
-    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
+    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,receivedAt:source.receivedAt,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){

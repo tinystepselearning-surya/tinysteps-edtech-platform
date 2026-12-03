@@ -209,7 +209,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   const queuePage=await service.listFollowUps('fictional-test-authority',queueInput);assert.equal(queuePage.records.length,1);assert.equal(queuePage.records[0].leadId,a.leadId);assert.equal(queuePage.nextCursor,null);
   assert.equal((await service.listFollowUps('fictional-test-authority',{...queueInput,after:a.leadId})).records.length,0);
   assert.equal((await service.listFollowUps('fictional-test-authority',{...queueInput,queue:'overdue'})).records.length,0);
-  const history=await service.listLeadHistory('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1,limit:10,after:null});assert.equal(history.records[0].bucket,'follow-up');
+  const history=await service.listLeadHistory('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1,limit:10,after:null});assert.ok(history.records.some(e=>e.bucket==='follow-up'));assert.ok(history.records.some(e=>e.eventType==='qualification'&&e.decision==='qualified'&&e.eventId===qualificationRequestId));
   await db.doc(bindingPath).update({'value.contactAccessApproved':true});
   assert.equal((await service.getLeadContact('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1})).callbackRequested,true);
   const close={...move,requestId:closeRequestId,expectedWorkflowRevision:1,bucket:'closed',nextFollowUpAt:null,closureReason:'not-interested'};
@@ -280,7 +280,7 @@ async function verifyPhysicalProductionTransaction({db,rateSecret}){
   await svc.qualify(t,q);
   const move={...base,requestId:workflowId,leadId:a.leadId,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(Date.now()+3600000).toISOString(),closureReason:null};
   await svc.updateWorkflow(t,move);
-  assert.equal((await svc.listLeadHistory(t,{...base,leadId:a.leadId,limit:10,after:null})).records[0].bucket,'follow-up');
+  const physicalHistory=await svc.listLeadHistory(t,{...base,leadId:a.leadId,limit:10,after:null});assert.ok(physicalHistory.records.some(e=>e.bucket==='follow-up'));assert.ok(physicalHistory.records.some(e=>e.eventType==='qualification'&&e.eventId===qualificationId));
   await assert.rejects(()=>svc.updateWorkflow(t,{...move,requestId:randomUUID()}),e=>e.code==='CRM_COMMAND_REJECTED');
   assert.equal((await svc.updateWorkflow(t,move)).replayed,true);
   const webRequest=randomUUID(),webTime=Date.now(),webSubject='synthetic-campus-'+webRequest;
