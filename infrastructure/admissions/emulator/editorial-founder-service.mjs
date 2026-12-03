@@ -10,7 +10,7 @@ import {editorialFactCatalogue} from '../../../scripts/admissions-dal04-authorit
 import {editorialResourceCatalogue,suggestedEditorialResources,validateEditorialResources} from '../../../scripts/admissions-dal-r10d-editorial-resources.mjs';
 import {editorialQuestionStandard} from '../../../scripts/admissions-dal-l1-question-standard.mjs';
 import {compareFoundationalSource,selectedFoundationalUpdate} from '../../../scripts/admissions-dal-l1-foundational-sync.mjs';
-import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows} from './editorial-history.mjs';
+import {compactEditorialWrite,recordDigest,revisionKey,revisionPayload,collectReleaseRows,guardEditorialTransaction,editorialRecordByteLimit} from './editorial-history.mjs';
 export const reviewProject='demo-edx-admissions-dal';
 export const collections=Object.freeze({grants:'reviewDalEditorialGrants',articles:'reviewDalEditorialArticles',audit:'reviewDalEditorialAudit',profiles:'reviewDalFounderProfiles',slugs:'reviewDalEditorialSlugs',revisions:'reviewDalEditorialRevisions'});
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -40,7 +40,9 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
   const now=clockValue.toISOString(),asOf=now.slice(0,10);
   need(t?.aud===projectId&&t.email_verified===true&&t.firebase?.sign_in_provider==='password'&&typeof t.uid==='string'&&t.uid.length>0&&t.uid.length<=128&&Number.isSafeInteger(t.auth_time)&&t.auth_time<=Math.floor(clockValue.getTime()/1000));
   if(Math.floor(clockValue.getTime()/1000)-t.auth_time>900)throw new EditorialAuthenticationRequired();
-  return transaction(async tx=>{
+  return transaction(async raw=>{
+   // Budgets are new for every transaction attempt; no cross-request read or authorization cache.
+   const tx=guardEditorialTransaction(raw,{encode:(path,value)=>value===undefined||value===null?value:encodeArticle(path,value)});
    const g=await tx.read(collections.grants+'/'+founderGrantKey(t.uid));
    need(g&&['platform-admin','founder'].includes(g.role)&&(role===null||g.role===role)&&g.status==='active'&&version(g.revision)&&['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(g[k]))&&current(g.effectiveStartAt,now)&&g.effectiveEndAt===null);
    const [tenant,org,p,i,m,tm]=await Promise.all([tx.read('tenants/'+g.tenantId),tx.read('organisations/'+g.organisationId),tx.read('people/'+g.personId),tx.read('authIdentities/'+g.authIdentityId),tx.read('organisationMemberships/'+g.organisationMembershipId),tx.read('tenantMemberships/'+g.tenantMembershipId)]);
@@ -130,17 +132,19 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
    return run(token,async(tx,g,now,asOf)=>{
     // All pages are read from the same transaction; never report a partial release inventory.
     const rows=await collectReleaseRows(q=>tx.queue(q),{tenantId:g.tenantId,organisationId:g.organisationId},x=>scoped(x,g)&&x.status==='release-ready');
+    const authors=new Map();
     for(const x of rows){
-     const a=await authorFor(tx,g,x.assignedFounderId,now,asOf);
+     if(!authors.has(x.assignedFounderId))authors.set(x.assignedFounderId,await authorFor(tx,g,x.assignedFounderId,now,asOf));
+     const a=authors.get(x.assignedFounderId);
      need(Object.keys(a).every(k=>a[k]===x.record.author[k]));
-     const ev=x.record.audit.at(-1),stored=await tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version));
-     const revision=await tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision));
+     const ev=x.record.audit.at(-1);
+     const [stored,revision]=await Promise.all([tx.read(collections.audit+'/'+hash(x.articleId+':'+x.record.version)),tx.read(collections.revisions+'/'+revisionKey(x.articleId,x.record.revision))]);
      need(ev?.action==='prepare-release'&&stored?.articleId===x.articleId&&same(stored,g)&&stored.version===x.record.version&&stored.revisionDigest===ev.digest&&stored.stateDigest===recordDigest(x.record)&&stored.snapshotRevision===x.record.revision&&stored.snapshotDigest===ev.digest);
      need(revision?.articleId===x.articleId&&same(revision,g)&&revision.revision===x.record.revision&&revision.contentDigest===ev.digest&&revision.contentJson===JSON.stringify(revisionPayload(x.record)));
     }
     const plan=planEditorialCandidate(rows.map(x=>x.record),{asOf});
     // Only inventory returned; never send private audit snapshots, indexable HTML or deployment package.
-    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
+    return {mode:'REVIEW_ONLY',productionAuthorized:false,articleCount:rows.length,routeCount:plan.routes.length,capacity:{...tx.capacitySnapshot(),distinctValidatedAuthors:authors.size},resourceAcceptance:{status:plan.resourceAcceptance.status,selectedLinks:plan.resourceAcceptance.selectedLinks,actualLiveReachabilityVerified:false,productionAuthorized:false},articles:rows.map(x=>({articleId:x.articleId,title:x.record.article.title,revision:x.record.revision,approvalMode:x.record.approval.mode,canonical:'https://admissions.tinystepslearning.com/sri-raama/insights/'+x.record.article.topic+'/'+x.record.article.slug+'/'})),routes:plan.routes.map(x=>x.path)};
    },true,'platform-admin');
   },
   async readershipRehearsal(token){
@@ -262,7 +266,7 @@ export function createFounderQueueService({verifyToken,transaction,clock=()=>new
 // Compound equality query needs an approved index/registry before any eventual production integration.
 function assertLocal(){need(process.env.FIRESTORE_EMULATOR_HOST==='127.0.0.1:8080'&&process.env.FIREBASE_AUTH_EMULATOR_HOST==='127.0.0.1:9099'&&!process.env.GOOGLE_APPLICATION_CREDENTIALS);for(const k of ['GCLOUD_PROJECT','GOOGLE_CLOUD_PROJECT','GCP_PROJECT'])need(!process.env[k]||process.env[k]===reviewProject);}
 function encodeArticle(path,value){if(!path.startsWith(collections.articles+'/'))return value;const {record,...rest}=value;return {...rest,recordJson:JSON.stringify(record)};}
-function decodeArticle(path,value){if(!value||!path.startsWith(collections.articles+'/'))return value;const {recordJson,...rest}=value;need(typeof recordJson==='string'&&Buffer.byteLength(recordJson,'utf8')<=650000&&!Object.hasOwn(rest,'record'));return {...rest,record:JSON.parse(recordJson)};}
+function decodeArticle(path,value){if(!value||!path.startsWith(collections.articles+'/'))return value;const {recordJson,...rest}=value;need(typeof recordJson==='string'&&Buffer.byteLength(recordJson,'utf8')<=editorialRecordByteLimit&&!Object.hasOwn(rest,'record'));return {...rest,record:JSON.parse(recordJson)};}
 export function createEmulatorFounderQueueService({db,auth,clock}){
  assertLocal();need(db?.projectId===reviewProject&&auth?.app?.options?.projectId===reviewProject);
  return createFounderQueueService({projectId:reviewProject,clock,verifyToken:(t,revoked)=>{assertLocal();return auth.verifyIdToken(t,revoked);},transaction:(work,{readOnly})=>db.runTransaction(async tx=>work({

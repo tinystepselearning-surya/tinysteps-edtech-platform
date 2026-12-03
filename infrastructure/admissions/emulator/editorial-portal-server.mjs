@@ -16,6 +16,11 @@ function local(){if(process.env.GCLOUD_PROJECT!==reviewProject||process.env.FIRE
 // Only known, non-sensitive validation messages are exposed after a scoped operation fails.
 const validationMessages=Object.freeze({
  'Incomplete article':'Complete the title, summary and article sections before approval.',
+ 'Editorial record too large':'The saved article exceeds the safe content size. Shorten or split the content before saving.',
+ 'Editorial transaction write capacity exceeded':'This change exceeds the safe transaction budget. No partial update was saved.',
+ 'Editorial transaction read capacity exceeded':'This review exceeds the safe transaction budget. No partial review is available.',
+ 'Publication review exceeds safe payload capacity; partitioned release validation required':'The publication inventory is too large for one consistent review. Partitioned review is required before release.',
+ 'Publication review exceeds safe single-transaction capacity; partitioned release validation required':'The publication inventory exceeds the article count limit. Partitioned review is required before release.',
  'Unresolved research evidence':'Add valid research references, a direct answer, practical application and limitations.',
  'Invalid article questions':'Complete each question and answer or remove the unfinished entry.',
  'Foundational comparison has changed':'The saved article or foundational source has changed. Compare again before applying corrections.',
