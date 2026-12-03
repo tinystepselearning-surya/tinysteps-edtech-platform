@@ -45,6 +45,6 @@ test('local-only persistence, page mapping, watch page, and same-origin gate',as
 test('three scholarship tiers only, no real intake',()=>{
  const fragment=readFileSync(new URL('merit-scholars.html',import.meta.url),'utf8');
  assert.deepEqual([...fragment.matchAll(/<strong>(\d+%)<\/strong>/g)].map(x=>x[1]),['100%','75%','50%']);
- assert.equal((fragment.match(/<details>/g)||[]).length,6);
+ assert.equal((fragment.match(/<details\b/g)||[]).length,7);
  assert.doesNotMatch(fragment,/<form\b|<input\b|25%/);
 });

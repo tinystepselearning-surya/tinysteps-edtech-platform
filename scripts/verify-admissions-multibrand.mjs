@@ -117,7 +117,7 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   assert.ok(shortcutGeometry.allBelow&&shortcutGeometry.within,'Shortcut geometry '+width);
   if(width===1440)assert.ok(shortcutGeometry.oneRow,'Desktop shortcuts must remain in one row');
   await shortcut.locator('a').first().focus();assert.ok(await shortcut.locator('a').first().evaluate(a=>a===document.activeElement));
-  await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
+  await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/Powered by Tiny Steps Academy/i);
   const heroTitle=tab.locator('h1.w77-institution-title');
   assert.equal(await heroTitle.locator('.w77-title-main').innerText(),'Sri Raama');
   assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
@@ -325,8 +325,12 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
  }
 
  await motionTab.goto(origin+'/sri-rama/');
- assert.equal(await motionTab.locator('#institution-at-a-glance li').count(),8);
+ assert.equal(await motionTab.locator('#institution-at-a-glance li').count(),5);
  assert.equal(await motionTab.locator('#campuses .sr-finder-locality').count(),5);
+ assert.equal(await motionTab.locator('.sr-values-gallery .sr-value-visual').count(),6);
+ assert.equal(await motionTab.locator('.sr-value-jumps a').count(),6);
+ assert.ok(await motionTab.locator('.sr-values-gallery').evaluate(el=>el.scrollWidth>el.clientWidth));
+ assert.deepEqual(await motionTab.locator('.sr-overview-content>section').evaluateAll(els=>els.slice(0,3).map(el=>el.id)),['academic-pathways','achievements','whole-student-life']);
  await motionTab.locator('#campuses .sr-finder-locality').last().locator('summary').click();
  assert.equal(await motionTab.locator('#campuses .sr-finder-locality[open] .sr-finder-campus').count(),2);
  // Verify each commercial journey carries all six values, with no scholarship publication.
