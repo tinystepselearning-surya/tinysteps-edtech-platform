@@ -54,7 +54,17 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  // authorize is a server-owned port: verify revoked Firebase ID token and all current
  // owner links in this same transaction, not a client-provided principal or cached grant.
  const guard=token=>need(['online','physical'].includes(channel)&&enabled===true&&typeof authorize==='function'&&db&&typeof db.runTransaction==='function'&&typeof token==='string'&&token.length>0&&token.length<=8192);
- const readFrom=tx=>async path=>(await tx.get(db.doc(path))).data();
+ // A cache belongs to exactly one invocation of a transaction callback. It
+ // never survives a retry, request, token change or authority revision.
+ const reads=new WeakMap();
+ const beginRead=tx=>{reads.set(tx,new Map());};
+ const readFrom=tx=>async path=>{
+  const cache=reads.get(tx);need(cache);
+  if(!cache.has(path))cache.set(path,Promise.resolve().then(()=>tx.get(db.doc(path))).then(s=>s.data()));
+  return cache.get(path);
+ };
+ const seedRead=(tx,path,value)=>{const cache=reads.get(tx);need(cache);if(!cache.has(path))cache.set(path,Promise.resolve(value));};
+ const run=(fn,options)=>db.runTransaction(tx=>{beginRead(tx);return fn(tx);},options);
  async function currentBinding(tx,token,expectedRevision){
   const read=readFrom(tx),principal=await authorize({token,read}),marker=await read(channel==='physical'?physicalBindingPath:bindingPath);
   const b=approvedBinding(marker,principal,expectedRevision??marker?.revision,registryCommit,channel);
@@ -64,7 +74,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  }
  async function resolve(tx,token,input,binding=null){
   const read=readFrom(tx),b=binding??await currentBinding(tx,token,input.expectedBindingRevision);
-  const sourceRef=db.doc(sourceCollection+'/'+input.sourceRequestId),raw=(await tx.get(sourceRef)).data();
+  const sourceRef=db.doc(sourceCollection+'/'+input.sourceRequestId),raw=await read(sourceCollection+'/'+input.sourceRequestId);
   const key=raw?.programme;need(typeof key==='string'&&Object.hasOwn(b.programmes,key));
   const programmeId=b.programmes[key];need(uuid(programmeId));
   const source=channel==='physical'?validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId}):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
@@ -143,7 +153,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  return Object.freeze({
   async context(token,input){
    guard(token);need(exact(input,[]));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,null);
     if(channel==='physical')return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes).filter(x=>physicalProgrammes.includes(x)),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source',...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
     return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
@@ -154,7 +164,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // scopeKey/status/lastInquiryAt DESC remains subject to storage approval.
   async listLeads(token,input){
    guard(token);need(exact(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&['all',...leadStatuses].includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     need(Number.isSafeInteger(asOf)&&asOf>=0);
     let query=db.collection('leads').where('scopeKey','==',b.scope.scopeKey);
@@ -169,12 +179,12 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
     for(const doc of window){
-     const row=doc.data();validateRow(row,doc.id);
+     const row=doc.data();validateRow(row,doc.id);seedRead(tx,'leads/'+doc.id,row);
      // TTL cleanup is eventual; expired rows must not be returned. A missing,
      // revoked or altered source cannot authorize contact or lead visibility.
      if(!Number.isFinite(expiryMillis(row.expiresAt))||expiryMillis(row.expiresAt)<=asOf){excluded++;continue;}
      need(uuid(row.sourceRequestId));
-     const raw=(await tx.get(db.doc(sourceCollection+'/'+row.sourceRequestId))).data();
+     const raw=await readFrom(tx)(sourceCollection+'/'+row.sourceRequestId);
      if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
      const resolved=await resolve(tx,token,{sourceRequestId:row.sourceRequestId,expectedBindingRevision:b.revision},b);
      need(resolved.existing?.leadId===doc.id&&resolved.existing.status===row.status&&resolved.existing.revision===row.revision&&row.inquiryCount===1&&expiryMillis(row.expiresAt)===Date.parse(resolved.source.expiresAt));
@@ -189,7 +199,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // break; no global counters or client-side scan across the entire directory.
   async listFollowUps(token,input){
    guard(token);need(exact(input,['expectedBindingRevision','queue','limit','after'])&&rev(input.expectedBindingRevision)&&['overdue','today','upcoming'].includes(input.queue)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     need(Number.isSafeInteger(asOf)&&asOf>=0);
     const offset=19800000,day=86400000,midnight=(Math.floor((asOf+offset)/day)+1)*day-offset,from=new Date(asOf).toISOString(),end=new Date(midnight).toISOString();
@@ -203,7 +213,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const page=await tx.get(q.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
     for(const doc of window){
-     const row=doc.data();need(fits(row)&&row.leadId===doc.id&&uuid(doc.id)&&uuid(row.sourceRequestId));
+     const row=doc.data();need(fits(row)&&row.leadId===doc.id&&uuid(doc.id)&&uuid(row.sourceRequestId));seedRead(tx,'leads/'+doc.id,row);
      if(row.status==='closed'||!Number.isFinite(expiryMillis(row.expiresAt))||expiryMillis(row.expiresAt)<=asOf){excluded++;continue;}
      const raw=await readFrom(tx)(sourceCollection+'/'+row.sourceRequestId);
      if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
@@ -218,7 +228,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // reservations, unapproved programmes, expired sources or contact data here.
   async listInbox(token,input){
    guard(token);need(channel==='online');need(exact(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     let query=db.collection(sourceCollection).where('origin','==','https://academy.tinystepslearning.com').where('version','==',3).where('state','==','new').orderBy('receivedAt','desc').orderBy('__name__','desc');
     const eligible=raw=>raw?.origin==='https://academy.tinystepslearning.com'&&raw.version===3&&raw.state==='new'&&raw.channel==='online'&&Number.isFinite(expiryMillis(raw.receivedAt));
@@ -239,7 +249,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   },
   async getLeadContact(token,input){
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision);need(b.contactAccessApproved);
     const {raw,workflow,source}=await operationalLead(tx,token,b,input.leadId);
     need(workflow.bucket!=='closed'&&source.callbackRequested===true);
@@ -249,7 +259,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   },
   async listLeadHistory(token,input){
    guard(token);need(exact(input,['leadId','expectedBindingRevision','limit','after'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{workflow}=await operationalLead(tx,token,b,input.leadId);
     let q=db.collection('auditLogs').where('tenantId','==',b.scope.tenantId).where('entityReference','==',input.leadId).orderBy('occurredAt','desc').orderBy('__name__','desc');
     const eligible=v=>v?.scopeType==='tenant'&&v.tenantId===b.scope.tenantId&&v.entityReference===input.leadId&&Number.isFinite(expiryMillis(v.occurredAt));
@@ -268,14 +278,14 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // qualification, offering, admission case, counsellor or staff-role prerequisite.
   async getLead(token,input){
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
     return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){
    guard(token);need(exact(input,['requestId','leadId','expectedBindingRevision','expectedWorkflowRevision','bucket','nextFollowUpAt','closureReason'])&&uuid(input.requestId)&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.expectedWorkflowRevision)&&input.expectedWorkflowRevision>=0&&input.expectedWorkflowRevision<Number.MAX_SAFE_INTEGER&&workflowBuckets.includes(input.bucket)&&(input.bucket==='follow-up'?instant(input.nextFollowUpAt):input.nextFollowUpAt===null)&&(input.bucket==='closed'?closureReasons.includes(input.closureReason):input.closureReason===null));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
     const read=readFrom(tx),auditRef=db.doc('auditLogs/'+input.requestId),old=await read('auditLogs/'+input.requestId),action='crm-admin-workflow-'+input.bucket;
     const fp=fingerprint(b,'admin-workflow',[input.requestId,input.leadId,input.expectedWorkflowRevision,input.bucket,input.nextFollowUpAt,input.closureReason],source);
@@ -305,7 +315,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // No assertion of verified contact, admission, enrollment or marketing consent.
   async qualify(token,input){
    guard(token);need(exact(input,['requestId','leadId','expectedBindingRevision','expectedRevision','decision','reason'])&&uuid(input.requestId)&&uuid(input.leadId)&&rev(input.expectedBindingRevision)&&rev(input.expectedRevision)&&input.expectedRevision<Number.MAX_SAFE_INTEGER&&Object.hasOwn(qualificationReasons,input.decision)&&qualificationReasons[input.decision].includes(input.reason));
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision);
     need(b.qualificationApproved);
     const read=readFrom(tx),leadRef=db.doc('leads/'+input.leadId),row=await read('leads/'+input.leadId);
@@ -336,7 +346,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   async openCase(token,input){
    guard(token);need(exact(input,['requestId','leadId','expectedBindingRevision','expectedRevision','offeringId','cycleId'])&&[input.requestId,input.leadId,input.offeringId,input.cycleId].every(uuid)&&rev(input.expectedBindingRevision)&&rev(input.expectedRevision));
    const id=newId();need(uuid(id)&&id!==input.requestId&&id!==input.leadId);
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);
     const lead=await qualifiedLead(tx,token,b,input.leadId);need(lead.row.revision===input.expectedRevision);
     await mappedOffering(tx,b,lead,input.offeringId,input.cycleId);
@@ -358,19 +368,19 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   },
   async getCase(token,input){
    guard(token);need(exact(input,['admissionCaseId','expectedBindingRevision'])&&uuid(input.admissionCaseId)&&rev(input.expectedBindingRevision));
-   return db.runTransaction(async tx=>{const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);const {c,lead}=await loadCase(tx,token,b,input.admissionCaseId);return {...caseView(c),workflow:workflowView(lead.row)};},{readOnly:true});
+   return run(async tx=>{const b=await currentBinding(tx,token,input.expectedBindingRevision);casePolicy(b);const {c,lead}=await loadCase(tx,token,b,input.admissionCaseId);return {...caseView(c),workflow:workflowView(lead.row)};},{readOnly:true});
   },
   async createPhysicalLead(token,input){
    guard(token);need(channel==='physical'&&validRetentionDays(physicalRetentionDays)&&exact(input,['expectedBindingRevision','requestId','programme','adultName','studentName','mobile','level','campusPreference','captureMethod','callbackRequested'])&&rev(input.expectedBindingRevision));
    const {expectedBindingRevision,...capture}=input,leadId=newId(),inquiryId=newId(),receipt=newId();
    need([leadId,inquiryId,receipt].every(uuid)&&new Set([leadId,inquiryId,receipt,input.requestId]).size===4);
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,expectedBindingRevision);need(b.contactAccessApproved&&Object.hasOwn(b.programmes,capture.programme));
     const programmeId=b.programmes[capture.programme];need(uuid(programmeId));
     const programme=await readFrom(tx)('programmes/'+programmeId);need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
     const n=physicalNormalized(capture,{scope:b.scope,actorPersonId:b.principal.personId,programmeId}),asOf=now();
     const raw=newPhysicalSource(n,{rateSecret,receipt,now:asOf,retentionDays:physicalRetentionDays});
-    const sourceRef=db.doc(sourceCollection+'/'+n.requestId),old=(await tx.get(sourceRef)).data();
+    const sourceRef=db.doc(sourceCollection+'/'+n.requestId),old=await readFrom(tx)(sourceCollection+'/'+n.requestId);
     if(old!==undefined){
      // Same request is reserved across both channels; conflicting content or scope is denied.
      need(old.fingerprint===raw.fingerprint);
@@ -390,7 +400,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   },
   async inspect(token,input){
    guard(token);validateInput(input);
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision);
     // Only a missing exact physical request is reported as absent. Do not
     // classify corrupt, expired, foreign or revoked records as absent.
@@ -406,7 +416,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(channel==='online');validateInput(input);
    const leadId=newId(),inquiryId=newId();
    need(uuid(leadId)&&uuid(inquiryId)&&leadId!==inquiryId);
-   return db.runTransaction(async tx=>{
+   return run(async tx=>{
     const {b,sourceRef,source,programmeId,existing}=await resolve(tx,token,input);
     if(existing)return {...existing,replayed:true};
     need(![source.requestId,source.receipt].includes(leadId)&&![source.requestId,source.receipt].includes(inquiryId));

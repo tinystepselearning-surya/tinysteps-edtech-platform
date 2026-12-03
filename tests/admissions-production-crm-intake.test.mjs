@@ -25,19 +25,19 @@ async function fixture(){
  rows.set(bindingPath,{configurationEntryId:id,configurationKey:id,scopeType:'platform',tenantId:null,revision:1,value:{status:'approved',registryCommit:'a'.repeat(40),storageApproved:true,privacyApproved:true,retentionVerified:true,principal,scope,programmeBindings:{'neet-ug':programmeId}}});
  const submit=createEnquiryService({enabled:true,retentionDays:30,rateSecret,now:()=>now,receiptId:()=>receipt,store:{async accept(x){rows.set('publicEnquiries/'+x.id,{...x.record,fingerprint:x.fingerprint});return {receipt};}}});
  await submit({version:3,requestId:sourceRequestId,landingPath:'/jee/',programme:'neet-ug',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},{verified:true,appId:'test',rateSubject:'test'});
- let failWrite=false,tail=Promise.resolve();
+ let failWrite=false,tail=Promise.resolve();const readCounts=new Map();
  // Serialized transactional fake: validates read-before-write, rollback and exact write sets.
  // Actual Firestore concurrent transaction coverage is separate from this unit test.
  const db={doc:path=>path,runTransaction(fn){
   const work=tail.then(async()=>{const next=new Map([...rows].map(([k,v])=>[k,structuredClone(v)]));let writing=false;const tx={
-   async get(path){assert.equal(writing,false);return {data:()=>structuredClone(next.get(path))};},
+   async get(path){assert.equal(writing,false);readCounts.set(path,(readCounts.get(path)??0)+1);return {data:()=>structuredClone(next.get(path))};},
    create(path,v){writing=true;assert.ok(!next.has(path));next.set(path,structuredClone(v));},
    update(path,v){writing=true;assert.ok(next.has(path));if(failWrite)throw Error('Injected write failure');next.set(path,{...next.get(path),...structuredClone(v)});}
   };const result=await fn(tx);rows.clear();for(const [k,v] of next)rows.set(k,v);return result;});tail=work.catch(()=>{});return work;
  }};
  const authorize=({token,read})=>withVerifiedOwnerRead({token,verify:async t=>{if(t!=='valid')throw Error('Denied');return {aud:project,email_verified:true,uid,firebase:{sign_in_provider:'password'}};},readTransaction:fn=>fn(read)},p=>p);
  const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,registryCommit:'a'.repeat(40),now:()=>now,enabled:true,...extra});
- return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,fail:()=>{failWrite=true;}};
+ return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,readCounts,fail:()=>{failWrite=true;}};
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
@@ -228,4 +228,16 @@ test('physical recovery reports only a missing request as absent and rejects sta
  await assert.rejects(()=>svc.updateWorkflow('valid',{...move,requestId:randomUUID()}),e=>e.code==='CRM_COMMAND_REJECTED');
  assert.equal((await svc.updateWorkflow('valid',move)).replayed,true);
  f.rows.get('publicEnquiries/'+requestId).consent.callbackRequested=false;await assert.rejects(()=>svc.inspect('valid',inspect));
+});
+
+test('transaction-local reads deduplicate repeated point reads without persisting authority across operations',async()=>{
+ const f=await fixture(),svc=f.service(),lead=await svc.deliver('valid',f.input);
+ f.readCounts.clear();await svc.getLead('valid',{leadId:lead.leadId,expectedBindingRevision:1});
+ assert.equal(f.readCounts.get('leads/'+lead.leadId),1);
+ assert.equal(f.readCounts.get(f.sourcePath),1);
+ assert.equal(f.readCounts.get(f.grantPath),1);
+ assert.equal(f.readCounts.get('programmes/'+f.programmeId),1);
+ f.rows.get(f.grantPath).status='inactive';
+ await assert.rejects(()=>svc.getLead('valid',{leadId:lead.leadId,expectedBindingRevision:1}));
+ assert.equal(f.readCounts.get(f.grantPath),2);
 });

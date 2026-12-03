@@ -130,7 +130,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   await submit(request(ids[2],'neet-ug'),client);
   await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
   await verifyPhysicalProductionTransaction({db,rateSecret});
-  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,adminDashboardQueriesVerified:true,physicalProductionTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,adminDashboardQueriesVerified:true,physicalProductionTransactionVerified:true,transactionLocalReadReuseVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
@@ -175,6 +175,12 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,status:'qualified'})).records.length,0);
   assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,after:a.leadId})).records.length,0);
   await assert.rejects(()=>service.listLeads('fictional-test-authority',{...pageInput,status:'qualified',after:a.leadId}));
+  const counts=new Map();let queryReads=0;
+  const measuredDb={doc:path=>db.doc(path),collection:path=>db.collection(path),runTransaction:(fn,options)=>db.runTransaction(tx=>fn({get:async ref=>{const snap=await tx.get(ref);if(typeof ref.path==='string'&&typeof snap.data==='function')counts.set(ref.path,(counts.get(ref.path)??0)+1);else queryReads+=snap.size??0;return snap;}}),options)};
+  const measured=createProductionCrmIntake({db:measuredDb,enabled:true,rateSecret,registryCommit:'a'.repeat(40),authorize:async({token})=>{assert.equal(token,'fictional-test-authority');return principal;}});
+  const measuredPage=await measured.listLeads('fictional-test-authority',pageInput);assert.equal(measuredPage.records.length,1);assert.equal(queryReads,1);
+  assert.equal(counts.get(collection+'/'+sourceRequestId),1);assert.equal(counts.has(leadPath),false);assert.equal(counts.get(inquiryPath),1);assert.equal(counts.get('programmes/'+programmeId),1);assert.equal([...counts.values()].reduce((a,b)=>a+b,0),5);
+  console.log('CRM bounded directory read rehearsal',JSON.stringify({pageRows:1,pointReads:5,queryDocumentReads:queryReads,authority:'injected fixture',billingVerified:false}));
   const qualification={requestId:qualificationRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'};
   await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));
   await db.doc(bindingPath).update({'value.qualificationApproved':true});
