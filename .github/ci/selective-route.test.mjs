@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {focusedProfile,selectRoute} from './selective-route.mjs';
 const base='a'.repeat(40),head='b'.repeat(40),tree='c'.repeat(40);
 const cloud='scripts/admissions-crm-cloud-preflight.mjs', companion='tests/admissions-crm-cloud-preflight.test.mjs';
@@ -45,5 +46,17 @@ test('native exact app-bound merge gate and administrator enforcement required',
  const valid=branch();
  for(const protection of [undefined,{required_status_checks:{enforcement_level:'non_admins',checks:[{context:'EDX applicable CI merge gate',app_id:15368}]}},{required_status_checks:{enforcement_level:'everyone',checks:[]}},{required_status_checks:{enforcement_level:'everyone',checks:[{context:'EDX applicable CI merge gate',app_id:1}]}}]){
    assert.equal(selectRoute(env,git([m('README.md')]),()=>({...valid,protection})).profile,'full');
+ }
+});
+
+test('affected artifact producers preserve full profile and exact UI scope guards',()=>{
+ for(const [file,profile,opposite] of [['academy-unified-public.yml','academy-ui','admissions-ui'],['admissions-hosting-release.yml','admissions-ui','academy-ui']]){
+  const text=readFileSync(new URL('../workflows/'+file,import.meta.url),'utf8');
+  const guard="(steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == '"+profile+"')";
+  assert.ok(text.includes('Require valid CI routing decision'));
+  const conditions=text.split('\n').filter(l=>/if:.*steps\.selective\.outputs\.profile/.test(l));
+  assert.ok(conditions.length>=20);
+  assert.ok(conditions.every(l=>l.includes(guard)&&!l.includes(opposite)));
+  assert.ok(text.includes('workflow_call:')&&text.includes('workflow_dispatch:'));
  }
 });
