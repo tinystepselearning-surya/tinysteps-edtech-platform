@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {disabledProduction} from './admissions-enquiry-routing-stage.mjs';
-import {planFamilyIntakeBrowserPolicy} from '../packages/academy/site/online-enquiry-release-plan.mjs';
+import {planFamilyIntakeBrowserPolicy,isFamilyProviderProbeDestination} from '../packages/academy/site/online-enquiry-release-plan.mjs';
 const origin='https://academy.tinystepslearning.com',prefix=origin+'/__cf-family-local-csp-probe__/',endpoint='https://admissions.tinystepslearning.com/api/public-enquiry';
 const dir=resolve('release-evidence/admissions-multibrand/online-enquiry-browser-candidate');
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -24,7 +24,6 @@ async function main(){
  try{
   const ctx=await browser.newContext({serviceWorkers:'block',acceptDownloads:false});const page=await ctx.newPage();let timer,finish,fail;
   const result=new Promise((ok,no)=>{finish=ok;fail=no;});result.catch(()=>{});
-  const allowedExternal=u=>u.href===endpoint||u.protocol==='https:'&&((['www.google.com','www.gstatic.com','recaptcha.google.com'].includes(u.hostname)&&u.pathname.startsWith('/recaptcha/'))||u.hostname==='firebaseappcheck.googleapis.com');
   await ctx.route('**/*',async r=>{
    const req=r.request(),u=new URL(req.url());
    if(u.href.startsWith(prefix)){
@@ -35,7 +34,7 @@ async function main(){
     if(assets.has(name))return r.fulfill({status:200,headers,contentType:'text/javascript',body:assets.get(name)});
     return r.fulfill({status:404,headers,body:'Not found'});
    }
-   if(allowedExternal(u))return r.continue();
+   if(isFamilyProviderProbeDestination(u))return r.continue();
    return r.abort();
   });
   await page.exposeBinding('completeProbe',({frame},evidence)=>{if(frame===page.mainFrame()&&frame.url()===prefix)finish(evidence);});
