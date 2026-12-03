@@ -11,6 +11,7 @@ import {renderCoachingEnquiryReview,renderOnlineEnquiryCta} from '../packages/ac
 import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createPublicPhysicalService,physicalPublicOrigin,physicalPublicNotice,validatePublicPhysicalSource} from '../infrastructure/admissions/public-enquiry/functions/physical-public-source.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
 import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
@@ -258,7 +259,20 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,basicPublicTransportVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ // Real Firestore transaction, explicit campus origin, no App Check token.
+ const campusRequest={version:5,requestId:randomUUID(),landingPath:'/sri-raama/campuses/kukatpally/',programme:'jee',stream:'mpc',adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'+919888888888',level:'class-10',campusPreference:'kukatpally',adultAttested:true,callbackRequested:true,noticeVersion:physicalPublicNotice};
+ const campusSubmit=createPublicPhysicalService({enabled:true,store,retentionDays:30,rateSecret}),campusHandler=createEnquiryHandler({enabled:true,mode:'basic',allowedOrigin:physicalPublicOrigin,submit:campusSubmit});
+ const sendCampus=async(body,origin=physicalPublicOrigin)=>{
+  const result={headers:{}},res={set:(k,v)=>{result.headers[k]=v;return res;},status:s=>{result.status=s;return res;},json:v=>{result.body=v;return res;},end:()=>res};
+  await campusHandler({method:'POST',originalUrl:'/api/public-enquiry',rawBody:Buffer.from(JSON.stringify(body)),get:k=>({'Origin':origin,'Content-Type':'application/json'}[k])},res);return result;
+ };
+ assert.equal((await sendCampus(campusRequest,academyOrigin)).status,403);assert.equal((await sendCampus({...campusRequest,callbackRequested:false})).status,400);
+ const campusA=await sendCampus(campusRequest),campusB=await sendCampus(campusRequest);assert.equal(campusA.status,201);assert.deepEqual(campusA.body,campusB.body);
+ const campusRow=(await env.db.collection(collection).doc(campusRequest.requestId).get()).data();
+ assert.equal(campusRow.receipt,campusA.body.receipt);assert.equal(campusRow.campusPreference,'kukatpally');assert.equal(campusRow.stream,'mpc');assert.equal(campusRow.source,'sri-raama-website');assert.equal(campusRow.actorPersonId,undefined);
+ assert.equal(validatePublicPhysicalSource({id:campusRequest.requestId,record:campusRow,rateSecret,asOf:Date.now()}).receipt,campusA.body.receipt);
+ assert.equal((await sendCampus({...campusRequest,stream:'bipc'})).status,409);
+ const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,basicPublicTransportVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,campusRecordsVerified:1,campusPublicIntakeVerified:true,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{
