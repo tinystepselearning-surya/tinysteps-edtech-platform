@@ -52,7 +52,7 @@ try{
   assert.equal(await page.locator('#bucket-filter').inputValue(),'new');
   assert.equal(await page.locator('#bucket-filter-segments button[data-value="new"]').getAttribute('aria-pressed'),'true');
   await page.locator('#bucket-filter-segments button[data-value="all"]').click();
-  await page.getByRole('button',{name:'Manage lead'}).first().click();await page.getByText('Lead loaded.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Manage lead'}).first().click();await page.getByText('Lead loaded.',{exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:'Open WhatsApp'}).count(),0);assert.equal(await page.getByRole('button',{name:'Show callback contact'}).isVisible(),false);
   await page.locator('#new-bucket-segments button[data-value="contacted"]').click();
   await page.getByRole('button',{name:'Preview update'}).click();await page.getByText('Preview: workflow selection only. No record updated.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Incoming enquiries'}).click();

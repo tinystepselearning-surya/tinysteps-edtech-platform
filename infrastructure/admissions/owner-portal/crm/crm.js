@@ -17,6 +17,19 @@ export function istToUtc(value){
  const d=new Date(value+':00.000Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,16)!==value)throw Error('Choose a valid IST time');
  return new Date(value+':00+05:30').toISOString();
 }
+// Contact details are released only by the authenticated, consent-aware CRM API.
+// Click-to-chat chooses the recipient; the active WhatsApp Business session
+// determines the sender. Never encode a student's name, receipt or other lead data.
+export function callbackContactActions(contact,leadId,channel){
+ if(!['online','physical'].includes(channel)||!contact||contact.leadId!==leadId||typeof leadId!=='string'||!leadId||contact.callbackRequested!==true||contact.marketingAuthorized!==false||contact.contactVerified!==false||typeof contact.mobile!=='string'||!/^\+[1-9][0-9]{7,14}$/.test(contact.mobile)||/^\+91(?![6-9][0-9]{9}$)/.test(contact.mobile))throw Error('Callback contact unavailable');
+ const draft=channel==='physical'?'Hello, this is the Tiny Steps admissions team. Thank you for your Sri Raama admissions enquiry. Is this a convenient time to discuss your enquiry?':'Hello, this is the Tiny Steps Academy team. Thank you for your enquiry. Is this a convenient time to discuss our online programmes?';
+ return {tel:'tel:'+contact.mobile,whatsapp:'https://wa.me/'+contact.mobile.slice(1)+'?text='+encodeURIComponent(draft)};
+}
+export function tomorrowFollowUpIst(now=Date.now()){
+ if(!Number.isFinite(now))throw Error('Choose a valid follow-up time');
+ // Tomorrow at the same approximate IST time, rounded down to a minute.
+ return new Date(now+86400000+19800000).toISOString().slice(0,16);
+}
 const journalKey='admissions-crm-pending-v1';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v);
 export function recoveryReference(p){
@@ -223,7 +236,28 @@ $('qualification-filter').addEventListener('change',()=>run(async()=>{$('due-fil
 $('dismiss').addEventListener('click',clearDetail);
 $('new-bucket').addEventListener('change',toggleFields);
 $('history-next').addEventListener('click',()=>run(()=>loadHistory(historyCursor)));
-$('reveal-contact').addEventListener('click',()=>run(async()=>{if(!selected)return;const c=await api('get-online-lead-contact',{...base(),leadId:selected.leadId});$('contact').replaceChildren();el('p','Parent: '+c.adultName,$('contact'));el('p','Student: '+c.studentName,$('contact'));el('p','Callback number: '+c.mobile,$('contact'));el('p','Callback requested; contact not independently verified.',$('contact'));}));
+$('reveal-contact').addEventListener('click',()=>run(async()=>{
+ if(!selected||pending||selected.workflow.bucket==='closed')return;
+ const lead=selected,scope=context,op=scope.scope.channel==='physical'?'get-physical-lead-contact':'get-online-lead-contact';
+ if(!scope.operations.includes(op))throw Error('Contact access unavailable');
+ $('contact').replaceChildren();
+ const c=await api('get-online-lead-contact',{...base(),leadId:lead.leadId});
+ if(selected!==lead||context!==scope||$('detail').hidden)return;
+ const actions=callbackContactActions(c,lead.leadId,scope.scope.channel),panel=$('contact');
+ el('p','Parent: '+c.adultName,panel);el('p','Student: '+c.studentName,panel);el('p','Callback number: '+c.mobile,panel);el('p','Callback requested; contact not independently verified.',panel,'muted');
+ const bar=el('div',null,panel,'contact-actions');
+ const call=el('a','Call parent',bar,'contact-action');call.href=actions.tel;
+ const chat=el('a','Open WhatsApp',bar,'contact-action whatsapp-action');chat.href=actions.whatsapp;chat.target='_blank';chat.rel='noopener noreferrer';chat.referrerPolicy='no-referrer';
+ el('p','Use your signed-in Tiny Steps Business WhatsApp account. Review the draft before sending. Opening a call or chat does not confirm contact.',panel,'muted');
+ const shortcuts=el('div',null,panel,'contact-actions');
+ const canUpdate=scope.operations.includes(scope.scope.channel==='physical'?'update-physical-lead-workflow':'update-online-lead-workflow');
+ if(canUpdate){
+  const prepare=bucket=>{if(selected!==lead||context!==scope||pending)return;$('new-bucket').value=bucket;if(bucket==='follow-up')$('due').value=tomorrowFollowUpIst();else $('due').value='';$('closure').value='';toggleFields();$('update-form').scrollIntoView({block:'nearest'});msg('Review the selected update, then save to confirm.');};
+  button(shortcuts,'Prepare contacted update',()=>prepare('contacted'));
+  button(shortcuts,'Follow up tomorrow',()=>prepare('follow-up'));
+ }
+ button(shortcuts,'Hide contact details',()=>{panel.replaceChildren();});
+}));
 $('update-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(!selected)return;const bucket=$('new-bucket').value;await mutate('update-online-lead-workflow',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedWorkflowRevision:selected.workflow.revision,bucket,nextFollowUpAt:bucket==='follow-up'?istToUtc($('due').value):null,closureReason:bucket==='closed'?$('closure').value:null});});});
 for(const [id,decision,reason] of [['qualify','qualified','ready-for-counselling'],['close-qualification','closed','not-proceeding']])$(id).addEventListener('click',()=>run(async()=>{if(selected)await mutate('qualify-online-lead',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedRevision:selected.revision,decision,reason});}));
 $('retry').addEventListener('click',()=>run(retry));
