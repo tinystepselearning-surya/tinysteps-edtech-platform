@@ -83,6 +83,7 @@ try{
   await enter();await tab.waitForFunction(()=>document.querySelector('#message').textContent.includes('Sign-in unavailable'));assert.ok(!(await tab.locator('#workspace').isVisible()));assert.equal(await tab.locator('#password').inputValue(),'');
   allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');// Compact overview deliberately groups staff and institutions into one disclosure.
   assert.equal(await tab.locator('#workspace .modules > article').count(),2);
+  assert.ok(await tab.getByRole('heading',{name:'Operations overview'}).isVisible());
   const nav=tab.getByRole('navigation',{name:'Administration'});
   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Overview','CRM','Search intelligence']);
   assert.equal(await nav.getByRole('link',{name:'Overview',exact:true}).getAttribute('aria-current'),'page');
