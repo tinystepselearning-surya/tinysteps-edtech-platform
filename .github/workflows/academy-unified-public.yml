@@ -144,10 +144,19 @@ jobs:
           node scripts/build-academy-enquiry-browser-candidate.mjs
           node --test tests/admissions-public-online-enquiry.test.mjs
           node scripts/prepare-academy-full-family-intake-release.mjs
+          node --test tests/full-family-intake-readiness.test.mjs
+          node scripts/full-family-intake-readiness.mjs --prepare-provider-stage
+          node scripts/full-family-intake-readiness.mjs --verify-artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: academy-full-family-intake-review
           path: release-evidence/academy-full-family-intake-release-review/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-full-provider-stage-review
+          path: release-evidence/academy-full-provider-stage/
           if-no-files-found: error
           retention-days: 7
       - name: Package full-learning public candidate
