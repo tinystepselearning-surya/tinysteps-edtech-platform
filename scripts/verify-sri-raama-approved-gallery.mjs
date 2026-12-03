@@ -85,10 +85,17 @@ try{
  const reduce=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
  await reduce.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const mobile=await reduce.newPage();await mobile.goto(origin+'/sri-raama/',{waitUntil:'load'});
- const mobileStage=mobile.locator('[data-stage]');await mobileStage.scrollIntoViewIfNeeded();
- assert.equal(await mobileStage.locator('[data-pause]').textContent(),'Motion off');assert.ok(await mobileStage.locator('[data-pause]').isDisabled());
+ const mobileRail=mobile.locator('#visual-achievements [data-rail]');await mobileRail.scrollIntoViewIfNeeded();
+ assert.equal(await mobileRail.locator('[data-pause]').textContent(),'Motion off');assert.ok(await mobileRail.locator('[data-pause]').isDisabled());
  const bounds=await mobile.locator('html').evaluate(el=>[el.clientWidth,el.scrollWidth]);assert.ok(bounds[1]<=bounds[0]+2);
- await mobileStage.locator('[data-next]').click();assert.equal(await mobileStage.locator('[data-active]').getAttribute('data-index'),'1');
+ await mobileRail.locator('[data-next]').click();assert.ok(await mobileRail.locator('.srvg-window').evaluate(el=>el.scrollLeft>0));
+ const values=mobile.locator('#whole-student-life');assert.equal(await values.locator('.sr-value-card img').count(),6);
+ for(const image of await values.locator('.sr-value-card img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(el=>el.decode());assert.ok(await image.evaluate(el=>el.naturalWidth>0));}
+ await values.locator('[data-values-prev]').click();
+ assert.ok(await values.locator('[data-values-pause]').isDisabled());
+ assert.equal(await mobile.locator('#merit-scholarships .award-card').count(),3);
+ assert.doesNotMatch(await mobile.locator('#merit-scholarships').innerText(),/Owner review|proposed initiative|regulatory clearance/i);
+
  await reduce.close();console.log('PASS editorial transitions, pause, filmstrip coverage, viewer and reduced motion');
  const owner=await fetch(origin+'/surya/');assert.equal(owner.status,200);assert.match(owner.headers.get('x-robots-tag'),/noindex/);assert.equal(owner.headers.get('cache-control'),'no-store');for(const route of manifest.routes.filter(r=>!routes.includes(r.path))){const html=await(await fetch(origin+route.path)).text();assert.doesNotMatch(html,/id="visual-achievements"|\/images\/sri-raama\/gallery\.js/);}
  console.log('PASS all nine WebP files and 12 production-artifact browser route/viewport checks under configured CSP. No deployment.');
