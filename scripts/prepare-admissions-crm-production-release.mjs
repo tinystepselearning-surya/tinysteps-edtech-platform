@@ -1,5 +1,6 @@
 // Production-target candidate. Offline assembly only; does not authorize or deploy.
 import assert from 'node:assert/strict';
+import {patchUnifiedVideoPortal} from './admissions-unified-video-portal.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,cpSync,mkdirSync,rmSync,readdirSync,lstatSync} from 'node:fs';
 import {resolve,relative} from 'node:path';
@@ -118,6 +119,13 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  assert.ok(sharedStart>=0);
  const reviewCss=resolve(reviewSite,'surya/crm/crm.css');
  writeFileSync(reviewCss,readFileSync(reviewCss,'utf8')+'\n'+sharedCss.slice(sharedStart));
+ if(html.includes('id="video-library"')){
+  const start=portalReview.indexOf('<section id="video-library"'),end=portalReview.indexOf('<section id="search-intelligence"',start),styleStart=sharedCss.indexOf('\n#video-library{');
+  assert.ok(start>=0&&end>start&&styleStart>=0);
+  const patched=patchUnifiedVideoPortal({html,js:readFileSync(reviewJs,'utf8'),css:readFileSync(reviewCss,'utf8'),video:portalReview.slice(start,end),videoCss:sharedCss.slice(styleStart)});
+  writeFileSync(reviewHtml,patched.html);writeFileSync(resolve(reviewSite,'surya/index.html'),patched.html);writeFileSync(reviewJs,patched.js);writeFileSync(reviewCss,patched.css);
+  execFileSync(process.execPath,['--check',reviewJs],{stdio:'inherit'});
+ }
  const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
  const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
  for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);

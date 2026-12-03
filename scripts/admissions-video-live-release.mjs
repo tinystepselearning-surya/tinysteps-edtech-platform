@@ -6,6 +6,7 @@ import {resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {patchUnifiedVideoPortal} from './admissions-unified-video-portal.mjs';
 import {addPlacementSection,placementAsset,placementStyle,placementClient,placementCss,placementIntegrity} from './admissions-video-placement.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),project='tiny-steps-admissions',site='sites/'+project,region='asia-south1',host='https://admissions.tinystepslearning.com',api='https://firebasehosting.googleapis.com/v1beta1/';
 const owner='infrastructure/admissions/owner-portal/',out=resolve(root,'release-evidence/admissions-video-live');
@@ -79,15 +80,33 @@ async function prepare(publication){
  const html=await liveText('/surya/'),js=await liveText('/surya/portal.js'),css=await liveText('/surya/portal.css');
  const marker='<section id="search-intelligence"',video=sourceHtml.slice(sourceHtml.indexOf('<section id="video-library"'),sourceHtml.indexOf(marker));
  assert.ok(video.startsWith('<section id="video-library"')&&video.endsWith('</section>'));
+ const unified=html.includes('id="admin-shell"');
+ const videoCss=sourceCss.slice(sourceCss.indexOf('\n#video-library{'));assert.ok(videoCss.startsWith('\n#video-library{'));
  if(!html.includes('id="video-library"')){
-  // Only change the known original portal implementation, never overwrite unknown live JS.
-  assert.ok(js===oldPortal||js===newPortal,'Live portal JS has diverged; stop and reconcile');
-  if(js===oldPortal)assert.ok(!html.includes('id="portal-root"'),'Old portal HTML mismatch');else assert.ok(html.includes('id="portal-root"'),'New portal HTML mismatch');
-  assert.equal(html.split(marker).length,2);assert.ok(inventory['/surya/index.html']&&inventory['/surya/portal.js']&&inventory['/surya/portal.css']);
-  changes['/surya/index.html']=html.replace(marker,video+marker).replace('<a href="#search-intelligence">Search intelligence</a>','<a href="#video-library">Videos</a><a href="#search-intelligence">Search intelligence</a>');
-  changes['/surya/portal.js']=js===oldPortal?oldWithVideos:sourceJs;
-  const start=sourceCss.indexOf('\n#video-library{');assert.ok(start>=0);changes['/surya/portal.css']=css+sourceCss.slice(start);
- }else{assert.ok(js===sourceJs||js===oldWithVideos,'Already deployed video portal differs from current source; reconcile before release');}
+  assert.ok(inventory['/surya/index.html']&&inventory['/surya/portal.js']&&inventory['/surya/portal.css']);
+  if(unified){
+   assert.equal(js,newPortal,'Unified portal shared JS has diverged');
+   const crmHtml=await liveText('/surya/crm/'),crmJs=await liveText('/surya/crm/crm.js'),crmCss=await liveText('/surya/crm/crm.css');
+   assert.equal(crmHtml,html,'Unified entry pages differ; reconcile before release');
+   const adapter=execFileSync('git',['show','a5855ea63f7c7ffdf2fdaaa2a634d76141434f68:'+owner+'crm/review-adapter.js'],{cwd:root,encoding:'utf8'});
+   assert.ok(crmJs.startsWith("import {mountSearch} from '/surya/portal.js';\n"+adapter+'\n'),'Unknown live CRM adapter; stop');
+   for(const path of ['/surya/crm/index.html','/surya/crm/crm.js','/surya/crm/crm.css'])assert.ok(inventory[path],'Missing live CRM asset '+path);
+   const patched=patchUnifiedVideoPortal({html,js:crmJs,css:crmCss,video,videoCss});
+   changes['/surya/index.html']=patched.html;changes['/surya/crm/index.html']=patched.html;
+   changes['/surya/crm/crm.js']=patched.js;changes['/surya/crm/crm.css']=patched.css;changes['/surya/portal.js']=sourceJs;
+  }else{
+   assert.ok(js===oldPortal||js===newPortal,'Live portal JS has diverged; stop and reconcile');
+   if(js===oldPortal)assert.ok(!html.includes('id="portal-root"'),'Old portal HTML mismatch');else assert.ok(html.includes('id="portal-root"'),'New portal HTML mismatch');
+   assert.equal(html.split(marker).length,2);
+   changes['/surya/index.html']=html.replace(marker,video+marker).replace('<a href="#search-intelligence">Search intelligence</a>','<a href="#video-library">Videos</a><a href="#search-intelligence">Search intelligence</a>');
+   changes['/surya/portal.js']=js===oldPortal?oldWithVideos:sourceJs;
+   changes['/surya/portal.css']=css+videoCss;
+  }
+ }else{
+  assert.ok(js===sourceJs||js===oldWithVideos,'Already deployed video portal differs from current source; reconcile before release');
+  if(unified){assert.equal(await liveText('/surya/crm/'),html);assert.ok((await liveText('/surya/crm/crm.js')).includes('mountVideos'));assert.ok(html.includes('data-view="videos"'));}
+ }
+
  if(publication){
   assert.ok(html.includes('id="video-library"'),'Activate and test draft catalogue before publication');
   for(const [route,label] of mappings){

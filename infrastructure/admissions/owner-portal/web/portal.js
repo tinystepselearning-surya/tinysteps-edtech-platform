@@ -47,9 +47,10 @@ if(typeof document!=='undefined'&&document.getElementById('portal-root')){
 const project='tiny-steps-admissions',app='1:528333125571:web:ab049091470bbdf383ef76';
 const $=id=>document.getElementById(id);
 const form=$('sign-in'),submit=$('submit'),message=$('message'),pw=$('password'),email=$('email');
-let busy=false,videoToken=null,videoGeneration=0;
+let busy=false;
+const videoSession=mountVideos();
 const clearSearch=mountSearch(()=>!$('workspace').hidden);
-function logout(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';clearSearch();form.reset();$('workspace').hidden=true;$('login').hidden=false;message.textContent='';$('display-name').textContent='';email.focus();}
+function logout(){videoSession.leave();clearSearch();form.reset();$('workspace').hidden=true;$('login').hidden=false;message.textContent='';$('display-name').textContent='';email.focus();}
 $('sign-out').addEventListener('click',logout);
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;busy=true;submit.disabled=true;submit.textContent='Signing in…';form.setAttribute('aria-busy','true');$('auth-progress').hidden=false;$('auth-stage').textContent='Connecting securely…';message.textContent='';
@@ -66,11 +67,18 @@ form.addEventListener('submit',async e=>{
   if(!checked.ok)throw Error('authorization');
   const owner=await checked.json();
   if(owner.role!=='Platform owner'||!Array.isArray(owner.capabilities)||!owner.capabilities.includes('owner-session')||typeof owner.displayName!=='string')throw Error('authorization');
-  videoToken=result.idToken; $('display-name').textContent=owner.displayName;form.reset();message.textContent='';$('login').hidden=true;$('workspace').hidden=false;$('sign-out').focus();
+  videoSession.enter(result.idToken); $('display-name').textContent=owner.displayName;form.reset();message.textContent='';$('login').hidden=true;$('workspace').hidden=false;$('sign-out').focus();
  }catch{message.textContent='Sign-in unavailable. Check your credentials or contact the platform owner.';}
  finally{pw.value='';submit.disabled=false;submit.textContent='Sign in';form.removeAttribute('aria-busy');$('auth-progress').hidden=true;busy=false;}
 });
 
+
+}
+
+// Shared video workspace. Token remains only in the verified owner's document memory.
+export function mountVideos(){
+ const $=id=>document.getElementById(id);
+ let videoToken=null,videoGeneration=0;
 const videoCategories=['Student testimonial','Alumni testimonial','Parent testimonial','Academic leadership','Classroom learning','Campus tour','Sports','Wellbeing','Cultural activities','Achievements','Institution overview'];
 const videoPlacements=['homepage','jee','neet','eapcet','mpc','bipc','mec','cec','campus-life','digital-learning','leadership','achievements','kukatpally','nizampet','mehdipatnam','gudimalkapur','miyapur-ac','miyapur-girls'];
 let videoRows=[],videoRevision=0,videoEditing=null,videoPublish=false,videoBusy=false;
@@ -130,4 +138,5 @@ $('video-load').onclick=async()=>{if(videoBusy)return;videoBusy=true;const gener
 $('video-reset').onclick=resetVideo;
 $('video-form').addEventListener('submit',async e=>{e.preventDefault();if(videoBusy)return;videoBusy=true;const generation=videoGeneration;try{const placementSettings=readMapping();if(mappingOnly){await videoApi({op:'remap',id:videoEditing,revision:videoRevision,placements:placementSettings.map(x=>x.placement),placementSettings});resetVideo();await refreshVideos();vstatus('Placement changes saved.');return;}const video=Object.fromEntries(videoFields.map(k=>[k,$('video-'+k).value]));video.durationSeconds=Number(video.durationSeconds);video.tags=$('video-tags').value.split(',').map(x=>x.trim()).filter(Boolean);video.placements=placementSettings.map(x=>x.placement);video.placementSettings=placementSettings;Object.assign(video,readSearchDetails());for(const k of videoChecks)video[k]=$('video-'+k).checked;await videoApi({op:'save',video,revision:videoRevision});resetVideo();await refreshVideos();vstatus('Draft saved in Firestore.');}catch(e){if(generation===videoGeneration)vstatus(e.message);}finally{videoBusy=false;}});
 
+ return {enter(token){if(typeof token!=='string'||!token)throw Error('Video session unavailable');videoToken=token;videoGeneration++;},leave(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';}};
 }
