@@ -123,6 +123,7 @@ function createCommandCentre(){
 
 }
 
+export function defaultCrmView(context){return context?.scope?.channel==='online'&&context.operations?.includes('list-online-inbox')&&context.operations?.includes('deliver-online-source')?'inbox':'leads';}
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),root='/surya/api/crm-production/';
 let context=null,scopes=[],csrf=null,rows=[],selected=null,cursor=null,nextCursor=null,historyCursor=null,view='leads',busy=false,pending=null;
@@ -212,7 +213,6 @@ async function retry(){
  clearPending();resetPhysicalForm();recovery();msg('Update confirmed. Refreshing records…');
  const id=p.data.leadId??result.leadId;view='leads';setTab();await loadPage();if(id)await openLead(id);msg('Update confirmed.');
 }
-export function defaultCrmView(context){return context?.scope?.channel==='online'&&context.operations?.includes('list-online-inbox')&&context.operations?.includes('deliver-online-source')?'inbox':'leads';}
 function setScope(){const physical=context?.scope.channel==='physical';commandCentre.show(physical?'physical':'online');$('scope-note').textContent=physical?'Administrator-recorded physical enquiries.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical;$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view=defaultCrmView(context);setTab();syncSegments();}
 function setTab(){const lead=view==='leads';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
 $('sign-in').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
