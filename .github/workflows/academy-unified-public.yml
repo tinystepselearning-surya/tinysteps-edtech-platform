@@ -159,6 +159,14 @@ jobs:
           path: release-evidence/academy-full-provider-stage/
           if-no-files-found: error
           retention-days: 7
+      - name: Prepare basic lead collection release (no deployment)
+        run: node scripts/prepare-academy-basic-intake-release.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-basic-intake-review
+          path: release-evidence/academy-basic-intake-review/
+          if-no-files-found: error
+          retention-days: 7
       - name: Package full-learning public candidate
         if: success()
         run: tar -czf release-evidence/academy-full-learning-public.tar.gz -C release-evidence/academy-full-learning-public site firebase.unified-public.json manifest.json full-learning-hosting-verification.json search-report.json
