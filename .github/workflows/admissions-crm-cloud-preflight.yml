@@ -27,9 +27,6 @@ jobs:
     environment: admissions-production-preview
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    concurrency:
-      group: admissions-production-preview
-      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -53,5 +50,11 @@ jobs:
           service_account: admissions-crm-preflight@tiny-steps-admissions.iam.gserviceaccount.com
           project_id: tiny-steps-admissions
       - uses: google-github-actions/setup-gcloud@v3
+      - name: Confirm federated principal
+        run: |
+          set -euo pipefail
+          [[ "$(gcloud auth list --filter=status:ACTIVE --format='value(account)')" == 'admissions-crm-preflight@tiny-steps-admissions.iam.gserviceaccount.com' ]]
+          gcloud auth print-access-token >/dev/null
+          echo 'Federated credential exchange verified (no token printed).'
       - name: Read-only production verification
         run: node scripts/admissions-crm-cloud-preflight.mjs

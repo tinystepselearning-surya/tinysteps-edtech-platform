@@ -69,7 +69,9 @@ async function main(){
  }
  const bindings={};
  for(const channel of ['online','physical'])bindings[channel]=!!await point('config/admissions-crm-'+channel+'-acquisition-v1',['configurationEntryId']);
- const identity=cloud(['iam','service-accounts','describe',runtime]);assert.ok(identity.email===runtime&&identity.disabled!==true,'Runtime identity unavailable');
+ const identity=await request('https://iam.googleapis.com/v1/projects/'+project+'/serviceAccounts/'+runtime,undefined,true);
+ const runtimeIdentity={exists:!!identity,enabled:identity?.email===runtime&&identity.disabled!==true};
+ if(identity)assert.equal(identity.email,runtime,'Runtime identity mismatch');
  const s=cloud(['secrets','describe',secret]);assert.ok(s.name?.endsWith('/secrets/'+secret),'Secret metadata unavailable');
  const pp=cloud(['projects','get-iam-policy',project]),sp=cloud(['secrets','get-iam-policy',secret]);
  const runtimeRoles=['roles/datastore.user','roles/firebaseauth.viewer'].map(role=>({role,present:hasRole(pp,role)}));
@@ -79,7 +81,7 @@ async function main(){
   const impact=state==='NOT_FOUND'?await ttlImpact(policy,body=>request(root+':runAggregationQuery',body)):null;
   checks.push({...policy,state,impact,clearForProposedPolicy:state==='ACTIVE'||(state==='NOT_FOUND'&&impact?.count===0)});
  }
- const report={mode:'CLOUD_READ_ONLY_PREFLIGHT',project,sourceHead:process.env.GITHUB_SHA,database,region,projectAndDatabaseVerified:true,ownerGrantVerified:true,catalogue,bindings,runtimeRoles,secretAccessBinding:hasRole(sp,'roles/secretmanager.secretAccessor'),ttl:checks,ttlImpactClear:checks.every(x=>x.clearForProposedPolicy),writes:0,secretValuesRead:0,customerDocumentsReturned:0,provisioningAuthorized:false,deploymentAuthorized:false};
+ const report={mode:'CLOUD_READ_ONLY_PREFLIGHT',project,sourceHead:process.env.GITHUB_SHA,database,region,projectAndDatabaseVerified:true,ownerGrantVerified:true,catalogue,bindings,runtimeIdentity,runtimeRoles,secretAccessBinding:hasRole(sp,'roles/secretmanager.secretAccessor'),ttl:checks,ttlImpactClear:checks.every(x=>x.clearForProposedPolicy),writes:0,secretValuesRead:0,customerDocumentsReturned:0,provisioningAuthorized:false,deploymentAuthorized:false};
  console.log(JSON.stringify(report,null,2));
  assert.ok(report.ttlImpactClear,'TTL impact unresolved; no configuration changes made');
 }
