@@ -27,8 +27,10 @@ for(const route of original.routes.filter(r=>r.indexable&&r.path.startsWith('/sr
  assert.equal(old.split('</head>').length,2);assert.equal(old.split('</body>').length,2);assert.ok(!old.includes('sr-public-intake'));
  let next=old.replace('</head>','<link rel="stylesheet" href="/assets/sr-public-intake.css"></head>');
  if(next.includes('<div class="sr-enquiry-actions">'))next=next.replace('<div class="sr-enquiry-actions">','<div class="sr-enquiry-actions">'+button);
+ else if(next.includes('<div class="hero-actions">'))next=next.replace('<div class="hero-actions">','<div class="hero-actions">'+button);
+ else{assert.equal(next.split('</main>').length,2);next=next.replace('</main>','<div class="wrap sr-enquiry-wrap">'+button+'</div></main>');}
  // Existing anchors remain useful without JS. The client enhances only labelled enquiry/apply CTA links.
- next=next.replace('</body>',button+dialog+'<script defer src="/assets/sr-public-intake.js" integrity="'+integrity+'"></script></body>');
+ next=next.replace('</body>',dialog+'<script defer src="/assets/sr-public-intake.js" integrity="'+integrity+'"></script></body>');
  writeFileSync(join(site,p),next);files.set(p,{path:p,sha256:sha(next)});changed.push(route.path);
 }
 assert.ok(changed.includes('/sri-raama/')&&changed.includes('/sri-raama/apply/')&&changed.length>=20);
