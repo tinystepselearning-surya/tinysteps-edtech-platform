@@ -1,0 +1,12 @@
+# CI-R03 — Site-scoped verification and bounded Academy inventory reads
+
+Extends the merged CI-R02 pilot. Retains the explicit EDX_SELECTIVE_CI=enabled activation control until accepted. No production authority. No new required status check, secrets or cloud configuration.
+
+## Routing contract
+Exact existing modifications only. Academy local homepage/discovery components and enumerated Academy styles -> academy-ui. Admissions homepage component, stylesheet and five known images -> admissions-ui. All mixed site, structural, shared package, application entry, route, analytics, dependency, auth, CRM, IAM, policy, unknown and non-PR changes remain full. Runtime must verify internal PR, exact current protected main, required EDX gate bound to GitHub Actions app 15368 with administrator enforcement, ancestry and tested tree. Invalid output fails closed. The focused EDX job runs whitespace/policy checks, locked installation, shared typecheck and explicit public UI/publication contracts; the affected site's existing complete artifact producer and existing specialist workflows still run. The unrelated site's broad job skips heavy steps only; original trigger, job and merge gate remain. No release artifact is fabricated. Full manual/reusable release checks remain intact.
+
+## Academy latency
+Previously observed complete student artifact verification step 559–632 seconds (includes several browser suites). This change parallelizes only independent read-only static Hosting manifest fetches (limit 8, per-request timeout). Every file hash, status, CSP and indexability assertion is retained. Failure drains outstanding workers then fails the job. The full browser suite, cold timing observations, screenshots and dependent ILP evidence remain sequential and unchanged. This is a bounded performance improvement, not a claim that Academy now runs in 1–5 minutes. Further browser sharding needs isolated runners and evidence aggregation, not deletion of release checks.
+
+## Acceptance
+Run exact-head full CI for this infrastructure change. Review allowlist, triggers and producer conditions; validate focused real PR runs after explicit activation, verify full fallback and artifact availability on the affected site. Record actual job durations against comparable changes. Roll back by disabling the existing variable. Do not enable automatic deployment based on this PR. The existing CD pilot and Admissions production profile reconciliation remain independent blockers.
