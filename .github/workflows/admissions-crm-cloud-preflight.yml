@@ -1,0 +1,57 @@
+name: Admissions CRM cloud production preflight (read only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/admissions-crm-cloud-preflight.mjs'
+      - 'tests/admissions-crm-cloud-preflight.test.mjs'
+      - '.github/workflows/admissions-crm-cloud-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node --check scripts/admissions-crm-cloud-preflight.mjs
+      - run: node --test tests/admissions-crm-cloud-preflight.test.mjs
+  production-preview:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository_id == '1475540162'
+    needs: offline
+    environment: admissions-production-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: admissions-production-preview
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify non-secret federation configuration
+        env:
+          PROVIDER: ${{ vars.ADMISSIONS_PREFLIGHT_WIF_PROVIDER }}
+        run: |
+          set -euo pipefail
+          [[ "$PROVIDER" =~ ^projects/528333125571/locations/global/workloadIdentityPools/[a-zA-Z0-9_-]+/providers/[a-zA-Z0-9_-]+$ ]] || { echo 'Configure the dedicated Admissions preflight federation provider first.'; exit 1; }
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ADMISSIONS_PREFLIGHT_WIF_PROVIDER }}
+          service_account: admissions-crm-preflight@tiny-steps-admissions.iam.gserviceaccount.com
+          project_id: tiny-steps-admissions
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Read-only production verification
+        run: node scripts/admissions-crm-cloud-preflight.mjs
