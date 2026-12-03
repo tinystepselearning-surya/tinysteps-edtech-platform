@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "status": "held-storage-proposal",
+  "baseline": "b3de981507a823420f7b44adc838c52bb391fa1a",
+  "projectId": "tiny-steps-admissions",
+  "databaseId": "(default)",
+  "productionAuthorized": false,
+  "deployable": false,
+  "clientFirestoreAccess": false,
+  "os": {
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "pr": 968,
+    "registry": "0.7-gate-b-candidate",
+    "state": "open",
+    "manifestBlob": "8fcd31da4da1120943a42eed221144dcc764ae9b",
+    "overlayBlob": "8f847298f5abd8e9e79c9fcbe66945771b4aa22f"
+  },
+  "preservedPaths": [
+    "tenants",
+    "organisations",
+    "people",
+    "authIdentities",
+    "organisationMemberships",
+    "tenantMemberships",
+    "config",
+    "auditLogs",
+    "admissionsAdministrationGrants",
+    "publicEnquiries",
+    "publicEnquiryRateLimits"
+  ],
+  "bindings": [
+    {
+      "code": "TEN",
+      "owner": "identity",
+      "candidatePath": "tenants",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "ORG",
+      "owner": "identity",
+      "candidatePath": "organisations",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "PER",
+      "owner": "identity",
+      "candidatePath": "people",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "AUT",
+      "owner": "identity",
+      "candidatePath": "authIdentities",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "MEM",
+      "owner": "identity",
+      "candidatePath": "organisationMemberships",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "TMB",
+      "owner": "identity",
+      "candidatePath": "tenantMemberships",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "CFG",
+      "owner": "platform",
+      "candidatePath": "config",
+      "disposition": "preserve-owner-bootstrap",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "AUD",
+      "owner": "platform",
+      "candidatePath": "auditLogs",
+      "disposition": "preserve-existing-audit-boundary",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "CAM",
+      "owner": "school-partnerships",
+      "candidatePath": "campuses",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "PRG",
+      "owner": "academic-catalogue",
+      "candidatePath": "programmes",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "CRS",
+      "owner": "academic-catalogue",
+      "candidatePath": "courses",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "DLV",
+      "owner": "academic-catalogue",
+      "candidatePath": "deliveryOfferings",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "AYR",
+      "owner": "academic-catalogue",
+      "candidatePath": "schools/{schoolId}/academicYears",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "LED",
+      "owner": "growth-crm",
+      "candidatePath": "leads",
+      "disposition": "first-crm-candidate",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "INQ",
+      "owner": "growth-crm",
+      "candidatePath": "leads/{leadId}/inquiries",
+      "disposition": "first-crm-candidate",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "ADC",
+      "owner": "admissions",
+      "candidatePath": "admissionCases",
+      "disposition": "first-crm-candidate",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "CMP",
+      "owner": "growth-crm",
+      "candidatePath": "campaigns",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "ARQ",
+      "owner": "admissions",
+      "candidatePath": "admissionRecommendations",
+      "disposition": "reference-only-first-slice",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "OUT",
+      "owner": "platform",
+      "candidatePath": "outboxEvents",
+      "disposition": "reuse-semantics-when-approved",
+      "allocatedByThisPlan": false
+    },
+    {
+      "code": "PMD",
+      "owner": "platform",
+      "candidatePath": "projectionMetadata",
+      "disposition": "reuse-semantics-when-approved",
+      "allocatedByThisPlan": false
+    }
+  ],
+  "held": [
+    {
+      "id": "prospect-and-contact",
+      "gapRefs": [
+        "prospect-contact",
+        "prospective-family-link"
+      ],
+      "grain": "restricted adult contact and prospective identity; independent when access or retention differs",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "prospect-consent",
+      "gapRefs": [
+        "prospect-consent"
+      ],
+      "grain": "one purpose-specific decision plus current revision; history retained subject to deletion policy",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "scope-and-intent",
+      "gapRefs": [
+        "scope-funnel-and-campus",
+        "exact-interest-intake-and-case-uniqueness"
+      ],
+      "grain": "exact scope and intake/offering references on authoritative records; no separate generic metadata store",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "intake-link",
+      "gapRefs": [
+        "intake-delivery-reconciliation"
+      ],
+      "grain": "one globally unique source project/collection/document receipt identity; scope and destination immutable after delivery",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "operation-receipt",
+      "gapRefs": [],
+      "grain": "one actor/action/scope/operation key and semantic fingerprint; action-specific authorization and expiry",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "uniqueness-reservations",
+      "gapRefs": [
+        "exact-interest-intake-and-case-uniqueness"
+      ],
+      "grain": "only required transactional keys, including source receipt, inquiry identity and approved case uniqueness",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "qualification-evidence",
+      "gapRefs": [
+        "qualification-evidence"
+      ],
+      "grain": "one decision evidence per qualification revision",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "closure-evidence",
+      "gapRefs": [
+        "closure-evidence"
+      ],
+      "grain": "one transition or closure evidence per case revision",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "assignment-task-visit-application",
+      "gapRefs": [
+        "assignment",
+        "admissions-task",
+        "visit",
+        "application",
+        "capacity-and-decision"
+      ],
+      "grain": "independent lifecycles, defer physical binding until next functional slice",
+      "recordCode": null,
+      "storageBinding": null
+    },
+    {
+      "id": "reporting-projections",
+      "gapRefs": [
+        "operational-projections"
+      ],
+      "grain": "one authorized scope/metric-version/cutoff generation; defer until operational facts exist",
+      "recordCode": null,
+      "storageBinding": null
+    }
+  ],
+  "scope": {
+    "keyField": "scopeKey",
+    "allocated": false,
+    "derivation": "server-derived versioned opaque key from exact tenant/organisation/funnel/campus tuple",
+    "authorization": "current membership, grant, resource relation and scope independently checked",
+    "campusNull": "central partition only, not wildcard",
+    "crossPartitionQuery": "held"
+  },
+  "queries": [
+    {
+      "id": "lead-queue",
+      "tier": 1,
+      "record": "LED",
+      "mode": "scoped-page",
+      "equality": [
+        "scopeKey",
+        "status"
+      ],
+      "order": [
+        [
+          "lastInquiryAt",
+          "desc"
+        ],
+        [
+          "__name__",
+          "desc"
+        ]
+      ],
+      "limit": 25,
+      "index": "lead-status-time",
+      "phase": "first-slice",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    },
+    {
+      "id": "lead-inquiry-history",
+      "tier": 1,
+      "record": "INQ",
+      "mode": "authorized-parent-page",
+      "equality": [],
+      "order": [
+        [
+          "receivedAt",
+          "desc"
+        ],
+        [
+          "__name__",
+          "desc"
+        ]
+      ],
+      "limit": 25,
+      "index": null,
+      "phase": "first-slice",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    },
+    {
+      "id": "case-queue",
+      "tier": 1,
+      "record": "ADC",
+      "mode": "scoped-page",
+      "equality": [
+        "scopeKey",
+        "status"
+      ],
+      "order": [
+        [
+          "updatedAt",
+          "desc"
+        ],
+        [
+          "__name__",
+          "desc"
+        ]
+      ],
+      "limit": 25,
+      "index": "case-status-time",
+      "phase": "first-slice",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    },
+    {
+      "id": "record-detail",
+      "tier": 1,
+      "record": null,
+      "mode": "authorized-point-read",
+      "equality": [],
+      "order": [],
+      "limit": 1,
+      "index": null,
+      "phase": "first-slice",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    },
+    {
+      "id": "due-task-queue",
+      "tier": 1,
+      "record": null,
+      "mode": "scoped-page",
+      "equality": [
+        "scopeKey",
+        "assigneeReference",
+        "status"
+      ],
+      "order": [
+        [
+          "dueAt",
+          "asc"
+        ],
+        [
+          "__name__",
+          "asc"
+        ]
+      ],
+      "limit": 25,
+      "index": null,
+      "phase": "deferred-task-contract",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    },
+    {
+      "id": "management-summary",
+      "tier": 2,
+      "record": null,
+      "mode": "verified-generation-point-read",
+      "equality": [],
+      "order": [],
+      "limit": 1,
+      "index": null,
+      "phase": "deferred-reporting-contract",
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "readBudgetMeasured": false
+    }
+  ],
+  "indexes": [
+    {
+      "id": "lead-status-time",
+      "record": "LED",
+      "query": "lead-queue",
+      "fields": [
+        [
+          "scopeKey",
+          "asc"
+        ],
+        [
+          "status",
+          "asc"
+        ],
+        [
+          "lastInquiryAt",
+          "desc"
+        ]
+      ],
+      "documentIdDirection": "desc",
+      "deployable": false
+    },
+    {
+      "id": "case-status-time",
+      "record": "ADC",
+      "query": "case-queue",
+      "fields": [
+        [
+          "scopeKey",
+          "asc"
+        ],
+        [
+          "status",
+          "asc"
+        ],
+        [
+          "updatedAt",
+          "desc"
+        ]
+      ],
+      "documentIdDirection": "desc",
+      "deployable": false
+    }
+  ],
+  "budgets": {
+    "status": "targets-not-measured",
+    "maxPageSize": 25,
+    "lookaheadDocuments": 1,
+    "maxPageResultDocuments": 26,
+    "maxPointReadBusinessDocuments": 1,
+    "authorityAndRelatedReads": "separate measure; not included",
+    "indexReadsAndRetryCosts": "measure in emulator and isolated runtime; no billing guarantee",
+    "rawCollectionScans": false
+  },
+  "migration": {
+    "initialMode": "additive-empty-slice-after-approval",
+    "legacyBackfill": "none by default",
+    "sourceDelivery": "bounded read-only inventory; idempotent controlled delivery only after mapping, purpose, expiry and retention approval",
+    "rollback": "disable new writer; preserve committed receipts/history; reconcile before retry or route restoration",
+    "destructiveCleanup": false
+  }
+}

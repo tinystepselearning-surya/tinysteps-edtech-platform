@@ -1170,21 +1170,45 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,admissionCaseId,'crm-review-case-opened',auditId);return result;
   });
  }
+ // Shared minimal DTO for list and direct lookup; no raw contact or fixture matching keys.
+ function crmRecordView(kind,v,channel,leadId=null){
+    if(kind==='lead'){need(revision(v.revision)&&['received','review-ready','review-closed'].includes(v.state)&&v.learnerProfileId===null&&reviewInterests.includes(v.interestTrack)&&safeInt(v.inquiryCount,1,1000));return {leadId:v.leadId,interestTrack:v.interestTrack,state:v.state,revision:v.revision,inquiryCount:v.inquiryCount,firstInquiryAt:v.firstInquiryAt.toDate().toISOString(),lastInquiryAt:v.lastInquiryAt.toDate().toISOString()};}
+    if(kind==='inquiry'){need(v.leadId===leadId&&(v.source==='synthetic-review'||v.syntheticOnly===true&&safeSource(channel,v.source))&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
+    need(v.state==='review-held'&&v.actualAdmission===false&&v.learnerProfileId===null&&v.assignedPersonId===null&&v.campusId===null&&revision(v.revision));return {admissionCaseId:v.admissionCaseId,leadId:v.leadId,state:v.state,revision:v.revision,openedAt:v.openedAt.toDate().toISOString(),actualAdmission:false};
+ }
+ // Direct lookup for the future workspace. Existing review authority and collections only.
+ async function crmRecordDetail(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['organisationId','channel','kind','recordId'])&&uuid(input.organisationId)&&channelOk(input.channel)&&['lead','case','lead-case'].includes(input.kind)&&uuid(input.recordId));
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await crmContext(tx,t,input,input.kind==='lead'?'acquisition':'case');
+   if(input.kind==='lead-case'){
+    const l=await crmLead(tx,a,input,input.recordId),key=await get(tx,crmCaseKeys,hash(JSON.stringify([scopeKey,l.leadId])));
+    if(!key)return {record:null,grantRevision:g.revision,productionAuthorized:false};
+    need(key.scopeKey===scopeKey&&key.leadId===l.leadId&&uuid(key.admissionCaseId));const v=await get(tx,crmCases,key.admissionCaseId);
+    need(v?.admissionCaseId===key.admissionCaseId&&v.leadId===l.leadId&&crmScope(v,a,input));return {record:crmRecordView('case',v,input.channel),grantRevision:g.revision,productionAuthorized:false};
+   }
+   const collection=input.kind==='lead'?crmLeads:crmCases,idKey=input.kind==='lead'?'leadId':'admissionCaseId';
+   const v=await get(tx,collection,input.recordId);
+   need(v?.[idKey]===input.recordId&&crmScope(v,a,input));
+   return {record:crmRecordView(input.kind,v,input.channel),grantRevision:g.revision,productionAuthorized:false};
+  },{readOnly:true});
+ }
  async function crmOverview(token,input){
-  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','kind','leadId','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&['lead','inquiry','case'].includes(input.kind)&&(input.kind==='inquiry'?uuid(input.leadId):input.leadId===null)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  const t=await tokenClaims(token),fields=['organisationId','channel','kind','leadId','limit','after'],stateOnly=exact(input,[...fields,'leadState']),interestOnly=exact(input,[...fields,'leadInterest']),both=exact(input,[...fields,'leadState','leadInterest']),filterState=stateOnly||both,filterInterest=interestOnly||both;need((exact(input,fields)||(stateOnly||interestOnly||both)&&input.kind==='lead'&&(!filterState||['received','review-ready','review-closed'].includes(input.leadState))&&(!filterInterest||reviewInterests.includes(input.leadInterest)))&&uuid(input.organisationId)&&channelOk(input.channel)&&['lead','inquiry','case'].includes(input.kind)&&(input.kind==='inquiry'?uuid(input.leadId):input.leadId===null)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
    const {a,g,scopeKey}=await crmContext(tx,t,input,input.kind==='case'?'case':'acquisition');
    const [collection,idKey]=input.kind==='lead'?[crmLeads,'leadId']:input.kind==='inquiry'?[crmInquiries,'inquiryId']:[crmCases,'admissionCaseId'];
    if(input.kind==='inquiry')await crmLead(tx,a,input,input.leadId);
    let q=db.collection(collection).where('scopeKey','==',scopeKey);
    if(input.kind==='inquiry')q=q.where('leadId','==',input.leadId);
+   if(filterState)q=q.where('state','==',input.leadState);
+   if(filterInterest)q=q.where('interestTrack','==',input.leadInterest);
    q=q.orderBy('__name__');
-   if(input.after){const v=await get(tx,collection,input.after);need(crmScope(v,a,input)&&v[idKey]===input.after&&(input.kind!=='inquiry'||v.leadId===input.leadId));q=q.startAfter(ref(collection,input.after));}
+   if(input.after){const v=await get(tx,collection,input.after);need(crmScope(v,a,input)&&v[idKey]===input.after&&(input.kind!=='inquiry'||v.leadId===input.leadId)&&(!filterState||v.state===input.leadState)&&(!filterInterest||v.interestTrack===input.leadInterest));q=q.startAfter(ref(collection,input.after));}
    const rows=await tx.get(q.limit(input.limit+1)),records=rows.docs.slice(0,input.limit).map(row=>{
-    const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input));
-    if(input.kind==='lead'){need(revision(v.revision)&&['received','review-ready','review-closed'].includes(v.state)&&v.learnerProfileId===null&&reviewInterests.includes(v.interestTrack)&&safeInt(v.inquiryCount,1,1000));return {leadId:v.leadId,interestTrack:v.interestTrack,state:v.state,revision:v.revision,inquiryCount:v.inquiryCount,firstInquiryAt:v.firstInquiryAt.toDate().toISOString(),lastInquiryAt:v.lastInquiryAt.toDate().toISOString()};}
-    if(input.kind==='inquiry'){need(v.leadId===input.leadId&&(v.source==='synthetic-review'||v.syntheticOnly===true&&safeSource(input.channel,v.source))&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
-    need(v.state==='review-held'&&v.actualAdmission===false&&v.learnerProfileId===null&&v.assignedPersonId===null&&v.campusId===null&&revision(v.revision));return {admissionCaseId:v.admissionCaseId,leadId:v.leadId,state:v.state,revision:v.revision,openedAt:v.openedAt.toDate().toISOString(),actualAdmission:false};
+    const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input)&&(!filterState||v.state===input.leadState)&&(!filterInterest||v.interestTrack===input.leadInterest));
+    return crmRecordView(input.kind,v,input.channel,input.leadId);
    });
    return {records,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
@@ -1392,7 +1416,27 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    tx.set(ref(crmWorkflows,w.admissionCaseId),next);tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,w.admissionCaseId,'crm-review-case-transition',auditId);return result;
   });
  }
+ // Scoped follow-up queue. Reuses the existing task records and pipeline grant.
+ async function reviewTaskQueue(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['organisationId','channel','admissionCaseId','kind','limit','after','taskState'])&&input.kind==='task-queue'&&input.admissionCaseId===null&&uuid(input.organisationId)&&channelOk(input.channel)&&['scheduled','completed'].includes(input.taskState)&&safeInt(input.limit,1,10)&&(input.after===null||exact(input.after,['taskId','dueAt','revision'])&&uuid(input.after.taskId)&&typeof input.after.dueAt==='string'&&Number.isFinite(Date.parse(input.after.dueAt))&&new Date(input.after.dueAt).toISOString()===input.after.dueAt&&revision(input.after.revision)));
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await pipelineContext(tx,t,input);
+   const validTask=(v,id)=>v?.taskId===id&&crmScope(v,a,input)&&v.state===input.taskState&&uuid(v.admissionCaseId)&&uuid(v.assignmentId)&&uuid(v.counsellorId)&&revision(v.revision)&&v.communicationSent===false&&taskTypes.includes(v.taskType)&&Number.isFinite(v.dueAt?.toMillis?.())&&(v.state==='scheduled'?v.outcome===null&&v.completedAt===null:taskOutcomes.includes(v.outcome)&&Number.isFinite(v.completedAt?.toMillis?.()));
+   let q=db.collection(crmTasks).where('scopeKey','==',scopeKey).where('state','==',input.taskState).orderBy('dueAt').orderBy('__name__');
+   if(input.after){const c=input.after,v=await get(tx,crmTasks,c.taskId);need(validTask(v,c.taskId)&&v.revision===c.revision&&v.dueAt.toDate().toISOString()===c.dueAt);await pipelineCase(tx,a,input,v.admissionCaseId);q=q.startAfter(v.dueAt,ref(crmTasks,c.taskId));}
+   const page=await tx.get(q.limit(input.limit+1)),records=[];
+   for(const row of page.docs.slice(0,input.limit)){
+    const v=row.data();need(validTask(v,row.id));
+    const w=await pipelineWorkflow(tx,a,input,v.admissionCaseId);
+    if(v.state==='scheduled')need(w.assignmentId===v.assignmentId&&w.counsellorId===v.counsellorId&&w.openTaskCount>0&&['assigned','counselling-review','follow-up-review'].includes(w.stage));
+    records.push({taskId:v.taskId,admissionCaseId:v.admissionCaseId,counsellorId:v.counsellorId,taskType:v.taskType,state:v.state,revision:v.revision,dueAt:v.dueAt.toDate().toISOString(),completedAt:v.completedAt?.toDate().toISOString()??null,outcome:v.outcome,communicationSent:false});
+   }
+   return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?{taskId:records.at(-1).taskId,dueAt:records.at(-1).dueAt,revision:records.at(-1).revision}:null,countsArePageOnly:true,productionAuthorized:false};
+  },{readOnly:true});
+ }
  async function pipelineOverview(token,input){
+  if(Object.getOwnPropertyDescriptor(input??{},'kind')?.value==='task-queue')return reviewTaskQueue(token,input);
   const t=await tokenClaims(token);need(exact(input,['organisationId','channel','admissionCaseId','kind','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&['roster','tasks','assignments','transitions'].includes(input.kind)&&(input.kind==='roster'?input.admissionCaseId===null:uuid(input.admissionCaseId))&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
    const {a,p,scopeKey}=await pipelineContext(tx,t,input),w=input.kind==='roster'?null:await pipelineWorkflow(tx,a,input,input.admissionCaseId);
@@ -1541,18 +1585,46 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
      const cat=await readGrant('reviewAcademicCatalogueGrants','academic-catalogue','academic-catalogue-review'),plan=await readGrant('reviewAcademicPlanningGrants','academic-planning','academic-planning-review'),fee=await readGrant('reviewCommercialConfigurationGrants','commercial-configuration','commercial-configuration-review');
      if(cat&&plan&&fee&&plan.catalogueGrantRevision===cat.revision&&fee.planningGrantRevision===plan.revision&&v.guidance.commercialGrantRevision===fee.revision)guidanceRevision=v.guidance.revision;
     }
-    scopes.push({organisationId:v.organisationId,channel:v.channel,name:org.name,acquisitionRevision:v.acquisition?.revision??null,caseRevision,pipelineRevision,guidanceRevision});
+    let applicationRevision=null;
+    if(guidanceRevision!==null){
+     const permission='application-'+v.channel+'-review',p=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,v.organisationId,permission])));
+     if(p?.kind==='application-review'&&p.permission===permission&&p.status==='active'&&p.actorPersonId===a.personId&&p.tenantId===a.tenantId&&p.organisationId===v.organisationId&&p.staffGrantRevision===a.revision&&p.guidanceGrantRevision===guidanceRevision&&revision(p.revision))applicationRevision=p.revision;
+    }
+    let eligibilityRevision=null;
+    if(applicationRevision!==null){
+     const permission='eligibility-'+v.channel+'-review',g=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,v.organisationId,permission])));
+     if(g?.kind==='eligibility-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.organisationId===v.organisationId&&g.staffGrantRevision===a.revision&&g.applicationGrantRevision===applicationRevision&&revision(g.revision))eligibilityRevision=g.revision;
+    }
+    scopes.push({organisationId:v.organisationId,channel:v.channel,name:org.name,acquisitionRevision:v.acquisition?.revision??null,caseRevision,pipelineRevision,guidanceRevision,applicationRevision,eligibilityRevision});
    }
    return {scopes,truncated:rows.size>40||groups.size>10,productionAuthorized:false};
   },{readOnly:true});
  }
  async function crmBoardPage(token,input){
-  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  const t=await tokenClaims(token),fields=['organisationId','channel','limit','after'],filtered=exact(input,[...fields,'counsellorId']);
+  need((exact(input,fields)||filtered&&uuid(input.counsellorId))&&uuid(input.organisationId)&&channelOk(input.channel)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
-   const {a,p,scopeKey}=await pipelineContext(tx,t,input);let q=db.collection(crmCases).where('scopeKey','==',scopeKey).orderBy('__name__');
-   if(input.after){await pipelineCase(tx,a,input,input.after);q=q.startAfter(ref(crmCases,input.after));}
+   const {a,p,scopeKey}=await pipelineContext(tx,t,input),collection=filtered?crmWorkflows:crmCases;
+   let q=db.collection(collection).where('scopeKey','==',scopeKey);
+   if(filtered){
+    const r=await get(tx,crmRoster,input.counsellorId);
+    need(r?.counsellorId===input.counsellorId&&crmScope(r,a,input)&&r.syntheticOnly===true&&r.personId===null&&['active','inactive'].includes(r.status));
+    q=q.where('counsellorId','==',input.counsellorId);
+   }
+   q=q.orderBy('__name__');
+   if(input.after){
+    if(filtered){const w=await pipelineWorkflow(tx,a,input,input.after);need(w.counsellorId===input.counsellorId);}
+    else await pipelineCase(tx,a,input,input.after);
+    q=q.startAfter(ref(collection,input.after));
+   }
    const page=await tx.get(q.limit(input.limit+1)),records=[];
-   for(const row of page.docs.slice(0,input.limit)){const v=row.data();need(v.admissionCaseId===row.id&&crmScope(v,a,input));const w=await pipelineWorkflow(tx,a,input,row.id,v);records.push({...workflowResult(w),leadId:v.leadId,openVisitPending:!!w.openVisitId});}
+   for(const row of page.docs.slice(0,input.limit)){
+    const v=filtered?await get(tx,crmCases,row.id):row.data();
+    need(v?.admissionCaseId===row.id&&crmScope(v,a,input));
+    const w=await pipelineWorkflow(tx,a,input,row.id,v);
+    if(filtered)need(w.counsellorId===input.counsellorId&&w.stage!=='unassigned');
+    records.push({...workflowResult(w),leadId:v.leadId,openVisitPending:!!w.openVisitId});
+   }
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,countsArePageOnly:true,productionAuthorized:false};
   },{readOnly:true});
  }
@@ -1638,17 +1710,17 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   return exact(d,['entryLevel','previousBoard','completionYear','documents'])&&['grade-6-to-10','inter-first-year','inter-second-year','completed-intermediate'].includes(d.entryLevel)&&['sample-state-board','sample-cbse','sample-other','not-applicable'].includes(d.previousBoard)&&safeInt(d.completionYear,2000,2099)&&Array.isArray(d.documents)&&d.documents.length===3&&new Set(d.documents.map(x=>x?.kind)).size===3&&d.documents.every(x=>exact(x,['kind','scenario','reference'])&&documentKinds.includes(x.kind)&&['sample-present','sample-missing','sample-not-applicable'].includes(x.scenario)&&(x.scenario==='sample-present'?uuid(x.reference):x.reference===null))&&new Set(d.documents.filter(x=>x.scenario==='sample-present').map(x=>x.reference)).size===d.documents.filter(x=>x.scenario==='sample-present').length;
  }
  async function reviseReviewApplication(token,input){
-  const t=await tokenClaims(token);need(pipelineEnvelope(input,['applicationDraftId','expectedDraftRevision','action','data'])&&uuid(input.applicationDraftId)&&revision(input.expectedDraftRevision)&&['record-information','review-eligibility','refresh-handover','withdraw'].includes(input.action));
+  const t=await tokenClaims(token);need(pipelineEnvelope(input,['applicationDraftId','expectedDraftRevision','action','data',...(input?.action==='review-eligibility'?['expectedEligibilityRevision']:[])])&&uuid(input.applicationDraftId)&&revision(input.expectedDraftRevision)&&['record-information','review-eligibility','refresh-handover','withdraw'].includes(input.action));
   const act=input.action,d=input.data;
-  need(act==='record-information'?validApplicationInformation(d):act==='review-eligibility'?exact(d,['decision'])&&['sample-ready-for-decision','sample-correction-required'].includes(d.decision):act==='refresh-handover'?exact(d,['recommendationId','readinessId'])&&uuid(d.recommendationId)&&uuid(d.readinessId):exact(d,['reason'])&&['sample-withdrawn','sample-not-proceeding'].includes(d.reason));
+  need(act==='record-information'?validApplicationInformation(d):act==='review-eligibility'?revision(input.expectedEligibilityRevision)&&exact(d,['decision'])&&['sample-ready-for-decision','sample-correction-required'].includes(d.decision):act==='refresh-handover'?exact(d,['recommendationId','readinessId'])&&uuid(d.recommendationId)&&uuid(d.readinessId):exact(d,['reason'])&&['sample-withdrawn','sample-not-proceeding'].includes(d.reason));
   const evidenceId=randomUUID(),auditId=randomUUID();
   return db.runTransaction(async tx=>{
    const {a,p,scopeKey}=await applicationContext(tx,t,input);need(p.revision===input.expectedGrantRevision);
    if(act==='review-eligibility'){
     const permission='eligibility-'+input.channel+'-review',g=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,input.organisationId,permission])));
-    need(g?.kind==='eligibility-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.organisationId===input.organisationId&&g.staffGrantRevision===a.revision&&g.applicationGrantRevision===p.revision&&revision(g.revision));
+    need(g?.kind==='eligibility-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.organisationId===input.organisationId&&g.staffGrantRevision===a.revision&&g.applicationGrantRevision===p.revision&&g.revision===input.expectedEligibilityRevision);
    }
-   const w=await pipelineWorkflow(tx,a,input,input.admissionCaseId),v=await applicationRecord(tx,a,input,w,input.applicationDraftId),key=crmKey(a,scopeKey,'application-revise',input.requestId),f=hash(JSON.stringify(stableGuidance([input.version,input.expectedGrantRevision,input.admissionCaseId,input.expectedRevision,input.applicationDraftId,input.expectedDraftRevision,act,d]))),old=await get(tx,crmReceipts,key);
+   const w=await pipelineWorkflow(tx,a,input,input.admissionCaseId),v=await applicationRecord(tx,a,input,w,input.applicationDraftId),key=crmKey(a,scopeKey,'application-revise',input.requestId),f=hash(JSON.stringify(stableGuidance([input.version,input.expectedGrantRevision,input.admissionCaseId,input.expectedRevision,input.applicationDraftId,input.expectedDraftRevision,act,d,...(act==='review-eligibility'?[input.expectedEligibilityRevision]:[])]))),old=await get(tx,crmReceipts,key);
    if(old){need(crmReceipt(old,a,scopeKey,f)&&old.result?.applicationDraftId===v.applicationDraftId);return old.result;}
    need(w.revision===input.expectedRevision&&v.revision===input.expectedDraftRevision&&v.state!=='withdrawn-review');
    let next={...v,revision:v.revision+1};
@@ -1671,7 +1743,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
     }
    }
    const result=applicationResult(next);
-   tx.create(ref(applicationHistory,evidenceId),{...guidanceScope(a,input,scopeKey),evidenceId,applicationDraftId:v.applicationDraftId,admissionCaseId:w.admissionCaseId,action:act,previous:{state:v.state,revision:v.revision,recommendationId:v.recommendationId,readinessId:v.readinessId,snapshot:v.snapshot,information:v.information??null,eligibilityDecision:v.eligibilityDecision??null},actionData:d,resultState:next.state,resultRevision:next.revision,actorPersonId:a.personId,recordedAt:new Date(),actualEligibility:false});
+   tx.create(ref(applicationHistory,evidenceId),{...guidanceScope(a,input,scopeKey),evidenceId,applicationDraftId:v.applicationDraftId,admissionCaseId:w.admissionCaseId,action:act,...(act==='review-eligibility'?{eligibilityGrantRevision:input.expectedEligibilityRevision}:{}),previous:{state:v.state,revision:v.revision,recommendationId:v.recommendationId,readinessId:v.readinessId,snapshot:v.snapshot,information:v.information??null,eligibilityDecision:v.eligibilityDecision??null},actionData:d,resultState:next.state,resultRevision:next.revision,actorPersonId:a.personId,recordedAt:new Date(),actualEligibility:false});
    tx.set(ref(applicationDrafts,v.applicationDraftId),next);tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,v.applicationDraftId,'admissions-review-application-'+act,auditId);return result;
   });
  }
@@ -1686,5 +1758,5 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage,crmCampusPreferences,createReviewApplicationDraft,applicationDraftOverview,reviseReviewApplication,applicationHistoryOverview});
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,crmRecordDetail,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage,crmCampusPreferences,createReviewApplicationDraft,applicationDraftOverview,reviseReviewApplication,applicationHistoryOverview});
 }

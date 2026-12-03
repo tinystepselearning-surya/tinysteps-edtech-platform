@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "status": "allocation-proposal-not-approved",
+  "productionAuthorized": false,
+  "sourceCommit": "51cbe2b4bfae480273e9147821c652578728591e",
+  "registryDependency": {
+    "repository": "tinystepselearning-surya/tinysteps-react-v1",
+    "pr": 968,
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "adopted": false
+  },
+  "target": {
+    "project": "tiny-steps-admissions",
+    "database": "(default)",
+    "region": "asia-south1"
+  },
+  "scope": "administrator-only first release",
+  "existingCanonicalFamilies": [
+    "TEN",
+    "ORG",
+    "PER",
+    "AUT",
+    "MEM",
+    "TMB",
+    "CFG",
+    "AUD",
+    "PRG",
+    "CRS",
+    "DLV",
+    "LED",
+    "INQ",
+    "ADC"
+  ],
+  "extensions": [
+    {
+      "family": "LED",
+      "path": "leads/{leadId}",
+      "fields": [
+        "organisationId",
+        "channel",
+        "campusId",
+        "scopeKey",
+        "sourceRequestId",
+        "sourceReceipt",
+        "sourceExpiresAt",
+        "programmeId",
+        "revision",
+        "inquiryCount",
+        "expiresAt",
+        "workflow",
+        "qualification",
+        "admissionCaseId"
+      ]
+    },
+    {
+      "family": "INQ",
+      "path": "leads/{leadId}/inquiries/{inquiryId}",
+      "fields": [
+        "organisationId",
+        "channel",
+        "campusId",
+        "scopeKey",
+        "sourceRequestId",
+        "sourceReceipt",
+        "sourceExpiresAt",
+        "programmeId",
+        "interestTrack",
+        "expiresAt"
+      ]
+    },
+    {
+      "family": "ADC",
+      "path": "admissionCases/{admissionCaseId}",
+      "fields": [
+        "organisationId",
+        "channel",
+        "campusId",
+        "scopeKey",
+        "programmeId",
+        "offeringId",
+        "cycleId",
+        "qualificationDecisionId",
+        "leadRevision",
+        "sourceRequestId",
+        "sourceReceipt",
+        "sourceExpiresAt",
+        "expiresAt",
+        "assignedPersonId",
+        "actualAdmission",
+        "revision",
+        "openEvidence"
+      ]
+    },
+    {
+      "family": "AUD",
+      "path": "auditLogs/{eventId}",
+      "fields": [
+        "crmWorkflowReceipt",
+        "crmExpiresAt"
+      ]
+    },
+    {
+      "family": "existing-public-enquiry-source",
+      "path": "publicEnquiries/{requestId}",
+      "fields": [
+        "crmDelivery"
+      ]
+    },
+    {
+      "family": "CFG",
+      "path": "config/admissions-crm-online-acquisition-v1",
+      "fields": [
+        "value.status",
+        "value.registryCommit",
+        "value.storageApproved",
+        "value.privacyApproved",
+        "value.retentionVerified",
+        "value.principal",
+        "value.scope",
+        "value.programmeBindings",
+        "value.qualificationApproved",
+        "value.contactAccessApproved",
+        "value.casePolicy"
+      ]
+    },
+    {
+      "family": "CFG",
+      "path": "config/admissions-crm-physical-acquisition-v1",
+      "fields": [
+        "value.status",
+        "value.registryCommit",
+        "value.storageApproved",
+        "value.privacyApproved",
+        "value.retentionVerified",
+        "value.principal",
+        "value.scope",
+        "value.programmeBindings",
+        "value.qualificationApproved",
+        "value.contactAccessApproved"
+      ]
+    },
+    {
+      "family": "existing-public-enquiry-source",
+      "path": "publicEnquiries/{requestId}",
+      "discriminator": {
+        "version": 4,
+        "channel": "physical",
+        "source": "admin-manual-physical"
+      },
+      "fields": [
+        "version",
+        "requestId",
+        "origin",
+        "source",
+        "channel",
+        "funnel",
+        "programme",
+        "adultName",
+        "studentName",
+        "mobile",
+        "level",
+        "campusPreference",
+        "captureMethod",
+        "callbackRequested",
+        "noticeVersion",
+        "marketingAuthorized",
+        "contactVerified",
+        "tenantId",
+        "organisationId",
+        "programmeId",
+        "actorPersonId",
+        "receipt",
+        "state",
+        "receivedAt",
+        "expiresAt",
+        "fingerprint",
+        "consent",
+        "crmDelivery"
+      ],
+      "purpose": "Administrator-recorded callback request from telephone/email/walk-in; no public web ingestion or campus assignment."
+    }
+  ],
+  "rules": {
+    "noNewStaffRoles": true,
+    "sourceContactNotCopied": true,
+    "scopeAndSourceReservationImmutable": true,
+    "serverOnly": true,
+    "ttlOnAllDerivedDocuments": true,
+    "sharedAuditTtlField": "crmExpiresAt",
+    "optionalCases": true,
+    "physicalIntakeRequiresSeparateApprovedBinding": true,
+    "physicalPublicWebForm": false
+  },
+  "approvalRequired": [
+    "central registry allocation and compatibility",
+    "actual canonical institution/programme mapping",
+    "collection-group TTL impact",
+    "privacy and purpose-limited contact access",
+    "runtime IAM and exact-head CI"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "status": "candidate-only",
+  "productionAuthorized": false,
+  "storageAllocated": false,
+  "os": {
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "pr": 968,
+    "state": "open",
+    "registryVersion": "0.7-gate-b-candidate",
+    "manifestBlob": "8fcd31da4da1120943a42eed221144dcc764ae9b",
+    "overlayBlob": "8f847298f5abd8e9e79c9fcbe66945771b4aa22f",
+    "bindings": [
+      "TEN",
+      "OTB",
+      "TMB",
+      "MEM",
+      "VGR",
+      "AFN",
+      "AOR",
+      "CAM",
+      "OCR"
+    ],
+    "action": "campus.create",
+    "crmActionAllocated": false
+  },
+  "existingCommandModule": "scripts/admissions-review/typed-contracts.ts",
+  "candidateRecordKinds": [
+    "inquiry",
+    "lead",
+    "prospect",
+    "consent",
+    "case"
+  ],
+  "candidateFieldsAllocated": false,
+  "fixtureChecks": 20,
+  "remaining": [
+    "registry-adoption",
+    "current-authority-and-resource-verification",
+    "receipt-and-idempotency-transaction",
+    "current-consent-and-retention",
+    "approved-offering-and-cycle-mapping",
+    "repeat-inquiry-and-case-uniqueness",
+    "storage-binding-and-query-budgets",
+    "node-and-ci-verification"
+  ]
+}

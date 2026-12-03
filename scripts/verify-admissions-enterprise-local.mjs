@@ -11,7 +11,7 @@ import {createReviewSessionGateway} from './admissions-enterprise-local-session.
 import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
 import {createReviewProposal,publish} from './admissions-publication-review.mjs';
 import {crmOperations,verifyCrmLifecycle} from './admissions-enterprise-crm-local.mjs';
-import {verifyPublicIntakeReview,verifyCentralOnlineIntakeReview} from './admissions-public-intake-review-integration.mjs';
+import {verifyPublicIntakeReview,verifyCentralOnlineIntakeReview,verifyPersistedOnlineIntakeReview} from './admissions-public-intake-review-integration.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -154,6 +154,7 @@ try{
   const crmLifecycle=[await verifyCrmLifecycle({post,handle,scope:physical,other:online,config:physicalDraft,campusId:campusPage.campuses[0].campusId}),await verifyCrmLifecycle({post,handle,scope:online,other:physical,config:onlineDraft,campusId:null})];
   const intakeReview=await verifyPublicIntakeReview({post,handle,physical});
   const centralOnlineIntakeReview=await verifyCentralOnlineIntakeReview({post,handle,physical,online});
+  const persistedOnlineIntakeReview=await verifyPersistedOnlineIntakeReview({db:env.db,post,handle,physical,online});
   for(const collection of ['leads','admissionCases','academicRecommendations','applications','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','notificationIntents','outboxEvents'])assert.equal((await env.db.collection(collection).limit(1).get()).size,0);
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/api/enquiry','/api/crm-intake','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
   for(const path of ['/api/enquiry','/api/crm-intake','/sri-rama/apply/'])check('public intake absent '+path,(await raw(path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,405);
@@ -181,11 +182,41 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width);
     assert.deepEqual(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length,visibleCookie:document.cookie})),{local:0,session:0,visibleCookie:''});
    }
+   // Dashboard is an explicit snapshot. Count only dashboard page reads, not context discovery.
+   const overviewReads=[];const observeOverview=req=>{if(req.method()==='POST'&&/\/surya\/api\/crm-/.test(req.url()))overviewReads.push(new URL(req.url()).pathname.split('/').pop());};
+   page.on('request',observeOverview);
+   await page.locator('[data-tab="overview"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
+   assert.equal(await page.locator('#operationsCentre').isVisible(),true);assert.equal(await page.locator('#recordWorkspace').isVisible(),false);
+   assert.match(await page.locator('#opsFreshness').innerText(),/leads.*cases.*tasks/);assert.equal(await page.locator('#opsMetrics .ops-metric').count(),4);
+   assert.equal(await page.locator('.ops-map .note').filter({hasText:'Illustrative movement only'}).count(),1);assert.equal(await page.locator('.ops-map .note').filter({hasText:'Animated roles represent workflow stations'}).count(),1);assert.equal(await page.locator('#opsMotion').isDisabled(),true);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline']);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations centre overflow '+width);
+   assert.match(await page.locator('.ops-channel').first().innerText(),/Not connected/);
+   assert.equal(await page.locator('#opsCanvas').getAttribute('height'),'400');assert.match(await page.locator('#opsSignals').innerText(),/Qualification backlog/);
+   assert.match(await page.locator('#opsActivity').innerText(),/Recorded enquiries/);
+   await page.locator('#opsActivityKind').selectOption('tasks');await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.match(await page.locator('#opsActivity').innerText(),/Scheduled follow-ups/);assert.doesNotMatch(await page.locator('#opsActivity').innerText(),/Recorded enquiries/);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline']);
+   assert.equal(await page.locator('#opsCompare').isDisabled(),true);
+   const compareValue=await page.locator('#opsCompareScope option').nth(1).getAttribute('value');assert.ok(compareValue);
+   await page.locator('#opsCompareScope').selectOption(compareValue);assert.equal(await page.locator('#opsCompare').isEnabled(),true);
+   await page.locator('#opsCompare').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
+   assert.equal(await page.locator('#opsComparison .ops-compare-card').count(),2);assert.match(await page.locator('#opsCompareNote').innerText(),/Separate bounded snapshots/);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline']);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations comparison overflow '+width);
+   await page.locator('#opsReportRun').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');
+   assert.match(await page.locator('#opsReportNote').innerText(),/Report v1.*not an atomic snapshot/);
+   assert.equal(await page.locator('#opsReport .ops-report-section').count(),4);
+   assert.match(await page.locator('#opsReport').innerText(),/Traversal ended — completeness unverified/);
+   assert.match(await page.locator('#opsReport').innerText(),/All recorded enquiries on loaded leads/);
+   assert.deepEqual(overviewReads.filter(x=>x!=='crm-context'),['crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline','crm-list','crm-board','crm-pipeline']);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Operations report overflow '+width);
+   page.off('request',observeOverview);
+   await page.locator('#opsTasks').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.equal(await page.locator('#operationsCentre').isVisible(),false);assert.match(await page.locator('#heading').innerText(),/Counsellor & tasks/);
    for(const tab of ['intake','leads','cases','board','tasks','guidance','visits','readiness']){await page.locator('[data-tab="'+tab+'"]').click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CRM '+tab+' overflow '+width);if(['leads','board','tasks'].includes(tab)){assert.match(await page.locator('#opsPageInsights').innerText(),/Only the loaded page/);if(tab==='leads'){const dash=page.locator('#leadDashboardPage');assert.ok(await dash.isVisible());assert.match(await dash.innerText(),/Current authorised scope and loaded page only/);assert.match(await dash.innerText(),/Recorded enquiries:/);const count=await page.locator('#rows button').count();assert.match(await page.locator('#leadDashboardCount').innerText(),new RegExp('Showing '+count+' of '+count));await page.locator('#leadDashboardState').selectOption('received');assert.match(await page.locator('#leadDashboardCount').innerText(),/Showing [0-9]+ of/);await page.locator('#leadDashboardState').selectOption('all');assert.equal(await page.locator('#rows button:visible').count(),count);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}if(tab==='tasks'){await page.locator('#rows button').first().click();await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.match(await page.locator('[data-task-insights="true"]').innerText(),/Completed: 1/);}}else assert.equal(await page.locator('#opsPageInsights').count(),0);}
    await page.locator('#logout').click();await page.locator('#login').waitFor({state:'visible'});
    await page.goto(origin+pin.adminPages[0]);await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.locator('#login').isVisible());assert.ok(!(await page.locator('#workspace').isVisible()));
    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
-   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:8,operationsInsights:true,scopedLeadDashboard:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
+   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,crm:true,crmTabs:9,operationsCentre:true,operationsFloor:true,recordActivity:true,founderComparison:true,scopedReviewReport:true,operationsInsights:true,scopedLeadDashboard:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
    await ctx.close();
   }
   // Fresh synthetic fixture only: revoke canonical actor grant and prove current authority wins over an existing session.
@@ -198,6 +229,7 @@ try{
   // automatically regrant; this is a disposable CI fixture.
   await revokeDomain('reviewCrmGrants','crm-acquisition-physical-review');
   check('revoked physical CRM acquisition',(await post('crm-list',{...physicalBase,kind:'lead',leadId:null},active)).status,403);
+  check('revoked physical CRM detail',(await post('crm-detail',{...physicalBase,kind:'lead',recordId:randomUUID()},active)).status,403);
   check('online CRM acquisition retained',(await post('crm-list',{...onlineBase,kind:'lead',leadId:null},active)).status,200);
   await revokeDomain('reviewCommercialConfigurationGrants','commercial-configuration-physical-review');
   check('revoked physical commercial',(await post('commercial-list',{...physicalBase,kind:'offer'},active)).status,403);
@@ -217,7 +249,7 @@ try{
   check('session valid after scoped revocations',(await post('review-session-status',{},active)).status,200);
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,centralOnlineIntakeReview,operationsInsights:{pageOnly:true,scopedLeadDashboard:true,additionalUiApiRequests:0,leadAgeOrdering:true,caseWorkload:true,taskDueBuckets:true,realCounsellorDelegation:false},browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
+  const crmEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,protectedOperations:crmOperations.length,lifecycle:crmLifecycle,intakeReview,centralOnlineIntakeReview,persistedOnlineIntakeReview,operationsCentre:{pageOnly:true,boundedSnapshotReads:3,backgroundPolling:false,illustrativeMotion:true,communicationFeedConnected:false,operationsFloor:true,recordActivity:true,activityFilterAdditionalRequests:0,onDemandComparisonReads:3,founderSignalsPageOnly:true,autonomousAgentsConnected:false,confirmedAdmissionMetrics:false,scopedReviewReport:true,reportPageCapPerFamily:3,reportAtomicSnapshot:false,reportCoverageVerified:false,reportProductionAuthorized:false},operationsInsights:{pageOnly:true,scopedLeadDashboard:true,additionalUiApiRequests:0,leadAgeOrdering:true,caseWorkload:true,taskDueBuckets:true,realCounsellorDelegation:false},browserWidths:observations.map(x=>x.width),publicIntakeEnabled:false,realContactData:false,communicationsEnabled:false,productionAuthorized:false};
   writeFileSync(new URL('crm-integration.json',evidence),JSON.stringify(crmEvidence,null,2)+'\n');
   console.log('W07.9D CRM '+JSON.stringify(crmEvidence));
   const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
