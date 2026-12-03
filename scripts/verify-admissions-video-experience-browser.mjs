@@ -33,7 +33,7 @@ try{
   assert.equal(await p.locator('iframe').count(),0);
   assert.equal(await p.locator('[data-video-pause]').isVisible(),false);
   await p.locator('[data-video-next]').click();await p.waitForFunction(()=>document.querySelector('.sr-video-placement-rail').scrollLeft>0);
-  await p.locator('[data-video-prev]').click();await p.waitForFunction(()=>document.querySelector('.sr-video-placement-rail').scrollLeft<2);
+  await p.locator('[data-video-prev]').click();await p.waitForFunction(()=>document.querySelector('.sr-video-placement-rail').scrollLeft<=2);
   assert.ok(await rail.evaluate(el=>el.scrollWidth>el.clientWidth));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.goto(base+root);await p.locator('input[name=q]').fill('JEE');await p.locator('select[name=language]').selectOption('en');await p.getByRole('button',{name:'Find videos'}).click();

@@ -84,7 +84,7 @@ try{
   allow=true;await enter();await tab.locator('#workspace').waitFor({state:'visible'});assert.equal(await tab.locator('#display-name').textContent(),'Sample Owner');// Compact overview deliberately groups staff and institutions into one disclosure.
   assert.equal(await tab.locator('#workspace .modules > article').count(),2);
   const nav=tab.getByRole('navigation',{name:'Administration'});
-  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Overview','CRM','Search intelligence']);
+  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Overview','CRM','Videos','Search intelligence']);
   assert.equal(await nav.getByRole('link',{name:'Overview',exact:true}).getAttribute('aria-current'),'page');
   assert.equal(await nav.getByRole('link',{name:'CRM',exact:true}).getAttribute('href'),'#crm-module');
   await nav.getByRole('link',{name:'CRM',exact:true}).click();
@@ -100,6 +100,7 @@ try{
   assert.match(await held.innerText(),/Staff and permissions, institutions and campuses are not yet available/);
   await held.locator('summary').click();
   assert.equal(await held.evaluate(e=>e.open),false);
+  assert.equal(await nav.getByRole('link',{name:'Videos'}).getAttribute('href'),'#video-library');
   assert.equal(await nav.getByRole('link',{name:'Search intelligence'}).getAttribute('href'),'#search-intelligence');
   await nav.getByRole('link',{name:'Search intelligence'}).click();
   assert.ok(await tab.locator('#search-intelligence').isVisible());
