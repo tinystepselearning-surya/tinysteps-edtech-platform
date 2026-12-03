@@ -40,6 +40,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: ${{ vars.EDX_SELECTIVE_CI == 'enabled' && '0' || '1' }}
       - name: Require exact selected commit for manual verification
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
@@ -56,10 +57,24 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: package-lock.json
+      - name: Determine protected exact-source selective CI profile
+        id: selective
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_SELECTIVE_ENABLED: ${{ vars.EDX_SELECTIVE_CI }}
+          CI_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CI_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: node .github/ci/selective-route.mjs
       - run: npm ci --ignore-scripts --no-fund --no-audit
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/build-admissions-multibrand.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+        if: steps.selective.outputs.profile == 'full'
       - name: Prefer official Ubuntu archive when regional mirror is in use
+        if: steps.selective.outputs.profile == 'full'
         shell: bash
         run: |
           set -euo pipefail
@@ -75,53 +90,79 @@ jobs:
             fi
           fi
       - run: node_modules/.bin/playwright install --with-deps chromium
+        if: steps.selective.outputs.profile == 'full'
       - name: DAL editorial unit regression (all ten batches)
+        if: steps.selective.outputs.profile == 'full'
         run: node --test tests/admissions-dal*.test.mjs
       - name: DAL local browser and synthetic editorial acceptance (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/verify-admissions-dal-r01.mjs
       - name: Capture DAL acceptance evidence (local only)
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: admissions-dal-r01-local-acceptance
           path: release-evidence/admissions-dal-r01/
           if-no-files-found: ignore
       - run: node scripts/verify-admissions-multibrand.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/build-admissions-hosting-release.mjs
+        if: steps.selective.outputs.profile == 'full'
       - name: DAL final editorial design and institutional navigation rehearsal
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/verify-admissions-dal-r03.mjs
       - name: Capture DAL final design evidence (local only)
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: admissions-dal-r03-design-acceptance
           path: release-evidence/admissions-dal-r03/
           if-no-files-found: ignore
       - run: node --test tests/admissions-production-crm-dashboard.test.mjs tests/admissions-crm-owner-inventory.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/build-admissions-crm-production-runtime.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/prepare-admissions-crm-production-release.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-crm-review-browser.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node --test tests/search-release.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - name: Validate final Admissions search artifact
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
       - name: Reconcile tracked and editorial destinations against exact search artifact
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/verify-edx-priority-destinations.mjs admissions release-evidence/admissions-hosting-release/search-report.json release-evidence/admissions-hosting-release/priority-destination-audit.json
       - run: node --test tests/admissions-smart-demo.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-smart-demo.mjs --hosting
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-campus-publication.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node --test tests/admissions-campus-search-priorities.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node --test tests/admissions-college-discovery.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-college-discovery.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-admissions-academic-hosting.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node --test tests/sri-raama-approved-gallery.test.mjs tests/admissions-institutional-copy.test.mjs tests/admissions-achievements-experience.test.mjs tests/admissions-sri-raama-public-migration.test.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-sri-raama-approved-gallery.mjs
+        if: steps.selective.outputs.profile == 'full'
       - run: node scripts/verify-r06-admissions-commercial.mjs
+        if: steps.selective.outputs.profile == 'full'
       - name: Verify real Firebase Hosting redirects (demo only)
+        if: steps.selective.outputs.profile == 'full'
         run: |
           node scripts/verify-sri-raama-url-migration.mjs prepare
           npx --yes firebase-tools@15.37.0 emulators:exec --only hosting --project demo-sri-raama-migration --config release-evidence/admissions-hosting-release/firebase.migration-emulator.json "node scripts/verify-sri-raama-url-migration.mjs verify"
       - name: Capture candidate manifest (not deployment approval)
+        if: steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: admissions-hosting-release-candidate
@@ -144,6 +185,7 @@ jobs:
             release-evidence/admissions-crm-production/review/browser-review-acceptance.json
           if-no-files-found: error
       - name: Prepare exact-source verified Hosting bundle
+        if: steps.selective.outputs.profile == 'full'
         id: bundle
         env:
           CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -151,6 +193,7 @@ jobs:
           node --test .github/ci/hosting-bundle.test.mjs
           node .github/ci/hosting-bundle.mjs pack admissions release-evidence/admissions-hosting-release firebase.admissions-multibrand-public.json "$RUNNER_TEMP/ci-verified-admissions"
       - name: Upload reusable Hosting bundle (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: ci-verified-admissions-hosting-${{ github.run_attempt }}
