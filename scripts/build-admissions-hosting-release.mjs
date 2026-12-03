@@ -16,6 +16,7 @@ import {redesignAchievements,achievementCss,excellenceCss} from './admissions-ac
 import {redirects,migrateUrl,migrateFile,migrateArtifact,publicCopy,eapcetCss} from './admissions-sri-raama-public-migration.mjs';
 import {campusPublication,eligibleForHosting,expandCampusSitemap,campusPublicationEvidence,publicCampusAudit} from './admissions-campus-publication.mjs';
 import {publishDiscovery,discoveryRoutes} from './admissions-college-discovery.mjs';
+import {publishPublicHomepage,valuesIntegrity} from './sri-raama-homepage-public.mjs';
 import {assertEditorialHold} from './admissions-dal06-release.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
@@ -39,7 +40,7 @@ for(const rule of previous.headers){
   expected.headers.find(x=>x.key==='Content-Security-Policy').value=preview.hosting.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
   assert.deepEqual(now,expected);
  }else if(['/sri-rama','/sri-rama/**'].includes(rule.source)){
-  const expected=structuredClone(rule);expected.source=migrateUrl(expected.source);const c=expected.headers.find(x=>x.key==='Content-Security-Policy');c.value=c.value.replace("script-src 'none'","script-src '"+galleryIntegrity+"'");assert.deepEqual(now,expected);
+  const expected=structuredClone(rule);expected.source=migrateUrl(expected.source);const c=expected.headers.find(x=>x.key==='Content-Security-Policy');c.value=c.value.replace("script-src 'none'","script-src '"+galleryIntegrity+"' '"+valuesIntegrity+"'");assert.deepEqual(now,expected);
  }else if(rule.source==='/404.html'){
   assert.deepEqual(now.headers,[...rule.headers,{key:'X-Robots-Tag',value:'noindex, follow'}]);
  }else assert.deepEqual(now,rule);
@@ -131,6 +132,7 @@ assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[JSON.parse(mig
 assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 const legacyPublicRoutes=audit.routes.map(r=>({path:migrateUrl(r.path),indexable:eligibleForHosting(r),hold:eligibleForHosting(r)?null:r.hold}));
 const discovery=publishDiscovery(out,legacyPublicRoutes,migrateUrl(expandCampusSitemap(sitemap)));
+const homepageFiles=publishPublicHomepage(root,out);
 writeFileSync(resolve(out,'sitemap.xml'),discovery.sitemap);
 writeFileSync(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya'));
@@ -139,7 +141,7 @@ assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofol
 assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
 const indexNowKeyFile=writeIndexNowKey('admissions',out);
 const all=walk(out);
-assert.deepEqual(all,[...migrated.files,...discovery.files,...galleryFiles,extraFile,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
+assert.deepEqual(all,[...migrated.files,...discovery.files,...galleryFiles,...homepageFiles,extraFile,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
