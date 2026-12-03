@@ -282,7 +282,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
-    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
+    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod,...(source.stream?{stream:source.stream}:{})}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){
