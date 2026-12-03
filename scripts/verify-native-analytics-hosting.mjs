@@ -44,7 +44,7 @@ if(mode==='prepare'){
  }
  rows.push(await inspect(excluded,excluded,false));
  const {chromium}=process.env.EDX_TOOL_DIR?await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href):await import('playwright');
- const browser=await chromium.launch(),browserRows=[];
+ const browser=await chromium.launch(),browserRows=[],navigationRows=[];
  try{
   for(const width of [360,1440]){
    const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',bypassCSP:false});
@@ -68,9 +68,46 @@ if(mode==='prepare'){
      assert.equal(loads-before,tagged?1:0,path+' container request count');
      browserRows.push({path,width,tagged,containerRequests:loads-before});
     }
+    if(width===1440){
+     // Actual user navigation, not synthetic history changes. No personal data entered.
+     await page.goto(origin+'/',{waitUntil:'load'});
+     await page.waitForFunction(()=>window.__nativeAnalyticsStubLoaded===true);
+     const state=()=>page.evaluate(()=>({stub:window.__nativeAnalyticsStubLoaded===true,sameDocument:window.__nativeAnalyticsJourneyDocument===document,starts:(window.dataLayer??[]).filter(x=>x?.event==='gtm.js').length}));
+     const mark=()=>page.evaluate(()=>{window.__nativeAnalyticsJourneyDocument=document;});
+     const step=async(path,link,ready)=>{
+      const before=loads;await mark();await link.click();await page.waitForURL(origin+path);
+      if(ready)await page.waitForFunction(()=>window.__academyShell?.ready===true);
+      else await page.waitForLoadState('load');
+      if(routes.includes(path))await page.waitForFunction(()=>window.__nativeAnalyticsStubLoaded===true);
+      const observed=await state();const requests=loads-before;
+      assert.ok(observed.starts<=1&&requests<=1,path+' duplicate native bootstrap');
+      return {path,taggedDocument:routes.includes(path),containerRequests:requests,...observed};
+     };
+     if(platform==='academy'){
+      await page.waitForFunction(()=>window.__academyShell?.ready===true);
+      const nav=p=>page.locator('body > .academy-shell-fixed [data-programme-nav] a[href="'+p+'"]');
+      const programme=await step('/neet/',nav('/neet/'),true);
+      assert.equal(programme.starts,1);
+      const stem=await step('/classes-6-10/',nav('/classes-6-10/'),true);
+      // Report the actual boundary rather than rewriting the student router or
+      // disabling GA at runtime. A persistent tag on an excluded surface holds release.
+      navigationRows.push({from:'/',...programme},{from:'/neet/',...stem,excludedTagPersisted:stem.stub||stem.starts>0});
+      const before=loads;await page.goBack();await page.waitForURL(origin+'/neet/');await page.waitForFunction(()=>window.__academyShell?.ready===true);
+      await page.waitForFunction(()=>window.__nativeAnalyticsStubLoaded===true);
+      const back=await state();assert.equal(back.starts,1);assert.ok(loads-before<=1);
+      navigationRows.push({from:'/classes-6-10/',path:'/neet/',historyBack:true,containerRequests:loads-before,...back});
+     }else{
+      const link=p=>page.locator('a[href="'+p+'"]:visible').first();
+      const institution=await step('/sri-raama/',link('/sri-raama/'),false);
+      assert.equal(institution.stub,true);assert.equal(institution.starts,1);
+      const apply=await step('/sri-raama/apply/',link('/sri-raama/apply/'),false);
+      assert.equal(apply.stub,false);assert.equal(apply.starts,0);assert.equal(apply.sameDocument,false);assert.equal(apply.containerRequests,0);
+      navigationRows.push({from:'/',...institution},{from:'/sri-raama/',...apply});
+     }
+    }
    }finally{await ctx.close();}
   }
  }finally{await browser.close();}
- write('offline-browser-acceptance.json',{sourceHead:manifest.sourceHead,platform,container:candidate.container,rows,browserRows,offlineChecksPassed:true,realGoogleRequestsSent:false,liveTransmissionVerified:false,spaBoundaryVerified:false,deployAuthorized:false});
+ write('offline-browser-acceptance.json',{sourceHead:manifest.sourceHead,platform,container:candidate.container,rows,browserRows,navigationRows,observedExcludedTagPersistence:navigationRows.some(r=>r.excludedTagPersisted===true),offlineChecksPassed:true,realGoogleRequestsSent:false,liveTransmissionVerified:false,spaBoundaryVerified:false,deployAuthorized:false});
  console.log('Native analytics offline candidate: '+rows.length+' HTTP header/HTML checks, '+browserRows.length+' isolated browser checks; no live Google requests.');
 }
