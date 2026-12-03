@@ -311,7 +311,7 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   assert.match(await values.innerText(),/respect for different beliefs/);
   assert.match(await values.innerText(),/day scholar/);
   assert.match(await values.innerText(),/Digitally equipped classrooms/);
-  assert.match(await values.innerText(),/during classroom instruction|into live lessons/);
+  assert.match(await values.innerText(),/into live lessons/);
   assert.doesNotMatch(await values.innerText(),/Keep exploring after class/);
   assert.match(await values.innerText(),/vary by campus/);
   assert.equal(await motionTab.locator('#curriculum-leadership').count(),leadership?1:0,route);
@@ -324,6 +324,11 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   }
  }
 
+ await motionTab.goto(origin+'/sri-rama/');
+ assert.equal(await motionTab.locator('#institution-at-a-glance li').count(),8);
+ assert.equal(await motionTab.locator('#campuses .sr-finder-locality').count(),5);
+ await motionTab.locator('#campuses .sr-finder-locality').last().locator('summary').click();
+ assert.equal(await motionTab.locator('#campuses .sr-finder-locality[open] .sr-finder-campus').count(),2);
  // Verify each commercial journey carries all six values, with no scholarship publication.
  for(const route of previewPages.filter(p=>p.campus||p.programme||['programmes','directory','guidance','fees','special-programmes'].includes(p.kind)).map(p=>p.path)){
   await motionTab.goto(origin+route);
