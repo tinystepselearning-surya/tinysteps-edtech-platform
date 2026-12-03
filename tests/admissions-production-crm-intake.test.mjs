@@ -269,7 +269,7 @@ test('public Sri Raama source remains separate from manual physical and online s
  const p=f.service({channel:'physical',physicalRetentionDays:30}),input={sourceRequestId:requestId,expectedBindingRevision:1};
  await assert.rejects(()=>f.service().deliver('valid',input));await assert.rejects(()=>p.deliver('invalid',input));
  const first=await p.deliver('valid',input),retry=await p.deliver('valid',input);assert.equal(first.leadId,retry.leadId);assert.equal(retry.replayed,true);
- const detail=await p.getLead('valid',{leadId:first.leadId,expectedBindingRevision:1});assert.equal(detail.campusPreference,'kukatpally');assert.equal(detail.captureMethod,'website');
+ const detail=await p.getLead('valid',{leadId:first.leadId,expectedBindingRevision:1});assert.equal(detail.campusPreference,'kukatpally');assert.equal(detail.captureMethod,'website');assert.equal(detail.stream,'mpc');
  const contact=await p.getLeadContact('valid',{leadId:first.leadId,expectedBindingRevision:1});assert.equal(contact.studentName,'Fictional Learner');assert.equal(contact.contactVerified,false);
  const flags={ADMISSIONS_PUBLIC_ENQUIRY_MODE:'basic',ADMISSIONS_PUBLIC_PHYSICAL_ENABLED:'true',ADMISSIONS_PUBLIC_PHYSICAL_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_PHYSICAL_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_PHYSICAL_APPROVED_NOTICE_VERSION:physicalPublicNotice,ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true'};
  assert.equal(physicalPublicActivationApproved(flags,{production:true,retentionDays:30}),true);for(const k of Object.keys(flags))assert.equal(physicalPublicActivationApproved({...flags,[k]:undefined},{production:true,retentionDays:30}),false);
