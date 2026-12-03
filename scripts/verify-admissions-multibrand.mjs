@@ -103,7 +103,7 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   assert.ok(shortcutGeometry.allBelow&&shortcutGeometry.within,'Shortcut geometry '+width);
   if(width===1440)assert.ok(shortcutGeometry.oneRow,'Desktop shortcuts must remain in one row');
   await shortcut.locator('a').first().focus();assert.ok(await shortcut.locator('a').first().evaluate(a=>a===document.activeElement));
-  await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
+  await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/Powered by Tiny Steps Academy · Learning without limits/i);
   const heroTitle=tab.locator('h1.w77-institution-title');
   assert.equal(await heroTitle.locator('.w77-title-main').innerText(),'Sri Raama');
   assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
