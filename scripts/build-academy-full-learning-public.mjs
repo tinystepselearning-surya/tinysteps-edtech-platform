@@ -15,6 +15,7 @@ import {agricultureGroups,agricultureRoots,agriculturePaths,attachAgriculturePri
 import {stemPath,attachStemPriorities,enrichStemPayload,stemPrioritySummary} from '../packages/academy/site/stem-question-priorities.mjs';
 import {commercialGroups,commercialPaths,enrichCommercialCatalogue,enrichCommercialPayload,commercialPrioritySummary} from '../packages/academy/site/commercial-question-priorities.mjs';
 import {reviewInventory} from '../packages/interactive-learning/assessment/concept-review.ts';
+import {stemLessonFromHash} from '../packages/academy/content/school-stem-student-navigation.ts';
 import {auditAcademicInventory,auditPublicArtifact} from './ilp-release-acceptance.mjs';
 const baseline=resolve(process.argv[2]??'release-evidence/academy-unified-public'),out=resolve(process.argv[3]??'release-evidence/academy-full-learning-public'),site=join(out,'site');
 assert.ok(process.argv.length<=4&&out!==baseline&&!existsSync(out)&&!out.startsWith(baseline+sep)&&!baseline.startsWith(out+sep),'Use a new separate candidate directory');
@@ -72,7 +73,8 @@ writeFileSync(stemPayload,enrichStemPayload(read(stemPayload)));
 for(const group of commercialGroups)for(const row of group.rows){
  const url=new URL(row.href,publicOrigin+group.path);
  assert.equal(url.origin,publicOrigin);assert.ok(existsSync(join(site,url.pathname.slice(1),'index.html')),'Missing commercial study resource '+row.href);
- if(url.hash&&!url.hash.startsWith('#stem-lesson='))assert.ok(read(join(site,url.pathname.slice(1),'index.html')).includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),'Missing commercial anchor '+row.href);
+ if(url.hash.startsWith('#stem-lesson='))assert.ok(url.pathname===stemPath&&stemLessonFromHash(url.hash),'Invalid commercial STEM lesson '+row.href);
+ else if(url.hash)assert.ok(read(join(site,url.pathname.slice(1),'index.html')).includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),'Missing commercial anchor '+row.href);
 }
 for(const path of commercialPaths){
  const file=join(site,path.slice(1),'index.html'),payload=join(site,'academy-shell-routes',path==='/'?'home.js':path.slice(1,-1)+'.js');

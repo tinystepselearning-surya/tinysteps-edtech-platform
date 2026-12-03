@@ -71,3 +71,9 @@ test('GA4, GBP and verified aggregate admission outcomes are separate, compare o
  assert.equal(report.ga4.admissions.enquiryEvent.status,'INCOMPARABLE_DEFINITION');assert.equal(report.gbp[0].status,'INCOMPARABLE_PROFILE');
  b.d.ga4.admissions.enquiryEvent.sessionsWithEvent=201;assert.throws(()=>collectSnapshot(b.d,b.read),/Invalid event\/session/);
 });
+
+test('R09 rejects cross-property page exports and reuse of exports across scopes',()=>{
+ const a=baseline();assert.throws(()=>collectSnapshot(a.d,name=>name==='admissions-pages.csv'?ph+'https://academy.tinystepslearning.com/jee/,2,20,10%,6\n':a.read(name)),/outside declared property/);
+ const b=current({withJoint:true});assert.throws(()=>collectSnapshot(b.d,name=>name==='joint.csv'?ph+'https://academy.tinystepslearning.com/jee/,1,8,12.5%,7\n':b.read(name)),/outside declared property/);
+ const c=baseline();c.d.gsc.admissions.pageCsv=c.d.gsc.academy.pageCsv;assert.throws(()=>collectSnapshot(c.d,c.read),/CSV reused/);
+});

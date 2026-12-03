@@ -29,6 +29,7 @@ test('R04 static page and shell payload carry identical grade sections and no ne
  const html=renderStemPriorities();assert.equal((html.match(/data-r04-question=/g)||[]).length,20);
  assert.doesNotMatch(html,/<script|<h1\b|style=/);
  assert.match(html,/Classes 8–10 are planned/);
+ assert.equal((html.match(/<details><summary>Reveal answer and explanation<\/summary>/g)||[]).length,20);assert.doesNotMatch(html,/<details\s+open/);
  const old='<html><head><link rel="stylesheet" href="'+priorityCssPath+'"></head><body><h1>Existing</h1></body></html>';
  assert.equal(attachStemPriorities(old),old.replace('</body>',html+'</body>'));
  const payload={path:stemPath,body:'<main>Existing</main>',styles:[],scripts:[]};

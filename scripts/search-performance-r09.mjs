@@ -50,18 +50,18 @@ function indexCsv(text,dimension,normalize){
  }
  return out;
 }
-function pageKey(s){const u=new URL(s);assert.ok(u.protocol==='https:'&&!u.username&&!u.password&&!u.hash,'Invalid page URL');return s;}
+function pageKey(s,origin){const u=new URL(s);assert.ok(u.protocol==='https:'&&!u.username&&!u.password&&!u.hash,'Invalid page URL');assert.equal(u.origin,origin,'Page export contains URL outside declared property');return s;}
 function observation(metrics){return metrics?{status:'OBSERVED',metrics}:{status:'NOT_OBSERVED',metrics:null};}
 function aggregateGsc(site,config,read){
  keys(config,['property','searchType','country','device','finalized','queryCsv','pageCsv'],['queryPageCsvs']);
  assert.equal(config.property,origins[site]+'/');assert.equal(config.searchType,'web');assert.equal(config.country,'IND');assert.equal(config.device,'all');assert.equal(config.finalized,true,'Confirm finalized GSC period');
- const queryMap=indexCsv(read(str(config.queryCsv)),'Top queries',normalQuery),pageMap=indexCsv(read(str(config.pageCsv)),'Top pages',pageKey);
+ const queryMap=indexCsv(read(str(config.queryCsv)),'Top queries',normalQuery),pageMap=indexCsv(read(str(config.pageCsv)),'Top pages',s=>pageKey(s,origins[site]));
  const watch=targets.filter(t=>t.site===site),watchedPages=pageTargets.filter(t=>t.site===site);
  const joint=new Map();
  for(const q of config.queryPageCsvs??[]){
   keys(q,['query','pageCsv']);const k=normalQuery(q.query);
   assert.ok(watch.some(t=>t.query===k),'Only tracked exact query filters allowed');assert.ok(!joint.has(k),'Duplicate query-page export');
-  joint.set(k,indexCsv(read(str(q.pageCsv)),'Top pages',pageKey));
+  joint.set(k,indexCsv(read(str(q.pageCsv)),'Top pages',s=>pageKey(s,origins[site])));
  }
  return {scope:{property:config.property,searchType:'web',country:'IND',device:'all',finalized:true},queryExportRows:queryMap.size,pageExportRows:pageMap.size,
  queries:watch.map(t=>({...t,...observation(queryMap.get(t.query)),destinationObservations:t.expectedDestinations.map(url=>({url,...(joint.has(t.query)?observation(joint.get(t.query).get(url)):{status:'NOT_COLLECTED',metrics:null})}))})),
@@ -98,6 +98,8 @@ export function collectSnapshot(descriptor,read){
  const p=descriptor.period;keys(p,['start','end','extractedOn']);const start=date(p.start),end=date(p.end);
  assert.equal((end-start)/DAY+1,28,'Use exactly 28 inclusive days');assert.ok(date(p.extractedOn)>end,'Export after period ends');
  keys(descriptor.gsc,sites);keys(descriptor.ga4??{},[],sites);
+ // A single export must not be accidentally reused as another property or query-filtered report.
+ const seenFiles=new Set();for(const site of sites){const c=descriptor.gsc[site];for(const name of [c.queryCsv,c.pageCsv,...(c.queryPageCsvs??[]).map(q=>q.pageCsv)]){const key=resolve(str(name));assert.ok(!seenFiles.has(key),'CSV reused across report scopes: '+name);seenFiles.add(key);}}
  let outcomes=null;
  if(descriptor.admissionsOutcomes!=null){
   const o=descriptor.admissionsOutcomes;keys(o,['definition','source','verified','qualifiedEnquiries','confirmedAdmissions']);assert.equal(o.verified,true);

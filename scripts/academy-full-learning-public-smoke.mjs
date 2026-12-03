@@ -112,6 +112,8 @@ for(const [engine,driver] of Object.entries({chromium,webkit})){
     const card=stem.locator('[data-r04-question="'+row.id+'"]');
     assert.equal(await card.locator('a').getAttribute('href'),row.href);
     assert.ok((await card.textContent()).includes(row.answer));
+    const reveal=card.locator('details');assert.equal(await reveal.count(),1);assert.equal(await reveal.getAttribute('open'),null);assert.equal(await reveal.locator('p').first().isVisible(),false);
+    if(row===g.rows[0]){const summary=reveal.locator('summary');await summary.focus();await summary.press('Enter');assert.equal(await reveal.locator('p').first().isVisible(),true);await summary.press('Enter');assert.equal(await reveal.locator('p').first().isVisible(),false);}
     if(width===1440||row===g.rows[0]){
      await card.locator('a').click();
      await page.waitForURL(origin+stemPath+row.href);

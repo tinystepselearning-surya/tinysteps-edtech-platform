@@ -24,3 +24,12 @@ test('R08 refuses incomplete or inconsistent decks without changing the assessme
  assert.equal(conceptReviewFromBank([items[0],{...items[1],unit:'unrelated'},items[2]],'JEE Main','math'),null);
  const deck=conceptReviewFromBank(items,'JEE Main','math');deck.cards[0].answer='changed';assert.deepEqual(items,original);
 });
+
+test('R08 revision remains available after future academic approval without modifying bank review state',()=>{
+ const bank=buildAssessmentBank('JEE Main').filter(q=>q.lab==='math');
+ const approved=bank.map(q=>({...q,review:'approved'}));
+ assert.equal(conceptReviewFromBank(approved,'JEE Main','math').academicReview,'approved');
+ assert.equal(conceptReviewFromBank([approved[0],...bank.slice(1)],'JEE Main','math').academicReview,'pending');
+ assert.equal(conceptReviewFromBank([{...bank[0],review:'rejected'},...bank.slice(1)],'JEE Main','math'),null);
+ assert.ok(bank.every(q=>q.review==='pending'));
+});
