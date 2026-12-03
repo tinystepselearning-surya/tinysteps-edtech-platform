@@ -310,21 +310,11 @@ for(const p of previewPages){const h=await (await fetch(origin+p.path)).text();a
   }
  }
 
- // Scholarship announcement is informational until the award policy and secure intake are approved.
+ // The proposed scholarship programme remains offline; public pages must not advertise it.
  for(const route of ['/sri-rama/','/sri-rama/about-us/','/sri-rama/apply/']){
   await motionTab.goto(origin+route);
-  const scholarship=motionTab.locator('#merit-scholarships');
-  assert.equal(await scholarship.count(),1,route);
-  assert.match(await scholarship.innerText(),/institution-funded merit scholarship/);
-  assert.match(await scholarship.innerText(),/Class 10 board examination performance and available academic evidence will inform the initial scholarship application review/);
-  assert.match(await scholarship.innerText(),/institution-funded tuition fee support/);
-  assert.match(await scholarship.innerText(),/hostel facilities at a concessional charge/);
-  assert.match(await scholarship.innerText(),/applications are not yet open/);
-  assert.equal(await scholarship.locator('form,input,iframe').count(),0);
-  if(route.endsWith('/apply/')){
-   assert.equal(await scholarship.locator('a[href="#admissions-enquiry"]').count(),1);
-   assert.equal(await motionTab.locator('#admissions-enquiry').count(),1);
-  }else assert.equal(await scholarship.locator('a[href="/sri-rama/apply/#merit-scholarships"]').count(),1);
+  assert.equal(await motionTab.locator('#merit-scholarships').count(),0,route);
+  assert.equal(await motionTab.locator('a[href*="merit-scholarships"]').count(),0,route);
  }
  await motionTab.goto(origin+'/sri-rama/digital-learning/');
  assert.match(await motionTab.locator('main').innerText(),/Our classrooms are well equipped for digital teaching/);
