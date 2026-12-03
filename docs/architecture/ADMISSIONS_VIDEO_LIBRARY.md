@@ -20,3 +20,17 @@ Reviewed optional chapters use explicit integer start/end seconds, up to 20, ord
 ## VL-05 — production release path
 Actual owner-workstation deployment, not localhost. The isolated video functions package does not redeploy CRM, owner session or public enquiry. Use project tiny-steps-admissions and region asia-south1. Provision dedicated service accounts admissions-video-admin (roles/datastore.user, roles/firebaseauth.viewer) and admissions-video-public (roles/datastore.viewer) with the deploying principal authorized to act as those identities; do not grant project Owner/Editor to runtime accounts. Verify live function environment and identity before activating Hosting. 
 The new scripts/admissions-video-live-release.mjs uses the authenticated gcloud workstation to inspect the current Firebase Hosting live version, retain all existing file hashes/serving config, patch only the admin module and video rewrites, and create a targeted version using the Hosting REST API. It refuses unknown portal JS, incomplete inventory, changed baseline, unknown CSP or unavailable runtime. Public activation separately patches eligible live Sri Raama routes and robots, after draft acceptance. It records the previous and new version for rollback; no automatic rollback that could overwrite intervening releases. A release is still a real Hosting version, not a simulation. No public records are created automatically. Use a real approved institutional YouTube URL for manual draft save, sign out/in, reload, verify draft stays private, then explicitly publish after public activation and check watch page, mapped feed and sitemap; unpublish to verify withdrawal. This tooling has not yet been exercised with cloud credentials. CI and owner acceptance are mandatory before release.
+
+### Owner workstation commands (after exact-head CI passes)
+```bash
+# In the existing repository, check out the accepted video branch.
+git fetch origin development/admissions-video-library-firestore
+git checkout --detach origin/development/admissions-video-library-firestore
+node scripts/admissions-video-live-release.mjs --inspect draft
+node scripts/admissions-video-live-release.mjs --package draft
+# Confirm the dedicated runtime identities exist and their IAM roles are correctly provisioned.
+npx --yes firebase-tools@15.37.0 deploy --only functions:admissions-video --project tiny-steps-admissions --config release-evidence/admissions-video-live/firebase.json
+ADMISSIONS_VIDEO_LIVE_CONFIRM=tiny-steps-admissions node scripts/admissions-video-live-release.mjs --activate-live draft
+node scripts/admissions-video-live-release.mjs --verify-live draft
+```
+Sign in at https://admissions.tinystepslearning.com/surya/ and save one genuine video draft; sign out and back in to confirm persistence. Do not publish unless applicable permissions are verified. After owner confirms persistence and the real live metadata, repeat package/deploy/activate/verify with `public` mode, then publish one approved video and check the watch page, actual playback, placement feed and video sitemap. The script checks the exact commit's required GitHub CI checks before activating live Hosting. If preflight rejects the live JS or config, do not bypass it; reconcile actual live baseline. No Firestore rules, existing function settings or existing Hosting file hashes are replaced except the explicitly listed targeted files. No release is currently claimed.

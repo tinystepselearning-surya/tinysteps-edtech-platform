@@ -97,7 +97,17 @@ async function prepare(publication){
  assert.equal(await live(),baseline,'Live Hosting changed during preparation');
  return {baseline,config,inventory,changes};
 }
+async function checkCI(){
+ const url='https://api.github.com/repos/tinystepselearning-surya/tinysteps-edtech-platform/commits/'+head+'/check-runs?per_page=100';
+ const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(20000)});
+ assert.equal(r.status,200,'Cannot verify exact-head CI');
+ const data=await r.json();
+ for(const name of ['EDX applicable CI merge gate','verify','candidate','preview','integrated','review','owner-session-security-candidate']){
+  const matches=data.check_runs.filter(x=>x.name===name);assert.ok(matches.length===1&&matches[0].status==='completed'&&matches[0].conclusion==='success','Required exact-head CI not successful: '+name);
+ }
+}
 async function activate(publication){
+ await checkCI();
  checkFunctions(publication);
  const p=await prepare(publication),files={...p.inventory},compressed=new Map();
  for(const [path,body] of Object.entries(p.changes)){const bytes=gzipSync(Buffer.from(body));const hash=sha(bytes);files[path]=hash;compressed.set(hash,bytes);}
