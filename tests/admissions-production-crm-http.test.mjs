@@ -23,7 +23,7 @@ function fixture(physicalSessionService=null){
   async listLeadHistory(t){await auth.verifySessionCookie(t,true);return {records:[],pageOnly:true};},
   async getLeadContact(t){await auth.verifySessionCookie(t,true);return {callbackRequested:true};},
   async getLead(t,v){await auth.verifySessionCookie(t,true);return {leadId:v.leadId,workflow:{bucket:'new',revision:0}};},
-  async updateWorkflow(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,bucket:v.bucket,revision:1};},
+  async updateWorkflow(t,v){await auth.verifySessionCookie(t,true);if(v.bucket==='reject'){const e=Error('Rejected');e.code='CRM_COMMAND_REJECTED';throw e;}if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,bucket:v.bucket,revision:1};},
   async qualify(t,v){await auth.verifySessionCookie(t,true);if(uncertain)throw Error('Uncertain');return {leadId:v.leadId,status:'qualified',revision:2};},
   async listLeads(t,v){await auth.verifySessionCookie(t,true);return {records:[],status:v.status,pageOnly:true};},
   async inspect(t,v){await auth.verifySessionCookie(t,true);return {sourceRequestId:v.sourceRequestId,deliveryState:'pending'};},
@@ -106,4 +106,10 @@ test('physical routes require a session, CSRF and separately configured physical
  assert.equal((await call(f.handler,'create-physical-lead',{callbackRequested:true},{headers})).status,200);assert.equal(writes,1);
  const off=fixture(),login=await call(off.handler,'login',{idToken});
  assert.equal((await call(off.handler,'create-physical-lead',{callbackRequested:true},{headers:{cookie:headers.cookie,'x-crm-csrf':login.body.csrf}})).status,503);
+});
+
+test('explicit pre-write rejection is distinct from uncertain outcome',async()=>{
+ const f=fixture(),login=await call(f.handler,'login',{idToken}),headers={cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf};
+ const rejected=await call(f.handler,'update-online-lead-workflow',{bucket:'reject'},{headers});assert.equal(rejected.status,409);assert.deepEqual(rejected.body,{error:'COMMAND_REJECTED'});
+ f.uncertain();const uncertain=await call(f.handler,'update-online-lead-workflow',{bucket:'contacted'},{headers});assert.equal(uncertain.status,503);
 });

@@ -4,7 +4,7 @@ import {createHmac,randomUUID} from 'node:crypto';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {validatePersistedCrmSource} from '../infrastructure/admissions/public-enquiry/functions/crm-source.mjs';
-import {bindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
+import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {createSyntheticIntakeQueue,noticeVersion,centralNoticeVersion} from './admissions-public-intake-review.mjs';
 export async function verifyPublicIntakeReview({post,handle,physical}){
  const scope={organisationId:physical.organisationId,channel:'physical'},refs={familyReference:randomUUID(),prospectReference:randomUUID()};
@@ -129,7 +129,8 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   // fictional binding/authority only. Remove all exact test-owned paths afterwards.
   await submit(request(ids[2],'neet-ug'),client);
   await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
-  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,adminDashboardQueriesVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  await verifyPhysicalProductionTransaction({db,rateSecret});
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,adminDashboardQueriesVerified:true,physicalProductionTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
@@ -238,5 +239,55 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
    await db.doc('leads/'+d.leadId).delete();
   }
   for(const path of cleanup.reverse())await db.doc(path).delete();
+ }
+}
+
+async function verifyPhysicalProductionTransaction({db,rateSecret}){
+ assert.equal(db.projectId,'demo-tiny-steps-admissions');
+ assert.equal(process.env.GCLOUD_PROJECT,'demo-tiny-steps-admissions');
+ assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');
+ const principal={personId:randomUUID(),authIdentityId:randomUUID(),tenantId:randomUUID(),organisationId:randomUUID(),grantId:randomUUID(),grantRevision:1};
+ const scope={tenantId:principal.tenantId,organisationId:randomUUID(),channel:'physical',campusId:null};
+ const programmeId=randomUUID(),requestId=randomUUID(),workflowId=randomUUID(),qualificationId=randomUUID(),id=physicalBindingPath.split('/')[1];
+ const marker={configurationEntryId:id,configurationKey:id,scopeType:'platform',tenantId:null,revision:1,value:{status:'approved',registryCommit:'a'.repeat(40),storageApproved:true,privacyApproved:true,retentionVerified:true,principal,scope,programmeBindings:{mpc:programmeId},contactAccessApproved:true,qualificationApproved:true}};
+ const fixture=[[physicalBindingPath,marker],['organisations/'+scope.organisationId,{organisationId:scope.organisationId,tenantId:scope.tenantId,status:'active'}],['programmes/'+programmeId,{programmeId,ownerTenantId:scope.tenantId,status:'active'}]];
+ const created=[],ids=Array.from({length:24},()=>randomUUID());let allocated=0,active=true;
+ const sourceRef=db.doc(collection+'/'+requestId);
+ const input={expectedBindingRevision:1,requestId,programme:'mpc',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:'kukatpally',captureMethod:'telephone',callbackRequested:true};
+ const args={db,enabled:true,rateSecret,registryCommit:'a'.repeat(40),authorize:async({token})=>{assert.equal(token,'fictional-physical-authority');if(!active)throw Error('Held');return principal;},newId:()=>{const v=ids[allocated++];assert.ok(v);return v;}};
+ const t='fictional-physical-authority',base={expectedBindingRevision:1},svc=createProductionCrmIntake({...args,channel:'physical',physicalRetentionDays:30});
+ try{
+  for(const [path,value] of fixture){await db.doc(path).create(value);created.push(path);}
+  assert.equal((await svc.inspect(t,{...base,sourceRequestId:requestId})).deliveryState,'not-found');
+  const [a,b]=await Promise.all([svc.createPhysicalLead(t,input),svc.createPhysicalLead(t,input)]);
+  assert.equal([a,b].filter(v=>!v.replayed).length,1);assert.deepEqual({...a,replayed:false},{...b,replayed:false});
+  const recovered=await svc.inspect(t,{...base,sourceRequestId:requestId});assert.equal(recovered.deliveryState,'delivered');assert.equal(recovered.lead.leadId,a.leadId);
+  const leadRef=db.doc('leads/'+a.leadId),inquiryRef=db.doc('leads/'+a.leadId+'/inquiries/'+a.inquiryId),[lead,inq,source]=await Promise.all([leadRef.get(),inquiryRef.get(),sourceRef.get()]);
+  assert.equal(source.data().channel,'physical');assert.equal(lead.data().channel,'physical');assert.equal(inq.data().source,'telephone');assert.equal(lead.data().expiresAt.toMillis(),source.data().expiresAt.toMillis());
+  for(const v of [lead.data(),inq.data(),source.data().crmDelivery])for(const k of ['adultName','studentName','mobile'])assert.equal(Object.hasOwn(v,k),false);
+  assert.equal((await db.collection('leads').where('sourceRequestId','==',requestId).get()).size,1);
+  const page={...base,status:'all',limit:10,after:null};
+  assert.equal((await svc.listLeads(t,page)).records[0].leadId,a.leadId);
+  assert.equal((await svc.getLeadContact(t,{...base,leadId:a.leadId})).mobile,input.mobile);
+  await assert.rejects(()=>svc.createPhysicalLead(t,{...input,studentName:'Different Learner'}));
+  const q={...base,requestId:qualificationId,leadId:a.leadId,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'};
+  await svc.qualify(t,q);
+  const move={...base,requestId:workflowId,leadId:a.leadId,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(Date.now()+3600000).toISOString(),closureReason:null};
+  await svc.updateWorkflow(t,move);
+  assert.equal((await svc.listLeadHistory(t,{...base,leadId:a.leadId,limit:10,after:null})).records[0].bucket,'follow-up');
+  await assert.rejects(()=>svc.updateWorkflow(t,{...move,requestId:randomUUID()}),e=>e.code==='CRM_COMMAND_REJECTED');
+  assert.equal((await svc.updateWorkflow(t,move)).replayed,true);
+  const onlineMarker={...marker,configurationEntryId:bindingPath.split('/')[1],configurationKey:bindingPath.split('/')[1],value:{...marker.value,scope:{...scope,channel:'online'}}};
+  await db.doc(bindingPath).create(onlineMarker);created.push(bindingPath);
+  const online=createProductionCrmIntake(args);await assert.rejects(()=>online.getLead(t,{...base,leadId:a.leadId}));
+  assert.equal((await online.listLeads(t,page)).records.length,0);
+  active=false;await assert.rejects(()=>svc.inspect(t,{...base,sourceRequestId:requestId}));await assert.rejects(()=>svc.createPhysicalLead(t,input));
+ }finally{
+  const raw=(await sourceRef.get()).data(),d=raw?.crmDelivery;
+  if(d&&ids.includes(d.leadId)&&ids.includes(d.inquiryId)&&d.sourceRequestId===requestId&&raw.actorPersonId===principal.personId){
+   for(const id of [qualificationId,workflowId]){const ref=db.doc('auditLogs/'+id),v=(await ref.get()).data();if(v?.entityReference===d.leadId&&v.actorPersonId===principal.personId)await ref.delete();}
+   await db.doc('leads/'+d.leadId+'/inquiries/'+d.inquiryId).delete();await db.doc('leads/'+d.leadId).delete();await sourceRef.delete();
+  }
+  for(const path of created.reverse())await db.doc(path).delete();
  }
 }

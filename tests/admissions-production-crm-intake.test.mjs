@@ -216,3 +216,16 @@ test('physical admin entry is atomic, separate from online, idempotent and requi
  f.rows.get(physicalBindingPath).value.contactAccessApproved=false;
  await assert.rejects(()=>svc.createPhysicalLead('valid',{...input,requestId:randomUUID()}));await assert.rejects(()=>svc.getLeadContact('valid',{...base,leadId:a.leadId}));
 });
+
+test('physical recovery reports only a missing request as absent and rejects stale workflow without ambiguity',async()=>{
+ const f=await fixture(),b=structuredClone(f.rows.get(bindingPath));b.configurationEntryId=b.configurationKey=physicalBindingPath.split('/')[1];b.value.scope.channel='physical';b.value.programmeBindings={mpc:f.programmeId};b.value.contactAccessApproved=true;f.rows.set(physicalBindingPath,b);
+ const svc=f.service({channel:'physical',physicalRetentionDays:30}),requestId=randomUUID(),base={expectedBindingRevision:1};
+ const inspect={...base,sourceRequestId:requestId};assert.equal((await svc.inspect('valid',inspect)).deliveryState,'not-found');
+ await assert.rejects(()=>svc.inspect('valid',{...inspect,sourceRequestId:f.input.sourceRequestId}));
+ const lead=await svc.createPhysicalLead('valid',{...base,requestId,programme:'mpc',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:null,captureMethod:'telephone',callbackRequested:true});
+ assert.equal((await svc.inspect('valid',inspect)).lead.leadId,lead.leadId);
+ const move={...base,requestId:randomUUID(),leadId:lead.leadId,expectedWorkflowRevision:0,bucket:'contacted',nextFollowUpAt:null,closureReason:null};await svc.updateWorkflow('valid',move);
+ await assert.rejects(()=>svc.updateWorkflow('valid',{...move,requestId:randomUUID()}),e=>e.code==='CRM_COMMAND_REJECTED');
+ assert.equal((await svc.updateWorkflow('valid',move)).replayed,true);
+ f.rows.get('publicEnquiries/'+requestId).consent.callbackRequested=false;await assert.rejects(()=>svc.inspect('valid',inspect));
+});

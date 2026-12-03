@@ -24,6 +24,7 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
  return async(req,res)=>{
   res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','Vary':'Origin'});
   const reply=(status,error)=>res.status(status).json({error});
+  const mutationFailure=(e,code)=>e?.code==='CRM_COMMAND_REJECTED'?reply(409,'COMMAND_REJECTED'):reply(503,code);
   if(!productionCrmRoutes.includes(req.path)||req.originalUrl?.includes('?'))return reply(404,'NOT_FOUND');
   if(req.get('Origin')!==origin)return reply(403,'ACCESS_DENIED');
   if(req.method!=='POST')return reply(405,'METHOD_DENIED');
@@ -70,7 +71,7 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
    if(!physicalSessionService)return reply(503,'PHYSICAL_SCOPE_UNAVAILABLE');
    const [method,mutation]=physicalRoutes[op];
    try{return res.status(200).json(await physicalSessionService[method](session,input));}
-   catch{return reply(mutation?503:403,mutation?'PHYSICAL_OUTCOME_UNCONFIRMED':'PHYSICAL_RECORD_UNAVAILABLE');}
+   catch(e){return mutation?mutationFailure(e,'PHYSICAL_OUTCOME_UNCONFIRMED'):reply(403,'PHYSICAL_RECORD_UNAVAILABLE');}
   }
   if(op==='list-online-leads'){
    try{return res.status(200).json(await sessionService.listLeads(session,input));}
@@ -110,11 +111,11 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
   }
   if(op==='update-online-lead-workflow'){
    try{return res.status(200).json(await sessionService.updateWorkflow(session,input));}
-   catch{return reply(503,'WORKFLOW_OUTCOME_UNCONFIRMED');}
+   catch(e){return mutationFailure(e,'WORKFLOW_OUTCOME_UNCONFIRMED');}
   }
   if(op==='qualify-online-lead'){
    try{return res.status(200).json(await sessionService.qualify(session,input));}
-   catch{return reply(503,'QUALIFICATION_OUTCOME_UNCONFIRMED');}
+   catch(e){return mutationFailure(e,'QUALIFICATION_OUTCOME_UNCONFIRMED');}
   }
   if(op==='deliver-online-source'){
    // A network/transaction error may be ambiguous: never claim that no write

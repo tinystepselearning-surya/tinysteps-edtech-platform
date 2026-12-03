@@ -13,7 +13,7 @@ const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
   const page=await browser.newPage({viewport:{width,height:900},timezoneId:'UTC'});
-  const errors=[],attempts=[];let physicalLead=null,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
+  const errors=[],attempts=[];let physicalLead=null,physicalRequest=null,physicalLost=true,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
   const row=()=>({leadId:id,status:'received',revision:1,interestTrack:'neet-ug',level:'class-12',workflow:{...workflow}});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{
@@ -27,7 +27,8 @@ try{
    let data;
    if(op==='session')data=ctx;
    else if(op==='list-physical-leads')data={records:physicalLead?[physicalLead]:[],nextCursor:null,pageOnly:true,excluded:0};
-   else if(op==='create-physical-lead'){assert.equal(body.programme,'mpc');assert.equal(body.callbackRequested,true);assert.equal(body.captureMethod,'telephone');physicalLead={leadId:sourceId,status:'received',revision:1,interestTrack:'mpc',level:'class-10',campusPreference:'kukatpally',workflow:{bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null}};data={leadId:sourceId,replayed:false};}
+   else if(op==='create-physical-lead'){assert.equal(body.programme,'mpc');assert.equal(body.callbackRequested,true);assert.equal(body.captureMethod,'telephone');physicalLead={leadId:sourceId,status:'received',revision:1,interestTrack:'mpc',level:'class-10',campusPreference:'kukatpally',workflow:{bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null}};physicalRequest=body.requestId;if(physicalLost){physicalLost=false;await route.abort();return;}data={leadId:sourceId,replayed:true};}
+   else if(op==='inspect-physical-source'){assert.equal(body.sourceRequestId,physicalRequest);data={deliveryState:'delivered',lead:{leadId:sourceId}};}
    else if(op==='get-physical-lead'){assert.equal(body.leadId,sourceId);data=physicalLead;}
    else if(op==='list-physical-lead-history')data={records:[],nextCursor:null,pageOnly:true};
    else if(op==='list-online-leads')data={records:[row()],nextCursor:null,pageOnly:true,excluded:0};
@@ -56,7 +57,7 @@ try{
   assert.equal(await page.getByText('Parent: Fictional Parent').count(),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.locator('#scope-select').selectOption('physical');await page.getByRole('heading',{name:'Record physical enquiry'}).waitFor();await page.getByText('Page refreshed.',{exact:true}).waitFor();
-  await page.locator('#physical-adult').fill('Fictional Parent');await page.locator('#physical-student').fill('Fictional Learner');await page.locator('#physical-mobile').fill('+919999999998');await page.locator('#physical-campus').selectOption('kukatpally');await page.locator('#physical-consent').check();await page.getByRole('button',{name:'Create physical lead'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();assert.equal(await page.locator('#physical-adult').inputValue(),'');assert.match(await page.locator('#lead-summary').textContent(),/Campus preference: kukatpally/);
+  await page.locator('#physical-adult').fill('Fictional Parent');await page.locator('#physical-student').fill('Fictional Learner');await page.locator('#physical-mobile').fill('+919999999998');await page.locator('#physical-campus').selectOption('kukatpally');await page.locator('#physical-consent').check();await page.getByRole('button',{name:'Create physical lead'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();const saved=await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1'));assert.ok(saved.includes(physicalRequest));assert.ok(!saved.includes('Fictional Parent')&&!saved.includes('9999999998'));await page.reload();await page.getByRole('button',{name:'Retry exact request'}).waitFor();await page.getByRole('button',{name:'Retry exact request'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1')),null);assert.equal(await page.locator('#physical-adult').inputValue(),'');assert.match(await page.locator('#lead-summary').textContent(),/Campus preference: kukatpally/);
   await page.locator('#scope-select').selectOption('online');await page.getByText('Page refreshed.',{exact:true}).waitFor();assert.equal(await page.locator('#physical-entry').isVisible(),false);
   assert.deepEqual(errors,[]);
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();

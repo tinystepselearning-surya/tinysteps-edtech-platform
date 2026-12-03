@@ -12,6 +12,9 @@ const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 const rev=v=>Number.isSafeInteger(v)&&v>=1;
 const exact=(o,k)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const need=(ok,message='CRM intake unavailable')=>{if(!ok)throw Error(message);};
+// Only explicit pre-write command rejection is classified as definitive. SDK,
+// authority, source and receipt integrity failures remain unconfirmed.
+const rejectCommand=ok=>{if(!ok){const e=Error('Command rejected before write');e.code='CRM_COMMAND_REJECTED';throw e;}};
 const scopeHash=s=>createHash('sha256').update(JSON.stringify([1,s.tenantId,s.organisationId,s.channel,null])).digest('hex');
 const principalFields=['personId','authIdentityId','tenantId','organisationId','grantId','grantRevision'];
 function approvedBinding(doc,principal,expectedRevision,registryCommit,channel){
@@ -284,10 +287,10 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     }
     // Closure is terminal for this first slice; reopening requires a deliberate
     // later contract. A status change is not proof of communication or admission.
-    need(row.status!=='closed'&&workflow.bucket!=='closed'&&workflow.revision===input.expectedWorkflowRevision);
-    need(workflow.bucket!==input.bucket||workflow.nextFollowUpAt!==input.nextFollowUpAt);
+    rejectCommand(row.status!=='closed'&&workflow.bucket!=='closed'&&workflow.revision===input.expectedWorkflowRevision);
+    rejectCommand(workflow.bucket!==input.bucket||workflow.nextFollowUpAt!==input.nextFollowUpAt);
     const t=now();need(Number.isSafeInteger(t)&&t>=Date.parse(source.receivedAt)&&t<Date.parse(source.expiresAt));
-    if(input.nextFollowUpAt!==null)need(Date.parse(input.nextFollowUpAt)>t&&Date.parse(input.nextFollowUpAt)<Date.parse(source.expiresAt));
+    if(input.nextFollowUpAt!==null)rejectCommand(Date.parse(input.nextFollowUpAt)>t&&Date.parse(input.nextFollowUpAt)<Date.parse(source.expiresAt));
     const at=new Date(t);
     const next={bucket:result.bucket,revision:result.revision,nextFollowUpAt:result.nextFollowUpAt,closureReason:result.closureReason,updatedAt:at,lastRequestId:input.requestId};
     // Existing audit boundary reserves the request globally and retains a
@@ -321,7 +324,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      need(oldAudit?.auditEventId===input.requestId&&oldAudit.scopeType==='tenant'&&oldAudit.tenantId===b.scope.tenantId&&oldAudit.actorPersonId===actor&&oldAudit.action===action&&oldAudit.entityReference===input.leadId&&expiryMillis(oldAudit.occurredAt)===expiryMillis(evidence.recordedAt));
      return {...result,replayed:true};
     }
-    need(row.status==='received'&&row.revision===input.expectedRevision&&workflowView(row).bucket!=='closed'&&source.callbackRequested===true);
+    rejectCommand(row.status==='received'&&row.revision===input.expectedRevision&&workflowView(row).bucket!=='closed'&&source.callbackRequested===true);
     const asOf=now();need(Number.isSafeInteger(asOf)&&asOf>=Date.parse(source.receivedAt)&&asOf<Date.parse(source.expiresAt));
     const recordedAt=new Date(asOf);
     const qualification={decisionId:input.requestId,decision:input.decision,reason:input.reason,sourceRevision:row.revision,resultRevision:result.revision,actorPersonId:actor,recordedAt,fingerprint};
@@ -388,7 +391,14 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   async inspect(token,input){
    guard(token);validateInput(input);
    return db.runTransaction(async tx=>{
-    const {source,existing}=await resolve(tx,token,input);
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);
+    // Only a missing exact physical request is reported as absent. Do not
+    // classify corrupt, expired, foreign or revoked records as absent.
+    if(channel==='physical'){
+     const raw=await readFrom(tx)(sourceCollection+'/'+input.sourceRequestId);
+     if(raw===undefined)return {requestId:input.sourceRequestId,deliveryState:'not-found',lead:null};
+    }
+    const {source,existing}=await resolve(tx,token,input,b);
     return {...source,deliveryState:existing?'delivered':'pending',lead:existing};
    },{readOnly:true});
   },
