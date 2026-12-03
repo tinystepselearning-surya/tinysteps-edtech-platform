@@ -94,6 +94,20 @@ try{
  await values.locator('[data-values-prev]').click();
  assert.ok(await values.locator('[data-values-pause]').isDisabled());
  assert.equal(await mobile.locator('#merit-scholarships .award-card').count(),3);
+ assert.equal(await mobile.locator('.sr-audience-card').count(),2);
+ assert.equal(await mobile.locator('.sr-finder-locality').count(),5);
+ assert.equal(await mobile.locator('.sr-family-card').count(),4);
+ assert.equal(await mobile.locator('.sr-value-visual span').count(),6);
+ assert.equal(await mobile.locator('.breadcrumbs').count(),0);
+ assert.match(await mobile.locator('.sr-hero-promise').innerText(),/Empowered Minds\. Enriched Lives\. Extraordinary Futures\./);
+ assert.deepEqual(await mobile.locator('.sr-journey-nav a').allTextContents(),['Your future','Results','Student life','Leadership','Find a campus','For parents','Videos','About us','Admissions']);
+ assert.equal(await mobile.locator('#institution-at-a-glance').count(),1);
+ assert.equal(await mobile.locator('#academic-pathways .sr-undecided').count(),1);
+ assert.ok(await mobile.locator('#campuses .sr-finder-locality').last().locator('summary').isVisible());
+ await mobile.locator('#campuses .sr-finder-locality').last().locator('summary').click();
+ assert.equal(await mobile.locator('#campuses .sr-finder-locality').last().locator('.sr-finder-campus:visible').count(),2);
+ assert.ok(await mobile.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+
  assert.doesNotMatch(await mobile.locator('#merit-scholarships').innerText(),/Owner review|proposed initiative|regulatory clearance/i);
 
  await reduce.close();console.log('PASS editorial transitions, pause, filmstrip coverage, viewer and reduced motion');

@@ -62,6 +62,7 @@ try{
   for(const path of manifest.academicPublication.changedRoutes){
    const response=await page.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);assert.equal(await page.locator('h1').count(),1,path);
    if(path==='/sri-raama/'){assert.equal(await page.locator('#achievements #academic-insights').count(),1);assert.equal(await page.locator('#achievements #visual-achievements').count(),1);}
+   if(path==='/sri-raama/')await page.locator('.sr-achievement-extra > summary').click();
    const block=page.locator(path===primary?'#academic-data-access':'#academic-insights');assert.equal(await block.count(),1,path);assert.ok(await block.isVisible(),path);
    assert.ok(await block.getByRole('heading',{level:2}).isVisible(),path);
    const sizes=await block.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,viewport:document.documentElement.clientWidth,documentScroll:document.documentElement.scrollWidth}));
