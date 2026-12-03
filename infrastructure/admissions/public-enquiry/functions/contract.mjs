@@ -56,18 +56,19 @@ export function validateEnquiry(input){
  return Object.freeze({version:1,requestId:input.requestId,origin:academyOrigin,landingPath:input.landingPath,programme:input.programme,adultName,mobile:normalizeMobile(input.mobile),level:input.level,stream:input.stream,preparationNeed:input.preparationNeed,adultAttested:true,callbackRequested:true,noticeVersion,marketingAuthorized:false,channel:'online',funnel:'online'});
 }
 // Explicit server-owned policy; no activation merely by importing this module.
-export function createEnquiryService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID}={}){
- const validPolicy=enabled===true&&store&&typeof store.accept==='function'&&validRetentionDays(retentionDays)&&typeof rateSecret==='string'&&rateSecret.length>=32;
+export function createEnquiryService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID,mode='app-check'}={}){
+ const validPolicy=['app-check','basic'].includes(mode)&&enabled===true&&store&&typeof store.accept==='function'&&validRetentionDays(retentionDays)&&typeof rateSecret==='string'&&rateSecret.length>=32;
  return async (input,verifiedClient)=>{
   if(!validPolicy)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
-  // A verified App Check app and server-derived rate subject are mandatory, not body fields.
-  if(!verifiedClient||verifiedClient.verified!==true||typeof verifiedClient.appId!=='string'||!verifiedClient.appId||typeof verifiedClient.rateSubject!=='string'||!verifiedClient.rateSubject||verifiedClient.rateSubject.length>128)throw new EnquiryError(403,'VERIFICATION_REQUIRED');
+  // Basic is explicit server policy, not a fallback after verification failure.
+  if(mode==='app-check'&&(!verifiedClient||verifiedClient.verified!==true||typeof verifiedClient.appId!=='string'||!verifiedClient.appId||typeof verifiedClient.rateSubject!=='string'||!verifiedClient.rateSubject||verifiedClient.rateSubject.length>128))throw new EnquiryError(403,'VERIFICATION_REQUIRED');
+  if(mode==='basic'&&input?.version!==3)invalid();
   const data=validateEnquiry(input),time=now();
   if(!Number.isSafeInteger(time)||time<0||time+retentionDays*86400000>8640000000000000)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const fingerprint=createHmac('sha256',rateSecret).update(JSON.stringify(data)).digest('hex');
   const key=value=>createHmac('sha256',rateSecret).update(value).digest('hex');
   const window=Math.floor(time/3600000);
-  const rateKeys=[{id:key('contact:'+data.mobile+':'+window),limit:4},{id:key('client:'+verifiedClient.rateSubject+':'+window),limit:12}];
+  const rateKeys=[{id:key('contact:'+data.mobile+':'+window),limit:4},mode==='basic'?{id:key('basic-public:'+window),limit:300}:{id:key('client:'+verifiedClient.rateSubject+':'+window),limit:12}];
   const receipt=receiptId();
   if(!uuid(receipt))throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:data.adultAttested,callbackRequested:true,noticeVersion:data.noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};

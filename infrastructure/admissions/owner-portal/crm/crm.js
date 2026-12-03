@@ -17,6 +17,19 @@ export function istToUtc(value){
  const d=new Date(value+':00.000Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,16)!==value)throw Error('Choose a valid IST time');
  return new Date(value+':00+05:30').toISOString();
 }
+// Contact details are released only by the authenticated, consent-aware CRM API.
+// Click-to-chat chooses the recipient; the active WhatsApp Business session
+// determines the sender. Never encode a student's name, receipt or other lead data.
+export function callbackContactActions(contact,leadId,channel){
+ if(!['online','physical'].includes(channel)||!contact||contact.leadId!==leadId||typeof leadId!=='string'||!leadId||contact.callbackRequested!==true||contact.marketingAuthorized!==false||contact.contactVerified!==false||typeof contact.mobile!=='string'||!/^\+[1-9][0-9]{7,14}$/.test(contact.mobile)||/^\+91(?![6-9][0-9]{9}$)/.test(contact.mobile))throw Error('Callback contact unavailable');
+ const draft=channel==='physical'?'Hello, this is the Tiny Steps admissions team. Thank you for your Sri Raama admissions enquiry. Is this a convenient time to discuss your enquiry?':'Hello, this is the Tiny Steps Academy team. Thank you for your enquiry. Is this a convenient time to discuss our online programmes?';
+ return {tel:'tel:'+contact.mobile,whatsapp:'https://wa.me/'+contact.mobile.slice(1)+'?text='+encodeURIComponent(draft)};
+}
+export function tomorrowFollowUpIst(now=Date.now()){
+ if(!Number.isFinite(now))throw Error('Choose a valid follow-up time');
+ // Tomorrow at the same approximate IST time, rounded down to a minute.
+ return new Date(now+86400000+19800000).toISOString().slice(0,16);
+}
 const journalKey='admissions-crm-pending-v1';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v);
 export function recoveryReference(p){
@@ -24,7 +37,7 @@ export function recoveryReference(p){
  const d=p.data??{},base={expectedBindingRevision:d.expectedBindingRevision};
  if(!Number.isSafeInteger(base.expectedBindingRevision)||base.expectedBindingRevision<1)throw Error('Invalid recovery revision');
  if(p.op==='create-physical-lead'&&p.channel==='physical'&&uuid(d.requestId))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId}};
- if(p.op==='deliver-online-source'&&p.channel==='online'&&uuid(d.sourceRequestId))return {channel:p.channel,op:p.op,data:{...base,sourceRequestId:d.sourceRequestId}};
+ if(p.op==='deliver-online-source'&&uuid(d.sourceRequestId))return {channel:p.channel,op:p.op,data:{...base,sourceRequestId:d.sourceRequestId}};
  if(p.op==='update-online-lead-workflow'&&uuid(d.requestId)&&uuid(d.leadId)&&Number.isSafeInteger(d.expectedWorkflowRevision)&&buckets.includes(d.bucket)&&(d.nextFollowUpAt===null||typeof d.nextFollowUpAt==='string')&&(d.closureReason===null||['not-interested','not-proceeding','duplicate-enquiry','other'].includes(d.closureReason)))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId,leadId:d.leadId,expectedWorkflowRevision:d.expectedWorkflowRevision,bucket:d.bucket,nextFollowUpAt:d.nextFollowUpAt,closureReason:d.closureReason}};
  if(p.op==='qualify-online-lead'&&uuid(d.requestId)&&uuid(d.leadId)&&Number.isSafeInteger(d.expectedRevision)&&['qualified','closed'].includes(d.decision)&&['ready-for-counselling','not-proceeding','unsuitable-for-counselling'].includes(d.reason))return {channel:p.channel,op:p.op,data:{...base,requestId:d.requestId,leadId:d.leadId,expectedRevision:d.expectedRevision,decision:d.decision,reason:d.reason}};
  throw Error('Invalid recovery reference');
@@ -110,6 +123,7 @@ function createCommandCentre(){
 
 }
 
+export function defaultCrmView(context){const channel=context?.scope?.channel;return ['online','physical'].includes(channel)&&context.operations?.includes('list-'+channel+'-inbox')&&context.operations?.includes('deliver-'+channel+'-source')?'inbox':'leads';}
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),root='/surya/api/crm-production/';
 let context=null,scopes=[],csrf=null,rows=[],selected=null,cursor=null,nextCursor=null,historyCursor=null,view='leads',busy=false,pending=null;
@@ -136,8 +150,9 @@ function reenterPhysical(){
 }
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;};
 const button=(parent,text,fn)=>{const b=el('button',text,parent);b.type='button';b.addEventListener('click',()=>run(fn));return b;};
+function clearSummary(){$('scope-report').replaceChildren();$('scope-report-status').textContent='Refresh report to calculate verified lead counts.';}
 function clearDetail(){selected=null;historyCursor=null;$('detail').hidden=true;$('contact').replaceChildren();$('history').replaceChildren();$('history-next').hidden=true;$('update-form').reset();$('lead-title').textContent='Lead details';$('lead-summary').textContent='';}
-function clearSession(){commandCentre.hide();if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
+function clearSession(){commandCentre.hide();if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearSummary();clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
 async function api(op,data){
  if(context?.scope.channel==='physical')op=op.replace('-online-','-physical-');
  const headers={'Content-Type':'application/json'};if(csrf)headers['X-CRM-CSRF']=csrf;
@@ -159,21 +174,21 @@ function render(){
   for(const r of filtered){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.interestTrack)+' · '+r.level,info);el('p','Lead '+r.leadId.slice(0,4)+'…'+r.leadId.slice(-6)+' · '+label(r.status),info);el('span',label(r.workflow.bucket),info,'tag');if(r.workflow.nextFollowUpAt)el('p',format(r.workflow.nextFollowUpAt)+' · '+label(followUpBucket(r.workflow.nextFollowUpAt)),info,followUpBucket(r.workflow.nextFollowUpAt)==='overdue'?'urgent':'');button(card,'Manage lead',()=>openLead(r.leadId));}
   if(!filtered.length)el('p','No matching leads on this page.',$('records'));
  }else{
-  for(const r of rows){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.programme)+' · '+r.level,info);el('p','Received '+format(r.receivedAt),info);button(card,'Import lead',()=>mutate('deliver-online-source',{...base(),sourceRequestId:r.sourceRequestId}));}
+  for(const r of rows){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.programme)+' · '+r.level,info);el('p','Received '+format(r.receivedAt),info);if(r.campusPreference)el('p','Campus preference: '+r.campusPreference,info);if(r.stream)el('p','Stream: '+label(r.stream),info);button(card,'Import lead',()=>mutate('deliver-online-source',{...base(),sourceRequestId:r.sourceRequestId}));}
   if(!rows.length)el('p','No eligible undelivered enquiries on this page.',$('records'));
  }
 }
 async function loadPage(reset=true){
  if(!context)return;clearDetail();if(reset)cursor=null;rows=[];nextCursor=null;$('next').hidden=true;$('records').replaceChildren();$('metrics').replaceChildren();$('page-info').textContent='Loading…';
  const queue=view==='leads'&&$('due-filter').value!=='all'&&context.operations.includes(context.scope.channel==='physical'?'list-physical-follow-ups':'list-online-follow-ups'),op=queue?'list-online-follow-ups':view==='leads'?'list-online-leads':'list-online-inbox';
- const data=await api(op,{...base(),limit:10,after:cursor,...(queue?{queue:$('due-filter').value}:view==='leads'?{status:$('qualification-filter').value}:{})});
+ const programme=$('programme-filter').value;const data=await api(op,{...base(),limit:10,after:cursor,...(programme&&programme!=='all'?{programme}:{}),...(queue?{queue:$('due-filter').value}:view==='leads'?{status:$('qualification-filter').value}:{})});
  if(!Array.isArray(data.records)||data.pageOnly!==true)throw Error('Invalid directory response');
  rows=data.records;nextCursor=data.nextCursor;$('next').hidden=!nextCursor;$('page-info').textContent=rows.length+' visible source records · '+(data.excluded??0)+' excluded · page only';render();msg('Page refreshed.');
 }
 function toggleFields(){const b=$('new-bucket').value;$('due-label').hidden=b!=='follow-up';$('due').required=b==='follow-up';$('closure-label').hidden=b!=='closed';$('closure').required=b==='closed';syncSegments();}
 async function openLead(id){
  clearDetail();const r=await api('get-online-lead',{...base(),leadId:id});if(r.leadId!==id||!buckets.includes(r.workflow?.bucket))throw Error('Lead unavailable');selected=r;
- $('detail').hidden=false;$('lead-title').textContent=label(r.interestTrack)+' · '+r.leadId.slice(0,4)+'…'+r.leadId.slice(-6);$('lead-summary').textContent=label(r.status)+' · '+label(r.workflow.bucket)+(r.workflow.nextFollowUpAt?' · '+format(r.workflow.nextFollowUpAt):'')+(r.workflow.closureReason?' · '+label(r.workflow.closureReason):'')+(r.campusPreference?' · Campus preference: '+r.campusPreference:'')+(r.captureMethod?' · '+r.captureMethod:'');
+ $('detail').hidden=false;$('lead-title').textContent=label(r.interestTrack)+' · '+r.leadId.slice(0,4)+'…'+r.leadId.slice(-6);$('lead-summary').textContent=label(r.status)+' · '+label(r.workflow.bucket)+(r.workflow.nextFollowUpAt?' · '+format(r.workflow.nextFollowUpAt):'')+(r.workflow.closureReason?' · '+label(r.workflow.closureReason):'')+(r.campusPreference?' · Campus preference: '+r.campusPreference:'')+(r.stream?' · Stream: '+label(r.stream):'')+(r.captureMethod?' · '+r.captureMethod:'');
  $('new-bucket').value=r.workflow.bucket;$('due').value=r.workflow.nextFollowUpAt?localIst(r.workflow.nextFollowUpAt):'';$('closure').value=r.workflow.closureReason??'';toggleFields();
  $('update-form').hidden=r.workflow.bucket==='closed';$('contact-panel').hidden=r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'get-physical-lead-contact':'get-online-lead-contact');$('qualification-actions').hidden=r.status!=='received'||r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'qualify-physical-lead':'qualify-online-lead');
  await loadHistory(null);$('detail').scrollIntoView({block:'nearest'});msg('Lead loaded.');
@@ -199,8 +214,8 @@ async function retry(){
  clearPending();resetPhysicalForm();recovery();msg('Update confirmed. Refreshing records…');
  const id=p.data.leadId??result.leadId;view='leads';setTab();await loadPage();if(id)await openLead(id);msg('Update confirmed.');
 }
-function setScope(){const physical=context?.scope.channel==='physical';commandCentre.show(physical?'physical':'online');$('scope-note').textContent=physical?'Administrator-recorded physical enquiries.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical;$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view='leads';setTab();syncSegments();}
-function setTab(){const lead=view==='leads';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
+function setScope(){clearSummary();$('programme-filter').replaceChildren();const all=el('option','All programmes',$('programme-filter'));all.value='all';for(const key of context.programmes??[]){const o=el('option',label(key),$('programme-filter'));o.value=key;}const reporting=context.operations.includes('summarize-'+context.scope.channel+'-leads');$('report-controls').hidden=!reporting;$('programme-filter-label').hidden=!reporting;const physical=context?.scope.channel==='physical';commandCentre.show(physical?'physical':'online');$('scope-note').textContent=physical?'Sri Raama website enquiries and administrator-recorded campus leads.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical&&!context.operations.includes('list-physical-inbox');$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view=defaultCrmView(context);setTab();syncSegments();}
+function setTab(){const lead=view==='leads';$('inbox-panel').querySelector('h2').textContent=context?.scope.channel==='physical'?'Incoming Sri Raama enquiries':'Incoming Academy enquiries';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
 $('sign-in').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  try{const cfg=await fetch('/__/firebase/init.json',{cache:'no-store',redirect:'error'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
  if(cfg.projectId!=='tiny-steps-admissions'||cfg.appId!=='1:528333125571:web:ab049091470bbdf383ef76'||typeof cfg.apiKey!=='string')throw Error('Configuration unavailable');
@@ -213,16 +228,39 @@ $('scope-select').addEventListener('change',()=>run(async()=>{if(pending)throw E
 $('physical-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(context?.scope.channel!=='physical'||!context.operations.includes('create-physical-lead'))throw Error('Scope unavailable');const recovering=pending?.op==='create-physical-lead'&&pending.channel==='physical'&&!Object.hasOwn(pending.data,'adultName');if(pending&&!recovering)throw Error('Resolve the pending request first');const data={...(recovering?{expectedBindingRevision:pending.data.expectedBindingRevision}:base()),requestId:recovering?pending.data.requestId:crypto.randomUUID(),programme:$('physical-programme').value,adultName:$('physical-adult').value,studentName:$('physical-student').value,mobile:$('physical-mobile').value,level:$('physical-level').value,campusPreference:$('physical-campus').value||null,captureMethod:$('physical-method').value,callbackRequested:$('physical-consent').checked};$('physical-form').reset();if(recovering){savePending({channel:'physical',op:'create-physical-lead',data});resetPhysicalForm();await retry();}else await mutate('create-physical-lead',data);});});
 $('leads-tab').addEventListener('click',()=>run(async()=>{view='leads';setTab();await loadPage();}));
 $('inbox-tab').addEventListener('click',()=>run(async()=>{view='inbox';setTab();await loadPage();}));
-$('refresh').addEventListener('click',()=>run(()=>loadPage()));
+$('refresh').addEventListener('click',()=>run(async()=>{clearSummary();await loadPage();}));
 $('next').addEventListener('click',()=>run(async()=>{cursor=nextCursor;await loadPage(false);}));
 $('search').addEventListener('input',render);
 $('bucket-filter').addEventListener('change',()=>{if($('due-filter').value!=='all'){run(async()=>{$('due-filter').value='all';await loadPage();});}else render();});
 $('due-filter').addEventListener('change',()=>run(async()=>{if($('due-filter').value!=='all'){$('bucket-filter').value='all';$('qualification-filter').value='all';}await loadPage();}));
+$('programme-filter').addEventListener('change',()=>run(async()=>{clearSummary();await loadPage();}));
+$('report-refresh').addEventListener('click',()=>run(async()=>{clearSummary();$('scope-report-status').textContent='Calculating verified counts…';try{const programme=$('programme-filter').value||'all',data=await api('summarize-online-leads',{...base(),...(programme==='all'?{}:{programme})});if(data?.countType!=='validated-leads'||data.programme!==programme||typeof data.complete!=='boolean'||!Number.isSafeInteger(data.total)||data.total<0||!data.metrics||!data.programmes)throw Error('Report unavailable');$('scope-report-status').textContent=(data.complete?'Verified total: ':'At least ')+data.total+' leads · '+data.scanned+' scanned · '+data.excluded+' excluded · '+format(data.asOf)+' IST'+(data.complete?'':' · capped at '+data.limit+' source rows');if(data.incoming!==null&&(!data.incoming||!Number.isSafeInteger(data.incoming.total)||data.incoming.total<0||typeof data.incoming.complete!=='boolean'))throw Error('Invalid inbox count');if(data.incoming){const incoming=el('div',null,$('scope-report'),'metric');el('strong',(data.incoming.complete?'':'≥ ')+data.incoming.total,incoming);el('span','Incoming enquiries',incoming);}for(const [key,n] of [...Object.entries(data.metrics),...Object.entries(data.programmes)]){if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid report');const tile=el('div',null,$('scope-report'),'metric');el('strong',(data.complete?'':'≥ ')+String(n),tile);el('span',label(key),tile);}}catch(e){clearSummary();$('scope-report-status').textContent='Report unavailable. Refresh to retry.';throw e;}}));
 $('qualification-filter').addEventListener('change',()=>run(async()=>{$('due-filter').value='all';await loadPage();}));
 $('dismiss').addEventListener('click',clearDetail);
 $('new-bucket').addEventListener('change',toggleFields);
 $('history-next').addEventListener('click',()=>run(()=>loadHistory(historyCursor)));
-$('reveal-contact').addEventListener('click',()=>run(async()=>{if(!selected)return;const c=await api('get-online-lead-contact',{...base(),leadId:selected.leadId});$('contact').replaceChildren();el('p','Parent: '+c.adultName,$('contact'));el('p','Student: '+c.studentName,$('contact'));el('p','Callback number: '+c.mobile,$('contact'));el('p','Callback requested; contact not independently verified.',$('contact'));}));
+$('reveal-contact').addEventListener('click',()=>run(async()=>{
+ if(!selected||pending||selected.workflow.bucket==='closed')return;
+ const lead=selected,scope=context,op=scope.scope.channel==='physical'?'get-physical-lead-contact':'get-online-lead-contact';
+ if(!scope.operations.includes(op))throw Error('Contact access unavailable');
+ $('contact').replaceChildren();
+ const c=await api('get-online-lead-contact',{...base(),leadId:lead.leadId});
+ if(selected!==lead||context!==scope||$('detail').hidden)return;
+ const actions=callbackContactActions(c,lead.leadId,scope.scope.channel),panel=$('contact');
+ el('p','Parent: '+c.adultName,panel);el('p','Student: '+c.studentName,panel);el('p','Callback number: '+c.mobile,panel);el('p','Callback requested; contact not independently verified.',panel,'muted');
+ const bar=el('div',null,panel,'contact-actions');
+ const call=el('a','Call parent',bar,'contact-action');call.href=actions.tel;
+ const chat=el('a','Open WhatsApp',bar,'contact-action whatsapp-action');chat.href=actions.whatsapp;chat.target='_blank';chat.rel='noopener noreferrer';chat.referrerPolicy='no-referrer';
+ el('p','Use your signed-in Tiny Steps Business WhatsApp account. Review the draft before sending. Opening a call or chat does not confirm contact.',panel,'muted');
+ const shortcuts=el('div',null,panel,'contact-actions');
+ const canUpdate=scope.operations.includes(scope.scope.channel==='physical'?'update-physical-lead-workflow':'update-online-lead-workflow');
+ if(canUpdate){
+  const prepare=bucket=>{if(selected!==lead||context!==scope||pending)return;$('new-bucket').value=bucket;if(bucket==='follow-up')$('due').value=tomorrowFollowUpIst();else $('due').value='';$('closure').value='';toggleFields();$('update-form').scrollIntoView({block:'nearest'});msg('Review the selected update, then save to confirm.');};
+  button(shortcuts,'Prepare contacted update',()=>prepare('contacted'));
+  button(shortcuts,'Follow up tomorrow',()=>prepare('follow-up'));
+ }
+ button(shortcuts,'Hide contact details',()=>{panel.replaceChildren();});
+}));
 $('update-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(!selected)return;const bucket=$('new-bucket').value;await mutate('update-online-lead-workflow',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedWorkflowRevision:selected.workflow.revision,bucket,nextFollowUpAt:bucket==='follow-up'?istToUtc($('due').value):null,closureReason:bucket==='closed'?$('closure').value:null});});});
 for(const [id,decision,reason] of [['qualify','qualified','ready-for-counselling'],['close-qualification','closed','not-proceeding']])$(id).addEventListener('click',()=>run(async()=>{if(selected)await mutate('qualify-online-lead',{...base(),requestId:crypto.randomUUID(),leadId:selected.leadId,expectedRevision:selected.revision,decision,reason});}));
 $('retry').addEventListener('click',()=>run(retry));

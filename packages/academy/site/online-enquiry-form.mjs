@@ -129,3 +129,14 @@ export function composeHeldAcademyEnquiryForm(html,r){
  if(html.includes('id="online-enquiry-preview"'))throw Error('Unexpected CTA preview drift');
  return html.slice(0,after)+markup+html.slice(after);
 }
+
+// Explicit basic form transport; no App Check or caller authentication claim.
+export function createBasicOnlineEnquiryTransport({endpoint='https://admissions.tinystepslearning.com/api/public-enquiry',fetcher=globalThis.fetch}={}){
+ if(endpoint!=='https://admissions.tinystepslearning.com/api/public-enquiry'||typeof fetcher!=='function')throw Error('Unapproved intake transport');
+ return async data=>{
+  if(data?.version!==3)throw Error('Family enquiry required');
+  const response=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('Enquiry not confirmed');
+  return response.json();
+ };
+}

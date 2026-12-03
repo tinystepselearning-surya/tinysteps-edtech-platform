@@ -82,6 +82,14 @@ jobs:
       - run: node scripts/prepare-admissions-crm-production-release.mjs
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
       - run: node scripts/verify-admissions-crm-review-browser.mjs
+      - run: node scripts/prepare-sri-raama-public-intake-release.mjs
+      - run: node scripts/verify-sri-raama-public-intake-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admissions-campus-intake-review
+          path: release-evidence/admissions-campus-intake-review/
+          if-no-files-found: error
+          retention-days: 7
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
@@ -118,6 +126,21 @@ jobs:
             release-evidence/admissions-crm-production/review/manifest.json
             release-evidence/admissions-crm-production/review/browser-review-acceptance.json
           if-no-files-found: error
+      - name: Retain exact CRM runtime and owner inventory inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-crm-runtime-review
+          path: |
+            release-evidence/admissions-crm-production/functions/
+            release-evidence/admissions-crm-production/runtime-manifest.json
+            release-evidence/admissions-crm-production/firebase-config-proposal.json
+            release-evidence/admissions-crm-production/index-proposal.json
+            release-evidence/admissions-crm-production/retention-proposal.json
+            release-evidence/admissions-crm-production/release-review.json
+            release-evidence/admissions-crm-production/dashboard-browser-acceptance.json
+            release-evidence/admissions-crm-production/hosting-manifest.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Prepare exact-source verified Hosting bundle
         id: bundle
         env:

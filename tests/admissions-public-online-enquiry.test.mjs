@@ -447,3 +447,39 @@ test('full-learning family dialog overlay preserves all non-enquiry HTML and pay
 });
 
 import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+
+// CF-R30: basic public intake retains the family contract, consent and private storage.
+import {basicFamilyIntakeActivationApproved} from '../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs';
+import {createBasicOnlineEnquiryTransport} from '../packages/academy/site/online-enquiry-form.mjs';
+import {createHmac} from 'node:crypto';
+test('basic intake requires explicit release mode, privacy, consent and retention; default remains off',()=>{
+ const env={ADMISSIONS_PUBLIC_ENQUIRY_MODE:'basic',ADMISSIONS_PUBLIC_ENQUIRY_ENABLED:'true',ADMISSIONS_PUBLIC_ENQUIRY_FAMILY_CONSENT_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_PUBLIC_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_PUBLIC_ENQUIRY_APPROVED_NOTICE_VERSION:familyNoticeVersion};
+ const p={production:true,noticeVersion:familyNoticeVersion,retentionDays:90};
+ assert.equal(basicFamilyIntakeActivationApproved(env,p),true);
+ assert.equal(familyIntakeActivationApproved(env,p),false);
+ for(const k of Object.keys(env))assert.equal(basicFamilyIntakeActivationApproved({...env,[k]:undefined},p),false,k);
+ assert.equal(basicFamilyIntakeActivationApproved(env,{...p,production:false}),false);
+ assert.equal(basicFamilyIntakeActivationApproved(env,{...p,retentionDays:0}),false);
+});
+test('basic family HTTP persists CRM-compatible source once, limits contact and global writes, never claims contact verified',async()=>{
+ const fake=fakeFirestore(),store=createFirestoreEnquiryStore(fake.db),submit=createEnquiryService({...policy,store,mode:'basic'}),handler=createEnquiryHandler({enabled:true,submit,mode:'basic'});
+ const x={version:3,requestId:randomUUID(),landingPath:'/',programme:'jee-main',adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'9999999999',level:'class-11',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion};
+ const send=(body,extra={})=>call(handler,httpReq({body,token:'',...extra}));
+ assert.equal((await send(x,{origin:'https://invalid.example'})).status,403);assert.equal((await send(x,{originalUrl:'/api/public-enquiry/'})).status,404);
+ assert.equal((await send({...x,adultAttested:false})).status,400);assert.equal((await send({...x,role:'admin'})).status,400);assert.equal((await send(request())).status,400);assert.equal(fake.writes(),0);
+ const a=await send(x);assert.equal(a.status,201);assert.deepEqual((await send(x)).body,a.body);
+ const record=fake.records.get(collection+'/'+x.requestId);assert.equal(record.contactVerified,false);assert.equal(record.consent.marketingAuthorized,false);
+ for(let i=0;i<3;i++)assert.equal((await send({...x,requestId:randomUUID()})).status,201);
+ assert.equal((await send({...x,requestId:randomUUID()})).status,429);
+ const global=[...fake.records].find(([k,row])=>k.startsWith(rateCollection+'/')&&row.count===4&&k.endsWith(createHmac('sha256',policy.rateSecret).update('basic-public:'+Math.floor(policy.now()/3600000)).digest('hex')));
+ assert.ok(global);global[1].count=300;
+ assert.equal((await send({...x,requestId:randomUUID(),mobile:'9888888888'})).status,429);
+ assert.equal((await send(x)).status,201,'Exact replay must remain possible at quota');
+ assert.equal((await call(createEnquiryHandler({enabled:true,submit,mode:'unknown'}),httpReq({body:x,token:''}))).status,503);
+});
+test('basic browser transport sends JSON without token or cookies, fails closed on HTTP error',async()=>{
+ let calls=0;const submit=createBasicOnlineEnquiryTransport({fetcher:async(url,options)=>{calls++;assert.equal(url,'https://admissions.tinystepslearning.com/api/public-enquiry');assert.deepEqual(options.headers,{'Content-Type':'application/json'});assert.equal(options.credentials,'omit');assert.equal(JSON.parse(options.body).version,3);return {ok:true,json:async()=>({state:'received',receipt:randomUUID()})};}});
+ assert.equal((await submit({version:3})).state,'received');assert.equal(calls,1);await assert.rejects(()=>submit({version:2}));
+ assert.throws(()=>createBasicOnlineEnquiryTransport({endpoint:'https://example.com'}));
+ await assert.rejects(()=>createBasicOnlineEnquiryTransport({fetcher:async()=>({ok:false})})({version:3}),/Enquiry not confirmed/);
+});

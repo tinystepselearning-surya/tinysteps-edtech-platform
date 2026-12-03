@@ -11,6 +11,7 @@ import {renderCoachingEnquiryReview,renderOnlineEnquiryCta} from '../packages/ac
 import {academyOrigin,createEnquiryService,noticeVersion,simplifiedNoticeVersion,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
+import {createPublicPhysicalService,physicalPublicOrigin,physicalPublicNotice,validatePublicPhysicalSource} from '../infrastructure/admissions/public-enquiry/functions/physical-public-source.mjs';
 import {createDiagnosticStore} from '../infrastructure/admissions/public-enquiry/functions/production-diagnostic.mjs';
 import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 import {summarizeOnlineEnquiryReview} from './admissions-enquiry-roadmap-review.mjs';
@@ -29,6 +30,8 @@ const rateSecret=randomUUID()+randomUUID(),store=createFirestoreEnquiryStore(env
 const submit=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret});
 const verifyClient=async t=>t===token?client:null;
 const handler=createEnquiryHandler({enabled:true,submit,verifyClient});
+const basicSubmit=createEnquiryService({enabled:true,store,retentionDays:30,rateSecret,mode:'basic'});
+const basicHandler=createEnquiryHandler({enabled:true,submit:basicSubmit,mode:'basic'});
 const css=readFileSync(new URL('packages/design-system/academy-programme-navigation.css',root),'utf8');
 const modules=new Map([['/online-enquiry-form.mjs',readFileSync(new URL('packages/academy/site/online-enquiry-form.mjs',root),'utf8')],['/online-coaching-routes.mjs',readFileSync(new URL('packages/academy/site/online-coaching-routes.mjs',root),'utf8')]]);
 const r=coachingRoutes.find(x=>x.id==='tg-eapcet');
@@ -40,7 +43,9 @@ const shellRouter=readFileSync(new URL('scripts/academy-shell-router.js',root),'
 const clientModule=()=>`import {bindOnlineEnquiryForm,createOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
 const transport=createOnlineEnquiryTransport({endpoint:'https://admissions.tinystepslearning.com/api/public-enquiry',getAppCheckToken:async()=>'synthetic-app-check-adapter-only',fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
 bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});`;
-const candidateModule=()=>clientModule().replace("bindOnlineEnquiryForm(document.getElementById('cf-enquiry-form'),{submit:transport});","export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:window.__syntheticRaceSubmit??transport});}");
+const candidateModule=()=>`import {bindOnlineEnquiryForm,createBasicOnlineEnquiryTransport} from '/online-enquiry-form.mjs';
+const transport=createBasicOnlineEnquiryTransport({fetcher:async(url,options)=>fetch('${apiOrigin}/api/public-enquiry',options)});
+export function bindConfiguredEnquiryForm(form){return bindOnlineEnquiryForm(form,{submit:window.__syntheticRaceSubmit??transport});}`;
 let browser,server,apiServer,denyProxy,origin,apiOrigin,loseFirstResponse=true;
 const outside=[],proxyDenied=[];
 const apiPath='/api/public-enquiry',preflights=[],disabledHandler=createEnquiryHandler();
@@ -78,7 +83,7 @@ try{
    const disabled=req.method==='POST'&&body.toString()==='{}';
    if(req.method==='OPTIONS')preflights.push({local,method:req.headers['access-control-request-method'],headers:String(req.headers['access-control-request-headers']??'').toLowerCase().split(',').map(x=>x.trim()).sort()});
    if(req.method==='POST'&&local&&!disabled&&req.url===apiPath)requests.push(JSON.parse(body.toString()).requestId);
-   await (disabled?disabledHandler:handler)({method:req.method,originalUrl:req.url,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
+   await (disabled?disabledHandler:!headers['x-firebase-appcheck']?basicHandler:handler)({method:req.method,originalUrl:req.url,rawBody:body,get:k=>headers[k.toLowerCase()],ip:'fixture-loopback'},adapter);
    if(result.headers['Access-Control-Allow-Origin']===academyOrigin)result.headers['Access-Control-Allow-Origin']=origin;
    result.headers['Content-Type']='application/json';
    if(result.status===201&&loseFirstResponse){loseFirstResponse=false;res.writeHead(503,result.headers);return res.end(JSON.stringify({error:'SIMULATED_LOST_RECEIPT'}));}
@@ -242,7 +247,8 @@ try{
  await assert.rejects(()=>expiredSubmit({version:3,requestId:firstId,landingPath:first.landingPath,programme:first.programme,adultName:first.adultName,studentName:first.studentName,mobile:first.mobile,level:first.level,adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},client),e=>e.code==='REQUEST_EXPIRED'&&e.status===410);
  assert.equal((await ref.get()).data().receipt,first.receipt);
  assert.equal((await env.db.collection(collection).get()).size,4);
- const counters=await env.db.collection(rateCollection).get();assert.equal(counters.size,2);assert.ok(counters.docs.every(d=>d.data().count===4&&d.data().expiresAt.toMillis()>0));
+ const counters=await env.db.collection(rateCollection).get();assert.equal(counters.size,3);assert.deepEqual(counters.docs.map(d=>d.data().count).sort((a,b)=>a-b),[1,3,4]);assert.ok(counters.docs.every(d=>d.data().expiresAt.toMillis()>0));
+ assert.ok(preflights.some(p=>p.local&&p.method==='POST'&&p.headers.includes('content-type')&&!p.headers.includes('x-firebase-appcheck')),'Basic form native CORS preflight missing');
  const unauth=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'/'+firstId);
  assert.equal(unauth.status,403,'Unauthenticated Firestore read was not denied');
  const unauthWrite=await fetch('http://127.0.0.1:8080/v1/projects/'+project+'/databases/(default)/documents/'+collection+'?documentId='+randomUUID(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{state:{stringValue:'fixture'}}})});
@@ -253,7 +259,22 @@ try{
  assert.equal(diagnostic.kind,'synthetic-iam-diagnostic');assert.equal(diagnostic.count,1);assert.ok(diagnostic.expiresAt.toMillis()>Date.now());
  assert.equal((await env.db.collection(collection).get()).size,4,'Diagnostic must not create customer enquiries');
  await assert.rejects(()=>probe(),/Diagnostic collision/);
- const report={sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,publicIntakeEnabled:false,productionAuthorized:false};
+ // Real Firestore transaction, explicit campus origin, no App Check token.
+ const campusRequest={version:5,requestId:randomUUID(),landingPath:'/sri-raama/campuses/kukatpally/',programme:'jee',stream:'mpc',adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'+919888888888',level:'class-10',campusPreference:'kukatpally',adultAttested:true,callbackRequested:true,noticeVersion:physicalPublicNotice};
+ const campusSubmit=createPublicPhysicalService({enabled:true,store,retentionDays:30,rateSecret}),campusHandler=createEnquiryHandler({enabled:true,mode:'basic',allowedOrigin:physicalPublicOrigin,submit:campusSubmit});
+ const sendCampus=async(body,origin=physicalPublicOrigin)=>{
+  const result={headers:{}},res={set:(k,v)=>{result.headers[k]=v;return res;},status:s=>{result.status=s;return res;},json:v=>{result.body=v;return res;},end:()=>res};
+  await campusHandler({method:'POST',originalUrl:'/api/public-enquiry',rawBody:Buffer.from(JSON.stringify(body)),get:k=>({'Origin':origin,'Content-Type':'application/json'}[k])},res);return result;
+ };
+ assert.equal((await sendCampus(campusRequest,academyOrigin)).status,403);assert.equal((await sendCampus({...campusRequest,callbackRequested:false})).status,400);
+ const campusA=await sendCampus(campusRequest),campusB=await sendCampus(campusRequest);assert.equal(campusA.status,201);assert.deepEqual(campusA.body,campusB.body);
+ const campusRow=(await env.db.collection(collection).doc(campusRequest.requestId).get()).data();
+ assert.equal(campusRow.receipt,campusA.body.receipt);assert.equal(campusRow.campusPreference,'kukatpally');assert.equal(campusRow.stream,'mpc');assert.equal(campusRow.source,'sri-raama-website');assert.equal(campusRow.actorPersonId,undefined);
+ assert.equal(validatePublicPhysicalSource({id:campusRequest.requestId,record:campusRow,rateSecret,asOf:Date.now()}).receipt,campusA.body.receipt);
+ assert.equal((await sendCampus({...campusRequest,stream:'bipc'})).status,409);
+ const {verifyPublicSourceCrmJourney}=await import('./verify-public-source-crm-journey.mjs');
+ const crmJourney=await verifyPublicSourceCrmJourney({db:env.db,rateSecret,online:{id:firstId,receipt:first.receipt,programme:first.programme},physical:{id:campusRequest.requestId,receipt:campusRow.receipt,programme:campusRow.programme}});
+ const report={crmJourney,sourceHead:execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(root),encoding:'utf8'}).trim(),publicCtaChoicePreviewVerified:true,nativePreflightVerified:true,reverseCommitReplayVerified:true,expiredFirestoreReplayDenied:true,realFirestoreReviewAggregationVerified:true,crossOriginBrowserCorsVerified:true,apiOnlyBrowserCspVerified:true,disabledApiDenied:true,unapprovedOriginDenied:true,privateDiagnosticTransactionVerified:true,mode:'EMULATOR_ONLY',project,actualFirestoreTransactions:true,browserWidths:[390,1440],fullProgrammeFormLayouts:checked.length,consentRequired:true,familyFieldsVerified:true,canonicalModalFirestoreBindingVerified:true,basicPublicTransportVerified:true,staleBindingIsolationVerified:true,optionalWhatsAppAfterReceipt:true,realReceiptAfterCommit:true,lostResponseRetry:true,concurrentExactReplay:true,conflictingReplayDenied:true,atomicRateLimit:true,unverifiedClientDenied:true,unauthenticatedReadDenied:true,unauthenticatedWriteDenied:true,appCheckMode:'SYNTHETIC_ADAPTER_ONLY',recordsVerified:4,campusRecordsVerified:1,campusPublicIntakeVerified:true,publicIntakeEnabled:false,productionAuthorized:false};
  writeFileSync(new URL('release-evidence/admissions-multibrand/online-enquiry-emulator.json',root),JSON.stringify(report,null,2)+'\n');
  console.log('Online enquiry review: real Firestore emulator transactions and browser receipt, retry, concurrency, rate and access-denial checks passed.');
 }finally{

@@ -2,7 +2,7 @@
 import {academyOrigin,EnquiryError} from './contract.mjs';
 const maxBytes=4096;
 export const canonicalIntakeRequestTarget='/api/public-enquiry';
-export function createEnquiryHandler({enabled=false,submit,verifyClient}={}){
+export function createEnquiryHandler({enabled=false,submit,verifyClient,mode='app-check',allowedOrigin=academyOrigin}={}){
  return async(req,res)=>{
   res.set('Cache-Control','no-store');
   res.set('X-Content-Type-Options','nosniff');
@@ -12,20 +12,22 @@ export function createEnquiryHandler({enabled=false,submit,verifyClient}={}){
   // Hosting may match a slash alias. Reject noncanonical original targets before CORS, tokens or writes; never trust forwarding headers.
   if(req.originalUrl!==canonicalIntakeRequestTarget)return reply(404,'PATH_DENIED');
   const origin=req.get('Origin');
-  if(origin!==academyOrigin)return reply(403,'ORIGIN_DENIED');
-  res.set('Access-Control-Allow-Origin',academyOrigin);
+  if(origin!==allowedOrigin)return reply(403,'ORIGIN_DENIED');
+  res.set('Access-Control-Allow-Origin',allowedOrigin);
   res.set('Access-Control-Allow-Methods','POST, OPTIONS');
   res.set('Access-Control-Allow-Headers','Content-Type, X-Firebase-AppCheck');
   if(req.method==='OPTIONS')return res.status(204).end();
   if(req.method!=='POST')return reply(405,'METHOD_DENIED');
-  if(enabled!==true||typeof submit!=='function'||typeof verifyClient!=='function')return reply(503,'INTAKE_UNAVAILABLE');
+  if(enabled!==true||!['basic','app-check'].includes(mode)||typeof submit!=='function'||mode==='app-check'&&typeof verifyClient!=='function')return reply(503,'INTAKE_UNAVAILABLE');
   if(!/^application\/json(?:\s*;|$)/i.test(req.get('Content-Type')??''))return reply(415,'CONTENT_TYPE_DENIED');
   if(!Buffer.isBuffer(req.rawBody)||req.rawBody.length>maxBytes)return reply(413,'REQUEST_TOO_LARGE');
-  const token=req.get('X-Firebase-AppCheck');
-  if(typeof token!=='string'||token.length>4096||!token)return reply(403,'VERIFICATION_REQUIRED');
   let client;
-  try{client=await verifyClient(token,req);}catch{return reply(403,'VERIFICATION_REQUIRED');}
-  if(!client||client.verified!==true)return reply(403,'VERIFICATION_REQUIRED');
+  if(mode==='app-check'){
+   const token=req.get('X-Firebase-AppCheck');
+   if(typeof token!=='string'||token.length>4096||!token)return reply(403,'VERIFICATION_REQUIRED');
+   try{client=await verifyClient(token,req);}catch{return reply(403,'VERIFICATION_REQUIRED');}
+   if(!client||client.verified!==true)return reply(403,'VERIFICATION_REQUIRED');
+  }
   let data;try{data=JSON.parse(req.rawBody.toString('utf8'));}catch{return reply(400,'INVALID_ENQUIRY');}
   try{const result=await submit(data,client);return res.status(201).json(result);}
   catch(e){if(e instanceof EnquiryError)return reply(e.status,e.code);return reply(503,'INTAKE_UNAVAILABLE');}

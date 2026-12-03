@@ -3353,6 +3353,13 @@
           }
         }
       }
+    },
+    {
+      "path": "infrastructure/admissions/public-enquiry/functions/contract.mjs",
+      "previousBlob": "7df30230e40801164acc45a08a043e965197dc7c",
+      "currentBlob": "9e805f2da6489e053e9416669966ca8a33228610",
+      "commit": "013ad2b3b620a16d7f09cc4503e261d063975025",
+      "reason": "CF-R30 explicit basic intake policy and bounded aggregate quota; version-3 normalized source fields and HMAC fingerprint unchanged, no canonical registry allocation or production approval"
     }
   ]
 }

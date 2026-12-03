@@ -4,6 +4,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {validatePersistedCrmSource} from './crm-source.mjs';
 import {physicalNormalized,newPhysicalSource,validatePhysicalSource,physicalProgrammes} from './crm-physical-source.mjs';
+import {validatePublicPhysicalSource,physicalPublicOrigin} from './physical-public-source.mjs';
 import {collection as sourceCollection} from './firestore-store.mjs';
 import {expiryMillis,validRetentionDays} from './lifecycle.mjs';
 export const bindingPath='config/admissions-crm-online-acquisition-v1';
@@ -77,7 +78,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   const sourceRef=db.doc(sourceCollection+'/'+input.sourceRequestId),raw=await read(sourceCollection+'/'+input.sourceRequestId);
   const key=raw?.programme;need(typeof key==='string'&&Object.hasOwn(b.programmes,key));
   const programmeId=b.programmes[key];need(uuid(programmeId));
-  const source=channel==='physical'?validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId}):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
+  const source=channel==='physical'?(raw?.version===5?validatePublicPhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()}):validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId})):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
   const programme=await read('programmes/'+programmeId);
   need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
   let existing=null,leadRecord=null;
@@ -150,27 +151,34 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   return {c,lead};
  }
  const validateInput=input=>need(exact(input,inputKeys)&&uuid(input.sourceRequestId)&&rev(input.expectedBindingRevision));
+ const inboxOrigin=channel==='physical'?physicalPublicOrigin:'https://academy.tinystepslearning.com',inboxVersion=channel==='physical'?5:3;
+ const validateWeb=(id,raw,asOf)=>(channel==='physical'?validatePublicPhysicalSource:validatePersistedCrmSource)({id,record:raw,rateSecret,asOf});
+ const programmeFilter=(input,b)=>{const p=Object.hasOwn(input,'programme')?input.programme:'all';need(p==='all'||(typeof p==='string'&&Object.hasOwn(b.programmes,p)));return p;};
+ const queryKeys=(input,keys)=>exact(input,Object.hasOwn(input??{},'programme')?[...keys,'programme']:keys);
+ const fitProgramme=(row,p,key='interestTrack')=>p==='all'||row?.[key]===p;
  return Object.freeze({
   async context(token,input){
    guard(token);need(exact(input,[]));
    return run(async tx=>{
     const b=await currentBinding(tx,token,null);
-    if(channel==='physical')return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes).filter(x=>physicalProgrammes.includes(x)),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source',...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
+    if(channel==='physical')return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes).filter(x=>physicalProgrammes.includes(x)),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source','list-physical-inbox','deliver-physical-source','summarize-physical-leads',...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups','summarize-online-leads',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
   // Production directory uses the same canonical candidates and authority as intake.
   // No unscoped fallback, cross-scope aggregation or contact data. Composite index
   // scopeKey/status/lastInquiryAt DESC remains subject to storage approval.
   async listLeads(token,input){
-   guard(token);need(exact(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&['all',...leadStatuses].includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   guard(token);need(queryKeys(input,['expectedBindingRevision','status','limit','after'])&&rev(input.expectedBindingRevision)&&['all',...leadStatuses].includes(input.status)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     need(Number.isSafeInteger(asOf)&&asOf>=0);
+    const p=programmeFilter(input,b);
     let query=db.collection('leads').where('scopeKey','==',b.scope.scopeKey);
+    if(p!=='all')query=query.where('interestTrack','==',p);
     if(input.status!=='all')query=query.where('status','==',input.status);
     query=query.orderBy('lastInquiryAt','desc').orderBy('__name__','desc');
-    const validateRow=(row,id)=>need(sameScope(row,b.scope)&&row.leadId===id&&uuid(id)&&leadStatuses.includes(row.status)&&(input.status==='all'||row.status===input.status)&&Number.isFinite(expiryMillis(row.lastInquiryAt))&&rev(row.revision));
+    const validateRow=(row,id)=>need(fitProgramme(row,p)&&sameScope(row,b.scope)&&row.leadId===id&&uuid(id)&&leadStatuses.includes(row.status)&&(input.status==='all'||row.status===input.status)&&Number.isFinite(expiryMillis(row.lastInquiryAt))&&rev(row.revision));
     if(input.after!==null){
      const cursor=await tx.get(db.doc('leads/'+input.after));validateRow(cursor.data(),input.after);
      query=query.startAfter(cursor);
@@ -198,17 +206,19 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // Scope-wide due-time ordered queue. Bounded query with stable document tie
   // break; no global counters or client-side scan across the entire directory.
   async listFollowUps(token,input){
-   guard(token);need(exact(input,['expectedBindingRevision','queue','limit','after'])&&rev(input.expectedBindingRevision)&&['overdue','today','upcoming'].includes(input.queue)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   guard(token);need(queryKeys(input,['expectedBindingRevision','queue','limit','after'])&&rev(input.expectedBindingRevision)&&['overdue','today','upcoming'].includes(input.queue)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
     need(Number.isSafeInteger(asOf)&&asOf>=0);
     const offset=19800000,day=86400000,midnight=(Math.floor((asOf+offset)/day)+1)*day-offset,from=new Date(asOf).toISOString(),end=new Date(midnight).toISOString();
+    const p=programmeFilter(input,b);
     let q=db.collection('leads').where('scopeKey','==',b.scope.scopeKey).where('workflow.bucket','==','follow-up');
+    if(p!=='all')q=q.where('interestTrack','==',p);
     if(input.queue==='overdue')q=q.where('workflow.nextFollowUpAt','<',from);
     else if(input.queue==='today')q=q.where('workflow.nextFollowUpAt','>=',from).where('workflow.nextFollowUpAt','<',end);
     else q=q.where('workflow.nextFollowUpAt','>=',end);
     q=q.orderBy('workflow.nextFollowUpAt','asc').orderBy('__name__','asc');
-    const fits=row=>{const d=row?.workflow?.nextFollowUpAt;return sameScope(row,b.scope)&&row.workflow?.bucket==='follow-up'&&instant(d)&&(input.queue==='overdue'?d<from:input.queue==='today'?d>=from&&d<end:d>=end);};
+    const fits=row=>{const d=row?.workflow?.nextFollowUpAt;return fitProgramme(row,p)&&sameScope(row,b.scope)&&row.workflow?.bucket==='follow-up'&&instant(d)&&(input.queue==='overdue'?d<from:input.queue==='today'?d>=from&&d<end:d>=end);};
     if(input.after!==null){const cursor=await tx.get(db.doc('leads/'+input.after));need(fits(cursor.data())&&cursor.data().leadId===input.after);q=q.startAfter(cursor);}
     const page=await tx.get(q.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
@@ -227,24 +237,68 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   // approved acquisition binding determines eligibility; never expose foreign
   // reservations, unapproved programmes, expired sources or contact data here.
   async listInbox(token,input){
-   guard(token);need(channel==='online');need(exact(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   guard(token);need(queryKeys(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
-    let query=db.collection(sourceCollection).where('origin','==','https://academy.tinystepslearning.com').where('version','==',3).where('state','==','new').orderBy('receivedAt','desc').orderBy('__name__','desc');
-    const eligible=raw=>raw?.origin==='https://academy.tinystepslearning.com'&&raw.version===3&&raw.state==='new'&&raw.channel==='online'&&Number.isFinite(expiryMillis(raw.receivedAt));
+    const origin=channel==='physical'?physicalPublicOrigin:'https://academy.tinystepslearning.com',version=channel==='physical'?5:3;
+    const p=programmeFilter(input,b);
+    let query=db.collection(sourceCollection).where('origin','==',origin).where('version','==',version).where('state','==','new');
+    if(p!=='all')query=query.where('programme','==',p);
+    query=query.orderBy('receivedAt','desc').orderBy('__name__','desc');
+    const eligible=raw=>fitProgramme(raw,p,'programme')&&raw?.origin===origin&&raw.version===version&&raw.state==='new'&&raw.channel===channel&&Number.isFinite(expiryMillis(raw.receivedAt));
     if(input.after!==null){const snap=await tx.get(db.doc(sourceCollection+'/'+input.after));need(eligible(snap.data()));query=query.startAfter(snap);}
     const page=await tx.get(query.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
     for(const doc of window){
      const raw=doc.data();let source;
-     try{source=validatePersistedCrmSource({id:doc.id,record:raw,rateSecret,asOf});}catch{excluded++;continue;}
-     if(!Object.hasOwn(b.programmes,source.programme)||Object.hasOwn(raw,'crmDelivery')){excluded++;continue;}
+     try{source=(channel==='physical'?validatePublicPhysicalSource:validatePersistedCrmSource)({id:doc.id,record:raw,rateSecret,asOf});}catch{excluded++;continue;}
+     if(!fitProgramme(raw,p,'programme')||!Object.hasOwn(b.programmes,source.programme)||Object.hasOwn(raw,'crmDelivery')){excluded++;continue;}
      const programmeId=b.programmes[source.programme];need(uuid(programmeId));
      const programme=await readFrom(tx)('programmes/'+programmeId);
      if(programme?.programmeId!==programmeId||programme.ownerTenantId!==b.scope.tenantId||programme.status!=='active'){excluded++;continue;}
-     records.push({sourceRequestId:source.requestId,programme:source.programme,level:source.level,receivedAt:source.receivedAt});
+     records.push({sourceRequestId:source.requestId,programme:source.programme,level:source.level,receivedAt:source.receivedAt,...(channel==='physical'?{campusPreference:source.campusPreference,stream:source.stream}:{})});
     }
     return {records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
+   },{readOnly:true});
+  },
+  async summarizeLeads(token,input){
+   guard(token);need(queryKeys(input,['expectedBindingRevision'])&&rev(input.expectedBindingRevision));
+   return run(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),p=programmeFilter(input,b),asOf=now(),limit=50;
+    need(Number.isSafeInteger(asOf)&&asOf>=0);
+    let q=db.collection('leads').where('scopeKey','==',b.scope.scopeKey);
+    if(p!=='all')q=q.where('interestTrack','==',p);
+    const result=await tx.get(q.orderBy('lastInquiryAt','desc').orderBy('__name__','desc').limit(limit+1));
+    need(Array.isArray(result.docs)&&result.docs.length<=limit+1);
+    const metrics=Object.fromEntries([...workflowBuckets,'overdue','today','upcoming'].map(k=>[k,0])),programmes=Object.create(null);let total=0,excluded=0;
+    const end=(Math.floor((asOf+19800000)/86400000)+1)*86400000-19800000;
+    for(const doc of result.docs.slice(0,limit)){
+     const row=doc.data();need(sameScope(row,b.scope)&&fitProgramme(row,p)&&row.leadId===doc.id&&uuid(doc.id)&&uuid(row.sourceRequestId));seedRead(tx,'leads/'+doc.id,row);
+     if(!Number.isFinite(expiryMillis(row.expiresAt))||expiryMillis(row.expiresAt)<=asOf){excluded++;continue;}
+     const raw=await readFrom(tx)(sourceCollection+'/'+row.sourceRequestId);
+     if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
+     const {workflow}=await operationalLead(tx,token,b,doc.id);
+     total++;metrics[workflow.bucket]++;programmes[row.interestTrack]=(programmes[row.interestTrack]??0)+1;
+     if(workflow.bucket==='follow-up'){const due=Date.parse(workflow.nextFollowUpAt);metrics[due<asOf?'overdue':due<end?'today':'upcoming']++;}
+    }
+    let incoming=null;
+    {
+     let inbox=db.collection(sourceCollection).where('origin','==',inboxOrigin).where('version','==',inboxVersion).where('state','==','new');
+     if(p!=='all')inbox=inbox.where('programme','==',p);
+     const sourcePage=await tx.get(inbox.orderBy('receivedAt','desc').orderBy('__name__','desc').limit(limit+1));
+     need(Array.isArray(sourcePage.docs)&&sourcePage.docs.length<=limit+1);
+     let eligible=0,skipped=0;
+     for(const doc of sourcePage.docs.slice(0,limit)){
+      const raw=doc.data();let source;
+      try{source=validateWeb(doc.id,raw,asOf);}catch{skipped++;continue;}
+      if(Object.hasOwn(raw,'crmDelivery')||!fitProgramme(raw,p,'programme')||!Object.hasOwn(b.programmes,source.programme)){skipped++;continue;}
+      const id=b.programmes[source.programme];need(uuid(id));const programme=await readFrom(tx)('programmes/'+id);
+      if(programme?.programmeId!==id||programme.ownerTenantId!==b.scope.tenantId||programme.status!=='active'){skipped++;continue;}
+      eligible++;
+     }
+     incoming={total:eligible,complete:sourcePage.docs.length<=limit,scanned:Math.min(limit,sourcePage.docs.length),excluded:skipped};
+    }
+    return {total,metrics,programmes,incoming,scanned:Math.min(limit,result.docs.length),excluded,complete:result.docs.length<=limit,limit,programme:p,asOf:new Date(asOf).toISOString(),countType:'validated-leads'};
    },{readOnly:true});
   },
   async getLeadContact(token,input){
@@ -280,7 +334,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
-    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
+    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod,...(source.stream?{stream:source.stream}:{})}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){
@@ -413,11 +467,12 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    },{readOnly:true});
   },
   async deliver(token,input){
-   guard(token);need(channel==='online');validateInput(input);
+   guard(token);validateInput(input);
    const leadId=newId(),inquiryId=newId();
    need(uuid(leadId)&&uuid(inquiryId)&&leadId!==inquiryId);
    return run(async tx=>{
-    const {b,sourceRef,source,programmeId,existing}=await resolve(tx,token,input);
+    const {b,sourceRef,source,programmeId,existing,raw}=await resolve(tx,token,input);
+    need(channel==='online'||raw.version===5);
     if(existing)return {...existing,replayed:true};
     need(![source.requestId,source.receipt].includes(leadId)&&![source.requestId,source.receipt].includes(inquiryId));
     const link={sourceRequestId:source.requestId,sourceReceipt:source.receipt,sourceExpiresAt:source.expiresAt};
