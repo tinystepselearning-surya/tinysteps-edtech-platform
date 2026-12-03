@@ -104,10 +104,11 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  let overview=portalReview.slice(from,until);
  overview=overview.replace('href="/surya/crm/">Open CRM','href="/surya/crm/" data-view="crm">Open CRM').replace('href="#search-intelligence">View search intelligence','href="/surya/#search-intelligence" data-view="search">View search intelligence');
  const htmlReplace=(a,b)=>{assert.equal(html.split(a).length,2,'Unified review markup anchor changed');html=html.replace(a,b);};
- htmlReplace('<nav aria-label="Administration"><a href="/surya/">Overview</a><a href="/surya/crm/" aria-current="page">CRM</a><a href="/surya/#search-intelligence">Search intelligence</a></nav>','<nav id="admin-navigation" aria-label="Administration" hidden><a href="/surya/" data-view="overview">Overview</a><a href="/surya/crm/" data-view="crm">CRM</a><a href="/surya/#search-intelligence" data-view="search">Search intelligence</a></nav>');
+ htmlReplace('<nav aria-label="Administration"><a href="/surya/">Overview</a><a href="/surya/crm/" aria-current="page">CRM</a><a href="/surya/#search-intelligence">Search intelligence</a></nav>','<nav id="admin-navigation" aria-label="Administration" hidden><span class="nav-section">WORKSPACE</span><a href="/surya/" data-view="overview"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Overview</span></a><a href="/surya/crm/" data-view="crm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M9 9v10M13 13h5M13 16h3"/></svg><span>CRM</span></a><a href="/surya/#search-intelligence" data-view="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 4 3 4-7"/></svg><span>Search intelligence</span></a></nav>');
  htmlReplace('<button id="logout" type="button" class="secondary">Sign out</button>','');
  htmlReplace('</span></header>','</span><button id="logout" type="button" class="secondary" hidden>Sign out</button></header>');
  htmlReplace('<button id="sign-in-button">Sign in</button>','<button id="sign-in-button">Sign in</button><div id="auth-progress" class="auth-progress" hidden><span class="auth-spinner" aria-hidden="true"></span><span id="auth-stage" role="status">Signing in…</span></div>');
+ htmlReplace('<body><main>','<body class="unified-admin"><main id="admin-shell">');
  htmlReplace('<section id="workspace" hidden>','<section id="workspace" hidden>'+overview+'<section id="crm-view" hidden>');
  htmlReplace('</section></section></main></body></html>','</section></section></section></main></body></html>');
  writeFileSync(reviewHtml,html);
@@ -116,7 +117,7 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  const sharedStart=sharedCss.indexOf('/* Shared administration design:');
  assert.ok(sharedStart>=0);
  const reviewCss=resolve(reviewSite,'surya/crm/crm.css');
- writeFileSync(reviewCss,readFileSync(reviewCss,'utf8')+'\n'+sharedCss.slice(sharedStart)+'\n.admin-header #logout{font-size:12px;padding:7px 12px}.admin-header #admin-mode{font-size:11px}#overview-panel,#search-intelligence,#crm-view{scroll-margin-top:76px}#workspace>#search-intelligence{margin-top:0}#login .auth-progress{margin-top:12px}');
+ writeFileSync(reviewCss,readFileSync(reviewCss,'utf8')+'\n'+sharedCss.slice(sharedStart));
  const reviewConfig={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,{source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}}]}};
  const reviewFiles=files.map(f=>({...f,sha256:sha(resolve(reviewSite,f.path))}));
  for(const f of files)if(!['surya/index.html','surya/crm/index.html','surya/crm/crm.js','surya/crm/crm.css'].includes(f.path))assert.equal(sha(resolve(reviewSite,f.path)),f.sha256);

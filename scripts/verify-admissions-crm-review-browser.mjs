@@ -10,9 +10,10 @@ assert.match(portal,/<a class="module-link" href="\/surya\/crm\/" data-view="crm
 assert.equal(portal,readFileSync(new URL('site/surya/crm/index.html',root),'utf8'));
 const browser=await chromium.launch({headless:true}),results=[];
 try{
- for(const width of [1440,768,390]){
-  const page=await browser.newPage({viewport:{width,height:900}}),errors=[],unexpected=[];let permit=false,ownerChecks=0,identityChecks=0,releaseOwner=null;
+ for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]){
+  const page=await browser.newPage({viewport:{width,height}}),errors=[],unexpected=[];let permit=false,ownerChecks=0,identityChecks=0,releaseOwner=null;
   page.on('pageerror',e=>errors.push(e.message));
+  const fit=async(view)=>{const bad=await page.evaluate(()=>{const viewport=innerWidth;const selected=['#admin-shell','#admin-navigation','#workspace','#overview-panel','#crm-view','#search-intelligence','#command-centre','#agent-map','#metrics','#lead-panel .filters','#physical-entry'];return {page:document.documentElement.scrollWidth>viewport+1,regions:selected.flatMap(s=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return [];const r=e.getBoundingClientRect();return r.left< -1||r.right>viewport+1||e.scrollWidth>e.clientWidth+2?[{s,left:r.left,right:r.right,scroll:e.scrollWidth,client:e.clientWidth}]:[];})};});assert.equal(bad.page,false,view+' page overflow '+width+'x'+height);assert.deepEqual(bad.regions,[],view+' region overflow '+width+'x'+height);};
   await page.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url()),asset=u.origin===origin&&assets[u.pathname];
    if(asset)return route.fulfill({status:200,contentType:asset[1],body:readFileSync(new URL('site/'+asset[0],root))});
@@ -22,12 +23,15 @@ try{
    unexpected.push(u.pathname);return route.abort();
   });
   const signIn=async()=>{await page.locator('#email').fill('fictional@example.invalid');await page.locator('#password').fill('fictional-password');await page.locator('#sign-in-button').click();};
-  await page.goto(origin+'/surya/');await page.getByText('Sign in to review the dashboard.',{exact:true}).waitFor();assert.equal(await page.locator('#workspace').isVisible(),false);
+  await page.goto(origin+'/surya/');await page.getByText('Sign in to review the dashboard.',{exact:true}).waitFor();assert.equal(await page.locator('#workspace').isVisible(),false);await fit('sign-in');
   await signIn();await page.getByText('Administrator authorization unavailable.',{exact:true}).waitFor();assert.equal(await page.locator('#workspace').isVisible(),false);
-  permit=true;await signIn();await page.getByText('Verifying administrator access…',{exact:true}).waitFor();assert.equal(await page.locator('#login').isVisible(),true);assert.equal(await page.locator('#workspace').isVisible(),false);assert.equal(await page.locator('#sign-in-button').isDisabled(),true);while(!releaseOwner)await new Promise(ok=>setTimeout(ok,10));releaseOwner();
-  await page.getByRole('heading',{name:'Operations overview'}).waitFor();assert.equal(await page.locator('#display-name').textContent(),'Sample Owner');assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');
-  const nav=page.getByRole('navigation',{name:'Administration'});await nav.getByRole('link',{name:'CRM',exact:true}).click();await page.getByRole('button',{name:'Manage lead'}).first().waitFor();assert.equal(new URL(page.url()).pathname,'/surya/crm/');assert.equal(ownerChecks,2);assert.equal(identityChecks,2);
-  await nav.getByRole('link',{name:'Overview',exact:true}).click();await page.getByRole('heading',{name:'Operations overview'}).waitFor();assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');await nav.getByRole('link',{name:'Search intelligence'}).click();await page.getByRole('heading',{name:'Search intelligence',exact:true}).waitFor();assert.match(await page.locator('#search-metrics').innerText(),/unavailable/i);await nav.getByRole('link',{name:'CRM',exact:true}).click();assert.equal(ownerChecks,2);assert.equal(identityChecks,2);
+  permit=true;await signIn();await page.getByText('Verifying administrator access…',{exact:true}).waitFor();assert.equal(await page.locator('#login').isVisible(),true);assert.equal(await page.locator('#workspace').isVisible(),false);assert.equal(await page.locator('#sign-in-button').isDisabled(),true);assert.equal(typeof releaseOwner,'function');await fit('pending sign-in');releaseOwner();
+  await page.getByRole('heading',{name:'Operations overview'}).waitFor();assert.equal(await page.locator('#display-name').textContent(),'Sample Owner');assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');await fit('overview');
+  const nav=page.getByRole('navigation',{name:'Administration'});const layout=await page.evaluate(()=>({columns:getComputedStyle(document.querySelector('#admin-shell')).gridTemplateColumns,navDirection:getComputedStyle(document.querySelector('#admin-navigation')).flexDirection}));assert.equal(layout.navDirection,width>=1100?'column':'row');
+  const crmLink=nav.getByRole('link',{name:'CRM',exact:true});await crmLink.focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Manage lead'}).first().waitFor();assert.equal(new URL(page.url()).pathname,'/surya/crm/');assert.equal(ownerChecks,2);assert.equal(identityChecks,2);assert.equal(await crmLink.getAttribute('aria-current'),'page');await fit('CRM');
+  await page.goBack();await page.getByRole('heading',{name:'Operations overview'}).waitFor();await page.goForward();await page.getByRole('heading',{name:'Command centre'}).waitFor();assert.equal(ownerChecks,2);
+  await nav.getByRole('link',{name:'Overview',exact:true}).click();await page.getByRole('heading',{name:'Operations overview'}).waitFor();assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');await nav.getByRole('link',{name:'Search intelligence'}).click();await page.getByRole('heading',{name:'Search intelligence',exact:true}).waitFor();assert.match(await page.locator('#search-metrics').innerText(),/unavailable/i);await fit('search');
+  const snapshot={version:1,source:'Google Search Console',searchType:'web',from:'2026-11-01',to:'2026-11-27',rows:[{host:'academy.tinystepslearning.com',clicks:2,impressions:10,position:4}]};await page.locator('#search-upload').setInputFiles({name:'aggregate.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(snapshot))});await page.getByText('Snapshot loaded for this session. No data was sent or stored.',{exact:true}).waitFor();assert.match(await page.locator('#search-metrics').innerText(),/CTR: 20.00%/);await fit('search with snapshot');await nav.getByRole('link',{name:'CRM',exact:true}).click();assert.equal(ownerChecks,2);assert.equal(identityChecks,2);
   await page.getByRole('heading',{name:'Command centre'}).waitFor();
   assert.equal(await page.locator('#agent-map [data-agent]').count(),6);
   assert.equal(await page.locator('#operator-desk svg').isVisible(),true);
@@ -62,13 +66,13 @@ try{
   await page.getByRole('button',{name:'Incoming enquiries'}).click();
   await page.getByRole('button',{name:'Preview import'}).click();await page.getByText('Preview: enquiry would be imported into the lead directory. No record created.',{exact:true}).waitFor();
   await page.locator('#scope-select-segments button[data-value="physical"]').click();await page.getByRole('heading',{name:'Record physical enquiry'}).waitFor();
-  assert.equal(await page.locator('#agent-scenario').inputValue(),'physical');assert.equal(await page.locator('#physical-adult').isDisabled(),true);
+  assert.equal(await page.locator('#agent-scenario').inputValue(),'physical');assert.equal(await page.locator('#physical-adult').isDisabled(),true);await fit('physical CRM');
   await page.getByRole('button',{name:'Preview enquiry'}).click();await page.getByText('Preview: physical enquiry entry. No family data is collected or stored.',{exact:true}).waitFor();
-  assert.equal(await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1')),null);
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1')),null);assert.deepEqual(await page.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)})),{local:[],session:[]});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();assert.equal(await nav.isVisible(),false);assert.equal(await page.locator('#workspace').isVisible(),false);assert.equal(await page.locator('#display-name').textContent(),'');
   await page.goto(origin+'/surya/crm/');await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();assert.equal(await page.locator('#workspace').isVisible(),false);assert.equal(ownerChecks,2);
-  assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);results.push({width,ownerGate:true,readOnly:true,noCrmNetwork:true,canvasWorkflow:true,reducedMotion:true,deskIllustration:true,communicationVisual:true,layoutNoOverlap:true,autoLoop:true,segments:true,previewActions:true,signInProgress:true,singleSignInNavigation:true,sessionCleared:true});await page.close();
+  assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);results.push({width,height,desktopSidebar:width>=1100,responsiveNavigation:true,keyboardNavigation:true,historyNavigation:true,allModuleBounds:true,searchSnapshot:true,noStoredCredentials:true,ownerGate:true,readOnly:true,noCrmNetwork:true,canvasWorkflow:true,reducedMotion:true,deskIllustration:true,communicationVisual:true,layoutNoOverlap:true,autoLoop:true,segments:true,previewActions:true,signInProgress:true,singleSignInNavigation:true,sessionCleared:true});await page.close();
  }
 }finally{await browser.close();}
 writeFileSync(new URL('browser-review-acceptance.json',root),JSON.stringify({mode:'INTERCEPTED_REVIEW_ONLY',results,productionAuthorized:false},null,2)+'\n');
