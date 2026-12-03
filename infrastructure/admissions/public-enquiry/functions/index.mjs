@@ -7,6 +7,7 @@ import {project,createEnquiryService,familyNoticeVersion,EnquiryError} from './c
 import {familyIntakeActivationApproved,basicFamilyIntakeActivationApproved} from './lifecycle.mjs';
 import {createFirestoreEnquiryStore} from './firestore-store.mjs';
 import {createEnquiryHandler} from './handler.mjs';
+import {physicalPublicOrigin,physicalPublicActivationApproved,createPublicPhysicalService} from './physical-public-source.mjs';
 import {createAppCheckVerifier,validWebAppId} from './app-check-boundary.mjs';
 import {createDiagnosticStore,createProductionDiagnosticHandler} from './production-diagnostic.mjs';
 // Separate codebase from owner session; no production activation in this candidate.
@@ -19,6 +20,10 @@ export const admissionsPublicEnquiry=onRequest({
  const production=process.env.FUNCTIONS_EMULATOR!=='true'&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FIREBASE_AUTH_EMULATOR_HOST&&(process.env.GCLOUD_PROJECT??process.env.GOOGLE_CLOUD_PROJECT)===project;
  const allowedAppId=process.env.ADMISSIONS_ACADEMY_APP_CHECK_APP_ID;
  const retentionDays=Number(process.env.ADMISSIONS_PUBLIC_ENQUIRY_RETENTION_DAYS);
+ if(req.get('Origin')===physicalPublicOrigin&&physicalPublicActivationApproved(process.env,{production,retentionDays})){
+  const submit=createPublicPhysicalService({enabled:true,store:createFirestoreEnquiryStore(getFirestore(app)),retentionDays,rateSecret:rateSecret.value()});
+  return createEnquiryHandler({enabled:true,mode:'basic',allowedOrigin:physicalPublicOrigin,submit})(req,res);
+ }
  const policy={noticeVersion:familyNoticeVersion,retentionDays,production};
  const basic=basicFamilyIntakeActivationApproved(process.env,policy);
  const enabled=basic||familyIntakeActivationApproved(process.env,policy);
