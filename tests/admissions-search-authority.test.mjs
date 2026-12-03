@@ -53,3 +53,38 @@ test('expanded admission answers retain distinct questions and internal legacy-p
   }
  }
 });
+
+test('all six existing campus routes have distinct local programme metadata and direct admission answers',async()=>{
+ const {campusAcademicSearch,campusPublicationEvidence}=await import('../scripts/admissions-campus-publication.mjs');
+ const {campusSearchGroups}=await import('../scripts/admissions-campus-search-priorities.mjs');
+ const {neighbourhoodTargets}=await import('../scripts/admissions-regional-search-intents.mjs');
+ const evidence=campusPublicationEvidence();
+ assert.equal(evidence.length,6);
+ assert.equal(Object.keys(campusAcademicSearch).length,6);
+ assert.equal(new Set(Object.values(campusAcademicSearch).map(x=>x[0])).size,6);
+ assert.equal(new Set(Object.values(campusAcademicSearch).map(x=>x[1])).size,6);
+ for(const target of neighbourhoodTargets){
+  const [title,description,context]=campusAcademicSearch[target.slug];
+  assert.ok(title.includes(target.location));
+  assert.match(title,/JEE/);
+  assert.match(title,/NEET/);
+  assert.match(description,/Hyderabad/);
+  assert.ok(description.length<=180);
+  assert.match(context,/JEE/);
+  assert.match(context,/NEET/);
+  assert.ok(target.queries.some(q=>q.includes('MPC college with IIT-JEE')));
+  assert.ok(target.queries.some(q=>q.includes('BiPC college with NEET')));
+  assert.ok(target.queries.some(q=>q.includes('EAPCET preparation')));
+  const group=campusSearchGroups.find(g=>g.slug===target.slug);
+  assert.equal(group.path,target.path);
+  assert.equal(group.rows.length,10);
+  assert.ok(group.rows.some(r=>r.href==='/sri-raama/programmes/jee/'&&/JEE/.test(r.question)));
+  assert.ok(group.rows.some(r=>r.href==='/sri-raama/programmes/neet/'&&/NEET/.test(r.question)));
+ }
+ for(const slug of ['mehdipatnam','miyapur-ac','miyapur-girls']){
+  const campus=evidence.find(r=>r.path.endsWith('/'+slug+'/'));
+  assert.equal(campus.mapPolicy,'ADDRESS_SEARCH_ONLY');
+  assert.equal(campus.structuredMapLinkIncluded,false);
+ }
+ assert.ok(evidence.every(r=>r.mapPinVerified===false&&r.indexable===true));
+});
