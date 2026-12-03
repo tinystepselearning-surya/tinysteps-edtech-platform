@@ -21,11 +21,55 @@ const eq=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 
 // Exact allowlist; unknown and shared changes affect both sites. No path-based
 // security or backend deployment is attempted by this Hosting-only workflow.
+const neutral=new Set(['README.md','docs/architecture/EDX_CD_R01_HOSTING.md']);
 export function impact(paths){
  assert.ok(Array.isArray(paths)&&paths.length>0,'Missing change inventory');
- if(paths.every(p=>p==='README.md'||p==='docs/architecture/EDX_CD_R01_HOSTING.md'||p==='.github/workflows/deploy.yml'||p==='scripts/edx-hosting-deploy.mjs'||p==='tests/edx-hosting-deploy.test.mjs'))return 'none';
- if(paths.every(p=>p.startsWith('apps/academy-public/')||p.startsWith('packages/academy/content/')))return 'academy';
+ const relevant=paths.filter(p=>!neutral.has(p));
+ if(!relevant.length)return 'none';
+ if(relevant.every(p=>p.startsWith('apps/academy-public/')||p.startsWith('packages/academy/content/')))return 'academy';
  return 'both';
+}
+export function releaseMarker(head,run,attempt){
+ assert.ok(sha(head));assert.match(String(run),/^[1-9][0-9]*$/);assert.match(String(attempt),/^[1-9][0-9]*$/);
+ return 'edx-source:'+head+';run:'+run+';attempt:'+attempt;
+}
+export function parseMarker(message){
+ const m=/^edx-source:([a-f0-9]{40});run:([1-9][0-9]*);attempt:([1-9][0-9]*)$/.exec(message??'');
+ return m?{head:m[1],run:m[2],attempt:m[3]}:null;
+}
+export function verifyMarkerRun(marker,run,site){
+ assert.ok(marker&&run,'Missing verified live deployment baseline');
+ assert.equal(String(run.id),marker.run);
+ assert.equal(String(run.run_attempt),marker.attempt);
+ assert.equal(run.path,'.github/workflows/deploy.yml');
+ assert.equal(run.head_sha,marker.head);
+ assert.equal(run.head_branch,'main');
+ assert.equal(run.head_repository?.full_name,'tinystepselearning-surya/tinysteps-edtech-platform');
+ assert.ok(['push','workflow_dispatch'].includes(run.event));
+ assert.equal(run.status,'completed');assert.equal(run.conclusion,'success');
+ assert.equal(site,'academy');
+}
+export function decideRecovery(baseline,head,paths){
+ assert.ok(sha(baseline)&&sha(head),'Missing source identity');
+ assert.ok(Array.isArray(paths),'Missing accumulated change inventory');
+ if(baseline===head||paths.length===0)return 'none';
+ return impact(paths);
+}
+function verifiedBaseline(live,site){
+ const marker=parseMarker(live.release?.message);
+ assert.ok(marker,'No verified automated deployment marker; explicit bootstrap required');
+ const root='repos/'+process.env.GITHUB_REPOSITORY;
+ const run=gh([root+'/actions/runs/'+marker.run+'/attempts/'+marker.attempt]);
+ verifyMarkerRun(marker,run,site);
+ const jobs=gh([root+'/actions/runs/'+marker.run+'/attempts/'+marker.attempt+'/jobs?per_page=100']);
+ assert.ok(jobs.jobs?.some(j=>j.name===site&&j.conclusion==='success'&&j.steps?.some(s=>s.name==='Verify identity and execute approved Hosting mode'&&s.conclusion==='success')),'Successful site promotion evidence missing');
+ git(['merge-base','--is-ancestor',marker.head,process.env.GITHUB_SHA]);
+ return marker;
+}
+function accumulated(live,site){
+ const marker=verifiedBaseline(live,site);
+ const paths=git(['diff','--name-only','--no-renames',marker.head,process.env.GITHUB_SHA]).split('\n').filter(Boolean);
+ return decideRecovery(marker.head,process.env.GITHUB_SHA,paths);
 }
 export function requirePreserved(liveFiles,stageFiles,liveConfig,stageConfig){
  assert.ok(Array.isArray(liveFiles)&&liveFiles.length&&Array.isArray(stageFiles)&&stageFiles.length,'Missing Hosting inventory');
@@ -128,12 +172,42 @@ async function inventory(api,name){
  }while(page);
  return files.sort();
 }
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function retryRead(fn){
+ let error;
+ for(let i=0;i<3;i++){
+  try{return await fn();}catch(e){error=e;if(i<2)await pause(1500*(i+1));}
+ }
+ throw error;
+}
+async function snapshot(origin){
+ const paths=['/','/robots.txt','/sitemap.xml','/learning-lab/'];
+ return Object.fromEntries(await Promise.all(paths.map(async p=>{
+  const response=await fetch(new URL(p,origin),{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'Cache-Control':'no-cache'}});
+  assert.equal(response.status,200,'Baseline probe failed: '+p);
+  return [p,digest(Buffer.from(await response.arrayBuffer()))];
+ })));
+}
+export function rollbackPermitted(current,promoted,marker,site){
+ return Boolean(current?.release?.name&&promoted?.name&&current.release.name===promoted.name&&current.release.message===marker&&current.release.version?.name===promoted.version?.name&&current.release.version?.name?.startsWith('sites/'+site+'/versions/'));
+}
+export async function recoverPromotion({api,prefix,site,old,oldMessage,promoted,marker,verifyOld}){
+ const current=await api(prefix+'/channels/live');
+ assert.ok(rollbackPermitted(current,promoted,marker,site),'Rollback refused: live release changed or ownership uncertain');
+ const previous=await api(old);assert.equal(previous.status,'FINALIZED','Rollback version unavailable');
+ const result=await api(prefix+'/releases?versionName='+encodeURIComponent(old),{method:'POST',body:{type:'ROLLBACK',message:oldMessage}});
+ assert.equal(result.version?.name,old,'Unexpected rollback version');
+ const restored=await api(prefix+'/channels/live');assert.equal(restored.release?.name,result.name,'Live release changed after rollback');
+ assert.equal(versionName(restored,site),old);
+ await verifyOld();
+ return result;
+}
 async function smoke(origin,dir,manifest){
  const paths=['index.html','robots.txt','sitemap.xml','learning-lab/index.html',manifest.indexNowKeyFile.path];
  const u=new URL(origin);assert.equal(u.protocol,'https:');assert.ok(u.hostname.endsWith('.web.app')||origin===domains.academy);
  for(const p of paths){
   const url=p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
-  const r=await fetch(new URL(url,origin),{redirect:'manual',signal:AbortSignal.timeout(20000)});
+  const r=await fetch(new URL(url,origin),{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'Cache-Control':'no-cache'}});
   assert.equal(r.status,200,'Smoke failed: '+(p===manifest.indexNowKeyFile.path?'IndexNow file':p));
   assert.equal(digest(Buffer.from(await r.arrayBuffer())),digest(readFileSync(join(dir,'site',p))),'Smoke bytes differ');
  }
@@ -149,6 +223,16 @@ async function cloud(mode,site,dir){
  console.log(site+': authenticated; live version '+old+'; '+oldFiles.length+' files (read only).');
  if(mode==='auth-check')return;
  assert.equal(site,'academy','Admissions live admin/video source must be reconciled first');
+ if(mode==='scope'){
+  const scope=accumulated(live,site);
+  assert.notEqual(scope,'both','Accumulated mixed/unknown changes require production profile reconciliation');
+  out('needed',scope==='academy'?'true':'false');
+  console.log('Accumulated release scope: '+scope);return;
+ }
+ if(mode==='promote'){
+  assert.equal(process.env.EDX_AUTO_DEPLOY_ENABLED,'true','Production switch disabled');
+  if(process.env.GITHUB_EVENT_NAME==='push')assert.equal(accumulated(live,site),'academy','No eligible accumulated Academy release');
+ }
  const manifest=json(join(dir,'manifest.json')),config=json(join(dir,'firebase.provider-stage.review.json'));
  verifyManifestFiles(join(dir,'site'),manifest.files);
  const channel='edx-'+process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
@@ -163,31 +247,51 @@ async function cloud(mode,site,dir){
  assert.equal(stageVersion.status,'FINALIZED');
  assert.deepEqual(stageFiles,[...local].sort(),'Staging inventory differs from verified local candidate');
  requirePreserved(oldFiles,stageFiles,oldVersion.config,stageVersion.config);
- await smoke(stage.url,dir,manifest);
+ await retryRead(()=>smoke(stage.url,dir,manifest));
  console.log('Staging verified: '+stage.url+'; version '+version);
  if(mode==='stage')return;
  assert.equal(mode,'promote');
  assert.equal(process.env.EDX_AUTO_DEPLOY_ENABLED,'true','Production switch disabled');
- // An explicit bootstrap promotion is required before automatic routing may use
- // the release marker. Do not derive baseline from event.before alone.
- if(process.env.GITHUB_EVENT_NAME==='push'){
-  const marker=live.release?.message?.match(/^edx-source:([a-f0-9]{40})$/)?.[1];
-  assert.ok(marker&&sha(marker),'No established automated release baseline; bootstrap not authorized');
-  git(['merge-base','--is-ancestor',marker,process.env.GITHUB_SHA]);
-  const paths=git(['diff','--name-only','--no-renames',marker,process.env.GITHUB_SHA]).split('\n').filter(Boolean);
-  assert.equal(impact(paths),'academy','Unreleased mixed or unknown changes require reconciliation');
- }
+ // Capture the previous live public bytes before changing anything.
+ const previousBytes=await retryRead(()=>snapshot(domains.academy));
  checkMain();
- const latest=await api(prefix+'/channels/live');assert.equal(versionName(latest,id),old,'Live baseline changed');
- // Release the exact finalized staging version; no rebuild or redeploy.
- const release=await api(prefix+'/releases?versionName='+encodeURIComponent(version),{method:'POST',body:{message:'edx-source:'+process.env.GITHUB_SHA}});
+ const latest=await api(prefix+'/channels/live');
+ assert.equal(latest.release?.name,live.release?.name,'Live baseline release changed');
+ assert.equal(versionName(latest,id),old,'Live baseline version changed');
+ const marker=releaseMarker(process.env.GITHUB_SHA,process.env.GITHUB_RUN_ID,process.env.GITHUB_RUN_ATTEMPT);
+ const oldMessage=live.release?.message??'';
+ // Use one non-retried write; a timeout is ambiguous, never blindly repeat.
+ let release;
+ try{
+  release=await api(prefix+'/releases?versionName='+encodeURIComponent(version),{method:'POST',body:{type:'DEPLOY',message:marker}});
+ }catch(e){
+  const observed=await api(prefix+'/channels/live');
+  if(observed.release?.message!==marker||versionName(observed,id)!==version)throw e;
+  release=observed.release;
+ }
  assert.equal(release.version?.name,version,'Unexpected promoted version');
- const promoted=await api(prefix+'/channels/live');assert.equal(versionName(promoted,id),version);
- try{await smoke(domains.academy,dir,manifest);}catch(e){
-  console.error('Live smoke failed; rollback version: '+old);
+ assert.equal(release.message,marker,'Unexpected promoted release marker');
+ const promoted=await api(prefix+'/channels/live');
+ assert.ok(rollbackPermitted(promoted,release,marker,id),'Live promotion ownership changed');
+ try{
+  await retryRead(()=>smoke(domains.academy,dir,manifest));
+  const verified=await api(prefix+'/channels/live');
+  assert.ok(rollbackPermitted(verified,release,marker,id),'Live release changed during verification');
+ }catch(e){
+  console.error('Live verification failed; attempting guarded restoration of '+old);
+  try{
+   await recoverPromotion({api,prefix,site:id,old,oldMessage,promoted:release,marker,verifyOld:()=>retryRead(async()=>{
+    assert.deepEqual(await snapshot(domains.academy),previousBytes,'Restored public bytes differ');
+   })});
+   console.error('Previous version and public probes restored. Deployment remains failed.');
+  }catch(rollbackError){
+   console.error('Rollback not confirmed: '+rollbackError.message+'; previous version '+old);
+  }
   throw e;
  }
- console.log('Live Hosting verified; rollback version '+old);
+ console.log('Live Hosting verified; rollback version '+old+'; source '+process.env.GITHUB_SHA);
+ // The release marker is trusted by later runs only after this workflow
+ // attempt completes successfully. An interrupted promotion fails closed.
 }
 async function main(){
  const [mode,site,dir]=process.argv.slice(2);
@@ -202,15 +306,14 @@ async function main(){
    out('mode',e.REQUEST_MODE);out('scope',e.REQUEST_SITE);return;
   }
   if(e.EDX_AUTO_DEPLOY_ENABLED!=='true'){out('scope','none');out('mode','disabled');return;}
-  assert.ok(sha(e.EVENT_BEFORE)&&!/^0+$/.test(e.EVENT_BEFORE),'Missing push baseline');
-  git(['merge-base','--is-ancestor',e.EVENT_BEFORE,e.GITHUB_SHA]);
-  const scope=impact(git(['diff','--name-only','--no-renames',e.EVENT_BEFORE,e.GITHUB_SHA]).split('\n').filter(Boolean));
-  assert.notEqual(scope,'both','Mixed/Admissions deployment held until current live source is reconciled');
-  out('scope',scope);out('mode','promote');return;
+  assert.equal(e.GITHUB_EVENT_NAME,'push');
+  // Do not skip a newer docs-only push: a prior pending deployment may
+  // have been replaced. Resolve net accumulated changes from the live marker.
+  out('scope','academy');out('mode','promote');return;
  }
  if(mode==='evidence'){const r=prEvidence();for(const [k,v] of Object.entries(r))out(k,v);return;}
  if(mode==='prepare'){prepare(dir,site);return;}
- if(['auth-check','stage','promote'].includes(mode)){await cloud(mode,site,dir);return;}
+ if(['auth-check','scope','stage','promote'].includes(mode)){await cloud(mode,site,dir);return;}
  throw Error('Unknown deployment mode');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await main();
