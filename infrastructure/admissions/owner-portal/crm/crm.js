@@ -31,10 +31,54 @@ export function recoveryReference(p){
 }
 const localIst=iso=>new Date(Date.parse(iso)+19800000).toISOString().slice(0,16);
 const format=iso=>iso?new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(iso))+' IST':'—';
+
+// A conceptual workflow simulation, deliberately independent of CRM data and AI.
+// Canvas carries only schematic links and a moving illustrative packet.
+function createCommandCentre(){
+ const by=id=>document.getElementById(id),map=by('agent-map'),canvas=by('agent-canvas'),nodes=[...map.querySelectorAll('[data-agent]')];
+ const ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)'),desk=by('operator-desk');
+ const deskActions=['Receiving the enquiry at the desk','Checking the enquiry details','Reviewing programme and campus options','Illustrating headset callback and message preparation','Organising the next follow-up','Illustrating administrator review — no decision taken'];
+ const scenarios={
+  online:['Online enquiry received','Completeness check illustrated','Programme interest routed','Callback draft illustrated','Follow-up priority illustrated','Administrator review required'],
+  physical:['Campus callback request illustrated','Adult callback request checked','Campus preference routed','Callback preparation illustrated','Follow-up queue illustrated','Administrator review required'],
+  overdue:['Overdue follow-up identified','Current status check illustrated','Programme context reviewed','Reminder draft illustrated','Next action prioritised','Administrator review required']
+ };
+ const descriptions=['Intake: receives approved enquiry sources.','Triage: checks completeness and flags missing information.','Programme: proposes the relevant academic track or campus.','Communication: prepares a possible callback or message; no real call or message is sent.','Follow-up: proposes priority and next action.','Administrator: retains final approval and decision authority.'];
+ let running=false,step=0,start=0,frame=0,events=[],progress=0,hidden=true;
+ function paint(){
+  if(!ctx||hidden)return;
+  const b=map.getBoundingClientRect(),w=b.width,h=b.height;if(!w||!h)return;
+  const d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  // Draw visible routes from the edges of the nodes to the desk, not through its artwork.
+  const dr=desk.getBoundingClientRect(),center={x:dr.left-b.left+dr.width/2,y:dr.top-b.top+dr.height/2};
+  const desktop=dr.top-b.top<map.clientHeight/3&&dr.height>map.clientHeight/2&&innerWidth>650;
+  const links=nodes.map(n=>{const r=n.getBoundingClientRect(),p={x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2};if(desktop){const left=p.x<center.x;return{a:{x:left?r.right-b.left:r.left-b.left,y:p.y},z:{x:left?dr.left-b.left:dr.right-b.left,y:p.y}};}const left=p.x<center.x;const x=left?r.left-b.left+3:r.right-b.left-3;return{a:{x,y:r.top-b.top+5},z:{x:left?dr.left-b.left+5:dr.right-b.left-5,y:dr.bottom-b.top-8}};});
+  const draw=(link,i)=>{const {a,z}=link;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(z.x,z.y);ctx.strokeStyle=i===step&&events.length?'#5ce0ce':i<step?'#427f8b':'#4a657f';ctx.lineWidth=i===step&&events.length?2.5:1.5;ctx.setLineDash(i===step&&events.length?[]:[4,5]);ctx.stroke();};
+  links.forEach(draw);ctx.setLineDash([]);
+  if(running&&!motion.matches){const {a,z}=links[step],t=step===0?progress:1-progress;const p={x:a.x+(z.x-a.x)*t,y:a.y+(z.y-a.y)*t};ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fillStyle='#5ce0ce44';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle='#a4fff0';ctx.fill();}
+
+ }
+ function stage(i){step=i;desk.dataset.stage=nodes[i].dataset.agent;by('desk-action').textContent=deskActions[i];nodes.forEach((n,j)=>n.dataset.active=String(j===i));const label=scenarios[by('agent-scenario').value][i];events.unshift(label);by('agent-events').replaceChildren(...events.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));by('agent-phase').textContent='Simulation · '+label;}
+ function stop(){running=false;desk.dataset.running='false';cancelAnimationFrame(frame);frame=0;by('agent-play').textContent=step===nodes.length-1?'Replay simulation':'Play simulation';paint();}
+ function tick(t){if(!running||hidden)return;if(!start)start=t;const elapsed=t-start;progress=Math.min(1,elapsed/1600);if(progress>=1){if(step===nodes.length-1){stop();by('agent-phase').textContent='Simulation complete · administrator approval remains required.';return;}stage(step+1);start=t;progress=0;}paint();frame=requestAnimationFrame(tick);}
+ function reset(){stop();desk.dataset.stage='idle';by('desk-action').textContent='Ready to review an illustrative enquiry';step=0;start=0;progress=0;events=[];nodes.forEach(n=>{n.dataset.active='false';n.setAttribute('aria-pressed','false');});const li=document.createElement('li');li.textContent='No simulated events yet.';by('agent-events').replaceChildren(li);by('agent-phase').textContent='Ready for simulation.';by('agent-description').textContent='Select an agent to inspect its proposed responsibility.';by('agent-play').textContent='Play simulation';paint();}
+ function play(){reset();stage(0);if(motion.matches){for(let i=1;i<nodes.length;i++)stage(i);by('agent-phase').textContent='Simulation complete · reduced motion';by('agent-play').textContent='Replay simulation';paint();return;}running=true;desk.dataset.running='true';by('agent-play').textContent='Pause simulation';frame=requestAnimationFrame(tick);}
+ by('agent-play').addEventListener('click',()=>running?(stop(),by('agent-phase').textContent='Simulation paused. Play to restart.'):play());
+ by('agent-scenario').addEventListener('change',reset);
+ nodes.forEach((node,i)=>{node.setAttribute('aria-pressed','false');node.addEventListener('click',()=>{nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===node)));by('agent-description').textContent=descriptions[i];});});
+ new ResizeObserver(paint).observe(map);
+ motion.addEventListener('change',()=>{if(running){reset();play();}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();by('agent-phase').textContent='Simulation paused while tab is hidden.';}});
+ return {show(channel){hidden=false;by('agent-scenario').value=channel==='physical'?'physical':'online';reset();},hide(){hidden=true;reset();}};
+}
+
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),root='/surya/api/crm-production/';
 let context=null,scopes=[],csrf=null,rows=[],selected=null,cursor=null,nextCursor=null,historyCursor=null,view='leads',busy=false,pending=null;
 let journalUnavailable=false;
+const commandCentre=createCommandCentre();
 try{const saved=sessionStorage.getItem(journalKey);if(saved)pending=recoveryReference(JSON.parse(saved));}catch{journalUnavailable=true;}
 const msg=t=>{$('message').textContent=t;};
 function savePending(p){
@@ -55,7 +99,7 @@ function reenterPhysical(){
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;};
 const button=(parent,text,fn)=>{const b=el('button',text,parent);b.type='button';b.addEventListener('click',()=>run(fn));return b;};
 function clearDetail(){selected=null;historyCursor=null;$('detail').hidden=true;$('contact').replaceChildren();$('history').replaceChildren();$('history-next').hidden=true;$('update-form').reset();$('lead-title').textContent='Lead details';$('lead-summary').textContent='';}
-function clearSession(){if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
+function clearSession(){commandCentre.hide();if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
 async function api(op,data){
  if(context?.scope.channel==='physical')op=op.replace('-online-','-physical-');
  const headers={'Content-Type':'application/json'};if(csrf)headers['X-CRM-CSRF']=csrf;
@@ -70,11 +114,11 @@ async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=tru
 function render(){
  $('metrics').replaceChildren();$('records').replaceChildren();
  if(view==='leads'){
-  const m=pageMetrics(rows);for(const [key,count] of Object.entries(m)){const box=el('div',null,$('metrics'),'metric');el('strong',String(count),box);el('span',label(key),box);}
+  const m=pageMetrics(rows);for(const [key,count] of Object.entries(m)){const box=el('div',null,$('metrics'),'metric');box.dataset.metric=key;el('strong',String(count),box);el('span',label(key),box);}
   const q=$('search').value.trim().toLowerCase(),bucket=$('bucket-filter').value,due=$('due-filter').value,now=Date.now();
   const filtered=rows.filter(r=>(bucket==='all'||r.workflow.bucket===bucket)&&(due==='all'||(r.workflow.bucket==='follow-up'&&followUpBucket(r.workflow.nextFollowUpAt,now)===due))&&(!q||[r.leadId,r.interestTrack,label(r.interestTrack),r.level].some(x=>String(x??'').toLowerCase().includes(q))));
   filtered.sort((a,b)=>{const ad=a.workflow.nextFollowUpAt?Date.parse(a.workflow.nextFollowUpAt):Infinity,bd=b.workflow.nextFollowUpAt?Date.parse(b.workflow.nextFollowUpAt):Infinity;return ad===bd?0:ad<bd?-1:1;});
-  for(const r of filtered){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.interestTrack)+' · '+r.level,info);el('p','Lead '+r.leadId.slice(0,8)+' · '+label(r.status),info);el('span',label(r.workflow.bucket),info,'tag');if(r.workflow.nextFollowUpAt)el('p',format(r.workflow.nextFollowUpAt)+' · '+label(followUpBucket(r.workflow.nextFollowUpAt)),info,followUpBucket(r.workflow.nextFollowUpAt)==='overdue'?'urgent':'');button(card,'Manage lead',()=>openLead(r.leadId));}
+  for(const r of filtered){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.interestTrack)+' · '+r.level,info);el('p','Lead '+r.leadId.slice(0,4)+'…'+r.leadId.slice(-6)+' · '+label(r.status),info);el('span',label(r.workflow.bucket),info,'tag');if(r.workflow.nextFollowUpAt)el('p',format(r.workflow.nextFollowUpAt)+' · '+label(followUpBucket(r.workflow.nextFollowUpAt)),info,followUpBucket(r.workflow.nextFollowUpAt)==='overdue'?'urgent':'');button(card,'Manage lead',()=>openLead(r.leadId));}
   if(!filtered.length)el('p','No matching leads on this page.',$('records'));
  }else{
   for(const r of rows){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.programme)+' · '+r.level,info);el('p','Received '+format(r.receivedAt),info);button(card,'Import lead',()=>mutate('deliver-online-source',{...base(),sourceRequestId:r.sourceRequestId}));}
@@ -91,7 +135,7 @@ async function loadPage(reset=true){
 function toggleFields(){const b=$('new-bucket').value;$('due-label').hidden=b!=='follow-up';$('due').required=b==='follow-up';$('closure-label').hidden=b!=='closed';$('closure').required=b==='closed';}
 async function openLead(id){
  clearDetail();const r=await api('get-online-lead',{...base(),leadId:id});if(r.leadId!==id||!buckets.includes(r.workflow?.bucket))throw Error('Lead unavailable');selected=r;
- $('detail').hidden=false;$('lead-title').textContent=label(r.interestTrack)+' · '+r.leadId.slice(0,8);$('lead-summary').textContent=label(r.status)+' · '+label(r.workflow.bucket)+(r.workflow.nextFollowUpAt?' · '+format(r.workflow.nextFollowUpAt):'')+(r.workflow.closureReason?' · '+label(r.workflow.closureReason):'')+(r.campusPreference?' · Campus preference: '+r.campusPreference:'')+(r.captureMethod?' · '+r.captureMethod:'');
+ $('detail').hidden=false;$('lead-title').textContent=label(r.interestTrack)+' · '+r.leadId.slice(0,4)+'…'+r.leadId.slice(-6);$('lead-summary').textContent=label(r.status)+' · '+label(r.workflow.bucket)+(r.workflow.nextFollowUpAt?' · '+format(r.workflow.nextFollowUpAt):'')+(r.workflow.closureReason?' · '+label(r.workflow.closureReason):'')+(r.campusPreference?' · Campus preference: '+r.campusPreference:'')+(r.captureMethod?' · '+r.captureMethod:'');
  $('new-bucket').value=r.workflow.bucket;$('due').value=r.workflow.nextFollowUpAt?localIst(r.workflow.nextFollowUpAt):'';$('closure').value=r.workflow.closureReason??'';toggleFields();
  $('update-form').hidden=r.workflow.bucket==='closed';$('contact-panel').hidden=r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'get-physical-lead-contact':'get-online-lead-contact');$('qualification-actions').hidden=r.status!=='received'||r.workflow.bucket==='closed'||!context.operations.includes(context.scope.channel==='physical'?'qualify-physical-lead':'qualify-online-lead');
  await loadHistory(null);$('detail').scrollIntoView({block:'nearest'});msg('Lead loaded.');
@@ -117,7 +161,7 @@ async function retry(){
  clearPending();resetPhysicalForm();recovery();msg('Update confirmed. Refreshing records…');
  const id=p.data.leadId??result.leadId;view='leads';setTab();await loadPage();if(id)await openLead(id);msg('Update confirmed.');
 }
-function setScope(){const physical=context?.scope.channel==='physical';$('scope-note').textContent=physical?'Administrator-recorded physical enquiries.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical;$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view='leads';setTab();}
+function setScope(){const physical=context?.scope.channel==='physical';commandCentre.show(physical?'physical':'online');$('scope-note').textContent=physical?'Administrator-recorded physical enquiries.':'Validated online Academy enquiries.';$('inbox-tab').hidden=physical;$('physical-entry').hidden=!physical||!context.operations.includes('create-physical-lead');$('physical-programme').replaceChildren();if(physical)for(const p of context.programmes??[]){const o=el('option',label(p),$('physical-programme'));o.value=p;}$('physical-form').reset();view='leads';setTab();}
 function setTab(){const lead=view==='leads';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
 $('sign-in').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  try{const cfg=await fetch('/__/firebase/init.json',{cache:'no-store',redirect:'error'}).then(r=>{if(!r.ok)throw Error('Configuration unavailable');return r.json();});
