@@ -131,14 +131,16 @@ export function planEditorialCandidate(records,{asOf,leadershipProfiles=[],leade
 // a future authenticated approval registry, route manifest and full release review are implemented.
 export function assertEditorialHold(out,{routes,sitemap}){
  assert.ok(Array.isArray(routes)&&typeof sitemap==='string','Release evidence required');
- const forbidden=p=>typeof p==='string'&&(/^\/sri-raama\/(?:insights|leadership)(?:\/|$)/.test(p)||/^\/sri-rama\/(?:insights|leadership)(?:\/|$)/.test(p));
+ const forbidden=p=>typeof p==='string'&&(/^\/sri-raama\/(?:insights|leadership)(?:\/|$)/.test(p)||/^\/sri-rama\/(?:insights|leadership)(?:\/|$)/.test(p)||/^\/surya\/blogs(?:\/|$)/.test(p));
  assert.ok(!routes.some(r=>forbidden(r.path)),'Unapproved editorial route');
  for(const [,url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g))assert.ok(!forbidden(new URL(url).pathname),'Unapproved editorial sitemap entry');
  for(const prefix of ['sri-raama','sri-rama'])for(const dir of ['insights','leadership'])assert.ok(!existsSync(resolve(out,prefix,dir)),'Unapproved editorial artifact');
+ assert.ok(!existsSync(resolve(out,'surya','blogs')),'Unapproved private editorial workspace artifact');
  const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]);
  for(const f of walk(out).filter(f=>f.endsWith('.html'))){
   const html=readFileSync(f,'utf8');
   assert.doesNotMatch(html,/href=["'](?:https:\/\/admissions\.tinystepslearning\.com)?\/sri-raa?ma\/(?:insights|leadership)(?:\/|["'])/i,'Unapproved editorial inbound link');
+  assert.doesNotMatch(html,/href=["'](?:https:\/\/admissions\.tinystepslearning\.com)?\/surya\/blogs(?:\/|["'])/i,'Unapproved private editorial inbound link');
   assert.doesNotMatch(html,/Synthetic author — rehearsal only|LOCAL REHEARSAL ONLY|Editorial draft · not approved|Local editorial preview — not published/i,'Editorial rehearsal leaked into Hosting');
  }
  return {mode:'HOLD_NO_APPROVED_EDITORIAL_REGISTRY',routes:0,files:0,sitemapUrls:0};

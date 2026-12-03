@@ -63,3 +63,15 @@ test('candidate uses institutional shell, article contents and only populated li
  const root='<nav aria-label="Sri Raama navigation"><a href="/sri-raama/">Institution</a></nav><main>Unchanged</main>';
  assert.equal(integrateEditorialNav(root,[]),root);const copy=integrateEditorialNav(root,result.routes.map(r=>r.path));assert.ok(copy.includes('href="'+hub+'"'));assert.ok(copy.includes('<main>Unchanged'));assert.ok(copy.includes('Explore Academic Insights'));assert.throws(()=>integrateEditorialNav(copy,[hub]),/duplicate/);assert.throws(()=>integrateEditorialNav('<nav>Other</nav>',[hub]),/contract changed/);
 });
+
+test('production hold also denies held private workspace route, sitemap, link and overlay bytes',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'dal-private-')),routes=[{path:'/surya/',indexable:false}],sitemap='<urlset><loc>'+origin+'/sri-raama/</loc></urlset>',privatePath='/surya/blogs/';
+ try{
+  writeFileSync(join(dir,'index.html'),'<a href="/surya/">Owner</a>');assert.equal(assertEditorialHold(dir,{routes,sitemap}).routes,0);
+  assert.throws(()=>assertEditorialHold(dir,{routes:[...routes,{path:privatePath}],sitemap}),/route/);
+  assert.throws(()=>assertEditorialHold(dir,{routes,sitemap:'<urlset><loc>'+origin+privatePath+'</loc></urlset>'}),/sitemap/);
+  writeFileSync(join(dir,'index.html'),'<a href="'+privatePath+'">Private workspace</a>');assert.throws(()=>assertEditorialHold(dir,{routes,sitemap}),/inbound link/);
+  writeFileSync(join(dir,'index.html'),'<h1>Admissions</h1>');mkdirSync(join(dir,'surya','blogs'),{recursive:true});writeFileSync(join(dir,'surya','blogs','index.html'),'Held overlay');
+  assert.throws(()=>assertEditorialHold(dir,{routes,sitemap}),/workspace artifact/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

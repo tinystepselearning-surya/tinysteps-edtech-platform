@@ -14,6 +14,7 @@ const institution=json('./institution-binding.proposed.json');
 const publicHosting=json('../../../firebase.admissions-multibrand-public.json');
 const ownerHosting=json('../../../firebase.admissions-owner-portal.json');
 const rules=read('../firestore.rules'),session=read('../owner-portal/functions/owner-session.mjs'),ownerEntry=read('../owner-portal/functions/index.mjs');
+const runtime=read('./editorial-firebase-runtime.mjs'),activation=read('./editorial-activation-contract.mjs'),contract=read('./editorial-production-contract.mjs'),browser=read('./editorial-browser-signin.mjs');
 const editorial=read('../emulator/editorial-founder-service.mjs'),hold=read('../../../scripts/admissions-dal06-release.mjs'),builder=read('../../../scripts/build-admissions-hosting-release.mjs');
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const ids=['identity-scope','registry-binding','account-grants','runtime-iam','indexes','runtime-security','operations','hosting','approval-registry','explicit-release'];
@@ -52,6 +53,9 @@ export function evaluateEditorialRelease(m=manifest,indexes=proposal){
  assert.match(ownerEntry,/\{readOnly:true\}/);
  assert.match(editorial,/reviewProject='demo-edx-admissions-dal'/);
  assert.match(editorial,/projectId===reviewProject/);
+ assert.match(runtime,/db\?\.projectId===reviewProject/);assert.match(runtime,/FIRESTORE_EMULATOR_HOST==='127\.0\.0\.1:8080'/);
+ assert.match(contract,/verifyEditorialActivation\(await tx\.read\(editorialActivationPath\),marker,now\)/);
+ assert.match(activation,/record\.publicPublicationEnabled===false/);assert.match(browser,/editorialWorkspaceEnabled=false/);
  assert.match(hold,/HOLD_NO_APPROVED_EDITORIAL_REGISTRY/);assert.match(builder,/assertEditorialHold\(out,/);
  // Preserve uncertainty, do not infer delegated authority from owner identity or source-only proposals.
  return {mode:'OFFLINE_EDITORIAL_PRODUCTION_PREPARATION',status:'BLOCKED',productionAuthorized:false,deployAuthorized:false,target:m.target,heldGates:ids,proposedIndexCount:indexes.indexes.length,proposedFieldExclusionCount:indexes.fieldOverrides.length,contractDigest:sha(m),indexProposalDigest:sha(indexes),observedSource:{clientFirestoreDenied:true,ownerSessionReadOnly:true,editorialRuntimeEmulatorOnly:true,productionEditorialRewrite:false,publicationHold:true,institutionIdBound:typeof institution.institution.canonicalOrganisationId==='string',partnershipDelegationRecorded:institution.partnership.delegationApproved===true},liveCloudVerified:false};

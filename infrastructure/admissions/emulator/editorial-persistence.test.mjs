@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {verifyEditorialBrowser} from './editorial-portal-browser.mjs';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
@@ -176,5 +178,8 @@ test('actual Firebase Auth and Firestore: two roles, direct and delegated approv
   await db.doc(proposedScopePath).update({status:'revoked'});assert.equal((await req(admin,'publication-review',{})).status,403);
   await db.doc(collections.grants+'/'+founderGrantKey(admin.uid)).update({status:'revoked'});
   await assert.rejects(service.adminList(admin.token));await assert.rejects(command(returned,{action:'delete',confirmDelete:true}));
+  // Record only aggregate test evidence after all assertions, never tokens, account IDs or article data.
+  const output='release-evidence/admissions-dal-r02e';await mkdir(output,{recursive:true});
+  await writeFile(output+'/production-runtime-rehearsal.json',JSON.stringify({mode:'ISOLATED_FIREBASE_REHEARSAL',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceTree:execFileSync('git',['rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),result:'PASS',checks:['actual-demo-auth','grant-planning','scoped-firestore-persistence','founder-approval','immutable-revision-history','activation-disable','delegation-revoke','legacy-workspace-regression'],productionAuthorized:false,deployAuthorized:false},null,2)+'\n');
  }finally{await db.terminate();await deleteApp(app);}
 });

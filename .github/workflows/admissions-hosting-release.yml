@@ -89,11 +89,16 @@ jobs:
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
       - name: Assemble held private editorial workspace overlay (no deployment)
-        run: node scripts/build-admissions-dal-private-overlay.mjs
+        run: |
+          node scripts/build-admissions-dal-private-overlay.mjs
+          node infrastructure/admissions/production/verify-editorial-release-preparation.mjs
+          node scripts/verify-admissions-dal-private-overlay.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: admissions-dal-held-private-overlay
-          path: release-evidence/admissions-dal-private-overlay/
+          path: |
+            release-evidence/admissions-dal-private-overlay/
+            release-evidence/admissions-dal-production-preparation.json
           if-no-files-found: error
       - name: DAL final editorial design and institutional navigation rehearsal
         run: node scripts/verify-admissions-dal-r03.mjs
