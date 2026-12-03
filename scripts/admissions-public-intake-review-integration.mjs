@@ -129,7 +129,7 @@ export async function verifyPersistedOnlineIntakeReview({db,post,handle,physical
   // fictional binding/authority only. Remove all exact test-owned paths afterwards.
   await submit(request(ids[2],'neet-ug'),client);
   await verifyProductionIntakeTransaction({db,sourceRequestId:ids[2],rateSecret});
-  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
+  return {mode:'EMULATOR_ONLY',productionIntakeTransactionVerified:true,productionQualificationTransactionVerified:true,productionCaseTransactionVerified:true,adminWorkflowTransactionVerified:true,adminDashboardQueriesVerified:true,persistedSourceRead:true,sourceFingerprintVerified:true,alteredSourceDenied:true,exactSelectedProgrammePreserved:true,sourceReplayRebuilt:true,duplicateSubmissionDenied:true,conflictingReplayDenied:true,expiredAndUnmappedHeld:true,operatorAuthorityRequired:true,foreignRecordReadDenied:true,rawContactCopied:false,sourceMarkedDelivered:false,productionAuthorized:false};
  }finally{
   // Delete only the three test-owned submissions and their HMAC-derived counters;
   // subsequent browser fixture starts with the original empty public source store.
@@ -197,6 +197,11 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   const detail=await service.getCase('fictional-test-authority',{admissionCaseId:ca.admissionCaseId,expectedBindingRevision:1});
   assert.equal(detail.workflow.bucket,'follow-up');assert.equal(detail.workflow.nextFollowUpAt,move.nextFollowUpAt);
   assert.equal((await service.listLeads('fictional-test-authority',{...pageInput,status:'all'})).records[0].workflow.bucket,'follow-up');
+  const queue= Math.floor((Date.parse(move.nextFollowUpAt)+19800000)/86400000)===Math.floor((Date.now()+19800000)/86400000)?'today':'upcoming';
+  const queueInput={expectedBindingRevision:1,queue,limit:10,after:null};
+  const queuePage=await service.listFollowUps('fictional-test-authority',queueInput);assert.equal(queuePage.records.length,1);assert.equal(queuePage.records[0].leadId,a.leadId);assert.equal(queuePage.nextCursor,null);
+  assert.equal((await service.listFollowUps('fictional-test-authority',{...queueInput,after:a.leadId})).records.length,0);
+  assert.equal((await service.listFollowUps('fictional-test-authority',{...queueInput,queue:'overdue'})).records.length,0);
   const history=await service.listLeadHistory('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1,limit:10,after:null});assert.equal(history.records[0].bucket,'follow-up');
   await db.doc(bindingPath).update({'value.contactAccessApproved':true});
   assert.equal((await service.getLeadContact('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1})).callbackRequested,true);
@@ -205,6 +210,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal((await service.getLead('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1})).workflow.bucket,'closed');
   assert.equal((await service.updateWorkflow('fictional-test-authority',move)).replayed,true);
   await assert.rejects(()=>service.getLeadContact('fictional-test-authority',{leadId:a.leadId,expectedBindingRevision:1}));
+  assert.equal((await service.listFollowUps('fictional-test-authority',queueInput)).records.length,0);
   assert.equal((await db.collection('admissionCases').where('leadId','==',a.leadId).get()).size,1);
   active=false;await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));await assert.rejects(()=>service.deliver('fictional-test-authority',input));await assert.rejects(()=>service.listLeads('fictional-test-authority',pageInput));active=true;
   await db.doc(bindingPath).update({'value.scope.organisationId':otherOrganisationId});

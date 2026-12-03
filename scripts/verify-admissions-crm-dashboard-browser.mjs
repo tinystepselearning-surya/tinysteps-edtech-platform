@@ -6,7 +6,7 @@ import {chromium} from 'playwright';
 const origin='https://admissions.tinystepslearning.com',prefix='/surya/api/crm-production/',root=new URL('../release-evidence/admissions-crm-production/',import.meta.url);
 const assets={'/surya/crm/':['index.html','text/html'],'/surya/crm/crm.js':['crm.js','text/javascript'],'/surya/crm/crm.css':['crm.css','text/css']};
 const id='11111111-1111-4111-8111-111111111111',sourceId='22222222-2222-4222-8222-222222222222';
-const ctx={context:{bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact']},csrf:'a'.repeat(64)};
+const ctx={context:{bindingRevision:1,scope:{channel:'online'},operations:['list-online-leads','list-online-inbox','get-online-lead','update-online-lead-workflow','list-online-lead-history','get-online-lead-contact','list-online-follow-ups']},csrf:'a'.repeat(64)};
 const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
@@ -25,6 +25,7 @@ try{
    let data;
    if(op==='session')data=ctx;
    else if(op==='list-online-leads')data={records:[row()],nextCursor:null,pageOnly:true,excluded:0};
+   else if(op==='list-online-follow-ups')data={records:workflow.bucket==='follow-up'?[row()]:[],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='list-online-inbox')data={records:[{sourceRequestId:sourceId,programme:'neet-ug',level:'class-12',receivedAt:new Date().toISOString()}],nextCursor:null,pageOnly:true,excluded:0};
    else if(op==='get-online-lead'){assert.equal(body.leadId,id);data=row();}
    else if(op==='list-online-lead-history')data={records:workflow.revision?[{bucket:workflow.bucket,occurredAt:workflow.updatedAt,nextFollowUpAt:workflow.nextFollowUpAt,closureReason:workflow.closureReason}]:[],nextCursor:null,pageOnly:true};
@@ -44,6 +45,7 @@ try{
   await page.locator('#new-bucket').selectOption('follow-up');await page.locator('#due').fill('2027-01-02T10:30');
   await page.getByRole('button',{name:'Save update'}).click();await page.getByRole('button',{name:'Retry exact request'}).waitFor();
   await page.getByRole('button',{name:'Retry exact request'}).click();await page.getByText('Update confirmed.',{exact:true}).waitFor();
+  await page.locator('#due-filter').selectOption('upcoming');await page.getByText('Page refreshed.',{exact:true}).waitFor();
   assert.equal(attempts.length,2);assert.equal(attempts[0].nextFollowUpAt,'2027-01-02T05:00:00.000Z');
   assert.equal(await page.getByText('Parent: Fictional Parent').count(),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

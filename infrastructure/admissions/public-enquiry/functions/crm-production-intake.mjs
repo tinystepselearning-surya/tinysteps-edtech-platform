@@ -140,7 +140,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return db.runTransaction(async tx=>{
     const b=await currentBinding(tx,token,null);
-    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
+    return {bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
   // Production directory uses the same canonical candidates and authority as intake.
@@ -177,6 +177,34 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,inquiryCount:row.inquiryCount,firstInquiryAt:new Date(first).toISOString(),lastInquiryAt:new Date(last).toISOString(),level:resolved.source.level,workflow:workflowView(row),admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
     }
     return {bindingRevision:b.revision,status:input.status,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
+   },{readOnly:true});
+  },
+  // Scope-wide due-time ordered queue. Bounded query with stable document tie
+  // break; no global counters or client-side scan across the entire directory.
+  async listFollowUps(token,input){
+   guard(token);need(exact(input,['expectedBindingRevision','queue','limit','after'])&&rev(input.expectedBindingRevision)&&['overdue','today','upcoming'].includes(input.queue)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+   return db.runTransaction(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
+    need(Number.isSafeInteger(asOf)&&asOf>=0);
+    const offset=19800000,day=86400000,midnight=(Math.floor((asOf+offset)/day)+1)*day-offset,from=new Date(asOf).toISOString(),end=new Date(midnight).toISOString();
+    let q=db.collection('leads').where('scopeKey','==',b.scope.scopeKey).where('workflow.bucket','==','follow-up');
+    if(input.queue==='overdue')q=q.where('workflow.nextFollowUpAt','<',from);
+    else if(input.queue==='today')q=q.where('workflow.nextFollowUpAt','>=',from).where('workflow.nextFollowUpAt','<',end);
+    else q=q.where('workflow.nextFollowUpAt','>=',end);
+    q=q.orderBy('workflow.nextFollowUpAt','asc').orderBy('__name__','asc');
+    const fits=row=>{const d=row?.workflow?.nextFollowUpAt;return sameScope(row,b.scope)&&row.workflow?.bucket==='follow-up'&&instant(d)&&(input.queue==='overdue'?d<from:input.queue==='today'?d>=from&&d<end:d>=end);};
+    if(input.after!==null){const cursor=await tx.get(db.doc('leads/'+input.after));need(fits(cursor.data())&&cursor.data().leadId===input.after);q=q.startAfter(cursor);}
+    const page=await tx.get(q.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
+    const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
+    for(const doc of window){
+     const row=doc.data();need(fits(row)&&row.leadId===doc.id&&uuid(doc.id)&&uuid(row.sourceRequestId));
+     if(row.status==='closed'||!Number.isFinite(expiryMillis(row.expiresAt))||expiryMillis(row.expiresAt)<=asOf){excluded++;continue;}
+     const raw=await readFrom(tx)(sourceCollection+'/'+row.sourceRequestId);
+     if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
+     const lead=await operationalLead(tx,token,b,doc.id);need(lead.workflow.bucket==='follow-up'&&lead.workflow.nextFollowUpAt===row.workflow.nextFollowUpAt);
+     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:lead.source.level,workflow:lead.workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
+    }
+    return {queue:input.queue,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true,asOf:from};
    },{readOnly:true});
   },
   // Incoming v3 Academy sources are unallocated until delivery. The single

@@ -35,7 +35,7 @@ async function api(op,data){
 }
 function acceptSession(data){if(!data?.context||data.context.scope?.channel!=='online'||!Array.isArray(data.context.operations)||!/^[a-f0-9]{64}$/.test(data.csrf??''))throw Error('CRM session unavailable');context=data.context;csrf=data.csrf;$('login').hidden=true;$('workspace').hidden=false;}
 const base=()=>({expectedBindingRevision:context.bindingRevision});
-function recovery(){ $('recovery').hidden=!pending;$('controls').disabled=busy||!!pending;}
+function recovery(){ $('recovery').hidden=!pending;$('controls').disabled=busy||!!pending;$('retry').disabled=busy;$('reconcile').disabled=busy;$('logout').disabled=busy;}
 async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=true;recovery();try{await fn();}catch(e){$('contact').replaceChildren();msg(e instanceof Error?e.message:'Operation unavailable.');}finally{busy=false;$('sign-in-button').disabled=false;recovery();}}
 function render(){
  $('metrics').replaceChildren();$('records').replaceChildren();
@@ -52,8 +52,9 @@ function render(){
  }
 }
 async function loadPage(reset=true){
- if(!context)return;clearDetail();if(reset)cursor=null;
- const data=await api(view==='leads'?'list-online-leads':'list-online-inbox',{...base(),limit:10,after:cursor,...(view==='leads'?{status:$('qualification-filter').value}:{})});
+ if(!context)return;clearDetail();if(reset)cursor=null;rows=[];nextCursor=null;$('next').hidden=true;$('records').replaceChildren();$('metrics').replaceChildren();$('page-info').textContent='Loading…';
+ const queue=view==='leads'&&$('due-filter').value!=='all'&&context.operations.includes('list-online-follow-ups'),op=queue?'list-online-follow-ups':view==='leads'?'list-online-leads':'list-online-inbox';
+ const data=await api(op,{...base(),limit:10,after:cursor,...(queue?{queue:$('due-filter').value}:view==='leads'?{status:$('qualification-filter').value}:{})});
  if(!Array.isArray(data.records)||data.pageOnly!==true)throw Error('Invalid directory response');
  rows=data.records;nextCursor=data.nextCursor;$('next').hidden=!nextCursor;$('page-info').textContent=rows.length+' visible source records · '+(data.excluded??0)+' excluded · page only';render();msg('Page refreshed.');
 }
@@ -75,7 +76,7 @@ async function mutate(op,data){
 }
 async function retry(){
  if(!pending)return;const p=pending;
- const result=await api(p.op,p.data);pending=null;recovery();
+ const result=await api(p.op,p.data);pending=null;recovery();msg('Update confirmed. Refreshing records…');
  const id=p.data.leadId??result.leadId;view='leads';setTab();await loadPage();if(id)await openLead(id);msg('Update confirmed.');
 }
 function setTab(){const lead=view==='leads';$('lead-panel').hidden=!lead;$('inbox-panel').hidden=lead;$('leads-tab').setAttribute('aria-pressed',String(lead));$('inbox-tab').setAttribute('aria-pressed',String(!lead));$('leads-tab').classList.toggle('secondary',!lead);$('inbox-tab').classList.toggle('secondary',lead);}
@@ -91,8 +92,9 @@ $('leads-tab').addEventListener('click',()=>run(async()=>{view='leads';setTab();
 $('inbox-tab').addEventListener('click',()=>run(async()=>{view='inbox';setTab();await loadPage();}));
 $('refresh').addEventListener('click',()=>run(()=>loadPage()));
 $('next').addEventListener('click',()=>run(async()=>{cursor=nextCursor;await loadPage(false);}));
-for(const id of ['search','bucket-filter','due-filter'])$(id).addEventListener(id==='search'?'input':'change',render);
-$('qualification-filter').addEventListener('change',()=>run(()=>loadPage()));
+for(const id of ['search','bucket-filter'])$(id).addEventListener(id==='search'?'input':'change',render);
+$('due-filter').addEventListener('change',()=>run(async()=>{if($('due-filter').value!=='all')$('bucket-filter').value='all';await loadPage();}));
+$('qualification-filter').addEventListener('change',()=>run(async()=>{$('due-filter').value='all';await loadPage();}));
 $('dismiss').addEventListener('click',clearDetail);
 $('new-bucket').addEventListener('change',toggleFields);
 $('history-next').addEventListener('click',()=>run(()=>loadHistory(historyCursor)));

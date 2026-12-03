@@ -45,6 +45,7 @@ const asc='ASCENDING',desc='DESCENDING';
 write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',indexes:[
  idx('leads',[['scopeKey',asc],['lastInquiryAt',desc]]),
  idx('leads',[['scopeKey',asc],['status',asc],['lastInquiryAt',desc]]),
+ idx('leads',[['scopeKey',asc],['workflow.bucket',asc],['workflow.nextFollowUpAt',asc]]),
  idx('publicEnquiries',[['origin',asc],['version',asc],['state',asc],['receivedAt',desc]]),
  idx('auditLogs',[['tenantId',asc],['entityReference',asc],['occurredAt',desc]])
 ],fieldOverrides:[]});
