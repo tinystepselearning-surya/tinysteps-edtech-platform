@@ -36,7 +36,8 @@ const format=iso=>iso?new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',d
 // Canvas carries only schematic links and a moving illustrative packet.
 function createCommandCentre(){
  const by=id=>document.getElementById(id),map=by('agent-map'),canvas=by('agent-canvas'),nodes=[...map.querySelectorAll('[data-agent]')];
- const ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)'),desk=by('operator-desk');
+ const deskActions=['Receiving the enquiry at the desk','Checking the enquiry details','Reviewing programme and campus options','Illustrating headset callback and message preparation','Organising the next follow-up','Illustrating administrator review — no decision taken'];
  const scenarios={
   online:['Online enquiry received','Completeness check illustrated','Programme interest routed','Callback draft illustrated','Follow-up priority illustrated','Administrator review required'],
   physical:['Campus callback request illustrated','Adult callback request checked','Campus preference routed','Callback preparation illustrated','Follow-up queue illustrated','Administrator review required'],
@@ -50,19 +51,20 @@ function createCommandCentre(){
   const d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);
   if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
-  const pts=nodes.map(n=>{const r=n.getBoundingClientRect();return{x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2};});
-  const edge=(i,t)=>{const a=pts[i],b=pts[i+1];return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};};
-  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=i<step?'#5ce0ce':'#496680';ctx.lineWidth=i<step?2.4:1.5;ctx.setLineDash(i<step?[]:[5,5]);ctx.stroke();}
-  ctx.setLineDash([]);
-  if(running&&step<nodes.length-1&&!motion.matches){
-   const p=edge(step,progress);ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fillStyle='#5ce0ce33';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fillStyle='#a4fff0';ctx.fill();
-  }
+  // Draw visible routes from the edges of the nodes to the desk, not through its artwork.
+  const dr=desk.getBoundingClientRect(),center={x:dr.left-b.left+dr.width/2,y:dr.top-b.top+dr.height/2};
+  const desktop=dr.top-b.top<map.clientHeight/3&&dr.height>map.clientHeight/2&&innerWidth>650;
+  const links=nodes.map(n=>{const r=n.getBoundingClientRect(),p={x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2};if(desktop){const left=p.x<center.x;return{a:{x:left?r.right-b.left:r.left-b.left,y:p.y},z:{x:left?dr.left-b.left:dr.right-b.left,y:p.y}};}const left=p.x<center.x;const x=left?r.left-b.left+3:r.right-b.left-3;return{a:{x,y:r.top-b.top+5},z:{x:left?dr.left-b.left+5:dr.right-b.left-5,y:dr.bottom-b.top-8}};});
+  const draw=(link,i)=>{const {a,z}=link;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(z.x,z.y);ctx.strokeStyle=i===step&&events.length?'#5ce0ce':i<step?'#427f8b':'#4a657f';ctx.lineWidth=i===step&&events.length?2.5:1.5;ctx.setLineDash(i===step&&events.length?[]:[4,5]);ctx.stroke();};
+  links.forEach(draw);ctx.setLineDash([]);
+  if(running&&!motion.matches){const {a,z}=links[step],t=step===0?progress:1-progress;const p={x:a.x+(z.x-a.x)*t,y:a.y+(z.y-a.y)*t};ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fillStyle='#5ce0ce44';ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle='#a4fff0';ctx.fill();}
+
  }
- function stage(i){step=i;nodes.forEach((n,j)=>n.dataset.active=String(j===i));const label=scenarios[by('agent-scenario').value][i];events.unshift(label);by('agent-events').replaceChildren(...events.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));by('agent-phase').textContent='Simulation · '+label;}
- function stop(){running=false;cancelAnimationFrame(frame);frame=0;by('agent-play').textContent=step===nodes.length-1?'Replay simulation':'Play simulation';paint();}
+ function stage(i){step=i;desk.dataset.stage=nodes[i].dataset.agent;by('desk-action').textContent=deskActions[i];nodes.forEach((n,j)=>n.dataset.active=String(j===i));const label=scenarios[by('agent-scenario').value][i];events.unshift(label);by('agent-events').replaceChildren(...events.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));by('agent-phase').textContent='Simulation · '+label;}
+ function stop(){running=false;desk.dataset.running='false';cancelAnimationFrame(frame);frame=0;by('agent-play').textContent=step===nodes.length-1?'Replay simulation':'Play simulation';paint();}
  function tick(t){if(!running||hidden)return;if(!start)start=t;const elapsed=t-start;progress=Math.min(1,elapsed/1600);if(progress>=1){if(step===nodes.length-1){stop();by('agent-phase').textContent='Simulation complete · administrator approval remains required.';return;}stage(step+1);start=t;progress=0;}paint();frame=requestAnimationFrame(tick);}
- function reset(){stop();step=0;start=0;progress=0;events=[];nodes.forEach(n=>{n.dataset.active='false';n.setAttribute('aria-pressed','false');});const li=document.createElement('li');li.textContent='No simulated events yet.';by('agent-events').replaceChildren(li);by('agent-phase').textContent='Ready for simulation.';by('agent-description').textContent='Select an agent to inspect its proposed responsibility.';by('agent-play').textContent='Play simulation';paint();}
- function play(){reset();stage(0);if(motion.matches){for(let i=1;i<nodes.length;i++)stage(i);by('agent-phase').textContent='Simulation complete · reduced motion';by('agent-play').textContent='Replay simulation';paint();return;}running=true;by('agent-play').textContent='Pause simulation';frame=requestAnimationFrame(tick);}
+ function reset(){stop();desk.dataset.stage='idle';by('desk-action').textContent='Ready to review an illustrative enquiry';step=0;start=0;progress=0;events=[];nodes.forEach(n=>{n.dataset.active='false';n.setAttribute('aria-pressed','false');});const li=document.createElement('li');li.textContent='No simulated events yet.';by('agent-events').replaceChildren(li);by('agent-phase').textContent='Ready for simulation.';by('agent-description').textContent='Select an agent to inspect its proposed responsibility.';by('agent-play').textContent='Play simulation';paint();}
+ function play(){reset();stage(0);if(motion.matches){for(let i=1;i<nodes.length;i++)stage(i);by('agent-phase').textContent='Simulation complete · reduced motion';by('agent-play').textContent='Replay simulation';paint();return;}running=true;desk.dataset.running='true';by('agent-play').textContent='Pause simulation';frame=requestAnimationFrame(tick);}
  by('agent-play').addEventListener('click',()=>running?(stop(),by('agent-phase').textContent='Simulation paused. Play to restart.'):play());
  by('agent-scenario').addEventListener('change',reset);
  nodes.forEach((node,i)=>{node.setAttribute('aria-pressed','false');node.addEventListener('click',()=>{nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===node)));by('agent-description').textContent=descriptions[i];});});

@@ -23,19 +23,26 @@ try{
   permit=true;await signIn();await page.getByRole('button',{name:'Manage lead'}).first().waitFor();assert.equal(ownerChecks,2);
   await page.getByRole('heading',{name:'Admissions command centre'}).waitFor();
   assert.equal(await page.locator('#agent-map [data-agent]').count(),6);
+  assert.equal(await page.locator('#operator-desk svg').isVisible(),true);
+  const overlap=await page.evaluate(()=>{const a=document.querySelector('#operator-desk').getBoundingClientRect();return [...document.querySelectorAll('#agent-map [data-agent]')].some(n=>{const b=n.getBoundingClientRect();return Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;});});assert.equal(overlap,false);
   await page.locator('[data-agent="communication"]').click();await page.getByText('Communication: prepares a possible callback or message;', {exact:false}).waitFor();
   await page.getByRole('button',{name:'Play simulation'}).click();await page.getByText('Simulation · Online enquiry received',{exact:true}).waitFor();
   await page.getByText('Simulation · Completeness check illustrated',{exact:true}).waitFor();
   assert.equal(await page.locator('[data-agent="triage"]').getAttribute('data-active'),'true');
-  await page.getByRole('button',{name:'Pause simulation'}).click();await page.getByText('Simulation paused. Play to restart.',{exact:true}).waitFor();
-  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Play simulation'}).click();await page.getByText('Simulation complete · reduced motion',{exact:true}).waitFor();assert.equal(await page.locator('#agent-events li').count(),6);
+  assert.equal(await page.locator('#operator-desk').getAttribute('data-stage'),'triage');
+  await page.getByText('Simulation · Callback draft illustrated',{exact:true}).waitFor();
+  assert.equal(await page.locator('#operator-desk').getAttribute('data-stage'),'communication');
+  assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'true');
+  assert.equal(await page.locator('#desk-action').textContent(),'Illustrating headset callback and message preparation');
+  await page.getByRole('button',{name:'Pause simulation'}).click();await page.getByText('Simulation paused. Play to restart.',{exact:true}).waitFor();assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Play simulation'}).click();await page.getByText('Simulation complete · reduced motion',{exact:true}).waitFor();assert.equal(await page.locator('#agent-events li').count(),6);assert.equal(await page.locator('#operator-desk').getAttribute('data-stage'),'admin');assert.equal(await page.locator('#operator-desk').getAttribute('data-running'),'false');
   await page.getByRole('button',{name:'Manage lead'}).first().click();await page.getByText('Lead loaded.',{exact:true}).waitFor();assert.equal(await page.locator('#save').isDisabled(),true);
   await page.getByRole('button',{name:'Incoming enquiries'}).click();await page.getByRole('button',{name:'Import lead'}).waitFor();assert.equal(await page.getByRole('button',{name:'Import lead'}).isDisabled(),true);
   await page.locator('#scope-select').selectOption('physical');await page.getByRole('heading',{name:'Record physical enquiry'}).waitFor();assert.equal(await page.locator('#agent-scenario').inputValue(),'physical');assert.equal(await page.locator('#physical-adult').isDisabled(),true);assert.equal(await page.getByRole('button',{name:'Create physical lead'}).isDisabled(),true);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('admissions-crm-pending-v1')),null);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();
-  assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);results.push({width,ownerGate:true,readOnly:true,noCrmNetwork:true,canvasWorkflow:true,reducedMotion:true});await page.close();
+  assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);results.push({width,ownerGate:true,readOnly:true,noCrmNetwork:true,canvasWorkflow:true,reducedMotion:true,deskIllustration:true,communicationVisual:true,layoutNoOverlap:true});await page.close();
  }
 }finally{await browser.close();}
 writeFileSync(new URL('browser-review-acceptance.json',root),JSON.stringify({mode:'INTERCEPTED_REVIEW_ONLY',results,productionAuthorized:false},null,2)+'\n');
