@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {withVerifiedOwnerRead,markerPath,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
-async function fixture(){
+async function fixture({mode='app-check'}={}){
  const rows=new Map(),now=Date.UTC(2026,11,3),rateSecret=randomUUID()+randomUUID(),sourceRequestId=randomUUID(),receipt=randomUUID();
  const ids=Object.fromEntries(['tenantId','organisationId','personId','authIdentityId','organisationMembershipId','tenantMembershipId','grantId'].map(k=>[k,randomUUID()]));
  const {tenantId,organisationId,personId,authIdentityId,organisationMembershipId,tenantMembershipId,grantId}=ids;
@@ -23,8 +23,8 @@ async function fixture(){
  rows.set('programmes/'+programmeId,{programmeId,ownerTenantId:tenantId,status:'active'});
  const id=bindingPath.split('/')[1];
  rows.set(bindingPath,{configurationEntryId:id,configurationKey:id,scopeType:'platform',tenantId:null,revision:1,value:{status:'approved',registryCommit:'a'.repeat(40),storageApproved:true,privacyApproved:true,retentionVerified:true,principal,scope,programmeBindings:{'neet-ug':programmeId}}});
- const submit=createEnquiryService({enabled:true,retentionDays:30,rateSecret,now:()=>now,receiptId:()=>receipt,store:{async accept(x){rows.set('publicEnquiries/'+x.id,{...x.record,fingerprint:x.fingerprint});return {receipt};}}});
- await submit({version:3,requestId:sourceRequestId,landingPath:'/jee/',programme:'neet-ug',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},{verified:true,appId:'test',rateSubject:'test'});
+ const submit=createEnquiryService({enabled:true,mode,retentionDays:30,rateSecret,now:()=>now,receiptId:()=>receipt,store:{async accept(x){rows.set('publicEnquiries/'+x.id,{...x.record,fingerprint:x.fingerprint});return {receipt};}}});
+ await submit({version:3,requestId:sourceRequestId,landingPath:'/jee/',programme:'neet-ug',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-12',adultAttested:true,callbackRequested:true,noticeVersion:familyNoticeVersion},mode==='basic'?undefined:{verified:true,appId:'test',rateSubject:'test'});
  let failWrite=false,tail=Promise.resolve();const readCounts=new Map();
  // Serialized transactional fake: validates read-before-write, rollback and exact write sets.
  // Actual Firestore concurrent transaction coverage is separate from this unit test.
@@ -240,4 +240,17 @@ test('transaction-local reads deduplicate repeated point reads without persistin
  f.rows.get(f.grantPath).status='inactive';
  await assert.rejects(()=>svc.getLead('valid',{leadId:lead.leadId,expectedBindingRevision:1}));
  assert.equal(f.readCounts.get(f.grantPath),2);
+});
+
+test('basic public family enquiry is importable once and supports authorized callback and follow-up in existing CRM',async()=>{
+ const f=await fixture({mode:'basic'}),svc=f.service();
+ assert.equal((await svc.inspect('valid',f.input)).deliveryState,'pending');
+ await assert.rejects(()=>svc.deliver('invalid',f.input));
+ const first=await svc.deliver('valid',f.input),second=await svc.deliver('valid',f.input);assert.equal(first.leadId,second.leadId);assert.equal(second.replayed,true);
+ const base={leadId:first.leadId,expectedBindingRevision:1};await assert.rejects(()=>svc.getLeadContact('valid',base));
+ f.rows.get(bindingPath).value.contactAccessApproved=true;
+ const contact=await svc.getLeadContact('valid',base);assert.equal(contact.adultName,'Fictional Parent');assert.equal(contact.studentName,'Fictional Learner');assert.equal(contact.contactVerified,false);assert.equal(contact.marketingAuthorized,false);
+ await assert.rejects(()=>svc.getLeadContact('invalid',base));
+ const update={...base,requestId:randomUUID(),expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(f.now+86400000).toISOString(),closureReason:null};
+ await svc.updateWorkflow('valid',update);assert.equal((await svc.getLead('valid',base)).workflow.bucket,'follow-up');assert.equal((await svc.inspect('valid',f.input)).deliveryState,'delivered');
 });
