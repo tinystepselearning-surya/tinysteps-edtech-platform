@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {editorialFactCatalogue} from '../scripts/admissions-dal04-authorities.mjs';
+import {createAdminDraft,transition} from '../scripts/admissions-dal05-workflow.mjs';
+import {drafts} from '../scripts/admissions-dal01-preview.mjs';
+import {evidenceByArticle} from '../scripts/admissions-dal02-evidence.mjs';
+const date='2026-12-02',admin={id:'admin',role:'platform-admin'},d=drafts[0],e=evidenceByArticle[d.slug],fact='jee-advanced-2027-exam-date';
+const go=(r,action,extra,asOf=date)=>transition(r,{action,...extra},admin,{expectedVersion:r.version,asOf});
+test('editorial fact registry exposes availability and blocks invalid or expired facts at approval',()=>{
+ assert.equal(editorialFactCatalogue(date).find(x=>x.id===fact).usable,true);
+ assert.equal(editorialFactCatalogue('2026-12-10').find(x=>x.id===fact).usable,false);
+ let r=createAdminDraft({title:d.title,slug:d.slug,topic:d.topic},admin,{asOf:date});
+ r=go(r,'assign-author',{author:{id:'founder',name:'Synthetic',designation:'Fixture',bio:'Fixture',slug:'fixture',approved:true,approvedAt:date}});
+ const input={patch:{title:d.title,summary:d.summary,sections:d.sections},evidence:e,examScope:{mode:'year-specific',year:2027,factIds:[fact]}};
+ assert.throws(()=>go(r,'save-draft',{...input,examScope:{...input.examScope,factIds:['unregistered']}}),/Invalid draft evidence scope/);
+ const scoped=go(r,'save-draft',input);
+ assert.throws(()=>go(scoped,'submit',{confirmEvidence:true,note:'Checked'},'2026-12-10'),/stale/);
+ const wrong=go(scoped,'save-draft',{...input,examScope:{...input.examScope,year:2028}});
+ assert.throws(()=>go(wrong,'submit',{confirmEvidence:true,note:'Checked'}),/wrong examination year/);
+ const valid=go(scoped,'submit',{confirmEvidence:true,note:'Checked'});
+ assert.equal(valid.status,'reviewed');
+});

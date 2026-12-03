@@ -121,6 +121,8 @@ jobs:
         run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs
       - name: Compose and validate full-learning public candidate
         run: node scripts/build-academy-full-learning-public.mjs
+      - name: Validate Academic Insights resource mappings against exact full-learning candidate
+        run: node scripts/verify-admissions-dal-r10c-resources.mjs release-evidence/academy-full-learning-public
       - name: Verify full-learning public Hosting (no deployment)
         env:
           CI: "true"
@@ -137,6 +139,7 @@ jobs:
             release-evidence/academy-full-learning-public/manifest.json
             release-evidence/academy-full-learning-public/search-report.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
+            release-evidence/academy-full-learning-public/dal-r10c-resource-verification.json
           if-no-files-found: ignore
       - name: Compose full-learning family intake review (no deployment)
         run: |
@@ -205,5 +208,16 @@ jobs:
           name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-verified-academy-full-learning/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Pack DAL provenance reports
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/verify-admissions-dal-l2-provenance.mjs pack academy "$RUNNER_TEMP/dal-acceptance-academy"
+      - name: Upload DAL provenance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dal-acceptance-academy-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dal-acceptance-academy/
           if-no-files-found: error
           retention-days: 7

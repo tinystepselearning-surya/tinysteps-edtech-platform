@@ -75,8 +75,40 @@ jobs:
             fi
           fi
       - run: node_modules/.bin/playwright install --with-deps chromium
+      - name: DAL editorial unit regression (all ten batches)
+        run: node --test tests/admissions-dal*.test.mjs
+      - name: DAL local browser and synthetic editorial acceptance (no deployment)
+        run: node scripts/verify-admissions-dal-r01.mjs
+      - name: Capture DAL acceptance evidence (local only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r01-local-acceptance
+          path: release-evidence/admissions-dal-r01/
+          if-no-files-found: ignore
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - name: Assemble held private editorial workspace overlay (no deployment)
+        run: |
+          node scripts/build-admissions-dal-private-overlay.mjs
+          node infrastructure/admissions/production/verify-editorial-release-preparation.mjs
+          node scripts/verify-admissions-dal-private-overlay.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-held-private-overlay
+          path: |
+            release-evidence/admissions-dal-private-overlay/
+            release-evidence/admissions-dal-production-preparation.json
+          if-no-files-found: error
+      - name: DAL final editorial design and institutional navigation rehearsal
+        run: node scripts/verify-admissions-dal-r03.mjs
+      - name: Capture DAL final design evidence (local only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r03-design-acceptance
+          path: release-evidence/admissions-dal-r03/
+          if-no-files-found: ignore
       - run: node --test tests/admissions-production-crm-dashboard.test.mjs tests/admissions-crm-owner-inventory.test.mjs
       - run: node scripts/build-admissions-crm-production-runtime.mjs
       - run: node scripts/prepare-admissions-crm-production-release.mjs
@@ -104,6 +136,7 @@ jobs:
           name: admissions-hosting-release-candidate
           path: |
             release-evidence/admissions-hosting-release/manifest.json
+            release-evidence/admissions-hosting-release/editorial-hold.json
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
             release-evidence/admissions-hosting-release/institutional-copy-audit.json
@@ -131,5 +164,16 @@ jobs:
           name: ci-verified-admissions-hosting-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-verified-admissions/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Pack DAL provenance reports
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/verify-admissions-dal-l2-provenance.mjs pack hosting "$RUNNER_TEMP/dal-acceptance-hosting"
+      - name: Upload DAL provenance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dal-acceptance-hosting-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dal-acceptance-hosting/
           if-no-files-found: error
           retention-days: 7

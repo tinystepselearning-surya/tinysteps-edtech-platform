@@ -1,0 +1,11 @@
+# DAL L1-06 — production editorial preparation (stage A)
+
+Actual production source inspection: existing owner-session is read-only and scoped to the Tiny Steps operating company; its bootstrap exception does not confer Sri Raama ownership, institutional delegation or editorial writes. The canonical institution-binding proposal has no approved institution ID or partnership delegation. Existing DAL server is emulator-only and uses review collections. Do not rename its project and deploy it.
+
+Implemented a separate, executable offline production integration contract and proposed index configuration. Proposed production collections are distinct from review fixtures. Four query shapes cover institution/status article queue, assigned founder queue, version-descending history and scoped founder profiles. Two index exclusions cover large serialized content fields. These are proposals, not registered production bindings or deployed indexes. Existing public/owner Hosting, functions, rules and deployment configs remain unchanged.
+
+Run node infrastructure/admissions/production/verify-editorial-release-preparation.mjs. It checks target, held gates, canonical families, query/index proposal, owner session, deny-all client rules, emulator-only project binding and publication hold; writes exact checkout/tree and hashed contract evidence to release-evidence. It cannot authorize a production release, even with caller-edited approvals. CI reuses EDX workflow. No account data, credentials or live calls.
+
+Next production implementation requires approved real institution/partnership scope, registry binding and separately authorized real admin/founder identity grants. Then implement the scoped production transport/adapter, keyless runtime IAM review, private Hosting integration without changing public routes, tested disable/rollback and pilot acceptance. Production IAM cannot be proven collection-scoped by Firestore client rules: Admin SDK bypasses rules. Review effective backend access explicitly. Do not provision or migrate fixtures. No production function, deployment, write grant or publication registry implemented by this stage.
+
+Also correct L1-05 DAL01 preview-link allowlist: only the registered weekly-error-review resources are accepted for its Telugu sample. No blanket external-link exemption. Fresh CI pending.

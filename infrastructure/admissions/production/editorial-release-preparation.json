@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "status": "BLOCKED",
+  "productionAuthorized": false,
+  "automaticPromotion": false,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)",
+    "region": "asia-south1",
+    "origin": "https://admissions.tinystepslearning.com"
+  },
+  "routes": {
+    "workspace": "/surya/blogs/",
+    "apiPrefix": "/surya/blogs/api/",
+    "existingOwnerSession": "/surya/api/session",
+    "active": false
+  },
+  "canonicalIdentity": {
+    "families": [
+      "TEN",
+      "ORG",
+      "PER",
+      "AUT",
+      "MEM",
+      "TMB",
+      "BPT"
+    ],
+    "ownerSessionConfersEditorialAuthority": false,
+    "institutionDelegationRequired": true
+  },
+  "proposedCollections": {
+    "grants": "admissionsEditorialGrants",
+    "articles": "admissionsEditorialArticles",
+    "audit": "admissionsEditorialAudit",
+    "profiles": "admissionsEditorialFounderProfiles",
+    "slugs": "admissionsEditorialSlugs",
+    "revisions": "admissionsEditorialRevisions"
+  },
+  "proposedRuntime": {
+    "serviceAccount": "admissions-editorial@tiny-steps-admissions.iam.gserviceaccount.com",
+    "maxInstances": 2,
+    "minInstances": 0,
+    "timeoutSeconds": 30,
+    "publicPublicationEnabled": false,
+    "provisioned": false
+  },
+  "gates": [
+    {
+      "id": "identity-scope",
+      "requiredEvidence": "Verified Sri Raama canonical tenant, institution and current explicit partnership/delegation",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "registry-binding",
+      "requiredEvidence": "Approved editorial storage bindings and audit/retention semantics; no new canonical registry IDs allocated",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "account-grants",
+      "requiredEvidence": "Verified real administrator and founder accounts; separate explicit editorial grants",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "runtime-iam",
+      "requiredEvidence": "Reviewed dedicated keyless runtime identity; deny unrelated business access and verify actual effective IAM",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "indexes",
+      "requiredEvidence": "Approved and installed scoped query indexes and large-field index exclusions",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "runtime-security",
+      "requiredEvidence": "Authenticated production adapter, exact-head negative authorization tests, no client Firestore access",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "operations",
+      "requiredEvidence": "Measured transaction capacity, rate limits, quota, privacy, retention, backup and recovery",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "hosting",
+      "requiredEvidence": "Exact current public build preserved; private path noindex/no-store, CSP and same-origin API",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "approval-registry",
+      "requiredEvidence": "Authenticated exact-revision author and translation approval evidence, independently verified faculty qualifications and revision-bound English/Telugu review evidence, current official and research source registry; no fixture import",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "explicit-release",
+      "requiredEvidence": "Independent acceptance and explicit authorization for exact production release",
+      "status": "held",
+      "evidenceRef": null
+    }
+  ],
+  "publication": {
+    "mode": "HOLD_NO_APPROVED_EDITORIAL_REGISTRY",
+    "liveWrites": false,
+    "liveArticleRoutes": false
+  },
+  "note": "Proposed bindings only. No provisioning, no deployed handler or Hosting rewrite. Existing owner bootstrap does not grant institution or editorial authority."
+}

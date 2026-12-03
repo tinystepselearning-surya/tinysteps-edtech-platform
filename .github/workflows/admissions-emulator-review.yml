@@ -11,6 +11,8 @@ on:
     paths:
       - 'infrastructure/admissions/**'
       - 'scripts/admissions-review/staff-role-policy.mjs'
+      - 'scripts/admissions-dal*.mjs'
+      - 'tests/admissions-dal*.test.mjs'
       - 'firebase.admissions-emulator-review.json'
       - '.github/workflows/admissions-emulator-review.yml'
       - '.github/ci/prepare-firestore-emulator*.mjs'
@@ -66,7 +68,7 @@ jobs:
           esac
       - name: Syntax check isolated staff workspace and tests
         run: |
-          for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js infrastructure/admissions/emulator/canonical-portal.js infrastructure/admissions/emulator/institution-portal.js infrastructure/admissions/emulator/academic-portal.js infrastructure/admissions/emulator/crm-portal.js; do
+          for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js infrastructure/admissions/emulator/canonical-portal.js infrastructure/admissions/emulator/institution-portal.js infrastructure/admissions/emulator/academic-portal.js infrastructure/admissions/emulator/crm-portal.js infrastructure/admissions/emulator/editorial-portal.js; do
             node --check "$file" || exit 1
           done
       - name: Install isolated pinned emulator tooling
@@ -292,3 +294,71 @@ jobs:
           name: admissions-staff-browser-evidence
           path: release-evidence/admissions-staff-browser/
           if-no-files-found: ignore
+  editorial:
+    name: DAL exact-head Auth, Firestore and browser verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require exact selected commit for manual verification
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        env:
+          CI_MANUAL_EXPECTED_HEAD: ${{ github.event.inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == branch ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CI_MANUAL_EXPECTED_HEAD" == "$GITHUB_SHA" && "$(git rev-parse HEAD)" == "$CI_MANUAL_EXPECTED_HEAD" ]]
+          printf "Manual verification source: %s\n" "$CI_MANUAL_EXPECTED_HEAD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify DAL source syntax and unit tests
+        run: |
+          for file in scripts/admissions-dal*.mjs scripts/verify-admissions-dal*.mjs infrastructure/admissions/emulator/editorial-*.mjs infrastructure/admissions/production/editorial-*.mjs infrastructure/admissions/production/verify-editorial-release-preparation.mjs infrastructure/admissions/emulator/editorial-portal.js scripts/build-admissions-dal-private-overlay.mjs tests/admissions-dal*.test.mjs; do
+            node --check "$file" || exit 1
+          done
+          node --test tests/admissions-dal*.test.mjs
+      - name: Install isolated pinned emulator tooling
+        run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Install isolated browser verification tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/admissions-browser"
+          npm install --prefix "$RUNNER_TEMP/admissions-browser" --ignore-scripts --no-fund --no-audit playwright@1.65.1
+          "$RUNNER_TEMP/admissions-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify DAL two-role editorial persistence and authenticated browser in isolated Firebase
+        env:
+          GCLOUD_PROJECT: demo-edx-admissions-dal
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+          CI: 'true'
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
+          export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-edx-admissions-dal --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/editorial-persistence.test.mjs"
+      - name: Capture DAL authenticated workspace evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-dal-r02e-authenticated-workspace
+          path: release-evidence/admissions-dal-r02e/
+          if-no-files-found: ignore
+      - name: Pack DAL provenance reports
+        env:
+          CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/verify-admissions-dal-l2-provenance.mjs pack runtime "$RUNNER_TEMP/dal-acceptance-runtime"
+      - name: Upload DAL provenance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dal-acceptance-runtime-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dal-acceptance-runtime/
+          if-no-files-found: error
+          retention-days: 7

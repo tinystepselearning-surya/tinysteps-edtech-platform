@@ -20,11 +20,6 @@ export const redirects=Object.freeze([
     "type": 301
   },
   {
-    "regex": "^/sri-rama/achievements/academic-results\\.v1\\.json$",
-    "destination": "/sri-raama/achievements/academic-results.v1.json",
-    "type": 301
-  },
-  {
     "regex": "^/sri-rama/campuses/?$",
     "destination": "/sri-raama/campuses/",
     "type": 301
