@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion,validateManualPin} from '../scripts/edx-hosting-deploy.mjs';
+import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion,validateManualPin,selectMergedRun,validateMergedGate,reconciliationChanged} from '../scripts/edx-hosting-deploy.mjs';
 test('only known isolated paths receive focused routing',()=>{
  assert.equal(impact(['README.md']),'none');
  assert.equal(impact(['apps/academy-public/src/App.tsx']),'academy');
@@ -64,4 +64,39 @@ test('manual recovery uses workflow commit by default; optional pin never overri
  assert.throws(()=>validateManualPin(b,a),/source mismatch/);
  assert.throws(()=>validateManualPin('bad',a),/optional commit pin/);
  assert.throws(()=>validateManualPin('', 'bad'),/workflow source/);
+});
+
+const repoId=1475540162,gatePath='.github/workflows/verify.yml',producerPath='.github/workflows/academy-unified-public.yml';
+const mergedFixture=()=>{
+ const pr={number:273,head:{sha:a,ref:'feat/reconcile',repo:{id:repoId}},base:{ref:'main',repo:{id:repoId}},merged_at:'2026-12-04T16:19:35Z'};
+ const run=(id,path)=>({id,path,run_attempt:1,event:'pull_request',head_sha:a,head_branch:pr.head.ref,repository:{id:repoId},head_repository:{id:repoId},pull_requests:[],status:'completed',conclusion:'success',created_at:'2026-12-04T15:58:15Z',updated_at:'2026-12-04T16:17:25Z'});
+ const gate=run(11,gatePath),producer=run(12,producerPath),runs=[gate,producer];
+ const report={pr:273,head:a,base:b,verifiedCheckout:a,verifiedTree:a,headTree:a,mergeChecksPassed:true,releaseAuthorized:false,deployAuthorized:false,blockers:[],pendingBlockers:[],required:[gatePath,producerPath],evidence:[{path:gatePath,id:11,attempt:1,status:'in_progress',conclusion:null},{path:producerPath,id:12,attempt:1,status:'completed',conclusion:'success'}]};
+ return {pr,gate,runs,report,tree:a,base:b};
+};
+test('merged PR with empty live run associations resolves through preserved successful merge gate',()=>{
+ const f=mergedFixture();
+ assert.equal(selectMergedRun({...f,path:producerPath}).id,12);
+ assert.deepEqual([...validateMergedGate(f)],[gatePath,producerPath]);
+});
+test('merge gate evidence rejects altered PR, source, tree, base, run or attempt',()=>{
+ for(const alter of [f=>f.report.pr++,f=>f.report.head=b,f=>f.report.headTree=b,f=>f.report.verifiedTree=b,f=>f.report.base=a,f=>f.report.evidence[1].id++,f=>f.report.evidence[1].attempt++,f=>f.report.mergeChecksPassed=false,f=>f.report.deployAuthorized=true,f=>f.report.evidence.pop(),f=>f.report.blockers.push('failed')]){
+  const f=mergedFixture();alter(f);assert.throws(()=>validateMergedGate(f));
+ }
+});
+test('reject unrelated or superseded runs and conflicting associations',()=>{
+ for(const alter of [
+  f=>f.runs[1].head_branch='other',f=>f.runs[1].repository.id=42,
+  f=>f.runs[1].pull_requests=[{number:99,base:{ref:'main',repo:{id:repoId}},head:{repo:{id:repoId}}}],
+  f=>f.runs[1].updated_at='2026-12-04T16:20:00Z',
+  f=>f.runs[1].conclusion='failure',
+  f=>f.runs.push({...f.runs[1],id:13,created_at:'2026-12-04T16:00:00Z',conclusion:'failure'}),
+  f=>f.runs[1].run_attempt=2
+ ]){const f=mergedFixture();alter(f);assert.throws(()=>validateMergedGate(f));}
+});
+
+test('read-only reconciliation retriggers for exact deployment infrastructure changes',()=>{
+ for(const path of ['scripts/edx-hosting-reconciliation.mjs','scripts/edx-hosting-deploy.mjs','.github/workflows/deploy.yml'])assert.equal(reconciliationChanged([path]),true);
+ for(const path of ['README.md','docs/architecture/EDX_CD_R01_HOSTING.md','apps/admissions-homepage/src/App.tsx','scripts/edx-hosting-deploy.mjs.bak'])assert.equal(reconciliationChanged([path]),false);
+ assert.equal(reconciliationChanged([]),false);
 });

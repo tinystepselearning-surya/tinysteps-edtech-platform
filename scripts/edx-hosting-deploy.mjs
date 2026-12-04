@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {validateArtifact,verifyManifestFiles} from './search-release.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
-import {buildHostingReconciliation,readReconciliationCandidate} from './edx-hosting-reconciliation.mjs';
+import {buildHostingReconciliation,readReconciliationCandidate,readVerifiedJsonArchive} from './edx-hosting-reconciliation.mjs';
 
 const siteIds={academy:'tiny-steps-academy-7a886',admissions:'tiny-steps-admissions'};
 const domains={academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'};
@@ -100,6 +100,61 @@ function checkMain(){
  assert.equal(checks?.enforcement_level,'everyone');
  assert.ok(checks.checks?.some(c=>c.context==='EDX applicable CI merge gate'&&c.app_id===15368),'Required merge gate not enforced');
 }
+// After merge GitHub may erase workflow-run pull_requests associations.
+// The successful pre-merge gate artifact binds each required run to the
+// approved PR and exact tree. No empty-association run is trusted alone.
+export function selectMergedRun({runs,pr,path}){
+ const eligible=runs.filter(r=>r.event==='pull_request'&&r.head_sha===pr.head.sha&&r.head_branch===pr.head.ref&&r.repository?.id===pr.base.repo.id&&r.head_repository?.id===pr.head.repo.id&&r.path===path);
+ assert.ok(eligible.length,'Missing exact-source '+path);
+ for(const r of eligible){
+  assert.ok(Number.isSafeInteger(r.id)&&r.id>0&&Number.isSafeInteger(r.run_attempt)&&r.run_attempt>0&&Number.isFinite(Date.parse(r.created_at)),'Malformed run identity');
+  assert.ok(Array.isArray(r.pull_requests),'Missing association field');
+  if(r.pull_requests.length)assert.ok(r.pull_requests.some(p=>p.number===pr.number&&p.base?.ref==='main'&&p.base?.repo?.id===pr.base.repo.id&&p.head?.repo?.id===pr.head.repo.id),'Conflicting PR association');
+ }
+ const r=eligible.sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)||b.id-a.id||b.run_attempt-a.run_attempt)[0];
+ assert.equal(r.status,'completed','Latest workflow not completed: '+path);
+ assert.equal(r.conclusion,'success','Latest workflow failed: '+path);
+ assert.ok(Number.isFinite(Date.parse(pr.merged_at))&&Number.isFinite(Date.parse(r.updated_at))&&Date.parse(r.updated_at)<=Date.parse(pr.merged_at),'Workflow completed or changed after merge: '+path);
+ return r;
+}
+export function validateMergedGate({report,pr,tree,base,gate,runs}){
+ assert.equal(report.pr,pr.number,'Gate PR mismatch');
+ assert.equal(report.head,pr.head.sha,'Gate source mismatch');
+ assert.equal(report.base,base,'Gate base mismatch');
+ assert.equal(report.headTree,tree,'Gate source tree mismatch');
+ assert.equal(report.verifiedTree,tree,'Gate tested tree mismatch');
+ assert.ok(sha(report.verifiedCheckout),'Invalid tested checkout');
+ assert.equal(report.mergeChecksPassed,true);
+ assert.equal(report.releaseAuthorized,false);
+ assert.equal(report.deployAuthorized,false);
+ assert.deepEqual(report.blockers,[]);
+ assert.deepEqual(report.pendingBlockers,[]);
+ assert.ok(Array.isArray(report.required)&&Array.isArray(report.evidence)&&report.required.length>0);
+ assert.equal(new Set(report.required).size,report.required.length,'Duplicate required workflow');
+ assert.deepEqual(report.evidence.map(x=>x.path).sort(),[...report.required].sort(),'Incomplete gate evidence');
+ assert.ok(report.required.includes('.github/workflows/verify.yml'),'Gate self evidence missing');
+ for(const entry of report.evidence){
+  const current=selectMergedRun({runs,pr,path:entry.path});
+  assert.equal(entry.id,current.id,'Gate run mismatch');
+  assert.equal(entry.attempt,current.run_attempt,'Gate attempt mismatch');
+  if(entry.path==='.github/workflows/verify.yml'){
+   assert.equal(entry.id,gate.id);assert.equal(entry.attempt,gate.run_attempt);
+  }else{assert.equal(entry.status,'completed');assert.equal(entry.conclusion,'success');}
+ }
+ return new Set(report.required);
+}
+function verifiedArtifact(root,run,name){
+ const pages=gh([root+'/actions/runs/'+run.id+'/artifacts?per_page=100','--paginate','--slurp']);
+ assert.ok(Array.isArray(pages)&&pages.every(p=>Array.isArray(p.artifacts)));
+ const matches=pages.flatMap(p=>p.artifacts).filter(a=>a.name===name&&!a.expired);
+ assert.equal(matches.length,1,'Require unique unexpired '+name);
+ const a=matches[0];assert.ok(Number.isSafeInteger(a.id)&&a.id>0);
+ assert.match(a.digest??'',/^sha256:[a-f0-9]{64}$/,'Missing GitHub artifact digest');
+ return a;
+}
+function downloadArtifact(root,id){
+ return execFileSync('gh',['api',root+'/actions/artifacts/'+id+'/zip'],{timeout:60000,maxBuffer:32*1024*1024});
+}
 function prEvidence(site='academy'){
  assert.ok(Object.hasOwn(siteIds,site));
  checkMain();
@@ -108,27 +163,27 @@ function prEvidence(site='academy'){
  const candidates=prs.filter(p=>p.merged_at&&p.merge_commit_sha===e.GITHUB_SHA&&p.base.ref==='main'&&p.head.repo?.full_name===e.GITHUB_REPOSITORY);
  assert.equal(candidates.length,1,'Require a unique merged internal PR for this main revision');
  const pr=candidates[0],head=pr.head.sha;assert.ok(sha(head));
- assert.equal(gh([root+'/git/commits/'+head]).tree.sha,git(['rev-parse','HEAD^{tree}']),'Merged tree differs from CI source');
+ assert.equal(pr.base.repo.id,1475540162);assert.equal(pr.head.repo.id,1475540162);
+ const tree=git(['rev-parse','HEAD^{tree}']),base=git(['rev-parse','HEAD^1']);
+ assert.equal(git(['rev-parse','HEAD^2']),head,'Expected exact merge parent');
+ assert.equal(gh([root+'/git/commits/'+head]).tree.sha,tree,'Merged tree differs from CI source');
  const pages=gh([root+'/actions/runs?event=pull_request&head_sha='+head+'&per_page=100','--paginate','--slurp']);
  assert.ok(Array.isArray(pages)&&pages.every(p=>Array.isArray(p.workflow_runs)));
- const runs=pages.flatMap(p=>p.workflow_runs).filter(r=>r.event==='pull_request'&&r.head_sha===head&&r.head_repository?.full_name===e.GITHUB_REPOSITORY&&r.pull_requests?.some(p=>p.number===pr.number&&p.base.ref==='main'));
- const latest=path=>{
-  const r=runs.filter(r=>r.path===path).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)||b.id-a.id||b.run_attempt-a.run_attempt)[0];
-  assert.ok(r&&r.status==='completed'&&r.conclusion==='success','Missing successful latest '+path);
-  return r;
- };
- const gate=latest('.github/workflows/verify.yml');
+ const runs=pages.flatMap(p=>p.workflow_runs);
+ const gate=selectMergedRun({runs,pr,path:'.github/workflows/verify.yml'});
  const jobs=gh([root+'/actions/runs/'+gate.id+'/attempts/'+gate.run_attempt+'/jobs?per_page=100']);
- assert.ok(jobs.jobs?.some(j=>j.name==='EDX applicable CI merge gate'&&j.conclusion==='success'),'Merge gate evidence missing');
- const producer=latest(site==='academy'?'.github/workflows/academy-unified-public.yml':'.github/workflows/admissions-hosting-release.yml');
- const list=gh([root+'/actions/runs/'+producer.id+'/artifacts?per_page=100']);
+ assert.ok(jobs.jobs?.some(j=>j.name==='EDX applicable CI merge gate'&&j.conclusion==='success'&&j.status==='completed'),'Merge gate evidence missing');
+ const gateArtifact=verifiedArtifact(root,gate,'ci-merge-gate-'+gate.run_attempt);
+ const [report]=readVerifiedJsonArchive({archive:downloadArtifact(root,gateArtifact.id),artifactDigest:gateArtifact.digest,names:['ci-merge-gate.json']});
+ const required=validateMergedGate({report,pr,tree,base,gate,runs});
+ const producerPath=site==='academy'?'.github/workflows/academy-unified-public.yml':'.github/workflows/admissions-hosting-release.yml';
+ assert.ok(required.has(producerPath),'Candidate producer not accepted by merge gate');
+ const producer=selectMergedRun({runs,pr,path:producerPath});
  const name=site==='academy'?'academy-full-provider-stage-review':'ci-verified-admissions-hosting-'+producer.run_attempt;
- const artifacts=list.artifacts?.filter(a=>a.name===name&&!a.expired)??[];
- assert.equal(artifacts.length,1,'Require unique unexpired Hosting candidate artifact');
- assert.match(artifacts[0].digest??'',/^sha256:[a-f0-9]{64}$/,'Missing GitHub artifact digest');
+ const artifact=verifiedArtifact(root,producer,name);
  // Reject rerun ambiguity for this legacy fixed-name artifact.
  if(site==='academy')assert.equal(producer.run_attempt,1,'Provider-stage artifact needs attempt-specific provenance; rerun release candidate');
- return {head,runId:producer.id,artifactId:artifacts[0].id,artifactDigest:artifacts[0].digest};
+ return {head,runId:producer.id,artifactId:artifact.id,artifactDigest:artifact.digest};
 }
 function prepare(dir,sourceHead){
  const manifest=json(join(dir,'manifest.json')),config=json(join(dir,'firebase.provider-stage.review.json')),root=join(dir,'site');
@@ -319,6 +374,10 @@ export function validateManualPin(expected,eventSha){
   assert.equal(expected,eventSha,'Manual source mismatch');
  }
 }
+// Only exact release-infrastructure changes trigger this read-only audit.
+export function reconciliationChanged(paths){
+ return paths.some(p=>['scripts/edx-hosting-reconciliation.mjs','scripts/edx-hosting-deploy.mjs','.github/workflows/deploy.yml'].includes(p));
+}
 async function main(){
  const [mode,site,dir]=process.argv.slice(2);
  if(mode==='plan'){
@@ -332,11 +391,11 @@ async function main(){
    out('mode',e.REQUEST_MODE);out('scope',e.REQUEST_SITE);return;
   }
   if(e.EDX_AUTO_DEPLOY_ENABLED!=='true'){
-   // Only the approved adoption of this read-only reconciliation utility
-   // automatically runs the audit while production remains disabled.
+   // Approved release-infrastructure corrections retrigger the read-only
+   // audit while production remains explicitly disabled.
    if(e.EDX_AUTO_DEPLOY_ENABLED==='false'&&e.GITHUB_EVENT_NAME==='push'&&sha(e.EVENT_BEFORE)&&e.EVENT_BEFORE!==e.GITHUB_SHA){
     const changed=git(['diff','--name-only','--no-renames',e.EVENT_BEFORE,e.GITHUB_SHA]).split('\n');
-    if(changed.includes('scripts/edx-hosting-reconciliation.mjs')){out('scope','both');out('mode','reconcile');return;}
+    if(reconciliationChanged(changed)){out('scope','both');out('mode','reconcile');return;}
    }
    out('scope','none');out('mode','disabled');return;
   }
