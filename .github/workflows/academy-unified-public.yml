@@ -395,3 +395,29 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+      - name: Build native analytics from the verified full-learning artifact (review only)
+        run: |
+          node --test tests/native-analytics-release.test.mjs
+          node scripts/prepare-native-analytics-release.mjs academy release-evidence/academy-full-learning-public/site release-evidence/academy-full-learning-public/manifest.json release-evidence/academy-full-learning-public/firebase.unified-public.json release-evidence/native-analytics-academy
+          node scripts/verify-native-analytics-hosting.mjs prepare academy release-evidence/native-analytics-academy
+      - name: Verify native analytics CSP and isolated browser bootstrap (no Google traffic)
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-native-analytics-academy --config release-evidence/native-analytics-academy/firebase.analytics-emulator.json "node scripts/verify-native-analytics-hosting.mjs verify academy release-evidence/native-analytics-academy"
+      - name: Upload native analytics review evidence (not deployment approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-analytics-academy-review-${{ github.run_attempt }}
+          path: |
+            release-evidence/native-analytics-academy/manifest.json
+            release-evidence/native-analytics-academy/hosting-proposal.json
+            release-evidence/native-analytics-academy/search-report.json
+            release-evidence/native-analytics-academy/analytics-review.json
+            release-evidence/native-analytics-academy/offline-browser-acceptance.json
+          if-no-files-found: error
+          retention-days: 7

@@ -209,3 +209,36 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+      - name: Build native analytics for both verified Admissions release variants (review only)
+        run: |
+          node --test tests/native-analytics-release.test.mjs
+          node scripts/prepare-native-analytics-release.mjs admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/native-analytics-admissions
+          node scripts/prepare-native-analytics-release.mjs admissions release-evidence/admissions-crm-production/site release-evidence/admissions-crm-production/hosting-manifest.json release-evidence/admissions-crm-production/firebase-config-proposal.json release-evidence/native-analytics-admissions-crm
+      - name: Verify native analytics CSP and isolated browser bootstrap (no Google traffic)
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          for candidate in native-analytics-admissions native-analytics-admissions-crm; do
+            node scripts/verify-native-analytics-hosting.mjs prepare admissions "release-evidence/$candidate"
+            npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-native-analytics-admissions --config "release-evidence/$candidate/firebase.analytics-emulator.json" "node scripts/verify-native-analytics-hosting.mjs verify admissions release-evidence/$candidate"
+          done
+      - name: Upload native analytics review evidence (not deployment approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-analytics-admissions-review-${{ github.run_attempt }}
+          path: |
+            release-evidence/native-analytics-admissions/manifest.json
+            release-evidence/native-analytics-admissions/hosting-proposal.json
+            release-evidence/native-analytics-admissions/search-report.json
+            release-evidence/native-analytics-admissions/analytics-review.json
+            release-evidence/native-analytics-admissions/offline-browser-acceptance.json
+            release-evidence/native-analytics-admissions-crm/manifest.json
+            release-evidence/native-analytics-admissions-crm/hosting-proposal.json
+            release-evidence/native-analytics-admissions-crm/search-report.json
+            release-evidence/native-analytics-admissions-crm/analytics-review.json
+            release-evidence/native-analytics-admissions-crm/offline-browser-acceptance.json
+          if-no-files-found: error
+          retention-days: 7
