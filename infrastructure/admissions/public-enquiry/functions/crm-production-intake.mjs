@@ -91,7 +91,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   const preference=Object.hasOwn(b.preferences,key);
   let programmeId,selection=null;
   if(preference){
-   need(channel==='physical'&&raw.version===5&&b.campusWebApproved);
+   need(channel==='physical'&&(raw.version===5?b.campusWebApproved:raw.version===4&&b.contactAccessApproved&&raw.programmeId===null));
    if(Object.hasOwn(raw,'crmPreferenceResolution')){
     const v=raw.crmPreferenceResolution;
     need(exact(v,['requestId','selectedProgramme','actorPersonId','recordedAt'])&&uuid(v.requestId)&&uuid(v.actorPersonId)&&b.preferences[key].includes(v.selectedProgramme)&&Object.hasOwn(raw,'crmDelivery'));
@@ -116,7 +116,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   }
   if(programmeId!==null)need(uuid(programmeId));
   if(channel==='physical'&&raw?.version===5)need(b.campusWebApproved);
-  const source=channel==='physical'&&raw?.version===5?validatePersistedCampusSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()}):channel==='physical'?validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId}):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
+  const source=channel==='physical'&&raw?.version===5?validatePersistedCampusSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()}):channel==='physical'?validatePhysicalSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now(),scope:b.scope,programmeId:preference?null:programmeId,allowPendingPreference:preference}):validatePersistedCrmSource({id:input.sourceRequestId,record:raw,rateSecret,asOf:now()});
   if(programmeId!==null){
    const programme=await read('programmes/'+programmeId);
    need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
@@ -192,7 +192,21 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
  }
  const validateInput=input=>need(exact(input,inputKeys)&&uuid(input.sourceRequestId)&&rev(input.expectedBindingRevision));
  const inboxOrigin=channel==='physical'?'https://admissions.tinystepslearning.com':'https://academy.tinystepslearning.com',inboxVersion=channel==='physical'?5:3;
- const validateWeb=(id,raw,asOf)=>(channel==='physical'?validatePersistedCampusSource:validatePersistedCrmSource)({id,record:raw,rateSecret,asOf});
+ const manualPendingEnabled=b=>channel==='physical'&&b.contactAccessApproved&&Object.keys(b.preferences).length>0;
+ const inboxEnabled=b=>channel==='online'||b.campusWebApproved||manualPendingEnabled(b);
+ const inboxVersions=b=>channel==='online'?[3]:[...(b.campusWebApproved?[5]:[]),...(manualPendingEnabled(b)?[4]:[])];
+ const inboxQuery=b=>{
+  const versions=inboxVersions(b);need(versions.length>0);
+  return db.collection(sourceCollection).where('origin','==',inboxOrigin).where('version',versions.length===1?'==':'in',versions.length===1?versions[0]:versions).where('state','==','new');
+ };
+ const validateIncoming=(id,raw,asOf,b)=>{
+  if(channel==='physical'&&raw?.version===4){
+   need(manualPendingEnabled(b)&&Object.hasOwn(b.preferences,raw.programme)&&raw.programmeId===null);
+   return validatePhysicalSource({id,record:raw,rateSecret,asOf,scope:b.scope,programmeId:null,allowPendingPreference:true});
+  }
+  need(channel==='online'||b.campusWebApproved);
+  return (channel==='physical'?validatePersistedCampusSource:validatePersistedCrmSource)({id,record:raw,rateSecret,asOf});
+ };
  const programmeFilter=(input,b)=>{const p=Object.hasOwn(input,'programme')?input.programme:'all';need(p==='all'||(typeof p==='string'&&(Object.hasOwn(b.programmes,p)||Object.hasOwn(b.preferences,p))));return p;};
  async function availablePreferenceOptions(tx,b,key){
   const options=[];
@@ -209,7 +223,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return run(async tx=>{
     const b=await currentBinding(tx,token,null);
-    if(channel==='physical')return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:[...Object.keys(b.programmes),...Object.keys(b.preferences)].filter(x=>physicalProgrammes.includes(x)),...(Object.keys(b.preferences).length?{manualProgrammes:Object.keys(b.programmes).filter(x=>physicalProgrammes.includes(x))}:{}),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source','summarize-physical-leads',...(b.campusWebApproved?['list-physical-inbox','deliver-physical-source']:[]),...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
+    if(channel==='physical')return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:[...Object.keys(b.programmes),...Object.keys(b.preferences)].filter(x=>physicalProgrammes.includes(x)),...(Object.keys(b.preferences).length?{manualProgrammes:[...Object.keys(b.programmes),...(manualPendingEnabled(b)?Object.keys(b.preferences):[])].filter(x=>physicalProgrammes.includes(x))}:{}),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source','summarize-physical-leads',...(inboxEnabled(b)?['list-physical-inbox','deliver-physical-source']:[]),...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
     return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups','summarize-online-leads',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
@@ -288,17 +302,17 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(queryKeys(input,['expectedBindingRevision','limit','after'])&&rev(input.expectedBindingRevision)&&Number.isSafeInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
    return run(async tx=>{
     const b=await currentBinding(tx,token,input.expectedBindingRevision),asOf=now();
-    need(channel==='online'||b.campusWebApproved);const p=programmeFilter(input,b);
-    let query=db.collection(sourceCollection).where('origin','==',inboxOrigin).where('version','==',inboxVersion).where('state','==','new');
+    need(inboxEnabled(b));const p=programmeFilter(input,b);
+    let query=inboxQuery(b);
     if(p!=='all')query=query.where('programme','==',p);
     query=query.orderBy('receivedAt','desc').orderBy('__name__','desc');
-    const eligible=raw=>fitProgramme(raw,p,'programme')&&raw?.origin===inboxOrigin&&raw.version===inboxVersion&&raw.state==='new'&&raw.channel===channel&&Number.isFinite(expiryMillis(raw.receivedAt));
+    const eligible=raw=>fitProgramme(raw,p,'programme')&&raw?.origin===inboxOrigin&&inboxVersions(b).includes(raw.version)&&raw.state==='new'&&raw.channel===channel&&Number.isFinite(expiryMillis(raw.receivedAt));
     if(input.after!==null){const snap=await tx.get(db.doc(sourceCollection+'/'+input.after));need(eligible(snap.data()));query=query.startAfter(snap);}
     const page=await tx.get(query.limit(input.limit+1));need(Array.isArray(page.docs)&&page.docs.length<=input.limit+1);
     const window=page.docs.slice(0,input.limit),records=[];let excluded=0;
     for(const doc of window){
      const raw=doc.data();let source;
-     try{source=validateWeb(doc.id,raw,asOf);}catch{excluded++;continue;}
+     try{source=validateIncoming(doc.id,raw,asOf,b);}catch{excluded++;continue;}
      if(Object.hasOwn(raw,'crmDelivery')||Object.hasOwn(raw,'crmPreferenceResolution')){excluded++;continue;}
      const preference=Object.hasOwn(b.preferences,source.programme);
      let options=[];
@@ -335,15 +349,15 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      if(workflow.bucket==='follow-up'){const due=Date.parse(workflow.nextFollowUpAt);metrics[due<asOf?'overdue':due<end?'today':'upcoming']++;}
     }
     let incoming=null;
-    if(channel==='online'||b.campusWebApproved){
-     let inbox=db.collection(sourceCollection).where('origin','==',inboxOrigin).where('version','==',inboxVersion).where('state','==','new');
+    if(inboxEnabled(b)){
+     let inbox=inboxQuery(b);
      if(p!=='all')inbox=inbox.where('programme','==',p);
      const sourcePage=await tx.get(inbox.orderBy('receivedAt','desc').orderBy('__name__','desc').limit(limit+1));
      need(Array.isArray(sourcePage.docs)&&sourcePage.docs.length<=limit+1);
      let eligible=0,skipped=0;
      for(const doc of sourcePage.docs.slice(0,limit)){
       const raw=doc.data();let source;
-      try{source=validateWeb(doc.id,raw,asOf);}catch{skipped++;continue;}
+      try{source=validateIncoming(doc.id,raw,asOf,b);}catch{skipped++;continue;}
       if(Object.hasOwn(raw,'crmDelivery')||Object.hasOwn(raw,'crmPreferenceResolution')||!fitProgramme(raw,p,'programme')){skipped++;continue;}
       if(Object.hasOwn(b.preferences,source.programme)){eligible++;continue;}
       if(!Object.hasOwn(b.programmes,source.programme)){skipped++;continue;}
@@ -485,19 +499,25 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    const {expectedBindingRevision,...capture}=input,leadId=newId(),inquiryId=newId(),receipt=newId();
    need([leadId,inquiryId,receipt].every(uuid)&&new Set([leadId,inquiryId,receipt,input.requestId]).size===4);
    return run(async tx=>{
-    const b=await currentBinding(tx,token,expectedBindingRevision);need(b.contactAccessApproved&&Object.hasOwn(b.programmes,capture.programme));
-    const programmeId=b.programmes[capture.programme];need(uuid(programmeId));
-    const programme=await readFrom(tx)('programmes/'+programmeId);need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
-    const n=physicalNormalized(capture,{scope:b.scope,actorPersonId:b.principal.personId,programmeId}),asOf=now();
+    const b=await currentBinding(tx,token,expectedBindingRevision);
+    const preference=manualPendingEnabled(b)&&Object.hasOwn(b.preferences,capture.programme);
+    need(b.contactAccessApproved&&(preference||Object.hasOwn(b.programmes,capture.programme)));
+    const programmeId=preference?null:b.programmes[capture.programme];
+    if(!preference){
+     need(uuid(programmeId));const programme=await readFrom(tx)('programmes/'+programmeId);need(programme?.programmeId===programmeId&&programme.ownerTenantId===b.scope.tenantId&&programme.status==='active');
+    }
+    const n=physicalNormalized(capture,{scope:b.scope,actorPersonId:b.principal.personId,programmeId,allowPendingPreference:preference}),asOf=now();
     const raw=newPhysicalSource(n,{rateSecret,receipt,now:asOf,retentionDays:physicalRetentionDays});
     const sourceRef=db.doc(sourceCollection+'/'+n.requestId),old=await readFrom(tx)(sourceCollection+'/'+n.requestId);
     if(old!==undefined){
      // Same request is reserved across both channels; conflicting content or scope is denied.
      need(old.fingerprint===raw.fingerprint);
-     const result=await resolve(tx,token,{sourceRequestId:n.requestId,expectedBindingRevision},b);need(result.existing);
-     return {...result.existing,replayed:true};
+     const result=await resolve(tx,token,{sourceRequestId:n.requestId,expectedBindingRevision},b);
+     if(preference&&!result.existing)return {sourceRequestId:n.requestId,sourceReceipt:result.source.receipt,deliveryState:'pending',replayed:true};
+     need(result.existing);return {...result.existing,replayed:true};
     }
-    const source=validatePhysicalSource({id:n.requestId,record:raw,rateSecret,asOf,scope:b.scope,programmeId});
+    const source=validatePhysicalSource({id:n.requestId,record:raw,rateSecret,asOf,scope:b.scope,programmeId,allowPendingPreference:preference});
+    if(preference){tx.create(sourceRef,raw);return {sourceRequestId:n.requestId,sourceReceipt:source.receipt,deliveryState:'pending',replayed:false};}
     const link={sourceRequestId:source.requestId,sourceReceipt:source.receipt,sourceExpiresAt:source.expiresAt},partition={...b.scope,...link,programmeId,interestTrack:source.programme};
     const receivedAt=new Date(source.receivedAt),expiresAt=new Date(source.expiresAt);
     const lead={...partition,leadId,status:'received',revision:1,firstInquiryAt:receivedAt,lastInquiryAt:receivedAt,inquiryCount:1,expiresAt};
@@ -531,7 +551,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    need(uuid(leadId)&&uuid(inquiryId)&&leadId!==inquiryId);
    return run(async tx=>{
     const {b,sourceRef,source,programmeId,existing,raw,selection,preference}=await resolve(tx,token,input);
-    need(channel==='online'||(b.campusWebApproved&&raw.version===5));
+    need(channel==='online'||(b.campusWebApproved&&raw.version===5)||(preference&&raw.version===4&&manualPendingEnabled(b)));
     if(existing)return {...existing,replayed:true};
     rejectCommand(!preference||selection!==null);
     if(preference)need(uuid(programmeId)&&![leadId,inquiryId,source.requestId,source.receipt].includes(selection.requestId)&&expiryMillis(selection.recordedAt)>=Date.parse(source.receivedAt)&&expiryMillis(selection.recordedAt)<Date.parse(source.expiresAt));
@@ -541,7 +561,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const receivedAt=new Date(source.receivedAt),expiresAt=new Date(source.expiresAt);
     // Never copy names/mobile, infer family identity, grant marketing, or create an admission.
     const lead={...partition,leadId,status:'received',revision:1,firstInquiryAt:receivedAt,lastInquiryAt:receivedAt,inquiryCount:1,expiresAt};
-    const inquiry={...partition,inquiryId,leadId,source:'website',campaignId:null,receivedAt,expiresAt};
+    const inquiry={...partition,inquiryId,leadId,source:raw.version===4?source.captureMethod:'website',campaignId:null,receivedAt,expiresAt};
     const marker={version:1,...partition,leadId,inquiryId};
     // Firestore transaction: both creates and source reservation commit together.
     // A competing delivery retries on the source document and returns the existing result.
