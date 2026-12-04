@@ -48,7 +48,9 @@ for(const v of variants.slice(1)){
 }
 for(const v of [review,real,combined])for(const p of pub.paths)if(!allowedAdmin.has(p))assert.equal(v.hashes.get(p),pub.hashes.get(p),v.label+' changed public file '+p);
 const jointChanges=combined.paths.filter(p=>combined.hashes.get(p)!==real.hashes.get(p));
-assert.deepEqual(jointChanges,['surya/crm/crm.css','surya/crm/crm.js','surya/crm/index.html','surya/index.html']);
+// Shared video styles already exist in the CRM-only shell; preserve their bytes.
+assert.deepEqual(jointChanges,['surya/crm/crm.js','surya/crm/index.html','surya/index.html']);
+assert.equal(combined.hashes.get('surya/crm/crm.css'),real.hashes.get('surya/crm/crm.css'));
 const rewrite=(source,functionId)=>({source,function:{functionId,region:'asia-south1'}});
 const baseRoutes=[rewrite('/surya/api/session','admissionsOwnerSession')],intake=rewrite('/api/public-enquiry','admissionsPublicEnquiry');
 const legacyVideo=[rewrite('/surya/api/videos','admissionsVideoAdmin'),rewrite('/videos/sri-raama','admissionsPublicVideos'),rewrite('/videos/sri-raama/**','admissionsPublicVideos')];
