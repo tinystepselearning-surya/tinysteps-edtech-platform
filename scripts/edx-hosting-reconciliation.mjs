@@ -101,3 +101,77 @@ export function readReconciliationCandidate({site,archive,artifactDigest}){
  const [manifest,config]=readVerifiedJsonArchive({archive,artifactDigest,names:['manifest.json',configName]});
  return {manifest,config};
 }
+
+// Source synchronization evidence only. No backend requests or credentials on
+// public GETs; raw response bodies, secret values and key filenames stay private.
+const origins={academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'};
+const adminStatic=['surya/index.html','surya/portal.css','surya/portal.js','surya/crm/index.html','surya/crm/crm.css','surya/crm/crm.js'];
+const initStatic=['__/firebase/init.js','__/firebase/init.json'];
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const fingerprint=v=>digest(JSON.stringify(canonical(v)));
+export function servingEvidence(live,candidate){
+ const fields=['rewrites','redirects','headers','cleanUrls','trailingSlash','i18n','appAssociation'];
+ const representations=fields.map(field=>{
+  const empty=['rewrites','redirects','headers'].includes(field)?[]:null;
+  const a=live[field]??empty,b=candidate[field]??empty;
+  const liveFingerprint=fingerprint(a),candidateFingerprint=fingerprint(b);
+  return {field,liveFingerprint,candidateFingerprint,exactRepresentationMatch:liveFingerprint===candidateFingerprint};
+ });
+ const rewriteTypes=(config)=>(config.rewrites??[]).map(r=>{
+  const [kind,pattern]=selector(r);
+  const target=r.function?'function':r.run?'cloud-run':r.dynamicLinks?'dynamic-links':r.path||r.destination?'static':'other';
+  return {kind,pattern,target};
+ });
+ return {representations,liveRewriteOrder:rewriteTypes(live),candidateRewriteOrder:rewriteTypes(candidate),
+  extraLiveFields:Object.keys(live).filter(k=>!fields.includes(k)).sort(),
+  semanticEquivalenceEstablished:false};
+}
+function publicPath(path){return path.endsWith('/index.html')?'/'+path.slice(0,-10):'/'+path;}
+async function fetchStatic(site,path,fetcher){
+ const allowed=[...initStatic,...(site==='admissions'?adminStatic:[])];
+ assert.ok(allowed.includes(path)||keyPath(path),'Not an allowed static probe');
+ const url=origins[site]+publicPath(path);
+ try{
+  const response=await fetcher(url,{method:'GET',redirect:'manual',credentials:'omit',cache:'no-store',headers:{'Cache-Control':'no-cache','Accept-Encoding':'identity'},signal:AbortSignal.timeout(15000)});
+  if(response.status!==200)return {status:'http-error',httpStatus:response.status};
+  const contentType=(response.headers.get('content-type')??'').split(';')[0].trim().toLowerCase();
+  const typeOk=path.endsWith('.js')?/^(application|text)\/(javascript|ecmascript|x-javascript)$/.test(contentType):path.endsWith('.json')?contentType==='application/json':path.endsWith('.css')?contentType==='text/css':path.endsWith('.html')?contentType==='text/html':contentType==='text/plain';
+  if(!typeOk)return {status:'unexpected-content-type'};
+  const reader=response.body?.getReader();
+  if(!reader)return {status:'missing-body'};
+  const chunks=[];let total=0;
+  try{
+   while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>2*1024*1024){await reader.cancel();return {status:'body-limit'};}chunks.push(Buffer.from(value));}
+  }finally{reader.releaseLock();}
+  if(!total)return {status:'empty-body'};
+  return {status:'ok',bytes:Buffer.concat(chunks)};
+ }catch{return {status:'unavailable'};}
+}
+export async function readProtectedStaticEvidence({site,liveFiles,manifest,indexNowKey,fetcher=fetch}){
+ assert.ok(Object.hasOwn(sites,site));
+ const inventory=paths(liveFiles),candidate=new Map(manifest.files.map(f=>[f.path,f.sha256]));
+ const selected=[...initStatic,...(site==='admissions'?adminStatic:[])];
+ const files=await Promise.all(selected.map(async path=>{
+  if(!inventory.has(path))return {path,status:'not-in-live-inventory'};
+  const r=await fetchStatic(site,path,fetcher);
+  if(r.status!=='ok')return {path,status:r.status,...(r.httpStatus?{httpStatus:r.httpStatus}:{})};
+  const hash=digest(r.bytes);
+  let projectIdMatches;
+  if(path==='__/firebase/init.json'){try{projectIdMatches=JSON.parse(r.bytes.toString('utf8')).projectId===sites[site];}catch{projectIdMatches=false;}}
+  return {path,status:'ok',bytes:r.bytes.length,sha256:hash,
+   candidateMatch:candidate.has(path)?candidate.get(path)===hash:null,
+   ...(projectIdMatches!==undefined?{projectIdMatches}:{})};
+ }));
+ const keys=[...inventory].filter(keyPath),configured=/^[a-f0-9]{64}$/.test(indexNowKey??'');
+ let keyContentMatches=null;
+ const configuredMatchesInventory=configured&&keys.length===1&&keys[0]===indexNowKey+'.txt';
+ // Never return the URL, key, raw body or key digest. Probe only an already
+ // inventoried key matching the existing configured secret.
+ if(configuredMatchesInventory){
+  const r=await fetchStatic(site,keys[0],fetcher);
+  keyContentMatches=r.status==='ok'&&r.bytes.equals(Buffer.from(indexNowKey));
+ }
+ return {files,indexNow:{liveKeyCount:keys.length,configured,configuredMatchesInventory,keyContentMatches},
+  sourceReconciled:false,deployAuthorized:false,
+  limitations:['Public raw response SHA-256 only, not Firebase compressed storage hash','Static GETs cannot establish authenticated backend behavior','Firebase init metadata does not prove how the deployment generated the files','No automatic asset deletion or replacement']};
+}

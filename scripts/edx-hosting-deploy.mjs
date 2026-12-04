@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {validateArtifact,verifyManifestFiles} from './search-release.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
-import {buildHostingReconciliation,readReconciliationCandidate,readVerifiedJsonArchive} from './edx-hosting-reconciliation.mjs';
+import {buildHostingReconciliation,readReconciliationCandidate,readVerifiedJsonArchive,servingEvidence,readProtectedStaticEvidence} from './edx-hosting-reconciliation.mjs';
 
 const siteIds={academy:'tiny-steps-academy-7a886',admissions:'tiny-steps-admissions'};
 const domains={academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'};
@@ -285,6 +285,8 @@ async function cloud(mode,site,dir){
   const archive=execFileSync('gh',['api','repos/'+process.env.GITHUB_REPOSITORY+'/actions/artifacts/'+evidence.artifactId+'/zip'],{timeout:60000,maxBuffer:32*1024*1024});
   const {manifest,config}=readReconciliationCandidate({site,archive,artifactDigest:evidence.artifactDigest});
   const report=buildHostingReconciliation({site,head:evidence.head,version:old,liveFiles:oldFiles,liveConfig:oldVersion.config,manifest,config});
+  report.orderedServingEvidence=servingEvidence(oldVersion.config,config.hosting);
+  report.protectedStaticEvidence=await readProtectedStaticEvidence({site,liveFiles:oldFiles,manifest,indexNowKey:process.env.EDX_INDEXNOW_KEY});
   const latest=await api(prefix+'/channels/live');
   assert.equal(latest.release?.name,live.release?.name,'Live baseline changed during reconciliation');
   assert.equal(versionName(latest,id),old,'Live version changed during reconciliation');

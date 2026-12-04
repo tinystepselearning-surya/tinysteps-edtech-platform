@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {buildHostingReconciliation,readReconciliationCandidate} from '../scripts/edx-hosting-reconciliation.mjs';
+import {buildHostingReconciliation,readReconciliationCandidate,servingEvidence,readProtectedStaticEvidence} from '../scripts/edx-hosting-reconciliation.mjs';
 const head='a'.repeat(40),hash='b'.repeat(64),key='c'.repeat(64)+'.txt',site='tiny-steps-admissions';
 const liveRule={glob:'/surya/api/videos',function:'admissionsVideoAdmin',functionRegion:'asia-south1'};
 const oldRule={glob:'/surya/api/session',function:'admissionsOwnerSession',functionRegion:'asia-south1'};
@@ -46,4 +46,39 @@ test('exact archive digest and two unique metadata files are required',()=>{
  assert.throws(()=>readReconciliationCandidate({site:'admissions',archive,artifactDigest:'sha256:'+hash}),/digest mismatch/);
  const bad=create([entries[0],entries[0],entries[1]]);
  assert.throws(()=>readReconciliationCandidate({site:'admissions',archive:bad,artifactDigest:'sha256:'+createHash('sha256').update(bad).digest('hex')}));
+});
+
+test('ordered config evidence flags order and non-function rewrites without raw header disclosure',()=>{
+ const a={rewrites:[{glob:'/surya/api/session',run:{serviceId:'internal',region:'asia-south1'}},liveRule],headers:[{glob:'/**',headers:{'X-Test':'private-value'}}]};
+ const b={...a,rewrites:[...a.rewrites].reverse()};
+ const r=servingEvidence(a,b);
+ assert.equal(r.representations.find(x=>x.field==='rewrites').exactRepresentationMatch,false);
+ assert.equal(r.liveRewriteOrder[0].target,'cloud-run');
+ assert.equal(r.semanticEquivalenceEstablished,false);
+ assert.doesNotMatch(JSON.stringify(r),/private-value/);
+});
+test('protected static GETs compare raw bytes and verify configured IndexNow without disclosure',async()=>{
+ const body='/* public fixture */',expected=createHash('sha256').update(body).digest('hex');
+ const calls=[],responses={
+  '/surya/portal.js':new Response(body,{headers:{'content-type':'application/javascript'}}),
+  '/__/firebase/init.json':new Response(JSON.stringify({projectId:site,apiKey:'not-exported'}),{headers:{'content-type':'application/json'}}),
+  ['/'+key]:new Response(key.slice(0,-4),{headers:{'content-type':'text/plain'}}),
+ };
+ const r=await readProtectedStaticEvidence({site:'admissions',liveFiles:['surya/portal.js','__/firebase/init.json',key],manifest:{files:[{path:'surya/portal.js',sha256:expected}]},indexNowKey:key.slice(0,-4),fetcher:async(url,opts)=>{
+  assert.equal(opts.method,'GET');assert.equal(opts.redirect,'manual');assert.equal(opts.credentials,'omit');
+  assert.equal(new URL(url).origin,'https://admissions.tinystepslearning.com');
+  assert.ok(!opts.headers.Authorization);const p=new URL(url).pathname;calls.push(p);return responses[p];
+ }});
+ assert.equal(calls.length,3);
+ assert.equal(r.files.find(f=>f.path==='surya/portal.js').candidateMatch,true);
+ assert.equal(r.files.find(f=>f.path==='__/firebase/init.json').projectIdMatches,true);
+ assert.equal(r.indexNow.configuredMatchesInventory,true);assert.equal(r.indexNow.keyContentMatches,true);
+ assert.doesNotMatch(JSON.stringify(r),/not-exported|public fixture|cccccccccccccccc/);
+ assert.equal(r.sourceReconciled,false);
+});
+test('failed, mismatched or redirected static probes never become positive evidence',async()=>{
+ const r=await readProtectedStaticEvidence({site:'academy',liveFiles:['__/firebase/init.json',key],manifest:{files:[]},indexNowKey:'d'.repeat(64),fetcher:async()=>new Response(null,{status:302,headers:{location:'https://other.example'}})});
+ assert.equal(r.files.find(f=>f.path==='__/firebase/init.json').status,'http-error');
+ assert.equal(r.indexNow.configuredMatchesInventory,false);assert.equal(r.indexNow.keyContentMatches,null);
+ assert.equal(r.deployAuthorized,false);
 });
