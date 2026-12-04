@@ -26,5 +26,28 @@
     "crmBindings": 0,
     "activation": false
   },
-  "note": "Candidate release gate. Prior owner-bootstrap exception applies only to nine original owner records. Do not reuse it for catalogue writes. No production authorization or central allocation implied. Exact live preconditions must be checked again inside the eventual transaction."
+  "note": "Candidate release gate. Prior owner-bootstrap exception applies only to nine original owner records. Do not reuse it for catalogue writes. No production authorization or central allocation implied. Exact live preconditions must be checked again inside the eventual transaction.",
+  "crmPublicationApproval": {
+    "productionWrite": false,
+    "storageApproved": false,
+    "privacyApproved": false,
+    "retentionVerified": false,
+    "contactAccessApproved": false,
+    "campusWebApproved": false,
+    "runtimeIamVerified": false,
+    "exactHeadAccepted": false,
+    "exclusiveWriter": false,
+    "approvedPlanSha256": null,
+    "ownerGrantRevision": null
+  },
+  "crmPublicationScope": {
+    "programmeStatusUpdates": 11,
+    "crmBindingCreates": 2,
+    "auditEventCreates": 1,
+    "coursePublication": false,
+    "deliveryOfferingCreation": false,
+    "qualification": false,
+    "admissionCases": false,
+    "publicIntakeActivation": false
+  }
 }
