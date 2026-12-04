@@ -76,7 +76,8 @@ form.addEventListener('submit',async e=>{
 }
 
 // Shared video workspace. Token remains only in the verified owner's document memory.
-export function mountVideos(){
+export function mountVideos({sessionRequest}={}){
+ const cookieMode=Symbol('cookie-video-session');
  const $=id=>document.getElementById(id);
  let videoToken=null,videoGeneration=0;
 const videoCategories=['Student testimonial','Alumni testimonial','Parent testimonial','Academic leadership','Classroom learning','Campus tour','Sports','Wellbeing','Cultural activities','Achievements','Institution overview'];
@@ -114,6 +115,10 @@ function fillMapping(row){for(const x of vboxes()){x.checked=row.placements.incl
 async function videoApi(data){
  if(!videoToken)throw Error('Sign in again');
  const generation=videoGeneration;
+ if(videoToken===cookieMode){
+  const result=await sessionRequest(data,()=>generation===videoGeneration&&videoToken===cookieMode);
+  if(generation!==videoGeneration||videoToken!==cookieMode)throw Error('Session ended');return result;
+ }
  const token=typeof videoToken==='function'?await videoToken():videoToken;
  if(generation!==videoGeneration)throw Error('Session ended');
  const res=await fetch('/surya/api/videos',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
@@ -140,7 +145,7 @@ $('video-load').onclick=async()=>{if(videoBusy)return;videoBusy=true;const gener
 $('video-reset').onclick=resetVideo;
 $('video-form').addEventListener('submit',async e=>{e.preventDefault();if(videoBusy)return;videoBusy=true;const generation=videoGeneration;try{const placementSettings=readMapping();if(mappingOnly){await videoApi({op:'remap',id:videoEditing,revision:videoRevision,placements:placementSettings.map(x=>x.placement),placementSettings});resetVideo();await refreshVideos();vstatus('Placement changes saved.');return;}const video=Object.fromEntries(videoFields.map(k=>[k,$('video-'+k).value]));video.durationSeconds=Number(video.durationSeconds);video.tags=$('video-tags').value.split(',').map(x=>x.trim()).filter(Boolean);video.placements=placementSettings.map(x=>x.placement);video.placementSettings=placementSettings;Object.assign(video,readSearchDetails());for(const k of videoChecks)video[k]=$('video-'+k).checked;await videoApi({op:'save',video,revision:videoRevision});resetVideo();await refreshVideos();vstatus('Draft saved in Firestore.');}catch(e){if(generation===videoGeneration)vstatus(e.message);}finally{videoBusy=false;}});
 
- return {enter(token){if((typeof token!=='string'&&typeof token!=='function')||!token)throw Error('Video session unavailable');videoToken=token;videoGeneration++;},leave(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';}};
+ return {enterCookie(){if(typeof sessionRequest!=='function')throw Error('Video session unavailable');videoToken=cookieMode;videoGeneration++;},enter(token){if((typeof token!=='string'&&typeof token!=='function')||!token)throw Error('Video session unavailable');videoToken=token;videoGeneration++;},leave(){videoToken=null;videoGeneration++;videoRows=[];videoPublish=false;resetVideo();$('video-editor').hidden=true;$('video-list').replaceChildren();$('video-form').reset();$('video-status').textContent='';}};
 }
 
 // First-party persistent owner authentication for the unified admin workspace.

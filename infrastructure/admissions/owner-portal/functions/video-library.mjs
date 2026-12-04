@@ -57,9 +57,11 @@ export function validateVideo(input,now=new Date()){
 export const privatePath=(tenant,id)=>'tenants/'+tenant+'/admissionsVideos/'+id;
 export const publicPath=id=>'admissionsPublishedVideos/'+id;
 export function publicProjection(r){return {...Object.fromEntries(['id','url','title','summary','category','tags','placements','publishedAt','durationSeconds','language','speakerLabel','transcript','updatedAt'].map(k=>[k,r[k]])),placementSettings:validatePlacementSettings(r.placements,r.placementSettings),metadataLanguage:r.metadataLanguage??'en',translations:validateTranslations(r.translations,r.metadataLanguage??'en'),chapters:validateChapters(r.chapters,r.durationSeconds)};}
-export function createVideoService({auth,db,publicationEnabled=false,now=()=>new Date()}){
+export function createVideoService({auth,db,publicationEnabled=false,now=()=>new Date(),credential='id-token'}){
+ if(!['id-token','session-cookie'].includes(credential))throw Error('Unsupported video credential');
+ const verify=credential==='session-cookie'?t=>auth.verifySessionCookie(t,true):t=>auth.verifyIdToken(t,true);
  // The authorization callback does not pass the transaction itself; bind it in the adapter without sharing mutable state.
- const transaction=(token,use)=>withVerifiedOwnerRead({token,verify:t=>auth.verifyIdToken(t,true),readTransaction:fn=>db.runTransaction(tx=>fn(Object.assign(path=>tx.get(db.doc(path)).then(s=>s.data()),{tx})))},(principal,read)=>use(principal,read,read.tx));
+ const transaction=(token,use)=>withVerifiedOwnerRead({token,verify,readTransaction:fn=>db.runTransaction(tx=>fn(Object.assign(path=>tx.get(db.doc(path)).then(s=>s.data()),{tx})))},(principal,read)=>use(principal,read,read.tx));
  return async(token,input)=>{
   if(!input||typeof input!=='object'||Array.isArray(input))fail('Invalid request');
   if(input.op==='list')return transaction(token,async(p,read,tx)=>{const snap=await tx.get(db.collection('tenants/'+p.tenantId+'/admissionsVideos').limit(501));if(snap.size>500)fail('Catalogue limit reached',409);return {rows:snap.docs.map(d=>d.data()).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),publicationEnabled};});

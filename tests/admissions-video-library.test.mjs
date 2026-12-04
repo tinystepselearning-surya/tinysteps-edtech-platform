@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildOwnerRecords} from '../infrastructure/admissions/production/owner-bootstrap-plan.mjs';
 import {project,origin} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
+import {createVideoCookieHandler,videoSessionRoutes} from '../infrastructure/admissions/owner-portal/functions/video-cookie-session.mjs';
 import {createVideoService,validateVideo,youtubeId,publicPath,privatePath,publicProjection,placementPath,placementCards,validatePlacementSettings,validateChapters,validateTranslations,timestampOffset,videoObject,libraryFilters,filterLibrary,libraryPageSize,renderWatch,renderVideoSitemap,renderLibrary,handleVideoAdmin,createPublicVideoHandler} from '../infrastructure/admissions/owner-portal/functions/video-library.mjs';
 const now=()=>new Date('2026-12-03T10:00:00Z');
 const input={url:'https://youtu.be/4UbnfQrZCCo',title:'Synthetic student experience',summary:'Synthetic summary for a test only.',category:'Student testimonial',tags:['JEE','Hyderabad'],placements:['homepage','jee'],publishedAt:'2026-01-01T09:30:00+05:30',durationSeconds:135,language:'en',speakerLabel:'',transcript:'Synthetic transcript',rightsConfirmed:true,metadataVerified:true,publicPlayableVerified:true,consentReference:'PRIVATE-REFERENCE'};
@@ -129,4 +130,31 @@ test('VL-04 metadata validation, safe defaults and no inaccurate clips',()=>{
  for(const translations of [[{language:'en',title:'Duplicate',summary:input.summary}],[{language:'xx',title:'Invalid',summary:input.summary}],[{language:'te',title:'Missing summary',summary:''}]])assert.throws(()=>validateTranslations(translations,'en'));
  const legacy=validateVideo(input,now());assert.equal(legacy.metadataLanguage,'en');assert.deepEqual(legacy.chapters,[]);assert.deepEqual(legacy.translations,[]);
  const row=publicProjection({...legacy,title:'A & B <review>',updatedAt:now().toISOString()});assert.match(renderVideoSitemap([row]),/A &amp; B &lt;review&gt;/);assert.doesNotMatch(renderWatch(row),/hasPart/);
+});
+
+
+test('held video cookie adapter: owner revalidation, cookie-bound CSRF, revision and draft gates',async()=>{
+ const f=fixture(),cookie='aaa.bbb.ccc',other='ddd.eee.fff',secret='fixture-only-secret-'.repeat(4);
+ let calls=0,revoked=false;
+ const auth={verifySessionCookie:async(t,check)=>{calls++;assert.equal(check,true);if(revoked||![cookie,other].includes(t))throw Error('Invalid session');return f.token;},verifyIdToken:async()=>{throw Error('Wrong credential mechanism');}};
+ const handler=createVideoCookieHandler({enabled:true,auth,db:f.db,csrfSecret:secret,now});
+ const req=(path,body,headers={},method='POST')=>({path,originalUrl:path,method,rawBody:Buffer.from(JSON.stringify(body)),get:k=>({origin,'content-type':'application/json',cookie:'__session='+cookie,...headers}[k.toLowerCase()])});
+ const run=async(handler,request)=>{const res=response();await handler(request,res);return res;};
+ const [session,operate]=videoSessionRoutes;
+ const off=await run(createVideoCookieHandler(),req(session,{}));assert.equal(off.statusCode,503);assert.equal(calls,0);
+ for(const bad of [req(session,{}, {origin:'https://evil.invalid'}),req(session,{}, {authorization:'Bearer aaa.bbb.ccc'}),req(session,{}, {cookie:''}),req(session,{}, {cookie:'__session='+cookie+'; __session='+cookie}),req(session,{}, {},'GET')]){assert.ok([401,403].includes((await run(handler,bad)).statusCode));}
+ assert.equal(calls,0);
+ const first=await run(handler,req(session,{}));assert.equal(first.statusCode,200);assert.match(first.body.csrf,/^[a-f0-9]{64}$/);assert.deepEqual(Object.keys(first.body),['csrf']);
+ const csrf=first.body.csrf,save={op:'save',video:input,revision:0},id=youtubeId(input.url);
+ assert.equal((await run(handler,req(operate,save))).statusCode,403);
+ assert.equal((await run(handler,req(operate,save,{'x-video-csrf':csrf,cookie:'__session='+other}))).statusCode,403);
+ assert.equal(f.docs.has(privatePath(f.tenant,id)),false);
+ const saved=await run(handler,req(operate,save,{'x-video-csrf':csrf}));assert.equal(saved.statusCode,200);assert.equal(saved.body.row.status,'draft');
+ assert.equal((await run(handler,req(operate,save,{'x-video-csrf':csrf}))).statusCode,409);
+ assert.equal((await run(handler,req(operate,{op:'publish',id,revision:1},{'x-video-csrf':csrf}))).statusCode,409);
+ assert.equal(f.docs.has(publicPath(id)),false);
+ revoked=true;assert.equal((await run(handler,req(session,{}))).statusCode,401);
+ assert.equal((await run(handler,req(operate,{op:'list'},{'x-video-csrf':csrf}))).statusCode,403);
+ revoked=false;f.token.email_verified=false;assert.equal((await run(handler,req(operate,{op:'list'},{'x-video-csrf':csrf}))).statusCode,403);
+ assert.equal(f.docs.get(privatePath(f.tenant,id)).revision,1);
 });
