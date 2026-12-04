@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {chromium} from 'playwright';
 import {startPreview} from './serve-admissions-multibrand.mjs';
+import {approvedPublicScholarship} from './sri-raama-homepage-public.mjs';
 import {campusSearchGroups,campusSearchSummary} from './admissions-campus-search-priorities.mjs';
 const root=resolve('release-evidence/admissions-hosting-release');
 const manifest=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8'));
@@ -35,7 +36,18 @@ try{
     const response=await page.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);
     await page.locator('h1').first().waitFor({state:'visible'});
     assert.equal(await page.locator('h1').count(),1,path+' heading');
-    assert.equal(await page.locator('#merit-scholarships,[href*="merit-scholarships"],[href="/__owner-review.css"]').count(),0,path+' private content leaked');
+    // The final homepage intentionally contains the already-approved announcement,
+    // unlike the private legacy preview. No registration or additional award terms.
+    assert.equal(await page.locator('[href="/__owner-review.css"]').count(),0,path+' private preview stylesheet leaked');
+    const merit=page.locator('#merit-scholarships');
+    if(path==='/sri-raama/'){
+     const bytes=readFileSync(join(root,'site/sri-raama/index.html'),'utf8');
+     assert.ok(bytes.includes(approvedPublicScholarship),'Approved scholarship copy changed');
+     assert.equal(await merit.count(),1);assert.equal(await merit.locator('.award-card').count(),3);
+     assert.deepEqual(await merit.locator('.award-card strong').allTextContents(),['100%','75%','50%']);
+     assert.match(await merit.textContent(),/Applications are not yet open/);
+     assert.equal(await merit.locator('form,input,textarea,button,a').count(),0);
+    }else{assert.equal(await merit.count(),0,path+' unapproved scholarship section');assert.equal(await page.locator('[href*="merit-scholarships"]').count(),0,path+' unapproved scholarship link');}
     const valuesExpected=/^\/sri-raama\/(?:programmes\/(?:[a-z0-9-]+\/)?|campuses\/(?:[a-z0-9-]+\/)?|apply\/|fees\/|special-programmes\/)?$/.test(path);
     if(valuesExpected){const values=page.locator('#whole-student-life');assert.equal(await values.count(),1,path);assert.equal(await values.locator('.sr-value-card').count(),6,path);}
     const campusGroup=campusSearchGroups.find(g=>g.path===path);

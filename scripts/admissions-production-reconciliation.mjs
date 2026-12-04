@@ -112,7 +112,7 @@ async function main(){
  assert.ok(token.length>20,'No Google access token');
  const get=async path=>{
   assert.ok(path.startsWith(prefix+'/'),'Unexpected API target');
-  const response=await fetch('https://firebasehosting.googleapis.com/v1beta1/'+path,{method:'GET',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000),redirect:'error'});
+  const response=await fetch('https://firebasehosting.googleapis.com/v1beta1/'+path,{method:'GET',headers:{Authorization:'Bearer '+token,'x-goog-user-project':site},signal:AbortSignal.timeout(30000),redirect:'error'});
   assert.ok(response.ok,'Read-only Firebase Hosting request failed: HTTP '+response.status);
   return response.json();
  };

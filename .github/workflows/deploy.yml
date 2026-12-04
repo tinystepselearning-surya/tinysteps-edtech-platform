@@ -157,6 +157,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          # Both merge parents are required by prEvidence; match Academy.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
