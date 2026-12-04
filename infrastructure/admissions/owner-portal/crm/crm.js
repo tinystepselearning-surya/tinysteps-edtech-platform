@@ -122,7 +122,7 @@ function createCommandCentre(){
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),root='/surya/api/crm-production/';
 let context=null,scopes=[],csrf=null,rows=[],selected=null,cursor=null,nextCursor=null,historyCursor=null,view='leads',busy=false,pending=null;
-let journalUnavailable=false,detailGeneration=0;
+let journalUnavailable=false,detailGeneration=0,pendingContactGeneration=0;
 const commandCentre=createCommandCentre();
 const syncSegments=createSegments(['scope-select','agent-scenario','bucket-filter','due-filter','qualification-filter','new-bucket','physical-method']);
 syncSegments();
@@ -147,7 +147,8 @@ function reenterPhysical(){
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;};
 const button=(parent,text,fn)=>{const b=el('button',text,parent);b.type='button';b.addEventListener('click',()=>run(fn));return b;};
 function clearSummary(){$('scope-report').replaceChildren();$('scope-report-status').textContent='Refresh report to calculate verified lead counts.';}
-function clearDetail(){detailGeneration++;selected=null;$('reveal-contact').textContent='Show callback contact';historyCursor=null;$('detail').hidden=true;$('contact').replaceChildren();$('history').replaceChildren();$('history-next').hidden=true;$('update-form').reset();$('lead-title').textContent='Lead details';$('lead-summary').textContent='';}
+function clearPendingContacts(){pendingContactGeneration++;for(const panel of $('records').querySelectorAll('[data-pending-contact]'))panel.replaceChildren();for(const b of $('records').querySelectorAll('[data-pending-contact-toggle]'))b.textContent='Show callback contact';}
+function clearDetail(){clearPendingContacts();detailGeneration++;selected=null;$('reveal-contact').textContent='Show callback contact';historyCursor=null;$('detail').hidden=true;$('contact').replaceChildren();$('history').replaceChildren();$('history-next').hidden=true;$('update-form').reset();$('lead-title').textContent='Lead details';$('lead-summary').textContent='';}
 function clearSession(){commandCentre.hide();if(pending)pending=recoveryReference(pending);context=null;scopes=[];csrf=null;resetPhysicalForm();rows=[];cursor=null;nextCursor=null;clearSummary();clearDetail();$('records').replaceChildren();$('metrics').replaceChildren();$('workspace').hidden=true;$('login').hidden=false;$('recovery').hidden=true;$('password').value='';}
 async function api(op,data){
  if(context?.scope.channel==='physical')op=op.replace('-online-','-physical-');
@@ -159,9 +160,9 @@ async function api(op,data){
 function acceptSession(data){if(!data?.context||!['online','physical'].includes(data.context.scope?.channel)||!Array.isArray(data.context.operations)||!/^[a-f0-9]{64}$/.test(data.csrf??''))throw Error('CRM session unavailable');scopes=data.context.availableScopes??[data.context];context=scopes.find(c=>c.scope.channel===pending?.channel)??scopes[0];csrf=data.csrf;$('scope-select').replaceChildren();for(const c of scopes){const o=el('option',c.scope.channel==='physical'?'Physical Sri Raama':'Online Academy',$('scope-select'));o.value=c.scope.channel;}$('scope-select').value=context.scope.channel;$('login').hidden=true;$('workspace').hidden=false;setScope();recovery();}
 const base=()=>({expectedBindingRevision:context.bindingRevision});
 function recovery(){ $('recovery').hidden=!pending&&!journalUnavailable;const matches=recoveryMatchesScope(pending,context);$('recovery-scope-status').textContent=pending&&!matches?'Original organisation or binding revision is unavailable or not recorded. Recovery is blocked; do not create a replacement enquiry.':'';$('controls').disabled=busy||!!pending||journalUnavailable;$('retry').disabled=busy||journalUnavailable||!matches;$('reconcile').disabled=busy||journalUnavailable||!matches;$('logout').disabled=busy;$('scope-select').disabled=busy||!!pending||journalUnavailable;syncSegments();}
-async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=true;recovery();try{await fn();}catch(e){$('contact').replaceChildren();msg(e instanceof Error?e.message:'Operation unavailable.');}finally{busy=false;$('sign-in-button').disabled=false;recovery();}}
+async function run(fn){if(busy)return;busy=true;$('sign-in-button').disabled=true;recovery();try{await fn();}catch(e){clearPendingContacts();$('contact').replaceChildren();msg(e instanceof Error?e.message:'Operation unavailable.');}finally{busy=false;$('sign-in-button').disabled=false;recovery();}}
 function render(){
- syncSegments();$('metrics').replaceChildren();$('records').replaceChildren();
+ clearPendingContacts();syncSegments();$('metrics').replaceChildren();$('records').replaceChildren();
  if(view==='leads'){
   const m=pageMetrics(rows);for(const [key,count] of Object.entries(m)){const box=el('button',null,$('metrics'),'metric');box.type='button';box.dataset.metric=key;const dueKey=['overdue','today','upcoming'].includes(key),id=dueKey?'due-filter':'bucket-filter';box.setAttribute('aria-pressed',String($(id).value===key));el('strong',String(count),box);el('span',label(key),box);box.addEventListener('click',()=>{const s=$(id);if(s.matches(':disabled'))return;s.value=s.value===key?'all':key;s.dispatchEvent(new Event('change',{bubbles:true}));});}
   const q=$('search').value.trim().toLowerCase(),bucket=$('bucket-filter').value,due=$('due-filter').value,now=Date.now();
@@ -172,6 +173,19 @@ function render(){
  }else{
   for(const r of rows){const card=el('article',null,$('records'),'record'),info=el('div',null,card);el('strong',label(r.programme)+' · '+r.level,info);el('p','Received '+format(r.receivedAt)+(r.campusPreference?' · '+r.campusPreference:''),info);if(r.selectionRequired===true){
    el('p','Programme selection required. Original enquiry will be preserved.',info);
+   if(context.scope.channel==='physical'&&context.operations.includes('get-physical-pending-preference-contact')){
+    const panel=el('div',null,info);panel.dataset.pendingContact='true';
+    const toggle=button(info,'Show callback contact',async()=>{
+     if(panel.children.length){clearPendingContacts();return;}
+     clearPendingContacts();const generation=pendingContactGeneration,scope=context.scope.organisationId,id=r.sourceRequestId;
+     const c=await api('get-physical-pending-preference-contact',{...base(),sourceRequestId:id});
+     if(generation!==pendingContactGeneration||document.hidden||view!=='inbox'||!panel.isConnected||context?.scope.channel!=='physical'||context.scope.organisationId!==scope||$('crm-view')?.hidden)return;
+     if(c?.sourceRequestId!==id||c.callbackRequested!==true||c.contactVerified!==false||c.marketingAuthorized!==false||typeof c.adultName!=='string'||typeof c.studentName!=='string'||typeof c.mobile!=='string'||!/^\+[1-9][0-9]{7,14}$/.test(c.mobile))throw Error('Callback contact unavailable.');
+     el('p','Parent: '+c.adultName,panel);el('p','Student: '+c.studentName,panel);el('p','Callback number: '+c.mobile,panel);
+     const call=el('a','Call parent',panel,'module-link');call.href='tel:'+c.mobile;
+     el('p','Callback requested; contact not independently verified.',panel);toggle.textContent='Hide callback contact';
+    });toggle.dataset.pendingContactToggle='true';
+   }
    const field=el('label','Choose confirmed programme',info),select=el('select',null,field),placeholder=el('option','Select programme',select);placeholder.value='';select.required=true;
    for(const key of Array.isArray(r.programmeOptions)?r.programmeOptions:[]){const o=el('option',label(key),select);o.value=key;}
    const action=button(card,'Confirm programme and import',()=>{if(!select.value)throw Error('Choose a programme first.');return mutate('deliver-online-source',{...base(),sourceRequestId:r.sourceRequestId,selectedProgramme:select.value,resolutionRequestId:crypto.randomUUID()});});
@@ -201,7 +215,7 @@ async function loadHistory(after){
  if(!$('history').children.length)el('p','No activity on this page.',$('history'));historyCursor=h.nextCursor;$('history-next').hidden=!historyCursor;
 }
 async function mutate(op,data){
- if(pending||journalUnavailable)throw Error('Resolve the pending request first');savePending({channel:context.scope.channel,op,data});recovery();await retry();
+ if(pending||journalUnavailable)throw Error('Resolve the pending request first');clearPendingContacts();savePending({channel:context.scope.channel,op,data});recovery();await retry();
 }
 async function retry(){
  if(!pending)return;const p=pending;if(!recoveryMatchesScope(p,context))throw Error('Original organisation or binding revision unavailable; no replacement update allowed.');
