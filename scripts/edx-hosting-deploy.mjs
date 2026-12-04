@@ -293,13 +293,23 @@ async function cloud(mode,site,dir){
  // The release marker is trusted by later runs only after this workflow
  // attempt completes successfully. An interrupted promotion fails closed.
 }
+// The workflow event SHA is authoritative; checkMain independently compares
+// it with checkout and remote main before any Hosting operation. A manually
+// supplied SHA is only an optional additional pin, never a replacement.
+export function validateManualPin(expected,eventSha){
+ assert.ok(sha(eventSha),'Invalid workflow source');
+ if(expected!==undefined&&expected!==''){
+  assert.ok(sha(expected),'Invalid optional commit pin');
+  assert.equal(expected,eventSha,'Manual source mismatch');
+ }
+}
 async function main(){
  const [mode,site,dir]=process.argv.slice(2);
  if(mode==='plan'){
   checkMain();
   const e=process.env;
   if(e.GITHUB_EVENT_NAME==='workflow_dispatch'){
-   assert.equal(e.EXPECTED_HEAD,e.GITHUB_SHA,'Manual source mismatch');
+   validateManualPin(e.EXPECTED_HEAD,e.GITHUB_SHA);
    assert.ok(['auth-check','stage','promote'].includes(e.REQUEST_MODE));assert.ok(['academy','admissions','both'].includes(e.REQUEST_SITE));
    if(e.REQUEST_MODE!=='auth-check')assert.equal(e.REQUEST_SITE,'academy','Admissions source reconciliation pending');
    if(e.REQUEST_MODE==='promote')assert.equal(e.EDX_AUTO_DEPLOY_ENABLED,'true','Production switch disabled');
