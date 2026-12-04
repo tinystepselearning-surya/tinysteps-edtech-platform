@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {programmes,needs,levels,noticeVersion,simplifiedNoticeVersion,simpleLevels,validateEnquiry,normalizeMobile,createEnquiryService,academyOrigin} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {programmes,needs,levels,noticeVersion,simplifiedNoticeVersion,simpleLevels,validateEnquiry,normalizeMobile,createEnquiryService,academyOrigin,validateCampusEnquiry,campusOrigin,campusNoticeVersion,campusWebProgrammes,campusWebCampuses} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
 import {createEnquiryHandler} from '../infrastructure/admissions/public-enquiry/functions/handler.mjs';
 import {createAppCheckVerifier} from '../infrastructure/admissions/public-enquiry/functions/app-check-boundary.mjs';
@@ -447,3 +447,49 @@ test('full-learning family dialog overlay preserves all non-enquiry HTML and pay
 });
 
 import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+
+test('campus web contract distinguishes website requests from manual physical records and Academy',async()=>{
+ const {db,records,writes}=fakeFirestore(),store=createFirestoreEnquiryStore(db);
+ const x={version:5,requestId:randomUUID(),landingPath:'/sri-raama/campuses/kukatpally/',programme:'jee',campusPreference:'kukatpally',adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'9999999999',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion};
+ const parsed=validateCampusEnquiry(x);assert.equal(parsed.origin,campusOrigin);assert.equal(parsed.channel,'physical');assert.equal(parsed.marketingAuthorized,false);
+ const submit=createEnquiryService({...policy,channel:'physical',store}),online=createEnquiryService({...policy,store});
+ await assert.rejects(()=>online(x,client),/INVALID_ENQUIRY/);
+ for(const patch of [{version:4},{campusPreference:'gokul-ac'},{campusPreference:'nizampet'},{programme:'bitsat-preparation'},{landingPath:'/sri-raama/apply/?x=1'},{landingPath:'/surya/'},{adultAttested:false},{marketingAuthorized:true},{callbackRequested:false},{studentName:'<script>'}])assert.throws(()=>validateCampusEnquiry({...x,...patch}),/INVALID_ENQUIRY/);
+ await assert.rejects(()=>submit(x,{...client,verified:false}),/VERIFICATION_REQUIRED/);assert.equal(writes(),0);
+ const receipt=await submit(x,client);assert.deepEqual(await submit(x,client),receipt);
+ const stored=records.get(collection+'/'+x.requestId);assert.equal(stored.source,'sri-raama-website');assert.equal(stored.version,5);assert.equal(stored.scope.canonicalOrganisationId,null);assert.equal(stored.campusPreference,'kukatpally');assert.equal(stored.consent.marketingAuthorized,false);assert.equal(stored.contactVerified,false);
+ assert.equal(writes(),3);await assert.rejects(()=>submit({...x,studentName:'Other Learner'},client),/REQUEST_CONFLICT/);assert.equal(writes(),3);
+ assert.equal(campusWebProgrammes.length,8);assert.equal(campusWebCampuses.length,6);
+});
+test('campus activation requires independent verified app, consent, ingress, retention and delivery',async()=>{
+ const {campusIntakeActivationApproved,registeredAcademyEnquiryAppId}=await import('../infrastructure/admissions/public-enquiry/functions/lifecycle.mjs');
+ const app='1:528333125571:web:abcdef',env={ADMISSIONS_CAMPUS_APP_CHECK_APP_ID:app,ADMISSIONS_CAMPUS_APPROVED_APP_CHECK_APP_ID:app,ADMISSIONS_CAMPUS_ENQUIRY_ENABLED:'true',ADMISSIONS_CAMPUS_ENQUIRY_INGRESS_VERIFIED:'true',ADMISSIONS_CAMPUS_ENQUIRY_PRIVACY_APPROVED:'true',ADMISSIONS_CAMPUS_ENQUIRY_CUSTOMER_TTL_VERIFIED:'true',ADMISSIONS_CAMPUS_ENQUIRY_CRM_DELIVERY_VERIFIED:'true',ADMISSIONS_CAMPUS_ENQUIRY_APPROVED_NOTICE_VERSION:campusNoticeVersion};
+ const args={noticeVersion:campusNoticeVersion,retentionDays:30,production:true};
+ assert.equal(campusIntakeActivationApproved(env,args),true);
+ for(const k of Object.keys(env))assert.equal(campusIntakeActivationApproved({...env,[k]:undefined},args),false);
+ for(const id of [registeredAcademyEnquiryAppId,'1:123:web:abcdef'])assert.equal(campusIntakeActivationApproved({...env,ADMISSIONS_CAMPUS_APP_CHECK_APP_ID:id,ADMISSIONS_CAMPUS_APPROVED_APP_CHECK_APP_ID:id},args),false);
+ assert.equal(campusIntakeActivationApproved(env,{...args,production:false}),false);
+});
+test('campus browser form uses exact endpoint, explicit consent and preserves request identity on retry',async()=>{
+ const {renderCampusEnquiryCandidate,createCampusEnquiryTransport}=await import('../packages/admissions/campus-enquiry-form.mjs');
+ const html=renderCampusEnquiryCandidate({landingPath:'/sri-raama/apply/'});
+ assert.match(html,/<fieldset disabled>/);assert.match(html,/name="adultAttested"/);assert.match(html,/name="callbackRequested"/);assert.match(html,/name="studentName"/);assert.doesNotMatch(html,/gokul/);
+ assert.throws(()=>renderCampusEnquiryCandidate({landingPath:'/surya/'}));
+ let tokens=0;const bodies=[];const send=createCampusEnquiryTransport({getAppCheckToken:async()=>String(++tokens),fetcher:async(url,opts)=>{assert.equal(url,campusOrigin+'/api/campus-enquiry');assert.equal(opts.credentials,'omit');assert.equal(opts.headers['X-Firebase-AppCheck'],String(tokens));bodies.push(opts.body);return {ok:true,json:async()=>({state:'received',receipt:randomUUID()})};}});
+ const input={version:5,requestId:randomUUID()};await send(input);await send(input);assert.equal(tokens,2);assert.equal(bodies[0],bodies[1]);
+});
+
+test('campus endpoint denies Academy origin, path aliases and unverified requests before storage',async()=>{
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,channel:'physical',store:createFirestoreEnquiryStore(fake.db)});let verified=0;
+ const handler=createEnquiryHandler({channel:'physical',enabled:true,submit,verifyClient:async token=>{verified++;return token==='synthetic-token'?client:null;}});
+ const data={version:5,requestId:randomUUID(),landingPath:'/sri-raama/apply/',programme:'mpc',campusPreference:null,adultName:'Synthetic Parent',studentName:'Synthetic Learner',mobile:'9999999999',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion};
+ const req=extra=>httpReq({origin:campusOrigin,originalUrl:'/api/campus-enquiry',body:data,...extra});
+ for(const originalUrl of ['/api/public-enquiry','/api/campus-enquiry/','/api/campus-enquiry?x=1'])assert.equal((await call(handler,req({originalUrl}))).status,404);
+ assert.equal((await call(handler,req({origin:academyOrigin}))).status,403);
+ assert.equal((await call(createEnquiryHandler({channel:'physical'}),req())).status,503);
+ const preflight=await call(handler,req({method:'OPTIONS'}));assert.equal(preflight.status,204);assert.equal(preflight.headers['Access-Control-Allow-Origin'],campusOrigin);
+ assert.equal(verified,0);assert.equal(fake.writes(),0);
+ assert.equal((await call(handler,req({token:'unverified'}))).status,403);assert.equal(fake.writes(),0);
+ const response=await call(handler,req());assert.equal(response.status,201);assert.equal(response.body.state,'received');assert.equal(fake.writes(),3);
+ assert.equal((await call(createEnquiryHandler(),req())).status,404);
+});

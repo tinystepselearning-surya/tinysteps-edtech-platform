@@ -50,7 +50,29 @@ for(const f of files.filter(x=>x.path.endsWith('.mjs'))){
   const imported=resolve(dirname(path),m[1]);assert.ok(imported.startsWith(target+'/')&&existsSync(imported),'Unpackaged dependency: '+m[1]+' in '+f.path);
  }
 }
-const manifest={mode:'PRODUCTION_TARGET_BUILD_ONLY',sourceHead:head,project:'tiny-steps-admissions',site:'tiny-steps-admissions',region:'asia-south1',functionId:'admissionsCrm',existingFunctionPreserved:'admissionsOwnerSession',proposedRuntimeIdentity:'admissions-crm@tiny-steps-admissions.iam.gserviceaccount.com',runtimeIdentityProvisioned:false,hostingIncluded:false,productionAuthorized:false,cloudDeploymentAuthorized:false,registryAndBindingRequired:true,files:files.sort((a,b)=>a.path.localeCompare(b.path))};
+// Preserve the public enquiry codebase separately: deploying it under the owner
+// codebase would change Firebase function ownership and risk deleting endpoints.
+const publicTarget=resolve(out,'public-enquiry-functions');
+mkdirSync(publicTarget,{recursive:true});
+const publicFiles=[];
+for(const name of ['package.json','package-lock.json','index.mjs','contract.mjs','lifecycle.mjs','firestore-store.mjs','handler.mjs','app-check-boundary.mjs','production-diagnostic.mjs']){
+ const source=resolve(intake,name),destination=resolve(publicTarget,name);
+ cpSync(source,destination,{errorOnExist:true,force:false});
+ const bytes=readFileSync(destination);assert.equal(digest(bytes),digest(readFileSync(source)));
+ publicFiles.push({path:name,sha256:digest(bytes),bytes:bytes.length});
+ if(name.endsWith('.mjs')){
+  execFileSync(process.execPath,['--check',destination],{stdio:'inherit'});
+  for(const m of bytes.toString('utf8').matchAll(/(?:from\s+|import\s*)['"](\.\.?\/[^'"]+)['"]/g)){
+   const imported=resolve(publicTarget,m[1]);assert.ok(imported.startsWith(publicTarget+'/')&&existsSync(resolve(intake,m[1])),'Unexpected public intake import');
+  }
+ }
+}
+for(const f of publicFiles.filter(x=>x.path.endsWith('.mjs'))){
+ const source=readFileSync(resolve(publicTarget,f.path),'utf8');
+ for(const m of source.matchAll(/(?:from\s+|import\s*)['"](\.\.?\/[^'"]+)['"]/g))assert.ok(existsSync(resolve(publicTarget,m[1])),'Unpackaged public intake dependency');
+}
+const publicEnquiry={codebase:'admissions-public-enquiry',source:'public-enquiry-functions',functionIds:['admissionsPublicEnquiry','admissionsCampusEnquiry','admissionsEnquiryDiagnostic'],files:publicFiles.sort((a,b)=>a.path.localeCompare(b.path)),activationAuthorized:false};
+const manifest={publicEnquiry,mode:'PRODUCTION_TARGET_BUILD_ONLY',sourceHead:head,project:'tiny-steps-admissions',site:'tiny-steps-admissions',region:'asia-south1',functionId:'admissionsCrm',existingFunctionPreserved:'admissionsOwnerSession',proposedRuntimeIdentity:'admissions-crm@tiny-steps-admissions.iam.gserviceaccount.com',runtimeIdentityProvisioned:false,hostingIncluded:false,productionAuthorized:false,cloudDeploymentAuthorized:false,registryAndBindingRequired:true,files:files.sort((a,b)=>a.path.localeCompare(b.path))};
 assert.deepEqual(readdirSync(target).sort(),['crm-production-http.mjs','crm-production-runtime.mjs','index.mjs','intake','owner-index.mjs','owner-session.mjs','package-lock.json','package.json'].sort());
 writeFileSync(resolve(out,'runtime-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log('Production CRM runtime package verified for existing Admissions project; no Hosting configuration or deployment authorization generated.');

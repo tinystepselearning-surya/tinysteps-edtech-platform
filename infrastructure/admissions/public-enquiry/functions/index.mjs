@@ -3,8 +3,8 @@ import {getFirestore} from 'firebase-admin/firestore';
 import {getAppCheck} from 'firebase-admin/app-check';
 import {onRequest} from 'firebase-functions/v2/https';
 import {defineSecret} from 'firebase-functions/params';
-import {project,createEnquiryService,familyNoticeVersion,EnquiryError} from './contract.mjs';
-import {familyIntakeActivationApproved} from './lifecycle.mjs';
+import {project,createEnquiryService,familyNoticeVersion,campusNoticeVersion,EnquiryError} from './contract.mjs';
+import {familyIntakeActivationApproved,campusIntakeActivationApproved} from './lifecycle.mjs';
 import {createFirestoreEnquiryStore} from './firestore-store.mjs';
 import {createEnquiryHandler} from './handler.mjs';
 import {createAppCheckVerifier,validWebAppId} from './app-check-boundary.mjs';
@@ -39,3 +39,16 @@ export const admissionsEnquiryDiagnostic=onRequest({
  if(!enabled)return createProductionDiagnosticHandler()(req,res);
  return createProductionDiagnosticHandler({enabled:true,allowedAppId,appCheck:getAppCheck(app),probe:createDiagnosticStore(getFirestore(app))})(req,res);
 });
+
+ // Separate campus endpoint; the Academy endpoint and its release flags are unchanged.
+ export const admissionsCampusEnquiry=onRequest({
+ region:'asia-south1',serviceAccount:'admissions-public-enquiry@tiny-steps-admissions.iam.gserviceaccount.com',
+ maxInstances:2,minInstances:0,timeoutSeconds:15,memory:'256MiB',cors:false,invoker:'public',secrets:[rateSecret]
+ },async(req,res)=>{
+ const production=process.env.FUNCTIONS_EMULATOR!=='true'&&!process.env.FIRESTORE_EMULATOR_HOST&&!process.env.FIREBASE_AUTH_EMULATOR_HOST&&(process.env.GCLOUD_PROJECT??process.env.GOOGLE_CLOUD_PROJECT)===project;
+ const retentionDays=Number(process.env.ADMISSIONS_CAMPUS_ENQUIRY_RETENTION_DAYS),allowedAppId=process.env.ADMISSIONS_CAMPUS_APP_CHECK_APP_ID;
+ if(!campusIntakeActivationApproved(process.env,{noticeVersion:campusNoticeVersion,retentionDays,production}))return createEnquiryHandler({channel:'physical'})(req,res);
+ const submit=createEnquiryService({enabled:true,channel:'physical',store:createFirestoreEnquiryStore(getFirestore(app)),retentionDays,rateSecret:rateSecret.value()});
+ const verifyClient=createAppCheckVerifier({appCheck:getAppCheck(app),allowedAppId,resolveRateSubject:request=>request.ip});
+ return createEnquiryHandler({channel:'physical',enabled:true,submit,verifyClient})(req,res);
+ });

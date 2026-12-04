@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "functional-scope-confirmed-contract-candidate",
+  "productionAuthorized": false,
+  "registryAdopted": false,
+  "source": {
+    "crmCommit": "59df2923d58f3eacd9b92116bbbbe9b598b07b55",
+    "osRegistryCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryVersion": "0.6-draft",
+    "ownerScopeDate": "2026-12-03"
+  },
+  "target": {
+    "project": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "database": "(default)",
+    "region": "asia-south1"
+  },
+  "identity": {
+    "tenant": "resolve from verified existing owner principal",
+    "academyOrganisationCandidate": "e675bef8-412f-4f7d-b781-6c763b14bb2d",
+    "partner": {
+      "name": "Sri Raama",
+      "type": "partner",
+      "candidateId": "248242c5-5de5-49c2-9afa-bb492fec45e5",
+      "sameTenantRequired": true,
+      "verifyExistingFirst": true
+    }
+  },
+  "catalogue": [
+    {
+      "key": "mpc",
+      "name": "MPC",
+      "category": "intermediate",
+      "candidateId": "a071af3b-1054-479d-8f2a-cd671566af00",
+      "courses": [
+        {
+          "name": "MPC First Year",
+          "courseId": null
+        },
+        {
+          "name": "MPC Second Year",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "bipc",
+      "name": "BiPC",
+      "category": "intermediate",
+      "candidateId": "da4f1f6a-7803-4a71-ab25-4af6c2e61b30",
+      "courses": [
+        {
+          "name": "BiPC First Year",
+          "courseId": null
+        },
+        {
+          "name": "BiPC Second Year",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "mec",
+      "name": "MEC",
+      "category": "intermediate",
+      "candidateId": "4d7741a3-2406-49f4-8188-3862366cca27",
+      "courses": [
+        {
+          "name": "MEC First Year",
+          "courseId": null
+        },
+        {
+          "name": "MEC Second Year",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "cec",
+      "name": "CEC",
+      "category": "intermediate",
+      "candidateId": "ce3cc843-3f87-47e4-b46e-24788e9c2679",
+      "courses": [
+        {
+          "name": "CEC First Year",
+          "courseId": null
+        },
+        {
+          "name": "CEC Second Year",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "jee-main",
+      "name": "JEE Main",
+      "category": "competitive",
+      "candidateId": "dc4fefad-c9a0-4d0e-9878-2418a16066df",
+      "courses": [
+        {
+          "name": "JEE Main Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "jee-advanced",
+      "name": "JEE Advanced",
+      "category": "competitive",
+      "candidateId": "ec4e64a7-53b2-4f5c-b72d-24949e1865ad",
+      "courses": [
+        {
+          "name": "JEE Advanced Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "jee",
+      "name": "JEE Main & Advanced",
+      "category": "competitive",
+      "candidateId": "1544668a-257b-4812-a90c-9125b5430b27",
+      "courses": [
+        {
+          "name": "JEE Main & Advanced Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "neet-ug",
+      "name": "NEET UG",
+      "category": "competitive",
+      "candidateId": "218ce071-b4e4-4411-af7b-49b69ef31258",
+      "courses": [
+        {
+          "name": "NEET UG Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "tg-eapcet",
+      "name": "Telangana EAPCET",
+      "category": "competitive",
+      "candidateId": "994af473-7cdd-4f59-8e8f-e4dcd5c36cf2",
+      "courses": [
+        {
+          "name": "Telangana EAPCET Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "ap-eapcet",
+      "name": "Andhra Pradesh EAPCET",
+      "category": "competitive",
+      "candidateId": "730ce647-a40b-4a5b-97a7-5d1854056bb3",
+      "courses": [
+        {
+          "name": "Andhra Pradesh EAPCET Preparation",
+          "courseId": null
+        }
+      ]
+    },
+    {
+      "key": "school-stem",
+      "name": "School STEM",
+      "category": "foundation",
+      "candidateId": "20045ebb-47a9-4609-8967-bbdb3e52bc15",
+      "courses": [
+        {
+          "name": "STEM Foundations — Grades 6–10",
+          "courseId": null
+        }
+      ]
+    }
+  ],
+  "conditionalReuse": [
+    {
+      "physicalKey": "neet",
+      "alternativeCandidate": "1345f30a-ad13-4e29-9934-19317be6fd51",
+      "reuseKey": "neet-ug"
+    },
+    {
+      "physicalKey": "tg-eapcet",
+      "alternativeCandidate": "7e53c4b6-31ea-4a45-9b89-6950a01d6eb8",
+      "reuseKey": "tg-eapcet"
+    },
+    {
+      "physicalKey": "ap-eapcet",
+      "alternativeCandidate": "cebb8d4d-e443-4816-9092-7e2ba35efd73",
+      "reuseKey": "ap-eapcet"
+    }
+  ],
+  "acquisition": {
+    "online": {
+      "direct": {
+        "jee-main": "jee-main",
+        "jee-advanced": "jee-advanced",
+        "neet-ug": "neet-ug",
+        "tg-eapcet": "tg-eapcet",
+        "ap-eapcet": "ap-eapcet",
+        "school-stem": "school-stem"
+      },
+      "preferences": {}
+    },
+    "physical": {
+      "direct": {
+        "mpc": "mpc",
+        "bipc": "bipc",
+        "mec": "mec",
+        "cec": "cec",
+        "jee": "jee",
+        "neet": "neet-ug",
+        "tg-eapcet": "tg-eapcet",
+        "ap-eapcet": "ap-eapcet"
+      },
+      "preferences": {
+        "eapcet": [
+          "tg-eapcet",
+          "ap-eapcet"
+        ],
+        "undecided": [
+          "mpc",
+          "bipc",
+          "mec",
+          "cec",
+          "jee",
+          "neet",
+          "tg-eapcet",
+          "ap-eapcet"
+        ]
+      }
+    },
+    "resolution": "retain original source and interest; pending inbox without canonical programme; authorized audited selection with transaction and idempotency before promotion; current runtime not yet compatible",
+    "campusId": null
+  },
+  "models": {
+    "PRG": {
+      "collectionCandidate": "programmes",
+      "fields": [
+        "programmeId",
+        "name",
+        "description",
+        "status",
+        "catalogueScope",
+        "ownerTenantId"
+      ],
+      "status": [
+        "draft",
+        "active",
+        "retired"
+      ],
+      "owner": "tenantOwned only",
+      "category": "review metadata; no unallocated field written"
+    },
+    "CRS": {
+      "collectionCandidate": "courses",
+      "fields": [
+        "courseId",
+        "name",
+        "area",
+        "level",
+        "description",
+        "status",
+        "catalogueScope",
+        "ownerTenantId"
+      ],
+      "status": [
+        "draft",
+        "active",
+        "inactive"
+      ],
+      "area": "registry extension required; retain existing Phonics/Grammar/Speaking",
+      "level": "nullable, not guessed"
+    },
+    "programmeCourseRelationship": {
+      "collectionCandidate": "programmeCourseLinks",
+      "registryAllocation": null,
+      "fields": [
+        "programmeCourseLinkId",
+        "tenantId",
+        "programmeId",
+        "courseId",
+        "status"
+      ],
+      "uniqueTuple": [
+        "tenantId",
+        "programmeId",
+        "courseId"
+      ],
+      "idContract": "pending approved stable tuple allocation"
+    },
+    "DLV": {
+      "collectionCandidate": "deliveryOfferings",
+      "fields": [
+        "deliveryOfferingId",
+        "courseId",
+        "deliveryMode",
+        "curriculumVersionId",
+        "status",
+        "deliveryChannel",
+        "organisationId",
+        "campusId",
+        "durationMinutes",
+        "maxStudentsPerSession",
+        "tenantId"
+      ],
+      "deliveryChannel": [
+        "online",
+        "inPerson"
+      ],
+      "deliveryMode": [
+        "oneToOne",
+        "groupBatch"
+      ],
+      "compatibility": "groupBatch needs registry extension; preserve existing smallGroup and schoolProgramme semantics",
+      "status": [
+        "planned",
+        "active",
+        "retired"
+      ],
+      "records": [],
+      "reason": "no confirmed course-specific campus, capacity, duration or schedule; do not seed dummy offerings"
+    },
+    "future": {
+      "academicCycle": {
+        "registryReference": "AYR",
+        "collectionCandidate": "schools/{schoolId}/academicYears",
+        "note": "resolve non-school Academy cycle allocation; no dates fabricated"
+      },
+      "pricing": {
+        "registryReferences": [
+          "PDT",
+          "COF"
+        ],
+        "feeTypes": [
+          "annualFee",
+          "monthlyFee",
+          "courseFee",
+          "coursePackage"
+        ],
+        "note": "package composition and billing cadence distinct; no amounts or obligations created"
+      },
+      "admissions": {
+        "registryReferences": [
+          "ADC",
+          "ENR"
+        ],
+        "note": "admission into verified offering; no cases or enrollments seeded"
+      }
+    },
+    "subjects": "deferred"
+  },
+  "security": {
+    "rulesPath": "infrastructure/admissions/firestore.rules",
+    "clientAccess": "deny-all retained; no change",
+    "server": "existing owner auth; verify current tenant, organisation, revision, record ownership on server; least privilege IAM; no public Firestore access",
+    "retention": "preserve existing CRM policies; no TTL on academic master records"
+  },
+  "indexCandidates": {
+    "status": "query-design-only-not-deployable",
+    "preserveExisting": true,
+    "definitions": [
+      {
+        "collectionGroup": "programmes",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "ownerTenantId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "status",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "name",
+            "order": "ASCENDING"
+          }
+        ]
+      },
+      {
+        "collectionGroup": "courses",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "ownerTenantId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "status",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "name",
+            "order": "ASCENDING"
+          }
+        ]
+      },
+      {
+        "collectionGroup": "programmeCourseLinks",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "tenantId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "programmeId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "status",
+            "order": "ASCENDING"
+          }
+        ]
+      },
+      {
+        "collectionGroup": "programmeCourseLinks",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "tenantId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "courseId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "status",
+            "order": "ASCENDING"
+          }
+        ]
+      },
+      {
+        "collectionGroup": "deliveryOfferings",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "tenantId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "organisationId",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "status",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "deliveryChannel",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "deliveryMode",
+            "order": "ASCENDING"
+          }
+        ]
+      }
+    ],
+    "note": "only adopt indexes matching implemented query shapes after live inventory; no removal or index deployment"
+  },
+  "provisioning": {
+    "mode": "not-executable",
+    "requirements": [
+      "adopt scoped registry and storage allocations; document cross-repo compatibility",
+      "verify exact project, live rules, IAM, owner grant and complete catalogue including draft/retired identities",
+      "verify partner tenant relationship and all candidate collisions; confirm academic equivalence before reuse",
+      "reuse verified IDs first; allocate stable course/link IDs only after review; preserve existing records",
+      "dry-run exact intended changes; transactional preconditions; immutable audit and repeat-run zero changes",
+      "separate catalogue write approval from CRM binding, contact access, case policy and public activation",
+      "emulator tests and exact-head CI; do not enable public intake or deploy automatically"
+    ]
+  }
+}
