@@ -79,7 +79,7 @@ console.log('Production-target CRM Hosting and Functions candidate assembled; pu
  async function api(op,data){return reviewApi(op,data,context?.scope.channel??'online');}
  `+js.slice(apiEnd);
  replace("try{const saved=sessionStorage.getItem(journalKey);if(saved)pending=recoveryReference(JSON.parse(saved));}catch{journalUnavailable=true;}","// Review never loads a production mutation journal.");
- replace("if(pending||journalUnavailable)throw Error('Resolve the pending request first');savePending({channel:context.scope.channel,op,data});recovery();await retry();","msg(op==='deliver-online-source'?'Preview: enquiry would be imported into the lead directory. No record created.':'Preview: workflow selection only. No record updated.');");
+ replace("if(pending||journalUnavailable)throw Error('Resolve the pending request first');clearPendingContacts();savePending({channel:context.scope.channel,op,data});recovery();await retry();","clearPendingContacts();msg(op==='deliver-online-source'?'Preview: enquiry would be imported into the lead directory. No record created.':'Preview: workflow selection only. No record updated.');");
  replace("b.type='button';b.addEventListener","b.type='button';if(text==='Import lead')b.textContent='Preview import';b.addEventListener");
  replace("$('update-form').hidden=r.workflow.bucket==='closed';","$('update-form').hidden=r.workflow.bucket==='closed';$('save').textContent='Preview update';");
  replace("$('physical-form').reset();view='leads';setTab();","$('physical-form').reset();for(const e of $('physical-form').elements)e.disabled=e.type!=='submit';$('physical-form').querySelector('button[type=submit]').textContent='Preview enquiry';view='leads';setTab();");
