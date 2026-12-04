@@ -88,3 +88,25 @@ test('all six existing campus routes have distinct local programme metadata and 
  }
  assert.ok(evidence.every(r=>r.mapPinVerified===false&&r.indexable===true));
 });
+
+test('canonical entity enrichment links institutional sources without changing page body or campus map evidence',async()=>{
+ const {enrichInstitutionalEntity}=await import('../scripts/admissions-institutional-search-entity.mjs');
+ const origin='https://admissions.tinystepslearning.com',base='/sri-raama/',id=origin+base+'#institution';
+ const make=(path,extra=[])=>'<html><head><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'EducationalOrganization','@id':id,name:'Sri Raama Educational Institutions',url:origin+base},{'@type':'WebPage','@id':origin+path+'#webpage',url:origin+path},...extra]})+'</script></head><body><h1>Existing page</h1></body></html>';
+ const parse=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+ for(const path of [base,base+'about-us/',base+'programmes/jee/',base+'junior-colleges-in-hyderabad/']){
+  const before=make(path),after=enrichInstitutionalEntity(path,before),nodes=parse(after);
+  assert.equal(after.split('</head>')[1],before.split('</head>')[1]);
+  assert.deepEqual(nodes.find(n=>n['@id']===id).sameAs,['https://sriraama.in/']);
+  assert.equal(nodes.filter(n=>n['@type']==='Person').length,[base,base+'about-us/'].includes(path)?2:0);
+  assert.equal(enrichInstitutionalEntity(path,after),after);
+ }
+ const leadership=parse(enrichInstitutionalEntity(base+'about-us/',make(base+'about-us/')));
+ assert.deepEqual(leadership.filter(n=>n['@type']==='Person').map(n=>n.name),['V. Vijay Vardhan','K. Hari Prasad']);
+ assert.ok(leadership.every(n=>!n.alumniOf&&!n.hasCredential&&!n.aggregateRating));
+ const path=base+'campuses/miyapur-girls/';
+ const campus={'@type':'EducationalOrganization','@id':origin+path+'#campus',parentOrganization:{'@id':id}};
+ assert.deepEqual(parse(enrichInstitutionalEntity(path,make(path,[campus]))).find(n=>n['@id']===campus['@id']),campus);
+ const jee=base+'programmes/jee/';
+ assert.ok(parse(enrichInstitutionalEntity(jee,make(jee))).find(n=>n['@type']==='WebPage').citation.includes('https://sriraama.in/intermediate-mpc-with-jee-coaching-in-hyderabad/'));
+});
