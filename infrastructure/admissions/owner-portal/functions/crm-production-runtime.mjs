@@ -17,7 +17,7 @@ export function createCrmRuntime({env=process.env,auth,db,createIntake,rateSecre
  const combine=(online,physical)=>({...online,async context(token,input){
   // Each scope is independently checked against the same current verified admin.
   const scopes=[];for(const svc of [online,physical])if(svc)try{scopes.push(await svc.context(token,input));}catch{}
-  if(!scopes.length)throw Error('CRM unavailable');
+  if(!scopes.length||scopes.some(s=>typeof s.owner?.displayName!=='string'||!s.owner.displayName.trim()||s.owner.displayName!==scopes[0].owner?.displayName))throw Error('CRM unavailable');
   return {...scopes[0],availableScopes:scopes};
  }});
  const idTokenService=combine(make(idVerify),createPhysical(idVerify)),sessionService=combine(make(sessionVerify),physicalSessionService);

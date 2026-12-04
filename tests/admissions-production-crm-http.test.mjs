@@ -63,7 +63,7 @@ test('production session uses fresh verified Firebase identity, secure forwarded
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,24);
+ assert.equal(productionCrmRoutes.length,28);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);

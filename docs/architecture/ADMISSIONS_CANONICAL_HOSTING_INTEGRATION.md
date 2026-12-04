@@ -6,10 +6,14 @@ Owner-supplied verified live inventory: Hosting version f2e21da379dd2f57, 83 fil
 
 ## Held changes
 
-- PR #263 (59df2923d58f3eacd9b92116bbbbe9b598b07b55): production CRM/intake and shared release builder; resolve overlap and runtime authorization before integration. No separate production CRM rewrite in the verified live inventory.
+- PR #263 (59df2923d58f3eacd9b92116bbbbe9b598b07b55): integrated CRM/intake source and held production CRM builder. The existing live-style review remains owner-verified, refresh-capable, sample-data-only CRM with video draft navigation. The distinct production candidate uses the real API and HTTP-only Firebase cookie, no sample transport and no video navigation; actual joint authentication design, live authorization and catalogue/binding acceptance remain held. No separate production CRM rewrite in the verified live inventory.
 - PR #264 (a83b126cfe58cce6ac3adbc2e1eb07cfea8a45f9): mixed Academy/Admissions analytics; reconcile actual live configuration and accepted measurement behavior first.
 - PR #255 (23080a6c69a17685d0df872250466b612bfd30b3): overlaps current institutional presentation/verification; compare live content before integrating.
 
 ## Gates
 
 Require exact-head CI, admin byte/source provenance, all 83 paths (including runtime initialisation and existing IndexNow entry), exact REST/CLI routing and security header review, remaining live functional/analytics reconciliation, an explicitly approved staging policy, isolated browser/security acceptance without live writes, and separate promotion/rollback approval. No blanket merge or production activation. Historical protected plan is pinned to its original artifact and live version; revalidate after source or production changes.
+
+## CRM and enquiry consolidation
+
+The new branch incorporates the source contracts for campus/public enquiry, scoped directory, reporting and mutation recovery, with both local review and separate held real-transport build. Existing unit/emulator/browser tests and packaged Firebase SDK import verification remain required. Both generated artifacts must preserve all public search bytes, have no deployment authority, and have mutually exclusive authentication/transport paths. Public video publication and CRM activation are not enabled; the held video packaging is not a complete joint CRM/video production UI. Source/runtime provenance, Firebase initialisation, IndexNow and serving rules still require live reconciliation. Do not publish either candidate.

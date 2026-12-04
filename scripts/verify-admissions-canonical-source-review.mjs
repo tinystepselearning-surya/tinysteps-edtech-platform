@@ -45,13 +45,46 @@ assert.equal(next.manifestFilesVerified,reviewFiles.size);
 assert.deepEqual(next.urls,prior.urls);
 assert.equal(next.robotsHash,prior.robotsHash);
 assert.equal(next.sitemapHash,prior.sitemapHash);
+const production=resolve('release-evidence/admissions-crm-production');
+const heldManifest=read(resolve(production,'hosting-manifest.json'));
+const heldConfig=read(resolve(production,'firebase-config-proposal.json'));
+const heldRelease=read(resolve(production,'release-review.json'));
+assert.equal(heldManifest.sourceHead,head);
+assert.equal(heldManifest.mode,'PRODUCTION_CRM_CANDIDATE_ONLY');
+assert.equal(heldManifest.unifiedAdminProductionCandidate,true);
+assert.equal(heldManifest.sessionPersistence,'secure-http-only-firebase-cookie');
+assert.equal(heldManifest.productionAuthorized,false);
+assert.equal(heldManifest.deployAuthorized,false);
+assert.equal(heldManifest.cloudDeploymentAuthorized,false);
+assert.equal(heldRelease.secureSessionCookie,true);
+assert.equal(heldRelease.fixtureFallback,false);
+assert.equal(heldRelease.unifiedVideoAuthenticationReconciled,false);
+assert.equal(heldRelease.productionAuthorized,false);
+assert.equal(heldRelease.deployAuthorized,false);
+const productionRoutes=heldConfig.hosting.rewrites;
+assert.ok(productionRoutes.some(r=>r.source==='/api/public-enquiry'&&r.function?.functionId==='admissionsPublicEnquiry'));
+assert.ok(productionRoutes.some(r=>r.function?.functionId==='admissionsCrm'));
+assert.ok(!config.hosting.rewrites.some(r=>r.function?.functionId==='admissionsCrm'),'Production CRM rewrite leaked into deployed-style review');
+assert.ok(!productionRoutes.some(r=>r.function?.functionId==='admissionsVideoAdmin'),'Video auth not reconciled with production CRM');
+const heldHtml=readFileSync(resolve(production,'site/surya/index.html'),'utf8');
+const heldJs=readFileSync(resolve(production,'site/surya/crm/crm.js'),'utf8');
+assert.equal(heldHtml,readFileSync(resolve(production,'site/surya/crm/index.html'),'utf8'));
+assert.doesNotMatch(heldHtml,/id="video-library"|data-view="videos"|Preview · sample data only/);
+assert.doesNotMatch(heldJs,/createReviewApi|fictional-token|createPersistentOwnerSession|mountVideos/);
+assert.match(heldJs,/credentials:'same-origin'/);
+assert.match(heldJs,/X-CRM-CSRF/);
+const heldSearch=validateArtifact('admissions',resolve(production,'site'),heldManifest,heldConfig);
+assert.deepEqual(heldSearch.urls,prior.urls);
+assert.equal(heldSearch.robotsHash,prior.robotsHash);
+assert.equal(heldSearch.sitemapHash,prior.sitemapHash);
 const report={mode:'SOURCE_DERIVED_HOSTING_REVIEW_ONLY',sourceHead:head,
+ heldProductionCrm:{mode:'PRODUCTION_CRM_CANDIDATE_ONLY',files:heldSearch.manifestFilesVerified,session:'secure-http-only-firebase-cookie',fixtureFallback:false,videoAuthReconciled:false,productionAuthorized:false,deployAuthorized:false},
  publicFiles:publicFiles.size,reviewFiles:reviewFiles.size,publicSearchUnchanged:true,
  rewrites:routes.map(([source,functionId])=>({source,functionId,region:'asia-south1'})),
  adminFiles:manifest.files.filter(f=>f.path.startsWith('surya/')),
  crmReviewOnly:true,videoPublicationAuthorized:false,
  liveBaseline:'sites/tiny-steps-admissions/versions/f2e21da379dd2f57',
- unresolved:['Compare six administration file hashes against current live bytes','Reconcile Firebase initialisation and existing IndexNow entry','Compare REST Cloud Run targets with CLI function routes and exact ordered configuration','Reconcile live-only changes, actual runtime mode and analytics before staging'],
+ unresolved:['Compare six administration file hashes against current live bytes','Reconcile Firebase initialisation and existing IndexNow entry','Compare REST Cloud Run targets with CLI function routes and exact ordered configuration','Reconcile live-only changes, actual runtime mode and analytics before staging','Reconcile video owner token lifecycle with cookie-based production CRM; no production video navigation or mutation authority yet'],
  sourceReconciled:false,stagingAuthorized:false,productionAuthorized:false,deployAuthorized:false};
 writeFileSync(resolve(root,'canonical-source-review.json'),JSON.stringify(report,null,2)+'\n');
 console.log('Source-derived review only: '+report.reviewFiles+' files, '+report.rewrites.length+' routes; no staging or deployment.');
