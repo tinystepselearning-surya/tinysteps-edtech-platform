@@ -57,6 +57,14 @@ jobs:
           CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           CI_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: node .github/ci/selective-route.mjs
+      - name: Require valid CI routing decision
+        env:
+          PROFILE: ${{ steps.selective.outputs.profile }}
+        run: |
+          case "$PROFILE" in
+            full|documentation|cloud-preflight|academy-ui|admissions-ui) ;;
+            *) echo "Invalid or missing CI routing decision" >&2; exit 1 ;;
+          esac
       - name: Validate focused change and routing policy
         if: steps.selective.outputs.profile != 'full'
         env:
@@ -70,6 +78,17 @@ jobs:
         run: |
           node --check scripts/admissions-crm-cloud-preflight.mjs
           node --test tests/admissions-crm-cloud-preflight.test.mjs
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+        if: steps.selective.outputs.profile == 'academy-ui' || steps.selective.outputs.profile == 'admissions-ui'
+      - name: Shared type safety for scoped UI changes
+        if: steps.selective.outputs.profile == 'academy-ui' || steps.selective.outputs.profile == 'admissions-ui'
+        run: npm run typecheck
+      - name: Focused Academy public UI and publication contracts
+        if: steps.selective.outputs.profile == 'academy-ui'
+        run: node --test tests/academy-performance.test.mjs tests/academy-public-release.test.mjs tests/academy-public-indexing.test.mjs tests/academy-canonical-enquiry.test.mjs tests/search-release.test.mjs
+      - name: Focused Admissions public UI and publication contracts
+        if: steps.selective.outputs.profile == 'admissions-ui'
+        run: node --test tests/admissions-institutional-copy.test.mjs tests/admissions-smart-demo.test.mjs tests/admissions-academic-commercial-binding.test.mjs tests/admissions-college-discovery.test.mjs tests/search-release.test.mjs
       - run: npm ci --ignore-scripts --no-fund --no-audit
         if: steps.selective.outputs.profile == 'full'
       - name: Academic inventory and quality gap audit
