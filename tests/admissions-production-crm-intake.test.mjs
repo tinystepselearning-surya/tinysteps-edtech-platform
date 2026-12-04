@@ -294,7 +294,7 @@ test('preference mapping fails closed for synthetic programme mapping or inactiv
  const programme=f.rows.get('programmes/'+f.b.value.programmeBindings.mpc);programme.status='draft';
  assert.ok(!(await f.svc.inspect('valid',f.input)).programmeOptions.includes('mpc'));
  await assert.rejects(()=>f.svc.deliver('valid',command));
- programme.status='active';f.fail();
+ f.rows.get('programmes/'+f.b.value.programmeBindings.mpc).status='active';f.fail();
  await assert.rejects(()=>f.svc.deliver('valid',command),/Injected write failure/);
  assert.equal(f.rows.has('auditLogs/'+command.resolutionRequestId),false);
  assert.equal(Object.hasOwn(f.rows.get(f.sourcePath),'crmPreferenceResolution'),false);
