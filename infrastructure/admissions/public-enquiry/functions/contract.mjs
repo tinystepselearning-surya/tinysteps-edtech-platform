@@ -3,6 +3,11 @@ import {createHash,createHmac,randomUUID} from 'node:crypto';
 import {validRetentionDays} from './lifecycle.mjs';
 export const project='tiny-steps-admissions';
 export const academyOrigin='https://academy.tinystepslearning.com';
+export const campusOrigin='https://admissions.tinystepslearning.com';
+export const campusNoticeVersion='sri-raama-web-callback-v1';
+export const campusWebProgrammes=Object.freeze(['mpc','bipc','jee','neet','tg-eapcet','mec','cec','undecided']);
+export const campusWebCampuses=Object.freeze(['kukatpally','nizampet','mehdipatnam','miyapur-ac','miyapur-girls','gudimalkapur']);
+export const campusWebLevels=Object.freeze(['class-10','class-11','class-12','completed-class-12','other']);
 export const hub='/online-coaching/';
 export const noticeVersion='academy-enquiry-response-v1';
 export const simplifiedNoticeVersion='academy-enquiry-response-v2';
@@ -33,6 +38,16 @@ function normalizePersonName(value){
  if(name.length<2||name.length>80||!/[\p{L}]/u.test(name))invalid();
  return name;
 }
+// Campus web source is not the existing administrator-recorded physical source (v4).
+export function validateCampusEnquiry(input){
+ const keys=['version','requestId','landingPath','programme','campusPreference','adultName','studentName','mobile','level','adultAttested','callbackRequested','noticeVersion'];
+ if(!exact(input,keys)||input.version!==5||!uuid(input.requestId)||!campusWebProgrammes.includes(input.programme)||!campusWebLevels.includes(input.level)||!(input.campusPreference===null||campusWebCampuses.includes(input.campusPreference))||input.adultAttested!==true||input.callbackRequested!==true||input.noticeVersion!==campusNoticeVersion)invalid();
+ const root='/sri-raama/',routes=[root,root+'apply/',root+'campuses/',root+'programmes/',root+'fees/',...campusWebCampuses.map(k=>root+'campuses/'+k+'/'),...campusWebProgrammes.filter(k=>k!=='undecided').map(k=>root+'programmes/'+k+'/')];
+ if(!routes.includes(input.landingPath))invalid();
+ if(campusWebCampuses.some(k=>input.landingPath===root+'campuses/'+k+'/'&&input.campusPreference!==k))invalid();
+ if(campusWebProgrammes.some(k=>input.landingPath===root+'programmes/'+k+'/'&&input.programme!==k))invalid();
+ return Object.freeze({version:5,requestId:input.requestId,origin:campusOrigin,landingPath:input.landingPath,programme:input.programme,campusPreference:input.campusPreference,adultName:normalizePersonName(input.adultName),studentName:normalizePersonName(input.studentName),mobile:normalizeMobile(input.mobile),level:input.level,adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion,marketingAuthorized:false,channel:'physical',funnel:'campus'});
+}
 export function validateEnquiry(input){
  if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===3){
   if(!exact(input,familyKeys)||!uuid(input.requestId)||!canonicalEnquiryPaths.includes(input.landingPath)||!programmes.includes(input.programme)||input.programme==='bitsat-preparation'||!simpleLevels.includes(input.level)||input.callbackRequested!==true||input.adultAttested!==true||input.noticeVersion!==familyNoticeVersion)invalid();
@@ -56,13 +71,13 @@ export function validateEnquiry(input){
  return Object.freeze({version:1,requestId:input.requestId,origin:academyOrigin,landingPath:input.landingPath,programme:input.programme,adultName,mobile:normalizeMobile(input.mobile),level:input.level,stream:input.stream,preparationNeed:input.preparationNeed,adultAttested:true,callbackRequested:true,noticeVersion,marketingAuthorized:false,channel:'online',funnel:'online'});
 }
 // Explicit server-owned policy; no activation merely by importing this module.
-export function createEnquiryService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID}={}){
- const validPolicy=enabled===true&&store&&typeof store.accept==='function'&&validRetentionDays(retentionDays)&&typeof rateSecret==='string'&&rateSecret.length>=32;
+export function createEnquiryService({enabled=false,store,retentionDays,rateSecret,now=Date.now,receiptId=randomUUID,channel='online'}={}){
+ const validPolicy=['online','physical'].includes(channel)&&enabled===true&&store&&typeof store.accept==='function'&&validRetentionDays(retentionDays)&&typeof rateSecret==='string'&&rateSecret.length>=32;
  return async (input,verifiedClient)=>{
   if(!validPolicy)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   // A verified App Check app and server-derived rate subject are mandatory, not body fields.
   if(!verifiedClient||verifiedClient.verified!==true||typeof verifiedClient.appId!=='string'||!verifiedClient.appId||typeof verifiedClient.rateSubject!=='string'||!verifiedClient.rateSubject||verifiedClient.rateSubject.length>128)throw new EnquiryError(403,'VERIFICATION_REQUIRED');
-  const data=validateEnquiry(input),time=now();
+  const data=channel==='physical'?validateCampusEnquiry(input):validateEnquiry(input),time=now();
   if(!Number.isSafeInteger(time)||time<0||time+retentionDays*86400000>8640000000000000)throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
   const fingerprint=createHmac('sha256',rateSecret).update(JSON.stringify(data)).digest('hex');
   const key=value=>createHmac('sha256',rateSecret).update(value).digest('hex');
@@ -70,7 +85,7 @@ export function createEnquiryService({enabled=false,store,retentionDays,rateSecr
   const rateKeys=[{id:key('contact:'+data.mobile+':'+window),limit:4},{id:key('client:'+verifiedClient.rateSubject+':'+window),limit:12}];
   const receipt=receiptId();
   if(!uuid(receipt))throw new EnquiryError(503,'INTAKE_UNAVAILABLE');
-  const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:data.adultAttested,callbackRequested:true,noticeVersion:data.noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:'academy-website'};
+  const record={...data,state:'new',receipt,receivedAt:new Date(time),expiresAt:new Date(time+retentionDays*86400000),consent:{adultAttested:data.adultAttested,callbackRequested:true,noticeVersion:data.noticeVersion,recordedAt:new Date(time),marketingAuthorized:false},scope:{canonicalOrganisationId:null,canonicalProgrammeId:null,canonicalCourseId:null,canonicalCampusId:null},contactVerified:false,source:channel==='physical'?'sri-raama-website':'academy-website'};
   const result=await store.accept({id:data.requestId,fingerprint,record,rateKeys,acceptedAtMs:time,clock:now,rateExpiry:new Date((window+2)*3600000)});
   return {receipt:result.receipt,state:'received'};
  };

@@ -3353,6 +3353,13 @@
           }
         }
       }
+    },
+    {
+      "path": "infrastructure/admissions/public-enquiry/functions/contract.mjs",
+      "previousBlob": "7df30230e40801164acc45a08a043e965197dc7c",
+      "currentBlob": "dc708ce1c88c4935b589b16756fd3ebd640145ec",
+      "commit": "b165334f9dab2a30f0bb7fd5e975f79a572ebc9a",
+      "reason": "CRM-L04 introduces distinct version-5 campus web intake and physical-source validation, retaining the historical version-3 Academy intake contract and independent administrator-recorded physical source; no canonical registry or production storage authorization."
     }
   ]
 }

@@ -130,9 +130,29 @@ jobs:
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/build-admissions-crm-production-runtime.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - name: Verify packaged CRM Firebase SDK loading (offline runtime import)
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+        run: |
+          npm ci --prefix release-evidence/admissions-crm-production/functions --ignore-scripts --no-fund --no-audit
+          node --input-type=module -e "import assert from 'node:assert/strict'; const runtime=await import('./release-evidence/admissions-crm-production/functions/index.mjs'); assert.equal(typeof runtime.admissionsCrm,'function'); assert.equal(typeof runtime.admissionsOwnerSession,'function'); console.log('Packaged function exports loaded; no cloud operations.');"
+          rm -rf release-evidence/admissions-crm-production/functions/node_modules
       - run: node scripts/prepare-admissions-crm-production-release.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node --test tests/admissions-video-library.test.mjs tests/admissions-video-placement.test.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node --check scripts/admissions-video-live-release.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/verify-admissions-video-experience-browser.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/prepare-admissions-video-release.mjs --publication-ready
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/prepare-admissions-video-release.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/verify-admissions-canonical-source-review.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/verify-admissions-crm-dashboard-browser.mjs --joint-video
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/verify-admissions-crm-review-browser.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
@@ -190,6 +210,12 @@ jobs:
             release-evidence/admissions-crm-production/index-proposal.json
             release-evidence/admissions-crm-production/retention-proposal.json
             release-evidence/admissions-crm-production/review/manifest.json
+            release-evidence/admissions-crm-production/review/search-report.json
+            release-evidence/admissions-crm-production/review/canonical-source-review.json
+            release-evidence/admissions-video-release/release-review.json
+            release-evidence/admissions-video-release/joint-admin-manifest.json
+            release-evidence/admissions-video-release/joint-admin-search-report.json
+            release-evidence/admissions-video-release/joint-admin-browser-acceptance.json
             release-evidence/admissions-crm-production/review/browser-review-acceptance.json
           if-no-files-found: error
       - name: Prepare exact-source verified Hosting bundle
@@ -207,5 +233,39 @@ jobs:
           name: ci-verified-admissions-hosting-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-verified-admissions/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Build native analytics for the held joint Admissions release (review only)
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+        run: |
+          node --test tests/native-analytics-release.test.mjs
+          node scripts/prepare-native-analytics-release.mjs admissions release-evidence/admissions-video-release/site release-evidence/admissions-video-release/joint-admin-manifest.json release-evidence/admissions-video-release/firebase-config-proposal.json release-evidence/native-analytics-admissions-joint
+      - name: Verify native analytics CSP and isolated browser bootstrap (no Google traffic)
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          for candidate in native-analytics-admissions-joint; do
+            node scripts/verify-native-analytics-hosting.mjs prepare admissions "release-evidence/$candidate"
+            npx --yes firebase-tools@15.37.0 emulators:exec --non-interactive --only hosting --project demo-native-analytics-admissions --config "release-evidence/$candidate/firebase.analytics-emulator.json" "node scripts/verify-native-analytics-hosting.mjs verify admissions release-evidence/$candidate"
+          done
+      - name: Verify consolidated offline Admissions release (no deployment)
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+        run: node scripts/verify-admissions-release-consolidation.mjs
+      - name: Upload native analytics review evidence (not deployment approval)
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-analytics-admissions-review-${{ github.run_attempt }}
+          path: |
+            release-evidence/native-analytics-admissions-joint/manifest.json
+            release-evidence/native-analytics-admissions-joint/hosting-proposal.json
+            release-evidence/native-analytics-admissions-joint/search-report.json
+            release-evidence/native-analytics-admissions-joint/analytics-review.json
+            release-evidence/native-analytics-admissions-joint/offline-browser-acceptance.json
+            release-evidence/admissions-release-consolidation.json
           if-no-files-found: error
           retention-days: 7
