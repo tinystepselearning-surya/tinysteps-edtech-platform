@@ -2,7 +2,7 @@
   "version": 1,
   "status": "allocation-proposal-not-approved",
   "productionAuthorized": false,
-  "sourceCommit": "51cbe2b4bfae480273e9147821c652578728591e",
+  "sourceCommit": "f00e0b3a70c554af311cb702d23e71e29452c8aa",
   "registryDependency": {
     "repository": "tinystepselearning-surya/tinysteps-react-v1",
     "pr": 968,
@@ -96,14 +96,16 @@
       "path": "auditLogs/{eventId}",
       "fields": [
         "crmWorkflowReceipt",
-        "crmExpiresAt"
+        "crmExpiresAt",
+        "crmPreferenceReceipt"
       ]
     },
     {
       "family": "existing-public-enquiry-source",
       "path": "publicEnquiries/{requestId}",
       "fields": [
-        "crmDelivery"
+        "crmDelivery",
+        "crmPreferenceResolution"
       ]
     },
     {
@@ -136,7 +138,9 @@
         "value.scope",
         "value.programmeBindings",
         "value.qualificationApproved",
-        "value.contactAccessApproved"
+        "value.contactAccessApproved",
+        "value.preferenceBindings",
+        "value.campusWebApproved"
       ]
     },
     {
@@ -175,9 +179,24 @@
         "expiresAt",
         "fingerprint",
         "consent",
-        "crmDelivery"
+        "crmDelivery",
+        "crmPreferenceResolution"
       ],
-      "purpose": "Administrator-recorded callback request from telephone/email/walk-in; no public web ingestion or campus assignment."
+      "purpose": "Administrator-recorded callback request from telephone/email/walk-in; no campus assignment. Definite programme uses canonical ID; explicit unresolved eapcet/undecided preference uses null original programmeId, verified HMAC, and atomic audited resolution before lead creation."
+    },
+    {
+      "family": "existing-public-enquiry-source",
+      "path": "publicEnquiries/{requestId}",
+      "discriminator": {
+        "version": 5,
+        "channel": "physical",
+        "source": "sri-raama-website"
+      },
+      "fields": [
+        "crmDelivery",
+        "crmPreferenceResolution"
+      ],
+      "purpose": "Public campus callback with unallocated canonical scope until delivery; unresolved preference is retained until authorized selection."
     }
   ],
   "rules": {
@@ -189,13 +208,17 @@
     "sharedAuditTtlField": "crmExpiresAt",
     "optionalCases": true,
     "physicalIntakeRequiresSeparateApprovedBinding": true,
-    "physicalPublicWebForm": false
+    "physicalPublicWebForm": "candidate-separate-approval-required",
+    "pendingPreferenceContact": "authenticated point read only; current callback consent, binding, scope, source HMAC and expiry; no persistent contact copy",
+    "pendingPreferencePolicy": "only eapcet and undecided; selected direct active same-tenant programme; original source and interest immutable"
   },
   "approvalRequired": [
     "central registry allocation and compatibility",
     "actual canonical institution/programme mapping",
     "collection-group TTL impact",
     "privacy and purpose-limited contact access",
-    "runtime IAM and exact-head CI"
+    "runtime IAM and exact-head CI",
+    "approve nullable manual source programmeId discriminator, preference resolution receipt and physical binding nested field contracts",
+    "verify mixed version inbox query against existing indexes"
   ]
 }
