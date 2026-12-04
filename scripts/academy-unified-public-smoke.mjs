@@ -7,6 +7,7 @@ import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {verifyIndexablePage} from './academy-public-indexing.mjs';
+import {forEachBounded} from './ci-bounded-read.mjs';
 import {coachingRoutes,enquiryHref} from '../packages/academy/site/online-coaching-routes.mjs';
 import {canonicalEnquiryEntries,coachingRedirects,retiredBitsatPath} from '../packages/academy/site/canonical-enquiry-experience.mjs';
 const dir=resolve(process.argv[2]??'release-evidence/academy-unified-public'),manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
@@ -17,14 +18,14 @@ const ctaProgrammes=coachingRoutes.filter(r=>r.id!=='bitsat-preparation').map(r=
 const ctaLevels=['completed-class-12','class-11','class-12','class-8-10','class-6-7'];
 assert.deepEqual(manifest.onlineEnquiryCta,{mode:'CANONICAL_WHATSAPP_SINGLE_SCREEN',routes:canonicalEnquiryEntries,contactInputsEnabled:false,networkSubmission:false});
 const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
-for(const f of manifest.files){
- const res=await fetch(origin+route(f.path),{redirect:'manual'});assert.equal(res.status,f.path==='404.html'?404:200,f.path);
+await forEachBounded(manifest.files,8,async f=>{
+ const res=await fetch(origin+route(f.path),{redirect:'manual',signal:AbortSignal.timeout(30000)});assert.equal(res.status,f.path==='404.html'?404:200,f.path);
  const bytes=Buffer.from(await res.arrayBuffer());
  assert.equal(createHash('sha256').update(bytes).digest('hex'),f.sha256,f.path);
  if(f.path.endsWith('index.html')){assert.match(bytes.toString('utf8'),/<link rel="icon" type="image\/svg\+xml" href="\/assets\/tiny-steps-icon.svg">/);verifyIndexablePage(bytes.toString('utf8'),route(f.path));assert.doesNotMatch(res.headers.get('x-robots-tag')??'',/noindex|nofollow/i,f.path);}
  if(f.path==='sitemap.xml'){const locs=[...bytes.toString('utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(locs,manifest.files.filter(x=>x.path.endsWith('index.html')).map(x=>'https://academy.tinystepslearning.com'+route(x.path)).sort());}
  assert.match(res.headers.get('content-security-policy')??'',/connect-src 'none'/);
-}
+});
 for(const p of ['/owner-review/','/review/academic/','/ap-eapcet/faculty/','/bitsat/','/unknown-academy-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
 for(const rule of coachingRedirects){const res=await fetch(origin+rule.source,{redirect:'manual'});assert.equal(res.status,301,rule.source);assert.equal(new URL(res.headers.get('location'),origin).pathname,rule.destination);}
 assert.equal((await fetch(origin+retiredBitsatPath,{redirect:'manual'})).status,404);
