@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Read-only authentication, Academy staging, or approved Academy promotion
+        description: Read-only authentication or reconciliation, Academy staging or approved promotion
         type: choice
-        options: [auth-check, stage, promote]
+        options: [auth-check, reconcile, stage, promote]
         default: auth-check
       site:
-        description: Target Hosting site (Admissions is auth-check only until reconciled)
+        description: Target Hosting site (Admissions is read-only until reconciled)
         type: choice
         options: [both, academy, admissions]
         default: both
@@ -48,6 +48,7 @@ jobs:
           EXPECTED_HEAD: ${{ inputs.expected_head }}
           REQUEST_MODE: ${{ inputs.mode }}
           REQUEST_SITE: ${{ inputs.site }}
+          EVENT_BEFORE: ${{ github.event.before }}
         run: node scripts/edx-hosting-deploy.mjs plan
   academy:
     needs: plan
@@ -90,14 +91,14 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v3
       - name: Resolve accumulated live release scope
         id: live_scope
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && needs.plan.outputs.mode == 'promote'
         run: node scripts/edx-hosting-deploy.mjs scope academy
       - name: Resolve existing exact-source PR artifact
-        if: needs.plan.outputs.mode != 'auth-check' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
         id: evidence
         run: node scripts/edx-hosting-deploy.mjs evidence
       - name: Verify and extract GitHub artifact
-        if: needs.plan.outputs.mode != 'auth-check' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
         env:
           ARTIFACT_ID: ${{ steps.evidence.outputs.artifactId }}
           ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifactDigest }}
@@ -120,25 +121,37 @@ jobs:
               z.extractall(sys.argv[2])
           PY
       - name: Verify artifact and preserve existing IndexNow key
-        if: needs.plan.outputs.mode != 'auth-check' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
         env:
           EDX_INDEXNOW_KEY: ${{ secrets.ACADEMY_INDEXNOW_KEY }}
           SOURCE_HEAD: ${{ steps.evidence.outputs.head }}
         run: node scripts/edx-hosting-deploy.mjs prepare "$SOURCE_HEAD" "$RUNNER_TEMP/academy-candidate"
       - name: Install pinned Firebase CLI
-        if: needs.plan.outputs.mode != 'auth-check' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
         run: npm install --global --ignore-scripts --no-audit --no-fund firebase-tools@15.37.0
       - name: Verify identity and execute approved Hosting mode
-        if: github.event_name != 'push' || steps.live_scope.outputs.needed == 'true'
+        if: needs.plan.outputs.mode != 'reconcile' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
         run: node scripts/edx-hosting-deploy.mjs "$RELEASE_MODE" academy "$RUNNER_TEMP/academy-candidate"
+      - name: Reconcile exact CI candidate with live Academy (read only)
+        if: needs.plan.outputs.mode == 'reconcile'
+        run: node scripts/edx-hosting-deploy.mjs reconcile academy "$RUNNER_TEMP/academy-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.mode == 'reconcile'
+        with:
+          name: academy-hosting-reconciliation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-reconciliation.json
+          if-no-files-found: error
+          retention-days: 7
   admissions:
     needs: plan
-    if: needs.plan.outputs.mode == 'auth-check' && (needs.plan.outputs.scope == 'both' || needs.plan.outputs.scope == 'admissions')
+    if: (needs.plan.outputs.mode == 'auth-check' || needs.plan.outputs.mode == 'reconcile') && (needs.plan.outputs.scope == 'both' || needs.plan.outputs.scope == 'admissions')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: admissions-hosting-production
     permissions:
       contents: read
+      pull-requests: read
+      actions: read
       id-token: write
     steps:
       - uses: actions/checkout@v4
@@ -165,6 +178,19 @@ jobs:
           project_id: ${{ vars.ADMISSIONS_FIREBASE_PROJECT_ID }}
       - uses: google-github-actions/setup-gcloud@v3
       - name: Read live Hosting inventory only
+        if: needs.plan.outputs.mode == 'auth-check'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/edx-hosting-deploy.mjs auth-check admissions
+      - name: Reconcile exact CI candidate with live Admissions (read only)
+        if: needs.plan.outputs.mode == 'reconcile'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/edx-hosting-deploy.mjs reconcile admissions "$RUNNER_TEMP/admissions-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.mode == 'reconcile'
+        with:
+          name: admissions-hosting-reconciliation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/admissions-reconciliation.json
+          if-no-files-found: error
+          retention-days: 7
