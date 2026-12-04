@@ -1,5 +1,5 @@
-// Read-only Firestore transaction adapter for the initial catalogue candidate.
- // Not exported by any deployed function or CLI. Never creates or updates a document.
+// Shared server-owned read phase and public read-only rehearsal for the catalogue.
+// No deployed endpoint or CLI. This module does not stage any writes.
 import {readFileSync} from 'node:fs';
 import {withVerifiedOwnerRead,project} from '../owner-portal/functions/owner-session.mjs';
 import {catalogueDraftCandidate,rehearseInitialCatalogue} from './academic-catalogue-initial-rehearsal.mjs';
@@ -18,11 +18,16 @@ function rows(snapshot){
 // Full bounded initial inventory, not a query filtered by status or tenant. This
 // intentionally fails if unrelated academic records appear; later catalogue
 // expansion needs a separate scoped adoption/reuse workflow.
-export async function readInitialCatalogueTransaction({db,auth,token}){
+function checkAdapter({db,auth}){
  need(db?.projectId===project&&db?.databaseId==='(default)'&&auth?.app?.options?.projectId===project,'TARGET');
  need(typeof auth.verifyIdToken==='function'&&typeof db.runTransaction==='function','ADAPTER');
- return db.runTransaction(async tx=>{
-  const read=async path=>(await tx.get(db.doc(path))).data()??null;
+}
+// Server-owned callback receives verified principal and point-read partner inside
+// the SAME transaction. Never expose this function as a browser-facing endpoint.
+export async function inspectInitialCatalogueWithinTransaction({db,auth,token,tx},use){
+ checkAdapter({db,auth});
+ need(typeof tx?.get==='function'&&typeof use==='function','ADAPTER');
+ const read=async path=>(await tx.get(db.doc(path))).data()??null;
   return withVerifiedOwnerRead({token,verify:t=>auth.verifyIdToken(t,true),readTransaction:fn=>fn(read)},async principal=>{
    need(principal.organisationId===companyId,'OWNER_ORGANISATION');
    const candidate=catalogueDraftCandidate(principal.tenantId);
@@ -52,7 +57,11 @@ export async function readInitialCatalogueTransaction({db,auth,token}){
    const plan=rehearseInitialCatalogue({...spec.target,tenantId:principal.tenantId,coverage:Object.fromEntries(families.map(f=>[f,'complete-all-statuses'])),records,pointReads});
    // Do not expose raw organisation records, identity fields, tokens or contact data.
    // A successful transaction read does not authorize writes or attest registry/IAM adoption.
-   return {mode:'OWNER_READ_TRANSACTION_REHEARSAL',productionAuthorized:false,registryAdopted:false,deployAuthorized:false,ownerGrantRevision:principal.grantRevision,partner:{state:partnerState,candidateId:partnerId},bindings,plan:{sha256:plan.sha256,counts:plan.counts,proposedDraftCreates:plan.proposedDraftCreates,acquisitionReviewOnly:plan.acquisitionReviewOnly},held:['registry and stable ID contract adoption','partner identity audit and write schema','effective runtime IAM verification','write transaction and audit','CRM binding and activation']};
+   const review={mode:'OWNER_READ_TRANSACTION_REHEARSAL',productionAuthorized:false,registryAdopted:false,deployAuthorized:false,ownerGrantRevision:principal.grantRevision,partner:{state:partnerState,candidateId:partnerId},bindings,plan:{sha256:plan.sha256,counts:plan.counts,proposedDraftCreates:plan.proposedDraftCreates,acquisitionReviewOnly:plan.acquisitionReviewOnly},held:['registry and stable ID contract adoption','partner identity audit and write schema','effective runtime IAM verification','write transaction and audit','CRM binding and activation']};
+   return use({review,principal,partnerPoint,read});
   });
- },{readOnly:true});
+}
+export async function readInitialCatalogueTransaction({db,auth,token}){
+ checkAdapter({db,auth});
+ return db.runTransaction(tx=>inspectInitialCatalogueWithinTransaction({db,auth,token,tx},({review})=>review),{readOnly:true});
 }
