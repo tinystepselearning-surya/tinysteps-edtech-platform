@@ -7,21 +7,26 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {inspect,safeApiFailure} from './preflight.mjs';
 import {previewInitialCatalogueAtomicTransaction,applyInitialCatalogueAtomicTransaction} from './academic-catalogue-atomic-provisioning.mjs';
+import {previewCrmPublication,applyCrmPublication} from './academic-catalogue-crm-publication.mjs';
 const project='tiny-steps-admissions';
 const release=JSON.parse(readFileSync(new URL('./academic-catalogue-provisioning-release.json',import.meta.url),'utf8'));
 const requireSdk=createRequire(new URL('../owner-portal/functions/package.json',import.meta.url));
 const need=(ok,code)=>{if(!ok)throw Error('CATALOGUE_OPERATOR_'+code);};
 export function validateOperatorInvocation({args,env,isTTY,manifest=release}){
- need(Array.isArray(args)&&args.length===2&&['--preview','--apply'].includes(args[0])&&/^[a-f0-9]{40}$/.test(args[1]),'USAGE');
+ need(Array.isArray(args)&&args.length===2&&['--preview','--apply','--preview-publication','--apply-publication'].includes(args[0])&&/^[a-f0-9]{40}$/.test(args[1]),'USAGE');
  need(!env.CI&&!env.GITHUB_ACTIONS&&!env.FIRESTORE_EMULATOR_HOST&&!env.FIREBASE_AUTH_EMULATOR_HOST&&!env.FUNCTIONS_EMULATOR,'LOCAL_ONLY');
  for(const k of ['GCLOUD_PROJECT','GOOGLE_CLOUD_PROJECT','GCP_PROJECT'])need(!env[k]||env[k]===project,'PROJECT_ENV');
- const apply=args[0]==='--apply';
+ const publication=args[0].endsWith('-publication'),apply=args[0].startsWith('--apply');
  if(apply){
   need(manifest.status==='APPROVED_INITIAL_CATALOGUE_ONLY'&&manifest.productionAuthorized===true&&manifest.registryAdopted===true,'RELEASE_HOLD');
-  need(env.ADMISSIONS_CATALOGUE_CONFIRM==='CREATE INITIAL CATALOGUE ONLY IN tiny-steps-admissions; NO COMPETING WRITES','CONFIRMATION');
+  if(publication){
+   const a=manifest.crmPublicationApproval;
+   need(a?.productionWrite===true&&a.storageApproved===true&&a.privacyApproved===true&&a.retentionVerified===true&&a.contactAccessApproved===true&&a.campusWebApproved===true&&a.runtimeIamVerified===true&&a.exactHeadAccepted===true&&a.exclusiveWriter===true&&/^[a-f0-9]{64}$/.test(a.approvedPlanSha256??'')&&Number.isSafeInteger(a.ownerGrantRevision)&&a.ownerGrantRevision>0,'PUBLICATION_HOLD');
+   need(env.ADMISSIONS_CRM_PUBLICATION_CONFIRM==='PUBLISH CRM PROGRAMME MAPPINGS ONLY IN tiny-steps-admissions','CONFIRMATION');
+  }else need(env.ADMISSIONS_CATALOGUE_CONFIRM==='CREATE INITIAL CATALOGUE ONLY IN tiny-steps-admissions; NO COMPETING WRITES','CONFIRMATION');
  }
  need(!isTTY,'TOKEN_VIA_PRIVATE_STDIN_REQUIRED');
- return {apply,expectedHead:args[1]};
+ return {apply,expectedHead:args[1],...(publication?{publication:true}:{})};
 }
 export function parseOwnerToken(value){
  const token=value.trim();
@@ -29,7 +34,7 @@ export function parseOwnerToken(value){
  return token;
 }
 async function main(){
- const {apply,expectedHead}=validateOperatorInvocation({args:process.argv.slice(2),env:process.env,isTTY:process.stdin.isTTY});
+ const {apply,publication,expectedHead}=validateOperatorInvocation({args:process.argv.slice(2),env:process.env,isTTY:process.stdin.isTTY});
  const git=args=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','ignore'],timeout:15000}).trim();
  const head=git(['rev-parse','HEAD']);
  need(head===expectedHead&&git(['status','--porcelain','--untracked-files=no'])==='','EXACT_CLEAN_HEAD');
@@ -56,11 +61,11 @@ async function main(){
   const expectedRules=readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');
   const preflight=await inspect({uid:owner.uid,email:owner.email,request,expectedRules});
   need(preflight.projectActive&&preflight.billingEnabled&&preflight.owner.enabled&&preflight.owner.emailVerified&&preflight.owner.signInObserved,'INFRASTRUCTURE');
-  const required=['datastore.entities.get','datastore.entities.list','datastore.entities.create'];
+  const required=['datastore.entities.get','datastore.entities.list','datastore.entities.create',...(publication?['datastore.entities.update']:[])];
   const perms=await request('https://cloudresourcemanager.googleapis.com/v1/projects/'+project+':testIamPermissions',{permissions:required});
   const missing=required.filter(p=>!(perms.permissions??[]).includes(p));
   if(apply)need(preflight.rules.matchesRepositoryDenyAll&&missing.length===0,'LIVE_PREFLIGHT_HOLD');
-  const result=apply?await applyInitialCatalogueAtomicTransaction({db,auth,token,confirmation:process.env.ADMISSIONS_CATALOGUE_CONFIRM}):await previewInitialCatalogueAtomicTransaction({db,auth,token});
+  const result=publication?(apply?await applyCrmPublication({db,auth,token,confirmation:process.env.ADMISSIONS_CRM_PUBLICATION_CONFIRM}):await previewCrmPublication({db,auth,token})):(apply?await applyInitialCatalogueAtomicTransaction({db,auth,token,confirmation:process.env.ADMISSIONS_CATALOGUE_CONFIRM}):await previewInitialCatalogueAtomicTransaction({db,auth,token}));
   console.log(JSON.stringify({sourceHead:head,target:preflight.target,rulesExactMatch:preflight.rules.matchesRepositoryDenyAll,missingOperatorPermissions:missing,...result},null,2));
  }finally{await deleteApp(app);}
 }
