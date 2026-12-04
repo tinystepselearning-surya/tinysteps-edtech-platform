@@ -223,7 +223,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
    guard(token);need(exact(input,[]));
    return run(async tx=>{
     const b=await currentBinding(tx,token,null);
-    if(channel==='physical')return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:[...Object.keys(b.programmes),...Object.keys(b.preferences)].filter(x=>physicalProgrammes.includes(x)),...(Object.keys(b.preferences).length?{manualProgrammes:[...Object.keys(b.programmes),...(manualPendingEnabled(b)?Object.keys(b.preferences):[])].filter(x=>physicalProgrammes.includes(x))}:{}),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source','summarize-physical-leads',...(inboxEnabled(b)?['list-physical-inbox','deliver-physical-source']:[]),...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact']:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
+    if(channel==='physical')return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:[...Object.keys(b.programmes),...Object.keys(b.preferences)].filter(x=>physicalProgrammes.includes(x)),...(Object.keys(b.preferences).length?{manualProgrammes:[...Object.keys(b.programmes),...(manualPendingEnabled(b)?Object.keys(b.preferences):[])].filter(x=>physicalProgrammes.includes(x))}:{}),operations:['list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','inspect-physical-source','summarize-physical-leads',...(inboxEnabled(b)?['list-physical-inbox','deliver-physical-source']:[]),...(validRetentionDays(physicalRetentionDays)&&b.contactAccessApproved?['create-physical-lead']:[]),...(b.contactAccessApproved?['get-physical-lead-contact',...(inboxEnabled(b)&&Object.keys(b.preferences).length?['get-physical-pending-preference-contact']:[])]:[]),...(b.qualificationApproved?['qualify-physical-lead']:[])]};
     return {...(b.owner?{owner:b.owner}:{}),bindingRevision:b.revision,scope:{organisationId:b.scope.organisationId,channel:b.scope.channel},programmes:Object.keys(b.programmes),operations:['inspect-online-source','deliver-online-source','list-online-leads','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','list-online-follow-ups','summarize-online-leads',...(b.contactAccessApproved?['get-online-lead-contact']:[]),...(b.qualificationApproved?['qualify-online-lead']:[]),...(b.casePolicy?.openApproved===true?['open-online-case','get-online-case']:[])]};
    },{readOnly:true});
   },
@@ -368,6 +368,18 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      incoming={total:eligible,complete:sourcePage.docs.length<=limit,scanned:Math.min(limit,sourcePage.docs.length),excluded:skipped};
     }
     return {total,metrics,programmes,incoming,scanned:Math.min(limit,result.docs.length),excluded,complete:result.docs.length<=limit,limit,programme:p,asOf:new Date(asOf).toISOString(),countType:'validated-leads'};
+   },{readOnly:true});
+  },
+  // Point-only callback access for unresolved physical enquiries. No contact
+  // fields are added to the inbox, lead records, audit, or browser recovery.
+  async getPendingPreferenceContact(token,input){
+   guard(token);need(channel==='physical');validateInput(input);
+   return run(async tx=>{
+    const b=await currentBinding(tx,token,input.expectedBindingRevision);
+    need(b.contactAccessApproved);
+    const {raw,source,preference,selection,existing,programmeId}=await resolve(tx,token,input,b);
+    need(preference&&selection===null&&existing===null&&programmeId===null&&source.callbackRequested===true);
+    return {sourceRequestId:source.requestId,adultName:raw.adultName,studentName:raw.studentName,mobile:raw.mobile,callbackRequested:true,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async getLeadContact(token,input){
