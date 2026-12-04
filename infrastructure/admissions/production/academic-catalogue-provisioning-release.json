@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "status": "HOLD",
+  "productionAuthorized": false,
+  "registryAdopted": false,
+  "approvedRegistryCommit": null,
+  "target": {
+    "project": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "database": "(default)",
+    "region": "asia-south1"
+  },
+  "approval": {
+    "partnerStorage": false,
+    "stableIdentifiers": false,
+    "atomicPlanSha256": null,
+    "ownerGrantRevision": null,
+    "iamAndExclusiveWriter": false,
+    "exactHeadRelease": false,
+    "productionWrite": false
+  },
+  "scope": {
+    "academicDraftRecords": 41,
+    "partnerOrganisation": 1,
+    "auditEvent": 1,
+    "crmBindings": 0,
+    "activation": false
+  },
+  "note": "Candidate release gate. Prior owner-bootstrap exception applies only to nine original owner records. Do not reuse it for catalogue writes. No production authorization or central allocation implied. Exact live preconditions must be checked again inside the eventual transaction."
+}
