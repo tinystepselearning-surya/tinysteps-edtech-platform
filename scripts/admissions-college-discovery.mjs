@@ -8,9 +8,9 @@ export const base='/sri-raama/', origin='https://admissions.tinystepslearning.co
 const data=[
   [
     "junior-colleges-in-hyderabad",
-    "Best Intermediate and junior colleges in Hyderabad: comparison guide",
+    "Best Intermediate Colleges in Hyderabad: Guide",
     "How to choose the best Intermediate college in Hyderabad",
-    "Compare the best-fit Intermediate and junior colleges in Hyderabad by streams, academic evidence, teaching, commute, residential options and student support. Explore six Sri Raama campuses.",
+    "Compare Intermediate and junior colleges in Hyderabad by streams, results, teaching, travel and residential options. Explore six Sri Raama campuses.",
     "The best junior college for a student is the one that matches their stream, academic goals, daily routine and support needs. Compare evidence rather than relying on a ranking advertisement alone.",
     [
       [
@@ -103,7 +103,7 @@ const data=[
   ],
   [
     "integrated-junior-colleges-in-hyderabad",
-    "Integrated junior colleges in Hyderabad: JEE, NEET and EAPCET",
+    "Integrated Junior Colleges in Hyderabad: JEE & NEET",
     "Integrated Intermediate colleges in Hyderabad",
     "Compare Intermediate with JEE Main and Advanced, NEET UG and TG/AP EAPCET preparation, including subject alignment and assessment.",
     "An integrated junior college coordinates Intermediate studies with competitive-examination preparation. The right choice depends on the student’s subject stream, target examination and ability to manage the workload.",
@@ -150,7 +150,7 @@ const data=[
   ],
   [
     "junior-colleges-in-telangana",
-    "Best Intermediate and junior colleges in Telangana: comparison guide",
+    "Best Intermediate Colleges in Telangana: Guide",
     "How to choose the best Intermediate college in Telangana",
     "Compare Intermediate and junior colleges across Telangana, including day study near home and Hyderabad residential options, streams, student support and admission visits.",
     "Families across Telangana can compare local day-scholar colleges with Hyderabad residential options. The decision should account for the chosen stream, travel, total cost, student wellbeing and academic support.",

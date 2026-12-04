@@ -110,3 +110,15 @@ test('canonical entity enrichment links institutional sources without changing p
  const jee=base+'programmes/jee/';
  assert.ok(parse(enrichInstitutionalEntity(jee,make(jee))).find(n=>n['@type']==='WebPage').citation.includes('https://sriraama.in/intermediate-mpc-with-jee-coaching-in-hyderabad/'));
 });
+
+test('previous metadata length advisories are corrected at the editorial source',()=>{
+ const reviewed=pages.filter(p=>['mpc','bipc','mec','cec'].includes(p.programme?.slug)||p.path==='/sri-rama/campus-life/').map(p=>intentFor(p));
+ assert.equal(reviewed.length,5);
+ const guides=discoveryRoutes.filter(r=>['/sri-raama/junior-colleges-in-hyderabad/','/sri-raama/junior-colleges-in-telangana/','/sri-raama/integrated-junior-colleges-in-hyderabad/'].includes(r.path));
+ assert.equal(guides.length,3);
+ for(const row of [...reviewed,...guides]){
+  assert.ok(row.title.length<=70,row.title);
+  assert.ok(row.description.length<=170,row.description);
+  assert.match(row.title,/Hyderabad|Telangana/);
+ }
+});

@@ -113,6 +113,7 @@ export function auditFinalSearch(out,routes){
  const report=inspectFinalSearch({routes,sitemap:readFileSync(resolve(out,'sitemap.xml'),'utf8'),robots:readFileSync(resolve(out,'robots.txt'),'utf8'),read:path=>{if(!safeRoute(path))return null;const p=resolve(out,file(path));return existsSync(p)?readFileSync(p,'utf8'):null;},assetExists:path=>{const p=resolve(out,'.'+path);return p.startsWith(resolve(out)+'/')&&existsSync(p)&&statSync(p).isFile();}});
  writeFileSync(resolve(out,'../final-search-audit.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Final search audit: '+report.indexable+' indexable routes, '+report.blocking.length+' blocking findings, '+report.advisory.length+' advisory findings');
+ for(const finding of report.advisory)console.log('Final search advisory: '+JSON.stringify(finding));
  assert.equal(report.blocking.length,0,JSON.stringify(report.blocking));
  return {mode:report.mode,indexable:report.indexable,held:report.held,sitemapUrls:report.sitemapUrls,reachableIndexable:report.reachableIndexable,blocking:report.blocking.length,advisory:report.advisory.length};
 }
