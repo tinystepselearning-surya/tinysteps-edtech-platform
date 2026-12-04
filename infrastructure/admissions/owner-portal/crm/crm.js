@@ -210,9 +210,15 @@ async function retry(){
   if(p.op==='create-physical-lead'&&!Object.hasOwn(p.data,'adultName')){
    const recovered=await api('inspect-physical-source',{expectedBindingRevision:p.data.expectedBindingRevision,sourceRequestId:p.data.requestId});
    if(recovered.deliveryState==='not-found'){reenterPhysical();return;}
-   if(recovered.deliveryState!=='delivered'||!recovered.lead?.leadId)throw Error('Original request cannot be confirmed.');result=recovered.lead;
+   if(recovered.deliveryState==='pending'&&recovered.selectionRequired===true&&recovered.requestId===p.data.requestId)result={sourceRequestId:recovered.requestId,deliveryState:'pending'};
+   else{if(recovered.deliveryState!=='delivered'||!recovered.lead?.leadId)throw Error('Original request cannot be confirmed.');result=recovered.lead;}
   }else result=await api(p.op,p.data);
  }catch(e){if(e.code==='COMMAND_REJECTED'&&p.op!=='create-physical-lead'){clearPending();recovery();await loadPage();msg('Update rejected before write. Review current status and try again.');return;}throw e;}
+ if(p.op==='create-physical-lead'&&result?.deliveryState==='pending'&&result.sourceRequestId===p.data.requestId){
+  clearPending();clearSummary();resetPhysicalForm();recovery();view='inbox';setTab();
+  try{await loadPage();msg('Enquiry saved. Confirm its programme in Incoming enquiries when ready.');}catch{msg('Enquiry saved; refresh Incoming enquiries to view it.');}
+  return;
+ }
  if(!uuid(result?.leadId)||(p.data.leadId&&result.leadId!==p.data.leadId))throw Error('Update response unconfirmed. Retry the original request.');
  clearPending();clearSummary();resetPhysicalForm();recovery();msg('Update confirmed. Refreshing records…');
  const id=p.data.leadId??result.leadId;view='leads';setTab();try{await loadPage();if(id&& !$('crm-view')?.hidden)await openLead(id);msg('Update confirmed.');}catch{msg('Update confirmed; record refresh unavailable. Use Refresh to reload.');}
