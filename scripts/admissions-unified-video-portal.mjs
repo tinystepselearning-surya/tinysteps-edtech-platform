@@ -81,7 +81,7 @@ export function patchCookieVideoPortal({html,js,css,video,videoCss}){
  " if(!isCurrent())throw Error('Session ended');",
  " const result=await post('/surya/api/videos/session/operate',data,{'X-Video-CSRF':csrf});",
  " if(!isCurrent())throw Error('Session ended');",
- " if(result.status===401){clearSession();throw Error('Session expired. Sign in again.');}",
+ " if(result.status===401||result.status===403){clearSession();throw Error('Administrator access unavailable. Sign in again.');}",
  " const body=await result.json();if(!result.ok)throw Error(body.error||'Video service unavailable');return body;",
  "}});"
  ].join('\n'));

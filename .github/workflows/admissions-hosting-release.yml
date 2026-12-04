@@ -152,6 +152,8 @@ jobs:
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
+      - run: node scripts/verify-admissions-crm-dashboard-browser.mjs --joint-video
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/verify-admissions-crm-review-browser.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node --test tests/search-release.test.mjs
@@ -211,6 +213,9 @@ jobs:
             release-evidence/admissions-crm-production/review/search-report.json
             release-evidence/admissions-crm-production/review/canonical-source-review.json
             release-evidence/admissions-video-release/release-review.json
+            release-evidence/admissions-video-release/joint-admin-manifest.json
+            release-evidence/admissions-video-release/joint-admin-search-report.json
+            release-evidence/admissions-video-release/joint-admin-browser-acceptance.json
             release-evidence/admissions-crm-production/review/browser-review-acceptance.json
           if-no-files-found: error
       - name: Prepare exact-source verified Hosting bundle
