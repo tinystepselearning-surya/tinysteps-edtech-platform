@@ -13,8 +13,8 @@ export const campusCatchments=Object.freeze({
  'miyapur-girls':['Miyapur','Calvary Road','Hafeezpet','Madinaguda','Chandanagar','Lingampally'],
 });
 export const residentialIntent=Object.freeze({
- title:'Residential Junior Colleges in Hyderabad for Telangana Students | Sri Raama',
- description:'Considering a residential intermediate college in Hyderabad from anywhere in Telangana? Compare Sri Raama study formats, hostel questions and integrated entrance preparation pathways.',
+ title:'Residential Junior Colleges in Hyderabad | Sri Raama',
+ description:'Explore Sri Raama residential Intermediate colleges in Hyderabad. Telangana families can compare hostel options, study formats and entrance preparation.',
  query:'residential junior colleges Telangana Hyderabad',
  question:'How can students from across Telangana choose residential intermediate education in Hyderabad?',
  answer:'Families from any Telangana district considering intermediate education in Hyderabad can explore Sri Raama’s published residential study options. Compare boys’ and girls’ accommodation, academic routines and eligibility with admissions. Ask about supervision, meals, health support, parent visits, room arrangements and travel-home arrangements before deciding. All six active campuses offer MPC, BiPC, MEC, CEC, IIT-JEE, NEET and EAMCET (TG EAPCET) pathways; confirm residential eligibility and the batch schedule.'
