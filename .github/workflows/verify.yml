@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       verified_checkout: ${{ steps.source_identity.outputs.checkout }}
       verified_tree: ${{ steps.source_identity.outputs.tree }}
@@ -24,6 +24,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: ${{ vars.EDX_SELECTIVE_CI == 'enabled' && '0' || '1' }}
       - name: Require exact selected commit for manual verification
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
@@ -46,35 +47,102 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: package-lock.json
+      - name: Determine protected exact-source selective CI profile
+        id: selective
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_SELECTIVE_ENABLED: ${{ vars.EDX_SELECTIVE_CI }}
+          CI_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CI_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: node .github/ci/selective-route.mjs
+      - name: Require valid CI routing decision
+        env:
+          PROFILE: ${{ steps.selective.outputs.profile }}
+        run: |
+          case "$PROFILE" in
+            full|documentation|cloud-preflight|academy-ui|admissions-ui) ;;
+            *) echo "Invalid or missing CI routing decision" >&2; exit 1 ;;
+          esac
+      - name: Validate focused change and routing policy
+        if: steps.selective.outputs.profile != 'full'
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --check "$CI_BASE_SHA...$CI_HEAD_SHA"
+          node --test .github/ci/selective-route.test.mjs .github/ci/routing-plan.test.mjs
+      - name: Verify standalone CRM preflight without production credentials
+        if: steps.selective.outputs.profile == 'cloud-preflight'
+        run: |
+          node --check scripts/admissions-crm-cloud-preflight.mjs
+          node --test tests/admissions-crm-cloud-preflight.test.mjs
       - run: npm ci --ignore-scripts --no-fund --no-audit
+        if: steps.selective.outputs.profile == 'academy-ui' || steps.selective.outputs.profile == 'admissions-ui'
+      - name: Shared type safety for scoped UI changes
+        if: steps.selective.outputs.profile == 'academy-ui' || steps.selective.outputs.profile == 'admissions-ui'
+        run: npm run typecheck
+      - name: Focused Academy public UI and publication contracts
+        if: steps.selective.outputs.profile == 'academy-ui'
+        run: node --test tests/academy-performance.test.mjs tests/academy-public-release.test.mjs tests/academy-public-indexing.test.mjs tests/academy-canonical-enquiry.test.mjs tests/search-release.test.mjs
+      - name: Focused Admissions public UI and publication contracts
+        if: steps.selective.outputs.profile == 'admissions-ui'
+        run: node --test tests/admissions-institutional-copy.test.mjs tests/admissions-smart-demo.test.mjs tests/admissions-academic-commercial-binding.test.mjs tests/admissions-college-discovery.test.mjs tests/search-release.test.mjs
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+        if: steps.selective.outputs.profile == 'full'
       - name: Academic inventory and quality gap audit
+        if: steps.selective.outputs.profile == 'full'
         run: npm run audit:academy-academic
       - name: Capture academic inventory evidence
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: edx-academy-academic-inventory
           path: release-evidence/academy-academic-inventory.json
           if-no-files-found: ignore
       - run: npm test
+        if: steps.selective.outputs.profile == 'full'
       - run: npm run build
+        if: steps.selective.outputs.profile == 'full'
       - name: Dependency advisory gate
+        if: steps.selective.outputs.profile == 'full'
         run: npm audit --audit-level=high
       - name: Independent release plans (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         run: |
           mkdir -p release-evidence
           node scripts/release-plan.mjs academy tiny-steps-academy-7a886 tiny-steps-academy-7a886 > release-evidence/academy.json
           node scripts/release-plan.mjs admissions tiny-steps-admissions tiny-steps-admissions > release-evidence/admissions.json
       - uses: actions/upload-artifact@v4
+        if: steps.selective.outputs.profile == 'full'
         with:
           name: edx-release-plans
           path: release-evidence/
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        if: steps.selective.outputs.profile == 'full'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://([a-z0-9-]+\.ec2|azure)\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://([a-z0-9-]+\.ec2|azure)\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - name: Install isolated verification toolchain
+        if: steps.selective.outputs.profile == 'full'
         run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
           "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium
       - name: Browser checks through isolated Firebase Hosting emulators
+        if: steps.selective.outputs.profile == 'full'
         env:
           CI: "true"
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
@@ -85,26 +153,32 @@ jobs:
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy --config .edx-emulator-academy.json "node scripts/browser-hosting-smoke.mjs academy"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-admissions --config .edx-emulator-admissions.json "node scripts/browser-hosting-smoke.mjs admissions"
       - name: Build separate Academy review bundle
+        if: steps.selective.outputs.profile == 'full'
         run: |
           npm run build:academy-review
           node scripts/academy-review-plan.mjs tiny-steps-academy-7a886 academy-review > release-evidence/academy-review.json
           npm run audit:academy-seo
           node scripts/academy-publication-plan.mjs
       - uses: actions/upload-artifact@v4
+        if: steps.selective.outputs.profile == 'full'
         with:
           name: edx-academy-publication-plan
           path: release-evidence/academy-publication-plan.json
       - uses: actions/upload-artifact@v4
+        if: steps.selective.outputs.profile == 'full'
         with:
           name: edx-academy-seo-baseline
           path: release-evidence/academy-seo-baseline.json
       - name: Academy built review workflow (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         run: EDX_REVIEW_BUILT=1 EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools" node scripts/academy-lab-smoke.mjs
       - uses: actions/upload-artifact@v4
+        if: steps.selective.outputs.profile == 'full'
         with:
           name: edx-academy-review-plan
           path: release-evidence/academy-review.json
       - name: Academy route-wide SEO audit through isolated Hosting emulator
+        if: steps.selective.outputs.profile == 'full'
         env:
           CI: "true"
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
@@ -114,20 +188,22 @@ jobs:
           node scripts/prepare-academy-review-emulator.mjs
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-review --config .edx-emulator-academy-review.json "node scripts/academy-seo-route-audit.mjs"
       - name: Enforce Academy SEO regression gates
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/academy-seo-regression.mjs
       - name: Capture SEO regression evidence
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: edx-academy-seo-regression
           path: release-evidence/academy-seo-regression.json
           if-no-files-found: ignore
       - name: Verify R01 isolated review interface (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         env:
           EDX_TOOL_DIR: ${{ runner.temp }}/edx-tools
         run: node scripts/browser-admissions-r01-review.mjs
       - name: Capture browser evidence
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: edx-browser-evidence
@@ -135,10 +211,12 @@ jobs:
           if-no-files-found: ignore
 
       - name: Build public Academy candidate (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         run: |
           npm run build:academy-public
           node scripts/academy-public-seo-audit.mjs
       - name: Verify public-only Academy hosting
+        if: steps.selective.outputs.profile == 'full'
         env:
           CI: "true"
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
@@ -148,9 +226,10 @@ jobs:
           node scripts/prepare-academy-public-emulator.mjs
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-public --config .edx-emulator-academy-public.json "node scripts/academy-public-smoke.mjs"
       - name: Reconcile JEE Main technical acceptance evidence (no deployment)
+        if: steps.selective.outputs.profile == 'full'
         run: node scripts/academy-release-acceptance.mjs
       - name: Capture public release evidence
-        if: always()
+        if: always() && steps.selective.outputs.profile == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: edx-academy-public-candidate

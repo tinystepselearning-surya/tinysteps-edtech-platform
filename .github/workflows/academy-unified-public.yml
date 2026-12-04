@@ -33,17 +33,20 @@ on:
 permissions:
   contents: read
 jobs:
-  student:
-    outputs:
-      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
-      full_learning_digest: ${{ steps.bundle_full_learning.outputs.bundle_digest }}
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 12
+    outputs:
+      profile: ${{ steps.selective.outputs.profile }}
+      input_artifact: ${{ steps.input.outputs.name }}
+      input_sha: ${{ steps.input.outputs.sha }}
+      manifest_sha: ${{ steps.input.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: ${{ vars.EDX_SELECTIVE_CI == 'enabled' && '0' || '1' }}
       - name: Require exact selected commit for manual verification
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
@@ -60,15 +63,88 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: package-lock.json
+      - name: Determine protected exact-source selective CI profile
+        id: selective
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_SELECTIVE_ENABLED: ${{ vars.EDX_SELECTIVE_CI }}
+          CI_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CI_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: node .github/ci/selective-route.mjs
+      - name: Require valid CI routing decision
+        env:
+          PROFILE: ${{ steps.selective.outputs.profile }}
+        run: |
+          case "$PROFILE" in
+            full|documentation|cloud-preflight|academy-ui|admissions-ui) ;;
+            *) echo "Invalid or missing CI routing decision" >&2; exit 1 ;;
+          esac
       - run: npm ci --ignore-scripts --no-fund --no-audit
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
       - run: node scripts/build-academy-unified-public.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
       - run: node --test tests/search-release.test.mjs tests/academy-public-indexing.test.mjs
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
       - name: ILP inventory against exact unified candidate
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
         run: |
           node --test tests/ilp-academy-baseline.test.mjs
           node scripts/ilp-academy-baseline.mjs release-evidence/academy-unified-public/manifest.json
       - name: Validate final Academy search artifact
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
         run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
+      - name: Package exact shared browser input
+        id: input
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/academy-input.tar.gz" -C release-evidence academy-unified-public ilp-academy-baseline.json
+          printf 'name=academy-ci-input-%s\nsha=%s\nmanifest=%s\n' "$GITHUB_RUN_ATTEMPT" "$(sha256sum "$RUNNER_TEMP/academy-input.tar.gz" | cut -d' ' -f1)" "$(sha256sum release-evidence/academy-unified-public/manifest.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'academy-ui')
+        with:
+          name: ${{ steps.input.outputs.name }}
+          path: ${{ runner.temp }}/academy-input.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+  browser:
+    name: Academy browser / ${{ matrix.lane }}
+    needs: prepare
+    if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [public, chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.input_artifact }}
+          path: ${{ runner.temp }}/academy-input
+      - name: Restore exact verified build input
+        env:
+          INPUT_SHA: ${{ needs.prepare.outputs.input_sha }}
+          MANIFEST_SHA: ${{ needs.prepare.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_SHA" =~ ^[a-f0-9]{64}$ && "$MANIFEST_SHA" =~ ^[a-f0-9]{64}$ ]]
+          echo "$INPUT_SHA  $RUNNER_TEMP/academy-input/academy-input.tar.gz" | sha256sum --check --status
+          mkdir -p release-evidence
+          tar -xzf "$RUNNER_TEMP/academy-input/academy-input.tar.gz" -C release-evidence
+          node scripts/ci-academy-browser-evidence.mjs verify-input "$MANIFEST_SHA"
       - name: Prefer official Ubuntu archive when regional mirror is in use
         shell: bash
         run: |
@@ -84,22 +160,120 @@ jobs:
               echo "Official archive probe failed; retaining runner default mirror."
             fi
           fi
-      - run: |
+      - name: Install isolated browser and Firebase tools
+        env:
+          BROWSERS: ${{ matrix.lane == 'public' && 'chromium webkit' || matrix.lane }}
+        run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
-          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
-      - name: Verify complete student Hosting artifact
+          case "$BROWSERS" in
+            chromium|webkit|'chromium webkit') ;;
+            *) exit 1 ;;
+          esac
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps $BROWSERS
+      - name: Run assigned browser coverage on isolated Hosting
         env:
           CI: "true"
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+          LANE: ${{ matrix.lane }}
         run: |
+          set -euo pipefail
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
-          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-preview-smoke.mjs"
+          case "$LANE" in
+            public) command="node scripts/academy-unified-public-smoke.mjs && node scripts/ilp-browser-baseline.mjs && node scripts/ilp-canvas-browser-smoke.mjs && node scripts/ilp-workspace-browser-smoke.mjs && node scripts/ilp-block-builder-smoke.mjs" ;;
+            chromium|webkit) export EDX_EXAM_ENGINE="$LANE"; command="node scripts/ilp-exam-studio-smoke.mjs" ;;
+            *) exit 1 ;;
+          esac
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "$command"
+      - name: Collect exact-source lane evidence
+        env:
+          LANE: ${{ matrix.lane }}
+          MANIFEST_SHA: ${{ needs.prepare.outputs.manifest_sha }}
+        run: node scripts/ci-academy-browser-evidence.mjs collect "$MANIFEST_SHA" "$LANE" "$RUNNER_TEMP/academy-lane"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-ci-browser-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-lane/
+          if-no-files-found: error
+          retention-days: 7
+  student:
+    needs: [prepare, browser]
+    if: ${{ success() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui') }}
+    outputs:
+      bundle_digest: ${{ steps.bundle.outputs.bundle_digest }}
+      full_learning_digest: ${{ steps.bundle_full_learning.outputs.bundle_digest }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.input_artifact }}
+          path: ${{ runner.temp }}/academy-input
+      - name: Restore exact verified build input
+        env:
+          INPUT_SHA: ${{ needs.prepare.outputs.input_sha }}
+          MANIFEST_SHA: ${{ needs.prepare.outputs.manifest_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_SHA" =~ ^[a-f0-9]{64}$ && "$MANIFEST_SHA" =~ ^[a-f0-9]{64}$ ]]
+          echo "$INPUT_SHA  $RUNNER_TEMP/academy-input/academy-input.tar.gz" | sha256sum --check --status
+          mkdir -p release-evidence
+          tar -xzf "$RUNNER_TEMP/academy-input/academy-input.tar.gz" -C release-evidence
+          node scripts/ci-academy-browser-evidence.mjs verify-input "$MANIFEST_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: academy-ci-browser-public-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-evidence/public
+      - uses: actions/download-artifact@v4
+        with:
+          name: academy-ci-browser-chromium-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-evidence/chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: academy-ci-browser-webkit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-evidence/webkit
+      - name: Require and combine every browser lane before publication evidence
+        env:
+          MANIFEST_SHA: ${{ needs.prepare.outputs.manifest_sha }}
+        run: node scripts/ci-academy-browser-evidence.mjs join "$MANIFEST_SHA" "$RUNNER_TEMP/academy-evidence"
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
+      - if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
+        run: |
+          mkdir -p "$RUNNER_TEMP/edx-tools"
+          npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
       - name: ILP consolidated exact-head acceptance (no deployment)
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         run: node scripts/ilp-release-acceptance.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-unified-public-verification
           path: |
@@ -118,10 +292,16 @@ jobs:
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
       - name: Student question coverage and selection evidence
-        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
+        run: node --test tests/student-question-standard.test.mjs tests/programme-question-priorities.test.mjs tests/subject-question-priorities.test.mjs tests/agriculture-question-priorities.test.mjs tests/stem-question-priorities.test.mjs tests/commercial-question-priorities.test.mjs tests/ilp-concept-review.test.mjs
       - name: Compose and validate full-learning public candidate
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         run: node scripts/build-academy-full-learning-public.mjs
+      - name: Reconcile tracked and editorial destinations against exact search artifact
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
+        run: node scripts/verify-edx-priority-destinations.mjs academy release-evidence/academy-full-learning-public/search-report.json release-evidence/academy-full-learning-public/priority-destination-audit.json
       - name: Verify full-learning public Hosting (no deployment)
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         env:
           CI: "true"
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
@@ -130,15 +310,17 @@ jobs:
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-full-learning-public/firebase.unified-emulator.json "node scripts/academy-full-learning-public-smoke.mjs"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-full-learning-public-verification
           path: |
             release-evidence/academy-full-learning-public/manifest.json
             release-evidence/academy-full-learning-public/search-report.json
+            release-evidence/academy-full-learning-public/priority-destination-audit.json
             release-evidence/academy-full-learning-public/full-learning-hosting-verification.json
           if-no-files-found: ignore
       - name: Compose full-learning family intake review (no deployment)
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund firebase@13.4.0
           node scripts/build-academy-enquiry-browser-candidate.mjs
@@ -148,38 +330,41 @@ jobs:
           node scripts/full-family-intake-readiness.mjs --prepare-provider-stage
           node scripts/full-family-intake-readiness.mjs --verify-artifacts
       - uses: actions/upload-artifact@v4
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-full-family-intake-review
           path: release-evidence/academy-full-family-intake-release-review/
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-full-provider-stage-review
           path: release-evidence/academy-full-provider-stage/
           if-no-files-found: error
           retention-days: 7
       - name: Package full-learning public candidate
-        if: success()
+        if: success() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         run: tar -czf release-evidence/academy-full-learning-public.tar.gz -C release-evidence/academy-full-learning-public site firebase.unified-public.json manifest.json full-learning-hosting-verification.json search-report.json
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-full-learning-public-candidate
           path: release-evidence/academy-full-learning-public.tar.gz
           if-no-files-found: error
           retention-days: 7
       - name: Package verified student candidate
-        if: success()
+        if: success() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         run: tar -czf release-evidence/academy-unified-public.tar.gz -C release-evidence/academy-unified-public site firebase.unified-public.json manifest.json hosting-verification.json
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         with:
           name: academy-unified-public-candidate
           path: release-evidence/academy-unified-public.tar.gz
           if-no-files-found: error
           retention-days: 7
       - name: Prepare exact-source verified Hosting bundle
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         id: bundle
         env:
           CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -187,6 +372,7 @@ jobs:
           node --test .github/ci/hosting-bundle.test.mjs
           node .github/ci/hosting-bundle.mjs pack academy release-evidence/academy-unified-public release-evidence/academy-unified-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy"
       - name: Upload reusable Hosting bundle (no deployment)
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         uses: actions/upload-artifact@v4
         with:
           name: ci-verified-academy-hosting-${{ github.run_attempt }}
@@ -195,11 +381,13 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Prepare exact-source verified full-learning Hosting bundle
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         id: bundle_full_learning
         env:
           CI_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node .github/ci/hosting-bundle.mjs pack academy-full-learning release-evidence/academy-full-learning-public release-evidence/academy-full-learning-public/firebase.unified-public.json "$RUNNER_TEMP/ci-verified-academy-full-learning"
       - name: Upload reusable full-learning Hosting bundle (no deployment)
+        if: (needs.prepare.outputs.profile == 'full' || needs.prepare.outputs.profile == 'academy-ui')
         uses: actions/upload-artifact@v4
         with:
           name: ci-verified-academy-full-learning-hosting-${{ github.run_attempt }}

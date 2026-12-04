@@ -1,0 +1,196 @@
+name: Deploy to Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only authentication or reconciliation, Academy staging or approved promotion
+        type: choice
+        options: [auth-check, reconcile, stage, promote]
+        default: auth-check
+      site:
+        description: Target Hosting site (Admissions is read-only until reconciled)
+        type: choice
+        options: [both, academy, admissions]
+        default: both
+      expected_head:
+        description: Optional commit pin for recovery (leave blank to use current main)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: edx-firebase-main
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && github.repository_id == '1475540162'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      scope: ${{ steps.plan.outputs.scope }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Resolve release scope (no cloud credentials)
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDX_AUTO_DEPLOY_ENABLED: ${{ vars.EDX_AUTO_DEPLOY_ENABLED }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+          REQUEST_MODE: ${{ inputs.mode }}
+          REQUEST_SITE: ${{ inputs.site }}
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: node scripts/edx-hosting-deploy.mjs plan
+  academy:
+    needs: plan
+    if: needs.plan.outputs.scope == 'academy' || needs.plan.outputs.scope == 'both'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: academy-hosting-production
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EDX_AUTO_DEPLOY_ENABLED: ${{ vars.EDX_AUTO_DEPLOY_ENABLED }}
+      RELEASE_MODE: ${{ needs.plan.outputs.mode }}
+      PROJECT: ${{ vars.ACADEMY_FIREBASE_PROJECT_ID }}
+      SERVICE_ACCOUNT: ${{ vars.ACADEMY_DEPLOY_SERVICE_ACCOUNT }}
+      PROVIDER: ${{ vars.ACADEMY_DEPLOY_WIF_PROVIDER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Require configured Academy identity
+        run: |
+          set -euo pipefail
+          [[ "$PROJECT" == tiny-steps-academy-7a886 ]]
+          [[ "$SERVICE_ACCOUNT" == academy-hosting-deployer@tiny-steps-academy-7a886.iam.gserviceaccount.com ]]
+          [[ "$PROVIDER" == projects/207685255578/locations/global/workloadIdentityPools/edx-hosting-deploy/providers/github-main ]]
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ACADEMY_DEPLOY_WIF_PROVIDER }}
+          service_account: ${{ vars.ACADEMY_DEPLOY_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.ACADEMY_FIREBASE_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Resolve accumulated live release scope
+        id: live_scope
+        if: github.event_name == 'push' && needs.plan.outputs.mode == 'promote'
+        run: node scripts/edx-hosting-deploy.mjs scope academy
+      - name: Resolve existing exact-source PR artifact
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        id: evidence
+        run: node scripts/edx-hosting-deploy.mjs evidence
+      - name: Verify and extract GitHub artifact
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        env:
+          ARTIFACT_ID: ${{ steps.evidence.outputs.artifactId }}
+          ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifactDigest }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$ARTIFACT_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/academy.zip"
+          echo "${ARTIFACT_DIGEST#sha256:}  $RUNNER_TEMP/academy.zip" | sha256sum --check --status
+          mkdir "$RUNNER_TEMP/academy-candidate"
+          python3 - "$RUNNER_TEMP/academy.zip" "$RUNNER_TEMP/academy-candidate" <<'PY'
+          import sys,zipfile,stat
+          from pathlib import PurePosixPath
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names=set()
+              for f in z.infolist():
+                  p=PurePosixPath(f.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in f.filename
+                  assert not stat.S_ISLNK(f.external_attr >> 16) and f.filename not in names
+                  names.add(f.filename)
+              z.extractall(sys.argv[2])
+          PY
+      - name: Verify artifact and preserve existing IndexNow key
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        env:
+          EDX_INDEXNOW_KEY: ${{ secrets.ACADEMY_INDEXNOW_KEY }}
+          SOURCE_HEAD: ${{ steps.evidence.outputs.head }}
+        run: node scripts/edx-hosting-deploy.mjs prepare "$SOURCE_HEAD" "$RUNNER_TEMP/academy-candidate"
+      - name: Install pinned Firebase CLI
+        if: (needs.plan.outputs.mode == 'stage' || needs.plan.outputs.mode == 'promote') && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        run: npm install --global --ignore-scripts --no-audit --no-fund firebase-tools@15.37.0
+      - name: Verify identity and execute approved Hosting mode
+        if: needs.plan.outputs.mode != 'reconcile' && (github.event_name != 'push' || steps.live_scope.outputs.needed == 'true')
+        run: node scripts/edx-hosting-deploy.mjs "$RELEASE_MODE" academy "$RUNNER_TEMP/academy-candidate"
+      - name: Reconcile exact CI candidate with live Academy (read only)
+        if: needs.plan.outputs.mode == 'reconcile'
+        run: node scripts/edx-hosting-deploy.mjs reconcile academy "$RUNNER_TEMP/academy-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.mode == 'reconcile'
+        with:
+          name: academy-hosting-reconciliation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/academy-reconciliation.json
+          if-no-files-found: error
+          retention-days: 7
+  admissions:
+    needs: plan
+    if: (needs.plan.outputs.mode == 'auth-check' || needs.plan.outputs.mode == 'reconcile') && (needs.plan.outputs.scope == 'both' || needs.plan.outputs.scope == 'admissions')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: admissions-hosting-production
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Require configured Admissions identity
+        env:
+          PROJECT: ${{ vars.ADMISSIONS_FIREBASE_PROJECT_ID }}
+          SERVICE_ACCOUNT: ${{ vars.ADMISSIONS_DEPLOY_SERVICE_ACCOUNT }}
+          PROVIDER: ${{ vars.ADMISSIONS_DEPLOY_WIF_PROVIDER }}
+        run: |
+          set -euo pipefail
+          [[ "$PROJECT" == tiny-steps-admissions ]]
+          [[ "$SERVICE_ACCOUNT" == admissions-hosting-deployer@tiny-steps-admissions.iam.gserviceaccount.com ]]
+          [[ "$PROVIDER" == projects/528333125571/locations/global/workloadIdentityPools/edx-hosting-deploy/providers/github-main ]]
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ADMISSIONS_DEPLOY_WIF_PROVIDER }}
+          service_account: ${{ vars.ADMISSIONS_DEPLOY_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.ADMISSIONS_FIREBASE_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Read live Hosting inventory only
+        if: needs.plan.outputs.mode == 'auth-check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/edx-hosting-deploy.mjs auth-check admissions
+      - name: Reconcile exact CI candidate with live Admissions (read only)
+        if: needs.plan.outputs.mode == 'reconcile'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/edx-hosting-deploy.mjs reconcile admissions "$RUNNER_TEMP/admissions-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.mode == 'reconcile'
+        with:
+          name: admissions-hosting-reconciliation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/admissions-reconciliation.json
+          if-no-files-found: error
+          retention-days: 7

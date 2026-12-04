@@ -44,4 +44,5 @@ test('derived payloads and router preserve matching programme sections across sa
  const router=readFileSync(new URL('../scripts/academy-shell-router.js',import.meta.url),'utf8'),derived=enrichPriorityRouter(router);
  assert.ok(derived.includes(priorityCssPath)&&derived.includes('syncPriorityView(path);'));
  assert.ok(derived.includes("location.pathname!==path")&&derived.includes("if(path!=='/jee/')return"));
+ assert.ok(derived.includes("showPriorityFailure('programme',path)"));assert.doesNotMatch(derived,/catch\(\(\)=>\{if\(location.pathname===path\)location.reload\(\);\}\)/);
 });

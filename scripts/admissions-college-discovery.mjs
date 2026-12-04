@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {contactContext,contactEmail} from './admissions-enquiry-handoff.mjs';
+import {regionalGuides,neighbourhoodTargets} from './admissions-regional-search-intents.mjs';
 export const base='/sri-raama/', origin='https://admissions.tinystepslearning.com';
 const data=[
   [
     "junior-colleges-in-hyderabad",
-    "Best junior colleges in Hyderabad: a parent’s guide",
-    "Junior colleges in Hyderabad: find the right fit",
-    "Compare Intermediate colleges in Hyderabad after Class 10 by academic stream, results, teaching, commute, residential options and student support.",
+    "Best Intermediate and junior colleges in Hyderabad: comparison guide",
+    "How to choose the best junior college in Hyderabad",
+    "Compare the best-fit Intermediate and junior colleges in Hyderabad by streams, academic evidence, teaching, commute, residential options and student support. Explore six Sri Raama campuses.",
     "The best junior college for a student is the one that matches their stream, academic goals, daily routine and support needs. Compare evidence rather than relying on a ranking advertisement alone.",
     [
       [
@@ -138,9 +139,9 @@ const data=[
   ],
   [
     "junior-colleges-in-telangana",
-    "Junior colleges in Telangana: Hyderabad and residential options",
-    "Choosing a junior college in Telangana",
-    "A guide for Telangana families comparing Intermediate study near home with Hyderabad college and hostel options.",
+    "Best Intermediate and junior colleges in Telangana: comparison guide",
+    "How to choose the best junior college in Telangana",
+    "Compare Intermediate and junior colleges across Telangana, including day study near home and Hyderabad residential options, streams, student support and admission visits.",
     "Families across Telangana can compare local day-scholar colleges with Hyderabad residential options. The decision should account for the chosen stream, travel, total cost, student wellbeing and academic support.",
     [
       [
@@ -344,11 +345,15 @@ const data=[
     ]
   ]
 ];
-export const discoveryRoutes=Object.freeze(data.map(([slug,title,h1,description,answer,sections,questions,links])=>({path:base+slug+'/',title:title+' | Sri Raama',h1,description,answer,sections,questions,links:links.map(s=>base+s),indexable:true,hold:null})));
+export const discoveryRoutes=Object.freeze(data.map(([slug,title,h1,description,answer,sections,questions,links])=>{
+ const path=base+slug+'/',regional=regionalGuides.find(g=>g.path===path);
+ const campusLinks=regional?(regional.region==='Hyderabad'?neighbourhoodTargets:neighbourhoodTargets.filter(c=>c.slug.startsWith('miyapur-'))).map(c=>c.path):[];
+ return {path,title:title+' | Sri Raama',h1,description,answer,sections,questions:regional?[...questions,...regional.additionalQuestions]:questions,links:[...new Set([...links.map(s=>base+s),...campusLinks])],indexable:true,hold:null};
+}));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const a=(href,label,cls='')=>'<a href="'+esc(href)+'"'+(cls?' class="'+esc(cls)+'"':'')+'>'+esc(label)+'</a>';
 const p=s=>'<p>'+esc(s)+'</p>';
-const label=path=>discoveryRoutes.find(r=>r.path===path)?.h1??({'campuses/':'Explore Sri Raama campuses','programmes/':'Explore academic programmes','achievements/':'Student achievements','campus-life/':'Campus life','learning-methodology/':'Teaching and learning','programmes/mpc/':'MPC Intermediate','programmes/bipc/':'BiPC Intermediate','programmes/jee/':'JEE Main & Advanced','programmes/neet/':'NEET UG','programmes/eapcet/':'TG/AP EAPCET','campuses/miyapur-ac/':'Miyapur Boys A/C Residential Campus','campuses/miyapur-girls/':'Miyapur Girls Residential Campus'}[path.slice(base.length)]??'Explore Sri Raama');
+const label=path=>discoveryRoutes.find(r=>r.path===path)?.h1??neighbourhoodTargets.find(c=>c.path===path)?.name??({'campuses/':'Explore Sri Raama campuses','programmes/':'Explore academic programmes','achievements/':'Student achievements','campus-life/':'Campus life','learning-methodology/':'Teaching and learning','programmes/mpc/':'MPC Intermediate','programmes/bipc/':'BiPC Intermediate','programmes/jee/':'JEE Main & Advanced','programmes/neet/':'NEET UG','programmes/eapcet/':'TG/AP EAPCET','campuses/miyapur-ac/':'Miyapur Boys A/C Residential Campus','campuses/miyapur-girls/':'Miyapur Girls Residential Campus'}[path.slice(base.length)]??'Explore Sri Raama');
 const section=(title,content)=>'<section class="content-section"><div class="section-heading"><h2>'+esc(title)+'</h2></div>'+content+'</section>';
 export function discoveryContact(route){
  assert.ok(discoveryRoutes.includes(route),'Unknown discovery route');

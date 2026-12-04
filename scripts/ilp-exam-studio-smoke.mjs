@@ -1,6 +1,7 @@
 // Actual preview application, isolated from the public Hosting artifact.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,extname} from 'node:path';
@@ -15,10 +16,13 @@ const response=await fetch(origin+'/');assert.equal(response.status,200);
 const policy=response.headers.get('content-security-policy');assert.ok(policy&&policy.includes("connect-src 'none'"));
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
 const out=await mkdtemp(join(tmpdir(),'ilp-exam-')),rows=[];
-const save=()=>writeFile(join(dir,'ilp-exam-studio.json'),JSON.stringify({sourceHead:head,mode:'ISOLATED_PREVIEW_NOT_PUBLIC_ARTIFACT',rows,deployAuthorized:false,liveVerified:false},null,2)+'\n');
+const selected=process.env.EDX_EXAM_ENGINE;
+assert.ok(selected===undefined||['chromium','webkit'].includes(selected),'Invalid Exam Studio engine');
+const manifestSha256=createHash('sha256').update(await readFile(join(dir,'manifest.json'))).digest('hex');
+const save=()=>writeFile(join(dir,selected?'ilp-exam-studio.'+selected+'.json':'ilp-exam-studio.json'),JSON.stringify({sourceHead:head,mode:'ISOLATED_PREVIEW_NOT_PUBLIC_ARTIFACT',rows,deployAuthorized:false,liveVerified:false,...(selected?{engine:selected,manifestSha256}:{})},null,2)+'\n');
 try{
  await build({configFile:false,root:resolve('apps/ilp-preview'),base:prefix,build:{outDir:out,emptyOutDir:true},logLevel:'warn'});
- for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
+ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]].filter(([engine])=>!selected||engine===selected)){
   const browser=await type.launch({headless:true});
   try{for(const [width,height] of [[1440,900],[390,844]]){
    const context=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:width===390?'reduce':'no-preference',serviceWorkers:'block',bypassCSP:false});
