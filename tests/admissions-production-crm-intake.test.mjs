@@ -266,7 +266,7 @@ test('unresolved campus website preference remains pending and is atomically res
  const f=await pendingCampusFixture(),before=structuredClone(f.rows.get(f.sourcePath)),p=await f.svc.inspect('valid',f.input);
  assert.equal(p.deliveryState,'pending');assert.equal(p.selectionRequired,true);assert.equal(p.selectedProgramme,null);
  assert.equal(p.programmeOptions.length,8);
- assert.ok(!(await f.svc.context('valid',{})).manualProgrammes.includes('undecided'));
+ assert.ok((await f.svc.context('valid',{})).manualProgrammes.includes('undecided'));
  await assert.rejects(()=>f.svc.deliver('valid',f.input),e=>e.code==='CRM_COMMAND_REJECTED');
  const command={...f.input,selectedProgramme:'mpc',resolutionRequestId:randomUUID()};
  await assert.rejects(()=>f.svc.deliver('invalid',command));
@@ -308,4 +308,32 @@ test('preference recovery keeps only non-contact selection and request identity'
  assert.deepEqual(safe.data,{expectedBindingRevision:1,sourceRequestId:d.sourceRequestId,selectedProgramme:d.selectedProgramme,resolutionRequestId:d.resolutionRequestId});
  assert.throws(()=>recoveryReference({...p,channel:'online'}));
  assert.throws(()=>recoveryReference({...p,data:{...d,selectedProgramme:'undecided'}}));
+});
+
+test('manual EAPCET is HMAC-bound with null canonical ID, persists once and resolves to selected region',async()=>{
+ const f=await pendingCampusFixture(),requestId=randomUUID(),input={expectedBindingRevision:1,requestId,programme:'eapcet',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:null,captureMethod:'telephone',callbackRequested:true};
+ const [a,b]=await Promise.all([f.svc.createPhysicalLead('valid',input),f.svc.createPhysicalLead('valid',input)]);
+ assert.equal(a.deliveryState,'pending');assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.equal(a.sourceReceipt,b.sourceReceipt);
+ const path='publicEnquiries/'+requestId,original=structuredClone(f.rows.get(path));
+ assert.equal(original.programmeId,null);assert.equal(original.programme,'eapcet');assert.equal(Object.hasOwn(original,'crmDelivery'),false);
+ const base={expectedBindingRevision:1,sourceRequestId:requestId};
+ assert.deepEqual((await f.svc.inspect('valid',base)).programmeOptions,['tg-eapcet','ap-eapcet']);
+ await assert.rejects(()=>f.svc.createPhysicalLead('valid',{...input,studentName:'Changed Learner'}));
+ await assert.rejects(()=>f.svc.deliver('valid',{...base,selectedProgramme:'mpc',resolutionRequestId:randomUUID()}));
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,0);
+ const command={...base,selectedProgramme:'ap-eapcet',resolutionRequestId:randomUUID()},lead=await f.svc.deliver('valid',command);
+ assert.equal(f.rows.get('leads/'+lead.leadId).programmeId,f.b.value.programmeBindings['ap-eapcet']);
+ assert.equal(f.rows.get('leads/'+lead.leadId+'/inquiries/'+lead.inquiryId).source,'telephone');
+ const {crmDelivery,crmPreferenceResolution,...unchanged}=f.rows.get(path);assert.deepEqual(unchanged,original);
+ assert.equal((await f.svc.createPhysicalLead('valid',input)).leadId,lead.leadId);
+ assert.equal((await f.svc.deliver('valid',command)).replayed,true);
+});
+test('manual pending source requires current contact authority and rejects tampering',async()=>{
+ const f=await pendingCampusFixture(),requestId=randomUUID(),input={expectedBindingRevision:1,requestId,programme:'undecided',adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',campusPreference:null,captureMethod:'walk-in',callbackRequested:true};
+ f.rows.get(physicalBindingPath).value.contactAccessApproved=false;
+ await assert.rejects(()=>f.svc.createPhysicalLead('valid',input));
+ f.rows.get(physicalBindingPath).value.contactAccessApproved=true;
+ await f.svc.createPhysicalLead('valid',input);
+ f.rows.get('publicEnquiries/'+requestId).programmeId=f.b.value.programmeBindings.mpc;
+ await assert.rejects(()=>f.svc.inspect('valid',{expectedBindingRevision:1,sourceRequestId:requestId}));
 });
