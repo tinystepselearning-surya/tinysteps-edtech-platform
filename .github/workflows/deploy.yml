@@ -134,6 +134,8 @@ jobs:
         run: node scripts/edx-hosting-deploy.mjs "$RELEASE_MODE" academy "$RUNNER_TEMP/academy-candidate"
       - name: Reconcile exact CI candidate with live Academy (read only)
         if: needs.plan.outputs.mode == 'reconcile'
+        env:
+          EDX_INDEXNOW_KEY: ${{ secrets.ACADEMY_INDEXNOW_KEY }}
         run: node scripts/edx-hosting-deploy.mjs reconcile academy "$RUNNER_TEMP/academy-reconciliation.json"
       - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.mode == 'reconcile'
@@ -188,6 +190,7 @@ jobs:
         if: needs.plan.outputs.mode == 'reconcile'
         env:
           GH_TOKEN: ${{ github.token }}
+          EDX_INDEXNOW_KEY: ${{ secrets.ADMISSIONS_INDEXNOW_KEY }}
         run: node scripts/edx-hosting-deploy.mjs reconcile admissions "$RUNNER_TEMP/admissions-reconciliation.json"
       - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.mode == 'reconcile'
