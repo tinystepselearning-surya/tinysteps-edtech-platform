@@ -140,13 +140,18 @@ export function refineInnerPage(html,page){
   html=html.replace('data-leader="founder"','id="founder-profile" data-leader="founder"').replace('data-leader="academic-director"','id="director-profile" data-leader="academic-director"');
   assert.ok(html.includes('id="founder-profile"')&&html.includes('id="director-profile"'));
  }
- if(page.campus)return campusExperience(html,page);
- if(page.programme)return programmeExperience(html,page);
- html=refineEditorialPage(html,page,{campusDirectory,programmes});
+ if(page.campus)html=campusExperience(html,page);
+ else if(page.programme)html=programmeExperience(html,page);
+ else html=refineEditorialPage(html,page,{campusDirectory,programmes});
  if(page.kind==='leadership'||page.kind==='campus-life'){
   const marker='<div class="wrap content">';
   assert.ok(html.includes(marker),'Missing editorial content '+page.path);
   html=html.replace(marker,()=>marker+wholeStudentLife()+(page.kind==='leadership'?academicLeadership()+institutionalVideos():''));
+ }else if(page.campus||page.programme||['directory','programmes','guidance','fees','special-programmes'].includes(page.kind)){
+  const context=page.campus?'Consider academic support, student wellbeing and personal development alongside the study format at your chosen campus.':page.programme?'Explore '+page.programme.name+' alongside the six commitments that support independent learning and a balanced student life.':page.kind==='fees'?'When comparing fees, consider teaching, student support and campus life together. Confirm current inclusions and charges with admissions.':page.kind==='guidance'?'Choose a college experience that supports your academic goals, healthy learning habits and personal development.':'Explore academic pathways and campus options through the six commitments that guide our institutional experience.';
+  assert.ok(!html.includes('id="whole-student-life"'),'Duplicate institutional values '+page.path);
+  assert.equal(html.split('</main>').length,2,'Missing main content '+page.path);
+  html=html.replace('</main>',()=>'<div class="wrap content w77-extra">'+homepageValues(context,false)+'</div></main>');
  }
  return html;
 }

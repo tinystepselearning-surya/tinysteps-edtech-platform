@@ -35,6 +35,9 @@ try{
     const response=await page.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);
     await page.locator('h1').first().waitFor({state:'visible'});
     assert.equal(await page.locator('h1').count(),1,path+' heading');
+    assert.equal(await page.locator('#merit-scholarships,[href*="merit-scholarships"],[href="/__owner-review.css"]').count(),0,path+' private content leaked');
+    const valuesExpected=/^\/sri-raama\/(?:programmes\/(?:[a-z0-9-]+\/)?|campuses\/(?:[a-z0-9-]+\/)?|apply\/|fees\/|special-programmes\/)?$/.test(path);
+    if(valuesExpected){const values=page.locator('#whole-student-life');assert.equal(await values.count(),1,path);assert.equal(await values.locator('.sr-value-card').count(),6,path);}
     const campusGroup=campusSearchGroups.find(g=>g.path===path);
     if(campusGroup){
      const section=page.locator('[data-r06-campus="'+campusGroup.slug+'"]');await section.waitFor();
