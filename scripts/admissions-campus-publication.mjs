@@ -79,7 +79,7 @@ export const campusAcademicSearch=Object.freeze({
   "gudimalkapur": [
     "Sri Raama Junior College in Gudimalkapur | JEE & NEET",
     "Explore MPC, BiPC, MEC, CEC, JEE, NEET and EAPCET at Sri Raama’s SBI Colony day college in Gudimalkapur, Hyderabad. Compare options near Attapur.",
-    "Families considering Intermediate colleges around Attapur and Karwan can compare Gudimalkapur’s MPC, BiPC and integrated entrance pathways with nearby day-college alternatives. Consider the actual travel time and the student’s ability to revise independently at home."
+    "Families considering Intermediate colleges around Attapur and Karwan can compare Gudimalkapur’s MPC with IIT-JEE and BiPC with NEET pathways with nearby day-college alternatives. Consider the actual travel time and the student’s ability to revise independently at home."
   ],
   "miyapur-ac": [
     "Sri Raama Boys Residential College in Miyapur | IIT-JEE & NEET",
