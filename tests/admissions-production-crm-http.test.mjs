@@ -63,7 +63,7 @@ test('production session uses fresh verified Firebase identity, secure forwarded
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,28);
+ assert.equal(productionCrmRoutes.length,29);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
@@ -112,4 +112,15 @@ test('explicit pre-write rejection is distinct from uncertain outcome',async()=>
  const f=fixture(),login=await call(f.handler,'login',{idToken}),headers={cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf};
  const rejected=await call(f.handler,'update-online-lead-workflow',{bucket:'reject'},{headers});assert.equal(rejected.status,409);assert.deepEqual(rejected.body,{error:'COMMAND_REJECTED'});
  f.uncertain();const uncertain=await call(f.handler,'update-online-lead-workflow',{bucket:'contacted'},{headers});assert.equal(uncertain.status,503);
+});
+
+test('pending preference contact route is physical-only, session guarded and noncacheable',async()=>{
+ let reads=0;const f=fixture({async getPendingPreferenceContact(t,v){assert.equal(t,sessionCookie);assert.deepEqual(v,{sourceRequestId:'fictional',expectedBindingRevision:1});reads++;return {sourceRequestId:v.sourceRequestId,callbackRequested:true};}});
+ const login=await call(f.handler,'login',{idToken}),headers={cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf},input={sourceRequestId:'fictional',expectedBindingRevision:1};
+ const op='get-physical-pending-preference-contact';
+ assert.equal((await call(f.handler,op,input)).status,401);
+ assert.equal((await call(f.handler,op,input,{headers:{cookie:headers.cookie}})).status,403);
+ assert.equal((await call(f.handler,op,input,{headers:{...headers,origin:'https://foreign.invalid'}})).status,403);
+ assert.equal((await call(f.handler,'get-online-pending-preference-contact',input,{headers})).status,404);
+ const out=await call(f.handler,op,input,{headers});assert.equal(out.status,200);assert.equal(out.headers['Cache-Control'],'private, no-store');assert.equal(reads,1);
 });
