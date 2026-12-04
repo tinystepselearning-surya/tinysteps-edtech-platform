@@ -6,7 +6,14 @@ const root='/surya/api/crm-production/';
 const cookieName='__session',maxAge=1800,maxCookie=3800,maxBody=8192;
 const jwt=x=>typeof x==='string'&&x.length<=8192&&/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){2}$/.test(x);
 const exact=(o,k)=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
-const cookieValue=v=>cookieName+'='+v+'; Path=/surya/; HttpOnly; Secure; SameSite=Strict; Max-Age='+maxAge;
+const cookieValue=(v,age=maxAge)=>cookieName+'='+v+'; Path=/surya/; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
+// Absolute reauthentication boundary; renewing never extends the original password sign-in.
+export const crmRenewalWindowSeconds=14*24*60*60;
+function remainingAge(claims,t){
+ if(claims?.aud!==project||!Number.isSafeInteger(claims.auth_time)||!Number.isSafeInteger(t)||claims.auth_time*1000>t+5000)throw Error('Invalid authentication time');
+ const seconds=Math.min(maxAge,Math.floor((claims.auth_time*1000+crmRenewalWindowSeconds*1000-t)/1000));
+ if(seconds<300)throw Error('Password reauthentication required');return seconds;
+}
 const clearCookie=cookieName+'=; Path=/surya/; HttpOnly; Secure; SameSite=Strict; Max-Age=0';
 function readCookie(value){
  if(typeof value!=='string'||value.length>8192)return null;
@@ -18,8 +25,8 @@ const csrfFor=(secret,cookie)=>createHmac('sha256',secret).update('admissions-cr
 function validCsrf(value,expected){
  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value)&&timingSafeEqual(Buffer.from(value,'hex'),Buffer.from(expected,'hex'));
 }
-export const productionCrmRoutes=Object.freeze(['login','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','get-online-lead-contact','list-online-follow-ups','list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','get-physical-lead-contact','qualify-physical-lead','create-physical-lead','inspect-physical-source','list-physical-inbox','deliver-physical-source','summarize-physical-leads','summarize-online-leads','logout'].map(x=>root+x));
-export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,physicalSessionService,csrfSecret,now=Date.now}={}){
+export const productionCrmRoutes=Object.freeze(['login','resume','session','inspect-online-source','deliver-online-source','list-online-leads','qualify-online-lead','open-online-case','get-online-case','get-online-lead','update-online-lead-workflow','list-online-inbox','list-online-lead-history','get-online-lead-contact','list-online-follow-ups','list-physical-leads','get-physical-lead','update-physical-lead-workflow','list-physical-lead-history','list-physical-follow-ups','get-physical-lead-contact','qualify-physical-lead','create-physical-lead','inspect-physical-source','list-physical-inbox','deliver-physical-source','summarize-physical-leads','summarize-online-leads','logout'].map(x=>root+x));
+export function createProductionCrmHandler({enabled=false,auth,idTokenService,sessionService,physicalSessionService,csrfSecret,now=Date.now,renewalEnabled=false}={}){
  const configured=enabled===true&&auth&&typeof auth.verifyIdToken==='function'&&typeof auth.createSessionCookie==='function'&&typeof auth.verifySessionCookie==='function'&&typeof auth.revokeRefreshTokens==='function'&&idTokenService&&sessionService&&typeof csrfSecret==='string'&&csrfSecret.length>=32;
  return async(req,res)=>{
   res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','Vary':'Origin'});
@@ -33,16 +40,28 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
   if(!Buffer.isBuffer(req.rawBody)||req.rawBody.length>maxBody)return reply(413,'INVALID_REQUEST');
   let input;try{input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(req.rawBody));}catch{return reply(400,'INVALID_REQUEST');}
   const op=req.path.slice(root.length);
-  if(op==='login'){
+  if(op==='resume'&&renewalEnabled!==true)return reply(503,'SESSION_RENEWAL_UNAVAILABLE');
+  if(op==='login'||op==='resume'){
    if(!exact(input,['idToken'])||!jwt(input.idToken))return reply(400,'INVALID_REQUEST');
    try{
     const claims=await auth.verifyIdToken(input.idToken,true),t=now();
-    if(claims?.aud!==project||!Number.isSafeInteger(claims.auth_time)||!Number.isSafeInteger(t)||claims.auth_time*1000>t+5000||t-claims.auth_time*1000>300000)throw Error('Fresh sign-in required');
+    if(claims?.aud!==project||!Number.isSafeInteger(claims.auth_time)||!Number.isSafeInteger(t)||claims.auth_time*1000>t+5000||(op==='login'&&t-claims.auth_time*1000>300000))throw Error('Fresh sign-in required');
+    const age=renewalEnabled===true?remainingAge(claims,t):maxAge;
+    if(op==='resume'){
+     if(typeof claims.uid!=='string'||!claims.uid||claims.email_verified!==true||claims.firebase?.sign_in_provider!=='password')throw Error('Invalid renewal identity');
+     // An existing cookie may not be silently switched to a different identity.
+     const rawCookie=req.get('Cookie'),existing=readCookie(rawCookie);
+     if(typeof rawCookie==='string'&&rawCookie.split(';').some(v=>v.trim().startsWith(cookieName+'='))){
+      if(!existing)throw Error('Invalid existing session');
+      const active=await auth.verifySessionCookie(existing,true);
+      if(active?.aud!==project||active.uid!==claims.uid||active.auth_time!==claims.auth_time)throw Error('Session identity changed');
+     }
+    }
     const context=await idTokenService.context(input.idToken,{});
-    const session=await auth.createSessionCookie(input.idToken,{expiresIn:maxAge*1000});
+    const session=await auth.createSessionCookie(input.idToken,{expiresIn:age*1000});
     if(!jwt(session)||session.length>maxCookie)throw Error('Session unavailable');
-    res.set('Set-Cookie',cookieValue(session));
-    return res.status(200).json({context,csrf:csrfFor(csrfSecret,session)});
+    res.set('Set-Cookie',cookieValue(session,age));
+    return res.status(200).json({context,csrf:csrfFor(csrfSecret,session),...(renewalEnabled===true?{renewalEnabled:true,sessionExpiresAt:t+age*1000}:{})});
    }catch{return reply(403,'ACCESS_DENIED');}
   }
   const session=readCookie(req.get('Cookie'));
@@ -50,7 +69,14 @@ export function createProductionCrmHandler({enabled=false,auth,idTokenService,se
   const csrf=csrfFor(csrfSecret,session);
   if(op==='session'){
    if(!exact(input,[]))return reply(400,'INVALID_REQUEST');
-   try{return res.status(200).json({context:await sessionService.context(session,{}),csrf});}
+   try{
+    const context=await sessionService.context(session,{});
+    if(renewalEnabled!==true)return res.status(200).json({context,csrf});
+    const claims=await auth.verifySessionCookie(session,true),t=now();
+    const expiry=Math.min(claims.exp*1000,claims.auth_time*1000+crmRenewalWindowSeconds*1000);
+    if(claims.aud!==project||!Number.isSafeInteger(claims.exp)||!Number.isSafeInteger(claims.auth_time)||!Number.isSafeInteger(expiry)||expiry<=t)throw Error('Session expired');
+    return res.status(200).json({context,csrf,renewalEnabled:true,sessionExpiresAt:expiry});
+   }
    catch{res.set('Set-Cookie',clearCookie);return reply(401,'SIGN_IN_REQUIRED');}
   }
   if(!validCsrf(req.get('X-CRM-CSRF'),csrf))return reply(403,'ACCESS_DENIED');

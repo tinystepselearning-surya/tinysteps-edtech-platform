@@ -18,12 +18,13 @@ const browser=await chromium.launch({headless:true}),results=[];
 try{
  for(const width of [1440,768,390]){
   const page=await browser.newPage({viewport:{width,height:900},timezoneId:'UTC'});
-  const errors=[],attempts=[];let videoBootstrap=0,videoReads=0,videoDenied=false;let signedIn=false,loginCount=0,sessionCount=0,identityCount=0,forceUnavailable=false,reportMode='complete',campusImported=false,campusAttempts=[],physicalLead=null,physicalRequest=null,physicalLost=true,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
+  const errors=[],attempts=[];let videoBootstrap=0,videoReads=0,videoDenied=false,resumeCount=0,refreshCount=0;let signedIn=false,loginCount=0,sessionCount=0,identityCount=0,forceUnavailable=false,reportMode='complete',campusImported=false,campusAttempts=[],physicalLead=null,physicalRequest=null,physicalLost=true,lost=true,workflow={bucket:'new',revision:0,nextFollowUpAt:null,closureReason:null,updatedAt:null};
   const row=()=>({leadId:id,status:'received',revision:1,interestTrack:'neet-ug',level:'class-12',workflow:{...workflow}});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
-   if(u.origin==='https://identitytoolkit.googleapis.com'&&u.pathname==='/v1/accounts:signInWithPassword'){identityCount++;return route.fulfill({json:{idToken:'fictional.jwt.token'}});}
+   if(u.origin==='https://identitytoolkit.googleapis.com'&&u.pathname==='/v1/accounts:signInWithPassword'){identityCount++;return route.fulfill({json:{idToken:'fictional.jwt.token',...(joint?{refreshToken:'fictional-refresh',expiresIn:'3600'}:{})}});}
+   if(joint&&u.origin==='https://securetoken.googleapis.com'&&u.pathname==='/v1/token'){refreshCount++;assert.equal(new URLSearchParams(req.postData()).get('refresh_token'),'fictional-refresh');return route.fulfill({json:{id_token:'fictional.jwt.token',refresh_token:'fictional-refresh',expires_in:'3600',project_id:'528333125571'}});}
    if(u.origin!==origin){await route.abort();return;}
    if(u.pathname==='/__/firebase/init.json')return route.fulfill({json:{projectId:'tiny-steps-admissions',appId:'1:528333125571:web:ab049091470bbdf383ef76',apiKey:'fictional'}});
    const asset=assets[u.pathname];
@@ -35,8 +36,9 @@ try{
    }
    if(!u.pathname.startsWith(prefix)||req.method()!=='POST'){await route.abort();return;}
    const op=u.pathname.slice(prefix.length),body=req.postDataJSON();
-   if(op==='login'){loginCount++;assert.deepEqual(body,{idToken:'fictional.jwt.token'});signedIn=true;return route.fulfill({json:ctx,...(joint?{headers:{'Set-Cookie':'__session=fictional.cookie.token; Path=/surya/; HttpOnly; Secure; SameSite=Strict; Max-Age=1800'}}:{})});}
-   if(op==='session'){sessionCount++;return route.fulfill({status:signedIn?200:401,json:signedIn?ctx:{error:'SIGN_IN_REQUIRED'}});}
+   const sessionBody=()=>({...ctx,...(joint?{renewalEnabled:true,sessionExpiresAt:Date.now()+1800000}:{})});
+   if(op==='login'||(joint&&op==='resume')){if(op==='login')loginCount++;else resumeCount++;assert.deepEqual(body,{idToken:'fictional.jwt.token'});signedIn=true;return route.fulfill({json:sessionBody(),...(joint?{headers:{'Set-Cookie':'__session=fictional.cookie.token; Path=/surya/; HttpOnly; Secure; SameSite=Strict; Max-Age=1800'}}:{})});}
+   if(op==='session'){sessionCount++;return route.fulfill({status:signedIn?200:401,json:signedIn?sessionBody():{error:'SIGN_IN_REQUIRED'}});}
    if(!signedIn)return route.fulfill({status:401,json:{error:'SIGN_IN_REQUIRED'}});
    assert.equal(req.headers()['x-crm-csrf'],ctx.csrf);
    if(forceUnavailable&&op==='list-online-leads')return route.fulfill({status:503,json:{error:'CRM_UNAVAILABLE'}});
@@ -69,7 +71,7 @@ try{
   if(joint){
    const cookies=await page.context().cookies(origin+'/surya/');const cookie=cookies.find(c=>c.name==='__session');assert.ok(cookie?.httpOnly&&cookie.secure&&cookie.sameSite==='Strict');assert.doesNotMatch(await page.evaluate(()=>document.cookie),/__session=/);
    await nav.getByRole('link',{name:'Videos',exact:true}).click();await page.locator('#video-library').waitFor({state:'visible'});await page.getByRole('button',{name:'Open video library'}).click();await page.getByText('Draft saving available; publishing disabled.',{exact:true}).waitFor();assert.equal(videoReads,1);
-   await page.reload();await page.locator('#video-library').waitFor({state:'visible'});await page.getByRole('button',{name:'Open video library'}).click();await page.getByText('Draft saving available; publishing disabled.',{exact:true}).waitFor();assert.equal(videoReads,2);assert.equal(videoBootstrap,2);assert.equal(identityCount,1);assert.equal(loginCount,1);
+   signedIn=false;await page.context().clearCookies({name:'__session'});await page.reload();await page.locator('#video-library').waitFor({state:'visible'});assert.equal(resumeCount,1);assert.equal(refreshCount,1);await page.getByRole('button',{name:'Open video library'}).click();await page.getByText('Draft saving available; publishing disabled.',{exact:true}).waitFor();assert.equal(videoReads,2);assert.equal(videoBootstrap,2);assert.equal(identityCount,1);assert.equal(loginCount,1);
    assert.deepEqual(await page.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)})),{local:[],session:[]});
   }
   await nav.getByRole('link',{name:'CRM',exact:true}).click();await page.getByRole('button',{name:'Manage lead'}).waitFor();assert.equal(loginCount,1);assert.equal(identityCount,1);
@@ -102,7 +104,8 @@ try{
   assert.deepEqual(errors,[]);
   await page.getByRole('button',{name:'Sign out'}).click();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Manage lead'}).count(),0);
-  results.push({width,jointCookieVideoSession:joint,videoSessionExpiryChecked:joint,unifiedProductionNavigation:true,oneLogin:true,cookieSessionRestore:true,unavailableNeverShowsSamples:true,programmeFilter:true,completeAndCappedReport:true,failedReportCleared:true,scopePinnedRecovery:true,campusImportRetry:true,contactToggleAndNavigationCleanup:true,exactRetry:true,ist:true,contactCleared:true,physicalScopeAndEntry:true,signOut:true});
+  if(joint){await page.reload();await page.getByRole('heading',{name:'Administrator sign in'}).waitFor();await page.getByText('Sign in to manage enquiries.',{exact:true}).waitFor();assert.equal(await page.locator('#workspace').isVisible(),false);assert.equal(resumeCount,1,'Sign-out must not resume');}
+  results.push({width,jointCookieVideoSession:joint,renewalAfterCookieExpiry:joint,videoSessionExpiryChecked:joint,unifiedProductionNavigation:true,oneLogin:true,cookieSessionRestore:true,unavailableNeverShowsSamples:true,programmeFilter:true,completeAndCappedReport:true,failedReportCleared:true,scopePinnedRecovery:true,campusImportRetry:true,contactToggleAndNavigationCleanup:true,exactRetry:true,ist:true,contactCleared:true,physicalScopeAndEntry:true,signOut:true});
   await page.close();
  }
 }finally{await browser.close();}

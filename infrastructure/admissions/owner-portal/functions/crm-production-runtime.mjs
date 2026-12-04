@@ -22,5 +22,5 @@ export function createCrmRuntime({env=process.env,auth,db,createIntake,rateSecre
  }});
  const idTokenService=combine(make(idVerify),createPhysical(idVerify)),sessionService=combine(make(sessionVerify),physicalSessionService);
  const csrfSecret=createHmac('sha256',rateSecret).update('tiny-steps-admissions/crm-csrf/key/v1').digest('hex');
- return createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,physicalSessionService,csrfSecret});
+ return createProductionCrmHandler({enabled:true,auth,idTokenService,sessionService,physicalSessionService,csrfSecret,renewalEnabled:env.ADMISSIONS_CRM_PERSISTENT_SESSION_ENABLED==='true'});
 }

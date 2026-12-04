@@ -69,7 +69,9 @@ export function patchCookieVideoPortal({html,js,css,video,videoCss}){
  js=once(js,"search:'/surya/#search-intelligence'","search:'/surya/#search-intelligence',videos:'/surya/#video-library'");
  js=once(js,"location.hash==='#search-intelligence'?'search':'overview'","location.hash==='#search-intelligence'?'search':location.hash==='#video-library'?'videos':'overview'");
  js=once(js,"search:'Search intelligence'","search:'Search intelligence',videos:'Videos'");
- js=once(js,"if(view!=='crm')onHideCrm();","if(view!=='crm')onHideCrm();if(view==='videos'){if(current!=='videos')videoSession.enterCookie();}else videoSession.leave();");
+ js=once(js,"function createAdminShell({onShowCrm,onHideCrm,onSignOut,mountSearch})","function createAdminShell({onShowCrm,onHideCrm,onSignOut,mountSearch,onVideoView})");
+ js=once(js,"if(view!=='crm')onHideCrm();","if(view!=='crm')onHideCrm();onVideoView(view==='videos',current==='videos');");
+ js=once(js,"const adminShell=createAdminShell({mountSearch,","const adminShell=createAdminShell({mountSearch,onVideoView:(active,wasActive)=>{if(active){if(!wasActive)videoSession.enterCookie();}else videoSession.leave();},");
  js=once(js,"const commandCentre=createCommandCentre();", "const commandCentre=createCommandCentre();\n"+[
  "const videoSession=mountVideos({sessionRequest:async(data,isCurrent)=>{",
  " const post=(path,body,headers={})=>fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});",
@@ -89,5 +91,61 @@ export function patchCookieVideoPortal({html,js,css,video,videoCss}){
  js=once(js,"$('logout').addEventListener('click',()=>run(async()=>{try{","$('logout').addEventListener('click',()=>run(async()=>{videoSession.leave();try{");
  if(!css.includes('#video-library{'))css+='\n'+videoCss;
  assert.doesNotMatch(js,/createPersistentOwnerSession|createReviewApi|Authorization:'Bearer/);
- return {html,js,css};
+ return {html,js:patchRenewableCrmSession(js),css};
+}
+
+
+// The deployed-style owner review and standalone CRM build are unchanged.
+export function patchRenewableCrmSession(js){
+ js=once(js,"import {mountSearch,mountVideos} from '/surya/portal.js';","import {mountSearch,mountVideos,createPersistentOwnerSession} from '/surya/portal.js';");
+ js=once(js,"const adminShell=createAdminShell({","const persistentCrm=createPersistentOwnerSession({purpose:'crm-production',onInvalid:()=>{clearSession();msg('Session expired. Sign in again.');},onRemoteSignOut:()=>{clearSession();msg('Signed out.');}});\nlet renewalEnabled=false,sessionExpiresAt=0,sessionEpoch=0,renewalInFlight=null;\nconst adminShell=createAdminShell({");
+ js=once(js,"function clearSession(){videoSession.leave();","function clearSession(){sessionEpoch++;renewalEnabled=false;sessionExpiresAt=0;videoSession.leave();");
+ js=once(js,"function acceptSession(data){","function acceptSession(data){recordSessionLifetime(data);");
+ js=once(js,"async function api(op,data){",[
+ "function recordSessionLifetime(data){",
+ " renewalEnabled=data?.renewalEnabled===true;",
+ " if(renewalEnabled&&(!Number.isSafeInteger(data.sessionExpiresAt)||data.sessionExpiresAt<=Date.now()))throw Error('Invalid session expiry');",
+ " sessionExpiresAt=renewalEnabled?data.sessionExpiresAt:0;",
+ "}",
+ "async function sessionPost(op,data){",
+ " const response=await fetch(root+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'same-origin',cache:'no-store',redirect:'error'});",
+ " if(!response.ok){const error=Error(response.status===401?'Sign in to manage enquiries.':'Administrator session unavailable.');error.status=response.status;throw error;}",
+ " return response.json();",
+ "}",
+ "async function renewCrmSession(){",
+ " if(renewalInFlight)return renewalInFlight;",
+ " const epoch=sessionEpoch;",
+ " const work=(async()=>{",
+ "  if(!await persistentCrm.hasSession())throw Error('Sign in again.');",
+ "  const idToken=await persistentCrm.getToken({force:true});",
+ "  if(epoch!==sessionEpoch)throw Error('Session ended');",
+ "  try{const value=await sessionPost('resume',{idToken});if(epoch!==sessionEpoch)throw Error('Session ended');return value;}",
+ "  catch(e){if([401,403].includes(e.status)&&epoch===sessionEpoch)await persistentCrm.invalidate();throw e;}",
+ " })();renewalInFlight=work;",
+ " try{return await work;}finally{if(renewalInFlight===work)renewalInFlight=null;}",
+ "}",
+ "async function restoreCrmSession(){",
+ " try{return await sessionPost('session',{});}catch(e){if(e.status!==401||!await persistentCrm.hasSession())throw e;return renewCrmSession();}",
+ "}",
+ "async function ensureCrmSession(){",
+ " if(!context||!renewalEnabled||sessionExpiresAt-Date.now()>120000)return;",
+ " const original=context,epoch=sessionEpoch;",
+ " try{",
+ "  // A stale cookie must be cleared by the server before resuming.",
+ "  let next;try{await sessionPost('session',{});}catch(e){if(e.status!==401)throw e;}",
+ "  next=await renewCrmSession();",
+ "  if(epoch!==sessionEpoch||!context)throw Error('Session ended');",
+ "  const scope=(next.context?.availableScopes??[next.context]).find(c=>c?.scope?.channel===original.scope.channel);",
+ "  if(!scope||scope.scope.organisationId!==original.scope.organisationId||scope.bindingRevision!==original.bindingRevision||!/^[a-f0-9]{64}$/.test(next.csrf??''))throw Error('Administrator scope changed. Sign in again.');",
+ "  recordSessionLifetime(next);csrf=next.csrf;context=scope;scopes=next.context.availableScopes??[next.context];",
+ " }catch(e){clearSession();throw e;}",
+ "}",
+ "async function api(op,data){",
+ " if(!['login','session','resume'].includes(op))await ensureCrmSession();"
+ ].join('\n'));
+ js=once(js," const session=await post('/surya/api/videos/session',{});"," await ensureCrmSession();if(!isCurrent())throw Error('Session ended');\n const session=await post('/surya/api/videos/session',{});");
+ js=once(js,"const token=(await r.json()).idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';acceptSession(await api('login',{idToken:token}));","const identity=await r.json(),token=identity.idToken;$('password').value='';$('auth-stage').textContent='Verifying administrator access…';const verified=await api('login',{idToken:token});if(verified.renewalEnabled===true)await persistentCrm.remember(identity);acceptSession(verified);");
+ js=once(js,"try{acceptSession(await api('session',{}));if(!$('crm-view').hidden)await loadPage();","try{acceptSession(await restoreCrmSession());if(!$('crm-view').hidden)await loadPage();");
+ js=once(js,"catch{msg('Server sign-out could not be confirmed.');}finally{clearSession();}","catch{msg('Server sign-out could not be confirmed.');}finally{try{await persistentCrm.signOut();}finally{clearSession();}}");
+ return js;
 }

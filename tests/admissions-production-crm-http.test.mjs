@@ -63,7 +63,8 @@ test('production session uses fresh verified Firebase identity, secure forwarded
 });
 test('production handler denies cross-origin, malformed, stale and unprotected requests without mutation',async()=>{
  const f=fixture();
- assert.equal(productionCrmRoutes.length,28);
+ assert.equal(productionCrmRoutes.length,29);
+ assert.equal((await call(f.handler,'resume',{idToken})).status,503);
  assert.equal((await call(f.handler,'login',{idToken},{headers:{origin:'https://other.invalid'}})).status,403);
  assert.equal((await call(f.handler,'login',{idToken},{method:'GET'})).status,405);
  assert.equal((await call(f.handler,'login',{idToken},{query:true})).status,404);
@@ -112,4 +113,28 @@ test('explicit pre-write rejection is distinct from uncertain outcome',async()=>
  const f=fixture(),login=await call(f.handler,'login',{idToken}),headers={cookie:'__session='+sessionCookie,'x-crm-csrf':login.body.csrf};
  const rejected=await call(f.handler,'update-online-lead-workflow',{bucket:'reject'},{headers});assert.equal(rejected.status,409);assert.deepEqual(rejected.body,{error:'COMMAND_REJECTED'});
  f.uncertain();const uncertain=await call(f.handler,'update-online-lead-workflow',{bucket:'contacted'},{headers});assert.equal(uncertain.status,503);
+});
+
+
+test('opt-in renewal is time-bounded, owner scoped, revocation checked and CSRF rotated',async()=>{
+ const t=now,day=86400000,original=t-2*day,renewed='new.cookie.jwt';
+ let authTime=original/1000,revoked=false,verifiedOwner=true,uid='owner',issued=0;
+ const auth={
+  async verifyIdToken(token,check){assert.equal(token,idToken);assert.equal(check,true);if(revoked)throw Error('Revoked');return {aud:project,uid,auth_time:authTime,email_verified:true,firebase:{sign_in_provider:'password'}};},
+  async verifySessionCookie(token,check){assert.equal(check,true);if(revoked)throw Error('Revoked');return {aud:project,uid:'owner',auth_time:authTime,exp:Math.floor(t/1000)+1800};},
+  async createSessionCookie(token,opts){assert.equal(token,idToken);assert.ok(opts.expiresIn>=300000&&opts.expiresIn<=1800000);issued++;return renewed;},
+  async revokeRefreshTokens(){revoked=true;}
+ };
+ const context={scope:{channel:'online',organisationId:'fictional'},bindingRevision:1};
+ const service={async context(){if(!verifiedOwner)throw Error('Owner denied');return context;}};
+ const handler=createProductionCrmHandler({enabled:true,renewalEnabled:true,auth,idTokenService:service,sessionService:service,csrfSecret:'s'.repeat(32),now:()=>t});
+ assert.equal((await call(handler,'login',{idToken})).status,403);
+ const first=await call(handler,'resume',{idToken});assert.equal(first.status,200);assert.equal(first.body.renewalEnabled,true);assert.equal(first.body.sessionExpiresAt,t+1800000);assert.match(first.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict; Max-Age=1800$/);
+ const current=await call(handler,'session',{}, {headers:{cookie:'__session='+renewed}});assert.equal(current.status,200);assert.deepEqual(current.body,first.body);
+ uid='other-owner';assert.equal((await call(handler,'resume',{idToken},{headers:{cookie:'__session='+renewed}})).status,403);uid='owner';
+ assert.equal((await call(handler,'resume',{idToken},{headers:{origin:'https://evil.invalid'}})).status,403);
+ verifiedOwner=false;assert.equal((await call(handler,'resume',{idToken})).status,403);verifiedOwner=true;
+ authTime=(t-14*day)/1000;assert.equal((await call(handler,'resume',{idToken})).status,403);authTime=original/1000;
+ revoked=true;assert.equal((await call(handler,'resume',{idToken})).status,403);
+ assert.equal(issued,1);
 });

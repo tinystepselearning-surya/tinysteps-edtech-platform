@@ -150,8 +150,9 @@ $('video-form').addEventListener('submit',async e=>{e.preventDefault();if(videoB
 
 // First-party persistent owner authentication for the unified admin workspace.
 // Persist only the Firebase refresh credential in IndexedDB, never the password or ID token.
-export function createPersistentOwnerSession({onInvalid=()=>{},onRemoteSignOut=()=>{}}={}){
- const database='admissions-owner-auth-v1',store='session',key='owner';
+export function createPersistentOwnerSession({onInvalid=()=>{},onRemoteSignOut=()=>{},purpose='owner-review'}={}){
+ if(!['owner-review','crm-production'].includes(purpose))throw Error('Unknown session storage purpose');
+ const database=purpose==='crm-production'?'admissions-crm-auth-v1':'admissions-owner-auth-v1',store='session',key='owner';
  let dbPromise,active=null,cached=null,inflight=null,generation=0;
  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(database):null;
  function db(){return dbPromise??=new Promise((resolve,reject)=>{const req=indexedDB.open(database,1);req.onupgradeneeded=()=>req.result.createObjectStore(store);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Browser session storage unavailable'));});}
