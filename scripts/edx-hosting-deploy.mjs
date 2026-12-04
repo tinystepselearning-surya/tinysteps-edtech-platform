@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {validateArtifact,verifyManifestFiles} from './search-release.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
+import {buildHostingReconciliation,readReconciliationCandidate} from './edx-hosting-reconciliation.mjs';
 
 const siteIds={academy:'tiny-steps-academy-7a886',admissions:'tiny-steps-admissions'};
 const domains={academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'};
@@ -99,7 +100,8 @@ function checkMain(){
  assert.equal(checks?.enforcement_level,'everyone');
  assert.ok(checks.checks?.some(c=>c.context==='EDX applicable CI merge gate'&&c.app_id===15368),'Required merge gate not enforced');
 }
-function prEvidence(){
+function prEvidence(site='academy'){
+ assert.ok(Object.hasOwn(siteIds,site));
  checkMain();
  const e=process.env,root='repos/'+e.GITHUB_REPOSITORY;
  const prs=gh([root+'/commits/'+e.GITHUB_SHA+'/pulls?per_page=100']);
@@ -118,13 +120,14 @@ function prEvidence(){
  const gate=latest('.github/workflows/verify.yml');
  const jobs=gh([root+'/actions/runs/'+gate.id+'/attempts/'+gate.run_attempt+'/jobs?per_page=100']);
  assert.ok(jobs.jobs?.some(j=>j.name==='EDX applicable CI merge gate'&&j.conclusion==='success'),'Merge gate evidence missing');
- const producer=latest('.github/workflows/academy-unified-public.yml');
+ const producer=latest(site==='academy'?'.github/workflows/academy-unified-public.yml':'.github/workflows/admissions-hosting-release.yml');
  const list=gh([root+'/actions/runs/'+producer.id+'/artifacts?per_page=100']);
- const artifacts=list.artifacts?.filter(a=>a.name==='academy-full-provider-stage-review'&&!a.expired)??[];
- assert.equal(artifacts.length,1,'Require unique unexpired provider-stage artifact');
+ const name=site==='academy'?'academy-full-provider-stage-review':'ci-verified-admissions-hosting-'+producer.run_attempt;
+ const artifacts=list.artifacts?.filter(a=>a.name===name&&!a.expired)??[];
+ assert.equal(artifacts.length,1,'Require unique unexpired Hosting candidate artifact');
  assert.match(artifacts[0].digest??'',/^sha256:[a-f0-9]{64}$/,'Missing GitHub artifact digest');
  // Reject rerun ambiguity for this legacy fixed-name artifact.
- assert.equal(producer.run_attempt,1,'Provider-stage artifact needs attempt-specific provenance; rerun release candidate');
+ if(site==='academy')assert.equal(producer.run_attempt,1,'Provider-stage artifact needs attempt-specific provenance; rerun release candidate');
  return {head,runId:producer.id,artifactId:artifacts[0].id,artifactDigest:artifacts[0].digest};
 }
 function prepare(dir,sourceHead){
@@ -222,6 +225,19 @@ async function cloud(mode,site,dir){
  assert.equal(oldVersion.status,'FINALIZED');
  console.log(site+': authenticated; live version '+old+'; '+oldFiles.length+' files (read only).');
  if(mode==='auth-check')return;
+ if(mode==='reconcile'){
+  const evidence=prEvidence(site);
+  const archive=execFileSync('gh',['api','repos/'+process.env.GITHUB_REPOSITORY+'/actions/artifacts/'+evidence.artifactId+'/zip'],{timeout:60000,maxBuffer:32*1024*1024});
+  const {manifest,config}=readReconciliationCandidate({site,archive,artifactDigest:evidence.artifactDigest});
+  const report=buildHostingReconciliation({site,head:evidence.head,version:old,liveFiles:oldFiles,liveConfig:oldVersion.config,manifest,config});
+  const latest=await api(prefix+'/channels/live');
+  assert.equal(latest.release?.name,live.release?.name,'Live baseline changed during reconciliation');
+  assert.equal(versionName(latest,id),old,'Live version changed during reconciliation');
+  checkMain();
+  writeFileSync(dir,JSON.stringify({...report,mainHead:process.env.GITHUB_SHA,producerRun:evidence.runId,artifactDigest:evidence.artifactDigest},null,2)+'\n',{flag:'wx'});
+  console.log(site+': reconciliation only; '+report.inventory.missing+' live-only files, '+report.inventory.added+' candidate-only files, '+report.serving.liveOnlyFunctionRewrites.length+' live-only function rewrites. No deployment.');
+  return;
+ }
  assert.equal(site,'academy','Admissions live admin/video source must be reconciled first');
  if(mode==='scope'){
   const scope=accumulated(live,site);
@@ -310,12 +326,20 @@ async function main(){
   const e=process.env;
   if(e.GITHUB_EVENT_NAME==='workflow_dispatch'){
    validateManualPin(e.EXPECTED_HEAD,e.GITHUB_SHA);
-   assert.ok(['auth-check','stage','promote'].includes(e.REQUEST_MODE));assert.ok(['academy','admissions','both'].includes(e.REQUEST_SITE));
-   if(e.REQUEST_MODE!=='auth-check')assert.equal(e.REQUEST_SITE,'academy','Admissions source reconciliation pending');
+   assert.ok(['auth-check','reconcile','stage','promote'].includes(e.REQUEST_MODE));assert.ok(['academy','admissions','both'].includes(e.REQUEST_SITE));
+   if(['stage','promote'].includes(e.REQUEST_MODE))assert.equal(e.REQUEST_SITE,'academy','Admissions source reconciliation pending');
    if(e.REQUEST_MODE==='promote')assert.equal(e.EDX_AUTO_DEPLOY_ENABLED,'true','Production switch disabled');
    out('mode',e.REQUEST_MODE);out('scope',e.REQUEST_SITE);return;
   }
-  if(e.EDX_AUTO_DEPLOY_ENABLED!=='true'){out('scope','none');out('mode','disabled');return;}
+  if(e.EDX_AUTO_DEPLOY_ENABLED!=='true'){
+   // Only the approved adoption of this read-only reconciliation utility
+   // automatically runs the audit while production remains disabled.
+   if(e.EDX_AUTO_DEPLOY_ENABLED==='false'&&e.GITHUB_EVENT_NAME==='push'&&sha(e.EVENT_BEFORE)&&e.EVENT_BEFORE!==e.GITHUB_SHA){
+    const changed=git(['diff','--name-only','--no-renames',e.EVENT_BEFORE,e.GITHUB_SHA]).split('\n');
+    if(changed.includes('scripts/edx-hosting-reconciliation.mjs')){out('scope','both');out('mode','reconcile');return;}
+   }
+   out('scope','none');out('mode','disabled');return;
+  }
   assert.equal(e.GITHUB_EVENT_NAME,'push');
   // Do not skip a newer docs-only push: a prior pending deployment may
   // have been replaced. Resolve net accumulated changes from the live marker.
@@ -323,7 +347,7 @@ async function main(){
  }
  if(mode==='evidence'){const r=prEvidence();for(const [k,v] of Object.entries(r))out(k,v);return;}
  if(mode==='prepare'){prepare(dir,site);return;}
- if(['auth-check','scope','stage','promote'].includes(mode)){await cloud(mode,site,dir);return;}
+ if(['auth-check','reconcile','scope','stage','promote'].includes(mode)){await cloud(mode,site,dir);return;}
  throw Error('Unknown deployment mode');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await main();
