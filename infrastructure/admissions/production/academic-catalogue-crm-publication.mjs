@@ -83,13 +83,17 @@ async function inspectWithin({db,auth,token,tx,approved,registryCommit},use){
   return use(plan,principal);
  });
 }
+function publicationReleaseApproved(){
+ const a=release.crmPublicationApproval;
+ return spec.registryAdopted===true&&spec.productionAuthorized===true&&release.registryAdopted===true&&release.status==='APPROVED_INITIAL_CATALOGUE_ONLY'&&release.productionAuthorized===true&&/^[a-f0-9]{40}$/.test(release.approvedRegistryCommit??'')&&a?.productionWrite===true&&a.privacyApproved===true&&a.retentionVerified===true&&a.storageApproved===true&&a.contactAccessApproved===true&&a.campusWebApproved===true&&a.runtimeIamVerified===true&&a.exactHeadAccepted===true&&a.exclusiveWriter===true&&/^[a-f0-9]{64}$/.test(a.approvedPlanSha256??'')&&Number.isSafeInteger(a.ownerGrantRevision);
+}
 export async function previewCrmPublication({db,auth,token}){
- return db.runTransaction(tx=>inspectWithin({db,auth,token,tx,registryCommit:release.approvedRegistryCommit,approved:false},plan=>({state:plan.state,sha256:plan.sha256,programmesToActivate:plan.programmeUpdates.length,bindingsToCreate:plan.bindingCreates.length,auditEventsToCreate:plan.auditCreate?1:0,mappings:plan.bindingCreates.map(b=>({channel:b.data.value.scope.channel,organisationId:b.data.value.scope.organisationId,programmeBindings:b.data.value.programmeBindings,preferenceBindings:b.data.value.preferenceBindings??{}})),productionAuthorized:false,publicIntakeActivated:false})),{readOnly:true});
+ return db.runTransaction(tx=>inspectWithin({db,auth,token,tx,registryCommit:release.approvedRegistryCommit,approved:publicationReleaseApproved()},(plan,principal)=>({state:plan.state,sha256:plan.sha256,approvalCandidateSha256:release.approvedRegistryCommit?buildCrmPublicationCandidate(principal,{registryCommit:release.approvedRegistryCommit,approved:true}).sha256:null,programmesToActivate:plan.programmeUpdates.length,bindingsToCreate:plan.bindingCreates.length,auditEventsToCreate:plan.auditCreate?1:0,mappings:plan.bindingCreates.map(b=>({channel:b.data.value.scope.channel,organisationId:b.data.value.scope.organisationId,programmeBindings:b.data.value.programmeBindings,preferenceBindings:b.data.value.preferenceBindings??{}})),productionAuthorized:false,publicIntakeActivated:false})),{readOnly:true});
 }
 export async function applyCrmPublication({db,auth,token,confirmation}){
  // Separate approval; the initial 43-record create authorization cannot approve this.
  const a=release.crmPublicationApproval;
- need(spec.registryAdopted===true&&spec.productionAuthorized===true&&release.registryAdopted===true&&release.status==='APPROVED_INITIAL_CATALOGUE_ONLY'&&release.productionAuthorized===true&&/^[a-f0-9]{40}$/.test(release.approvedRegistryCommit??'')&&a?.productionWrite===true&&a.privacyApproved===true&&a.retentionVerified===true&&a.storageApproved===true&&a.contactAccessApproved===true&&a.campusWebApproved===true&&a.runtimeIamVerified===true&&a.exactHeadAccepted===true&&a.exclusiveWriter===true&&/^[a-f0-9]{64}$/.test(a.approvedPlanSha256??'')&&Number.isSafeInteger(a.ownerGrantRevision),'RELEASE_HOLD');
+ need(publicationReleaseApproved(),'RELEASE_HOLD');
  need(confirmation==='PUBLISH CRM PROGRAMME MAPPINGS ONLY IN tiny-steps-admissions','CONFIRMATION');
  return db.runTransaction(tx=>inspectWithin({db,auth,token,tx,registryCommit:release.approvedRegistryCommit,approved:true},(plan,principal)=>{
   need(plan.sha256===a.approvedPlanSha256&&principal.grantRevision===a.ownerGrantRevision,'APPROVED_PLAN_CHANGED');
