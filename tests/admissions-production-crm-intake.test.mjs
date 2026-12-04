@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
+import {createEnquiryService,familyNoticeVersion,campusNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {bindingPath,physicalBindingPath,createProductionCrmIntake} from '../infrastructure/admissions/public-enquiry/functions/crm-production-intake.mjs';
 import {withVerifiedOwnerRead,markerPath,project} from '../infrastructure/admissions/owner-portal/functions/owner-session.mjs';
 async function fixture(){
@@ -37,7 +37,7 @@ async function fixture(){
  }};
  const authorize=({token,read})=>withVerifiedOwnerRead({token,verify:async t=>{if(t!=='valid')throw Error('Denied');return {aud:project,email_verified:true,uid,firebase:{sign_in_provider:'password'}};},readTransaction:fn=>fn(read)},p=>p);
  const service=extra=>createProductionCrmIntake({db,authorize,rateSecret,registryCommit:'a'.repeat(40),now:()=>now,enabled:true,...extra});
- return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,readCounts,fail:()=>{failWrite=true;}};
+ return {rows,service,input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId,scope,programmeId,grantPath,now,rateSecret,readCounts,fail:()=>{failWrite=true;}};
 }
 test('gated production intake creates distinct canonical candidate records and reserves exact source once',async()=>{
  const f=await fixture(),service=f.service(),before=structuredClone(f.rows.get(f.sourcePath));
@@ -247,4 +247,65 @@ test('browser recovery is pinned to original organisation, channel and binding r
  const p={channel:'physical',organisationId:org,op:'deliver-online-source',data:{expectedBindingRevision:2,sourceRequestId:source,adultName:'Never persisted'}};
  const safe=recoveryReference(p),ctx={scope:{channel:'physical',organisationId:org},bindingRevision:2};assert.equal(safe.organisationId,org);assert.equal(Object.hasOwn(safe.data,'adultName'),false);assert.equal(recoveryMatchesScope(safe,ctx),true);
  assert.equal(recoveryMatchesScope(safe,{...ctx,bindingRevision:3}),false);assert.equal(recoveryMatchesScope(safe,{...ctx,scope:{...ctx.scope,organisationId:randomUUID()}}),false);assert.equal(recoveryMatchesScope(safe,{...ctx,scope:{...ctx.scope,channel:'online'}}),false);const {organisationId,...legacy}=safe;assert.equal(recoveryMatchesScope(legacy,ctx),false);
+});
+
+async function pendingCampusFixture(){
+ const f=await fixture(),b=structuredClone(f.rows.get(bindingPath));
+ b.configurationEntryId=b.configurationKey=physicalBindingPath.split('/')[1];b.value.scope.channel='physical';
+ b.value.programmeBindings=Object.fromEntries(['mpc','bipc','jee','neet','tg-eapcet','ap-eapcet','mec','cec'].map(k=>[k,randomUUID()]));
+ b.value.preferenceBindings={eapcet:['tg-eapcet','ap-eapcet'],undecided:['mpc','bipc','mec','cec','jee','neet','tg-eapcet','ap-eapcet']};
+ b.value.campusWebApproved=true;b.value.contactAccessApproved=true;
+ for(const id of Object.values(b.value.programmeBindings))f.rows.set('programmes/'+id,{programmeId:id,ownerTenantId:b.value.scope.tenantId,status:'active'});
+ f.rows.set(physicalBindingPath,b);
+ const sourceRequestId=randomUUID(),receipt=randomUUID();
+ const submit=createEnquiryService({channel:'physical',enabled:true,retentionDays:30,rateSecret:f.rateSecret,now:()=>f.now,receiptId:()=>receipt,store:{async accept(x){f.rows.set('publicEnquiries/'+x.id,{...x.record,fingerprint:x.fingerprint});return {receipt};}}});
+ await submit({version:5,requestId:sourceRequestId,landingPath:'/sri-raama/',programme:'undecided',campusPreference:null,adultName:'Fictional Parent',studentName:'Fictional Learner',mobile:'+919999999998',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion},{verified:true,appId:'test',rateSubject:'test'});
+ return {...f,b,svc:f.service({channel:'physical',physicalRetentionDays:30}),input:{sourceRequestId,expectedBindingRevision:1},sourcePath:'publicEnquiries/'+sourceRequestId};
+}
+test('unresolved campus website preference remains pending and is atomically resolved with original interest preserved',async()=>{
+ const f=await pendingCampusFixture(),before=structuredClone(f.rows.get(f.sourcePath)),p=await f.svc.inspect('valid',f.input);
+ assert.equal(p.deliveryState,'pending');assert.equal(p.selectionRequired,true);assert.equal(p.selectedProgramme,null);
+ assert.equal(p.programmeOptions.length,8);
+ assert.ok(!(await f.svc.context('valid',{})).manualProgrammes.includes('undecided'));
+ await assert.rejects(()=>f.svc.deliver('valid',f.input),e=>e.code==='CRM_COMMAND_REJECTED');
+ const command={...f.input,selectedProgramme:'mpc',resolutionRequestId:randomUUID()};
+ await assert.rejects(()=>f.svc.deliver('invalid',command));
+ await assert.rejects(()=>f.svc.deliver('valid',{...command,selectedProgramme:'unknown'}),e=>e.code==='CRM_COMMAND_REJECTED');
+ const [a,b]=await Promise.all([f.svc.deliver('valid',command),f.svc.deliver('valid',command)]);
+ assert.equal(a.replayed,false);assert.equal(b.replayed,true);assert.equal(a.leadId,b.leadId);
+ const raw=f.rows.get(f.sourcePath),{crmDelivery,crmPreferenceResolution,...original}=raw;
+ assert.deepEqual(original,before);assert.equal(crmPreferenceResolution.selectedProgramme,'mpc');
+ const lead=f.rows.get('leads/'+a.leadId),audit=f.rows.get('auditLogs/'+command.resolutionRequestId);
+ assert.equal(lead.interestTrack,'undecided');assert.equal(lead.programmeId,f.b.value.programmeBindings.mpc);
+ assert.equal(audit.action,'crm-preference-resolved');assert.equal(audit.entityReference,a.leadId);
+ assert.equal(audit.crmPreferenceReceipt.originalProgramme,'undecided');assert.equal(audit.crmPreferenceReceipt.selectedProgramme,'mpc');
+ assert.equal(audit.crmExpiresAt.toISOString(),before.expiresAt.toISOString());
+ assert.equal((await f.svc.getLead('valid',{expectedBindingRevision:1,leadId:a.leadId})).selectedProgramme,'mpc');
+ await assert.rejects(()=>f.svc.deliver('valid',{...command,selectedProgramme:'bipc'}));
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,2);
+ f.rows.delete('auditLogs/'+command.resolutionRequestId);
+ await assert.rejects(()=>f.svc.inspect('valid',f.input));
+});
+test('preference mapping fails closed for synthetic programme mapping or inactive selection, and rolls back partial writes',async()=>{
+ const f=await pendingCampusFixture(),command={...f.input,selectedProgramme:'mpc',resolutionRequestId:randomUUID()};
+ f.rows.get(physicalBindingPath).value.programmeBindings.undecided=randomUUID();
+ await assert.rejects(()=>f.svc.inspect('valid',f.input));
+ delete f.rows.get(physicalBindingPath).value.programmeBindings.undecided;
+ const programme=f.rows.get('programmes/'+f.b.value.programmeBindings.mpc);programme.status='draft';
+ assert.ok(!(await f.svc.inspect('valid',f.input)).programmeOptions.includes('mpc'));
+ await assert.rejects(()=>f.svc.deliver('valid',command));
+ programme.status='active';f.fail();
+ await assert.rejects(()=>f.svc.deliver('valid',command),/Injected write failure/);
+ assert.equal(f.rows.has('auditLogs/'+command.resolutionRequestId),false);
+ assert.equal(Object.hasOwn(f.rows.get(f.sourcePath),'crmPreferenceResolution'),false);
+ assert.equal([...f.rows.keys()].filter(k=>k.startsWith('leads/')).length,0);
+});
+test('preference recovery keeps only non-contact selection and request identity',async()=>{
+ const {recoveryReference}=await import('../infrastructure/admissions/owner-portal/crm/crm.js');
+ const d={expectedBindingRevision:1,sourceRequestId:randomUUID(),selectedProgramme:'mpc',resolutionRequestId:randomUUID(),mobile:'never persisted'};
+ const p={channel:'physical',op:'deliver-online-source',data:d};
+ const safe=recoveryReference(p);
+ assert.deepEqual(safe.data,{expectedBindingRevision:1,sourceRequestId:d.sourceRequestId,selectedProgramme:d.selectedProgramme,resolutionRequestId:d.resolutionRequestId});
+ assert.throws(()=>recoveryReference({...p,channel:'online'}));
+ assert.throws(()=>recoveryReference({...p,data:{...d,selectedProgramme:'undecided'}}));
 });
