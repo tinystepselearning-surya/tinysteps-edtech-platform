@@ -96,8 +96,9 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
     const v=raw.crmPreferenceResolution;
     need(exact(v,['requestId','selectedProgramme','actorPersonId','recordedAt'])&&uuid(v.requestId)&&uuid(v.actorPersonId)&&b.preferences[key].includes(v.selectedProgramme)&&Object.hasOwn(raw,'crmDelivery'));
     const audit=await read('auditLogs/'+v.requestId);
+    need(Number.isFinite(expiryMillis(v.recordedAt))&&expiryMillis(v.recordedAt)>=expiryMillis(raw.receivedAt)&&expiryMillis(v.recordedAt)<expiryMillis(raw.expiresAt));
     need(auditMatches(audit,v.requestId,b,v.actorPersonId,'crm-preference-resolved',raw.crmDelivery.leadId,v.recordedAt)&&expiryMillis(audit.crmExpiresAt)===expiryMillis(raw.expiresAt)&&exact(audit.crmPreferenceReceipt,['originalProgramme','selectedProgramme','sourceRequestId','programmeId'])&&audit.crmPreferenceReceipt.originalProgramme===key&&audit.crmPreferenceReceipt.selectedProgramme===v.selectedProgramme&&audit.crmPreferenceReceipt.sourceRequestId===input.sourceRequestId&&audit.crmPreferenceReceipt.programmeId===b.programmes[v.selectedProgramme]);
-    if(Object.hasOwn(input,'selectedProgramme'))need(input.selectedProgramme===v.selectedProgramme&&input.resolutionRequestId===v.requestId);
+    if(Object.hasOwn(input,'selectedProgramme'))rejectCommand(input.selectedProgramme===v.selectedProgramme&&input.resolutionRequestId===v.requestId&&v.actorPersonId===b.principal.personId);
     selection=v;programmeId=b.programmes[v.selectedProgramme];
    }else{
     need(!Object.hasOwn(raw,'crmDelivery'));
@@ -245,7 +246,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      need(resolved.existing?.leadId===doc.id&&resolved.existing.status===row.status&&resolved.existing.revision===row.revision&&row.inquiryCount===1&&expiryMillis(row.expiresAt)===Date.parse(resolved.source.expiresAt));
      const first=expiryMillis(row.firstInquiryAt),last=expiryMillis(row.lastInquiryAt);
      need(Number.isFinite(first)&&first<=last&&last<=asOf);
-     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,inquiryCount:row.inquiryCount,firstInquiryAt:new Date(first).toISOString(),lastInquiryAt:new Date(last).toISOString(),level:resolved.source.level,workflow:workflowView(row),admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
+     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,inquiryCount:row.inquiryCount,firstInquiryAt:new Date(first).toISOString(),lastInquiryAt:new Date(last).toISOString(),level:resolved.source.level,...(resolved.selection?{selectedProgramme:resolved.selection.selectedProgramme}:{}),workflow:workflowView(row),admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
     }
     return {bindingRevision:b.revision,status:input.status,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true};
    },{readOnly:true});
@@ -275,7 +276,7 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
      const raw=await readFrom(tx)(sourceCollection+'/'+row.sourceRequestId);
      if(!raw||!Number.isFinite(expiryMillis(raw.expiresAt))||expiryMillis(raw.expiresAt)<=asOf||raw.consent?.callbackRequested!==true||raw.state!=='new'){excluded++;continue;}
      const lead=await operationalLead(tx,token,b,doc.id);need(lead.workflow.bucket==='follow-up'&&lead.workflow.nextFollowUpAt===row.workflow.nextFollowUpAt);
-     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:lead.source.level,workflow:lead.workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
+     records.push({leadId:doc.id,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:lead.source.level,...(lead.selection?{selectedProgramme:lead.selection.selectedProgramme}:{}),workflow:lead.workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false});
     }
     return {queue:input.queue,records,nextCursor:page.docs.length>input.limit?window.at(-1).id:null,scanned:window.length,excluded,pageOnly:true,asOf:from};
    },{readOnly:true});
@@ -388,8 +389,8 @@ export function createProductionCrmIntake({db,authorize,rateSecret,registryCommi
   async getLead(token,input){
    guard(token);need(exact(input,['leadId','expectedBindingRevision'])&&uuid(input.leadId)&&rev(input.expectedBindingRevision));
    return run(async tx=>{
-    const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source}=await operationalLead(tx,token,b,input.leadId);
-    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,receivedAt:source.receivedAt,...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
+    const b=await currentBinding(tx,token,input.expectedBindingRevision),{row,workflow,source,selection}=await operationalLead(tx,token,b,input.leadId);
+    return {leadId:row.leadId,status:row.status,revision:row.revision,interestTrack:row.interestTrack,level:source.level,receivedAt:source.receivedAt,...(selection?{selectedProgramme:selection.selectedProgramme}:{}),...(channel==='physical'?{campusPreference:source.campusPreference,captureMethod:source.captureMethod}:{}),workflow,admissionCaseId:row.admissionCaseId??null,contactVerified:false,marketingAuthorized:false};
    },{readOnly:true});
   },
   async updateWorkflow(token,input){
