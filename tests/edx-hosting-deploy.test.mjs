@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion} from '../scripts/edx-hosting-deploy.mjs';
+import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion,validateManualPin} from '../scripts/edx-hosting-deploy.mjs';
 test('only known isolated paths receive focused routing',()=>{
  assert.equal(impact(['README.md']),'none');
  assert.equal(impact(['apps/academy-public/src/App.tsx']),'academy');
@@ -55,4 +55,13 @@ test('rollback only restores exact previous version if live release still belong
  calls.length=0;
  await assert.rejects(recoverPromotion({api,prefix,site,old,oldMessage,promoted,marker:promoted.message,verifyOld:async()=>{throw Error('must not verify');}}),/ownership uncertain/);
  assert.equal(calls.length,1);
+});
+
+test('manual recovery uses workflow commit by default; optional pin never overrides it',()=>{
+ assert.doesNotThrow(()=>validateManualPin(undefined,a));
+ assert.doesNotThrow(()=>validateManualPin('',a));
+ assert.doesNotThrow(()=>validateManualPin(a,a));
+ assert.throws(()=>validateManualPin(b,a),/source mismatch/);
+ assert.throws(()=>validateManualPin('bad',a),/optional commit pin/);
+ assert.throws(()=>validateManualPin('', 'bad'),/workflow source/);
 });

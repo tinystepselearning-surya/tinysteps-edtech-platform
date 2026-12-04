@@ -15,8 +15,8 @@ on:
         options: [both, academy, admissions]
         default: both
       expected_head:
-        description: Exact current main commit
-        required: true
+        description: Optional commit pin for recovery (leave blank to use current main)
+        required: false
         type: string
 permissions:
   contents: read
