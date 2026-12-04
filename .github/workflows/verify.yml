@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       verified_checkout: ${{ steps.source_identity.outputs.checkout }}
       verified_tree: ${{ steps.source_identity.outputs.tree }}
@@ -119,6 +119,22 @@ jobs:
         with:
           name: edx-release-plans
           path: release-evidence/
+      - name: Prefer official Ubuntu archive when regional mirror is in use
+        if: steps.selective.outputs.profile == 'full'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then exit 0; fi
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ -f "$sources" ]] && grep -qE 'https?://([a-z0-9-]+\.ec2|azure)\.archive\.ubuntu\.com/ubuntu' "$sources"; then
+            if curl --fail --silent --show-error --location --max-time 15 --output /dev/null https://archive.ubuntu.com/ubuntu/dists/noble/InRelease; then
+              sudo sed -i -E 's#https?://([a-z0-9-]+\.ec2|azure)\.archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$sources"
+              echo "Using official Ubuntu archive; suites, components and signing configuration unchanged."
+            else
+              echo "Official archive probe failed; retaining runner default mirror."
+            fi
+          fi
       - name: Install isolated verification toolchain
         if: steps.selective.outputs.profile == 'full'
         run: |
