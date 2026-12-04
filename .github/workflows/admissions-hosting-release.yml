@@ -136,6 +136,9 @@ jobs:
           npm ci --prefix release-evidence/admissions-crm-production/functions --ignore-scripts --no-fund --no-audit
           node --input-type=module -e "import assert from 'node:assert/strict'; const runtime=await import('./release-evidence/admissions-crm-production/functions/index.mjs'); assert.equal(typeof runtime.admissionsCrm,'function'); assert.equal(typeof runtime.admissionsOwnerSession,'function'); console.log('Packaged function exports loaded; no cloud operations.');"
           rm -rf release-evidence/admissions-crm-production/functions/node_modules
+          npm ci --prefix release-evidence/admissions-crm-production/public-enquiry-functions --ignore-scripts --no-fund --no-audit
+          node --input-type=module -e "import assert from 'node:assert/strict'; const runtime=await import('./release-evidence/admissions-crm-production/public-enquiry-functions/index.mjs'); for(const name of ['admissionsPublicEnquiry','admissionsCampusEnquiry','admissionsEnquiryDiagnostic']) assert.equal(typeof runtime[name],'function'); console.log('Both public intake exports and private diagnostic loaded; no cloud operations.');"
+          rm -rf release-evidence/admissions-crm-production/public-enquiry-functions/node_modules
       - run: node scripts/prepare-admissions-crm-production-release.mjs
         if: (steps.selective.outputs.profile == 'full' || steps.selective.outputs.profile == 'admissions-ui')
       - run: node scripts/verify-admissions-crm-dashboard-browser.mjs

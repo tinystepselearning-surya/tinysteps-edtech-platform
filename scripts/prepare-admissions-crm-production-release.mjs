@@ -12,11 +12,14 @@ const json=p=>JSON.parse(readFileSync(p,'utf8')),write=(p,v)=>writeFileSync(p,JS
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const prior=json(resolve(base,'manifest.json')),runtime=json(resolve(out,'runtime-manifest.json'));
-const original=json(resolve(root,'firebase.admissions-multibrand-public.json')),owner=json(resolve(root,'firebase.admissions-owner-portal.json'));
+const original=json(resolve(root,'firebase.admissions-multibrand-public.json')),owner=json(resolve(root,'firebase.admissions-owner-portal.json')),publicRuntime=json(resolve(root,'firebase.admissions-public-enquiry.candidate.json'));
 assert.equal(prior.sourceHead,head);assert.equal(runtime.sourceHead,head);assert.equal(runtime.cloudDeploymentAuthorized,false);
 assert.equal(original.hosting.site,'tiny-steps-admissions');assert.deepEqual(original.hosting.rewrites,owner.hosting.rewrites);
 assert.equal(runtime.functionId,'admissionsCrm');assert.equal(runtime.project,'tiny-steps-admissions');
 for(const f of runtime.files)assert.equal(sha(resolve(out,'functions',f.path)),f.sha256);
+assert.equal(runtime.publicEnquiry.codebase,'admissions-public-enquiry');assert.equal(runtime.publicEnquiry.source,'public-enquiry-functions');assert.equal(runtime.publicEnquiry.activationAuthorized,false);
+assert.deepEqual(runtime.publicEnquiry.functionIds,['admissionsPublicEnquiry','admissionsCampusEnquiry','admissionsEnquiryDiagnostic']);
+for(const f of runtime.publicEnquiry.files)assert.equal(sha(resolve(out,'public-enquiry-functions',f.path)),f.sha256);
 const previous=validateArtifact('admissions',resolve(base,'site'),prior,original);
 rmSync(site,{recursive:true,force:true});cpSync(resolve(base,'site'),site,{recursive:true});
 const crm=resolve(site,'surya/crm');mkdirSync(crm,{recursive:true});
@@ -31,11 +34,19 @@ const additions=['surya/crm/index.html','surya/crm/crm.css','surya/crm/crm.js'];
 assert.deepEqual(files.map(x=>x.path),[...prior.files.map(x=>x.path),...additions].sort());
 for(const f of prior.files)if(f.path!=='surya/index.html')assert.equal(sha(resolve(site,f.path)),f.sha256,'Existing Hosting bytes changed: '+f.path);
 const publicEnquiryRewrite={source:'/api/public-enquiry',function:{functionId:'admissionsPublicEnquiry',region:'asia-south1'}};
-const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:owner.functions.map(f=>({...f,source:'functions'}))};
-assert.equal(config.functions.length,1);assert.equal(config.functions[0].codebase,'admissions-owner');
-assert.equal(config.hosting.rewrites.length,2+productionCrmRoutes.length);
+const campusEnquiryRewrite={source:'/api/campus-enquiry',function:{functionId:'admissionsCampusEnquiry',region:'asia-south1'}};
+for(const {source} of [publicEnquiryRewrite,campusEnquiryRewrite]){
+ const reserved=source.slice(1).toLowerCase();
+ assert.ok(!files.some(f=>{const p=f.path.toLowerCase();return p===reserved||p===reserved+'.html'||p.startsWith(reserved+'/')||reserved.startsWith(p+'/');}),'Static endpoint collision');
+ for(const redirect of original.hosting.redirects??[]){assert.equal(typeof redirect.regex,'string');assert.ok(!new RegExp(redirect.regex).test(source)&&!new RegExp(redirect.regex).test(source+'/'),'Redirect shadows intake');}
+}
+assert.equal(publicRuntime.functions.length,1);assert.equal(publicRuntime.functions[0].codebase,'admissions-public-enquiry');
+const config={hosting:{...original.hosting,public:'site',rewrites:[...original.hosting.rewrites,publicEnquiryRewrite,campusEnquiryRewrite,...productionCrmRoutes.map(source=>({source,function:{functionId:'admissionsCrm',region:'asia-south1'}}))]},functions:[...owner.functions.map(f=>({...f,source:'functions'})),...publicRuntime.functions.map(f=>({...f,source:'public-enquiry-functions'}))]};
+assert.deepEqual(config.functions.map(f=>f.codebase),['admissions-owner','admissions-public-enquiry']);
+assert.equal(config.hosting.rewrites.length,3+productionCrmRoutes.length);
 assert.equal(new Set(config.hosting.rewrites.map(x=>x.source)).size,config.hosting.rewrites.length);
 assert.deepEqual(config.hosting.rewrites.find(x=>x.source==='/api/public-enquiry'),publicEnquiryRewrite);
+assert.deepEqual(config.hosting.rewrites.find(x=>x.source==='/api/campus-enquiry'),campusEnquiryRewrite);
 const manifest={...prior,mode:'PRODUCTION_CRM_CANDIDATE_ONLY',adminFiles:[...prior.adminFiles,...additions],existingRewrite:config.hosting.rewrites,files,productionAuthorized:false,enterprisePublicationAuthorized:false,deployAuthorized:false,cloudDeploymentAuthorized:false};
 const search=validateArtifact('admissions',site,manifest,config);
 assert.deepEqual(search.urls,previous.urls);assert.equal(search.sitemapHash,previous.sitemapHash);assert.equal(search.robotsHash,previous.robotsHash);
@@ -63,7 +74,7 @@ write(resolve(out,'index-proposal.json'),{status:'PROPOSED_NOT_DEPLOYABLE',index
  {collectionGroup:'auditLogs',field:'crmExpiresAt'}
  ],sourceExpiryInherited:true,sharedAuditEventsWithoutCrmExpiryUnaffected:true,requiresCollectionGroupImpactReview:true});
  write(resolve(out,'firebase-config-proposal.json'),config);
-write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,existingPublicEnquiryRewritePreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
+write(resolve(out,'release-review.json'),{mode:'BUILD_ONLY',sourceHead:head,targetProject:'tiny-steps-admissions',targetUrl:'https://admissions.tinystepslearning.com/surya/crm/',productionAuthorized:false,deployAuthorized:false,publicSearchPreserved:true,functionsPackaged:true,hostingPackaged:true,existingOwnerFunctionPreserved:true,existingPublicEnquiryRewritePreserved:true,adminOnly:true,physicalAdminIntakeCandidate:true,campusEndpointPackaged:true,campusEndpointRewriteCandidate:true,physicalPublicWebSubmission:false,required:['exact-head CI acceptance','approved canonical registry and current scope binding','approved contact access and retention','provisioned runtime identity and secret access','live index and TTL verification','explicit activation and live acceptance']});
 console.log('Production-target CRM Hosting and Functions candidate assembled; public search bytes preserved. No deployment or live authority.');
 
  // Hosting-only dashboard review, derived from the exact production UI.
