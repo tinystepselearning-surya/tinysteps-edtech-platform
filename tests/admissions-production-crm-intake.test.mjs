@@ -337,3 +337,23 @@ test('manual pending source requires current contact authority and rejects tampe
  f.rows.get('publicEnquiries/'+requestId).programmeId=f.b.value.programmeBindings.mpc;
  await assert.rejects(()=>f.svc.inspect('valid',{expectedBindingRevision:1,sourceRequestId:requestId}));
 });
+
+test('pending preference callback contact is point-only and denied after promotion or consent withdrawal',async()=>{
+ const f=await pendingCampusFixture(),source=structuredClone(f.rows.get(f.sourcePath));
+ const c=await f.svc.getPendingPreferenceContact('valid',f.input);
+ assert.equal(c.sourceRequestId,f.input.sourceRequestId);assert.equal(c.mobile,source.mobile);
+ assert.equal(c.contactVerified,false);assert.equal(c.marketingAuthorized,false);
+ assert.deepEqual(f.rows.get(f.sourcePath),source);
+ await assert.rejects(()=>f.svc.getPendingPreferenceContact('invalid',f.input));
+ await assert.rejects(()=>f.service().getPendingPreferenceContact('valid',f.input));
+ await assert.rejects(()=>f.svc.getPendingPreferenceContact('valid',{...f.input,expectedBindingRevision:2}));
+ f.rows.get(physicalBindingPath).value.contactAccessApproved=false;
+ await assert.rejects(()=>f.svc.getPendingPreferenceContact('valid',f.input));
+ f.rows.get(physicalBindingPath).value.contactAccessApproved=true;
+ f.rows.get(f.sourcePath).consent.callbackRequested=false;
+ await assert.rejects(()=>f.svc.getPendingPreferenceContact('valid',f.input));
+ f.rows.get(f.sourcePath).consent.callbackRequested=true;
+ const lead=await f.svc.deliver('valid',{...f.input,selectedProgramme:'mpc',resolutionRequestId:randomUUID()});
+ await assert.rejects(()=>f.svc.getPendingPreferenceContact('valid',f.input));
+ assert.equal((await f.svc.getLeadContact('valid',{leadId:lead.leadId,expectedBindingRevision:1})).mobile,source.mobile);
+});
