@@ -59,10 +59,43 @@ function replaceText(html){
   return t;
  });
 }
+// Campus-specific search metadata and direct academic context; no changes to address or map policy.
+export const campusAcademicSearch=Object.freeze({
+  "kukatpally": [
+    "Sri Raama Intermediate College in Kukatpally | JEE & NEET",
+    "Explore Sri Raama’s Vivek Nagar day college in Kukatpally, Hyderabad: MPC, BiPC, MEC, CEC, IIT-JEE, NEET and EAPCET. Compare study options near KPHB.",
+    "Compare MPC with IIT-JEE and BiPC with NEET at the Kukatpally day campus. For families in KPHB or Moosapet, consider the actual journey to Vivek Nagar and the time available for revision at home."
+  ],
+  "nizampet": [
+    "Sri Raama Intermediate College in Nizampet | JEE & NEET",
+    "Explore MPC, BiPC, MEC, CEC, JEE, NEET and EAPCET at Sri Raama’s Nizampet day and semi-residential college in Hyderabad, near Bachupally.",
+    "Students considering colleges near Bachupally, Pragathi Nagar or Hydernagar can compare the Nizampet campus’s two study formats for integrated JEE or NEET preparation. Ask how supervised study, meals and departure times differ."
+  ],
+  "mehdipatnam": [
+    "Sri Raama Junior College in Mehdipatnam | JEE & NEET",
+    "Explore Intermediate MPC, BiPC, MEC and CEC with JEE, NEET and EAPCET at Sri Raama’s Mehdipatnam day college in Hyderabad. Plan a campus visit.",
+    "Families comparing MPC or BiPC colleges around Mehdipatnam, Tolichowki and Masab Tank can explore JEE, NEET and EAPCET pathways at this day campus. Confirm directions and compare the actual daily timetable before choosing."
+  ],
+  "gudimalkapur": [
+    "Sri Raama Junior College in Gudimalkapur | JEE & NEET",
+    "Explore MPC, BiPC, MEC, CEC, JEE, NEET and EAPCET at Sri Raama’s SBI Colony day college in Gudimalkapur, Hyderabad. Compare options near Attapur.",
+    "Families considering Intermediate colleges around Attapur and Karwan can compare Gudimalkapur’s MPC with IIT-JEE and BiPC with NEET pathways with nearby day-college alternatives. Consider the actual travel time and the student’s ability to revise independently at home."
+  ],
+  "miyapur-ac": [
+    "Sri Raama Boys Residential College in Miyapur | IIT-JEE & NEET",
+    "Explore Sri Raama’s boys A/C residential junior college in Mathrusree Nagar, Miyapur, Hyderabad, for Intermediate MPC, BiPC, JEE, NEET and EAPCET.",
+    "Boys from Hyderabad or other Telangana districts can explore residential MPC with IIT-JEE or BiPC with NEET at Mathrusree Nagar. Compare the actual accommodation, study schedule, parent contact arrangements and total written charges before deciding."
+  ],
+  "miyapur-girls": [
+    "Sri Raama Girls Residential College in Miyapur | NEET & JEE",
+    "Explore Sri Raama’s girls residential junior college on Calvary Road, Miyapur, Hyderabad, for Intermediate BiPC, MPC, NEET, JEE and EAPCET.",
+    "Girls seeking residential BiPC with NEET or MPC with JEE in Hyderabad can explore the Calvary Road campus. Discuss available semi-A/C and non-A/C accommodation, academic support, supervision, parent communication and written fee details."
+  ]
+});
+assert.deepEqual(Object.keys(campusAcademicSearch).sort(),Object.keys(profiles).sort());
 function metadata(html,slug,path){
  const x=profiles[slug],contact=campusContacts[slug],url=origin+path;
- const title=x.search+' | Hyderabad Admissions';
- const description=x.intro+' Programmes: '+programmeText;
+ const [title,description]=campusAcademicSearch[slug];
  html=html.replace(/<title>[^<]*<\/title>/,'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">');
  html=html.replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="index,follow">');
  html=html.replace(/<link rel="canonical" href="[^"]*">|<meta property="og:[^"]+" content="[^"]*">|<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
@@ -91,7 +124,7 @@ export function campusPublication(path,html){
  // Replace the internal answer block with distinct visitor-first questions and directly linked programmes.
  const section=/<section id="search-answer"[^>]*>[\s\S]*?<\/section>/;
  assert.match(html,section,path);
- html=html.replace(section,'<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">CAMPUS GUIDE</p><h2 id="sr-search-question">'+esc(x.search)+'</h2><p>'+esc(x.intro)+'</p><p><strong>Academic programmes:</strong> '+esc(programmeText)+'</p><div class="sr-parent-guidance"><article><h3>'+esc(x.q)+'</h3><p>'+esc(x.a)+'</p></article><article><h3>'+esc(x.q2)+'</h3><p>'+esc(x.a2)+'</p></article></div><nav aria-label="Related admission information">'+programmeLinks+link(base+'campus-life/','Study formats and campus life')+link(base+'campuses/','Compare campuses')+link(base+'apply/','Admission guidance')+'</nav></section>');
+ html=html.replace(section,'<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">CAMPUS GUIDE</p><h2 id="sr-search-question">'+esc(x.search)+'</h2><p>'+esc(x.intro)+'</p><p>'+esc(campusAcademicSearch[slug][2])+'</p><p><strong>Academic programmes:</strong> '+esc(programmeText)+'</p><div class="sr-parent-guidance"><article><h3>'+esc(x.q)+'</h3><p>'+esc(x.a)+'</p></article><article><h3>'+esc(x.q2)+'</h3><p>'+esc(x.a2)+'</p></article></div><nav aria-label="Related admission information">'+programmeLinks+link(base+'campus-life/','Study formats and campus life')+link(base+'campuses/','Compare campuses')+link(base+'apply/','Admission guidance')+'</nav></section>');
  if(uncertainMaps.has(slug)){
   html=html.replaceAll(esc(campusMaps[slug].sourceLink),esc(contactLink(slug)));
   html=html.replaceAll(esc(campusMaps[slug].publicMapLink),esc(contactLink(slug)));

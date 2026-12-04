@@ -32,7 +32,7 @@ export const neighbourhoodTargets=Object.freeze(campusPublicationEvidence().map(
  const catchments=r.catchmentCandidates.replace(/ and /g,', ').split(', ').filter(Boolean);
  const format=slug==='miyapur-ac'?'boys A/C residential':slug==='miyapur-girls'?'girls residential':slug==='nizampet'?'day and semi-residential':'day';
  const qualifier=slug.startsWith('miyapur-')?format+' ':'';
- return {slug,path,name:r.name,location,format,catchments,mapPolicy:r.mapPolicy,queries:['best '+qualifier+'junior colleges in '+location,'best '+qualifier+'intermediate colleges in '+location,...catchments.filter(x=>x!==location).map(x=>qualifier+'junior college near '+x)],measured:false};
+ return {slug,path,name:r.name,location,format,catchments,mapPolicy:r.mapPolicy,queries:['best '+qualifier+'junior colleges in '+location,'best '+qualifier+'intermediate colleges in '+location,...catchments.filter(x=>x!==location).map(x=>qualifier+'junior college near '+x),qualifier+'MPC college with IIT-JEE coaching in '+location,qualifier+'BiPC college with NEET coaching in '+location,qualifier+'Intermediate college with EAPCET preparation in '+location],measured:false};
 }));
 assert.equal(neighbourhoodTargets.length,6);
 export const localIntentSummary={version:'PROGRAMME-R06-REGIONAL',broadQueries:regionalGuides.flatMap(g=>g.queries),regionalPaths:regionalGuides.map(g=>g.path),neighbourhoodPaths:neighbourhoodTargets.map(g=>g.path),localQueryHypotheses:neighbourhoodTargets.flatMap(g=>g.queries),nearMeQueries:['junior colleges near me','intermediate colleges near me','best junior college near me','best intermediate college near me'],nearMeDirectory:base+'campuses/',newCanonicalRoutes:0,keywordMeasurement:'UNMEASURED',gbpVerified:false,proximityMeasured:false};
