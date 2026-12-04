@@ -86,3 +86,63 @@ test('existing acquisition bindings are reported, not modified or automatically 
  assert.equal(out.bindings[0].present,true);assert.equal(out.productionAuthorized,false);
  assert.ok(!JSON.stringify(out).includes('synthetic-not-output'));
 });
+
+import {buildInitialAtomicPlan,previewInitialCatalogueAtomicTransaction,applyInitialCatalogueAtomicTransaction} from '../infrastructure/admissions/production/academic-catalogue-atomic-provisioning.mjs';
+const actor={tenantId,organisationId,personId,grantId,grantRevision:1};
+const at=new Date('2026-12-04T03:57:58.000Z');
+async function atomicFixture(){
+ const f=fixture(),review=await readInitialCatalogueTransaction(f.input);
+ return {f,review,plan:buildInitialAtomicPlan({review,principal:actor,partnerPoint:null,auditPoint:null,at})};
+}
+test('atomic preview rechecks owner and all candidate paths without staging writes',async()=>{
+ const f=fixture(),before=f.docs.size;
+ const out=await previewInitialCatalogueAtomicTransaction(f.input);
+ assert.equal(out.mode,'ATOMIC_READ_ONLY_PREVIEW');assert.equal(out.state,'CREATE_CANDIDATE');
+ assert.equal(out.proposedCreateCount,43);assert.equal(new Set(out.paths).size,43);
+ assert.equal(out.productionAuthorized,false);assert.equal(f.docs.size,before);
+ assert.equal(f.state.transactions,1);assert.ok(f.reads.some(x=>x.startsWith('auditLogs/')));
+ assert.ok(!JSON.stringify(out).includes(personId));assert.ok(!JSON.stringify(out).includes('synthetic-uid'));
+});
+test('exact atomic set includes only draft academic masters, active partner and tenant audit',async()=>{
+ const {review,plan}=await atomicFixture();
+ assert.equal(plan.creates.length,43);
+ const partner=plan.creates.find(x=>x.path.startsWith('organisations/'));
+ const audit=plan.creates.find(x=>x.path.startsWith('auditLogs/'));
+ assert.deepEqual(partner.data,{organisationId:partnerId,type:'partner',name:'Sri Raama',status:'active',tenantId,schemaVersion:1,createdAt:at,updatedAt:at,createdBy:personId,updatedBy:personId});
+ assert.equal(audit.data.actorPersonId,personId);assert.equal(audit.data.entityReference,partnerId);
+ assert.equal(audit.data.tenantId,tenantId);assert.equal(audit.data.occurredAt,at);
+ assert.ok(plan.creates.filter(x=>x!==partner&&x!==audit).every(x=>x.data.status==='draft'));
+ assert.ok(plan.creates.every(x=>/^(programmes|courses|programmeCourseLinks|organisations|auditLogs)\//.test(x.path)));
+ const later=buildInitialAtomicPlan({review,principal:actor,partnerPoint:null,auditPoint:null,at:new Date(at.getTime()+1000)});
+ assert.equal(later.sha256,plan.sha256);
+});
+test('exact complete replay includes partner and audit; a missing or modified audit is held',async()=>{
+ const {f,plan}=await atomicFixture();
+ for(const row of plan.creates)f.docs.set(row.path,structuredClone(row.data));
+ const replay=await previewInitialCatalogueAtomicTransaction(f.input);
+ assert.equal(replay.state,'EXACT_REPLAY');assert.equal(replay.proposedCreateCount,0);assert.equal(replay.sha256,plan.sha256);
+ const audit=plan.creates.find(x=>x.path.startsWith('auditLogs/'));
+ f.docs.get(audit.path).action='different';
+ await assert.rejects(previewInitialCatalogueAtomicTransaction(f.input),/CATALOGUE_ATOMIC_REPLAY_CONFLICT/);
+ f.docs.delete(audit.path);
+ await assert.rejects(previewInitialCatalogueAtomicTransaction(f.input),/CATALOGUE_ATOMIC_PARTIAL_OR_CHANGED_INSTALL/);
+});
+test('partial or independently created partner and pre-existing CRM bindings fail closed',async()=>{
+ const {f,plan}=await atomicFixture(),partner=plan.creates.find(x=>x.path.startsWith('organisations/'));
+ f.docs.set(partner.path,partner.data);
+ await assert.rejects(previewInitialCatalogueAtomicTransaction(f.input),/CATALOGUE_ATOMIC_PARTNER_OR_AUDIT_EXISTS/);
+ const g=fixture();g.docs.set('config/admissions-crm-physical-acquisition-v1',{value:{status:'review'}});
+ await assert.rejects(previewInitialCatalogueAtomicTransaction(g.input),/CATALOGUE_ATOMIC_BINDINGS_EXIST/);
+});
+test('changed plan or grant revision cannot match the proposed atomic set',async()=>{
+ const {review}=await atomicFixture();
+ const input={review,principal:actor,partnerPoint:null,auditPoint:null,at};
+ const changed=structuredClone(review);changed.plan.proposedDraftCreates[0].draftRecord.status='active';
+ assert.throws(()=>buildInitialAtomicPlan({...input,review:changed}),/CATALOGUE_ATOMIC_WRITE_SET/);
+ assert.throws(()=>buildInitialAtomicPlan({...input,principal:{...actor,grantRevision:2}}),/CATALOGUE_ATOMIC_REVIEW_MISMATCH/);
+});
+test('committed production hold rejects apply before contacting authentication or Firestore',async()=>{
+ const f=fixture();
+ await assert.rejects(applyInitialCatalogueAtomicTransaction({...f.input,confirmation:'CREATE INITIAL CATALOGUE ONLY IN tiny-steps-admissions; NO COMPETING WRITES'}),/CATALOGUE_ATOMIC_RELEASE_HOLD/);
+ assert.equal(f.state.transactions,0);assert.equal(f.state.verifyCalls,0);assert.deepEqual(f.reads,[]);
+});
