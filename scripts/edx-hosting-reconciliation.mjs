@@ -76,11 +76,11 @@ export function buildHostingReconciliation({site,head,version,liveFiles,liveConf
 }
 // Exact archive digest is from the successful GitHub Actions run. Read only
 // two bounded JSON files; never extract or execute candidate-supplied code.
-export function readReconciliationCandidate({site,archive,artifactDigest}){
- assert.ok(Object.hasOwn(sites,site)&&Buffer.isBuffer(archive));
+export function readVerifiedJsonArchive({archive,artifactDigest,names}){
+ assert.ok(Buffer.isBuffer(archive));
+ assert.ok(Array.isArray(names)&&names.length>0&&names.length<=2&&names.every(n=>/^[a-zA-Z0-9_.-]+\.json$/.test(n)));
  assert.ok(archive.length>0&&archive.length<=32*1024*1024,'Invalid archive size');
  assert.equal('sha256:'+digest(archive),artifactDigest,'Artifact digest mismatch');
- const configName=site==='academy'?'firebase.provider-stage.review.json':'hosting-config.json';
  const code=[
   'import io,json,sys,zipfile,stat',
   'with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z:',
@@ -93,6 +93,11 @@ export function readReconciliationCandidate({site,archive,artifactDigest}){
   '    result.append(json.loads(z.read(i)))',
   '  print(json.dumps(result))'
  ].join('\n');
- const [manifest,config]=JSON.parse(execFileSync('python3',['-c',code,'manifest.json',configName],{input:archive,encoding:'utf8',timeout:30000,maxBuffer:12*1024*1024}));
+ return JSON.parse(execFileSync('python3',['-c',code,...names],{input:archive,encoding:'utf8',timeout:30000,maxBuffer:12*1024*1024}));
+}
+export function readReconciliationCandidate({site,archive,artifactDigest}){
+ assert.ok(Object.hasOwn(sites,site));
+ const configName=site==='academy'?'firebase.provider-stage.review.json':'hosting-config.json';
+ const [manifest,config]=readVerifiedJsonArchive({archive,artifactDigest,names:['manifest.json',configName]});
  return {manifest,config};
 }
