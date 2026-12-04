@@ -8,7 +8,7 @@ export const base='/sri-raama/', origin='https://admissions.tinystepslearning.co
 const data=[
   [
     "junior-colleges-in-hyderabad",
-    "Best Intermediate Colleges in Hyderabad: Guide",
+    "Best Intermediate and junior colleges in Hyderabad",
     "How to choose the best Intermediate college in Hyderabad",
     "Compare Intermediate and junior colleges in Hyderabad by streams, results, teaching, travel and residential options. Explore six Sri Raama campuses.",
     "The best junior college for a student is the one that matches their stream, academic goals, daily routine and support needs. Compare evidence rather than relying on a ranking advertisement alone.",
@@ -150,7 +150,7 @@ const data=[
   ],
   [
     "junior-colleges-in-telangana",
-    "Best Intermediate Colleges in Telangana: Guide",
+    "Best Intermediate and junior colleges in Telangana",
     "How to choose the best Intermediate college in Telangana",
     "Compare Intermediate and junior colleges across Telangana, including day study near home and Hyderabad residential options, streams, student support and admission visits.",
     "Families across Telangana can compare local day-scholar colleges with Hyderabad residential options. The decision should account for the chosen stream, travel, total cost, student wellbeing and academic support.",
