@@ -374,6 +374,10 @@ export function validateManualPin(expected,eventSha){
   assert.equal(expected,eventSha,'Manual source mismatch');
  }
 }
+// Only exact release-infrastructure changes trigger this read-only audit.
+export function reconciliationChanged(paths){
+ return paths.some(p=>['scripts/edx-hosting-reconciliation.mjs','scripts/edx-hosting-deploy.mjs','.github/workflows/deploy.yml'].includes(p));
+}
 async function main(){
  const [mode,site,dir]=process.argv.slice(2);
  if(mode==='plan'){
@@ -387,11 +391,11 @@ async function main(){
    out('mode',e.REQUEST_MODE);out('scope',e.REQUEST_SITE);return;
   }
   if(e.EDX_AUTO_DEPLOY_ENABLED!=='true'){
-   // Only the approved adoption of this read-only reconciliation utility
-   // automatically runs the audit while production remains disabled.
+   // Approved release-infrastructure corrections retrigger the read-only
+   // audit while production remains explicitly disabled.
    if(e.EDX_AUTO_DEPLOY_ENABLED==='false'&&e.GITHUB_EVENT_NAME==='push'&&sha(e.EVENT_BEFORE)&&e.EVENT_BEFORE!==e.GITHUB_SHA){
     const changed=git(['diff','--name-only','--no-renames',e.EVENT_BEFORE,e.GITHUB_SHA]).split('\n');
-    if(changed.includes('scripts/edx-hosting-reconciliation.mjs')){out('scope','both');out('mode','reconcile');return;}
+    if(reconciliationChanged(changed)){out('scope','both');out('mode','reconcile');return;}
    }
    out('scope','none');out('mode','disabled');return;
   }
