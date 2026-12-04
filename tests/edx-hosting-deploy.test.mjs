@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion,validateManualPin,selectMergedRun,validateMergedGate} from '../scripts/edx-hosting-deploy.mjs';
+import {impact,requirePreserved,releaseMarker,parseMarker,verifyMarkerRun,decideRecovery,rollbackPermitted,recoverPromotion,validateManualPin,selectMergedRun,validateMergedGate,reconciliationChanged} from '../scripts/edx-hosting-deploy.mjs';
 test('only known isolated paths receive focused routing',()=>{
  assert.equal(impact(['README.md']),'none');
  assert.equal(impact(['apps/academy-public/src/App.tsx']),'academy');
@@ -93,4 +93,10 @@ test('reject unrelated or superseded runs and conflicting associations',()=>{
   f=>f.runs.push({...f.runs[1],id:13,created_at:'2026-12-04T16:00:00Z',conclusion:'failure'}),
   f=>f.runs[1].run_attempt=2
  ]){const f=mergedFixture();alter(f);assert.throws(()=>validateMergedGate(f));}
+});
+
+test('read-only reconciliation retriggers for exact deployment infrastructure changes',()=>{
+ for(const path of ['scripts/edx-hosting-reconciliation.mjs','scripts/edx-hosting-deploy.mjs','.github/workflows/deploy.yml'])assert.equal(reconciliationChanged([path]),true);
+ for(const path of ['README.md','docs/architecture/EDX_CD_R01_HOSTING.md','apps/admissions-homepage/src/App.tsx','scripts/edx-hosting-deploy.mjs.bak'])assert.equal(reconciliationChanged([path]),false);
+ assert.equal(reconciliationChanged([]),false);
 });
