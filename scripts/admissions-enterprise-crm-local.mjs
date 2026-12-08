@@ -5,7 +5,20 @@ import {boardPageInsights,taskPageInsights} from './admissions-crm-operations-in
 export const crmOperations=Object.freeze(['crm-campus-preferences','crm-context','crm-board','crm-list','crm-detail','crm-intake','crm-duplicates','crm-profile','crm-qualify','crm-reopen','crm-case','crm-pipeline','crm-assign','crm-schedule','crm-reschedule','crm-complete','crm-transition','crm-guidance','crm-recommend','crm-visit','crm-resolve-visit','crm-readiness','crm-application-detail','crm-application-create','crm-application-revise','crm-application-history']);
 export async function verifyCrmLifecycle({post,handle,scope,other,config,campusId}){
  const base={organisationId:scope.organisationId,channel:scope.channel},otherBase={organisationId:other.organisationId,channel:other.channel};
- const call=async(path,input,expected=200)=>{const r=await post(path,input,handle);assert.equal(r.status,expected,path);return r.json();};
+ // Synthetic rehearsal diagnostics only: identify the failing operation without logging payloads or identifiers.
+ let operationNumber=0;
+ const call=async(path,input,expected=200)=>{
+  const step=++operationNumber;
+  const label=`CRM lifecycle channel=${scope.channel} step=${step} operation=${path}`;
+  try{
+   const r=await post(path,input,handle);
+   assert.equal(r.status,expected,label);
+   return await r.json();
+  }catch(error){
+   console.error(`${label} failed (expected HTTP ${expected})`);
+   throw error;
+  }
+ };
  const cmd=(extra,version=1)=>({...base,version,requestId:randomUUID(),expectedGrantRevision:1,...extra});
  const page={limit:10,after:null},familyReference=randomUUID(),prospectReference=randomUUID();
  const fields={source:'website',interestTrack:'mpc',familyReference,prospectReference,campusPreference:campusId,campaignReference:null,consentScenario:'sample-affirmed',leadId:null,expectedRevision:null,separateReason:null};
