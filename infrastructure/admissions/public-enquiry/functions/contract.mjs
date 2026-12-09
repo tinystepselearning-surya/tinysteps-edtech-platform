@@ -3,6 +3,11 @@ import {createHash,createHmac,randomUUID} from 'node:crypto';
 import {validRetentionDays} from './lifecycle.mjs';
 export const project='tiny-steps-admissions';
 export const academyOrigin='https://academy.tinystepslearning.com';
+export const campusOrigin='https://admissions.tinystepslearning.com';
+export const campusNoticeVersion='sri-raama-web-callback-v1';
+export const campusWebProgrammes=Object.freeze(['mpc','bipc','jee','neet','tg-eapcet','mec','cec','undecided']);
+export const campusWebCampuses=Object.freeze(['kukatpally','nizampet','mehdipatnam','miyapur-ac','miyapur-girls','gudimalkapur']);
+export const campusWebLevels=Object.freeze(['class-10','class-11','class-12','completed-class-12','other']);
 export const hub='/online-coaching/';
 export const noticeVersion='academy-enquiry-response-v1';
 export const simplifiedNoticeVersion='academy-enquiry-response-v2';
@@ -32,6 +37,16 @@ function normalizePersonName(value){
  const name=value.normalize('NFC').trim().replace(/\s+/gu,' ');
  if(name.length<2||name.length>80||!/[\p{L}]/u.test(name))invalid();
  return name;
+}
+// Campus web source is not the existing administrator-recorded physical source (v4).
+export function validateCampusEnquiry(input){
+ const keys=['version','requestId','landingPath','programme','campusPreference','adultName','studentName','mobile','level','adultAttested','callbackRequested','noticeVersion'];
+ if(!exact(input,keys)||input.version!==5||!uuid(input.requestId)||!campusWebProgrammes.includes(input.programme)||!campusWebLevels.includes(input.level)||!(input.campusPreference===null||campusWebCampuses.includes(input.campusPreference))||input.adultAttested!==true||input.callbackRequested!==true||input.noticeVersion!==campusNoticeVersion)invalid();
+ const root='/sri-raama/',routes=[root,root+'apply/',root+'campuses/',root+'programmes/',root+'fees/',...campusWebCampuses.map(k=>root+'campuses/'+k+'/'),...campusWebProgrammes.filter(k=>k!=='undecided').map(k=>root+'programmes/'+(k==='tg-eapcet'?'eapcet':k)+'/')];
+ if(!routes.includes(input.landingPath))invalid();
+ if(campusWebCampuses.some(k=>input.landingPath===root+'campuses/'+k+'/'&&input.campusPreference!==k))invalid();
+ if(campusWebProgrammes.some(k=>input.landingPath===root+'programmes/'+(k==='tg-eapcet'?'eapcet':k)+'/'&&input.programme!==k))invalid();
+ return Object.freeze({version:5,requestId:input.requestId,origin:campusOrigin,landingPath:input.landingPath,programme:input.programme,campusPreference:input.campusPreference,adultName:normalizePersonName(input.adultName),studentName:normalizePersonName(input.studentName),mobile:normalizeMobile(input.mobile),level:input.level,adultAttested:true,callbackRequested:true,noticeVersion:campusNoticeVersion,marketingAuthorized:false,channel:'physical',funnel:'campus'});
 }
 export function validateEnquiry(input){
  if(Object.getOwnPropertyDescriptor(input??{},'version')?.value===3){
