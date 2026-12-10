@@ -447,3 +447,17 @@ test('full-learning family dialog overlay preserves all non-enquiry HTML and pay
 });
 
 import {renderCanonicalEnquiry} from '../packages/academy/site/canonical-enquiry-experience.mjs';
+
+test('R01: campus candidate cannot be silently accepted through the Academy intake contract',async()=>{
+ const campus={version:5,requestId:randomUUID(),landingPath:'/sri-raama/programmes/mpc/',programme:'mpc',campusPreference:null,adultName:'Synthetic Adult',studentName:'Synthetic Learner',mobile:'9999999999',level:'class-10',adultAttested:true,callbackRequested:true,noticeVersion:'sri-raama-web-callback-v1'};
+ const fake=fakeFirestore(),submit=createEnquiryService({...policy,store:createFirestoreEnquiryStore(fake.db)});
+ let verified=0;
+ const handler=createEnquiryHandler({enabled:true,submit,verifyClient:async()=>{verified++;return client;}});
+ const foreign=await call(handler,httpReq({origin:'https://admissions.tinystepslearning.com',body:campus}));
+ assert.equal(foreign.status,403);assert.deepEqual(foreign.body,{error:'ORIGIN_DENIED'});assert.equal(verified,0);
+ const confused=await call(handler,httpReq({body:campus}));
+ assert.equal(confused.status,400);assert.deepEqual(confused.body,{error:'INVALID_ENQUIRY'});
+ assert.equal(fake.writes(),0);
+ const valid=await call(handler,httpReq({body:request()}));
+ assert.equal(valid.status,201);assert.equal(valid.body.state,'received');
+});
