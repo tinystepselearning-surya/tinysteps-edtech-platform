@@ -1,5 +1,6 @@
 // Actual isolated canonical CRM delivery test. All inputs fictional and no public endpoint.
 import assert from 'node:assert/strict';
+import {verifyConcurrentPair} from './admissions-crm-concurrency-rehearsal.mjs';
 import {createHmac,randomUUID} from 'node:crypto';
 import {createEnquiryService,familyNoticeVersion} from '../infrastructure/admissions/public-enquiry/functions/contract.mjs';
 import {createFirestoreEnquiryStore,collection,rateCollection} from '../infrastructure/admissions/public-enquiry/functions/firestore-store.mjs';
@@ -160,7 +161,7 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   const service=createProductionCrmIntake({db,enabled:true,rateSecret,registryCommit:'a'.repeat(40),authorize:async({token})=>{assert.equal(token,'fictional-test-authority');if(!active)throw Error('Held');return principal;},newId:()=>{const v=ids[allocated++];assert.ok(v);return v;}});
   const input={sourceRequestId,expectedBindingRevision:1};
   const inbox=await service.listInbox('fictional-test-authority',{expectedBindingRevision:1,limit:10,after:null});assert.ok(inbox.records.some(x=>x.sourceRequestId===sourceRequestId));assert.ok(inbox.records.every(x=>!Object.hasOwn(x,'mobile')));
-  const [a,b]=await Promise.all([service.deliver('fictional-test-authority',input),service.deliver('fictional-test-authority',input)]);
+  const [a,b]=await verifyConcurrentPair('online-delivery',()=>service.deliver('fictional-test-authority',input),()=>service.deliver('fictional-test-authority',input));
   assert.equal([a,b].filter(x=>x.replayed===false).length,1);
   assert.deepEqual({...a,replayed:false},{...b,replayed:false});
   const created=ids.includes(a.leadId)&&ids.includes(a.inquiryId);assert.ok(created);
@@ -182,9 +183,12 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   assert.equal(counts.get(collection+'/'+sourceRequestId),1);assert.equal(counts.has(leadPath),false);assert.equal(counts.get(inquiryPath),1);assert.equal(counts.get('programmes/'+programmeId),1);assert.equal([...counts.values()].reduce((a,b)=>a+b,0),5);
   console.log('CRM bounded directory read rehearsal',JSON.stringify({pageRows:1,pointReads:5,queryDocumentReads:queryReads,authority:'injected fixture',billingVerified:false}));
   const qualification={requestId:qualificationRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedRevision:1,decision:'qualified',reason:'ready-for-counselling'};
-  await assert.rejects(()=>service.qualify('fictional-test-authority',qualification));
+  console.log('CRM qualification approval denial check start');
+  await assert.rejects(()=>service.qualify('fictional-test-authority',qualification),{message:'CRM intake unavailable'});
+  console.log('CRM qualification approval denial check passed');
   await db.doc(bindingPath).update({'value.qualificationApproved':true});
-  const [qa,qb]=await Promise.all([service.qualify('fictional-test-authority',qualification),service.qualify('fictional-test-authority',qualification)]);
+  console.log('CRM qualification fixture approval updated');
+  const [qa,qb]=await verifyConcurrentPair('online-qualification',()=>service.qualify('fictional-test-authority',qualification),()=>service.qualify('fictional-test-authority',qualification));
   assert.equal([qa,qb].filter(x=>!x.replayed).length,1);assert.deepEqual({...qa,replayed:false},{...qb,replayed:false});assert.equal(qa.status,'qualified');assert.equal(qa.revision,2);
   assert.equal((await db.doc('auditLogs/'+qualificationRequestId).get()).data().entityReference,a.leadId);
   assert.equal((await service.listLeads('fictional-test-authority',pageInput)).records.length,0);
@@ -195,11 +199,11 @@ async function verifyProductionIntakeTransaction({db,sourceRequestId,rateSecret}
   await create('deliveryOfferings/'+offeringId,{deliveryOfferingId:offeringId,courseId,tenantId:scope.tenantId,organisationId:scope.organisationId,campusId:null,deliveryChannel:'online',status:'active'});
   await db.doc(bindingPath).update({'value.casePolicy':{openApproved:true,offerings:{'neet-ug':{programmeId,courseId,offeringId,cycleId,startsAt:new Date(time-1000).toISOString(),endsAt:new Date(time+86400000).toISOString()}}}});
   const opening={requestId:caseRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedRevision:2,offeringId,cycleId};
-  const [ca,cb]=await Promise.all([service.openCase('fictional-test-authority',opening),service.openCase('fictional-test-authority',opening)]);
+  const [ca,cb]=await verifyConcurrentPair('online-case-opening',()=>service.openCase('fictional-test-authority',opening),()=>service.openCase('fictional-test-authority',opening));
   assert.equal([ca,cb].filter(x=>!x.replayed).length,1);assert.deepEqual({...ca,replayed:false},{...cb,replayed:false});
   assert.equal(ca.managedBy,'admin');
   const move={requestId:workflowRequestId,leadId:a.leadId,expectedBindingRevision:1,expectedWorkflowRevision:0,bucket:'follow-up',nextFollowUpAt:new Date(time+3600000).toISOString(),closureReason:null};
-  const [wa,wb]=await Promise.all([service.updateWorkflow('fictional-test-authority',move),service.updateWorkflow('fictional-test-authority',move)]);
+  const [wa,wb]=await verifyConcurrentPair('online-workflow',()=>service.updateWorkflow('fictional-test-authority',move),()=>service.updateWorkflow('fictional-test-authority',move));
   assert.equal([wa,wb].filter(x=>!x.replayed).length,1);assert.deepEqual({...wa,replayed:false},{...wb,replayed:false});
   const detail=await service.getCase('fictional-test-authority',{admissionCaseId:ca.admissionCaseId,expectedBindingRevision:1});
   assert.equal(detail.workflow.bucket,'follow-up');assert.equal(detail.workflow.nextFollowUpAt,move.nextFollowUpAt);
@@ -265,7 +269,7 @@ async function verifyPhysicalProductionTransaction({db,rateSecret}){
  try{
   for(const [path,value] of fixture){await db.doc(path).create(value);created.push(path);}
   assert.equal((await svc.inspect(t,{...base,sourceRequestId:requestId})).deliveryState,'not-found');
-  const [a,b]=await Promise.all([svc.createPhysicalLead(t,input),svc.createPhysicalLead(t,input)]);
+  const [a,b]=await verifyConcurrentPair('physical-lead-creation',()=>svc.createPhysicalLead(t,input),()=>svc.createPhysicalLead(t,input));
   assert.equal([a,b].filter(v=>!v.replayed).length,1);assert.deepEqual({...a,replayed:false},{...b,replayed:false});
   const recovered=await svc.inspect(t,{...base,sourceRequestId:requestId});assert.equal(recovered.deliveryState,'delivered');assert.equal(recovered.lead.leadId,a.leadId);
   const leadRef=db.doc('leads/'+a.leadId),inquiryRef=db.doc('leads/'+a.leadId+'/inquiries/'+a.inquiryId),[lead,inq,source]=await Promise.all([leadRef.get(),inquiryRef.get(),sourceRef.get()]);
